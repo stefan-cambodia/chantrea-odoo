@@ -1,27 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <!-- Facture client et avoir, khmer + anglais. Variante : facture de TVA ou commerciale. -->
+    <!-- Facture client et avoir, khmer + langue du client (anglais par défaut).
+         Variante : facture de TVA ou commerciale. -->
     <template id="document_facture_kh">
         <t t-call="chantrea_kh_facture.mise_en_page_kh">
             <t t-set="doc" t-value="o"/>
+            <t t-set="tr" t-value="km.libelles(o.partner_id)"/>
             <t t-set="v" t-value="o._chantrea_valeurs_impression()"/>
             <t t-set="avec_detail_tva" t-value="o.chantrea_type_facture == 'tva'"/>
             <div class="page" t-translation="off">
                 <div class="ck-titre">
                     <t t-if="o.move_type == 'out_refund'">
-                        <span class="km">លិខិតឥណទាន</span><span class="en">CREDIT NOTE</span>
+                        <span class="km">លិខិតឥណទាន</span><span class="en" t-out="tr('CREDIT NOTE')">CREDIT NOTE</span>
                     </t>
                     <t t-elif="o.chantrea_type_facture == 'tva'">
-                        <span class="km">វិក្កយបត្រអាករ</span><span class="en">TAX INVOICE</span>
+                        <span class="km">វិក្កយបត្រអាករ</span><span class="en" t-out="tr('TAX INVOICE')">TAX INVOICE</span>
                     </t>
                     <t t-else="">
-                        <span class="km">វិក្កយបត្រពាណិជ្ជកម្ម</span><span class="en">COMMERCIAL INVOICE</span>
+                        <span class="km">វិក្កយបត្រពាណិជ្ជកម្ម</span><span class="en" t-out="tr('COMMERCIAL INVOICE')">COMMERCIAL INVOICE</span>
                     </t>
                     <div t-if="o.state == 'draft'" class="ck-etat">
-                        <span class="km-inline">សេចក្តីព្រាង</span> / <span class="en-inline">DRAFT</span>
+                        <span class="km-inline">សេចក្តីព្រាង</span> / <span class="en-inline" t-out="tr('DRAFT')">DRAFT</span>
                     </div>
                     <div t-if="o.state == 'cancel'" class="ck-etat">
-                        <span class="km-inline">បានលុបចោល</span> / <span class="en-inline">CANCELLED</span>
+                        <span class="km-inline">បានលុបចោល</span> / <span class="en-inline" t-out="tr('CANCELLED', 'CANCELLED invoice')">CANCELLED</span>
                     </div>
                 </div>
 
@@ -36,26 +38,26 @@
                             <table class="ck-champs">
                                 <tr>
                                     <th>
-                                        <t t-if="o.move_type == 'out_refund'"><span class="km">លេខលិខិតឥណទាន</span><span class="en">Credit note No.</span></t>
-                                        <t t-else=""><span class="km">លេខរៀងវិក្កយបត្រ</span><span class="en">Invoice No.</span></t>
+                                        <t t-if="o.move_type == 'out_refund'"><span class="km">លេខលិខិតឥណទាន</span><span class="en" t-out="tr('Credit note No.')">Credit note No.</span></t>
+                                        <t t-else=""><span class="km">លេខរៀងវិក្កយបត្រ</span><span class="en" t-out="tr('Invoice No.')">Invoice No.</span></t>
                                     </th>
                                     <td><strong t-out="o.name if o.name and o.name != '/' else '—'"/></td>
                                 </tr>
                                 <tr>
-                                    <th><span class="km">កាលបរិច្ឆេទ</span><span class="en">Date</span></th>
+                                    <th><span class="km">កាលបរិច្ឆេទ</span><span class="en" t-out="tr('Date')">Date</span></th>
                                     <td t-if="o.invoice_date"><span class="ck-val-km" t-out="km.date(o.invoice_date)"/><span class="ck-val-en" t-out="o.invoice_date.strftime('%d/%m/%Y')"/></td>
                                     <td t-else="">—</td>
                                 </tr>
                                 <tr t-if="o.invoice_date_due and o.move_type == 'out_invoice'">
-                                    <th><span class="km">ថ្ងៃផុតកំណត់ទូទាត់</span><span class="en">Due date</span></th>
+                                    <th><span class="km">ថ្ងៃផុតកំណត់ទូទាត់</span><span class="en" t-out="tr('Due date')">Due date</span></th>
                                     <td><span class="ck-val-km" t-out="km.date(o.invoice_date_due)"/><span class="ck-val-en" t-out="o.invoice_date_due.strftime('%d/%m/%Y')"/></td>
                                 </tr>
                                 <tr t-if="o.reversed_entry_id">
-                                    <th><span class="km">វិក្កយបត្រដើម</span><span class="en">Original invoice</span></th>
+                                    <th><span class="km">វិក្កយបត្រដើម</span><span class="en" t-out="tr('Original invoice')">Original invoice</span></th>
                                     <td t-out="o.reversed_entry_id.name"/>
                                 </tr>
                                 <tr t-if="o.invoice_origin">
-                                    <th><span class="km">ឯកសារយោង</span><span class="en">Reference</span></th>
+                                    <th><span class="km">ឯកសារយោង</span><span class="en" t-out="tr('Reference')">Reference</span></th>
                                     <td t-out="o.invoice_origin"/>
                                 </tr>
                             </table>
@@ -69,12 +71,12 @@
                 <table class="ck-lignes">
                     <thead>
                         <tr>
-                            <th class="ck-no"><span class="km">ល.រ</span><span class="en">No.</span></th>
-                            <th><span class="km">បរិយាយមុខទំនិញ</span><span class="en">Description</span></th>
-                            <th class="ck-num"><span class="km">បរិមាណ</span><span class="en">Quantity</span></th>
-                            <th class="ck-num"><span class="km">ថ្លៃឯកតា</span><span class="en">Unit price</span></th>
-                            <th t-if="avec_remise" class="ck-num"><span class="km">បញ្ចុះតម្លៃ %</span><span class="en">Discount %</span></th>
-                            <th class="ck-num"><span class="km">ថ្លៃទំនិញ</span><span class="en">Amount</span></th>
+                            <th class="ck-no"><span class="km">ល.រ</span><span class="en" t-out="tr('No.')">No.</span></th>
+                            <th><span class="km">បរិយាយមុខទំនិញ</span><span class="en" t-out="tr('Description')">Description</span></th>
+                            <th class="ck-num"><span class="km">បរិមាណ</span><span class="en" t-out="tr('Quantity')">Quantity</span></th>
+                            <th class="ck-num"><span class="km">ថ្លៃឯកតា</span><span class="en" t-out="tr('Unit price')">Unit price</span></th>
+                            <th t-if="avec_remise" class="ck-num"><span class="km">បញ្ចុះតម្លៃ %</span><span class="en" t-out="tr('Discount %')">Discount %</span></th>
+                            <th class="ck-num"><span class="km">ថ្លៃទំនិញ</span><span class="en" t-out="tr('Amount')">Amount</span></th>
                         </tr>
                     </thead>
                     <tbody>
@@ -83,7 +85,7 @@
                                 <t t-set="numero" t-value="produits.ids.index(l.id) + 1"/>
                                 <td class="ck-no"><span class="ck-val-km" t-out="km.chiffres(numero)"/><span class="ck-val-en" t-out="numero"/></td>
                                 <td t-out="l.name"/>
-                                <td class="ck-num"><span class="ck-val-km" t-out="km.champ(l, 'quantity')"/><span class="ck-val-en"><span t-field="l.quantity"/> <span t-field="l.product_uom_id"/></span></td>
+                                <td class="ck-num"><span class="ck-val-km" t-out="km.champ(l, 'quantity')"/><span class="ck-val-en"><span t-field="l.quantity"/> <span t-out="tr.nom(l.product_uom_id)"/></span></td>
                                 <td class="ck-num"><span class="ck-val-km" t-out="km.champ(l, 'price_unit')"/><span class="ck-val-en" t-field="l.price_unit"/></td>
                                 <td t-if="avec_remise" class="ck-num"><t t-if="l.discount"><span class="ck-val-km" t-out="km.champ(l, 'discount')"/><span class="ck-val-en" t-field="l.discount"/></t></td>
                                 <td class="ck-num"><span class="ck-val-km" t-out="km.champ(l, 'price_subtotal')"/><span class="ck-val-en" t-field="l.price_subtotal"/></td>
@@ -103,10 +105,10 @@
                 </div>
 
                 <div t-if="o.move_type == 'out_invoice' and o.payment_reference" class="ck-paiement">
-                    <span class="km-inline">សេចក្តីយោងការទូទាត់</span> / <span class="en-inline">Payment reference</span> :
+                    <span class="km-inline">សេចក្តីយោងការទូទាត់</span> / <span class="en-inline" t-out="tr('Payment reference')">Payment reference</span> :
                     <strong t-out="o.payment_reference"/>
                     <t t-if="o.partner_bank_id">
-                        — <span class="km-inline">គណនីធនាគារ</span> / <span class="en-inline">Bank account</span> :
+                        — <span class="km-inline">គណនីធនាគារ</span> / <span class="en-inline" t-out="tr('Bank account')">Bank account</span> :
                         <span t-out="o.partner_bank_id.bank_id.name"/> <span t-out="o.partner_bank_id.acc_number"/>
                     </t>
                 </div>
@@ -118,7 +120,7 @@
                     <tr>
                         <td class="ck-khqr-image"><img t-att-src="qr_paiement" alt="KHQR"/></td>
                         <td class="ck-khqr-texte">
-                            <span class="km">ស្កេនដើម្បីទូទាត់ជាមួយ KHQR</span><span class="en">Scan to pay with KHQR</span>
+                            <span class="km">ស្កេនដើម្បីទូទាត់ជាមួយ KHQR</span><span class="en" t-out="tr('Scan to pay with KHQR')">Scan to pay with KHQR</span>
                             <div class="ck-khqr-montant">
                                 <span class="ck-val-km" t-out="km.montant(o.amount_residual, o.currency_id)"/>
                                 <span class="ck-val-en" t-out="o.amount_residual" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
@@ -130,13 +132,13 @@
 
                 <table class="ck-signatures">
                     <tr>
-                        <td><span class="km">ហត្ថលេខា និងឈ្មោះអ្នកទិញ</span><span class="en">Customer's signature and name</span></td>
-                        <td><span class="km">ហត្ថលេខា និងឈ្មោះអ្នកលក់</span><span class="en">Seller's signature and name</span></td>
+                        <td><span class="km">ហត្ថលេខា និងឈ្មោះអ្នកទិញ</span><span class="en" t-out="tr('Customer\'s signature and name')">Customer's signature and name</span></td>
+                        <td><span class="km">ហត្ថលេខា និងឈ្មោះអ្នកលក់</span><span class="en" t-out="tr('Seller\'s signature and name')">Seller's signature and name</span></td>
                     </tr>
                 </table>
                 <div class="ck-mention">
                     <span class="km">ចំណាំ៖ ច្បាប់ដើមសម្រាប់អ្នកទិញ ច្បាប់ចម្លងសម្រាប់អ្នកលក់</span>
-                    <span class="en">Note: original for the customer, copy for the seller</span>
+                    <span class="en" t-out="tr('Note: original for the customer, copy for the seller')">Note: original for the customer, copy for the seller</span>
                 </div>
             </div>
         </t>

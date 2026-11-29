@@ -2,6 +2,8 @@ import math
 
 from odoo import api, fields, models
 
+from odoo.addons.chantrea_base.libelles_documents import LIBELLES
+
 
 def arrondir_riels(montant, pas, sens="proche"):
     """Arrondit un montant en riels au pas des billets (100 ៛ par défaut).
@@ -31,6 +33,15 @@ class PosConfig(models.Model):
     chantrea_taux_caisse = fields.Float(
         string="Till rate (riels per dollar)", compute="_compute_chantrea_taux_caisse", digits=(12, 2),
         help="Rate the till uses today. Read again each time the till is opened.")
+
+    chantrea_libelles = fields.Json(
+        string="Receipt labels", compute="_compute_chantrea_libelles",
+        help="Translations of the receipt labels (French, Russian, Chinese), "
+             "chosen by the customer's language.")
+
+    def _compute_chantrea_libelles(self):
+        for config in self:
+            config.chantrea_libelles = LIBELLES
 
     @api.depends("chantrea_taux_mode", "chantrea_taux_fixe")
     @api.depends_context("date")

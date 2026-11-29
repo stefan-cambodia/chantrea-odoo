@@ -8,7 +8,8 @@
 
 Dans les gabarits de rapport, ces fonctions sont disponibles sous le nom « km »
 (voir models/ir_actions_report.py) : km.date(d), km.date_heure(dt, fuseau), km.montant(v, devise),
-km.champ(enregistrement, "champ") pour les cellules des tableaux.
+km.champ(enregistrement, "champ") pour les cellules des tableaux,
+km.libelles(partenaire) pour la seconde langue des libellés (voir libelles_documents.py).
 """
 import datetime
 import html
@@ -17,6 +18,8 @@ import re
 import pytz
 
 from odoo.tools.misc import formatLang
+
+from .libelles_documents import Libelles
 
 CHIFFRES = str.maketrans("0123456789", "០១២៣៤៥៦៧៨៩")
 
@@ -93,3 +96,7 @@ class OutilsKm:
         convertisseur = self.env[modele] if modele in self.env else self.env["ir.qweb.field"]
         rendu = convertisseur.record_to_html(enregistrement, nom, {})
         return chiffres(html.unescape(re.sub(r"<[^>]+>", "", str(rendu or ""))))
+
+    def libelles(self, partenaire=None):
+        """Seconde langue des libellés : celle du client (français, russe, chinois), sinon l'anglais."""
+        return Libelles(self.env, partenaire)

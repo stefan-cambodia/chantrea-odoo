@@ -61,3 +61,21 @@ test("lignes de produits du ticket en chiffres khmers", () => {
     assert.deepEqual(ligneKhmere(2, 7.15, usd), { quantite: "២", montant: "$\u00a0៧.១៥" });
     assert.deepEqual(ligneKhmere(-1, -3.58, usd), { quantite: "-១", montant: "$\u00a0-៣.៥៨" });
 });
+
+test("seconde langue du ticket : celle du client, sinon l'anglais", async () => {
+    const { langueTicket, traduireTicket } = await import("data:text/javascript," + encodeURIComponent(source));
+    const vente = (lang) => ({ getPartner: () => (lang === undefined ? undefined : { lang }) });
+    assert.equal(langueTicket(vente("fr_FR")), "fr");
+    assert.equal(langueTicket(vente("ru_RU")), "ru");
+    assert.equal(langueTicket(vente("zh_CN")), "zh");
+    assert.equal(langueTicket(vente("en_US")), "en");
+    assert.equal(langueTicket(vente("km_KH")), "en");
+    assert.equal(langueTicket(vente(false)), "en");
+    assert.equal(langueTicket(vente(undefined)), "en", "vente sans client");
+    const libelles = { "To pay": { fr: "À payer", ru: "К оплате", zh: "应付" } };
+    assert.equal(traduireTicket(libelles, "fr", "To pay"), "À payer");
+    assert.equal(traduireTicket(libelles, "zh", "To pay"), "应付");
+    assert.equal(traduireTicket(libelles, "en", "To pay"), "To pay");
+    assert.equal(traduireTicket(libelles, "fr", "Inconnu"), "Inconnu", "texte absent : reste en anglais");
+    assert.equal(traduireTicket(undefined, "fr", "To pay"), "To pay");
+});

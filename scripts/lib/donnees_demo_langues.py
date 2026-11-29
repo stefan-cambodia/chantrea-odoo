@@ -4,13 +4,17 @@
 # portail, SORTIE sont repris de ce script). Peut être relancé sans créer de doublons.
 #
 # Un profil par combinaison. La première langue est celle du compte du client (espace client,
-# courriels) ; ses textes (nom, adresse, désignations, ticket, équipement) sont saisis dans
-# les deux langues de la paire, « première / seconde ». Les documents imprimés restent
-# khmer + anglais pour tous : seuls les textes saisis changent.
-#   fr_km : compte en français, textes « Français / ខ្មែរ »
-#   km    : compte en khmer, textes en khmer seulement
-#   en_fr : compte en anglais, textes « English / Français »
-#   en_km : compte en anglais, textes « English / ខ្មែរ »
+# courriels, documents imprimés) ; ses textes (nom, adresse, désignations, ticket, équipement)
+# sont saisis dans les deux langues de la paire, « première / seconde ». Les libellés des
+# documents imprimés sont en khmer + langue du compte (français, russe, chinois), khmer +
+# anglais pour un compte anglais ou khmer (chantrea_base/libelles_documents.py).
+#   fr_km : compte en français, textes « Français / ខ្មែរ », documents khmer + français
+#   km    : compte en khmer, textes en khmer seulement, documents khmer + anglais
+#   en_fr : compte en anglais, textes « English / Français », documents khmer + anglais
+#   en_km : compte en anglais, textes « English / ខ្មែរ », documents khmer + anglais
+#   ru_km : compte en russe, textes « Русский / ខ្មែរ », documents khmer + russe
+#   zh_km : compte en chinois, textes « 中文 / ខ្មែរ », documents khmer + chinois
+# Textes russes et chinois faits avec l'IA, pas encore relus.
 from datetime import date, timedelta
 
 TEXTES = {
@@ -37,6 +41,22 @@ TEXTES = {
         "maint": "ការថែទាំប្រចាំខែ — ខែវិច្ឆិកា",
         "depannage": "ការជួសជុលនៅនឹងកន្លែង (ម៉ោង)",
         "geste": "ការបញ្ចុះតម្លៃ៖ មិនគិតថ្លៃធ្វើដំណើរ",
+    },
+    "ru": {
+        "wifi": "Установка точки доступа Wi-Fi",
+        "cable": "Прокладка сетевого кабеля (часы)",
+        "onduleur": "ИБП 1500 ВА, доставка и установка",
+        "maint": "Ежемесячное обслуживание — ноябрь",
+        "depannage": "Ремонт на месте (часы)",
+        "geste": "Скидка: выезд бесплатно",
+    },
+    "zh": {
+        "wifi": "安装 Wi-Fi 接入点",
+        "cable": "网络布线（小时）",
+        "onduleur": "1500 VA 不间断电源，送货并安装",
+        "maint": "每月维护——十一月",
+        "depannage": "现场故障排除（小时）",
+        "geste": "优惠：免收上门费",
     },
 }
 
@@ -84,6 +104,28 @@ PROFILS = [
                    "chantrea_portail.categorie_messagerie"),
         "equipement": ("Office laptop / កុំព្យូទ័រយួរដៃការិយាល័យ (DÉMO)", "poste", "Dell", "Latitude 5440", "LAT-DEMO-104"),
         "avoir": False, "brouillon": True,
+    },
+    {
+        "cle": "ru_km", "langues": ("ru", "km"), "langue_compte": "ru_RU", "tva": "DEMO-000000105",
+        "societe": "Гостевой дом «Река» – ផ្ទះសំណាក់ទន្លេ (DÉMO)",
+        "rue": "Улица 7 – ផ្លូវលេខ ៧", "ville": "Kampot", "tel": "+855 00 000 105",
+        "contact": "Анна Смирнова (DÉMO)", "courriel": "anna@demo.example",
+        "ticket": ("Wi-Fi не работает в номерах / វ៉ាយហ្វាយមិនដំណើរការក្នុងបន្ទប់ (DÉMO)",
+                   "Гости на втором этаже не могут подключиться. / ភ្ញៀវនៅជាន់ទី២ មិនអាចភ្ជាប់បាន។",
+                   "chantrea_portail.categorie_reseau"),
+        "equipement": ("Точка доступа Wi-Fi / ចំណុចចូលប្រើវ៉ាយហ្វាយ (DÉMO)", "wifi", "Ubiquiti", "U6 Lite", "U6-DEMO-105"),
+        "avoir": False, "brouillon": False,
+    },
+    {
+        "cle": "zh_km", "langues": ("zh", "km"), "langue_compte": "zh_CN", "tva": "DEMO-000000106",
+        "societe": "贡布五金店 – ហាងគ្រឿងដែកកំពត (DÉMO)",
+        "rue": "3号公路 – ផ្លូវជាតិលេខ ៣", "ville": "Kampot", "tel": "+855 00 000 106",
+        "contact": "王丽 (DÉMO)", "courriel": "wangli@demo.example",
+        "ticket": ("电脑找不到打印机 / កុំព្យូទ័ររកមិនឃើញម៉ាស៊ីនបោះពុម្ព (DÉMO)",
+                   "办公室的电脑都找不到打印机。 / កុំព្យូទ័រនៅការិយាល័យរកមិនឃើញម៉ាស៊ីនបោះពុម្ព។",
+                   "chantrea_portail.categorie_materiel"),
+        "equipement": ("办公室电脑 / កុំព្យូទ័រការិយាល័យ (DÉMO)", "poste", "Lenovo", "ThinkCentre M70q", "M70Q-DEMO-106"),
+        "avoir": False, "brouillon": False,
     },
 ]
 

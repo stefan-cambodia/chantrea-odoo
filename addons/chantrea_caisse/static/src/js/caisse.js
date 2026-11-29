@@ -25,9 +25,11 @@ import {
     dateHeureAnglaise,
     dateHeureKhmere,
     dateKhmere,
+    langueTicket,
     ligneKhmere,
     montantAnglais,
     nombreAnglais,
+    traduireTicket,
 } from "@chantrea_caisse/js/khmer";
 
 /** Riels avec séparateur de milliers et symbole ៛, selon la langue de l'utilisateur. */
@@ -374,9 +376,13 @@ patch(PaymentScreenStatus.prototype, {
 // Ticket
 // ---------------------------------------------------------------------------
 // ---------------------------------------------------------------------------
-// Ticket du client en khmer et en anglais, quelle que soit la langue de la caissière :
-// libellés « ខ្មែរ / English » (gabarits), données en anglais, montants écrits à
-// l'anglaise, date en khmer puis jj/mm/aaaa, comme les documents imprimés.
+// Ticket du client en khmer et dans sa langue, quelle que soit la langue de la caissière :
+// khmer + français, russe ou chinois selon la langue du client de la vente ; khmer + anglais
+// pour un client anglais, khmer ou sans langue, et pour une vente sans client. Libellés
+// « ខ្មែរ / English » des gabarits traduits par chantreaTr (pos.config.chantrea_libelles,
+// voir chantrea_base/libelles_documents.py), données (produits, unités, paiements, taxes)
+// dans la même langue, montants écrits à l'anglaise, date en khmer puis jj/mm/aaaa,
+// comme les documents imprimés.
 // ---------------------------------------------------------------------------
 
 /** Moment luxon (heure de la caisse) → {jour, mois, annee, heure, minute}. */
@@ -384,23 +390,29 @@ function momentDe(date) {
     return date && { jour: date.day, mois: date.month, annee: date.year, heure: date.hour, minute: date.minute };
 }
 
-/** Nom anglais d'un enregistrement chargé dans la caisse (à défaut, son nom). */
-function nomAnglais(enregistrement) {
-    return enregistrement?.chantrea_nom_en || enregistrement?.name || "";
+/** Nom d'un enregistrement chargé dans la caisse, dans la langue du ticket (à défaut, en anglais). */
+function nomDans(enregistrement, langue) {
+    return enregistrement?.chantrea_noms?.[langue] || enregistrement?.chantrea_nom_en || enregistrement?.name || "";
 }
 
-/** Nom anglais du produit d'une ligne ; les attributs ajoutés au nom sont gardés tels quels. */
-function nomProduitAnglais(ligne) {
+/** Nom du produit d'une ligne dans la langue du ticket ; les attributs ajoutés au nom sont gardés tels quels. */
+function nomProduitDans(ligne, langue) {
     const nom = ligne.full_product_name || "";
     const produit = ligne.product_id;
-    const anglais = produit?.product_tmpl_id?.chantrea_nom_en;
-    if (anglais && produit.name && nom.startsWith(produit.name)) {
-        return anglais + nom.slice(produit.name.length);
+    const traduit = nomDans(produit?.product_tmpl_id, langue);
+    if (traduit && produit?.product_tmpl_id?.chantrea_nom_en && produit.name && nom.startsWith(produit.name)) {
+        return traduit + nom.slice(produit.name.length);
     }
     return nom;
 }
 
 patch(OrderReceipt.prototype, {
+    get chantreaLangue() {
+        return langueTicket(this.order);
+    },
+    chantreaTr(texte) {
+        return traduireTicket(this.order.config?.chantrea_libelles, this.chantreaLangue, texte);
+    },
     formatCurrency(amount) {
         return montantAnglais(amount, this.order.currency);
     },
@@ -423,11 +435,11 @@ patch(OrderReceipt.prototype, {
         return chiffresKhmers(texte);
     },
     chantreaNom(enregistrement) {
-        return nomAnglais(enregistrement);
+        return nomDans(enregistrement, this.chantreaLangue);
     },
     chantreaGroupeTaxe(groupe) {
         const enregistrement = this.order.models["account.tax.group"].get(groupe.id);
-        return enregistrement?.chantrea_nom_en || groupe.group_name;
+        return this.chantreaTr((enregistrement && nomDans(enregistrement, this.chantreaLangue)) || groupe.group_name);
     },
     chantreaDateLivraison() {
         const moment = momentDe(this.order.shipping_date);
@@ -436,13 +448,28 @@ patch(OrderReceipt.prototype, {
 });
 
 patch(ReceiptHeader.prototype, {
+    chantreaTr(texte) {
+        return traduireTicket(this.order.config?.chantrea_libelles, langueTicket(this.order), texte);
+    },
+    /** Adresse du client sur une ligne, sans le pays (Odoo l'écrit dans la langue de la caissière). */
+    get chantreaAdresseClient() {
+        const client = this.order.partner_id;
+        return [client?.street, client?.street2, client?.city, client?.zip].filter(Boolean).join(", ");
+    },
     get chantreaDate() {
         const moment = momentDe(this.order.date_order);
         return moment && { km: dateHeureKhmere(moment), en: dateHeureAnglaise(moment) };
     },
 });
 
+// Prix d'une ligne offerte ; la paire « ខ្មែរ / English » est lue par scripts/relecture_km.py.
+const GRATUIT = "ឥតគិតថ្លៃ / Free";
+
 patch(Orderline.prototype, {
+    chantreaTr(texte) {
+        const commande = this.line?.order_id;
+        return traduireTicket(commande?.config?.chantrea_libelles, langueTicket(commande), texte);
+    },
     get lineScreenValues() {
         const valeurs = super.lineScreenValues;
         const line = this.line;
@@ -450,18 +477,22 @@ patch(Orderline.prototype, {
             return valeurs;
         }
         const devise = line.currency;
-        const uniteAnglaise = nomAnglais(line.product_id?.uom_id);
+        const langue = langueTicket(line.order_id);
+        const libelles = line.order_id.config?.chantrea_libelles;
+        const unite = nomDans(line.product_id?.uom_id, langue);
         let prix = valeurs.price;
         if (prix) {
-            prix = line.getDiscount() === 100 ? "ឥតគិតថ្លៃ / Free" : montantAnglais(line.displayPrice, devise);
+            prix = line.getDiscount() === 100
+                ? GRATUIT.replace("Free", traduireTicket(libelles, langue, "Free"))
+                : montantAnglais(line.displayPrice, devise);
         }
         return {
             ...valeurs,
-            name: nomProduitAnglais(line),
+            name: nomProduitDans(line, langue),
             price: prix,
             decimalPart: line.getQuantityStr().decimalPart && `.${line.getQuantityStr().decimalPart}`,
             displayPriceUnit:
-                valeurs.displayPriceUnit && `${montantAnglais(line.displayPriceUnit, devise)} / ${uniteAnglaise}`,
+                valeurs.displayPriceUnit && `${montantAnglais(line.displayPriceUnit, devise)} / ${unite}`,
             noDiscountPrice: montantAnglais(line.displayPriceNoDiscount, devise),
             chantreaKm: prix && ligneKhmere(line.qty, line.displayPrice, devise),
         };

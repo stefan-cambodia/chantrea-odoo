@@ -1,24 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <!-- Devis, bon de commande et facture pro forma, khmer + anglais. -->
+    <!-- Devis, bon de commande et facture pro forma, khmer + langue du client (anglais par défaut). -->
     <template id="document_devis_kh">
         <t t-call="chantrea_kh_facture.mise_en_page_kh">
             <t t-set="o" t-value="doc"/>
+            <t t-set="tr" t-value="km.libelles(doc.partner_id)"/>
             <t t-set="v" t-value="doc._chantrea_valeurs_impression()"/>
             <t t-set="avec_detail_tva" t-value="False"/>
             <div class="page" t-translation="off">
                 <div class="ck-titre">
                     <t t-if="is_pro_forma">
-                        <span class="km">វិក្កយបត្របណ្ដោះអាសន្ន</span><span class="en">PRO-FORMA INVOICE</span>
+                        <span class="km">វិក្កយបត្របណ្ដោះអាសន្ន</span><span class="en" t-out="tr('PRO-FORMA INVOICE')">PRO-FORMA INVOICE</span>
                     </t>
                     <t t-elif="doc.state == 'sale'">
-                        <span class="km">ប័ណ្ណបញ្ជាទិញ</span><span class="en">SALES ORDER</span>
+                        <span class="km">ប័ណ្ណបញ្ជាទិញ</span><span class="en" t-out="tr('SALES ORDER')">SALES ORDER</span>
                     </t>
                     <t t-else="">
-                        <span class="km">សម្រង់តម្លៃ</span><span class="en">QUOTATION</span>
+                        <span class="km">សម្រង់តម្លៃ</span><span class="en" t-out="tr('QUOTATION')">QUOTATION</span>
                     </t>
                     <div t-if="doc.state == 'cancel'" class="ck-etat">
-                        <span class="km-inline">បានលុបចោល</span> / <span class="en-inline">CANCELLED</span>
+                        <span class="km-inline">បានលុបចោល</span> / <span class="en-inline" t-out="tr('CANCELLED')">CANCELLED</span>
                     </div>
                 </div>
 
@@ -33,21 +34,21 @@
                             <table class="ck-champs">
                                 <tr>
                                     <th>
-                                        <t t-if="doc.state == 'sale'"><span class="km">លេខប័ណ្ណបញ្ជាទិញ</span><span class="en">Order No.</span></t>
-                                        <t t-else=""><span class="km">លេខសម្រង់តម្លៃ</span><span class="en">Quotation No.</span></t>
+                                        <t t-if="doc.state == 'sale'"><span class="km">លេខប័ណ្ណបញ្ជាទិញ</span><span class="en" t-out="tr('Order No.')">Order No.</span></t>
+                                        <t t-else=""><span class="km">លេខសម្រង់តម្លៃ</span><span class="en" t-out="tr('Quotation No.')">Quotation No.</span></t>
                                     </th>
                                     <td><strong t-out="doc.name"/></td>
                                 </tr>
                                 <tr>
-                                    <th><span class="km">កាលបរិច្ឆេទ</span><span class="en">Date</span></th>
+                                    <th><span class="km">កាលបរិច្ឆេទ</span><span class="en" t-out="tr('Date')">Date</span></th>
                                     <td><span class="ck-val-km" t-out="km.date(context_timestamp(doc.date_order))"/><span class="ck-val-en" t-out="context_timestamp(doc.date_order).strftime('%d/%m/%Y')"/></td>
                                 </tr>
                                 <tr t-if="doc.validity_date and doc.state in ('draft', 'sent')">
-                                    <th><span class="km">មានសុពលភាពរហូតដល់</span><span class="en">Valid until</span></th>
+                                    <th><span class="km">មានសុពលភាពរហូតដល់</span><span class="en" t-out="tr('Valid until')">Valid until</span></th>
                                     <td><span class="ck-val-km" t-out="km.date(doc.validity_date)"/><span class="ck-val-en" t-out="doc.validity_date.strftime('%d/%m/%Y')"/></td>
                                 </tr>
                                 <tr t-if="doc.client_order_ref">
-                                    <th><span class="km">ឯកសារយោង</span><span class="en">Reference</span></th>
+                                    <th><span class="km">ឯកសារយោង</span><span class="en" t-out="tr('Reference')">Reference</span></th>
                                     <td t-out="doc.client_order_ref"/>
                                 </tr>
                             </table>
@@ -61,12 +62,12 @@
                 <table class="ck-lignes">
                     <thead>
                         <tr>
-                            <th class="ck-no"><span class="km">ល.រ</span><span class="en">No.</span></th>
-                            <th><span class="km">បរិយាយមុខទំនិញ</span><span class="en">Description</span></th>
-                            <th class="ck-num"><span class="km">បរិមាណ</span><span class="en">Quantity</span></th>
-                            <th class="ck-num"><span class="km">ថ្លៃឯកតា</span><span class="en">Unit price</span></th>
-                            <th t-if="avec_remise" class="ck-num"><span class="km">បញ្ចុះតម្លៃ %</span><span class="en">Discount %</span></th>
-                            <th class="ck-num"><span class="km">ថ្លៃទំនិញ</span><span class="en">Amount</span></th>
+                            <th class="ck-no"><span class="km">ល.រ</span><span class="en" t-out="tr('No.')">No.</span></th>
+                            <th><span class="km">បរិយាយមុខទំនិញ</span><span class="en" t-out="tr('Description')">Description</span></th>
+                            <th class="ck-num"><span class="km">បរិមាណ</span><span class="en" t-out="tr('Quantity')">Quantity</span></th>
+                            <th class="ck-num"><span class="km">ថ្លៃឯកតា</span><span class="en" t-out="tr('Unit price')">Unit price</span></th>
+                            <th t-if="avec_remise" class="ck-num"><span class="km">បញ្ចុះតម្លៃ %</span><span class="en" t-out="tr('Discount %')">Discount %</span></th>
+                            <th class="ck-num"><span class="km">ថ្លៃទំនិញ</span><span class="en" t-out="tr('Amount')">Amount</span></th>
                         </tr>
                     </thead>
                     <tbody>
@@ -75,7 +76,7 @@
                                 <t t-set="numero" t-value="produits.ids.index(l.id) + 1"/>
                                 <td class="ck-no"><span class="ck-val-km" t-out="km.chiffres(numero)"/><span class="ck-val-en" t-out="numero"/></td>
                                 <td t-out="l.name"/>
-                                <td class="ck-num"><span class="ck-val-km" t-out="km.champ(l, 'product_uom_qty')"/><span class="ck-val-en"><span t-field="l.product_uom_qty"/> <span t-field="l.product_uom_id"/></span></td>
+                                <td class="ck-num"><span class="ck-val-km" t-out="km.champ(l, 'product_uom_qty')"/><span class="ck-val-en"><span t-field="l.product_uom_qty"/> <span t-out="tr.nom(l.product_uom_id)"/></span></td>
                                 <td class="ck-num"><span class="ck-val-km" t-out="km.champ(l, 'price_unit')"/><span class="ck-val-en" t-field="l.price_unit"/></td>
                                 <td t-if="avec_remise" class="ck-num"><t t-if="l.discount"><span class="ck-val-km" t-out="km.champ(l, 'discount')"/><span class="ck-val-en" t-field="l.discount"/></t></td>
                                 <td class="ck-num"><span class="ck-val-km" t-out="km.champ(l, 'price_subtotal')"/><span class="ck-val-en" t-field="l.price_subtotal"/></td>
@@ -98,8 +99,8 @@
 
                 <table class="ck-signatures">
                     <tr>
-                        <td><span class="km">ហត្ថលេខា ឈ្មោះ និងកាលបរិច្ឆេទ អ្នកទិញ (យល់ព្រម)</span><span class="en">Customer's signature, name and date (accepted)</span></td>
-                        <td><span class="km">ហត្ថលេខា និងឈ្មោះអ្នកលក់</span><span class="en">Seller's signature and name</span></td>
+                        <td><span class="km">ហត្ថលេខា ឈ្មោះ និងកាលបរិច្ឆេទ អ្នកទិញ (យល់ព្រម)</span><span class="en" t-out="tr('Customer\'s signature, name and date (accepted)')">Customer's signature, name and date (accepted)</span></td>
+                        <td><span class="km">ហត្ថលេខា និងឈ្មោះអ្នកលក់</span><span class="en" t-out="tr('Seller\'s signature and name')">Seller's signature and name</span></td>
                     </tr>
                 </table>
             </div>

@@ -13,18 +13,18 @@ Les noms de pays ne sont pas listés : ils viennent du référentiel Unicode CLD
 Ordre conseillé : parties 1 et 2 d'abord (ce que chaque client voit sur ses documents
 et sur l'accueil), puis la partie 3.
 
-**0 / 732 textes relus.**
+**0 / 733 textes relus.**
 
 ## 1. Documents imprimés et pages Chantrea
 
 Libellés des devis, factures, rapports d'intervention, tickets de caisse et pages du parc matériel ; mois et format des dates écrites en khmer. À corriger dans le gabarit XML du module indiqué (les mois : `chantrea_base/outils_km.py` ; « Free » du ticket de caisse : `chantrea_caisse/static/src/js/caisse.js`).
 
-0 / 97 textes relus.
+0 / 98 textes relus.
 
 | Statut | Khmer | Anglais | Module(s) |
 |---|---|---|---|
 | ⏳ à relire | បង្កាន់ដៃ | Receipt | chantrea_caisse |
-| ⏳ à relire | អ្នកលក់ | Served by | chantrea_caisse |
+| ⏳ à relire | អ្នកលក់ | Served by: | chantrea_caisse |
 | ⏳ à relire | បញ្ចុះតម្លៃ | Discount | chantrea_caisse |
 | ⏳ à relire | សរុប | Sub-total | chantrea_caisse, chantrea_kh_facture |
 | ⏳ à relire | អាករ | (valeur variable : chantreaGroupeTaxe(tax_group)) | chantrea_caisse |
@@ -34,10 +34,10 @@ Libellés des devis, factures, rapports d'intervention, tickets de caisse et pag
 | ⏳ à relire | ប្រាក់អាប់ | Change | chantrea_caisse |
 | ⏳ à relire | បញ្ចុះតម្លៃ | Discounts | chantrea_caisse |
 | ⏳ à relire | ត្រូវការវិក្កយបត្រ? | Need an invoice? | chantrea_caisse |
-| ⏳ à relire | លេខកូដ | Code | chantrea_caisse |
-| ⏳ à relire | ថ្ងៃដឹកជញ្ជូន | Expected delivery | chantrea_caisse |
-| ⏳ à relire | លេខអត្តសញ្ញាណកម្ម អតប | VATTIN | chantrea_caisse, chantrea_kh_facture |
-| ⏳ à relire | ទូរស័ព្ទលេខ | Tel. | chantrea_caisse |
+| ⏳ à relire | លេខកូដ | Code: | chantrea_caisse |
+| ⏳ à relire | ថ្ងៃដឹកជញ្ជូន | Expected delivery: | chantrea_caisse |
+| ⏳ à relire | លេខអត្តសញ្ញាណកម្ម អតប | VATTIN: | chantrea_caisse |
+| ⏳ à relire | ទូរស័ព្ទលេខ | Tel.: | chantrea_caisse |
 | ⏳ à relire | សរុបរួមជាប្រាក់រៀល | Total in riels | chantrea_caisse |
 | ⏳ à relire | អត្រាប្តូរប្រាក់ | Exchange rate | chantrea_caisse, chantrea_kh_facture |
 | ⏳ à relire | ប្រាក់ទទួល | Received | chantrea_caisse |
@@ -72,11 +72,12 @@ Libellés des devis, factures, rapports d'intervention, tickets de caisse et pag
 | ⏳ à relire | ស្កេនដើម្បីទូទាត់ជាមួយ KHQR | Scan to pay with KHQR | chantrea_kh_facture |
 | ⏳ à relire | ហត្ថលេខា និងឈ្មោះអ្នកទិញ | Customer's signature and name | chantrea_kh_facture |
 | ⏳ à relire | ចំណាំ៖ ច្បាប់ដើមសម្រាប់អ្នកទិញ ច្បាប់ចម្លងសម្រាប់អ្នកលក់ | Note: original for the customer, copy for the seller | chantrea_kh_facture |
+| ⏳ à relire | លេខអត្តសញ្ញាណកម្ម អតប | VATTIN | chantrea_kh_facture |
 | ⏳ à relire | ទំព័រ | Page | chantrea_kh_facture |
 | ⏳ à relire | ឈ្មោះក្រុមហ៊ុន ឬ អតិថិជន | Company or customer name | chantrea_kh_facture |
 | ⏳ à relire | អាសយដ្ឋាន | Address | chantrea_kh_facture |
 | ⏳ à relire | ទូរស័ព្ទលេខ | Telephone No. | chantrea_kh_facture |
-| ⏳ à relire | អាករ | (valeur variable : groupe['group_name']) | chantrea_kh_facture |
+| ⏳ à relire | អាករ | (valeur variable : tr.nom(doc.env['account.tax.group'].browse(groupe['id'])) or groupe['group_name']) | chantrea_kh_facture |
 | ⏳ à relire | សរុបរួម | Grand total | chantrea_kh_facture |
 | ⏳ à relire | សរុបមិនរួមអាករ ជាប្រាក់រៀល | Sub-total in riels | chantrea_kh_facture |
 | ⏳ à relire | អាករ ជាប្រាក់រៀល | Tax in riels | chantrea_kh_facture |

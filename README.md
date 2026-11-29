@@ -93,7 +93,8 @@ Les tests tournent dans une base séparée, jamais dans la base de travail.
 
 ## Factures cambodgiennes et taux USD/KHR
 
-- Devis et factures sont imprimés en khmer, l'anglais juste en dessous, avec le total en USD
+- Devis et factures sont imprimés en khmer, la langue du client juste en dessous (voir
+  « Seconde langue des documents » plus bas), avec le total en USD
   **et** en KHR. Les dates et les montants sont aussi écrits en chiffres khmers, au-dessus des
   chiffres habituels (« ថ្ងៃទី២៦ ខែវិច្ឆិកា ឆ្នាំ២០២៦ », « $ ៤៩៥.០០ », mêmes séparateurs que la ligne
   anglaise) ; de même pour les heures du rapport d'intervention. Les tableaux de lignes gardent
@@ -182,7 +183,7 @@ Les tests tournent dans une base séparée, jamais dans la base de travail.
 - Le technicien fait **signer le client sur place** (bouton « Signer », tablette ou téléphone) ;
   une intervention ne peut pas être terminée sans signature. La signature de documents à
   distance (`sign_oca`) est désactivée.
-- Rapport d'intervention PDF bilingue khmer/anglais : demande, travaux réalisés, équipements,
+- Rapport d'intervention PDF bilingue, khmer + langue du client : demande, travaux réalisés, équipements,
   signature et heure (fuseau du site, Phnom Penh par défaut). Jamais les instructions internes.
 - Le client suit ses interventions dans son espace (`/my/fsm_orders`) et télécharge le rapport.
 - Les textes d'une intervention refusent aussi adresses IP, mots de passe et identifiants.
@@ -200,8 +201,9 @@ Module `chantrea_caisse` (Point de vente d'Odoo). La caisse vend en dollars et a
   deux monnaies (touches +1 $… +100 000 ៛). Monnaie à rendre : les dollars entiers en billets,
   les centimes en riels arrondis aux 100 ៛ (les pièces de dollar ne circulent pas) ; ou tout en
   riels, ou tout en dollars.
-- Ticket : total en riels, taux, espèces reçues ($ + ៛), monnaie rendue ; ces lignes sont en khmer
-  et en anglais quelle que soit la langue de la caissière.
+- Ticket : total en riels, taux, espèces reçues ($ + ៛), monnaie rendue ; ses libellés sont en
+  khmer + langue du client de la vente (khmer + anglais sans client), quelle que soit la langue
+  de la caissière.
 - Comptabilité : un seul tiroir, compté en dollars par Odoo. Les riels reçus et rendus sont
   enregistrés sur chaque vente. À la clôture : riels reçus − rendus, dollars attendus, et deux
   cases « $ » et « ៛ » qui remplissent le comptage (compter exactement les billets attendus ne
@@ -225,6 +227,30 @@ Module `chantrea_caisse` (Point de vente d'Odoo). La caisse vend en dollars et a
   articles et deux modes KHQR avec un identifiant Bakong **fictif** (aucun paiement réel possible).
 
 ## Langues et traductions
+
+### Seconde langue des documents
+
+Devis, factures, avoirs, rapports d'intervention et tickets de caisse impriment chaque libellé
+en khmer, puis dans la langue du client (champ « Langue » de sa fiche) :
+
+| Langue du client | Documents |
+|---|---|
+| Français | khmer + français |
+| Russe | khmer + russe |
+| Chinois simplifié | khmer + chinois |
+| Anglais, khmer, non renseignée ; vente sans client à la caisse | khmer + anglais |
+
+- Traductions des libellés : `chantrea_base/libelles_documents.py` (dictionnaire `LIBELLES`,
+  clé = texte anglais du gabarit). Les gabarits écrivent `tr('Sub-total')` (rapports,
+  `km.libelles(client)`) ou `chantreaTr('Sub-total')` (ticket, `pos.config.chantrea_libelles`).
+  Un libellé ajouté sans traduction reste en anglais ; le test
+  `chantrea_base/tests/test_libelles_documents.py` le signale.
+- Les données suivent la même langue quand Odoo a la traduction : unités, taxes, produits et
+  modes de paiement du ticket. Les désignations saisies sur les lignes restent telles quelles.
+- Les montants et les dates de la seconde ligne gardent le format anglais (1,234.50 ;
+  26/11/2026), comme la ligne khmère qui les recopie chiffre pour chiffre. Le pays de
+  l'adresse reste en anglais.
+- Traductions françaises, russes et chinoises des libellés faites avec l'IA, pas encore relues.
 
 L'interface interne est en français. L'espace client existe en khmer, en anglais et en
 français : chaque client le voit dans la langue de sa fiche (champ « Langue » du contact).

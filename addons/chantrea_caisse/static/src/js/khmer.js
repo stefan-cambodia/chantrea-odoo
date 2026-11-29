@@ -73,3 +73,16 @@ export function ligneKhmere(quantite, montant, devise) {
         montant: chiffresKhmers(montantAnglais(montant, devise)),
     };
 }
+
+// Seconde langue du ticket (voir chantrea_base/libelles_documents.py).
+/** Seconde langue du ticket : « fr », « ru », « zh » selon le client de la vente, sinon « en ». */
+export function langueTicket(order) {
+    const partenaire = order?.getPartner ? order.getPartner() : order?.partner_id;
+    const prefixe = (partenaire?.lang || "").slice(0, 2);
+    return ["fr", "ru", "zh"].includes(prefixe) ? prefixe : "en";
+}
+
+/** Libellé anglais d'un gabarit → sa traduction dans la langue du ticket (sinon l'anglais). */
+export function traduireTicket(libelles, langue, texte) {
+    return (langue !== "en" && libelles?.[texte]?.[langue]) || texte;
+}

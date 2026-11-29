@@ -206,3 +206,42 @@ class TestFactureKh(TransactionCase):
             self.assertTrue(attendu in html, f"absent du PDF : {attendu}")
         for attendu in ('<span class="ck-val-km">១.០០</span>', '<span class="ck-val-km">$\xa0៤៥០.០០</span>'):
             self.assertIn(attendu, html)
+
+    # --- Seconde langue : celle du client ----------------------------------------
+    def test_impression_dans_la_langue_du_client(self):
+        """Khmer + langue du client (français, russe, chinois) ; anglais pour un client
+        anglais, khmer ou sans langue. Les montants gardent le format anglais."""
+        attendus = {
+            "fr_FR": ("FACTURE DE TVA", "Sous-total en riels", "Prix unitaire", "Taux de change"),
+            "ru_RU": ("СЧЁТ-ФАКТУРА С НДС", "Промежуточный итог в риелях", "Цена за единицу", "Курс"),
+            "zh_CN": ("增值税发票", "瑞尔小计", "单价", "汇率"),
+            "en_US": ("TAX INVOICE", "Sub-total in riels", "Unit price", "Exchange rate"),
+            "km_KH": ("TAX INVOICE", "Sub-total in riels", "Unit price", "Exchange rate"),
+            False: ("TAX INVOICE", "Sub-total in riels", "Unit price", "Exchange rate"),
+        }
+        for langue, textes in attendus.items():
+            if langue:
+                self.env["res.lang"]._activate_lang(langue)
+            client = self.env["res.partner"].create({
+                "name": f"Client {langue} (test)", "vat": "TEST-0002", "lang": langue})
+            f = self.facture(client)
+            f.action_post()
+            html = self.rendu("account.account_invoices", f.ids)
+            for attendu in textes + ("វិក្កយបត្រអាករ", "2,011,185", "20/11/2026"):
+                self.assertIn(attendu, html, f"{langue} : absent du PDF : {attendu}")
+            if textes[0] != "TAX INVOICE":
+                self.assertNotIn("TAX INVOICE", html, f"{langue} : l'anglais ne doit plus apparaître")
+
+    def test_devis_dans_la_langue_du_client(self):
+        self.env["res.lang"]._activate_lang("fr_FR")
+        client = self.env["res.partner"].create({"name": "Client fr (test)", "lang": "fr_FR"})
+        devis = self.env["sale.order"].create({
+            "partner_id": client.id,
+            "date_order": "2026-11-21 05:00:00",
+            "order_line": [(0, 0, {"name": "Wi-Fi", "product_uom_qty": 1, "price_unit": 450.0,
+                                   "tax_ids": [(6, 0, self.taxe.ids)]})],
+        })
+        html = self.rendu("sale.action_report_saleorder", devis.ids)
+        for attendu in ("សម្រង់តម្លៃ", "DEVIS", "Devis n°", "Valable jusqu", "Taux provisoire"):
+            self.assertIn(attendu, html)
+        self.assertNotIn("QUOTATION", html)

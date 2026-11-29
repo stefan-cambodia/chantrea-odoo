@@ -1,4 +1,4 @@
-// Devis et factures cambodgiens : khmer au-dessus, anglais en dessous.
+// Devis et factures cambodgiens : khmer au-dessus, langue du client en dessous (anglais par défaut).
 // Couleurs de la charte Chantrea Systems (site chantrea, mode « chrome »).
 $ck-vert: #1f6b3c;
 $ck-or: #d9a441;
@@ -9,7 +9,7 @@ $ck-filet: #d6cdb9;
 
 // wkhtmltopdf ne gère pas flexbox : mise en page en tableaux uniquement.
 .o_chantrea_kh {
-    font-family: "Noto Sans Khmer", "Noto Sans", sans-serif;
+    font-family: "Noto Sans Khmer", "Noto Sans", "Noto Sans CJK SC", sans-serif;
     font-size: 9.5pt;
     line-height: 1.45;
     color: $ck-encre;
