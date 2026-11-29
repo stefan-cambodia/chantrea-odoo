@@ -11,4 +11,18 @@
             <attribute name="t-att-lang">(request.env.lang or 'en_US').replace('_', '-')</attribute>
         </xpath>
     </template>
+
+    <!-- Sélecteur de langue sur la page de connexion. La mise en page de connexion d'Odoo
+         masque le pied de page de l'espace client, et avec lui son sélecteur de langue :
+         on reprend le même sélecteur sous le cadre de connexion (toutes les langues actives). -->
+    <template id="login_layout_langues" name="Chantrea: login language selector"
+              inherit_id="web.login_layout">
+        <xpath expr="//div[hasclass('card-body')]" position="inside">
+            <div class="text-center mt-3 o_chantrea_langues" t-if="frontend_languages">
+                <t t-call="portal.language_selector">
+                    <t t-set="_div_classes" t-value="'dropup'"/>
+                </t>
+            </div>
+        </xpath>
+    </template>
 </odoo>

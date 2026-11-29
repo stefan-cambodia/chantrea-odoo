@@ -1,7 +1,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Chantrea Systems – traductions russes manquantes des textes Odoo/OCA visibles par les clients\n"
+"Project-Id-Version: Chantrea Systems – traductions russes manquantes ou corrigées des textes Odoo/OCA visibles par les clients\n"
 "Language: ru\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -936,3 +936,9 @@ msgstr "Выезд специалиста"
 #: model:ir.model,name:fieldservice.model_fsm_equipment
 msgid "Field Service Equipment"
 msgstr "Оборудование"
+
+# Corrige la traduction d'Odoo (« © 2019 Odoo » au lieu de « Powered by »).
+#. module: web
+#: model_terms:ir.ui.view,arch_db:web.login_layout
+msgid "Powered by <span>Odoo</span>"
+msgstr "Работает на <span>Odoo</span>"

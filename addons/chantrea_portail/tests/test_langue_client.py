@@ -61,6 +61,24 @@ class TestLangueClient(HttpCase):
         self.assertRegex(francais, r'<html[^>]*\blang="fr-FR"')
         self.assertIn("Se connecter", francais)
 
+    def test_selecteur_de_langue_sur_la_page_de_connexion(self):
+        """Odoo masque le pied de page (et son sélecteur) sur la page de connexion."""
+        adresses = ("/km/web/login", "/en/web/login", "/fr/web/login", "/ru/web/login", "/zh_CN/web/login")
+        for adresse in adresses:
+            page = self.url_open(adresse).text
+            self.assertIn("js_language_selector", page, adresse)
+            for autre in adresses:
+                self.assertIn(f'href="{autre}"', page, f"{adresse} : lien vers {autre}")
+
+    def test_page_de_connexion_en_chinois_et_en_russe(self):
+        """Deux traductions d'Odoo corrigées (i18n_clients) : clé d'accès et pied de page."""
+        chinois = self.url_open("/zh_CN/web/login").text
+        self.assertIn("使用通行密钥", chinois)
+        self.assertNotIn("使用密码", chinois)
+        russe = self.url_open("/ru/web/login").text
+        self.assertIn("Работает на <span>Odoo</span>", russe)
+        self.assertNotIn("2019", russe)
+
     def test_mot_de_passe_errone_reste_dans_la_langue_du_client(self):
         page = self.url_open("/km/web/login").text
         self.assertEqual(self.opener.cookies.get("frontend_lang"), "km_KH")

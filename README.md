@@ -140,7 +140,8 @@ Les tests tournent dans une base séparée, jamais dans la base de travail.
   Un client voit les tickets, devis et factures de **sa** société, jamais ceux d'un autre client
   (tests `chantrea_portail/tests/`). La page de connexion est en khmer à la première visite, quelle que soit la langue du
   navigateur (`LANGUE_PREMIERE_VISITE` dans `chantrea_portail/models/ir_http.py`) ; elle existe
-  en anglais et en français (`/en/web/login`, `/fr/web/login`, sélecteur de langue en bas de page)
+  en anglais, français, russe et chinois (`/en/web/login`, `/fr/web/login`, `/ru/web/login`,
+  `/zh_CN/web/login`, sélecteur de langue sous le cadre de connexion : `views/mise_en_page.xml`)
   et un visiteur déjà venu la retrouve dans sa langue. Après connexion, tout est dans la langue
   du compte du client (ou de l'utilisateur interne).
 - En local, `scripts/donnees_demo.sh` crée deux accès clients de démonstration

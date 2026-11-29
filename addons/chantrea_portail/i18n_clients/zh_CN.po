@@ -1,7 +1,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Chantrea Systems – traductions chinoises (simplifiées) manquantes des textes Odoo/OCA visibles par les clients\n"
+"Project-Id-Version: Chantrea Systems – traductions chinoises (simplifiées) manquantes ou corrigées des textes Odoo/OCA visibles par les clients\n"
 "Language: zh_CN\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -882,3 +882,9 @@ msgstr "上门服务单"
 #: model:ir.model,name:fieldservice.model_fsm_equipment
 msgid "Field Service Equipment"
 msgstr "设备"
+
+# Corrige la traduction d'Odoo (« 使用密码 » = utiliser le mot de passe).
+#. module: auth_passkey
+#: model_terms:ir.ui.view,arch_db:auth_passkey.auth_passkey_login_oauth
+msgid "Use a Passkey"
+msgstr "使用通行密钥"
