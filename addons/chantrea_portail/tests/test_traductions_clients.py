@@ -22,6 +22,8 @@ VARIABLE = re.compile(r"%\([^)]+\)[sdf]|%[sdf]|\{\{.*?\}\}", re.S)
 BALISE = re.compile(r"<[^>]+>")
 INFOBULLE = re.compile(r'\b(title|aria-label|alt|placeholder|data-tooltip|label|value_label)="[^"]*"')
 KHMER = re.compile(r"[ក-៿]")
+CHINOIS = re.compile(r"[\u4e00-\u9fff]")
+CYRILLIQUE = re.compile(r"[а-яА-ЯёЁ]")
 
 
 @tagged("post_install", "-at_install", "chantrea")
@@ -34,11 +36,13 @@ class TestFichiersDeTraduction(TransactionCase):
     def test_fichiers_presents(self):
         self.assertEqual([f.name for f in fichiers_clients("km_KH")], ["km.po", "km_pays.po"])
         self.assertEqual([f.name for f in fichiers_clients("fr_FR")], ["fr.po"])
+        self.assertEqual([f.name for f in fichiers_clients("zh_CN")], ["zh_CN.po"])
+        self.assertEqual([f.name for f in fichiers_clients("ru_RU")], ["ru.po"])
         self.assertEqual(fichiers_clients("en_US"), [])
 
     def test_variables_et_balises_conservees(self):
         nombre = 0
-        for langue in ("km_KH", "fr_FR"):
+        for langue in ("km_KH", "fr_FR", "zh_CN", "ru_RU"):
             for fichier in fichiers_clients(langue):
                 for entree in polib.pofile(str(fichier)):
                     nombre += 1
@@ -56,6 +60,10 @@ class TestFichiersDeTraduction(TransactionCase):
                             etree.fromstring(f"<racine>{entree.msgstr}</racine>".replace("&nbsp;", " "))
                     if langue == "km_KH" and not any("mail.template" in r for r, _l in entree.occurrences):
                         self.assertTrue(KHMER.search(entree.msgstr), f"{ou} : pas de khmer dans la traduction")
+                    if langue == "zh_CN":
+                        self.assertTrue(CHINOIS.search(entree.msgstr), f"{ou} : pas de chinois dans la traduction")
+                    if langue == "ru_RU":
+                        self.assertTrue(CYRILLIQUE.search(entree.msgstr), f"{ou} : pas de russe dans la traduction")
         self.assertGreater(nombre, 800)
 
     def test_textes_de_la_base_importes(self):
@@ -73,6 +81,21 @@ class TestFichiersDeTraduction(TransactionCase):
         self.assertEqual(en_francais.ref("fieldservice.fsm_stage_completed").name, "Terminé")
         self.assertIn("Vos contrats", en_francais.ref("contract.portal_my_home_contract").arch_db)
         self.assertIn("Adresses", en_francais.ref("portal.portal_my_home").arch_db, "traduction d'Odoo conservée")
+
+    def test_chinois_et_russe(self):
+        """Textes absents d'Odoo et de l'OCA (i18n_clients) et textes des modules Chantrea."""
+        chinois, russe = self.env(context={"lang": "zh_CN"}), self.env(context={"lang": "ru_RU"})
+        self.assertEqual(chinois.ref("helpdesk_mgmt.helpdesk_ticket_stage_new").name, "新建")
+        self.assertEqual(russe.ref("helpdesk_mgmt.helpdesk_ticket_stage_new").name, "Новый")
+        self.assertIn("您的合同", chinois.ref("contract.portal_my_home_contract").arch_db)
+        self.assertIn("Ваши договоры", russe.ref("contract.portal_my_home_contract").arch_db)
+        self.assertEqual(chinois.ref("chantrea_portail.categorie_reseau").name, "网络、互联网与 Wi-Fi")
+        self.assertEqual(russe.ref("chantrea_portail.categorie_reseau").name, "Сеть, интернет и Wi-Fi")
+        self.assertIn("我们已收到您的服务请求", chinois.ref("chantrea_portail.modele_accuse_reception_ticket").body_html)
+        self.assertIn("Мы получили вашу заявку", russe.ref("chantrea_portail.modele_accuse_reception_ticket").body_html)
+        self.assertIn("您的设备", chinois.ref("chantrea_parc.portal_my_home_parc").arch_db)
+        # Traductions d'Odoo conservées (le pays vient du module base).
+        self.assertEqual(russe.ref("base.kh").name, "Камбоджа")
 
     def test_plan_comptable_traduit_apres_son_chargement(self):
         """Le plan comptable se charge après l'installation des modules : son groupe de
@@ -124,6 +147,8 @@ class TestFichiersDeTraduction(TransactionCase):
         self.assertEqual(python("mail", "km_KH").get("View %s"), "មើល %s", "bouton des courriels envoyés aux clients")
         self.assertEqual(python("contract", "fr_FR").get("All"), "Tous")
         self.assertNotIn("Newest", python("helpdesk_mgmt", "en_US"))
+        self.assertEqual(python("helpdesk_mgmt", "zh_CN").get("Newest"), "最新")
+        self.assertEqual(python("fieldservice_portal", "ru_RU").get("Search in All"), "Искать везде")
 
         def javascript(module, langue):
             return {m["id"]: m["string"] for m in code_translations.get_web_translations(module, langue)["messages"]}
@@ -158,6 +183,17 @@ class TestPagesEnKhmer(HttpCase):
             self.assertIn(texte, page, "tris et recherche de la liste (textes du code Python) en khmer")
         for texte in ("Newest", "Search in All", "Sort By"):
             self.assertNotIn(texte, page)
+
+    def test_liste_des_tickets_en_chinois_et_en_russe(self):
+        self.authenticate("vanna-traductions", MOT_DE_PASSE)
+        for adresse, textes in (("/zh_CN/my/tickets", ("最新", "全部搜索", "服务请求")),
+                                ("/ru/my/tickets", ("Сначала новые", "Искать везде", "Заявки"))):
+            page = self.url_open(adresse).text
+            self.assertIn("Souris (traductions)", page)
+            for texte in textes:
+                self.assertIn(texte, page, adresse)
+            for texte in ("Newest", "Search in All", "Last Stage Update"):
+                self.assertNotIn(texte, page, adresse)
 
     def test_traductions_javascript_demandees_dans_la_langue_de_la_page(self):
         """Odoo 19 sans « website » : sans l'attribut lang, aucune traduction JavaScript n'est chargée."""

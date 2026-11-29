@@ -1,0 +1,244 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* chantrea_portail
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20261112\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-22 03:05+0000\n"
+"PO-Revision-Date: 2026-11-22 03:05+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: chantrea_portail
+#: model:mail.template,body_html:chantrea_portail.modele_accuse_reception_ticket
+msgid ""
+"<div style=\"font-family: 'Noto Sans Khmer', 'Noto Sans', Arial, sans-serif; font-size: 14px; color: #0f1412; line-height: 1.6;\">\n"
+"    <p>Hello <t t-out=\"object.partner_id.name or object.partner_name or ''\">Dara</t>,</p>\n"
+"    <p>We have received your request <strong t-out=\"object.name or ''\">Printer out of order</strong> under number <strong t-out=\"object.number or ''\">HT00001</strong>.</p>\n"
+"    <p>A technician will get back to you as soon as possible. You can follow this request and reply to it in your customer area.</p>\n"
+"    <p style=\"margin: 20px 0;\">\n"
+"        <a t-att-href=\"object.get_base_url() + object.get_portal_url()\" style=\"background-color: #1f6b3c; color: #ffffff; padding: 10px 18px; border-radius: 6px; text-decoration: none;\">View my request</a>\n"
+"    </p>\n"
+"    <p>Chantrea Systems</p>\n"
+"</div>\n"
+"        "
+msgstr ""
+"<div style=\"font-family: 'Noto Sans Khmer', 'Noto Sans', Arial, sans-serif; font-size: 14px; color: #0f1412; line-height: 1.6;\">\n"
+"    <p>Здравствуйте, <t t-out=\"object.partner_id.name or object.partner_name or ''\">Dara</t>!</p>\n"
+"    <p>Мы получили вашу заявку <strong t-out=\"object.name or ''\">Принтер не работает</strong> под номером <strong t-out=\"object.number or ''\">HT00001</strong>.</p>\n"
+"    <p>Специалист свяжется с вами как можно скорее. Вы можете следить за заявкой и отвечать на неё в личном кабинете.</p>\n"
+"    <p style=\"margin: 20px 0;\">\n"
+"        <a t-att-href=\"object.get_base_url() + object.get_portal_url()\" style=\"background-color: #1f6b3c; color: #ffffff; padding: 10px 18px; border-radius: 6px; text-decoration: none;\">Посмотреть мою заявку</a>\n"
+"    </p>\n"
+"    <p>Chantrea Systems</p>\n"
+"</div>\n"
+"        "
+
+#. module: chantrea_portail
+#: model:helpdesk.ticket.category,name:chantrea_portail.categorie_sauvegarde
+msgid "Backup and data"
+msgstr "Резервное копирование и данные"
+
+#. module: chantrea_portail
+#: model:helpdesk.ticket.team,name:chantrea_portail.equipe_assistance
+msgid "Chantrea Systems support"
+msgstr "Поддержка Chantrea Systems"
+
+#. module: chantrea_portail
+#: model:mail.template,name:chantrea_portail.modele_accuse_reception_ticket
+msgid "Chantrea: ticket received"
+msgstr ""
+
+#. module: chantrea_portail
+#: model:ir.model,name:chantrea_portail.model_contract_contract
+msgid "Contract"
+msgstr ""
+
+#. module: chantrea_portail
+#: model:ir.model.fields,field_description:chantrea_portail.field_account_move__display_name model:ir.model.fields,field_description:chantrea_portail.field_contract_contract__display_name model:ir.model.fields,field_description:chantrea_portail.field_helpdesk_ticket__display_name
+msgid "Display Name"
+msgstr "Отображаемое имя"
+
+#. module: chantrea_portail
+#: model:helpdesk.ticket.category,name:chantrea_portail.categorie_messagerie
+msgid "Email and user accounts"
+msgstr "Электронная почта и учётные записи"
+
+#. module: chantrea_portail
+#: model:helpdesk.ticket.category,name:chantrea_portail.categorie_materiel
+msgid "Hardware and devices"
+msgstr "Оборудование и устройства"
+
+#. module: chantrea_portail
+#: model:ir.model,name:chantrea_portail.model_helpdesk_ticket
+msgid "Helpdesk Ticket"
+msgstr ""
+
+#. module: chantrea_portail
+#: model:ir.model.fields,field_description:chantrea_portail.field_account_move__id model:ir.model.fields,field_description:chantrea_portail.field_contract_contract__id model:ir.model.fields,field_description:chantrea_portail.field_helpdesk_ticket__id
+msgid "ID"
+msgstr ""
+
+#. module: chantrea_portail
+#. odoo-python
+#: code:addons/chantrea_portail/models/contract_contract.py:0
+msgid "Invoice created by contract %(contract)s. Check it, then confirm it."
+msgstr ""
+
+#. module: chantrea_portail
+#: model:ir.model,name:chantrea_portail.model_account_move
+msgid "Journal Entry"
+msgstr "Бухгалтерская проводка"
+
+#. module: chantrea_portail
+#: model:product.template,name:chantrea_portail.produit_maintenance_mensuelle_product_template
+msgid "Monthly IT maintenance plan"
+msgstr "Ежемесячное IT-обслуживание"
+
+#. module: chantrea_portail
+#: model:helpdesk.ticket.category,name:chantrea_portail.categorie_reseau
+msgid "Network, Internet and Wi-Fi"
+msgstr "Сеть, интернет и Wi-Fi"
+
+#. module: chantrea_portail
+#: model:helpdesk.ticket.category,name:chantrea_portail.categorie_autre
+msgid "Other request"
+msgstr "Другой запрос"
+
+#. module: chantrea_portail
+#: model:helpdesk.ticket.category,name:chantrea_portail.categorie_securite
+msgid "Security and viruses"
+msgstr "Безопасность и вирусы"
+
+#. module: chantrea_portail
+#: model:helpdesk.ticket.category,name:chantrea_portail.categorie_logiciel
+msgid "Software and applications"
+msgstr "Программы и приложения"
+
+#. module: chantrea_portail
+#: model:project.project,name:chantrea_portail.projet_assistance
+msgid "Support"
+msgstr ""
+
+#. module: chantrea_portail
+#: model:project.project,label_tasks:chantrea_portail.projet_assistance
+msgid "Tasks"
+msgstr ""
+
+#. module: chantrea_portail
+#: model:project.project,label_tickets:chantrea_portail.projet_assistance
+msgid "Tickets"
+msgstr ""
+
+#. module: chantrea_portail
+#: model:mail.activity.type,name:chantrea_portail.activite_valider_facture
+msgid "Validate invoice"
+msgstr ""
+
+#. module: chantrea_portail
+#. odoo-python
+#: code:addons/chantrea_portail/models/contract_contract.py:0
+msgid "Validate the monthly invoice"
+msgstr ""
+
+#. module: chantrea_portail
+#: model:mail.template,subject:chantrea_portail.modele_accuse_reception_ticket
+msgid "Your request {{ object.number }} has been received"
+msgstr "Ваша заявка {{ object.number }} получена"
+
+#. module: chantrea_portail
+#: model_terms:ir.ui.view,arch_db:chantrea_portail.portal_my_home_chantrea
+msgid "<i class=\"fa fa-plus\"/> Ask for help"
+msgstr "<i class=\"fa fa-plus\"/> Обратиться за помощью"
+
+#. module: chantrea_portail
+#: model_terms:ir.ui.view,arch_db:chantrea_portail.portal_my_home_chantrea
+msgid "Accept and sign online"
+msgstr "Принять и подписать онлайн"
+
+#. module: chantrea_portail
+#: model_terms:ir.ui.view,arch_db:chantrea_portail.portal_my_home_chantrea
+msgid "Active contracts"
+msgstr "Действующие договоры"
+
+#. module: chantrea_portail
+#: model_terms:ir.ui.view,arch_db:chantrea_portail.portal_my_home_chantrea
+msgid "All interventions, with their signed reports:"
+msgstr "Все выезды с подписанными отчётами:"
+
+#. module: chantrea_portail
+#: model_terms:ir.ui.view,arch_db:chantrea_portail.portal_my_home_chantrea
+msgid "Amount due:"
+msgstr "К оплате:"
+
+#. module: chantrea_portail
+#: model_terms:ir.ui.view,arch_db:chantrea_portail.portal_my_home_chantrea
+msgid "Equipment"
+msgstr "Оборудование"
+
+#. module: chantrea_portail
+#: model_terms:ir.ui.view,arch_db:chantrea_portail.portal_my_home_chantrea
+msgid "Follow and answer your support tickets"
+msgstr "Следите за заявками и отвечайте на них"
+
+#. module: chantrea_portail
+#: model_terms:ir.ui.view,arch_db:chantrea_portail.portal_my_home_chantrea
+msgid "Hello"
+msgstr "Здравствуйте,"
+
+#. module: chantrea_portail
+#: model_terms:ir.ui.view,arch_db:chantrea_portail.portal_my_home_chantrea
+msgid "Interventions in progress"
+msgstr "Текущие выезды"
+
+#. module: chantrea_portail
+#: model_terms:ir.ui.view,arch_db:chantrea_portail.portal_my_home_chantrea
+msgid "Invoices to pay"
+msgstr "Счета к оплате"
+
+#. module: chantrea_portail
+#: model_terms:ir.ui.view,arch_db:chantrea_portail.portal_my_home_chantrea
+msgid "Maintenance and services"
+msgstr "Обслуживание и услуги"
+
+#. module: chantrea_portail
+#: model_terms:ir.ui.view,arch_db:chantrea_portail.portal_my_home_chantrea
+msgid "Nothing to pay"
+msgstr "Нечего оплачивать"
+
+#. module: chantrea_portail
+#: model_terms:ir.ui.view,arch_db:chantrea_portail.portal_my_home_chantrea
+msgid "Open requests"
+msgstr "Открытые заявки"
+
+#. module: chantrea_portail
+#: model_terms:ir.ui.view,arch_db:chantrea_portail.portal_my_home_chantrea
+msgid "Quotations to review"
+msgstr "Предложения на рассмотрении"
+
+#. module: chantrea_portail
+#: model_terms:ir.ui.view,arch_db:chantrea_portail.portal_my_home_chantrea
+msgid "Servers, network, workstations, licences"
+msgstr "Серверы, сеть, рабочие станции, лицензии"
+
+#. module: chantrea_portail
+#: model_terms:ir.ui.view,arch_db:chantrea_portail.portal_my_home_chantrea
+msgid "Warranties ending within 60 days:"
+msgstr "Гарантии, истекающие в течение 60 дней:"
+
+#. module: chantrea_portail
+#: model_terms:ir.ui.view,arch_db:chantrea_portail.portal_my_home_chantrea
+msgid "Your IT at a glance: requests, interventions, equipment and invoices."
+msgstr "Ваша IT-инфраструктура вкратце: заявки, выезды, оборудование и счета."
+
+#. module: chantrea_portail
+#: model_terms:ir.ui.view,arch_db:chantrea_portail.portal_my_home_chantrea
+msgid "Your account"
+msgstr "Ваша учётная запись"

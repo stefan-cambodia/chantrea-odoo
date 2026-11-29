@@ -1,0 +1,884 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Chantrea Systems – traductions chinoises (simplifiées) manquantes des textes Odoo/OCA visibles par les clients\n"
+"Language: zh_CN\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. module: contract
+#: model_terms:ir.ui.view,arch_db:contract.portal_contract_page
+msgid "<strong>Reference</strong>"
+msgstr "<strong>编号</strong>"
+
+#. module: fieldservice, helpdesk_mgmt
+#: model:fsm.stage,name:fieldservice.fsm_stage_cancelled model:helpdesk.ticket.stage,name:helpdesk_mgmt.helpdesk_ticket_stage_cancelled
+msgid "Cancelled"
+msgstr "已取消"
+
+#. module: helpdesk_mgmt
+#. odoo-python
+#: code:addons/helpdesk_mgmt/controllers/myaccount.py:0 model_terms:ir.ui.view,arch_db:helpdesk_mgmt.portal_create_ticket model_terms:ir.ui.view,arch_db:helpdesk_mgmt.portal_ticket_list
+msgid "Category"
+msgstr "类别"
+
+#. module: helpdesk_mgmt
+#: model_terms:ir.ui.view,arch_db:helpdesk_mgmt.portal_helpdesk_ticket_page
+msgid "Communication history"
+msgstr "沟通记录"
+
+#. module: account
+#: model:ir.model.fields,field_description:account.field_fsm_location__contract_ids model:ir.model.fields,field_description:account.field_fsm_person__contract_ids model:ir.model.fields,field_description:account.field_res_partner__contract_ids model:ir.model.fields,field_description:account.field_res_users__contract_ids
+msgid "Contracts"
+msgstr "合同"
+
+#. module: contract, helpdesk_mgmt_timesheet
+#. odoo-javascript
+#. odoo-python
+#: code:addons/contract/controllers/main.py:0 model_terms:ir.ui.view,arch_db:contract.portal_my_contracts model_terms:ir.ui.view,arch_db:contract.template_contract_modification model_terms:ir.ui.view,arch_db:helpdesk_mgmt_timesheet.portal_helpdesk_ticket_page
+msgid "Date"
+msgstr "日期"
+
+#. module: fieldservice_portal, helpdesk_mgmt, helpdesk_mgmt_timesheet
+#: model_terms:ir.ui.view,arch_db:fieldservice_portal.portal_fieldservice_order_page model_terms:ir.ui.view,arch_db:fieldservice_portal.portal_my_fsm_orders model_terms:ir.ui.view,arch_db:helpdesk_mgmt.portal_create_ticket model_terms:ir.ui.view,arch_db:helpdesk_mgmt.portal_helpdesk_ticket_page model_terms:ir.ui.view,arch_db:helpdesk_mgmt_timesheet.portal_helpdesk_ticket_page
+msgid "Description"
+msgstr "描述"
+
+#. module: fieldservice_portal
+#. odoo-javascript
+#. odoo-python
+#: code:addons/fieldservice_portal/controllers/fsm_order_portal.py:0 model_terms:ir.ui.view,arch_db:fieldservice_portal.portal_my_fsm_orders
+msgid "Name"
+msgstr "名称"
+
+#. module: fieldservice, helpdesk_mgmt
+#. odoo-python
+#. odoo-javascript
+#: model:fsm.stage,name:fieldservice.fsm_stage_new model:helpdesk.ticket.stage,name:helpdesk_mgmt.helpdesk_ticket_stage_new
+msgid "New"
+msgstr "新建"
+
+#. module: fieldservice_portal, helpdesk_mgmt
+#. odoo-python
+#: code:addons/fieldservice_portal/controllers/fsm_order_portal.py:0 code:addons/helpdesk_mgmt/controllers/myaccount.py:0
+msgid "None"
+msgstr "无"
+
+#. module: helpdesk_mgmt
+#: model_terms:ir.ui.view,arch_db:helpdesk_mgmt.portal_ticket_list
+msgid "Number"
+msgstr "编号"
+
+#. module: fieldservice_portal
+#. odoo-python
+#. odoo-javascript
+#: code:addons/fieldservice_portal/controllers/fsm_order_portal.py:0
+msgid "Open"
+msgstr "未完成"
+
+#. module: helpdesk_mgmt
+#: model:helpdesk.ticket.stage,name:helpdesk_mgmt.helpdesk_ticket_stage_rejected
+msgid "Rejected"
+msgstr "已拒绝"
+
+#. module: helpdesk_mgmt
+#: model_terms:ir.ui.view,arch_db:helpdesk_mgmt.portal_create_ticket
+msgid "Subject"
+msgstr "主题"
+
+#. module: fieldservice_portal
+#. odoo-python
+#: code:addons/fieldservice_portal/controllers/fsm_order_portal.py:0 model_terms:ir.ui.view,arch_db:fieldservice_portal.portal_my_fsm_orders
+msgid "Type"
+msgstr "类型"
+
+#. module: account
+#: model:account.tax.group,name:account.1_l10n_kh_tax_group_vat_10
+msgid "VAT 10%"
+msgstr "增值税 10%"
+
+#. module: auth_signup
+#: model:mail.template,subject:auth_signup.portal_set_password_email
+msgid "Your account at {{ object.company_id.name }}"
+msgstr "您在 {{ object.company_id.name }} 的账户"
+
+#. module: contract, fieldservice_portal, helpdesk_mgmt
+#. odoo-python
+#: code:addons/contract/controllers/main.py:0 code:addons/fieldservice_portal/controllers/fsm_order_portal.py:0 code:addons/helpdesk_mgmt/controllers/myaccount.py:0
+msgid "All"
+msgstr "全部"
+
+#. module: helpdesk_mgmt
+#: model_terms:ir.ui.view,arch_db:helpdesk_mgmt.portal_ticket_list
+msgid "By"
+msgstr "提交人"
+
+#. module: helpdesk_mgmt
+#: model_terms:ir.ui.view,arch_db:helpdesk_mgmt.portal_ticket_list
+msgid "Create Date"
+msgstr "创建日期"
+
+#. module: helpdesk_mgmt
+#: model:helpdesk.ticket.stage,name:helpdesk_mgmt.helpdesk_ticket_stage_done
+msgid "Done"
+msgstr "已完成"
+
+#. module: fieldservice_portal
+#: model_terms:ir.ui.view,arch_db:fieldservice_portal.portal_fieldservice_order_page
+msgid "History"
+msgstr "历史记录"
+
+#. module: helpdesk_mgmt_timesheet
+#: model_terms:ir.ui.view,arch_db:helpdesk_mgmt_timesheet.portal_helpdesk_ticket_page
+msgid "Timesheets"
+msgstr "工时记录"
+
+#. module: contract
+#: model:mail.template,body_html:contract.email_contract_template
+msgid ""
+"<div style=\"font-family: 'Lucida Grande', Ubuntu, Arial, Verdana, sans-serif; font-size: 12px; color: rgb(34, 34, 34); background-color: #FFF; \">\n"
+"                <p>Hello <t t-out=\"object.partner_id.name or '' \"/>,</p>\n"
+"                <p>A new contract has been created: </p>\n"
+"\n"
+"                <p style=\"border-left: 1px solid #8e0000; margin-left: 30px;\">\n"
+"                    &amp;nbsp;&amp;nbsp;<strong>REFERENCES</strong><br/>\n"
+"                    &amp;nbsp;&amp;nbsp;Contract: <strong t-out=\"object.name\"/><br/>\n"
+"                    <t t-if=\"object.date_start\">\n"
+"                        &amp;nbsp;&amp;nbsp;Contract Start Date: <t t-out=\"object.date_start or ''\"/><br/>\n"
+"                    </t>\n"
+"\n"
+"                    <t t-if=\"object.user_id\">\n"
+"                    <t t-if=\"object.user_id.email\">\n"
+"                            &amp;nbsp;&amp;nbsp;Your Contact: <a t-att-href=\"'mailto:%s?subject=Contract %s' % (object.user_id.email, object.name)\" t-out=\"object.user_id.name\"/>\n"
+"                        </t>\n"
+"                    <t t-else=\"\">\n"
+"                            &amp;nbsp;&amp;nbsp;Your Contact: <t t-out=\"object.user_id.name\"/>\n"
+"                        </t>\n"
+"                </t>\n"
+"                </p>\n"
+"\n"
+"                <br/>\n"
+"                <p>If you have any questions, do not hesitate to contact us.</p>\n"
+"                <p>Thank you for choosing <t t-out=\"object.company_id.name or 'us'\"/>!</p>\n"
+"                <br/>\n"
+"                <br/>\n"
+"                <div style=\"width: 375px; margin: 0px; padding: 0px; background-color: #8E0000; border-top-left-radius: 5px 5px; border-top-right-radius: 5px 5px; background-repeat: repeat no-repeat;\">\n"
+"                    <h3 style=\"margin: 0px; padding: 2px 14px; font-size: 12px; color: #DDD;\">\n"
+"                        <strong style=\"text-transform:uppercase;\" t-out=\"object.company_id.name\"/>\n"
+"                    </h3>\n"
+"                </div>\n"
+"                <div style=\"width: 347px; margin: 0px; padding: 5px 14px; line-height: 16px; background-color: #F2F2F2;\">\n"
+"                    <span style=\"color: #222; margin-bottom: 5px; display: block; \">\n"
+"                        <address t-field=\"object.company_id.sudo().partner_id\" t-options=\"{&quot;widget&quot;: &quot;contact&quot;, &quot;fields&quot;: [&quot;name&quot;, &quot;address&quot;], &quot;no_marker&quot;: True}\"/>\n"
+"                    </span>\n"
+"                    <t t-if=\"object.company_id.phone\">\n"
+"                        <div style=\"margin-top: 0px; margin-right: 0px; margin-bottom: 0px; margin-left: 0px; padding-top: 0px; padding-right: 0px; padding-bottom: 0px; padding-left: 0px; \">\n"
+"                            Phone: <t t-out=\"object.company_id.phone\"/>\n"
+"                        </div>\n"
+"                    </t>\n"
+"                    <t t-if=\"object.company_id.website\">\n"
+"                        <div>\n"
+"                            Web: <a t-att-href=\"object.company_id.website\" t-out=\"object.company_id.website\"/>\n"
+"                        </div>\n"
+"                    </t>\n"
+"                </div>\n"
+"                <br/>\n"
+"                <a t-att-href=\"'%s/my/contracts/%s?access_token=%s' % (object.get_base_url(), object.id, object.access_token)\" target=\"_blank\" style=\"background-color:#875A7B;padding: 8px 16px 8px 16px; text-decoration: none; color: #fff; border-radius: 5px; font-size:13px;\">View contract</a>\n"
+"            </div>\n"
+"        "
+msgstr ""
+"<div style=\"font-family: 'Lucida Grande', Ubuntu, Arial, Verdana, sans-serif; font-size: 12px; color: rgb(34, 34, 34); background-color: #FFF; \">\n"
+"                <p>您好，<t t-out=\"object.partner_id.name or '' \"/>：</p>\n"
+"                <p>已为您创建新合同：</p>\n"
+"\n"
+"                <p style=\"border-left: 1px solid #8e0000; margin-left: 30px;\">\n"
+"                    &amp;nbsp;&amp;nbsp;<strong>参考信息</strong><br/>\n"
+"                    &amp;nbsp;&amp;nbsp;合同：<strong t-out=\"object.name\"/><br/>\n"
+"                    <t t-if=\"object.date_start\">\n"
+"                        &amp;nbsp;&amp;nbsp;合同开始日期：<t t-out=\"object.date_start or ''\"/><br/>\n"
+"                    </t>\n"
+"\n"
+"                    <t t-if=\"object.user_id\">\n"
+"                    <t t-if=\"object.user_id.email\">\n"
+"                            &amp;nbsp;&amp;nbsp;您的联系人：<a t-att-href=\"'mailto:%s?subject=Contract %s' % (object.user_id.email, object.name)\" t-out=\"object.user_id.name\"/>\n"
+"                        </t>\n"
+"                    <t t-else=\"\">\n"
+"                            &amp;nbsp;&amp;nbsp;您的联系人：<t t-out=\"object.user_id.name\"/>\n"
+"                        </t>\n"
+"                </t>\n"
+"                </p>\n"
+"\n"
+"                <br/>\n"
+"                <p>如有任何问题，请随时与我们联系。</p>\n"
+"                <p>感谢您选择 <t t-out=\"object.company_id.name or 'us'\"/>！</p>\n"
+"                <br/>\n"
+"                <br/>\n"
+"                <div style=\"width: 375px; margin: 0px; padding: 0px; background-color: #8E0000; border-top-left-radius: 5px 5px; border-top-right-radius: 5px 5px; background-repeat: repeat no-repeat;\">\n"
+"                    <h3 style=\"margin: 0px; padding: 2px 14px; font-size: 12px; color: #DDD;\">\n"
+"                        <strong style=\"text-transform:uppercase;\" t-out=\"object.company_id.name\"/>\n"
+"                    </h3>\n"
+"                </div>\n"
+"                <div style=\"width: 347px; margin: 0px; padding: 5px 14px; line-height: 16px; background-color: #F2F2F2;\">\n"
+"                    <span style=\"color: #222; margin-bottom: 5px; display: block; \">\n"
+"                        <address t-field=\"object.company_id.sudo().partner_id\" t-options=\"{&quot;widget&quot;: &quot;contact&quot;, &quot;fields&quot;: [&quot;name&quot;, &quot;address&quot;], &quot;no_marker&quot;: True}\"/>\n"
+"                    </span>\n"
+"                    <t t-if=\"object.company_id.phone\">\n"
+"                        <div style=\"margin-top: 0px; margin-right: 0px; margin-bottom: 0px; margin-left: 0px; padding-top: 0px; padding-right: 0px; padding-bottom: 0px; padding-left: 0px; \">\n"
+"                            电话：<t t-out=\"object.company_id.phone\"/>\n"
+"                        </div>\n"
+"                    </t>\n"
+"                    <t t-if=\"object.company_id.website\">\n"
+"                        <div>\n"
+"                            网站：<a t-att-href=\"object.company_id.website\" t-out=\"object.company_id.website\"/>\n"
+"                        </div>\n"
+"                    </t>\n"
+"                </div>\n"
+"                <br/>\n"
+"                <a t-att-href=\"'%s/my/contracts/%s?access_token=%s' % (object.get_base_url(), object.id, object.access_token)\" target=\"_blank\" style=\"background-color:#875A7B;padding: 8px 16px 8px 16px; text-decoration: none; color: #fff; border-radius: 5px; font-size:13px;\">查看合同</a>\n"
+"            </div>\n"
+"        "
+
+#. module: contract
+#: model_terms:ir.ui.view,arch_db:contract.portal_contract_page
+msgid "<i class=\"fa fa-print me-1\"/>View Details"
+msgstr "<i class=\"fa fa-print me-1\"/>查看详情"
+
+#. module: contract
+#: model_terms:ir.ui.view,arch_db:contract.portal_contract_page
+msgid "<span>Contract </span>"
+msgstr "<span>合同 </span>"
+
+#. module: contract
+#: model_terms:ir.ui.view,arch_db:contract.portal_contract_page
+msgid "<strong>Customer:</strong>"
+msgstr "<strong>客户：</strong>"
+
+#. module: contract
+#: model_terms:ir.ui.view,arch_db:contract.portal_contract_page
+msgid "<strong>Date end</strong>"
+msgstr "<strong>结束日期</strong>"
+
+#. module: contract
+#: model_terms:ir.ui.view,arch_db:contract.portal_contract_page
+msgid "<strong>Date of Next Invoice</strong>"
+msgstr "<strong>下次开票日期</strong>"
+
+#. module: contract
+#: model_terms:ir.ui.view,arch_db:contract.portal_contract_page
+msgid "<strong>Responsible:</strong>"
+msgstr "<strong>负责人：</strong>"
+
+#. module: contract
+#: model_terms:ir.ui.view,arch_db:contract.portal_contract_page
+msgid "Communication"
+msgstr "沟通"
+
+#. module: contract
+#: model_terms:ir.ui.view,arch_db:contract.portal_my_contracts
+msgid "Contract #"
+msgstr "合同编号"
+
+#. module: contract
+#: model_terms:ir.ui.view,arch_db:contract.contract_line_search_view model_terms:ir.ui.view,arch_db:contract.portal_my_contracts
+msgid "Date end"
+msgstr "结束日期"
+
+#. module: contract
+#: model_terms:ir.ui.view,arch_db:contract.portal_contract_page
+msgid "Date of next invoice"
+msgstr "下次开票日期"
+
+#. module: contract
+#: model_terms:ir.ui.view,arch_db:contract.portal_my_home_contract
+msgid "Follow the services we invoice you for"
+msgstr "查看我们向您开票的服务"
+
+#. module: contract
+#: model_terms:ir.ui.view,arch_db:contract.portal_my_home_contract
+msgid "Follow the services you invoice us for"
+msgstr "查看您向我们开票的服务"
+
+#. module: contract
+#. odoo-python
+#: model_terms:ir.ui.view,arch_db:contract.portal_my_home_contract code:addons/contract/controllers/main.py:0
+msgid "Our Contracts"
+msgstr "我们的合同"
+
+#. module: contract
+#: model_terms:ir.ui.view,arch_db:contract.portal_contract_page
+msgid "Price unit"
+msgstr "单价"
+
+#. module: contract
+#: model_terms:ir.ui.view,arch_db:contract.portal_contract_page
+msgid "View Details"
+msgstr "查看详情"
+
+#. module: contract
+#. odoo-python
+#: model_terms:ir.ui.view,arch_db:contract.portal_my_home_contract code:addons/contract/controllers/main.py:0
+msgid "Your Contracts"
+msgstr "您的合同"
+
+#. module: contract
+#: model:mail.template,subject:contract.email_contract_template
+msgid "{{ object.company_id.name }} Contract (Ref {{ object.name or 'n/a' }})"
+msgstr "{{ object.company_id.name }} 合同（编号 {{ object.name or 'n/a' }}）"
+
+#. module: fieldservice
+#: model:fsm.stage,name:fieldservice.fsm_stage_completed
+msgid "Completed"
+msgstr "已完成"
+
+#. module: fieldservice, fieldservice_portal
+#: model_terms:ir.ui.view,arch_db:fieldservice.fsm_order_calendar_view model_terms:ir.ui.view,arch_db:fieldservice_portal.portal_my_home_fsm_order
+msgid "FSM Orders"
+msgstr "上门服务"
+
+#. module: fieldservice, fieldservice_portal
+#. odoo-python
+#: model:ir.model.fields,field_description:fieldservice.field_fsm_location_person__location_id model:ir.model.fields,field_description:fieldservice.field_fsm_order__location_id model:ir.model.fields.selection,name:fieldservice.selection__fsm_stage__stage_type__location model:ir.model.fields.selection,name:fieldservice.selection__fsm_wizard__fsm_record_type__location model:ir.model.fields.selection,name:fieldservice.selection__res_partner__type__fsm_location model_terms:ir.ui.view,arch_db:fieldservice.fsm_equipment_form_view model_terms:ir.ui.view,arch_db:fieldservice.fsm_location_form_view model_terms:ir.ui.view,arch_db:fieldservice.fsm_location_person_search_view model_terms:ir.ui.view,arch_db:fieldservice.fsm_location_search_view code:addons/fieldservice_portal/controllers/fsm_order_portal.py:0 model_terms:ir.ui.view,arch_db:fieldservice_portal.portal_my_fsm_orders
+msgid "Location"
+msgstr "地点"
+
+#. module: fieldservice, fieldservice_portal, helpdesk_mgmt
+#. odoo-python
+#: model:ir.model.fields,field_description:fieldservice.field_fsm_equipment__stage_id model:ir.model.fields,field_description:fieldservice.field_fsm_location__stage_id model:ir.model.fields,field_description:fieldservice.field_fsm_model_mixin__stage_id model:ir.model.fields,field_description:fieldservice.field_fsm_order__stage_id model:ir.model.fields,field_description:fieldservice.field_fsm_person__stage_id model_terms:ir.ui.view,arch_db:fieldservice.fsm_order_list_view model_terms:ir.ui.view,arch_db:fieldservice.fsm_stage_form_view code:addons/fieldservice_portal/controllers/fsm_order_portal.py:0 model_terms:ir.ui.view,arch_db:fieldservice_portal.portal_my_fsm_orders code:addons/helpdesk_mgmt/controllers/myaccount.py:0 model_terms:ir.ui.view,arch_db:helpdesk_mgmt.portal_ticket_list
+msgid "Stage"
+msgstr "阶段"
+
+#. module: fieldservice_portal
+#: model_terms:ir.ui.view,arch_db:fieldservice_portal.portal_fieldservice_order_page
+msgid ""
+"<br/>\n"
+"                                <strong>Arrival On Site:</strong>"
+msgstr ""
+"<br/>\n"
+"                                <strong>到达现场：</strong>"
+
+#. module: fieldservice_portal
+#: model_terms:ir.ui.view,arch_db:fieldservice_portal.portal_fieldservice_order_page
+msgid ""
+"<br/>\n"
+"                                <strong>City:</strong>"
+msgstr ""
+"<br/>\n"
+"                                <strong>城市：</strong>"
+
+#. module: fieldservice_portal
+#: model_terms:ir.ui.view,arch_db:fieldservice_portal.portal_fieldservice_order_page
+msgid ""
+"<br/>\n"
+"                                <strong>Country:</strong>"
+msgstr ""
+"<br/>\n"
+"                                <strong>国家：</strong>"
+
+#. module: fieldservice_portal
+#: model_terms:ir.ui.view,arch_db:fieldservice_portal.portal_fieldservice_order_page
+msgid ""
+"<br/>\n"
+"                                <strong>Work Type:</strong>"
+msgstr ""
+"<br/>\n"
+"                                <strong>工作类型：</strong>"
+
+#. module: fieldservice_portal
+#: model_terms:ir.ui.view,arch_db:fieldservice_portal.portal_fieldservice_order_page
+msgid "<strong>Location:</strong>"
+msgstr "<strong>地点：</strong>"
+
+#. module: fieldservice_portal
+#: model_terms:ir.ui.view,arch_db:fieldservice_portal.portal_fieldservice_order_page
+msgid "<strong>Stage:</strong>"
+msgstr "<strong>阶段：</strong>"
+
+#. module: fieldservice_portal
+#: model_terms:ir.ui.view,arch_db:fieldservice_portal.portal_fieldservice_order_page
+msgid "Not started yet"
+msgstr "尚未开始"
+
+#. module: fieldservice_portal
+#: model_terms:ir.ui.view,arch_db:fieldservice_portal.portal_my_fsm_orders
+msgid "There are no Work Orders in your account."
+msgstr "您的账户中没有上门服务记录。"
+
+#. module: fieldservice_portal
+#: model_terms:ir.ui.view,arch_db:fieldservice_portal.portal_my_home_fsm_order
+msgid "View your fieldservice orders"
+msgstr "查看您的上门服务"
+
+#. module: fieldservice_portal
+#: model_terms:ir.ui.view,arch_db:fieldservice_portal.portal_breadcrumbs model_terms:ir.ui.view,arch_db:fieldservice_portal.portal_my_fsm_orders
+msgid "Work Orders"
+msgstr "上门服务"
+
+#. module: helpdesk_mgmt
+#: model_terms:ir.ui.view,arch_db:helpdesk_mgmt.portal_ticket_new_button
+msgid "<i class=\"fa fa-plus\"/> New"
+msgstr "<i class=\"fa fa-plus\"/> 新建"
+
+#. module: helpdesk_mgmt
+#: model:mail.template,body_html:helpdesk_mgmt.changed_stage_template
+msgid ""
+"<p>Hello <t t-out=\"object.partner_name or object.partner_id.name\"/>,</p>\n"
+"                <p>\n"
+"                    The ticket <t t-out=\"object.display_name\"/>\n"
+"                    stage has changed to <t t-out=\"object.stage_id.name\"/>.\n"
+"                </p>\n"
+"            "
+msgstr ""
+"<p>您好，<t t-out=\"object.partner_name or object.partner_id.name\"/>：</p>\n"
+"                <p>\n"
+"                    服务请求 <t t-out=\"object.display_name\"/>\n"
+"                    的阶段已变更为 <t t-out=\"object.stage_id.name\"/>。\n"
+"                </p>\n"
+"            "
+
+#. module: helpdesk_mgmt
+#: model:mail.template,body_html:helpdesk_mgmt.closed_ticket_template
+msgid ""
+"<p>Hello <t t-out=\"object.partner_name or object.partner_id.name\"/>,</p>\n"
+"                <p>The ticket <t t-out=\"object.display_name\"/> has been closed.</p>\n"
+"            "
+msgstr ""
+"<p>您好，<t t-out=\"object.partner_name or object.partner_id.name\"/>：</p>\n"
+"                <p>服务请求 <t t-out=\"object.display_name\"/> 已关闭。</p>\n"
+"            "
+
+#. module: helpdesk_mgmt
+#: model_terms:ir.ui.view,arch_db:helpdesk_mgmt.portal_helpdesk_ticket_page
+msgid "<small class=\"text-end\">Stage:</small>"
+msgstr "<small class=\"text-end\">阶段：</small>"
+
+#. module: helpdesk_mgmt
+#: model_terms:ir.ui.view,arch_db:helpdesk_mgmt.portal_helpdesk_ticket_page
+msgid "<small class=\"text-muted\">Assignee</small>"
+msgstr "<small class=\"text-muted\">处理人</small>"
+
+#. module: helpdesk_mgmt
+#: model_terms:ir.ui.view,arch_db:helpdesk_mgmt.portal_helpdesk_ticket_page
+msgid "<small class=\"text-muted\">Customer</small>"
+msgstr "<small class=\"text-muted\">客户</small>"
+
+#. module: helpdesk_mgmt
+#: model_terms:ir.ui.view,arch_db:helpdesk_mgmt.portal_helpdesk_ticket_page
+msgid "<strong>Category:</strong>"
+msgstr "<strong>类别：</strong>"
+
+#. module: helpdesk_mgmt
+#: model_terms:ir.ui.view,arch_db:helpdesk_mgmt.portal_helpdesk_ticket_page
+msgid "<strong>Create Date:</strong>"
+msgstr "<strong>创建日期：</strong>"
+
+#. module: helpdesk_mgmt
+#: model_terms:ir.ui.view,arch_db:helpdesk_mgmt.portal_helpdesk_ticket_page
+msgid "<strong>Last Stage Update:</strong>"
+msgstr "<strong>阶段更新时间：</strong>"
+
+#. module: helpdesk_mgmt
+#: model_terms:ir.ui.view,arch_db:helpdesk_mgmt.portal_create_ticket
+msgid "Add Attachments"
+msgstr "添加附件"
+
+#. module: helpdesk_mgmt
+#: model:helpdesk.ticket.stage,name:helpdesk_mgmt.helpdesk_ticket_stage_awaiting
+msgid "Awaiting"
+msgstr "等待中"
+
+#. module: helpdesk_mgmt
+#: model_terms:ir.ui.view,arch_db:helpdesk_mgmt.portal_ticket_list
+msgid "Close Date"
+msgstr "关闭日期"
+
+#. module: helpdesk_mgmt
+#: model_terms:ir.ui.view,arch_db:helpdesk_mgmt.portal_ticket_list
+msgid "Current stage of the ticket"
+msgstr "服务请求的当前阶段"
+
+#. module: helpdesk_mgmt
+#: model_terms:ir.ui.view,arch_db:helpdesk_mgmt.portal_helpdesk_ticket_page
+msgid "Current stage of this ticket"
+msgstr "此服务请求的当前阶段"
+
+#. module: helpdesk_mgmt
+#: model_terms:ir.ui.view,arch_db:helpdesk_mgmt.portal_my_home
+msgid "Follow and comment your helpdesk tickets"
+msgstr "跟踪并回复您的服务请求"
+
+#. module: helpdesk_mgmt
+#: model:helpdesk.ticket.stage,name:helpdesk_mgmt.helpdesk_ticket_stage_in_progress
+msgid "In Progress"
+msgstr "处理中"
+
+#. module: helpdesk_mgmt
+#. odoo-python
+#: model:ir.model.fields,field_description:helpdesk_mgmt.field_helpdesk_ticket__last_stage_update model_terms:ir.ui.view,arch_db:helpdesk_mgmt.portal_ticket_list code:addons/helpdesk_mgmt/controllers/myaccount.py:0
+msgid "Last Stage Update"
+msgstr "阶段更新时间"
+
+#. module: helpdesk_mgmt
+#: model_terms:ir.ui.view,arch_db:helpdesk_mgmt.portal_create_ticket
+msgid "Send a new ticket"
+msgstr "提交新的服务请求"
+
+#. module: helpdesk_mgmt
+#: model_terms:ir.ui.view,arch_db:helpdesk_mgmt.portal_create_ticket
+msgid "Submit Ticket"
+msgstr "提交请求"
+
+#. module: helpdesk_mgmt
+#: model:mail.template,subject:helpdesk_mgmt.closed_ticket_template
+msgid "The ticket {{object.number}} has been closed."
+msgstr "服务请求 {{object.number}} 已关闭。"
+
+#. module: helpdesk_mgmt
+#: model:mail.template,subject:helpdesk_mgmt.changed_stage_template
+msgid "The ticket {{object.number}} stage has changed."
+msgstr "服务请求 {{object.number}} 的阶段已变更。"
+
+#. module: helpdesk_mgmt, fieldservice_portal
+#. odoo-python
+#: model:ir.model.fields,field_description:helpdesk_mgmt.field_helpdesk_ticket_duplicate_wizard__ticket_id model_terms:ir.ui.view,arch_db:helpdesk_mgmt.helpdesk_ticket_view_search code:addons/fieldservice_portal/controllers/fsm_order_portal.py:0
+msgid "Ticket"
+msgstr "服务请求"
+
+#. module: helpdesk_mgmt
+#: model:ir.actions.act_window,name:helpdesk_mgmt.helpdesk_ticket_action model:ir.model.fields,field_description:helpdesk_mgmt.field_fsm_location__helpdesk_ticket_count_string model:ir.model.fields,field_description:helpdesk_mgmt.field_fsm_person__helpdesk_ticket_count_string model:ir.model.fields,field_description:helpdesk_mgmt.field_helpdesk_ticket_team__ticket_ids model:ir.model.fields,field_description:helpdesk_mgmt.field_res_partner__helpdesk_ticket_count_string model:ir.model.fields,field_description:helpdesk_mgmt.field_res_users__helpdesk_ticket_count_string model:ir.ui.menu,name:helpdesk_mgmt.helpdesk_ticket_menu model:ir.ui.menu,name:helpdesk_mgmt.helpdesk_ticket_reporting_analysis model_terms:ir.ui.view,arch_db:helpdesk_mgmt.portal_layout model_terms:ir.ui.view,arch_db:helpdesk_mgmt.portal_my_home model_terms:ir.ui.view,arch_db:helpdesk_mgmt.portal_my_tickets model_terms:ir.ui.view,arch_db:helpdesk_mgmt.res_config_settings_view_form
+msgid "Tickets"
+msgstr "服务请求"
+
+#. module: helpdesk_mgmt
+#. odoo-python
+#: model:ir.model.fields,field_description:helpdesk_mgmt.field_helpdesk_ticket__name model_terms:ir.ui.view,arch_db:helpdesk_mgmt.portal_ticket_list code:addons/helpdesk_mgmt/controllers/myaccount.py:0
+msgid "Title"
+msgstr "标题"
+
+#. module: payment
+#: model:ir.model.fields,field_description:payment.field_payment_transaction__partner_zip
+msgid "Zip Code"
+msgstr "邮政编码"
+
+#. module: sale
+#: model:mail.template,body_html:sale.email_template_edi_sale
+msgid ""
+"<div style=\"margin: 0px; padding: 0px;\">\n"
+"    <p style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n"
+"        Hello,\n"
+"        <br/><br/>\n"
+"        <t t-if=\"object.state in ('draft', 'sent')\">\n"
+"            Your quotation <span style=\"font-weight: bold;\" t-out=\"object.name or ''\"/>\n"
+"            <t t-if=\"object.origin\">\n"
+"                (with reference: <t t-out=\"object.origin or ''\">S00052</t> )\n"
+"            </t>\n"
+"            amounting in <span style=\"font-weight: bold;\" t-out=\"format_amount(object.amount_total, object.currency_id) or ''\">$ 10.00</span> is ready for review.\n"
+"        </t>\n"
+"        <t t-else=\"\">\n"
+"            Your order <span style=\"font-weight: bold;\" t-out=\"object.name or ''\"/>\n"
+"            <t t-if=\"object.origin\">\n"
+"                (with reference: <t t-out=\"object.origin or ''\">S00052</t> )\n"
+"            </t>\n"
+"            amounting in <span style=\"font-weight: bold;\" t-out=\"format_amount(object.amount_total, object.currency_id) or ''\">$ 10.00</span> is ready for review.\n"
+"        </t>\n"
+"        <br/>\n"
+"        <t t-set=\"documents\" t-value=\"object._get_product_documents()\"/>\n"
+"        <t t-if=\"documents\">\n"
+"            <br/>\n"
+"            <t t-if=\"len(documents)&gt;1\">\n"
+"                Here are some additional documents that may interest you:\n"
+"            </t>\n"
+"            <t t-else=\"\">\n"
+"                Here is an additional document that may interest you:\n"
+"            </t>\n"
+"            <ul style=\"margin-bottom: 0;\">\n"
+"                <t t-foreach=\"documents\" t-as=\"document\">\n"
+"                    <li style=\"font-size: 13px;\">\n"
+"                        <a t-out=\"document.ir_attachment_id.name\" t-att-href=\"object.get_portal_url('/document/' + str(document.id))\" t-att-target=\"target\"/>\n"
+"                    </li>\n"
+"                </t>\n"
+"            </ul>\n"
+"        </t>\n"
+"        <br/>\n"
+"        Do not hesitate to contact us if you have any questions.\n"
+"        <t t-if=\"not is_html_empty(object.user_id.signature)\" data-o-mail-quote-container=\"1\">\n"
+"            <div data-o-mail-quote=\"1\">--<br data-o-mail-quote=\"1\"/><t t-out=\"object.user_id.signature or ''\" data-o-mail-quote=\"1\">Mitchell Admin</t></div>\n"
+"        </t>\n"
+"    </p>\n"
+"</div>\n"
+"            "
+msgstr ""
+"<div style=\"margin: 0px; padding: 0px;\">\n"
+"    <p style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n"
+"        您好，\n"
+"        <br/><br/>\n"
+"        <t t-if=\"object.state in ('draft', 'sent')\">\n"
+"            您的报价单 <span style=\"font-weight: bold;\" t-out=\"object.name or ''\"/>\n"
+"            <t t-if=\"object.origin\">\n"
+"                （参考编号：<t t-out=\"object.origin or ''\">S00052</t>）\n"
+"            </t>\n"
+"            ，金额为 <span style=\"font-weight: bold;\" t-out=\"format_amount(object.amount_total, object.currency_id) or ''\">$ 10.00</span>，可供审阅。\n"
+"        </t>\n"
+"        <t t-else=\"\">\n"
+"            您的订单 <span style=\"font-weight: bold;\" t-out=\"object.name or ''\"/>\n"
+"            <t t-if=\"object.origin\">\n"
+"                （参考编号：<t t-out=\"object.origin or ''\">S00052</t>）\n"
+"            </t>\n"
+"            ，金额为 <span style=\"font-weight: bold;\" t-out=\"format_amount(object.amount_total, object.currency_id) or ''\">$ 10.00</span>，可供审阅。\n"
+"        </t>\n"
+"        <br/>\n"
+"        <t t-set=\"documents\" t-value=\"object._get_product_documents()\"/>\n"
+"        <t t-if=\"documents\">\n"
+"            <br/>\n"
+"            <t t-if=\"len(documents)&gt;1\">\n"
+"                以下附加文件可能对您有用：\n"
+"            </t>\n"
+"            <t t-else=\"\">\n"
+"                以下附加文件可能对您有用：\n"
+"            </t>\n"
+"            <ul style=\"margin-bottom: 0;\">\n"
+"                <t t-foreach=\"documents\" t-as=\"document\">\n"
+"                    <li style=\"font-size: 13px;\">\n"
+"                        <a t-out=\"document.ir_attachment_id.name\" t-att-href=\"object.get_portal_url('/document/' + str(document.id))\" t-att-target=\"target\"/>\n"
+"                    </li>\n"
+"                </t>\n"
+"            </ul>\n"
+"        </t>\n"
+"        <br/>\n"
+"        如有任何问题，请随时与我们联系。\n"
+"        <t t-if=\"not is_html_empty(object.user_id.signature)\" data-o-mail-quote-container=\"1\">\n"
+"            <div data-o-mail-quote=\"1\">--<br data-o-mail-quote=\"1\"/><t t-out=\"object.user_id.signature or ''\" data-o-mail-quote=\"1\">Mitchell Admin</t></div>\n"
+"        </t>\n"
+"    </p>\n"
+"</div>\n"
+"            "
+
+#. module: sale
+#: model_terms:ir.ui.view,arch_db:sale.report_saleorder_document
+msgid ""
+"<strong>\n"
+"                        Invoicing and Shipping Address\n"
+"                    </strong>"
+msgstr ""
+"<strong>\n"
+"                        开票及收货地址\n"
+"                    </strong>"
+
+#. module: sign_oca
+#: model_terms:ir.ui.view,arch_db:sign_oca.report_signature_certificate_doc
+msgid "<span class=\"fw-bold\">Responsible:</span>"
+msgstr "<span class=\"fw-bold\">负责人：</span>"
+
+#. module: sign_oca
+#: model_terms:ir.ui.view,arch_db:sign_oca.portal_my_home model_terms:ir.ui.view,arch_db:sign_oca.sign_requests
+msgid "Signature Requests"
+msgstr "签署请求"
+
+#. module: sign_oca
+#: model_terms:ir.ui.view,arch_db:sign_oca.portal_my_home
+msgid "View, or sign documents"
+msgstr "查看或签署文件"
+
+#. module: contract
+#: model_terms:ir.ui.view,arch_db:contract.portal_contract_page
+msgid "<strong>Payment Terms</strong>"
+msgstr "<strong>付款条件</strong>"
+
+#. module: contract
+#: model:ir.model.fields.selection,name:contract.selection__contract_contract__recurring_rule_type__quarterly model:ir.model.fields.selection,name:contract.selection__contract_line__recurring_rule_type__quarterly
+msgid "Quarter(s)"
+msgstr "季度"
+
+#. module: contract
+#: model:ir.model.fields.selection,name:contract.selection__contract_contract__recurring_rule_type__semesterly model:ir.model.fields.selection,name:contract.selection__contract_line__recurring_rule_type__semesterly
+msgid "Semester(s)"
+msgstr "半年"
+
+#. module: contract
+#: model_terms:ir.ui.view,arch_db:contract.portal_my_contracts
+msgid "There are currently no contracts for your account."
+msgstr "您的账户目前没有合同。"
+
+#. module: fieldservice
+#: model:ir.model.fields.selection,name:fieldservice.selection__fsm_order__priority__2
+msgid "High"
+msgstr "高"
+
+#. module: fieldservice
+#: model:ir.model.fields.selection,name:fieldservice.selection__fsm_order__priority__1
+msgid "Low"
+msgstr "低"
+
+#. module: fieldservice
+#: model:ir.model.fields.selection,name:fieldservice.selection__fsm_order__priority__0
+msgid "Normal"
+msgstr "普通"
+
+#. module: fieldservice
+#: model:ir.model.fields.selection,name:fieldservice.selection__fsm_order__priority__3
+msgid "Urgent"
+msgstr "紧急"
+
+#. module: fieldservice_portal, helpdesk_mgmt
+#. odoo-python
+#: code:addons/fieldservice_portal/controllers/fsm_order_portal.py:0 code:addons/helpdesk_mgmt/controllers/myaccount.py:0
+msgid "Newest"
+msgstr "最新"
+
+#. module: fieldservice_portal, helpdesk_mgmt
+#. odoo-python
+#: code:addons/fieldservice_portal/controllers/fsm_order_portal.py:0 code:addons/helpdesk_mgmt/controllers/myaccount.py:0
+msgid "Search in All"
+msgstr "全部搜索"
+
+#. module: fieldservice_portal
+#. odoo-python
+#: code:addons/fieldservice_portal/controllers/fsm_order_portal.py:0
+msgid "Search in Description"
+msgstr "按描述搜索"
+
+#. module: fieldservice_portal
+#. odoo-python
+#: code:addons/fieldservice_portal/controllers/fsm_order_portal.py:0
+msgid "Search in Location Numbers"
+msgstr "按地点编号搜索"
+
+#. module: fieldservice_portal
+#. odoo-python
+#: code:addons/fieldservice_portal/controllers/fsm_order_portal.py:0
+msgid "Search in WO Number"
+msgstr "按服务单编号搜索"
+
+#. module: fieldservice_portal
+#: model_terms:ir.ui.view,arch_db:fieldservice_portal.portal_my_fsm_orders
+msgid "Work Orders for"
+msgstr "上门服务："
+
+#. module: helpdesk_mgmt
+#: model_terms:ir.ui.view,arch_db:helpdesk_mgmt.portal_ticket_list
+msgid "<em class=\"font-weight-normal text-muted\">Tickets in category:</em>"
+msgstr "<em class=\"font-weight-normal text-muted\">该类别的服务请求：</em>"
+
+#. module: helpdesk_mgmt
+#: model_terms:ir.ui.view,arch_db:helpdesk_mgmt.portal_ticket_list
+msgid "<em class=\"font-weight-normal text-muted\">Tickets in stage:</em>"
+msgstr "<em class=\"font-weight-normal text-muted\">该阶段的服务请求：</em>"
+
+#. module: helpdesk_mgmt
+#: model_terms:ir.ui.view,arch_db:helpdesk_mgmt.portal_helpdesk_ticket_page
+msgid "<strong>Closed Date:</strong>"
+msgstr "<strong>关闭日期：</strong>"
+
+#. module: helpdesk_mgmt
+#: model_terms:ir.ui.view,arch_db:helpdesk_mgmt.portal_helpdesk_ticket_page
+msgid "Attachments"
+msgstr "附件"
+
+#. module: helpdesk_mgmt
+#: model_terms:ir.ui.view,arch_db:helpdesk_mgmt.portal_my_tickets
+msgid "No tickets found."
+msgstr "未找到服务请求。"
+
+#. module: helpdesk_mgmt
+#. odoo-python
+#: code:addons/helpdesk_mgmt/controllers/myaccount.py:0
+msgid "Search in Number"
+msgstr "按编号搜索"
+
+#. module: helpdesk_mgmt
+#. odoo-python
+#: code:addons/helpdesk_mgmt/controllers/myaccount.py:0
+msgid "Search in Title"
+msgstr "按标题搜索"
+
+#. module: helpdesk_mgmt
+#: model_terms:ir.ui.view,arch_db:helpdesk_mgmt.portal_create_ticket
+msgid "Team"
+msgstr "团队"
+
+#. module: helpdesk_mgmt
+#. odoo-javascript
+#: code:addons/helpdesk_mgmt/static/src/js/new_ticket.esm.js:0
+msgid "The selected file (%sB) is over the maximum allowed file size (%sB)."
+msgstr "所选文件（%sB）超过了允许的最大文件大小（%sB）。"
+
+#. module: helpdesk_mgmt_timesheet
+#: model_terms:ir.ui.view,arch_db:helpdesk_mgmt_timesheet.portal_helpdesk_ticket_page
+msgid "Employee"
+msgstr "员工"
+
+#. module: helpdesk_mgmt_timesheet
+#: model_terms:ir.ui.view,arch_db:helpdesk_mgmt_timesheet.portal_ticket_list
+msgid "Spent Time"
+msgstr "已用时间"
+
+#. module: helpdesk_mgmt_timesheet
+#: model_terms:ir.ui.view,arch_db:helpdesk_mgmt_timesheet.portal_helpdesk_ticket_page
+msgid "Time Spent"
+msgstr "已用时间"
+
+#. module: portal
+#: model_terms:ir.ui.view,arch_db:portal.my_addresses
+msgid "Add an address"
+msgstr "添加地址"
+
+#. module: portal
+#. odoo-javascript
+#: code:addons/portal/static/src/interactions/portal_composer.js:0
+msgid "Could not save file %s"
+msgstr "无法保存文件 %s"
+
+#. module: portal
+#: model_terms:ir.ui.view,arch_db:portal.address_card
+msgid "Main Address"
+msgstr "主要地址"
+
+#. module: portal
+#: model_terms:ir.ui.view,arch_db:portal.address_card
+msgid "Remove this address"
+msgstr "删除此地址"
+
+#. module: sale
+#: model_terms:ir.ui.view,arch_db:sale.sale_order_portal_pay_modal
+msgid "<span id=\"o_sale_portal_use_amount_total\">By paying,</span>"
+msgstr "<span id=\"o_sale_portal_use_amount_total\">付款即表示，</span>"
+
+#. module: sale
+#: model_terms:ir.ui.view,arch_db:sale.sale_order_portal_template
+msgid "Amount paid:"
+msgstr "已付金额："
+
+#. module: sale
+#: model_terms:ir.ui.view,arch_db:sale.sale_order_portal_content
+msgid "Delivery Date:"
+msgstr "交货日期："
+
+#. module: sale
+#: model_terms:ir.ui.view,arch_db:sale.sale_order_portal_pay_modal
+msgid "you confirm acceptance on behalf of"
+msgstr "您代表以下单位确认接受："
+
+#. module: sale_stock
+#: model_terms:ir.ui.view,arch_db:sale_stock.portal_my_orders
+msgid "Shipping Status"
+msgstr "发货状态"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/public/caps_lock_warning.xml:0
+msgid "Caps Lock is on!"
+msgstr "大写锁定已开启！"
+
+#. module: helpdesk_mgmt
+#: model:ir.model,name:helpdesk_mgmt.model_helpdesk_ticket
+msgid "Helpdesk Ticket"
+msgstr "服务请求"
+
+#. module: fieldservice
+#: model:ir.model,name:fieldservice.model_fsm_order
+msgid "Field Service Order"
+msgstr "上门服务单"
+
+#. module: fieldservice
+#: model:ir.model,name:fieldservice.model_fsm_equipment
+msgid "Field Service Equipment"
+msgstr "设备"
