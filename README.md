@@ -127,7 +127,7 @@ Les tests tournent dans une base séparée, jamais dans la base de travail.
   « Nouveau ») ; la catégorie est obligatoire. Les tickets vont à l'équipe
   « Assistance Chantrea Systems », dont le temps passé est suivi dans le projet « Assistance ».
 - Accusé de réception envoyé au client à la création du ticket, dans sa langue (khmer,
-  anglais ou français), signé par la société.
+  anglais, français, russe ou chinois), signé par la société.
 - Tous les courriels d'Odoo partent de l'adresse `EMAIL_FROM` de `.env`, avec le nom de leur
   auteur ; les réponses reviennent à l'auteur. `scripts/essai_courriel.sh adresse` envoie deux
   courriels d'essai et contrôle cet expéditeur.
@@ -252,8 +252,9 @@ en khmer, puis dans la langue du client (champ « Langue » de sa fiche) :
   l'adresse reste en anglais.
 - Traductions françaises, russes et chinoises des libellés faites avec l'IA, pas encore relues.
 
-L'interface interne est en français. L'espace client existe en khmer, en anglais et en
-français : chaque client le voit dans la langue de sa fiche (champ « Langue » du contact).
+L'interface interne est en français. L'espace client existe en khmer, en anglais, en
+français, en russe et en chinois simplifié : chaque client le voit dans la langue de sa fiche
+(champ « Langue » du contact).
 
 | Où | Contenu |
 |---|---|
