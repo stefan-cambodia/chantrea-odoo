@@ -229,6 +229,22 @@ if manquants:  # impossible pendant une session ouverte : seulement à la premi�
 for nom, prix in (("Câble HDMI 2 m (DÉMO)", 3.25), ("Souris USB (DÉMO)", 7.5), ("Clé USB 32 Go (DÉMO)", 6.75)):
     produit(nom, prix, type_="consu").available_in_pos = True
 
+# Photos d'illustration (scripts/lib/images_demo/, monté sur /images_demo ; licences dans CREDITS.md).
+PHOTOS = {
+    "Maintenance informatique (DÉMO)": "maintenance.jpg",
+    "Installation point d'accès Wi-Fi (DÉMO)": "borne_wifi.jpg",
+    "Onduleur 1500 VA (DÉMO)": "onduleur.jpg",
+    "Câble HDMI 2 m (DÉMO)": "cable_hdmi.jpg",
+    "Souris USB (DÉMO)": "souris_usb.jpg",
+    "Clé USB 32 Go (DÉMO)": "cle_usb.jpg",
+}
+for nom, fichier in PHOTOS.items():
+    with open(os.path.join("/images_demo", fichier), "rb") as photo:
+        contenu = base64.b64encode(photo.read())
+    for modele in env["product.template"].with_context(lang="fr_FR").search([("name", "=", nom)]):
+        if modele.image_1920 != contenu:
+            modele.with_env(env).image_1920 = contenu
+
 # Le ticket de caisse écrit les données en anglais : noms français ET anglais.
 NOMS_CAISSE = {
     "pos.payment.method": [("Espèces", "Cash"), ("Carte", "Card"), ("Compte client", "Customer Account"),

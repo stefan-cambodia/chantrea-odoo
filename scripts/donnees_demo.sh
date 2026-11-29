@@ -13,6 +13,7 @@ fi
 mkdir -p demo-pdf && chmod 777 demo-pdf
 # Les deux scripts s'exécutent dans le même « odoo shell » : le second reprend les produits,
 # taxes et réglages du premier (clients par combinaison de langues, PDF dans demo-pdf/langues/).
+# Photos des produits : scripts/lib/images_demo/ (sources et licences dans CREDITS.md).
 cat scripts/lib/donnees_demo.py scripts/lib/donnees_demo_langues.py | \
-  docker compose run --rm -T -v "$PWD/demo-pdf:/sortie" odoo \
+  docker compose run --rm -T -v "$PWD/demo-pdf:/sortie" -v "$PWD/scripts/lib/images_demo:/images_demo:ro" odoo \
   odoo shell -d "${ODOO_DB_NAME:-chantrea}" --no-http --log-level=warn
