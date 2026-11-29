@@ -1,7 +1,8 @@
 # chantrea-odoo
 
 Application de gestion et espace client de **Chantrea Systems** (services informatiques, Kampot, Cambodge).
-Odoo 19.0 Community, auto-hébergé avec Docker. Interface interne en français ; espace client en khmer, anglais et français.
+Odoo 19.0 Community, auto-hébergé avec Docker. Interface interne en français ; espace client en khmer, anglais et français, et aussi en chinois simplifié et en russe
+(pages et textes d'Odoo traduits ; les textes propres à Chantrea restent en anglais dans ces deux langues).
 
 - Liste des modules, licences et versions épinglées : [docs/MODULES.md](docs/MODULES.md)
 - Installation sur un serveur, sauvegardes et restauration : [docs/DEPLOIEMENT.md](docs/DEPLOIEMENT.md)

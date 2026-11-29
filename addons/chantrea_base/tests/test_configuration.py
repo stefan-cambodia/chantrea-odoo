@@ -34,7 +34,7 @@ class TestConfiguration(TransactionCase):
 
     def test_langues_actives(self):
         actives = self.env["res.lang"].search([]).mapped("code")
-        for code in ("fr_FR", "en_US", "km_KH"):
+        for code in ("fr_FR", "en_US", "km_KH", "zh_CN", "ru_RU"):
             self.assertIn(code, actives)
 
     def test_dates_jour_mois_annee(self):

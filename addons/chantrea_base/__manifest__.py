@@ -1,7 +1,7 @@
 {
     "name": "Chantrea Systems – Base",
-    "summary": "Société, langues (fr/en/km), devises USD/KHR, portail, droits d'accès",
-    "version": "19.0.1.0.0",
+    "summary": "Société, langues (fr/en/km/zh/ru), devises USD/KHR, portail, droits d'accès",
+    "version": "19.0.1.0.1",
     "category": "Hidden",
     "author": "Chantrea Systems",
     "license": "LGPL-3",

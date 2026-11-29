@@ -5,7 +5,8 @@ from odoo.tools import file_open
 
 _logger = logging.getLogger(__name__)
 
-LANGUES = ("fr_FR", "en_US", "km_KH")
+# Chinois simplifié et russe : langues proposées aux clients, en plus du khmer, de l'anglais et du français.
+LANGUES = ("fr_FR", "en_US", "km_KH", "zh_CN", "ru_RU")
 
 
 def configurer_societe(env):
