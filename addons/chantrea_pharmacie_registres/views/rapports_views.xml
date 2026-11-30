@@ -42,6 +42,11 @@
         <field name="domain">[('chantrea_pharmacie_id', '!=', False)]</field>
         <field name="context">{'search_default_not_cancelled': 1, 'search_default_groupby_pharmacie': 1,
                                'search_default_order_month': 1, 'pivot_measures': ['price_total', 'margin', 'product_qty']}</field>
+        <field name="help" type="html">
+            <p>Sales of the tills of each pharmacy: by till, session, seller, month; revenue, margin, quantities.</p>
+            <p>Nothing here? Tick the pharmacies in the company switcher (top right): their sales are
+               recorded in each pharmacy's branch.</p>
+        </field>
     </record>
 
     <!-- Médicaments vendus : sur ordonnance, sur dérogation ou sans ordonnance, par classe thérapeutique
@@ -61,6 +66,8 @@
             <p>Quantities and sales of medicines, by therapeutic class, sold on prescription, on a
                pharmacist's exception or without prescription. Use the « Antibiotics » filter to follow
                antibiotics sold without prescription.</p>
+            <p>Nothing here? Tick the pharmacies in the company switcher (top right): their sales are
+               recorded in each pharmacy's branch.</p>
         </field>
     </record>
 
@@ -79,6 +86,8 @@
         <field name="help" type="html">
             <p>Sales by hour of the day and weekday, in the pharmacy's local time: plan staff and
                pharmacist presence.</p>
+            <p>Nothing here? Tick the pharmacies in the company switcher (top right): their sales are
+               recorded in each pharmacy's branch.</p>
         </field>
     </record>
 
