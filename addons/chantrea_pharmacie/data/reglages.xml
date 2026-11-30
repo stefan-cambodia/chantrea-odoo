@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        Réglages natifs indispensables à une pharmacie, activés comme le ferait l'écran
+        Paramètres (groupes impliqués par « Utilisateur interne ») : lots et dates de
+        péremption, emplacements (quarantaine), plusieurs entrepôts (une pharmacie = un
+        entrepôt), unités et conditionnements (boîte, blister, comprimé).
+    -->
+    <record id="base.group_user" model="res.groups">
+        <field name="implied_ids" eval="[
+            (4, ref('stock.group_production_lot')),
+            (4, ref('stock.group_stock_multi_locations')),
+            (4, ref('stock.group_stock_multi_warehouses')),
+            (4, ref('uom.group_uom')),
+        ]"/>
+    </record>
+</odoo>

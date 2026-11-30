@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        Trois profils cumulatifs. « Affecté à une pharmacie » = la branche de la pharmacie
+        est dans les sociétés autorisées de l'utilisateur (docs/pharmacy/DECISIONS.md, D7).
+    -->
+    <record id="privilege_pharmacie" model="res.groups.privilege">
+        <field name="name">Pharmacy</field>
+        <field name="sequence">5</field>
+        <field name="category_id" ref="base.module_category_sales"/>
+    </record>
+
+    <record id="groupe_assistant" model="res.groups">
+        <field name="name">Assistant / Cashier</field>
+        <field name="comment">Sells at the till. Prescription medicines only with the PIN of a pharmacist.</field>
+        <field name="sequence">10</field>
+        <field name="privilege_id" ref="privilege_pharmacie"/>
+        <field name="implied_ids" eval="[
+            (4, ref('base.group_user')),
+            (4, ref('point_of_sale.group_pos_user')),
+        ]"/>
+    </record>
+
+    <record id="groupe_pharmacien" model="res.groups">
+        <field name="name">Pharmacist</field>
+        <field name="comment">Everything an assistant can do, plus prescriptions, dispensing exceptions, lots, receptions and transfers of the pharmacies they are assigned to.</field>
+        <field name="sequence">20</field>
+        <field name="privilege_id" ref="privilege_pharmacie"/>
+        <field name="implied_ids" eval="[
+            (4, ref('groupe_assistant')),
+            (4, ref('stock.group_stock_user')),
+        ]"/>
+    </record>
+
+    <record id="groupe_manager" model="res.groups">
+        <field name="name">Pharmacies Manager</field>
+        <field name="comment">Everything a pharmacist can do, plus pharmacies, licences, medicines and settings, in every pharmacy they have access to.</field>
+        <field name="sequence">30</field>
+        <field name="privilege_id" ref="privilege_pharmacie"/>
+        <field name="implied_ids" eval="[
+            (4, ref('groupe_pharmacien')),
+            (4, ref('point_of_sale.group_pos_manager')),
+            (4, ref('stock.group_stock_manager')),
+            (4, ref('hr.group_hr_user')),
+        ]"/>
+        <field name="user_ids" eval="[(4, ref('base.user_admin'))]"/>
+    </record>
+</odoo>

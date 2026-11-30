@@ -14,3 +14,4 @@ point_of_sale
 chantrea_kh
 chantrea_kh_facture
 chantrea_caisse
+chantrea_pharmacie
