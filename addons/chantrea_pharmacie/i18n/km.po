@@ -192,7 +192,7 @@ msgstr "ថ្នាំប្រឆាំងប្រូតូហ្សូអ៊
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.pharmacie_view_form
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.pharmacie_view_search
 msgid "Archived"
-msgstr "ឯកសារ"
+msgstr "បានទុកក្នុងបណ្ណសារ"
 
 #. module: chantrea_pharmacie
 #: model:res.groups,name:chantrea_pharmacie.groupe_assistant
@@ -637,7 +637,7 @@ msgstr "ចេញនៅ"
 #: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_type_licence__write_uid
 #: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_voie__write_uid
 msgid "Last Updated by"
-msgstr "ផ្លាស់ប្តូរចុងក្រោយ"
+msgstr "កែប្រែចុងក្រោយដោយ"
 
 #. module: chantrea_pharmacie
 #: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__write_date
@@ -647,7 +647,7 @@ msgstr "ផ្លាស់ប្តូរចុងក្រោយ"
 #: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_type_licence__write_date
 #: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_voie__write_date
 msgid "Last Updated on"
-msgstr "ផ្លាស់ប្តូរចុងក្រោយ"
+msgstr "កែប្រែចុងក្រោយនៅ"
 
 #. module: chantrea_pharmacie
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.licence_view_form
@@ -1371,7 +1371,7 @@ msgstr "ស្តុករបស់ %s"
 #: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_product__chantrea_conservation
 #: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__chantrea_conservation
 msgid "Storage"
-msgstr "ឧបករណ៍ផ្ទុកទិន្នន័យ"
+msgstr "ការរក្សាទុក"
 
 #. module: chantrea_pharmacie
 #: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__street

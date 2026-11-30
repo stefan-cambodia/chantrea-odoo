@@ -2,6 +2,8 @@
     "name": "Chantrea – Pharmacies",
     "summary": "Pharmacies au Cambodge : une branche et un entrepôt par pharmacie, licences, "
                "médicaments, lots et péremption (FEFO), liaison avec les caisses, droits d'accès",
+    # Odoo lit le README comme du reStructuredText : description courte à la place.
+    "description": "Pharmacies au Cambodge. Documentation : README.md du module et docs/pharmacy/.",
     "version": "19.0.1.0.0",
     "category": "Sales/Point of Sale",
     "author": "Chantrea Systems",

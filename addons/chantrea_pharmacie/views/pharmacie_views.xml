@@ -146,7 +146,7 @@
                     <t t-name="card">
                         <div class="d-flex justify-content-between">
                             <field name="name" class="fw-bold fs-5"/>
-                            <field name="code" class="badge text-bg-secondary"/>
+                            <field name="code" class="badge text-bg-secondary flex-shrink-0 ms-2"/>
                         </div>
                         <field name="nom_km"/>
                         <div class="text-muted">

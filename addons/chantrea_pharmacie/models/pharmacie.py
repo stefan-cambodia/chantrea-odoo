@@ -99,11 +99,14 @@ class ChantreaPharmacie(models.Model):
 
     @api.depends("config_ids")
     def _compute_ventes(self):
+        """Chiffres de la pharmacie, que sa branche soit cochée ou non dans le sélecteur de
+        sociétés : quiconque voit la pharmacie y est affecté (règle d'accès, D24)."""
         for pharmacie in self:
-            pharmacie.nb_caisses = len(pharmacie.config_ids)
-            pharmacie.nb_sessions_ouvertes = self.env["pos.session"].search_count(
-                [("config_id", "in", pharmacie.config_ids.ids), ("state", "!=", "closed")])
-            commandes = self.env["pos.order"].search(pharmacie._domaine_ventes_du_jour())
+            caisses = pharmacie.sudo().config_ids
+            pharmacie.nb_caisses = len(caisses)
+            pharmacie.nb_sessions_ouvertes = self.env["pos.session"].sudo().search_count(
+                [("config_id", "in", caisses.ids), ("state", "!=", "closed")])
+            commandes = self.env["pos.order"].sudo().search(pharmacie.sudo()._domaine_ventes_du_jour())
             pharmacie.ventes_du_jour = sum(commandes.mapped("amount_total"))
 
     @api.depends("licence_ids.date_expiration", "licence_ids.date_emission")

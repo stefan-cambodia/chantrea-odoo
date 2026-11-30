@@ -1235,7 +1235,7 @@ msgstr "Température ambiante"
 #: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_product__chantrea_voie_id
 #: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__chantrea_voie_id
 msgid "Route"
-msgstr "Route"
+msgstr "Voie"
 
 #. module: chantrea_pharmacie
 #: model:ir.model,name:chantrea_pharmacie.model_chantrea_pharmacie_voie
@@ -1371,7 +1371,7 @@ msgstr "Stock de %s"
 #: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_product__chantrea_conservation
 #: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__chantrea_conservation
 msgid "Storage"
-msgstr "Stockage"
+msgstr "Conservation"
 
 #. module: chantrea_pharmacie
 #: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__street
