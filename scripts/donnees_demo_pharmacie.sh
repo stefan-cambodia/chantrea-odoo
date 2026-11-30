@@ -1,7 +1,10 @@
 #!/usr/bin/env bash
-# Charge les données de DÉMONSTRATION d'une base pharmacie (deux pharmacies, trois caisses,
-# trois utilisateurs, une vingtaine de médicaments et leurs lots) dans la base LOCALE.
-# Usage : CHANTREA_ENV=.env.pharmacie scripts/donnees_demo_pharmacie.sh
+# Charge les données de DÉMONSTRATION d'une base pharmacie dans la base LOCALE : deux pharmacies,
+# trois caisses, trois utilisateurs, une vingtaine de médicaments et leurs lots, puis plusieurs
+# semaines de ventes, d'achats et de sessions de caisse (pour les analyses).
+# Usage : CHANTREA_ENV=.env.pharmacie scripts/donnees_demo_pharmacie.sh            # tout
+#         CHANTREA_ENV=.env.pharmacie scripts/donnees_demo_pharmacie.sh --ventes   # historique seul
+#         DEMO_JOURS=60 … (nombre de jours d'historique, 42 par défaut)
 # Ne jamais lancer sur un serveur.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -16,5 +19,10 @@ if [ "$PROFIL" != pharmacie ]; then
   exit 1
 fi
 
-docker compose run --rm -T odoo odoo shell -d "${ODOO_DB_NAME}" --no-http --log-level=warn \
-  < scripts/lib/donnees_demo_pharmacie.py
+shell() { docker compose run --rm -T -e DEMO_JOURS odoo odoo shell -d "${ODOO_DB_NAME}" --no-http --log-level=warn; }
+export DEMO_JOURS="${DEMO_JOURS:-42}"
+if [ "${1:-}" != "--ventes" ]; then
+  shell < scripts/lib/donnees_demo_pharmacie.py
+fi
+echo "Historique des ventes (${DEMO_JOURS} jours, quelques minutes)…"
+shell < scripts/lib/donnees_demo_pharmacie_ventes.py

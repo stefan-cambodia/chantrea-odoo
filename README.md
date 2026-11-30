@@ -69,7 +69,8 @@ parc, OCA) ne sont jamais installés dans une base pharmacie.
 scripts/tests.sh --profil pharmacie            # tests dans une base « pharmacie_test » neuve
 cp .env.pharmacie.example .env.pharmacie       # base de démonstration à côté de celle de Chantrea
 CHANTREA_ENV=.env.pharmacie scripts/init_local.sh   # → https://localhost:8444, Mailpit http://localhost:8026
-CHANTREA_ENV=.env.pharmacie scripts/donnees_demo_pharmacie.sh   # 2 pharmacies, 3 caisses, 20 médicaments et leurs lots
+CHANTREA_ENV=.env.pharmacie scripts/donnees_demo_pharmacie.sh   # 2 pharmacies, 3 caisses, 20 médicaments, lots,
+#   puis 6 semaines de ventes, sessions, achats (~20 min) ; « --ventes » : l'historique seul ; DEMO_JOURS=60 : plus long
 ```
 
 Pharmacies, licences, médicaments, caisses et droits : [addons/chantrea_pharmacie/README.md](addons/chantrea_pharmacie/README.md) ;
