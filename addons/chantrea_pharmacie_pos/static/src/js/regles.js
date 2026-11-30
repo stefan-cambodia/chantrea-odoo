@@ -38,6 +38,36 @@ export function lotsDisponibles(lots, utilises, maintenant) {
         });
 }
 
+/**
+ * Répartition d'une ligne sur les lots quand son lot n'en a plus assez : le lot de la ligne d'abord
+ * (choisi à la caisse), puis les suivants dans l'ordre FEFO. Ce qui dépasse tout le stock reste sur le
+ * lot de la ligne (la vente n'est jamais bloquée, D10 ; écart corrigé par un inventaire).
+ * @param {number} quantite quantité de la ligne
+ * @param {string} lotLigne lot de la ligne
+ * @param {Array<{name: string, disponible: number}>} lots lots vendables, FEFO, avec ce qui reste
+ *        pour cette ligne (déduction faite des autres lignes et des autres commandes en cours)
+ * @returns {Array<{lot: string, quantite: number}>} le lot de la ligne en tête ; un seul élément si
+ *          rien n'est à répartir
+ */
+export function repartirSurLots(quantite, lotLigne, lots) {
+    const disponibles = new Map(lots.map((lot) => [lot.name, Math.max(lot.disponible || 0, 0)]));
+    const enTete = Math.min(quantite, disponibles.get(lotLigne) || 0);
+    const parts = [{ lot: lotLigne, quantite: enTete }];
+    let reste = quantite - enTete;
+    for (const lot of lots) {
+        if (reste <= 0) {
+            break;
+        }
+        const prise = Math.min(reste, disponibles.get(lot.name));
+        if (lot.name !== lotLigne && prise > 0) {
+            parts.push({ lot: lot.name, quantite: prise });
+            reste -= prise;
+        }
+    }
+    parts[0].quantite += reste;
+    return parts[0].quantite > 0 ? parts : parts.slice(1);
+}
+
 /** Contrôle du visa à l'ajout d'un médicament : null (rien), « avertissement » ou « blocage ». */
 export function controleVisa(etatVisa, reglage) {
     if (!etatVisa || etatVisa === "valide" || !reglage || reglage === "aucun") {

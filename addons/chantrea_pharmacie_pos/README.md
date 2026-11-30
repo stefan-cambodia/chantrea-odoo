@@ -11,6 +11,10 @@ synchronisation. Règles réglementaires : hypothèses réglables (`docs/pharmac
   question ; les lots périmés ou épuisés (y compris par les commandes en cours) sont écartés. Un lot
   changé à la main, saisi ou lu dans un code-barres GS1 DataMatrix est refusé s'il est périmé ou absent
   du stock de la pharmacie ; une boîte dont la date de péremption (AI 17) est passée est refusée au scan.
+- **Fin de lot** : au paiement, une ligne dont le lot n'a plus assez de stock est complétée par de
+  nouvelles lignes sur les lots suivants (le premier à périmer d'abord), même prix, posologie et
+  ordonnance ; le caissier en est prévenu. Au-delà de tout le stock connu, le surplus reste sur le lot
+  de la ligne (vente jamais bloquée, D10 ; écart corrigé par un inventaire).
 - **Visa du Ministère** absent ou expiré : rien, avertissement ou refus, selon le réglage.
 - **Conseil pharmacien** : rappel à l'ajout du médicament.
 - **Sur ordonnance** — réglage « Prescription-only medicines » (au Cambodge l'ordonnance n'est souvent
@@ -70,7 +74,7 @@ dollars + riels.
 
 ## Limites connues
 
-- Une ligne prend un seul lot : si la quantité dépasse ce qui reste du lot, la caisse ne bascule pas sur
-  le lot suivant (le stock du lot devient négatif ; à corriger par un inventaire).
+- Hors ligne, le stock des lots est celui de l'ouverture de la session, moins les commandes en cours :
+  les ventes déjà payées de la session n'en sont pas déduites avant leur synchronisation.
 - Une délivrance « même ordonnance » n'est pas revalidée par PIN.
 - Les noms des moyens de paiement et des caisses sont ceux de la langue de la personne qui les a créés.

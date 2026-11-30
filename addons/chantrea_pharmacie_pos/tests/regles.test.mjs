@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 
 // Module ES servi par Odoo : chargé par son texte (Node de l'image Odoo).
 const source = readFileSync(new URL("../static/src/js/regles.js", import.meta.url), "utf8");
-const { enMillis, estPerime, lotsDisponibles, controleVisa, exigenceOrdonnance, erreursDelivrance, allergiesConcernees } = await import(
+const { enMillis, estPerime, lotsDisponibles, repartirSurLots, controleVisa, exigenceOrdonnance, erreursDelivrance, allergiesConcernees } = await import(
     "data:text/javascript," + encodeURIComponent(source)
 );
 
@@ -73,4 +73,30 @@ test("allergies du patient : classe (ou classe parente) et nom générique", () 
     assert.deepEqual(allergiesConcernees({ classes: [40], dci: "paracetamol" }, allergies), []);
     assert.deepEqual(allergiesConcernees(false, allergies), []);
     assert.deepEqual(allergiesConcernees({ classes: [7], dci: "" }, false), [], "patient sans allergie connue");
+});
+
+test("fin de lot : la ligne passe sur les lots suivants (FEFO), jamais bloquée", () => {
+    const lots = [
+        { name: "A", disponible: 5 },
+        { name: "B", disponible: 10 },
+        { name: "C", disponible: 100 },
+    ];
+    assert.deepEqual(repartirSurLots(4, "A", lots), [{ lot: "A", quantite: 4 }], "assez dans le lot");
+    assert.deepEqual(repartirSurLots(12, "A", lots), [
+        { lot: "A", quantite: 5 },
+        { lot: "B", quantite: 7 },
+    ]);
+    assert.deepEqual(
+        repartirSurLots(20, "C", lots),
+        [{ lot: "C", quantite: 20 }],
+        "lot choisi à la main qui suffit : gardé, même s'il périme plus tard"
+    );
+    assert.deepEqual(repartirSurLots(8, "ÉPUISÉ", lots), [{ lot: "A", quantite: 5 }, { lot: "B", quantite: 3 }],
+        "lot de la ligne vidé entre-temps : il disparaît");
+    assert.deepEqual(repartirSurLots(130, "A", lots), [
+        { lot: "A", quantite: 20 },
+        { lot: "B", quantite: 10 },
+        { lot: "C", quantite: 100 },
+    ], "au-delà de tout le stock : le surplus reste sur le lot de la ligne");
+    assert.deepEqual(repartirSurLots(3, "X", []), [{ lot: "X", quantite: 3 }], "aucun stock connu");
 });

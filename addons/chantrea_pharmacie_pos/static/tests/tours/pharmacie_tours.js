@@ -176,3 +176,22 @@ registry.category("web_tour.tours").add("ChantreaPharmacieAllergie", {
             payerEnEspeces(),
         ].flat(),
 });
+
+registry.category("web_tour.tours").add("ChantreaPharmacieFinDeLot", {
+    steps: () =>
+        [
+            ouvrir(),
+            // 45 comprimés : le lot qui périme le premier n'en a que 30.
+            ProductScreen.clickDisplayedProduct("Paracetamol 500 mg (test)"),
+            ProductScreen.clickNumpad("4", "5"),
+            ProductScreen.selectedOrderlineHas("Paracetamol 500 mg (test)", "45"),
+            ProductScreen.clickPayButton(),
+            {
+                content: "espèces en dollars",
+                trigger: ".paymentmethods .button.paymentmethod:not(.chantrea-especes-riels) .payment-name:contains(Cash)",
+                run: "click",
+            },
+            PaymentScreen.clickValidate(),
+            ReceiptScreen.isShown(),
+        ].flat(),
+});

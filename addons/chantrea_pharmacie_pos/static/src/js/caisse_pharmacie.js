@@ -15,6 +15,7 @@ import {
     estPerime,
     exigenceOrdonnance,
     lotsDisponibles,
+    repartirSurLots,
 } from "@chantrea_pharmacie_pos/js/regles";
 
 const { DateTime } = luxon;
@@ -78,22 +79,71 @@ patch(PosStore.prototype, {
         return this.models["stock.lot"]?.find((lot) => lot.product_id?.id === product.id && lot.name === nom);
     },
 
-    /** Lots vendables d'un médicament, le premier à périmer en tête. En ligne : stock du serveur ;
-     *  hors ligne : instantané de l'ouverture. */
-    async chantreaLotsVendables(product) {
-        let lots;
+    /** Lots d'un médicament en stock dans la pharmacie. En ligne : stock du serveur ; hors ligne :
+     *  instantané de l'ouverture. */
+    async chantreaLotsEnStock(product) {
         try {
-            lots = await this.data.call("pos.order.line", "get_existing_lots", [
+            return await this.data.call("pos.order.line", "get_existing_lots", [
                 this.company.id,
                 this.config.id,
                 product.id,
             ]);
         } catch {
-            lots = (this.models["stock.lot"]?.getAll() || [])
+            return (this.models["stock.lot"]?.getAll() || [])
                 .filter((lot) => lot.product_id?.id === product.id)
                 .map((lot) => ({ name: lot.name, expiration_date: lot.expiration_date, product_qty: lot._chantrea_quantite }));
         }
-        return lotsDisponibles(lots, this.chantreaLotsUtilises(product), Date.now());
+    },
+
+    /** Lots vendables d'un médicament, le premier à périmer en tête. */
+    async chantreaLotsVendables(product) {
+        return lotsDisponibles(await this.chantreaLotsEnStock(product), this.chantreaLotsUtilises(product), Date.now());
+    },
+
+    /** Fin de lot : chaque ligne dont le lot n'a plus assez de stock est complétée par de nouvelles
+     *  lignes sur les lots suivants (FEFO), même prix, remise, posologie et ordonnance.
+     *  Renvoie le détail des lignes réparties, pour prévenir le caissier. */
+    async chantreaRepartirLots(order) {
+        const reparties = [];
+        const lignes = order.getOrderlines().filter(
+            (line) => line.qty > 0 && line.product_id?.product_tmpl_id?.chantrea_medicament && line.pack_lot_ids.length === 1
+        );
+        for (const line of lignes) {
+            const lotLigne = line.pack_lot_ids[0].lot_name;
+            const utilises = this.chantreaLotsUtilises(line.product_id);
+            utilises[lotLigne] = (utilises[lotLigne] || 0) - line.qty; // sans cette ligne
+            const lots = lotsDisponibles(await this.chantreaLotsEnStock(line.product_id), {}, Date.now()).map(
+                (lot) => ({ name: lot.name, disponible: (lot.product_qty || 0) - (utilises[lot.name] || 0) })
+            );
+            const parts = repartirSurLots(line.qty, lotLigne, lots);
+            if (parts.length === 1 && parts[0].lot === lotLigne) {
+                continue;
+            }
+            const [premiere, ...suivantes] = parts;
+            line.pack_lot_ids[0].lot_name = premiere.lot;
+            line.setQuantity(premiere.quantite, true);
+            for (const part of suivantes) {
+                const nouvelle = this.data.models["pos.order.line"].create({
+                    order_id: order,
+                    product_id: line.product_id,
+                    qty: part.quantite,
+                    price_unit: line.price_unit,
+                    price_type: line.price_type,
+                    price_extra: line.price_extra,
+                    discount: line.discount,
+                    tax_ids: line.tax_ids.map((tax) => ["link", tax]),
+                    attribute_value_ids: (line.attribute_value_ids || []).map((valeur) => ["link", valeur]),
+                    customer_note: line.customer_note,
+                    chantrea_delivrance_id: line.chantrea_delivrance_id,
+                    pack_lot_ids: [["create", { lot_name: part.lot }]],
+                });
+                nouvelle.setUnitPrice(line.price_unit);
+            }
+            reparties.push(
+                `${line.product_id.display_name} : ${parts.map((part) => `${part.quantite} × ${part.lot}`).join(", ")}`
+            );
+        }
+        return reparties;
     },
 
     /** Message d'erreur si ce lot ne peut pas être vendu, sinon null. */
@@ -304,6 +354,16 @@ patch(OrderPaymentValidation.prototype, {
                     ),
                 });
                 return false;
+            }
+        }
+        // Fin de lot : la quantité est répartie sur les lots suivants (une ligne par lot).
+        if (this.pos.chantreaPharmacie) {
+            const reparties = await this.pos.chantreaRepartirLots(this.order);
+            if (reparties.length) {
+                this.pos.notification.add(
+                    _t("Not enough left in the lot: split over the next lots (first to expire first). %s", reparties.join("; ")),
+                    { type: "warning", sticky: true }
+                );
             }
         }
         // Client choisi après les médicaments : allergies rappelées avant le paiement.

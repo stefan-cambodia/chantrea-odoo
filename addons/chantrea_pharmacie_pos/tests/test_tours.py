@@ -61,6 +61,16 @@ class TestToursCaisse(CaissePharmacieCase, HttpCase):
         self.assertFalse(lignes[self.amoxicilline].chantrea_delivrance_id, "vendu sans ordonnance")
         self.assertFalse(commande.chantrea_a_verifier, commande.chantrea_anomalie)
 
+    def test_fin_de_lot(self):
+        commande = self.lancer("ChantreaPharmacieFinDeLot")
+        par_lot = {ligne.pack_lot_ids.lot_name: ligne.qty for ligne in commande.lines}
+        self.assertEqual(par_lot, {self.lots[(self.paracetamol, "PROCHE")].name: 30,
+                                   self.lots[(self.paracetamol, "LOIN")].name: 15},
+                         "30 du lot qui périme le premier, le reste du suivant")
+        self.assertAlmostEqual(commande.amount_total, 45 * self.paracetamol.list_price, places=2)
+        self.assertFalse(self.env["stock.quant"].search([("product_id", "=", self.paracetamol.id),
+                                                         ("quantity", "<", 0)]), "aucun lot négatif")
+
     def test_alerte_allergie(self):
         j01 = self.env.ref("chantrea_pharmacie.classe_atc_j01")
         self.amoxicilline.product_tmpl_id.chantrea_classe_id = j01
