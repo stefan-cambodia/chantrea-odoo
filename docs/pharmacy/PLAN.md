@@ -41,8 +41,8 @@ chantrea_kh  (nouveau, lot 0)            socle cambodgien générique : USD + KH
 | `chantrea_pharmacie_pos` | `chantrea_pharmacie`, `chantrea_caisse`, `pos_hr` | LGPL-3 |
 | `chantrea_pharmacie_registres` | `chantrea_pharmacie_pos`, `stock_account` | LGPL-3 |
 
-Aucun module OCA ni Enterprise, aucune bibliothèque nouvelle. Seul fichier tiers envisagé : la
-police Noto Sans Khmer (licence OFL) dans les assets de la caisse, **soumise à ton accord** (D14).
+Aucun module OCA ni Enterprise, aucune bibliothèque nouvelle. Seuls fichiers tiers : les polices
+Noto Sans Khmer et Noto Serif Khmer (licence OFL, accord du 30/11/2026, D14) dans les assets de la caisse.
 
 ### Lot 0 — séparation du socle cambodgien (préalable) — terminé
 
@@ -242,7 +242,8 @@ caisse), `motif_derogation` (requis si dérogation), `employe_validateur_id` (ph
    activité pour le pharmacien responsable (D10). Stock mis à jour à chaque vente (D9).
 8. **Ticket** : en-tête bilingue (nom khmer + anglais de la pharmacie, n° de licence, n° de TVA si
    renseigné), totaux USD et KHR (déjà là), mention « Délivré sur ordonnance n° … » / « Dérogation »,
-   posologie = note client native de la ligne (D13). Police khmère embarquée (D14).
+   posologie = note client native de la ligne (D13). Polices Noto Sans Khmer et Noto Serif Khmer
+   embarquées ; l'administrateur choisit celle du ticket dans les réglages du module (D14).
 9. **Clôture** : comptage $ et ៛ de `chantrea_caisse`, inchangé.
 
 ## 5. Groupes et règles d'accès
@@ -301,7 +302,7 @@ comprimé + blister + boîte ; plusieurs lots par produit dont **un périmé** e
 |---|---|---|
 | **0** ✅ | séparation `chantrea_kh`, profils de base, projet Compose « pharmacie » | 1. `chantrea_kh` + déplacement du générique ; 2. dépendances et imports des modules existants ; 3. profils dans les scripts ; 4. Compose pharmacie |
 | **1** ✅ | socle back-office | 1. squelette, groupes, réglages ; 2. pharmacies, branches, entrepôt, FEFO, quarantaine ; 3. licences + alerte ; 4. médicaments, listes, visa, conditionnements ; 5. liaison caisse ; 6. règles d'accès + tests de cloisonnement ; 7. traductions, README ; 8. démo |
-| **2** | caisse de pharmacie | 1. chargement des données ; 2. lots FEFO, blocage, GS1 ; 3. délivrance : ordonnance + PIN, dérogation, stupéfiants ; 4. contrôles serveur ; 5. taux par pharmacie ; 6. ticket bilingue + police ; 7. tours ; 8. README, traductions |
+| **2** | caisse de pharmacie | 1. chargement des données ; 2. lots FEFO, blocage, GS1 ; 3. délivrance : ordonnance + PIN, dérogation, stupéfiants ; 4. contrôles serveur ; 5. taux par pharmacie ; 6. ticket bilingue + deux polices khmères au choix (réglage admin) ; 7. tours ; 8. README, traductions |
 | **3** | registres et pilotage | 1. ordonnances ; 2. registre des stupéfiants + PDF ; 3. dérogations ; 4. péremptions, quarantaine ; 5. réappro et transferts entre pharmacies ; 6. rapports et tableau de bord |
 | **4** (option) | données patients avancées (allergies, historique, consentement) ; KHQR par pharmacie (compte Bakong par branche) | le KHQR dynamique existe déjà dans `chantrea_caisse` |
 
