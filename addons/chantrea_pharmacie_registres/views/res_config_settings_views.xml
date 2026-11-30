@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.chantrea.pharmacie.registres</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="chantrea_pharmacie.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@name='chantrea_licences']" position="before">
+                <block title="Expiry" name="chantrea_peremption">
+                    <setting id="chantrea_peremption_seuils" string="Expiry reminders"
+                             help="The responsible pharmacist receives an activity when a lot in stock reaches each threshold, then when it has expired.">
+                        <div class="d-flex gap-2 align-items-center">
+                            <field name="chantrea_peremption_seuil_1" class="o_light_label" style="width: 4rem;"/> days,
+                            <field name="chantrea_peremption_seuil_2" class="o_light_label" style="width: 4rem;"/> days
+                        </div>
+                    </setting>
+                    <setting id="chantrea_quarantaine_auto"
+                             help="Every day, expired lots are moved from the stock of each pharmacy to its quarantine location.">
+                        <field name="chantrea_quarantaine_auto"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

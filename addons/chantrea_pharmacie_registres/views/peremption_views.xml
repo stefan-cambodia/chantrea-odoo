@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="quant_peremption_view_list" model="ir.ui.view">
+        <field name="name">stock.quant.list.chantrea.peremption</field>
+        <field name="model">stock.quant</field>
+        <field name="arch" type="xml">
+            <list string="Expiries" create="0" edit="0" default_order="expiration_date"
+                  decoration-danger="chantrea_jours_restants &lt; 0" decoration-warning="chantrea_jours_restants &gt;= 0">
+                <field name="chantrea_pharmacie_id"/>
+                <field name="product_id"/>
+                <field name="lot_id"/>
+                <field name="expiration_date" widget="date"/>
+                <field name="chantrea_jours_restants"/>
+                <field name="location_id"/>
+                <field name="quantity" sum="Total"/>
+                <field name="product_uom_id" string="Unit" optional="show"/>
+                <header>
+                    <button name="action_chantrea_quarantaine" type="object" string="Move to quarantine"
+                            class="btn-secondary" groups="chantrea_pharmacie.groupe_pharmacien"/>
+                </header>
+            </list>
+        </field>
+    </record>
+
+    <record id="quant_peremption_view_search" model="ir.ui.view">
+        <field name="name">stock.quant.search.chantrea.peremption</field>
+        <field name="model">stock.quant</field>
+        <field name="arch" type="xml">
+            <search string="Expiries">
+                <field name="product_id"/>
+                <field name="lot_id"/>
+                <field name="chantrea_pharmacie_id"/>
+                <filter string="Outside quarantine" name="hors_quarantaine" domain="[('chantrea_en_quarantaine', '=', False)]"/>
+                <filter string="In quarantine" name="en_quarantaine" domain="[('chantrea_en_quarantaine', '=', True)]"/>
+                <group>
+                    <filter string="Pharmacy" name="groupby_pharmacie" context="{'group_by': 'chantrea_pharmacie_id'}"/>
+                    <filter string="Medicine" name="groupby_produit" context="{'group_by': 'product_id'}"/>
+                    <filter string="Location" name="groupby_emplacement" context="{'group_by': 'location_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_bientot_perimes" model="ir.actions.server">
+        <field name="name">Expiring soon</field>
+        <field name="model_id" ref="stock.model_stock_quant"/>
+        <field name="state">code</field>
+        <field name="code">action = model._chantrea_action_peremption("proches")</field>
+    </record>
+    <record id="action_perimes" model="ir.actions.server">
+        <field name="name">Expired</field>
+        <field name="model_id" ref="stock.model_stock_quant"/>
+        <field name="state">code</field>
+        <field name="code">action = model._chantrea_action_peremption("perimes")</field>
+    </record>
+</odoo>

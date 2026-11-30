@@ -1,0 +1,25 @@
+from odoo import fields, models
+
+
+class ResCompany(models.Model):
+    _inherit = "res.company"
+
+    # Péremptions : réglages de la société mère, recopiés sur les branches (pharmacies).
+    chantrea_peremption_seuil_1 = fields.Integer(
+        string="First expiry alert (days)", default=90,
+        help="The responsible pharmacist is reminded when a lot in stock expires within this many days. 0: no alert.")
+    chantrea_peremption_seuil_2 = fields.Integer(
+        string="Second expiry alert (days)", default=30,
+        help="Second reminder, closer to the expiry date. 0: no second alert.")
+    chantrea_quarantaine_auto = fields.Boolean(
+        string="Expired lots to quarantine automatically",
+        help="Every day, expired lots are moved from the stock of the pharmacy to its quarantine location.")
+
+    _check_chantrea_seuils = models.Constraint(
+        "CHECK(chantrea_peremption_seuil_1 >= 0 AND chantrea_peremption_seuil_2 >= 0)",
+        "Expiry alerts cannot be negative.")
+
+    def _get_company_root_delegated_field_names(self):
+        return super()._get_company_root_delegated_field_names() + [
+            "chantrea_peremption_seuil_1", "chantrea_peremption_seuil_2", "chantrea_quarantaine_auto",
+        ]
