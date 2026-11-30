@@ -173,6 +173,11 @@ for n, produit in enumerate(produits.values()):
 mettre_en_stock(pp, produits["Paracetamol"], "PNH-EXPIRED-01", -10, 200)
 mettre_en_stock(pp, produits["Amoxicillin"], "PNH-SOON-01", 20, 150)
 
+# --- Registres (chantrea_pharmacie_registres) --------------------------------------------------
+if "chantrea.registre.stupefiant" in env:
+    sr.approvisionnee_par_ids = pp  # Siem Reap peut demander du stock à Phnom Penh
+    env["chantrea.pharmacie"]._cron_peremptions()  # rappels de péremption du jour
+
 env.cr.commit()
 print(f"Pharmacies : {pp.name} ({len(pp.config_ids)} caisses), {sr.name} ({len(sr.config_ids)} caisse)")
 print(f"Utilisateurs : {manager.login}, {pharmacien.login}, {caissier.login} (mot de passe : DEMO_CLIENT_PASSWORD)")
