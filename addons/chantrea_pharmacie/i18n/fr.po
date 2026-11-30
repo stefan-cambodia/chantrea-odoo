@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 23:33+0000\n"
+"POT-Creation-Date: 2026-11-30 23:35+0000\n"
 "PO-Revision-Date: 2026-11-30 06:07+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -58,6 +58,11 @@ msgstr "<span class=\"o_stat_text\">Stock</span>"
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.pharmacie_view_form
 msgid "<span invisible=\"etat_licence != 'expiree'\">The licence has expired.</span>"
 msgstr "<span invisible=\"etat_licence != 'expiree'\">La licence a expiré.</span>"
+
+#. module: chantrea_pharmacie
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.pharmacie_view_form
+msgid "<strong>To do before opening:</strong>"
+msgstr "<strong>À faire avant l'ouverture :</strong>"
 
 #. module: chantrea_pharmacie
 #. odoo-python
@@ -281,6 +286,12 @@ msgid "Choose the file to import."
 msgstr "Choisissez le fichier à importer."
 
 #. module: chantrea_pharmacie
+#. odoo-python
+#: code:addons/chantrea_pharmacie/models/pharmacie.py:0
+msgid "Choose the responsible pharmacist (Staff tab)."
+msgstr "Choisir le pharmacien responsable (onglet Personnel)."
+
+#. module: chantrea_pharmacie
 #: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__city
 msgid "City"
 msgstr "Ville"
@@ -343,6 +354,12 @@ msgstr "Pays d'origine"
 #: model:chantrea.pharmacie.forme,name:chantrea_pharmacie.forme_cream
 msgid "Cream"
 msgstr "Crème"
+
+#. module: chantrea_pharmacie
+#. odoo-python
+#: code:addons/chantrea_pharmacie/models/pharmacie.py:0
+msgid "Create a till (New till)."
+msgstr "Créer une caisse (New till)."
 
 #. module: chantrea_pharmacie
 #: model_terms:ir.actions.act_window,help:chantrea_pharmacie.action_medicaments
@@ -678,6 +695,12 @@ msgstr "Importer le stock d'ouverture"
 #: code:addons/chantrea_pharmacie/models/product_template.py:0
 msgid "Import template for medicines"
 msgstr "Modèle d'import des médicaments"
+
+#. module: chantrea_pharmacie
+#. odoo-python
+#: code:addons/chantrea_pharmacie/models/pharmacie.py:0
+msgid "Import the opening stock (Import opening stock)."
+msgstr "Importer le stock d'ouverture (Import opening stock)."
 
 #. module: chantrea_pharmacie
 #: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture_ligne__produit_texte
@@ -1321,6 +1344,12 @@ msgid "Receives the licence and expiry reminders."
 msgstr "Reçoit les rappels de licence et de péremption."
 
 #. module: chantrea_pharmacie
+#. odoo-python
+#: code:addons/chantrea_pharmacie/models/pharmacie.py:0
+msgid "Record the Ministry of Health licence in force (Licences)."
+msgstr "Enregistrer la licence du Ministère de la Santé en vigueur (Licences)."
+
+#. module: chantrea_pharmacie
 #: model_terms:ir.actions.act_window,help:chantrea_pharmacie.action_licences
 msgid "Record the Ministry of Health licence of each pharmacy"
 msgstr "Enregistrez la licence du Ministère de la Santé de chaque pharmacie"
@@ -1479,6 +1508,11 @@ msgstr "Sessions de %s"
 #: model:ir.ui.menu,name:chantrea_pharmacie.menu_reglages
 msgid "Settings"
 msgstr "Paramètres"
+
+#. module: chantrea_pharmacie
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__nb_points_mise_en_service
+msgid "Setup points"
+msgstr "Points de mise en service"
 
 #. module: chantrea_pharmacie
 #: model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_pharmacie__code
@@ -1686,6 +1720,12 @@ msgstr ""
 "                        pour qu'elle vende depuis le stock de la pharmacie."
 
 #. module: chantrea_pharmacie
+#. odoo-python
+#: code:addons/chantrea_pharmacie/models/pharmacie.py:0
+msgid "Tick « Pharmacist » on the employee form of each pharmacist."
+msgstr "Cocher « Pharmacist » sur la fiche employé de chaque pharmacien."
+
+#. module: chantrea_pharmacie
 #: model:ir.model.fields,help:chantrea_pharmacie.field_product_product__chantrea_antibiotique
 #: model:ir.model.fields,help:chantrea_pharmacie.field_product_template__chantrea_antibiotique
 msgid "Ticked for the therapeutic classes J01 (antibacterials); prescription only by default."
@@ -1713,6 +1753,11 @@ msgstr "Caisses"
 #: code:addons/chantrea_pharmacie/models/pharmacie.py:0
 msgid "Tills of %s"
 msgstr "Caisses de %s"
+
+#. module: chantrea_pharmacie
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__mise_en_service
+msgid "To do before opening"
+msgstr "À faire avant l'ouverture"
 
 #. module: chantrea_pharmacie
 #: model:ir.model.fields.selection,name:chantrea_pharmacie.selection__chantrea_pharmacie__etat_licence__a_renouveler

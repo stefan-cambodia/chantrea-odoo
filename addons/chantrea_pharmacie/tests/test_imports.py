@@ -115,3 +115,27 @@ class TestStockOuverture(PharmacieCase):
     def test_reserve_aux_managers(self):
         with self.assertRaises(AccessError):
             self.assistant("product,quantity\nTPARA,1\n", utilisateur=self.pharmacien_pp)
+
+
+@tagged("post_install", "-at_install", "chantrea")
+class TestMiseEnService(PharmacieCase):
+
+    def test_liste_de_mise_en_service(self):
+        pharmacie = self.Pharmacie.with_env(self.en_tant_que(self.manager)).browse(self.sr.id)
+        self.assertGreaterEqual(pharmacie.nb_points_mise_en_service, 4)
+        for texte in ("responsible pharmacist", "licence", "Pharmacist", "till", "opening stock"):
+            self.assertIn(texte, pharmacie.mise_en_service)
+        # Tout est fait : plus rien à signaler.
+        employe = self.env["hr.employee"].create({"name": "Pharmacien SR", "company_id": self.sr.company_id.id,
+                                                  "chantrea_pharmacien": True})
+        self.sr.pharmacien_responsable_id = employe
+        type_licence = self.env["chantrea.pharmacie.type.licence"].search([], limit=1)
+        self.env["chantrea.pharmacie.licence"].create({
+            "pharmacie_id": self.sr.id, "type_id": type_licence.id, "numero": "L-SR",
+            "date_emission": date(2026, 1, 1), "date_expiration": date(2030, 1, 1)})
+        self.sr.action_nouvelle_caisse()
+        produit = self.env["product.product"].create({"name": "Gauze (test)", "is_storable": True, "type": "consu"})
+        self.env["stock.quant"]._update_available_quantity(produit, self.sr.warehouse_id.lot_stock_id, 5)
+        self.sr.invalidate_recordset()
+        restants = [p for p in self.sr._points_mise_en_service() if "Log in with Employees" not in p]
+        self.assertEqual(restants, [])

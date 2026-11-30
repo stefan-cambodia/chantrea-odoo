@@ -2,6 +2,7 @@ import logging
 from datetime import datetime, time
 
 import pytz
+from markupsafe import Markup
 
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, ValidationError
@@ -77,6 +78,9 @@ class ChantreaPharmacie(models.Model):
     ventes_du_jour = fields.Monetary(compute="_compute_ventes", string="Sales today",
                                      currency_field="currency_id")
     currency_id = fields.Many2one(related="company_id.currency_id")
+    mise_en_service = fields.Html(string="To do before opening", compute="_compute_mise_en_service",
+                                  sanitize=False)
+    nb_points_mise_en_service = fields.Integer(compute="_compute_mise_en_service", string="Setup points")
 
     _code_unique = models.Constraint("unique(code)", "Another pharmacy already uses this code.")
     _company_unique = models.Constraint("unique(company_id)", "This branch already has a pharmacy.")
@@ -109,6 +113,34 @@ class ChantreaPharmacie(models.Model):
                 [("config_id", "in", caisses.ids), ("state", "!=", "closed")])
             commandes = self.env["pos.order"].sudo().search(pharmacie.sudo()._domaine_ventes_du_jour())
             pharmacie.ventes_du_jour = sum(commandes.mapped("amount_total"))
+
+    def _points_mise_en_service(self):
+        """Ce qui manque pour ouvrir la pharmacie, en phrases (complété par chantrea_pharmacie_pos)."""
+        self.ensure_one()
+        pharmacie = self.sudo()
+        points = []
+        if not pharmacie.pharmacien_responsable_id:
+            points.append(self.env._("Choose the responsible pharmacist (Staff tab)."))
+        if pharmacie.etat_licence in ("absente", "expiree"):
+            points.append(self.env._("Record the Ministry of Health licence in force (Licences)."))
+        if not pharmacie.employee_ids.filtered("chantrea_pharmacien"):
+            points.append(self.env._("Tick « Pharmacist » on the employee form of each pharmacist."))
+        if not pharmacie.config_ids:
+            points.append(self.env._("Create a till (New till)."))
+        if pharmacie.warehouse_id and not self.env["stock.quant"].sudo().search_count([
+                ("location_id", "child_of", pharmacie.warehouse_id.view_location_id.id),
+                ("location_id.usage", "=", "internal"), ("quantity", ">", 0)], limit=1):
+            points.append(self.env._("Import the opening stock (Import opening stock)."))
+        return points
+
+    @api.depends("pharmacien_responsable_id", "licence_ids.date_expiration", "config_ids")
+    @api.depends_context("uid")
+    def _compute_mise_en_service(self):
+        for pharmacie in self:
+            points = pharmacie._points_mise_en_service() if pharmacie.id else []
+            pharmacie.nb_points_mise_en_service = len(points)
+            pharmacie.mise_en_service = Markup("<ul class=\"mb-0\">%s</ul>") % Markup("").join(
+                Markup("<li>%s</li>") % point for point in points) if points else False
 
     @api.depends("licence_ids.date_expiration", "licence_ids.date_emission")
     def _compute_licence(self):

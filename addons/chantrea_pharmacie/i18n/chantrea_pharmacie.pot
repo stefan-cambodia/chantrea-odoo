@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 23:33+0000\n"
-"PO-Revision-Date: 2026-11-30 23:33+0000\n"
+"POT-Creation-Date: 2026-11-30 23:35+0000\n"
+"PO-Revision-Date: 2026-11-30 23:35+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -60,6 +60,11 @@ msgstr ""
 msgid ""
 "<span invisible=\"etat_licence != 'expiree'\">The licence has "
 "expired.</span>"
+msgstr ""
+
+#. module: chantrea_pharmacie
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.pharmacie_view_form
+msgid "<strong>To do before opening:</strong>"
 msgstr ""
 
 #. module: chantrea_pharmacie
@@ -287,6 +292,12 @@ msgid "Choose the file to import."
 msgstr ""
 
 #. module: chantrea_pharmacie
+#. odoo-python
+#: code:addons/chantrea_pharmacie/models/pharmacie.py:0
+msgid "Choose the responsible pharmacist (Staff tab)."
+msgstr ""
+
+#. module: chantrea_pharmacie
 #: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__city
 msgid "City"
 msgstr ""
@@ -348,6 +359,12 @@ msgstr ""
 #. module: chantrea_pharmacie
 #: model:chantrea.pharmacie.forme,name:chantrea_pharmacie.forme_cream
 msgid "Cream"
+msgstr ""
+
+#. module: chantrea_pharmacie
+#. odoo-python
+#: code:addons/chantrea_pharmacie/models/pharmacie.py:0
+msgid "Create a till (New till)."
 msgstr ""
 
 #. module: chantrea_pharmacie
@@ -691,6 +708,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/chantrea_pharmacie/models/product_template.py:0
 msgid "Import template for medicines"
+msgstr ""
+
+#. module: chantrea_pharmacie
+#. odoo-python
+#: code:addons/chantrea_pharmacie/models/pharmacie.py:0
+msgid "Import the opening stock (Import opening stock)."
 msgstr ""
 
 #. module: chantrea_pharmacie
@@ -1351,6 +1374,12 @@ msgid "Receives the licence and expiry reminders."
 msgstr ""
 
 #. module: chantrea_pharmacie
+#. odoo-python
+#: code:addons/chantrea_pharmacie/models/pharmacie.py:0
+msgid "Record the Ministry of Health licence in force (Licences)."
+msgstr ""
+
+#. module: chantrea_pharmacie
 #: model_terms:ir.actions.act_window,help:chantrea_pharmacie.action_licences
 msgid "Record the Ministry of Health licence of each pharmacy"
 msgstr ""
@@ -1508,6 +1537,11 @@ msgstr ""
 #: model:ir.actions.act_window,name:chantrea_pharmacie.action_reglages
 #: model:ir.ui.menu,name:chantrea_pharmacie.menu_reglages
 msgid "Settings"
+msgstr ""
+
+#. module: chantrea_pharmacie
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__nb_points_mise_en_service
+msgid "Setup points"
 msgstr ""
 
 #. module: chantrea_pharmacie
@@ -1716,6 +1750,12 @@ msgid ""
 msgstr ""
 
 #. module: chantrea_pharmacie
+#. odoo-python
+#: code:addons/chantrea_pharmacie/models/pharmacie.py:0
+msgid "Tick « Pharmacist » on the employee form of each pharmacist."
+msgstr ""
+
+#. module: chantrea_pharmacie
 #: model:ir.model.fields,help:chantrea_pharmacie.field_product_product__chantrea_antibiotique
 #: model:ir.model.fields,help:chantrea_pharmacie.field_product_template__chantrea_antibiotique
 msgid ""
@@ -1744,6 +1784,11 @@ msgstr ""
 #. odoo-python
 #: code:addons/chantrea_pharmacie/models/pharmacie.py:0
 msgid "Tills of %s"
+msgstr ""
+
+#. module: chantrea_pharmacie
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__mise_en_service
+msgid "To do before opening"
 msgstr ""
 
 #. module: chantrea_pharmacie

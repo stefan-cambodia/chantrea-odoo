@@ -70,6 +70,9 @@ pharmacies du client.
    rouge, lots périmés en orange), puis validation par **ajustement d'inventaire** : les registres et la
    valorisation partent d'un solde juste (D42). Les lots périmés vont directement en quarantaine ; le
    coût moyen des lignes devient le coût du produit dans la branche.
+La fiche de la pharmacie affiche **« To do before opening »** tant qu'il manque quelque chose :
+   pharmacien responsable, licence en vigueur, pharmacien coché sur sa fiche employé, caisse (et sa
+   connexion par employés), stock d'ouverture.
 6. Donner aux utilisateurs leur profil et les branches de leurs pharmacies (sociétés autorisées).
 
 Listes modifiables : *Configuration › Licence types, Dosage forms, Routes of administration, Therapeutic
