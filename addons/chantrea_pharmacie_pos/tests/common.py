@@ -1,4 +1,5 @@
 """Pharmacie de Phnom Penh avec une caisse, deux pharmaciens, un caissier et des médicaments en lots."""
+import uuid
 from datetime import timedelta
 
 from odoo import fields
@@ -47,3 +48,54 @@ class CaissePharmacieCase(PharmacieCase):
         session = self.caisse.current_session_id
         session.set_opening_control(0, None)
         return session
+
+
+class VenteCaisseCase(CaissePharmacieCase):
+    """Ventes envoyées au serveur comme par la caisse (sync_from_ui), session ouverte."""
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.especes = cls.caisse.payment_method_ids.filtered("is_cash_count")[:1]
+
+    def setUp(self):
+        super().setUp()
+        self.session = self.ouvrir_session()
+
+    def ligne(self, produit, lot, quantite=1, delivrance_uuid=None):
+        valeurs = {"uuid": str(uuid.uuid4()), "product_id": produit.id, "qty": quantite,
+                   "price_unit": produit.list_price, "price_subtotal": produit.list_price * quantite,
+                   "price_subtotal_incl": produit.list_price * quantite, "tax_ids": [],
+                   "pack_lot_ids": [[0, 0, {"lot_name": lot.name}]]}
+        return valeurs, delivrance_uuid
+
+    def delivrance(self, **valeurs):
+        return {"uuid": str(uuid.uuid4()), "type": "ordonnance", "patient_nom": "Sok (test)",
+                "prescripteur_nom": "Dr Chan", "date_ordonnance": fields.Date.today(),
+                "numero_ordonnance": "RX-1", "employe_validateur_id": self.sokha.id,
+                "date_validation": fields.Datetime.now(), **valeurs}
+
+    def commande(self, lignes, delivrances=(), etat="paid", uuid_commande=None):
+        total = sum(l["price_subtotal_incl"] for l, _d in lignes)
+        correspondances = {l["uuid"]: {"chantrea_delivrance_id": d} for l, d in lignes if d}
+        valeurs = {
+            "uuid": uuid_commande or str(uuid.uuid4()), "name": "Commande test", "session_id": self.session.id,
+            "user_id": self.env.uid, "pricelist_id": self.caisse.pricelist_id.id,
+            "date_order": fields.Datetime.to_string(fields.Datetime.now()), "state": etat,
+            "amount_total": total, "amount_tax": 0.0, "amount_paid": total if etat == "paid" else 0,
+            "amount_return": 0.0,
+            # Listes (et non tuples), comme le JSON envoyé par la caisse.
+            "lines": [[0, 0, dict(l)] for l, _d in lignes],
+            "payment_ids": [[0, 0, {"payment_method_id": self.especes.id, "amount": total,
+                                    "name": fields.Datetime.now()}]] if etat == "paid" else [],
+            "chantrea_delivrance_ids": [[0, 0, dict(d)] for d in delivrances],
+            "relations_uuid_mapping": {"pos.order.line": correspondances} if correspondances else {},
+        }
+        resultat = self.env["pos.order"].with_company(self.pp.company_id).sync_from_ui([valeurs])
+        return self.env["pos.order"].browse(resultat["pos.order"][0]["id"])
+
+    def activites(self, commande):
+        """Rappels « vérifier la vente » sur la fiche de la pharmacie."""
+        return self.env["mail.activity"].search([
+            ("res_model", "=", "chantrea.pharmacie"), ("res_id", "=", self.pp.id),
+            ("summary", "ilike", commande.name)])
