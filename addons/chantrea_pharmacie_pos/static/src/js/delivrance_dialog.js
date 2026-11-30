@@ -50,6 +50,7 @@ export class DelivranceDialog extends Component {
         existantes: Array, // délivrances « ordonnance » déjà saisies sur la commande
         pharmaciens: Array, // employés pharmaciens chargés par la caisse
         pharmacienConnecte: { optional: true }, // employé pharmacien connecté à la caisse, ou null
+        facultative: { type: Boolean, optional: true }, // ordonnance facultative : vente possible sans
         getPayload: Function,
         close: Function,
     };
@@ -75,6 +76,9 @@ export class DelivranceDialog extends Component {
         });
     }
 
+    get titre() {
+        return this.props.facultative ? _t("Prescription") : _t("Prescription required");
+    }
     get stupefiant() {
         return this.props.delivrance === "stupefiant";
     }
@@ -93,6 +97,11 @@ export class DelivranceDialog extends Component {
         }
         this.state.photo = await reduirePhoto(fichier);
         this.state.photoNom = fichier.name;
+    }
+
+    vendreSansOrdonnance() {
+        this.props.getPayload({ sansOrdonnance: true });
+        this.props.close();
     }
 
     confirmer() {

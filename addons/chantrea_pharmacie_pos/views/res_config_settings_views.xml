@@ -6,6 +6,16 @@
         <field name="inherit_id" ref="chantrea_pharmacie.res_config_settings_view_form"/>
         <field name="arch" type="xml">
             <xpath expr="//block[@name='chantrea_licences']" position="before">
+                <block title="Prescriptions" name="chantrea_ordonnances">
+                    <setting id="chantrea_ordonnance_mode" string="Prescription-only medicines"
+                             help="In Cambodia prescriptions are often not presented: by default the till offers to record one, without blocking the sale.">
+                        <field name="chantrea_ordonnance_mode" widget="radio"/>
+                    </setting>
+                    <setting id="chantrea_stupefiant_ordonnance"
+                             help="Narcotics and psychotropics: prescription approved by a pharmacist, no exception.">
+                        <field name="chantrea_stupefiant_ordonnance"/>
+                    </setting>
+                </block>
                 <block title="Tills" name="chantrea_caisses">
                     <setting id="chantrea_police_ticket" string="Khmer font of receipts"
                              help="Both fonts are embedded in the till, so receipts print the same on every device.">

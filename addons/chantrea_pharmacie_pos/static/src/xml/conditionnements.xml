@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="chantrea_pharmacie_pos.ControlButtons" t-inherit="point_of_sale.ControlButtons" t-inherit-mode="extension">
+        <xpath expr="//SelectPartnerButton" position="after">
+            <button t-if="!props.showRemainingButtons and chantreaConditionnements.length"
+                    class="btn btn-secondary btn-lg chantrea-conditionnement text-truncate"
+                    t-on-click="() => this.chantreaChoisirConditionnement()">
+                <i class="fa fa-cubes me-1"/>Box / blister
+            </button>
+        </xpath>
+    </t>
+</templates>

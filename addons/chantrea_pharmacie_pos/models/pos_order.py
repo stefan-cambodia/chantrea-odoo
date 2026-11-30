@@ -50,6 +50,16 @@ class PosOrder(models.Model):
     # ------------------------------------------------------------------
     # Contrôle à la réception d'une vente (D10) : jamais de refus, un signalement
     # ------------------------------------------------------------------
+    def _chantrea_exigence(self, produit):
+        """« obligatoire », « facultative » ou None : même règle que la caisse (regles.js)."""
+        societe = self.company_id
+        classe = produit.chantrea_delivrance
+        if classe == "stupefiant" and societe.chantrea_stupefiant_ordonnance:
+            return "obligatoire"
+        if classe not in DELIVRANCES_CONTROLEES or societe.chantrea_ordonnance_mode == "aucune":
+            return None
+        return societe.chantrea_ordonnance_mode
+
     def _chantrea_anomalies(self):
         """Règles de la pharmacie que la vente ne respecte pas (textes à afficher)."""
         self.ensure_one()
@@ -59,13 +69,15 @@ class PosOrder(models.Model):
             produit = ligne.product_id
             nom = produit.display_name
             delivrance = ligne.chantrea_delivrance_id
-            if produit.chantrea_delivrance in DELIVRANCES_CONTROLEES:
-                if not delivrance:
-                    anomalies.append(self.env._("%s: prescription medicine sold without a prescription "
-                                                "or an approved exception.", nom))
-                elif produit.chantrea_delivrance == "stupefiant" and delivrance.type == "derogation":
-                    anomalies.append(self.env._("%s: narcotic or psychotropic sold on an exception.", nom))
-                if delivrance and not delivrance.employe_validateur_id.chantrea_pharmacien:
+            exigence = self._chantrea_exigence(produit)
+            if exigence == "obligatoire" and not delivrance:
+                anomalies.append(self.env._("%s: prescription medicine sold without a prescription "
+                                            "or an approved exception.", nom))
+            if (delivrance.type == "derogation" and produit.chantrea_delivrance == "stupefiant"
+                    and self.company_id.chantrea_stupefiant_ordonnance):
+                anomalies.append(self.env._("%s: narcotic or psychotropic sold on an exception.", nom))
+            if delivrance:
+                if not delivrance.employe_validateur_id.chantrea_pharmacien:
                     anomalies.append(self.env._("%s: dispensing not approved by a pharmacist.", nom))
                 if delivrance.type == "ordonnance" and not (
                         delivrance.numero_ordonnance and delivrance.prescripteur_nom and delivrance.date_ordonnance):

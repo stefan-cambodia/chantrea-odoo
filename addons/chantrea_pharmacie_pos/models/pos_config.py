@@ -8,6 +8,8 @@ class PosConfig(models.Model):
     chantrea_controle_visa = fields.Selection(related="company_id.chantrea_controle_visa")
     chantrea_police_ticket = fields.Selection(related="company_id.chantrea_police_ticket")
     chantrea_pin_pharmacien_connecte = fields.Boolean(related="company_id.chantrea_pin_pharmacien_connecte")
+    chantrea_ordonnance_mode = fields.Selection(related="company_id.chantrea_ordonnance_mode")
+    chantrea_stupefiant_ordonnance = fields.Boolean(related="company_id.chantrea_stupefiant_ordonnance")
     chantrea_pharmacie_nom = fields.Char(related="chantrea_pharmacie_id.name", string="Pharmacy name")
     chantrea_pharmacie_nom_km = fields.Char(related="chantrea_pharmacie_id.nom_km", string="Pharmacy name in Khmer")
     chantrea_licence_numero = fields.Char(

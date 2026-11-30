@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 
 // Module ES servi par Odoo : chargé par son texte (Node de l'image Odoo).
 const source = readFileSync(new URL("../static/src/js/regles.js", import.meta.url), "utf8");
-const { enMillis, estPerime, lotsDisponibles, controleVisa, exigeDelivrance, erreursDelivrance } = await import(
+const { enMillis, estPerime, lotsDisponibles, controleVisa, exigenceOrdonnance, erreursDelivrance } = await import(
     "data:text/javascript," + encodeURIComponent(source)
 );
 
@@ -40,11 +40,17 @@ test("contrôle du visa selon le réglage", () => {
     assert.equal(controleVisa(false, "blocage"), null, "pas un médicament");
 });
 
-test("délivrances contrôlées", () => {
-    assert.ok(exigeDelivrance("ordonnance"));
-    assert.ok(exigeDelivrance("stupefiant"));
-    assert.ok(!exigeDelivrance("conseil"));
-    assert.ok(!exigeDelivrance("libre"));
+test("ordonnance obligatoire, facultative ou non demandée selon les réglages", () => {
+    // Par défaut au Cambodge : ordonnance facultative, stupéfiants toujours sur ordonnance.
+    assert.equal(exigenceOrdonnance("ordonnance", "facultative", true), "facultative");
+    assert.equal(exigenceOrdonnance("stupefiant", "facultative", true), "obligatoire");
+    assert.equal(exigenceOrdonnance("ordonnance", "obligatoire", true), "obligatoire");
+    assert.equal(exigenceOrdonnance("ordonnance", "aucune", true), null);
+    assert.equal(exigenceOrdonnance("stupefiant", "aucune", true), "obligatoire");
+    assert.equal(exigenceOrdonnance("stupefiant", "aucune", false), null);
+    assert.equal(exigenceOrdonnance("stupefiant", "facultative", false), "facultative");
+    assert.equal(exigenceOrdonnance("conseil", "obligatoire", true), null);
+    assert.equal(exigenceOrdonnance("libre", "obligatoire", true), null);
 });
 
 test("ordonnance complète, dérogation motivée, jamais de dérogation pour un stupéfiant", () => {

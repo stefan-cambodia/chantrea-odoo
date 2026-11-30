@@ -46,9 +46,22 @@ export function controleVisa(etatVisa, reglage) {
     return reglage;
 }
 
-/** La délivrance doit-elle être validée par un pharmacien ? */
-export function exigeDelivrance(delivrance) {
-    return DELIVRANCES_CONTROLEES.includes(delivrance);
+/**
+ * Ce que la caisse demande pour un médicament : « obligatoire » (ordonnance ou dérogation validée,
+ * vente bloquée sans), « facultative » (ordonnance proposée, vente possible sans) ou null (rien).
+ * Même règle que le serveur (pos.order._chantrea_exigence).
+ * @param {string} classe délivrance du médicament (libre, conseil, ordonnance, stupefiant)
+ * @param {string} mode réglage « Prescription-only medicines » : obligatoire, facultative, aucune
+ * @param {boolean} stupefiantStrict réglage « Narcotics: prescription always required »
+ */
+export function exigenceOrdonnance(classe, mode, stupefiantStrict) {
+    if (classe === "stupefiant" && stupefiantStrict) {
+        return "obligatoire";
+    }
+    if (!DELIVRANCES_CONTROLEES.includes(classe) || !["obligatoire", "facultative"].includes(mode)) {
+        return null;
+    }
+    return mode;
 }
 
 /**

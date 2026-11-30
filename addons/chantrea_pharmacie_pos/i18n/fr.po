@@ -6,10 +6,11 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 08:06+0000\n"
+"POT-Creation-Date: 2026-11-30 10:05+0000\n"
 "PO-Revision-Date: 2026-11-30 08:06+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
+"Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
@@ -36,8 +37,7 @@ msgstr "%s n'a pas d'enregistrement valide au Ministère de la Santé (visa)."
 #. module: chantrea_pharmacie_pos
 #. odoo-javascript
 #: code:addons/chantrea_pharmacie_pos/static/src/js/caisse_pharmacie.js:0
-msgid ""
-"%s has no valid Ministry of Health registration (visa). Sell it anyway?"
+msgid "%s has no valid Ministry of Health registration (visa). Sell it anyway?"
 msgstr "%s n'a pas d'enregistrement valide au Ministère de la Santé (visa). Le vendre quand même ?"
 
 #. module: chantrea_pharmacie_pos
@@ -73,9 +73,7 @@ msgstr "%s : stupéfiant ou psychotrope vendu par dérogation."
 #. module: chantrea_pharmacie_pos
 #. odoo-python
 #: code:addons/chantrea_pharmacie_pos/models/pos_order.py:0
-msgid ""
-"%s: prescription medicine sold without a prescription or an approved "
-"exception."
+msgid "%s: prescription medicine sold without a prescription or an approved exception."
 msgstr "%s : médicament sur ordonnance vendu sans ordonnance ni dérogation validée."
 
 #. module: chantrea_pharmacie_pos
@@ -92,10 +90,7 @@ msgstr "Une délivrance avec cet uuid existe déjà."
 #. module: chantrea_pharmacie_pos
 #. odoo-javascript
 #: code:addons/chantrea_pharmacie_pos/static/src/js/caisse_pharmacie.js:0
-msgid ""
-"A pharmacist must approve this medicine, but no pharmacist is set up on this"
-" till (employees with « Pharmacist » ticked, and « Log in with Employees » "
-"enabled)."
+msgid "A pharmacist must approve this medicine, but no pharmacist is set up on this till (employees with « Pharmacist » ticked, and « Log in with Employees » enabled)."
 msgstr "Un pharmacien doit valider ce médicament, mais aucun pharmacien n'est configuré sur cette caisse (employés avec « Pharmacien » coché, et « Connexion avec les employés » activée)."
 
 #. module: chantrea_pharmacie_pos
@@ -137,23 +132,23 @@ msgstr "Validée le"
 #: model:ir.model.fields,help:chantrea_pharmacie_pos.field_pos_config__chantrea_pin_pharmacien_connecte
 #: model:ir.model.fields,help:chantrea_pharmacie_pos.field_res_company__chantrea_pin_pharmacien_connecte
 #: model:ir.model.fields,help:chantrea_pharmacie_pos.field_res_config_settings__chantrea_pin_pharmacien_connecte
-msgid ""
-"Ask for a pharmacist's PIN to approve a prescription even when the employee "
-"logged in at the till is a pharmacist."
+msgid "Ask for a pharmacist's PIN to approve a prescription even when the employee logged in at the till is a pharmacist."
 msgstr "Demander le code PIN d'un pharmacien pour valider une ordonnance, même quand l'employé connecté à la caisse est pharmacien."
 
 #. module: chantrea_pharmacie_pos
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_pos.res_config_settings_view_form
-msgid ""
-"Both fonts are embedded in the till, so receipts print the same on every "
-"device."
+msgid "Both fonts are embedded in the till, so receipts print the same on every device."
 msgstr "Les deux polices sont intégrées à la caisse : les tickets s'impriment de la même façon sur tous les appareils."
 
 #. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/xml/conditionnements.xml:0
+msgid "Box / blister"
+msgstr "Boîte / blister"
+
+#. module: chantrea_pharmacie_pos
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_pos.res_config_settings_view_form
-msgid ""
-"By default, a pharmacist logged in at the till approves prescriptions "
-"without typing their PIN again."
+msgid "By default, a pharmacist logged in at the till approves prescriptions without typing their PIN again."
 msgstr "Par défaut, un pharmacien connecté à la caisse valide les ordonnances sans retaper son code PIN."
 
 #. module: chantrea_pharmacie_pos
@@ -321,6 +316,11 @@ msgid "ID"
 msgstr "ID"
 
 #. module: chantrea_pharmacie_pos
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_pos.res_config_settings_view_form
+msgid "In Cambodia prescriptions are often not presented: by default the till offers to record one, without blocking the sale."
+msgstr "Au Cambodge, l'ordonnance n'est souvent pas présentée : par défaut, la caisse propose de l'enregistrer, sans bloquer la vente."
+
+#. module: chantrea_pharmacie_pos
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_config__chantrea_police_ticket
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_res_company__chantrea_police_ticket
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_res_config_settings__chantrea_police_ticket
@@ -388,11 +388,28 @@ msgid "Name of the pharmacy in English, as on the licence."
 msgstr "Nom de la pharmacie en anglais, comme sur la licence."
 
 #. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,help:chantrea_pharmacie_pos.field_pos_config__chantrea_stupefiant_ordonnance
+#: model:ir.model.fields,help:chantrea_pharmacie_pos.field_res_company__chantrea_stupefiant_ordonnance
+#: model:ir.model.fields,help:chantrea_pharmacie_pos.field_res_config_settings__chantrea_stupefiant_ordonnance
+msgid "Narcotics and psychotropics always need a prescription approved by a pharmacist, whatever the setting for prescription-only medicines."
+msgstr "Les stupéfiants et psychotropes exigent toujours une ordonnance validée par un pharmacien, quel que soit le réglage des médicaments sur ordonnance."
+
+#. module: chantrea_pharmacie_pos
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_pos.res_config_settings_view_form
+msgid "Narcotics and psychotropics: prescription approved by a pharmacist, no exception."
+msgstr "Stupéfiants et psychotropes : ordonnance validée par un pharmacien, sans dérogation."
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_config__chantrea_stupefiant_ordonnance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_res_company__chantrea_stupefiant_ordonnance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_res_config_settings__chantrea_stupefiant_ordonnance
+msgid "Narcotics: prescription always required"
+msgstr "Stupéfiants : ordonnance toujours obligatoire"
+
+#. module: chantrea_pharmacie_pos
 #. odoo-javascript
 #: code:addons/chantrea_pharmacie_pos/static/src/js/delivrance_dialog.js:0
-msgid ""
-"No exception is allowed for a narcotic or psychotropic: a prescription is "
-"required."
+msgid "No exception is allowed for a narcotic or psychotropic: a prescription is required."
 msgstr "Aucune dérogation n'est permise pour un stupéfiant ou un psychotrope : une ordonnance est obligatoire."
 
 #. module: chantrea_pharmacie_pos
@@ -412,6 +429,11 @@ msgstr "Aucun lot de %s ne peut être vendu dans cette pharmacie (les lots péri
 #: code:addons/chantrea_pharmacie_pos/static/src/js/caisse_pharmacie.js:0
 msgid "No pharmacist"
 msgstr "Aucun pharmacien"
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_pos.selection__res_company__chantrea_ordonnance_mode__aucune
+msgid "Not asked"
+msgstr "Non demandée"
 
 #. module: chantrea_pharmacie_pos
 #: model:ir.model.fields.selection,name:chantrea_pharmacie_pos.selection__res_company__chantrea_police_ticket__sans
@@ -435,21 +457,18 @@ msgstr "Taux officiel du jour"
 
 #. module: chantrea_pharmacie_pos
 #: model:ir.model.fields,help:chantrea_pharmacie_pos.field_pos_config__chantrea_taux_mode
-msgid ""
-"Official rate: the last USD/KHR rate published by the GDT (or NBC), as on "
-"invoices. Fixed rate: the rate posted in the shop, for example 4,000 riels "
-"per dollar."
-msgstr ""
-"Taux officiel : le dernier taux USD/KHR publié par le GDT (ou la BNC), comme"
-" sur les factures. Taux fixe : le taux affiché dans la boutique, par exemple"
-" 4 000 riels pour un dollar."
+msgid "Official rate: the last USD/KHR rate published by the GDT (or NBC), as on invoices. Fixed rate: the rate posted in the shop, for example 4,000 riels per dollar."
+msgstr "Taux officiel : le dernier taux USD/KHR publié par le GDT (ou la BNC), comme sur les factures. Taux fixe : le taux affiché dans la boutique, par exemple 4 000 riels pour un dollar."
 
 #. module: chantrea_pharmacie_pos
 #: model:ir.model.fields,help:chantrea_pharmacie_pos.field_chantrea_pharmacie__chantrea_taux_mode
-msgid ""
-"Official rate: the last USD/KHR rate published by the GDT (or NBC). Fixed "
-"rate: the rate posted in the pharmacy, for example 4,000 riels per dollar."
+msgid "Official rate: the last USD/KHR rate published by the GDT (or NBC). Fixed rate: the rate posted in the pharmacy, for example 4,000 riels per dollar."
 msgstr "Taux officiel : le dernier taux USD/KHR publié par la DGI (ou la BNC). Taux fixe : le taux affiché dans la pharmacie, par exemple 4 000 riels pour un dollar."
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_pos.selection__res_company__chantrea_ordonnance_mode__facultative
+msgid "Optional"
+msgstr "Facultative"
 
 #. module: chantrea_pharmacie_pos
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_delivrance__order_id
@@ -520,10 +539,7 @@ msgstr "Pharmacie de la branche à laquelle appartient cette caisse."
 
 #. module: chantrea_pharmacie_pos
 #: model:ir.model.fields,help:chantrea_pharmacie_pos.field_pos_order__chantrea_anomalie
-msgid ""
-"Pharmacy rules not met by this sale, found when it reached the server (for "
-"instance a sale made offline). The sale is kept; the responsible pharmacist "
-"is notified."
+msgid "Pharmacy rules not met by this sale, found when it reached the server (for instance a sale made offline). The sale is kept; the responsible pharmacist is notified."
 msgstr "Règles de la pharmacie non respectées par cette vente, constatées à son arrivée sur le serveur (par exemple une vente faite hors ligne). La vente est conservée ; le pharmacien responsable est prévenu."
 
 #. module: chantrea_pharmacie_pos
@@ -584,6 +600,7 @@ msgstr "Prescripteur"
 
 #. module: chantrea_pharmacie_pos
 #. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/js/delivrance_dialog.js:0
 #: code:addons/chantrea_pharmacie_pos/static/src/xml/delivrance.xml:0
 #: model:ir.model.fields.selection,name:chantrea_pharmacie_pos.selection__chantrea_delivrance__type__ordonnance
 msgid "Prescription"
@@ -622,9 +639,22 @@ msgstr "Délivrance sur ordonnance"
 #. module: chantrea_pharmacie_pos
 #. odoo-javascript
 #: code:addons/chantrea_pharmacie_pos/static/src/js/caisse_pharmacie.js:0
-#: code:addons/chantrea_pharmacie_pos/static/src/xml/delivrance.xml:0
+#: code:addons/chantrea_pharmacie_pos/static/src/js/delivrance_dialog.js:0
 msgid "Prescription required"
 msgstr "Ordonnance obligatoire"
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_config__chantrea_ordonnance_mode
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_res_company__chantrea_ordonnance_mode
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_res_config_settings__chantrea_ordonnance_mode
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_pos.res_config_settings_view_form
+msgid "Prescription-only medicines"
+msgstr "Médicaments sur ordonnance"
+
+#. module: chantrea_pharmacie_pos
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_pos.res_config_settings_view_form
+msgid "Prescriptions"
+msgstr "Ordonnances"
 
 #. module: chantrea_pharmacie_pos
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_order__chantrea_delivrance_ids
@@ -647,6 +677,18 @@ msgstr "Produit"
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_delivrance__motif_derogation
 msgid "Reason for the exception"
 msgstr "Motif de la dérogation"
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_pos.selection__res_company__chantrea_ordonnance_mode__obligatoire
+msgid "Required"
+msgstr "Obligatoire"
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,help:chantrea_pharmacie_pos.field_pos_config__chantrea_ordonnance_mode
+#: model:ir.model.fields,help:chantrea_pharmacie_pos.field_res_company__chantrea_ordonnance_mode
+#: model:ir.model.fields,help:chantrea_pharmacie_pos.field_res_config_settings__chantrea_ordonnance_mode
+msgid "Required: the sale needs a prescription or an exception approved by a pharmacist. Optional: the till offers to record the prescription, the sale can go on without it. Not asked: nothing at the till."
+msgstr "Obligatoire : la vente exige une ordonnance ou une dérogation validée par un pharmacien. Facultative : la caisse propose d'enregistrer l'ordonnance, la vente peut se faire sans. Non demandée : rien à la caisse."
 
 #. module: chantrea_pharmacie_pos
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_pharmacie__chantrea_taux_mode
@@ -688,18 +730,25 @@ msgid "Same prescription:"
 msgstr "Même ordonnance :"
 
 #. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/js/conditionnements.js:0
+msgid "Sell by"
+msgstr "Vendre par"
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/xml/delivrance.xml:0
+msgid "Sell without prescription"
+msgstr "Vendre sans ordonnance"
+
+#. module: chantrea_pharmacie_pos
 #: model:ir.model.fields,help:chantrea_pharmacie_pos.field_pos_config__chantrea_arrondi_khr
-msgid ""
-"Smallest riel note given back. Amounts to pay in riels are rounded up to it,"
-" change in riels to the nearest."
-msgstr ""
-"Plus petit billet en riels rendu. Les montants à payer en riels sont "
-"arrondis au-dessus, la monnaie en riels au plus proche."
+msgid "Smallest riel note given back. Amounts to pay in riels are rounded up to it, change in riels to the nearest."
+msgstr "Plus petit billet en riels rendu. Les montants à payer en riels sont arrondis au-dessus, la monnaie en riels au plus proche."
 
 #. module: chantrea_pharmacie_pos
 #: model:ir.model.fields,help:chantrea_pharmacie_pos.field_chantrea_pharmacie__chantrea_arrondi_khr
-msgid ""
-"Smallest riel note given back: amounts to pay in riels are rounded up to it."
+msgid "Smallest riel note given back: amounts to pay in riels are rounded up to it."
 msgstr "Plus petit billet en riels rendu : les montants à payer en riels sont arrondis au-dessus."
 
 #. module: chantrea_pharmacie_pos
@@ -721,9 +770,7 @@ msgstr "La boîte scannée a expiré le %s : elle ne peut pas être vendue."
 #. module: chantrea_pharmacie_pos
 #. odoo-javascript
 #: code:addons/chantrea_pharmacie_pos/static/src/js/caisse_pharmacie.js:0
-msgid ""
-"These medicines need a prescription or an exception approved by a "
-"pharmacist: %s. Remove them and add them again to enter it."
+msgid "These medicines need a prescription or an exception approved by a pharmacist: %s. Remove them and add them again to enter it."
 msgstr "Ces médicaments exigent une ordonnance ou une dérogation validée par un pharmacien : %s. Retirez-les puis ajoutez-les à nouveau pour la saisir."
 
 #. module: chantrea_pharmacie_pos
@@ -748,15 +795,19 @@ msgid "Type"
 msgstr "Type"
 
 #. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/js/conditionnements.js:0
+msgid "Unit"
+msgstr "Unité"
+
+#. module: chantrea_pharmacie_pos
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_delivrance__uuid
 msgid "Uuid"
 msgstr "Uuid"
 
 #. module: chantrea_pharmacie_pos
 #: model:ir.model.fields,help:chantrea_pharmacie_pos.field_pos_config__chantrea_controle_visa
-msgid ""
-"What happens when a medicine without a valid Ministry of Health registration"
-" (visa) is sold: nothing, a warning, or the sale is refused."
+msgid "What happens when a medicine without a valid Ministry of Health registration (visa) is sold: nothing, a warning, or the sale is refused."
 msgstr "Ce qui se passe quand un médicament sans enregistrement valide au Ministère de la Santé (visa) est vendu : rien, un avertissement, ou la vente est refusée."
 
 #. module: chantrea_pharmacie_pos
@@ -780,6 +831,11 @@ msgstr "— stupéfiant ou psychotrope : ordonnance obligatoire, aucune dérogat
 #. module: chantrea_pharmacie_pos
 #. odoo-javascript
 #: code:addons/chantrea_pharmacie_pos/static/src/xml/delivrance.xml:0
-msgid ""
-"— prescription only: prescription, or exception approved by a pharmacist."
+msgid "— prescription medicine: record the prescription if the patient has one."
+msgstr "— médicament sur ordonnance : enregistrez l'ordonnance si le patient en a une."
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/xml/delivrance.xml:0
+msgid "— prescription only: prescription, or exception approved by a pharmacist."
 msgstr "— sur ordonnance : ordonnance, ou dérogation validée par un pharmacien."

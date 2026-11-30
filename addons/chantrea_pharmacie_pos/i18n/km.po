@@ -6,10 +6,11 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 08:06+0000\n"
+"POT-Creation-Date: 2026-11-30 10:05+0000\n"
 "PO-Revision-Date: 2026-11-30 08:06+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
+"Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
@@ -36,8 +37,7 @@ msgstr "%s គ្មានការចុះបញ្ជីត្រឹមត្
 #. module: chantrea_pharmacie_pos
 #. odoo-javascript
 #: code:addons/chantrea_pharmacie_pos/static/src/js/caisse_pharmacie.js:0
-msgid ""
-"%s has no valid Ministry of Health registration (visa). Sell it anyway?"
+msgid "%s has no valid Ministry of Health registration (visa). Sell it anyway?"
 msgstr "%s គ្មានការចុះបញ្ជីត្រឹមត្រូវនៅក្រសួងសុខាភិបាល (វីសា)។ នៅតែលក់ឬ?"
 
 #. module: chantrea_pharmacie_pos
@@ -73,9 +73,7 @@ msgstr "%s៖ សារធាតុញៀន ឬចិត្តសាស្ត�
 #. module: chantrea_pharmacie_pos
 #. odoo-python
 #: code:addons/chantrea_pharmacie_pos/models/pos_order.py:0
-msgid ""
-"%s: prescription medicine sold without a prescription or an approved "
-"exception."
+msgid "%s: prescription medicine sold without a prescription or an approved exception."
 msgstr "%s៖ ឱសថតាមវេជ្ជបញ្ជាត្រូវបានលក់ដោយគ្មានវេជ្ជបញ្ជា ឬការលើកលែងដែលបានអនុម័ត។"
 
 #. module: chantrea_pharmacie_pos
@@ -92,10 +90,7 @@ msgstr "ការផ្តល់ឱសថដែលមាន uuid នេះមា
 #. module: chantrea_pharmacie_pos
 #. odoo-javascript
 #: code:addons/chantrea_pharmacie_pos/static/src/js/caisse_pharmacie.js:0
-msgid ""
-"A pharmacist must approve this medicine, but no pharmacist is set up on this"
-" till (employees with « Pharmacist » ticked, and « Log in with Employees » "
-"enabled)."
+msgid "A pharmacist must approve this medicine, but no pharmacist is set up on this till (employees with « Pharmacist » ticked, and « Log in with Employees » enabled)."
 msgstr "ឱសថការីត្រូវអនុម័តឱសថនេះ ប៉ុន្តែគ្មានឱសថការីត្រូវបានកំណត់នៅបញ្ជរគិតប្រាក់នេះទេ (បុគ្គលិកដែលធីក «ឱសថការី» ហើយបើក «ចូលដោយបុគ្គលិក»)។"
 
 #. module: chantrea_pharmacie_pos
@@ -137,23 +132,23 @@ msgstr "អនុម័តនៅ"
 #: model:ir.model.fields,help:chantrea_pharmacie_pos.field_pos_config__chantrea_pin_pharmacien_connecte
 #: model:ir.model.fields,help:chantrea_pharmacie_pos.field_res_company__chantrea_pin_pharmacien_connecte
 #: model:ir.model.fields,help:chantrea_pharmacie_pos.field_res_config_settings__chantrea_pin_pharmacien_connecte
-msgid ""
-"Ask for a pharmacist's PIN to approve a prescription even when the employee "
-"logged in at the till is a pharmacist."
+msgid "Ask for a pharmacist's PIN to approve a prescription even when the employee logged in at the till is a pharmacist."
 msgstr "ទាមទារលេខ PIN របស់ឱសថការីដើម្បីអនុម័តវេជ្ជបញ្ជា ទោះបីបុគ្គលិកដែលចូលបញ្ជរគិតប្រាក់ជាឱសថការីក៏ដោយ។"
 
 #. module: chantrea_pharmacie_pos
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_pos.res_config_settings_view_form
-msgid ""
-"Both fonts are embedded in the till, so receipts print the same on every "
-"device."
+msgid "Both fonts are embedded in the till, so receipts print the same on every device."
 msgstr "ពុម្ពអក្សរទាំងពីរត្រូវបានបញ្ចូលក្នុងបញ្ជរគិតប្រាក់ ដូច្នេះបង្កាន់ដៃបោះពុម្ពដូចគ្នានៅលើគ្រប់ឧបករណ៍។"
 
 #. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/xml/conditionnements.xml:0
+msgid "Box / blister"
+msgstr "ប្រអប់ / បន្ទះ"
+
+#. module: chantrea_pharmacie_pos
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_pos.res_config_settings_view_form
-msgid ""
-"By default, a pharmacist logged in at the till approves prescriptions "
-"without typing their PIN again."
+msgid "By default, a pharmacist logged in at the till approves prescriptions without typing their PIN again."
 msgstr "តាមលំនាំដើម ឱសថការីដែលបានចូលបញ្ជរគិតប្រាក់ អនុម័តវេជ្ជបញ្ជាដោយមិនចាំបាច់វាយលេខ PIN ម្តងទៀត។"
 
 #. module: chantrea_pharmacie_pos
@@ -321,6 +316,11 @@ msgid "ID"
 msgstr "លេខសម្គាល់"
 
 #. module: chantrea_pharmacie_pos
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_pos.res_config_settings_view_form
+msgid "In Cambodia prescriptions are often not presented: by default the till offers to record one, without blocking the sale."
+msgstr "នៅកម្ពុជា ជាញឹកញាប់គេមិនបង្ហាញវេជ្ជបញ្ជាទេ៖ តាមលំនាំដើម បញ្ជរគិតប្រាក់ស្នើឱ្យកត់ត្រាវេជ្ជបញ្ជា ដោយមិនរារាំងការលក់។"
+
+#. module: chantrea_pharmacie_pos
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_config__chantrea_police_ticket
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_res_company__chantrea_police_ticket
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_res_config_settings__chantrea_police_ticket
@@ -388,11 +388,28 @@ msgid "Name of the pharmacy in English, as on the licence."
 msgstr "ឈ្មោះឱសថស្ថានជាភាសាអង់គ្លេស ដូចនៅលើអាជ្ញាប័ណ្ណ។"
 
 #. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,help:chantrea_pharmacie_pos.field_pos_config__chantrea_stupefiant_ordonnance
+#: model:ir.model.fields,help:chantrea_pharmacie_pos.field_res_company__chantrea_stupefiant_ordonnance
+#: model:ir.model.fields,help:chantrea_pharmacie_pos.field_res_config_settings__chantrea_stupefiant_ordonnance
+msgid "Narcotics and psychotropics always need a prescription approved by a pharmacist, whatever the setting for prescription-only medicines."
+msgstr "សារធាតុញៀន និងចិត្តសាស្ត្រ តែងតែត្រូវការវេជ្ជបញ្ជាដែលឱសថការីអនុម័ត ទោះបីការកំណត់សម្រាប់ឱសថតាមវេជ្ជបញ្ជាយ៉ាងណាក៏ដោយ។"
+
+#. module: chantrea_pharmacie_pos
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_pos.res_config_settings_view_form
+msgid "Narcotics and psychotropics: prescription approved by a pharmacist, no exception."
+msgstr "សារធាតុញៀន និងចិត្តសាស្ត្រ៖ វេជ្ជបញ្ជាដែលឱសថការីអនុម័ត គ្មានការលើកលែង។"
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_config__chantrea_stupefiant_ordonnance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_res_company__chantrea_stupefiant_ordonnance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_res_config_settings__chantrea_stupefiant_ordonnance
+msgid "Narcotics: prescription always required"
+msgstr "សារធាតុញៀន៖ ត្រូវមានវេជ្ជបញ្ជាជានិច្ច"
+
+#. module: chantrea_pharmacie_pos
 #. odoo-javascript
 #: code:addons/chantrea_pharmacie_pos/static/src/js/delivrance_dialog.js:0
-msgid ""
-"No exception is allowed for a narcotic or psychotropic: a prescription is "
-"required."
+msgid "No exception is allowed for a narcotic or psychotropic: a prescription is required."
 msgstr "មិនអនុញ្ញាតការលើកលែងសម្រាប់សារធាតុញៀន ឬចិត្តសាស្ត្រទេ៖ ត្រូវមានវេជ្ជបញ្ជា។"
 
 #. module: chantrea_pharmacie_pos
@@ -412,6 +429,11 @@ msgstr "គ្មានឡូត៍ណាមួយនៃ %s អាចលក់�
 #: code:addons/chantrea_pharmacie_pos/static/src/js/caisse_pharmacie.js:0
 msgid "No pharmacist"
 msgstr "គ្មានឱសថការី"
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_pos.selection__res_company__chantrea_ordonnance_mode__aucune
+msgid "Not asked"
+msgstr "មិនសួរ"
 
 #. module: chantrea_pharmacie_pos
 #: model:ir.model.fields.selection,name:chantrea_pharmacie_pos.selection__res_company__chantrea_police_ticket__sans
@@ -435,18 +457,18 @@ msgstr "អត្រាផ្លូវការប្រចាំថ្ងៃ"
 
 #. module: chantrea_pharmacie_pos
 #: model:ir.model.fields,help:chantrea_pharmacie_pos.field_pos_config__chantrea_taux_mode
-msgid ""
-"Official rate: the last USD/KHR rate published by the GDT (or NBC), as on "
-"invoices. Fixed rate: the rate posted in the shop, for example 4,000 riels "
-"per dollar."
+msgid "Official rate: the last USD/KHR rate published by the GDT (or NBC), as on invoices. Fixed rate: the rate posted in the shop, for example 4,000 riels per dollar."
 msgstr "អត្រាផ្លូវការ៖ អត្រា USD/KHR ចុងក្រោយដែលអគ្គនាយកដ្ឋានពន្ធដារ (ឬធនាគារជាតិ) បានប្រកាស ដូចនៅលើវិក្កយបត្រ។ អត្រាថេរ៖ អត្រាដែលបិទនៅហាង ឧ. 4,000 រៀលក្នុង 1 ដុល្លារ។"
 
 #. module: chantrea_pharmacie_pos
 #: model:ir.model.fields,help:chantrea_pharmacie_pos.field_chantrea_pharmacie__chantrea_taux_mode
-msgid ""
-"Official rate: the last USD/KHR rate published by the GDT (or NBC). Fixed "
-"rate: the rate posted in the pharmacy, for example 4,000 riels per dollar."
+msgid "Official rate: the last USD/KHR rate published by the GDT (or NBC). Fixed rate: the rate posted in the pharmacy, for example 4,000 riels per dollar."
 msgstr "អត្រាផ្លូវការ៖ អត្រា USD/KHR ចុងក្រោយដែលអគ្គនាយកដ្ឋានពន្ធដារ (ឬធនាគារជាតិ) បានប្រកាស។ អត្រាថេរ៖ អត្រាដែលបិទនៅឱសថស្ថាន ឧ. 4,000 រៀលក្នុង 1 ដុល្លារ។"
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_pos.selection__res_company__chantrea_ordonnance_mode__facultative
+msgid "Optional"
+msgstr "ស្រេចចិត្ត"
 
 #. module: chantrea_pharmacie_pos
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_delivrance__order_id
@@ -517,10 +539,7 @@ msgstr "ឱសថស្ថាននៃសាខាដែលបញ្ជរគិ
 
 #. module: chantrea_pharmacie_pos
 #: model:ir.model.fields,help:chantrea_pharmacie_pos.field_pos_order__chantrea_anomalie
-msgid ""
-"Pharmacy rules not met by this sale, found when it reached the server (for "
-"instance a sale made offline). The sale is kept; the responsible pharmacist "
-"is notified."
+msgid "Pharmacy rules not met by this sale, found when it reached the server (for instance a sale made offline). The sale is kept; the responsible pharmacist is notified."
 msgstr "វិធានរបស់ឱសថស្ថានដែលការលក់នេះមិនបានគោរព បានរកឃើញពេលការលក់មកដល់ម៉ាស៊ីនមេ (ឧ. ការលក់ក្រៅបណ្តាញ)។ ការលក់ត្រូវបានរក្សាទុក ហើយឱសថការីទទួលខុសត្រូវត្រូវបានជូនដំណឹង។"
 
 #. module: chantrea_pharmacie_pos
@@ -581,6 +600,7 @@ msgstr "វេជ្ជបណ្ឌិតចេញវេជ្ជបញ្ជា
 
 #. module: chantrea_pharmacie_pos
 #. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/js/delivrance_dialog.js:0
 #: code:addons/chantrea_pharmacie_pos/static/src/xml/delivrance.xml:0
 #: model:ir.model.fields.selection,name:chantrea_pharmacie_pos.selection__chantrea_delivrance__type__ordonnance
 msgid "Prescription"
@@ -619,9 +639,22 @@ msgstr "ការផ្តល់ឱសថតាមវេជ្ជបញ្ជា
 #. module: chantrea_pharmacie_pos
 #. odoo-javascript
 #: code:addons/chantrea_pharmacie_pos/static/src/js/caisse_pharmacie.js:0
-#: code:addons/chantrea_pharmacie_pos/static/src/xml/delivrance.xml:0
+#: code:addons/chantrea_pharmacie_pos/static/src/js/delivrance_dialog.js:0
 msgid "Prescription required"
 msgstr "ត្រូវការវេជ្ជបញ្ជា"
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_config__chantrea_ordonnance_mode
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_res_company__chantrea_ordonnance_mode
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_res_config_settings__chantrea_ordonnance_mode
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_pos.res_config_settings_view_form
+msgid "Prescription-only medicines"
+msgstr "ឱសថតាមវេជ្ជបញ្ជា"
+
+#. module: chantrea_pharmacie_pos
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_pos.res_config_settings_view_form
+msgid "Prescriptions"
+msgstr "វេជ្ជបញ្ជា"
 
 #. module: chantrea_pharmacie_pos
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_order__chantrea_delivrance_ids
@@ -644,6 +677,18 @@ msgstr "ផលិតផល"
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_delivrance__motif_derogation
 msgid "Reason for the exception"
 msgstr "មូលហេតុនៃការលើកលែង"
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_pos.selection__res_company__chantrea_ordonnance_mode__obligatoire
+msgid "Required"
+msgstr "ចាំបាច់"
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,help:chantrea_pharmacie_pos.field_pos_config__chantrea_ordonnance_mode
+#: model:ir.model.fields,help:chantrea_pharmacie_pos.field_res_company__chantrea_ordonnance_mode
+#: model:ir.model.fields,help:chantrea_pharmacie_pos.field_res_config_settings__chantrea_ordonnance_mode
+msgid "Required: the sale needs a prescription or an exception approved by a pharmacist. Optional: the till offers to record the prescription, the sale can go on without it. Not asked: nothing at the till."
+msgstr "ចាំបាច់៖ ការលក់ត្រូវការវេជ្ជបញ្ជា ឬការលើកលែងដែលឱសថការីអនុម័ត។ ស្រេចចិត្ត៖ បញ្ជរគិតប្រាក់ស្នើឱ្យកត់ត្រាវេជ្ជបញ្ជា ការលក់អាចបន្តដោយគ្មានវា។ មិនសួរ៖ គ្មានអ្វីនៅបញ្ជរគិតប្រាក់ទេ។"
 
 #. module: chantrea_pharmacie_pos
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_pharmacie__chantrea_taux_mode
@@ -685,16 +730,25 @@ msgid "Same prescription:"
 msgstr "វេជ្ជបញ្ជាដដែល៖"
 
 #. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/js/conditionnements.js:0
+msgid "Sell by"
+msgstr "លក់តាម"
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/xml/delivrance.xml:0
+msgid "Sell without prescription"
+msgstr "លក់ដោយគ្មានវេជ្ជបញ្ជា"
+
+#. module: chantrea_pharmacie_pos
 #: model:ir.model.fields,help:chantrea_pharmacie_pos.field_pos_config__chantrea_arrondi_khr
-msgid ""
-"Smallest riel note given back. Amounts to pay in riels are rounded up to it,"
-" change in riels to the nearest."
+msgid "Smallest riel note given back. Amounts to pay in riels are rounded up to it, change in riels to the nearest."
 msgstr "ក្រដាសប្រាក់រៀលតូចបំផុតដែលអាប់ឱ្យ។ ចំនួនត្រូវបង់ជារៀលត្រូវបង្គត់ឡើង ប្រាក់អាប់ជារៀលត្រូវបង្គត់ទៅជិតបំផុត។"
 
 #. module: chantrea_pharmacie_pos
 #: model:ir.model.fields,help:chantrea_pharmacie_pos.field_chantrea_pharmacie__chantrea_arrondi_khr
-msgid ""
-"Smallest riel note given back: amounts to pay in riels are rounded up to it."
+msgid "Smallest riel note given back: amounts to pay in riels are rounded up to it."
 msgstr "ក្រដាសប្រាក់រៀលតូចបំផុតដែលអាប់ឱ្យ៖ ចំនួនត្រូវបង់ជារៀលត្រូវបង្គត់ឡើង។"
 
 #. module: chantrea_pharmacie_pos
@@ -716,9 +770,7 @@ msgstr "ប្រអប់ដែលបានស្កេនបានផុតក
 #. module: chantrea_pharmacie_pos
 #. odoo-javascript
 #: code:addons/chantrea_pharmacie_pos/static/src/js/caisse_pharmacie.js:0
-msgid ""
-"These medicines need a prescription or an exception approved by a "
-"pharmacist: %s. Remove them and add them again to enter it."
+msgid "These medicines need a prescription or an exception approved by a pharmacist: %s. Remove them and add them again to enter it."
 msgstr "ឱសថទាំងនេះត្រូវការវេជ្ជបញ្ជា ឬការលើកលែងដែលឱសថការីអនុម័ត៖ %s។ សូមដកចេញ ហើយបន្ថែមម្តងទៀតដើម្បីបញ្ចូល។"
 
 #. module: chantrea_pharmacie_pos
@@ -743,15 +795,19 @@ msgid "Type"
 msgstr "ប្រភេទ"
 
 #. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/js/conditionnements.js:0
+msgid "Unit"
+msgstr "ឯកតា"
+
+#. module: chantrea_pharmacie_pos
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_delivrance__uuid
 msgid "Uuid"
 msgstr "Uuid"
 
 #. module: chantrea_pharmacie_pos
 #: model:ir.model.fields,help:chantrea_pharmacie_pos.field_pos_config__chantrea_controle_visa
-msgid ""
-"What happens when a medicine without a valid Ministry of Health registration"
-" (visa) is sold: nothing, a warning, or the sale is refused."
+msgid "What happens when a medicine without a valid Ministry of Health registration (visa) is sold: nothing, a warning, or the sale is refused."
 msgstr "អ្វីដែលកើតឡើងពេលលក់ឱសថដែលគ្មានការចុះបញ្ជីត្រឹមត្រូវនៅក្រសួងសុខាភិបាល (វីសា)៖ គ្មានអ្វីសោះ មានការព្រមាន ឬការលក់ត្រូវបានបដិសេធ។"
 
 #. module: chantrea_pharmacie_pos
@@ -775,6 +831,11 @@ msgstr "— សារធាតុញៀន ឬចិត្តសាស្ត្�
 #. module: chantrea_pharmacie_pos
 #. odoo-javascript
 #: code:addons/chantrea_pharmacie_pos/static/src/xml/delivrance.xml:0
-msgid ""
-"— prescription only: prescription, or exception approved by a pharmacist."
+msgid "— prescription medicine: record the prescription if the patient has one."
+msgstr "— ឱសថតាមវេជ្ជបញ្ជា៖ សូមកត់ត្រាវេជ្ជបញ្ជា ប្រសិនបើអ្នកជំងឺមាន។"
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/xml/delivrance.xml:0
+msgid "— prescription only: prescription, or exception approved by a pharmacist."
 msgstr "— តាមវេជ្ជបញ្ជា៖ វេជ្ជបញ្ជា ឬការលើកលែងដែលឱសថការីអនុម័ត។"

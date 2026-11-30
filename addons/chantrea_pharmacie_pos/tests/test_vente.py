@@ -75,8 +75,23 @@ class TestVente(CaissePharmacieCase):
         self.assertEqual(enregistree.company_id, self.pp.company_id)
         self.assertFalse(commande.chantrea_a_verifier, commande.chantrea_anomalie)
 
+    def test_ordonnance_facultative_par_defaut(self):
+        """Au Cambodge, l'ordonnance n'est souvent pas présentée : par défaut, vente sans ordonnance
+        acceptée sans écart (D33) ; les stupéfiants restent sur ordonnance."""
+        self.assertEqual(self.env.company.root_id.chantrea_ordonnance_mode, "facultative")
+        commande = self.commande([self.ligne(self.amoxicilline, self.lots[(self.amoxicilline, "LOIN")])])
+        self.assertFalse(commande.chantrea_a_verifier, commande.chantrea_anomalie)
+        commande = self.commande([self.ligne(self.diazepam, self.lots[(self.diazepam, "LOIN")])])
+        self.assertIn("without a prescription", commande.chantrea_anomalie)
+
+    def test_stupefiants_sans_controle_si_desactive(self):
+        self.env.company.root_id.write({"chantrea_ordonnance_mode": "aucune", "chantrea_stupefiant_ordonnance": False})
+        commande = self.commande([self.ligne(self.diazepam, self.lots[(self.diazepam, "LOIN")])])
+        self.assertFalse(commande.chantrea_a_verifier, commande.chantrea_anomalie)
+
     def test_ordonnance_manquante_signalee_sans_refuser_la_vente(self):
-        """Vente faite hors ligne sans ordonnance : enregistrée, mais signalée au pharmacien."""
+        """Ordonnance obligatoire, vente faite hors ligne sans ordonnance : enregistrée, mais signalée."""
+        self.env.company.root_id.chantrea_ordonnance_mode = "obligatoire"
         commande = self.commande([self.ligne(self.amoxicilline, self.lots[(self.amoxicilline, "LOIN")])])
         self.assertEqual(commande.state, "paid")
         self.assertTrue(commande.chantrea_a_verifier)

@@ -13,13 +13,18 @@ synchronisation. Règles réglementaires : hypothèses réglables (`docs/pharmac
   du stock de la pharmacie ; une boîte dont la date de péremption (AI 17) est passée est refusée au scan.
 - **Visa du Ministère** absent ou expiré : rien, avertissement ou refus, selon le réglage.
 - **Conseil pharmacien** : rappel à l'ajout du médicament.
-- **Sur ordonnance** : fenêtre « ordonnance ou dérogation » — patient (nom, âge, téléphone facultatif),
-  prescripteur, établissement, n° et date de l'ordonnance, photo facultative ; ou dérogation avec motif
-  obligatoire. Validation par un **pharmacien** (employé coché « Pharmacist ») avec son **PIN**, vérifié
+- **Sur ordonnance** — réglage « Prescription-only medicines » (au Cambodge l'ordonnance n'est souvent
+  pas présentée) : **facultative** par défaut (la caisse propose de l'enregistrer, bouton « Vendre sans
+  ordonnance »), **obligatoire** (ordonnance, ou dérogation avec motif obligatoire), ou **non demandée**.
+  Fenêtre : patient (nom, âge, téléphone facultatif), prescripteur, établissement, n° et date de
+  l'ordonnance, photo facultative. Validation par un **pharmacien** (employé coché « Pharmacist ») avec son **PIN**, vérifié
   sur place (empreinte chargée par `pos_hr`, donc hors ligne). Le pharmacien connecté à la caisse n'a pas
   à retaper son PIN (réglable). « Même ordonnance » pour les médicaments suivants de la vente.
-- **Stupéfiants / psychotropes** : ordonnance obligatoire, aucune dérogation possible.
-- **Paiement** impossible tant qu'un médicament sur ordonnance n'a pas sa délivrance validée.
+- **Stupéfiants / psychotropes** : ordonnance obligatoire, aucune dérogation possible (réglage
+  « Narcotics: prescription always required », coché par défaut).
+- **Paiement** impossible tant qu'un médicament dont l'ordonnance est obligatoire n'a pas sa délivrance.
+- **À la pièce ou par boîte** : le stock est au comprimé ; bouton « Box / blister » pour vendre un
+  conditionnement entier, ou scan du code-barres de la boîte.
 - **Riels** : taux officiel ou fixe et arrondi réglés sur la fiche pharmacie (« Riels at the till »),
   repris par toutes ses caisses, modifiables une à une. Espèces $ + ៛, KHQR : `chantrea_caisse`.
 - **Ticket** khmer + langue du client : nom khmer et anglais de la pharmacie, n° de licence, n° de TVA de
@@ -30,7 +35,8 @@ synchronisation. Règles réglementaires : hypothèses réglables (`docs/pharmac
 
 ## Au serveur (réception d'une vente)
 
-La vente n'est **jamais refusée** (elle est payée). Les écarts sont notés sur la commande (« Pharmacy
+La vente n'est **jamais refusée** (elle est payée). Les écarts aux règles **en vigueur** (selon les
+réglages ci-dessous) sont notés sur la commande (« Pharmacy
 check », filtre « To check »), dans son historique, et une activité est créée pour le pharmacien
 responsable sur la fiche de la pharmacie : médicament sur ordonnance sans délivrance, stupéfiant sur
 dérogation, validation par un non-pharmacien, ordonnance incomplète, dérogation sans motif, lot périmé
@@ -38,8 +44,8 @@ ou inconnu, visa invalide en mode « blocage ».
 
 ## Configuration
 
-- *Pharmacies › Configuration › Settings* (administrateur) : police khmère du ticket, PIN même pour le
-  pharmacien connecté, contrôle du visa.
+- *Pharmacies › Configuration › Settings* (administrateur) : ordonnances (obligatoire / facultative / non
+  demandée), stupéfiants, police khmère du ticket, PIN même pour le pharmacien connecté, contrôle du visa.
 - Fiche pharmacie : « Riels at the till ». Les caisses créées par « New till » se connectent avec les
   employés ; donner un **PIN** aux pharmaciens et aux caissiers (fiche employé, onglet Paramètres RH).
 

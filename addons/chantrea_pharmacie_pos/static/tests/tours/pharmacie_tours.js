@@ -139,3 +139,21 @@ registry.category("web_tour.tours").add("ChantreaPharmacieMixteUsdKhr", {
             },
         ].flat(),
 });
+
+registry.category("web_tour.tours").add("ChantreaPharmacieSansOrdonnanceBoite", {
+    steps: () =>
+        [
+            ouvrir(),
+            // Vente par boîte entière (le stock est au comprimé).
+            ProductScreen.clickDisplayedProduct("Paracetamol 500 mg (test)"),
+            { content: "bouton conditionnement", trigger: ".chantrea-conditionnement", run: "click" },
+            { content: "boîte de 30", trigger: ".modal .selection-item:contains(Box of 30)", run: "click" },
+            ProductScreen.selectedOrderlineHas("Paracetamol 500 mg (test)", "30"),
+            // Ordonnance facultative (réglage par défaut) : vente possible sans.
+            ProductScreen.clickDisplayedProduct("Amoxicillin 500 mg (test)"),
+            { content: "pas de dérogation à choisir", trigger: ".chantrea-delivrance-dialog:not(:has(.btn-group))" },
+            { content: "vendre sans ordonnance", trigger: ".modal-footer .chantrea-sans-ordonnance", run: "click" },
+            lotDeLaLigne("Amoxicillin 500 mg (test)", "PROCHE"),
+            payerEnEspeces(),
+        ].flat(),
+});

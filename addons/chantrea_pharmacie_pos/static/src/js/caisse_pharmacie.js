@@ -9,18 +9,27 @@ import { ProductScreen } from "@point_of_sale/app/screens/product_screen/product
 import OrderPaymentValidation from "@point_of_sale/app/utils/order_payment_validation";
 import { ask, makeAwaitable } from "@point_of_sale/app/utils/make_awaitable_dialog";
 import { DelivranceDialog } from "@chantrea_pharmacie_pos/js/delivrance_dialog";
-import { controleVisa, estPerime, exigeDelivrance, lotsDisponibles } from "@chantrea_pharmacie_pos/js/regles";
+import { controleVisa, estPerime, exigenceOrdonnance, lotsDisponibles } from "@chantrea_pharmacie_pos/js/regles";
 
 const { DateTime } = luxon;
 
-/** Médicaments d'une commande qui exigent une délivrance validée et n'en ont pas. */
+/** Ce que la caisse demande pour ce médicament (réglages de la société, D33). */
+export function exigence(config, modele) {
+    return exigenceOrdonnance(
+        modele?.chantrea_delivrance,
+        config.chantrea_ordonnance_mode,
+        config.chantrea_stupefiant_ordonnance
+    );
+}
+
+/** Médicaments d'une commande dont l'ordonnance est obligatoire et absente. */
 export function lignesSansDelivrance(order) {
     return order
         .getOrderlines()
         .filter(
             (line) =>
                 line.qty > 0 &&
-                exigeDelivrance(line.product_id?.product_tmpl_id?.chantrea_delivrance) &&
+                exigence(order.config, line.product_id?.product_tmpl_id) === "obligatoire" &&
                 !line.chantrea_delivrance_id
         );
 }
@@ -159,8 +168,9 @@ patch(PosStore.prototype, {
         if (modele.chantrea_delivrance === "conseil") {
             this.notification.add(_t("%s: give the pharmacist's advice.", modele.display_name), { type: "info" });
         }
-        if (exigeDelivrance(modele.chantrea_delivrance) && !line.chantrea_delivrance_id) {
-            if (!(await this.chantreaDemanderDelivrance(order, line, modele))) {
+        const demande = exigence(this.config, modele);
+        if (demande && !line.chantrea_delivrance_id) {
+            if (!(await this.chantreaDemanderDelivrance(order, line, modele, demande))) {
                 line.delete();
                 return;
             }
@@ -168,10 +178,14 @@ patch(PosStore.prototype, {
         return line;
     },
 
-    /** Ordonnance ou dérogation pour une ligne, validée par un pharmacien. Faux si abandonnée. */
-    async chantreaDemanderDelivrance(order, line, modele) {
+    /** Ordonnance ou dérogation pour une ligne, validée par un pharmacien. Faux si la vente du
+     *  médicament est abandonnée ; vrai aussi pour une vente sans ordonnance quand elle est facultative. */
+    async chantreaDemanderDelivrance(order, line, modele, demande = "obligatoire") {
         const pharmaciens = this.models["hr.employee"]?.filter((e) => e.chantrea_pharmacien) || [];
         if (!pharmaciens.length) {
+            if (demande === "facultative") {
+                return true;
+            }
             this.dialog.add(AlertDialog, {
                 title: _t("No pharmacist"),
                 body: _t(
@@ -191,9 +205,13 @@ patch(PosStore.prototype, {
             existantes,
             pharmaciens,
             pharmacienConnecte,
+            facultative: demande === "facultative",
         });
         if (!saisie) {
             return false;
+        }
+        if (saisie.sansOrdonnance) {
+            return true;
         }
         if (saisie.existante) {
             line.update({ chantrea_delivrance_id: saisie.existante });

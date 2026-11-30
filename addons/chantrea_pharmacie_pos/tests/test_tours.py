@@ -21,6 +21,9 @@ class TestToursCaisse(CaissePharmacieCase, HttpCase):
         cls.caisse.payment_method_ids.filtered("is_cash_count").with_context(lang="en_US").name = "Cash"
         cls.pp.nom_km = "ឱសថស្ថាន (test)"
         cls.pp.write({"chantrea_taux_mode": "fixe", "chantrea_taux_fixe": 4000})
+        unite = cls.env.ref("uom.product_uom_unit")
+        boite = cls.env["uom.uom"].create({"name": "Box of 30 (test)", "relative_factor": 30, "relative_uom_id": unite.id})
+        cls.paracetamol.product_tmpl_id.uom_ids = boite
         cls.thermometre = cls.env["product.product"].create({
             "name": "Thermometer (test)", "list_price": 2.50, "available_in_pos": True, "taxes_id": [(5, 0, 0)]})
 
@@ -50,3 +53,10 @@ class TestToursCaisse(CaissePharmacieCase, HttpCase):
         self.assertEqual(especes.chantrea_montant_khr, 2100)
         self.assertEqual(commande.chantrea_taux, 4000)
         self.assertEqual(commande.chantrea_rendu_khr, 100, "2 $ + 2 100 ៛ pour 2,50 $ : 100 ៛ rendus")
+
+    def test_vente_sans_ordonnance_et_par_boite(self):
+        commande = self.lancer("ChantreaPharmacieSansOrdonnanceBoite")
+        lignes = {ligne.product_id: ligne for ligne in commande.lines}
+        self.assertEqual(lignes[self.paracetamol].qty, 30, "une boîte de 30 comprimés")
+        self.assertFalse(lignes[self.amoxicilline].chantrea_delivrance_id, "vendu sans ordonnance")
+        self.assertFalse(commande.chantrea_a_verifier, commande.chantrea_anomalie)

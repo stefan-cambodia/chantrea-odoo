@@ -3,11 +3,12 @@
 
     <!-- Fenêtre de délivrance : ordonnance (ou dérogation) + validation par un pharmacien. -->
     <t t-name="chantrea_pharmacie_pos.DelivranceDialog">
-        <Dialog title.translate="Prescription required" size="'lg'">
+        <Dialog title="titre" size="'lg'">
             <div class="chantrea-delivrance-dialog d-flex flex-column gap-3">
                 <div class="alert mb-0" t-att-class="stupefiant ? 'alert-danger' : 'alert-warning'" role="alert">
                     <strong t-esc="props.produit"/>
-                    <span t-if="stupefiant"> — narcotic or psychotropic: prescription required, no exception.</span>
+                    <span t-if="stupefiant and !props.facultative"> — narcotic or psychotropic: prescription required, no exception.</span>
+                    <span t-elif="props.facultative"> — prescription medicine: record the prescription if the patient has one.</span>
                     <span t-else=""> — prescription only: prescription, or exception approved by a pharmacist.</span>
                 </div>
 
@@ -22,7 +23,7 @@
                 </div>
 
                 <t t-if="!state.reprise">
-                    <div t-if="!stupefiant" class="btn-group" role="group">
+                    <div t-if="!stupefiant and !props.facultative" class="btn-group" role="group">
                         <button type="button" class="btn" t-att-class="state.type === 'ordonnance' ? 'btn-primary' : 'btn-outline-primary'"
                                 t-on-click="() => state.type = 'ordonnance'">Prescription</button>
                         <button type="button" class="btn" t-att-class="state.type === 'derogation' ? 'btn-primary' : 'btn-outline-primary'"
@@ -103,6 +104,8 @@
             </div>
             <t t-set-slot="footer">
                 <button class="btn btn-primary btn-lg" t-on-click="confirmer">Approve</button>
+                <button t-if="props.facultative" class="btn btn-secondary btn-lg chantrea-sans-ordonnance"
+                        t-on-click="vendreSansOrdonnance">Sell without prescription</button>
                 <button class="btn btn-secondary btn-lg" t-on-click="props.close">Cancel</button>
             </t>
         </Dialog>
