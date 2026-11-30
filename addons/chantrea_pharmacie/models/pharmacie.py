@@ -1,0 +1,178 @@
+import logging
+
+from odoo import api, fields, models
+from odoo.exceptions import AccessError, ValidationError
+
+_logger = logging.getLogger(__name__)
+
+# Champs d'adresse de la fiche pharmacie, lus et écrits sur sa branche (aucune donnée en double).
+CHAMPS_ADRESSE = ("street", "street2", "zip", "city", "state_id", "country_id", "phone", "email", "vat")
+
+
+class ChantreaPharmacie(models.Model):
+    """Une pharmacie = une branche (res.company enfant) = un entrepôt (docs/pharmacy/PLAN.md)."""
+    _name = "chantrea.pharmacie"
+    _description = "Pharmacy"
+    _inherit = ["mail.thread", "mail.activity.mixin"]
+    _order = "name"
+    _check_company_auto = True
+
+    name = fields.Char(string="Name", required=True, tracking=True,
+                       help="Name of the pharmacy in English, as on the licence.")
+    nom_km = fields.Char(string="Name in Khmer", tracking=True,
+                         help="Printed on receipts and documents, above the English name.")
+    code = fields.Char(string="Code", required=True, size=5, tracking=True,
+                       help="Short code (5 characters at most): code of the warehouse and prefix of its tills.")
+    active = fields.Boolean(default=True)
+    company_id = fields.Many2one(
+        "res.company", string="Branch", required=True, readonly=True, index=True, ondelete="restrict",
+        help="Branch of the company that runs this pharmacy. Created with the pharmacy.")
+    warehouse_id = fields.Many2one(
+        "stock.warehouse", string="Warehouse", required=True, readonly=True, check_company=True,
+        ondelete="restrict")
+    quarantaine_location_id = fields.Many2one(
+        "stock.location", string="Quarantine location", readonly=True, check_company=True,
+        help="Expired or recalled lots. Outside the stock of the tills: they never sell from it.")
+
+    street = fields.Char(related="company_id.street", readonly=False)
+    street2 = fields.Char(related="company_id.street2", readonly=False)
+    zip = fields.Char(related="company_id.zip", readonly=False)
+    city = fields.Char(related="company_id.city", readonly=False)
+    state_id = fields.Many2one(related="company_id.state_id", string="Province", readonly=False)
+    country_id = fields.Many2one(related="company_id.country_id", readonly=False)
+    phone = fields.Char(related="company_id.phone", readonly=False)
+    email = fields.Char(related="company_id.email", readonly=False)
+    vat = fields.Char(related="company_id.vat", string="VAT number (VATTIN)", readonly=False,
+                      help="Only if this pharmacy is registered for VAT. Printed on receipts and invoices.")
+
+    horaires_id = fields.Many2one(
+        "resource.calendar", string="Opening hours", check_company=True,
+        domain="[('company_id', 'in', [company_id, False])]")
+    pharmacien_responsable_id = fields.Many2one(
+        "hr.employee", string="Responsible pharmacist", tracking=True, check_company=True,
+        domain="[('company_id', '=', company_id), ('chantrea_pharmacien', '=', True)]",
+        help="Receives the licence and expiry reminders.")
+    employee_ids = fields.One2many("hr.employee", compute="_compute_employee_ids", string="Staff")
+    nb_employes = fields.Integer(compute="_compute_employee_ids", string="Staff count")
+    pricelist_id = fields.Many2one(
+        "product.pricelist", string="Pricelist", check_company=True,
+        help="Default pricelist of the tills of this pharmacy.")
+
+    _code_unique = models.Constraint("unique(code)", "Another pharmacy already uses this code.")
+    _company_unique = models.Constraint("unique(company_id)", "This branch already has a pharmacy.")
+
+    @api.depends("company_id")
+    def _compute_employee_ids(self):
+        for pharmacie in self:
+            employes = self.env["hr.employee"].search([("company_id", "=", pharmacie.company_id.id)])
+            pharmacie.employee_ids = employes
+            pharmacie.nb_employes = len(employes)
+
+    @api.constrains("warehouse_id", "company_id")
+    def _check_entrepot(self):
+        for pharmacie in self:
+            if pharmacie.warehouse_id.company_id != pharmacie.company_id:
+                raise ValidationError(self.env._(
+                    "The warehouse of %(pharmacy)s must belong to its branch.", pharmacy=pharmacie.name))
+
+    @api.constrains("pharmacien_responsable_id")
+    def _check_pharmacien_responsable(self):
+        for pharmacie in self.filtered("pharmacien_responsable_id"):
+            if not pharmacie.pharmacien_responsable_id.chantrea_pharmacien:
+                raise ValidationError(self.env._(
+                    "%(employee)s is not marked as a pharmacist.",
+                    employee=pharmacie.pharmacien_responsable_id.name))
+
+    # ------------------------------------------------------------------
+    # Création : branche, entrepôt, FEFO, quarantaine
+    # ------------------------------------------------------------------
+    @api.model_create_multi
+    def create(self, vals_list):
+        nouvelles_branches = self.env["res.company"]
+        for vals in vals_list:
+            if vals.get("code"):
+                vals["code"] = vals["code"].strip().upper()
+            adresse = {champ: vals.pop(champ) for champ in CHAMPS_ADRESSE if champ in vals}
+            if not vals.get("company_id"):
+                branche = self._creer_branche(vals.get("name"), adresse)
+                nouvelles_branches |= branche
+                vals["company_id"] = branche.id
+            elif adresse:
+                self.env["res.company"].browse(vals["company_id"]).write(adresse)
+            if not vals.get("warehouse_id"):
+                branche = self.env["res.company"].browse(vals["company_id"])
+                vals["warehouse_id"] = self._entrepot_de_la_branche(
+                    branche, vals, nouvelle=branche in nouvelles_branches).id
+        pharmacies = super().create(vals_list)
+        pharmacies._configurer_stock()
+        return pharmacies
+
+    def _creer_branche(self, nom, adresse):
+        """Branche de la société mère, ouverte aux managers des pharmacies (D2)."""
+        if not (self.env.is_superuser() or self.env.user._is_superuser()
+                or self.env.user.has_group("chantrea_pharmacie.groupe_manager")):
+            raise AccessError(self.env._("Only a pharmacies manager can create a pharmacy."))
+        mere = self.env.company.root_id
+        branche = self.env["res.company"].sudo().create({
+            "name": nom,
+            "parent_id": mere.id,
+            "country_id": mere.country_id.id,
+            **adresse,
+        })
+        managers = self.env.ref("chantrea_pharmacie.groupe_manager").sudo().all_user_ids.filtered(
+            lambda u: mere in u.company_ids)
+        (managers | self.env.user).sudo().write({"company_ids": [(4, branche.id)]})
+        _logger.info("Pharmacie « %s » : branche %s créée sous %s.", nom, branche.id, mere.name)
+        return branche
+
+    @api.model
+    def _entrepot_de_la_branche(self, branche, vals, nouvelle=False):
+        """Entrepôt de la branche, créé au besoin (Odoo n'en crée pas pour une nouvelle société).
+        Sur une branche toute neuve, il prend le nom et le code de la pharmacie."""
+        Entrepot = self.env["stock.warehouse"].sudo().with_company(branche)
+        valeurs = {"name": vals.get("name") or branche.name, "code": vals.get("code") or branche.name[:5]}
+        entrepot = Entrepot.search([("company_id", "=", branche.id)], limit=1)
+        if not entrepot:
+            entrepot = Entrepot.create({**valeurs, "company_id": branche.id, "partner_id": branche.partner_id.id})
+        elif nouvelle:
+            entrepot.write(valeurs)
+        return entrepot
+
+    def _configurer_stock(self):
+        """FEFO sur le stock de la pharmacie, emplacement de quarantaine hors du stock des
+        caisses, stock mis à jour à chaque vente (D9)."""
+        fefo = self.env.ref("product_expiry.removal_fefo")
+        for pharmacie in self:
+            entrepot = pharmacie.warehouse_id.sudo()
+            entrepot.lot_stock_id.removal_strategy_id = fefo
+            if not pharmacie.quarantaine_location_id:
+                pharmacie.quarantaine_location_id = self.env["stock.location"].sudo().create({
+                    "name": self.env._("Quarantine"),
+                    "usage": "internal",
+                    "location_id": entrepot.view_location_id.id,
+                    "company_id": pharmacie.company_id.id,
+                })
+            pharmacie.company_id.sudo().point_of_sale_update_stock_quantities = "real"
+
+    # ------------------------------------------------------------------
+    # Boutons de la fiche
+    # ------------------------------------------------------------------
+    def action_voir_stock(self):
+        self.ensure_one()
+        action = self.env["stock.quant"].with_context(
+            allowed_company_ids=self.company_id.ids)._get_quants_action()
+        action["domain"] = [("location_id", "child_of", self.warehouse_id.view_location_id.id),
+                            ("location_id.usage", "=", "internal")]
+        action["name"] = self.env._("Stock of %s", self.name)
+        return action
+
+    def action_voir_employes(self):
+        self.ensure_one()
+        return {
+            "type": "ir.actions.act_window",
+            "name": self.env._("Staff of %s", self.name),
+            "res_model": "hr.employee",
+            "view_mode": "kanban,list,form",
+            "domain": [("company_id", "=", self.company_id.id)],
+            "context": {"default_company_id": self.company_id.id},
+        }

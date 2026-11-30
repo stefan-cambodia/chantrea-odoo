@@ -3,6 +3,8 @@
     <menuitem id="menu_racine" name="Pharmacies" sequence="25"
               web_icon="chantrea_pharmacie,static/description/icon.png"
               groups="chantrea_pharmacie.groupe_pharmacien"/>
+    <menuitem id="menu_pharmacies" name="Pharmacies" parent="menu_racine" sequence="10"
+              action="action_pharmacies"/>
     <menuitem id="menu_configuration" name="Configuration" parent="menu_racine" sequence="90"
               groups="chantrea_pharmacie.groupe_manager"/>
     <menuitem id="menu_reglages" name="Settings" parent="menu_configuration" sequence="1"

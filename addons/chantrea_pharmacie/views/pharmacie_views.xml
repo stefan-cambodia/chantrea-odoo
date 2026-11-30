@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="pharmacie_view_form" model="ir.ui.view">
+        <field name="name">chantrea.pharmacie.form</field>
+        <field name="model">chantrea.pharmacie</field>
+        <field name="arch" type="xml">
+            <form string="Pharmacy">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_voir_stock" type="object" class="oe_stat_button" icon="fa-cubes"
+                                invisible="not id" groups="stock.group_stock_user">
+                            <span class="o_stat_text">Stock</span>
+                        </button>
+                        <button name="action_voir_employes" type="object" class="oe_stat_button" icon="fa-users"
+                                invisible="not id">
+                            <field name="nb_employes" widget="statinfo" string="Staff"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="active" invisible="1"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Phnom Penh Central Pharmacy"/></h1>
+                        <field name="nom_km" placeholder="ឱសថស្ថាន…"/>
+                    </div>
+                    <group>
+                        <group string="Address">
+                            <field name="street" placeholder="Street…"/>
+                            <field name="street2" placeholder="Street 2…"/>
+                            <field name="city"/>
+                            <field name="state_id" options="{'no_create': True}"/>
+                            <field name="zip"/>
+                            <field name="country_id" options="{'no_create': True}"/>
+                            <field name="phone" widget="phone"/>
+                            <field name="email" widget="email"/>
+                        </group>
+                        <group string="Organisation">
+                            <field name="code"/>
+                            <field name="company_id" invisible="not id" groups="base.group_multi_company"/>
+                            <field name="warehouse_id" invisible="not id"/>
+                            <field name="quarantaine_location_id" invisible="not id" groups="stock.group_stock_multi_locations"/>
+                            <field name="pharmacien_responsable_id" invisible="not id"/>
+                            <field name="horaires_id" invisible="not id"/>
+                            <field name="pricelist_id" invisible="not id" groups="product.group_product_pricelist"/>
+                            <field name="vat"/>
+                        </group>
+                    </group>
+                    <div class="text-muted" invisible="id">
+                        Saving creates the branch of this pharmacy, its warehouse (first-expiry-first-out)
+                        and its quarantine location.
+                    </div>
+                    <notebook invisible="not id">
+                        <page string="Staff" name="personnel">
+                            <field name="employee_ids" readonly="1">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="job_title"/>
+                                    <field name="chantrea_pharmacien"/>
+                                    <field name="work_phone"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="pharmacie_view_list" model="ir.ui.view">
+        <field name="name">chantrea.pharmacie.list</field>
+        <field name="model">chantrea.pharmacie</field>
+        <field name="arch" type="xml">
+            <list string="Pharmacies">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="nom_km" optional="show"/>
+                <field name="city"/>
+                <field name="state_id" optional="show"/>
+                <field name="pharmacien_responsable_id" optional="show"/>
+                <field name="phone" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="pharmacie_view_kanban" model="ir.ui.view">
+        <field name="name">chantrea.pharmacie.kanban</field>
+        <field name="model">chantrea.pharmacie</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between">
+                            <field name="name" class="fw-bold fs-5"/>
+                            <field name="code" class="badge text-bg-secondary"/>
+                        </div>
+                        <field name="nom_km"/>
+                        <div class="text-muted">
+                            <field name="city"/> <field name="state_id"/>
+                        </div>
+                        <field name="pharmacien_responsable_id" widget="many2one_avatar_employee"/>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="pharmacie_view_search" model="ir.ui.view">
+        <field name="name">chantrea.pharmacie.search</field>
+        <field name="model">chantrea.pharmacie</field>
+        <field name="arch" type="xml">
+            <search string="Pharmacies">
+                <field name="name" filter_domain="['|', '|', ('name', 'ilike', self), ('nom_km', 'ilike', self), ('code', 'ilike', self)]"/>
+                <field name="state_id"/>
+                <field name="pharmacien_responsable_id"/>
+                <separator/>
+                <filter string="Archived" name="inactive" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter string="Province" name="groupby_province" context="{'group_by': 'state_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_pharmacies" model="ir.actions.act_window">
+        <field name="name">Pharmacies</field>
+        <field name="res_model">chantrea.pharmacie</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your first pharmacy</p>
+            <p>Each pharmacy gets its own branch, warehouse and tills.</p>
+        </field>
+    </record>
+</odoo>

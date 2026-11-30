@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_pharmacie_assistant,chantrea.pharmacie assistant,model_chantrea_pharmacie,groupe_assistant,1,0,0,0
+access_pharmacie_manager,chantrea.pharmacie manager,model_chantrea_pharmacie,groupe_manager,1,1,1,1

@@ -16,8 +16,12 @@
     ],
     "data": [
         "security/groupes.xml",
+        "security/ir.model.access.csv",
+        "security/regles.xml",
         "data/reglages.xml",
         "views/res_config_settings_views.xml",
+        "views/pharmacie_views.xml",
+        "views/hr_employee_views.xml",
         "views/menus.xml",
     ],
     "installable": True,

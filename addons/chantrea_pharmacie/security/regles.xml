@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Cloisonnement : on ne voit que les pharmacies auxquelles on est affecté (leur branche
+         fait partie de ses sociétés), qu'elles soient cochées ou non dans le sélecteur de
+         sociétés (D24). Les caisses, le stock, etc. suivent les règles multi-sociétés d'Odoo. -->
+    <record id="regle_pharmacie_societes" model="ir.rule">
+        <field name="name">Pharmacy: allowed companies</field>
+        <field name="model_id" ref="model_chantrea_pharmacie"/>
+        <field name="domain_force">[('company_id', 'in', user.company_ids.ids)]</field>
+    </record>
+</odoo>
