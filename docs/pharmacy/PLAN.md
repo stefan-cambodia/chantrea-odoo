@@ -1,6 +1,6 @@
 # Pharmacies au Cambodge — plan
 
-État : **proposition, en attente de validation** (30/11/2026). Décisions et hypothèses :
+État : **validé le 30/11/2026** (« vas-y ») ; **lot 0 terminé le 30/11/2026**, lot 1 en attente de ton feu vert. Décisions et hypothèses :
 [DECISIONS.md](DECISIONS.md). Les règles réglementaires sont des hypothèses à valider avec le
 pharmacien responsable : elles sont configurables, jamais codées en dur.
 
@@ -44,7 +44,15 @@ chantrea_kh  (nouveau, lot 0)            socle cambodgien générique : USD + KH
 Aucun module OCA ni Enterprise, aucune bibliothèque nouvelle. Seul fichier tiers envisagé : la
 police Noto Sans Khmer (licence OFL) dans les assets de la caisse, **soumise à ton accord** (D14).
 
-### Lot 0 — séparation du socle cambodgien (préalable)
+### Lot 0 — séparation du socle cambodgien (préalable) — terminé
+
+Bilan : profil Chantrea 148 tests verts (base neuve et mise à jour), profil pharmacie 71 tests verts
+(`chantrea_kh`, `chantrea_kh_facture`, `chantrea_caisse` sans aucun module de Chantrea Systems),
+mise à jour d'une copie de la base `chantrea` sans erreur ni avertissement, démo `pharmacie`
+installée à côté (https://localhost:8444). Écarts au plan : `report.url`, l'expéditeur des courriels
+et la langue anglaise par défaut des nouveaux contacts sont aussi passés dans `chantrea_kh` (D21) ;
+plus de `config_initiale_pharmacie.py` : `config_initiale.py` lit `SOCIETE_NOM`.
+
 
 Aujourd'hui `chantrea_caisse` → `chantrea_kh_facture` → `chantrea_base`, et l'installation de
 `chantrea_base` renomme la société en « Chantrea Systems », pose son logo et dépend de `project`,
@@ -54,21 +62,24 @@ Aujourd'hui `chantrea_caisse` → `chantrea_kh_facture` → `chantrea_base`, et 
   de `chantrea_base` : `outils_km.py`, `libelles_documents.py`, `models/ir_actions_report.py`
   (contexte `km` des rapports), `models/res_partner_bank.py` (correctif KHQR),
   `models/account_chart_template.py` et la partie « devise USD, riel actif » du hook, activation
-  des langues, format de date anglais `jj/mm/aaaa`, et leurs tests (`test_outils_km`,
-  `test_libelles_documents`, `test_khqr`).
+  des langues, format de date anglais `jj/mm/aaaa`, adresse interne du moteur PDF (`report.url`),
+  expéditeur des courriels (`mail.alias.domain`), et leurs tests (`test_outils_km`,
+  `test_libelles_documents`, `test_khqr`, partie générique de `test_configuration`).
 - `chantrea_base` dépend de `chantrea_kh` et garde : nom, logo et couleurs, groupes Technicien /
-  Direction, paramètres (2FA, invitation, `report.url`), domaine d'alias.
+  Direction, paramètres (2FA, portail sur invitation, réinitialisation du mot de passe).
 - `chantrea_kh_facture` et `chantrea_caisse` dépendent de `chantrea_kh` au lieu de `chantrea_base`.
   Imports à corriger : `odoo.addons.chantrea_base.libelles_documents` / `.outils_km`
   (caisse, factures, portail, parc).
 - Aucun champ ni enregistrement XML ne change de module (vérifié : `chantrea_base` ne définit
   que des méthodes) ; `-u chantrea_base` installe `chantrea_kh` automatiquement (dépendance nouvelle).
-- **Profils de base** dans les scripts : `scripts/modules.txt` (Chantrea Systems, inchangé) et
-  `scripts/modules_pharmacie.txt` ; `scripts/tests.sh --profil pharmacie` (base `pharmacie_test`),
-  `scripts/lib/config_initiale_pharmacie.py` (société « Pharmacie (DÉMO) », Cambodge, USD).
+- **Profils de base** dans les scripts (`scripts/lib/env.sh`, `PROFIL` dans `.env`) :
+  `scripts/modules.txt` (Chantrea Systems) et `scripts/modules_pharmacie.txt` ;
+  `scripts/tests.sh --profil pharmacie` (base `pharmacie_test`) ; `config_initiale.py` nomme la
+  société d'après `SOCIETE_NOM` (« Pharmacy » par défaut dans le profil pharmacie).
   `tests.sh --rapide` n'installe plus tous les `chantrea_*` dans chaque base, seulement ceux du profil.
-- Démo pharmacie en local : un second projet Compose (`-p pharmacie`, fichier `.env.pharmacie`,
-  base `pharmacie`, ports 8081/8444), sans toucher à la base de travail `chantrea`.
+- Démo pharmacie en local : un second projet Compose (`COMPOSE_PROJECT_NAME=pharmacie` dans
+  `.env.pharmacie`, choisi par `CHANTREA_ENV=.env.pharmacie`), base `pharmacie`, ports 8081/8444,
+  Mailpit 8026, sans toucher à la base de travail `chantrea`.
 - Contrôle : `scripts/tests.sh` (profil Chantrea) identique avant/après, et mise à jour d'une
   **copie** de la base `chantrea` sans erreur ni avertissement.
 
@@ -278,7 +289,7 @@ comprimé + blister + boîte ; plusieurs lots par produit dont **un périmé** e
 
 | Lot | Contenu | Étapes (≈ un commit chacune) |
 |---|---|---|
-| **0** | séparation `chantrea_kh`, profils de base, projet Compose « pharmacie » | 1. `chantrea_kh` + déplacement du générique ; 2. dépendances et imports des modules existants ; 3. profils dans les scripts ; 4. Compose pharmacie |
+| **0** ✅ | séparation `chantrea_kh`, profils de base, projet Compose « pharmacie » | 1. `chantrea_kh` + déplacement du générique ; 2. dépendances et imports des modules existants ; 3. profils dans les scripts ; 4. Compose pharmacie |
 | **1** | socle back-office | 1. squelette, groupes, réglages ; 2. pharmacies, branches, entrepôt, FEFO, quarantaine ; 3. licences + alerte ; 4. médicaments, listes, visa, conditionnements ; 5. liaison caisse ; 6. règles d'accès + tests de cloisonnement ; 7. traductions, README ; 8. démo |
 | **2** | caisse de pharmacie | 1. chargement des données ; 2. lots FEFO, blocage, GS1 ; 3. délivrance : ordonnance + PIN, dérogation, stupéfiants ; 4. contrôles serveur ; 5. taux par pharmacie ; 6. ticket bilingue + police ; 7. tours ; 8. README, traductions |
 | **3** | registres et pilotage | 1. ordonnances ; 2. registre des stupéfiants + PDF ; 3. dérogations ; 4. péremptions, quarantaine ; 5. réappro et transferts entre pharmacies ; 6. rapports et tableau de bord |

@@ -1,7 +1,7 @@
 # Pharmacies — décisions et hypothèses
 
 « Validé » = choisi par toi ; « Proposé » = choix par défaut (le plus simple et configurable),
-à confirmer ou corriger. Les règles réglementaires sont des hypothèses à faire valider par le
+adopté avec le plan le 30/11/2026, à corriger quand tu veux. Les règles réglementaires sont des hypothèses à faire valider par le
 pharmacien responsable.
 
 | # | Décision | Statut |
@@ -25,3 +25,6 @@ pharmacien responsable.
 | D17 | Si l'employé connecté à la caisse est pharmacien, pas de second PIN pour valider (réglage par caisse). | Proposé |
 | D18 | Données patients minimales en lots 1-3 : nom, âge, téléphone facultatifs, lisibles par les pharmaciens seulement. Allergies et historique : lot 4. | Proposé |
 | D19 | Alertes de péremption adressées au pharmacien responsable de la pharmacie qui détient le lot (et non au responsable du produit, comportement natif de `product_expiry`), aux seuils 90 et 30 jours (réglables). | Proposé |
+| D20 | Bases pharmacie : double authentification par courriel pour les utilisateurs internes (`auth_totp_mail`, données patients), réglée par `config_initiale.py` comme chez Chantrea Systems. | Proposé |
+| D21 | `report.url` (moteur PDF par le réseau Docker), l'expéditeur `EMAIL_FROM` des courriels et la langue **anglaise par défaut des nouveaux contacts** vont dans `chantrea_kh` : communs à toutes les bases (sans ce dernier réglage, une base installée en français imprimerait les tickets et factures en khmer + français). | Proposé |
+| D22 | Profils par `PROFIL` dans `.env` (`chantrea` / `pharmacie`) et, pour une seconde base sur le même poste, `CHANTREA_ENV=.env.pharmacie` (projet Compose séparé). Les scripts de sauvegarde lisent toujours `.env` (une base par installation). | Proposé |
