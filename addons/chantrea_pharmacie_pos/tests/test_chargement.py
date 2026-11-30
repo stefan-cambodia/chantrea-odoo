@@ -68,3 +68,17 @@ class TestChargement(CaissePharmacieCase):
         self.caisse.chantrea_taux_fixe = 4100
         self.assertEqual(self.caisse.chantrea_taux_caisse, 4100)
         self.assertTrue(autre.module_pos_hr, "caisse de pharmacie connectée avec les employés")
+
+    def test_police_du_ticket_choisie_par_l_administrateur(self):
+        self.assertEqual(self.caisse.chantrea_police_ticket, "sans", "Noto Sans Khmer par défaut")
+        self.env.company.root_id.chantrea_police_ticket = "serif"
+        self.assertEqual(self.pp.company_id.chantrea_police_ticket, "serif", "recopié sur les branches")
+        self.assertEqual(self.caisse.chantrea_police_ticket, "serif")
+        reglages = self.env["res.config.settings"].create({})
+        self.assertEqual(reglages.chantrea_police_ticket, "serif")
+
+    def test_polices_embarquees_avec_leur_licence(self):
+        from odoo.tools import file_path
+        for fichier in ("NotoSansKhmer-Regular.ttf", "NotoSansKhmer-Bold.ttf", "NotoSerifKhmer-Regular.ttf",
+                        "NotoSerifKhmer-Bold.ttf", "OFL.txt"):
+            self.assertTrue(file_path(f"chantrea_pharmacie_pos/static/src/fonts/{fichier}"))

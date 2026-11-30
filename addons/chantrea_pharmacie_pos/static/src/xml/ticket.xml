@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+
+    <!-- En-tête : pharmacie en khmer et en anglais, n° de licence du Ministère de la Santé. -->
+    <t t-name="chantrea_pharmacie_pos.ReceiptHeader" t-inherit="point_of_sale.ReceiptHeader" t-inherit-mode="extension">
+        <xpath expr="//img[hasclass('pos-receipt-logo')]" position="after">
+            <t t-set="chantrea_config" t-value="order.config"/>
+            <div t-if="chantrea_config.chantrea_pharmacie_id" class="chantrea-ticket-pharmacie text-center pt-2" t-translation="off">
+                <div t-if="chantrea_config.chantrea_pharmacie_nom_km" class="km-inline fw-bold fs-5" t-esc="chantrea_config.chantrea_pharmacie_nom_km"/>
+                <div class="fw-bold" t-esc="chantrea_config.chantrea_pharmacie_nom"/>
+                <div t-if="chantrea_config.chantrea_licence_numero" style="font-size: 85%;">
+                    <span class="km-inline">លេខអាជ្ញាប័ណ្ណ</span> / <span class="en-inline" t-esc="chantreaTr('Licence No.')">Licence No.</span> <t t-esc="chantrea_config.chantrea_licence_numero"/>
+                </div>
+            </div>
+        </xpath>
+    </t>
+
+    <!-- Police khmère choisie ; ordonnances et dérogations après les lignes. -->
+    <t t-name="chantrea_pharmacie_pos.OrderReceipt" t-inherit="point_of_sale.OrderReceipt" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('pos-receipt')]" position="attributes">
+            <attribute name="t-att-class">chantreaClassePolice</attribute>
+        </xpath>
+        <xpath expr="//OrderDisplay" position="after">
+            <div t-foreach="chantreaDelivrances" t-as="delivrance" t-key="delivrance.uuid"
+                 class="chantrea-ticket-delivrance mt-2 pt-1" t-translation="off">
+                <t t-if="delivrance.type === 'derogation'">
+                    <div><span class="km-inline">ការលើកលែង</span> / <span class="en-inline" t-esc="chantreaTr('Dispensed without prescription')">Dispensed without prescription</span></div>
+                </t>
+                <t t-else="">
+                    <div>
+                        <span class="km-inline">វេជ្ជបញ្ជា</span> / <span class="en-inline" t-esc="chantreaTr('Prescription')">Prescription</span> <t t-esc="delivrance.numero_ordonnance"/> (<t t-esc="chantreaDateOrdonnance(delivrance)"/>)
+                    </div>
+                    <div>
+                        <span class="km-inline">វេជ្ជបណ្ឌិត</span> / <span class="en-inline" t-esc="chantreaTr('Prescriber')">Prescriber</span>: <t t-esc="delivrance.prescripteur_nom"/><t t-if="delivrance.prescripteur_etablissement">, <t t-esc="delivrance.prescripteur_etablissement"/></t>
+                    </div>
+                </t>
+                <div>
+                    <span class="km-inline">ឱសថការី</span> / <span class="en-inline" t-esc="chantreaTr('Pharmacist')">Pharmacist</span>: <t t-esc="delivrance.employe_validateur_id?.name"/>
+                </div>
+            </div>
+        </xpath>
+    </t>
+</templates>

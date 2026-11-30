@@ -1,0 +1,40 @@
+// Polices khmères embarquées (D14), limitées aux caractères khmers (unicode-range) : le reste du
+// ticket garde la police de la caisse. Choix de la police : réglages du module (administrateur).
+$chantrea-polices: (
+    "Chantrea Khmer Sans": "NotoSansKhmer",
+    "Chantrea Khmer Serif": "NotoSerifKhmer",
+);
+@each $famille, $fichier in $chantrea-polices {
+    @font-face {
+        font-family: $famille;
+        src: url("/chantrea_pharmacie_pos/static/src/fonts/#{$fichier}-Regular.ttf") format("truetype");
+        font-weight: 400;
+        font-display: block;
+        unicode-range: U+1780-17FF, U+19E0-19FF, U+200B-200D, U+25CC;
+    }
+    @font-face {
+        font-family: $famille;
+        src: url("/chantrea_pharmacie_pos/static/src/fonts/#{$fichier}-Bold.ttf") format("truetype");
+        font-weight: 700;
+        font-display: block;
+        unicode-range: U+1780-17FF, U+19E0-19FF, U+200B-200D, U+25CC;
+    }
+}
+
+.pos-receipt.chantrea-police-sans {
+    font-family: "Chantrea Khmer Sans", var(--bs-body-font-family, sans-serif);
+}
+.pos-receipt.chantrea-police-serif {
+    font-family: "Chantrea Khmer Serif", var(--bs-body-font-family, sans-serif);
+}
+
+.pos-receipt .chantrea-ticket-pharmacie {
+    line-height: 1.3;
+}
+.pos-receipt .chantrea-ticket-delivrance {
+    border-top: 1px dashed currentColor;
+    font-size: 85%;
+}
+.chantrea-delivrance-dialog .form-label {
+    font-size: 0.9rem;
+}

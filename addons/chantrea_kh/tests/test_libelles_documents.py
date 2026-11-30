@@ -13,6 +13,7 @@ GABARITS = [
     "chantrea_kh_facture/report/devis_kh.xml",
     "chantrea_parc/report/rapport_intervention.xml",
     "chantrea_caisse/static/src/xml/caisse.xml",
+    "chantrea_pharmacie_pos/static/src/xml/ticket.xml",
 ]
 # tr('Texte') ou tr('Texte', 'clé') dans les rapports, chantreaTr('Texte') dans le ticket.
 APPEL = re.compile(r"""(?:\btr|chantreaTr)\('((?:[^'\\]|\\.)*)'(?:,\s*'([^']*)')?\)""")

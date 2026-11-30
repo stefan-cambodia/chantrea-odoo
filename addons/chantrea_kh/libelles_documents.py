@@ -133,6 +133,13 @@ LIBELLES = {
     "Total in riels": {"fr": "Total en riels", "ru": "В риелях", "zh": "瑞尔总计"},
     "Received": {"fr": "Reçu", "ru": "Получено", "zh": "已收"},
     "on": {"fr": "sur", "ru": "на", "zh": "基数"},
+    # Ticket de pharmacie (chantrea_pharmacie_pos)
+    "Licence No.": {"fr": "N° de licence", "ru": "№ лицензии", "zh": "许可证号"},
+    "Prescription": {"fr": "Ordonnance", "ru": "Рецепт", "zh": "处方"},
+    "Prescriber": {"fr": "Prescripteur", "ru": "Врач", "zh": "开方医生"},
+    "Pharmacist": {"fr": "Pharmacien", "ru": "Фармацевт", "zh": "药剂师"},
+    "Dispensed without prescription": {"fr": "Délivré sans ordonnance", "ru": "Отпущено без рецепта",
+                                       "zh": "无处方发药"},
     # Noms de taxes du plan comptable cambodgien (l10n_kh) qu'Odoo ne traduit pas dans toutes ces langues.
     "VAT 10%": {"fr": "TVA 10 %", "ru": "НДС 10%", "zh": "增值税 10%"},
 }
