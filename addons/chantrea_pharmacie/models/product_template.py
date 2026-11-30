@@ -141,8 +141,8 @@ class ProductTemplate(models.Model):
     def create(self, vals_list):
         for vals in vals_list:
             if vals.get("chantrea_medicament"):
-                for champ, valeur in self._chantrea_valeurs_medicament().items():
-                    vals.setdefault(champ, valeur)
+                # Imposé (et non par défaut) : créé depuis une variante, Odoo passe « sans suivi ».
+                vals.update(self._chantrea_valeurs_medicament())
                 if "categ_id" not in vals:
                     vals["categ_id"] = self.env.ref("chantrea_pharmacie.categorie_medicaments").id
         return super().create(vals_list)
