@@ -57,6 +57,20 @@ docker compose stop / start       # arrêter / relancer
 scripts/verifier_modules.sh       # état et licence des modules
 ```
 
+## Bases de clients pharmacie (profils)
+
+Le même dépôt sert aussi à installer la base d'un **client pharmacie** (une base par client,
+voir [docs/pharmacy/PLAN.md](docs/pharmacy/PLAN.md)). Le profil se choisit par `PROFIL` dans `.env` :
+`chantrea` (défaut, modules de `scripts/modules.txt`) ou `pharmacie` (`scripts/modules_pharmacie.txt`,
+société nommée par `SOCIETE_NOM`). Les modules propres à Chantrea Systems (`chantrea_base`, portail,
+parc, OCA) ne sont jamais installés dans une base pharmacie.
+
+```bash
+scripts/tests.sh --profil pharmacie            # tests dans une base « pharmacie_test » neuve
+cp .env.pharmacie.example .env.pharmacie       # base de démonstration à côté de celle de Chantrea
+CHANTREA_ENV=.env.pharmacie scripts/init_local.sh   # → https://localhost:8444, Mailpit http://localhost:8026
+```
+
 ## Ajouter un module
 
 1. **Module maison** : créer `addons/chantrea_xxx/` (avec `__manifest__.py`), puis :

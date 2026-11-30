@@ -1,12 +1,13 @@
 # Exécuté par scripts/init_local.sh et scripts/init_serveur.sh dans « odoo shell », AVANT l'installation
 # de la comptabilité : le pays de la société doit être le Cambodge pour que
 # le plan comptable l10n_kh soit choisi.
-# Ces réglages seront repris de façon déclarative par le module chantrea_base.
+# Nom de la société : SOCIETE_NOM (scripts/lib/env.sh, selon le profil de la base).
+# Les réglages communs sont ensuite repris par chantrea_kh (et chantrea_base pour Chantrea Systems).
 import os
 
 company = env.ref("base.main_company")
 company.write({
-    "name": "Chantrea Systems",
+    "name": os.environ.get("SOCIETE_NOM") or "Chantrea Systems",
     "country_id": env.ref("base.kh").id,
     "currency_id": env.ref("base.USD").id,
     # Société en cours d'immatriculation : champs légaux laissés vides.

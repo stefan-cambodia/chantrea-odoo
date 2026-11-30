@@ -1,5 +1,5 @@
 # Modules à installer, un par ligne (les dépendances suivent automatiquement).
-# Lu par scripts/init_local.sh et scripts/verifier_modules.py.
+# Base de Chantrea Systems (profil « chantrea »). Lu par scripts/lib/env.sh.
 
 # Odoo 19 Community
 contacts
@@ -32,6 +32,7 @@ fieldservice_account
 fieldservice_stock
 
 # Modules maison (addons/)
+chantrea_kh
 chantrea_base
 chantrea_kh_facture
 chantrea_portail

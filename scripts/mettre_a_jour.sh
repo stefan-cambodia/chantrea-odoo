@@ -6,7 +6,7 @@
 #   scripts/mettre_a_jour.sh chantrea_parc,...   # seulement ceux-là
 set -euo pipefail
 cd "$(dirname "$0")/.."
-set -a; . ./.env; set +a
+. scripts/lib/env.sh
 DB="${ODOO_DB_NAME:-chantrea}"
 MODULES="${1:-all}"
 

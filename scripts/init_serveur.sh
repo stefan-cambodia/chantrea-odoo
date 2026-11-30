@@ -11,7 +11,7 @@ cd "$(dirname "$0")/.."
 . scripts/lib/commun_sauvegarde.sh
 
 [ -f .env ] || { echo "Fichier .env absent : cp .env.example .env puis le remplir (docs/DEPLOIEMENT.md)."; exit 1; }
-set -a; . ./.env; set +a
+. scripts/lib/env.sh
 DB="${ODOO_DB_NAME:-chantrea}"
 UTILISATEUR_PG="${POSTGRES_USER:-odoo}"
 
@@ -61,10 +61,10 @@ echo "==> 1/5 Création de la base « ${DB} » en français"
 run odoo odoo -d "$DB" -i base --load-language=fr_FR --stop-after-init --no-http
 
 echo "==> 2/5 Société (Cambodge, USD), administrateur, double authentification, adresse publique"
-run -e ADMIN_EMAIL -e ADMIN_PASSWORD -e URL_PUBLIQUE odoo odoo shell -d "$DB" --no-http < scripts/lib/config_initiale.py
+run -e ADMIN_EMAIL -e ADMIN_PASSWORD -e URL_PUBLIQUE -e SOCIETE_NOM odoo odoo shell -d "$DB" --no-http < scripts/lib/config_initiale.py
 
 echo "==> 3/5 Installation des modules"
-MODULES=$(grep -vE '^\s*(#|$)' scripts/modules.txt | paste -sd, -)
+MODULES=$(modules_du_profil)
 run odoo odoo -d "$DB" -i "$MODULES" --stop-after-init --no-http
 run odoo odoo shell -d "$DB" --no-http --log-level=warn < scripts/lib/recuperer_taux.py \
   || echo "    Taux USD/KHR non récupéré : la tâche quotidienne réessaiera, ou saisissez-le à la main."

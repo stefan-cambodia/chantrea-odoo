@@ -3,7 +3,12 @@
 # de test dans demo-pdf/. Ne jamais lancer sur le serveur.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-set -a; . ./.env; set +a
+. scripts/lib/env.sh
+
+if [ "$PROFIL" != chantrea ]; then
+  echo "Refusé : ces données de démo sont celles de Chantrea Systems (profil « $PROFIL »)."
+  exit 1
+fi
 
 if [ "${DOMAINE:-}" != "localhost" ]; then
   echo "Refusé : DOMAINE n'est pas « localhost ». Les données de démo sont réservées au poste local."

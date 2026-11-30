@@ -1,5 +1,5 @@
 # Exécuté dans « odoo shell » : affiche l'état et la licence de chaque module
-# demandé (scripts/modules.txt) et de ses dépendances hors Odoo standard.
+# demandé (fichier de modules du profil, scripts/lib/env.sh) et de ses dépendances hors Odoo standard.
 from odoo.modules.module import get_module_path
 
 with open("/tmp/modules.txt") as f:

@@ -1,0 +1,16 @@
+# Base d'un client pharmacie (profil « pharmacie », docs/pharmacy/PLAN.md), un module par ligne
+# (les dépendances suivent automatiquement). Lu par scripts/lib/env.sh.
+
+# Odoo 19 Community
+contacts
+account
+l10n_kh
+auth_totp_mail
+purchase
+stock
+point_of_sale
+
+# Modules maison (addons/)
+chantrea_kh
+chantrea_kh_facture
+chantrea_caisse
