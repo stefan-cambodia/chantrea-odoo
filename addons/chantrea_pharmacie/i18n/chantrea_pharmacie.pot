@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 06:07+0000\n"
-"PO-Revision-Date: 2026-11-30 06:07+0000\n"
+"POT-Creation-Date: 2026-11-30 14:33+0000\n"
+"PO-Revision-Date: 2026-11-30 14:33+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -235,6 +235,7 @@ msgstr ""
 
 #. module: chantrea_pharmacie
 #: model:ir.model.fields,help:chantrea_pharmacie.field_hr_employee__chantrea_pharmacien
+#: model:ir.model.fields,help:chantrea_pharmacie.field_hr_employee_public__chantrea_pharmacien
 msgid ""
 "Can approve prescriptions and dispensing exceptions at the till with their "
 "PIN."
@@ -248,6 +249,12 @@ msgstr ""
 #. module: chantrea_pharmacie
 #: model:chantrea.pharmacie.classe,name:chantrea_pharmacie.classe_atc_c
 msgid "Cardiovascular system"
+msgstr ""
+
+#. module: chantrea_pharmacie
+#. odoo-python
+#: code:addons/chantrea_pharmacie/models/pos_config.py:0
+msgid "Cash %s"
 msgstr ""
 
 #. module: chantrea_pharmacie
@@ -378,6 +385,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_type_licence__display_name
 #: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_voie__display_name
 #: model:ir.model.fields,field_description:chantrea_pharmacie.field_hr_employee__display_name
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_hr_employee_public__display_name
 #: model:ir.model.fields,field_description:chantrea_pharmacie.field_pos_config__display_name
 #: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__display_name
 #: model:ir.model.fields,field_description:chantrea_pharmacie.field_res_company__display_name
@@ -549,6 +557,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_type_licence__id
 #: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_voie__id
 #: model:ir.model.fields,field_description:chantrea_pharmacie.field_hr_employee__id
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_hr_employee_public__id
 #: model:ir.model.fields,field_description:chantrea_pharmacie.field_pos_config__id
 #: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__id
 #: model:ir.model.fields,field_description:chantrea_pharmacie.field_res_company__id
@@ -1046,6 +1055,7 @@ msgstr ""
 
 #. module: chantrea_pharmacie
 #: model:ir.model.fields,field_description:chantrea_pharmacie.field_hr_employee__chantrea_pharmacien
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_hr_employee_public__chantrea_pharmacien
 #: model:res.groups,name:chantrea_pharmacie.groupe_pharmacien
 msgid "Pharmacist"
 msgstr ""
@@ -1057,6 +1067,7 @@ msgstr ""
 
 #. module: chantrea_pharmacie
 #: model:ir.model.fields,field_description:chantrea_pharmacie.field_hr_employee__chantrea_numero_ordre
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_hr_employee_public__chantrea_numero_ordre
 msgid "Pharmacist registration No."
 msgstr ""
 
@@ -1140,6 +1151,11 @@ msgid "Psycholeptics"
 msgstr ""
 
 #. module: chantrea_pharmacie
+#: model:ir.model,name:chantrea_pharmacie.model_hr_employee_public
+msgid "Public Employee"
+msgstr ""
+
+#. module: chantrea_pharmacie
 #. odoo-python
 #: code:addons/chantrea_pharmacie/models/pharmacie.py:0
 msgid "Quarantine"
@@ -1190,6 +1206,7 @@ msgstr ""
 
 #. module: chantrea_pharmacie
 #: model:ir.model.fields,help:chantrea_pharmacie.field_hr_employee__chantrea_numero_ordre
+#: model:ir.model.fields,help:chantrea_pharmacie.field_hr_employee_public__chantrea_numero_ordre
 msgid ""
 "Registration number of the pharmacist with the professional body (optional)."
 msgstr ""
