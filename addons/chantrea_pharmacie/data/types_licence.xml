@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Types de licence (hypothèse à valider, D16) : modifiables, archivables, extensibles. -->
+<odoo noupdate="1">
+    <record id="type_licence_pharmacie" model="chantrea.pharmacie.type.licence">
+        <field name="name">Pharmacy</field>
+        <field name="sequence">10</field>
+    </record>
+    <record id="type_licence_depot_a" model="chantrea.pharmacie.type.licence">
+        <field name="name">Depot A</field>
+        <field name="sequence">20</field>
+    </record>
+    <record id="type_licence_depot_b" model="chantrea.pharmacie.type.licence">
+        <field name="name">Depot B</field>
+        <field name="sequence">30</field>
+    </record>
+</odoo>

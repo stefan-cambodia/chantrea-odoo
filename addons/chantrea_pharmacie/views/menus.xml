@@ -5,8 +5,12 @@
               groups="chantrea_pharmacie.groupe_pharmacien"/>
     <menuitem id="menu_pharmacies" name="Pharmacies" parent="menu_racine" sequence="10"
               action="action_pharmacies"/>
+    <menuitem id="menu_licences" name="Licences" parent="menu_racine" sequence="20"
+              action="action_licences"/>
     <menuitem id="menu_configuration" name="Configuration" parent="menu_racine" sequence="90"
               groups="chantrea_pharmacie.groupe_manager"/>
     <menuitem id="menu_reglages" name="Settings" parent="menu_configuration" sequence="1"
               action="action_reglages" groups="base.group_system"/>
+    <menuitem id="menu_types_licence" name="Licence types" parent="menu_configuration" sequence="20"
+              action="action_types_licence"/>
 </odoo>

@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="licence_view_form" model="ir.ui.view">
+        <field name="name">chantrea.pharmacie.licence.form</field>
+        <field name="model">chantrea.pharmacie.licence</field>
+        <field name="arch" type="xml">
+            <form string="Licence">
+                <header>
+                    <field name="etat" widget="statusbar" statusbar_visible="valide,a_renouveler,expiree"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="numero"/>
+                        <h1><field name="numero" placeholder="e.g. 1234 MoH/PHD"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="pharmacie_id"/>
+                            <field name="type_id" options="{'no_create': True}"/>
+                            <field name="company_id" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="date_emission"/>
+                            <field name="date_expiration"/>
+                            <field name="alerte_date_expiration" invisible="not alerte_date_expiration"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="piece_jointe" filename="piece_jointe_nom"/>
+                        <field name="piece_jointe_nom" invisible="1"/>
+                        <field name="note" placeholder="Conditions, inspections…"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="licence_view_list" model="ir.ui.view">
+        <field name="name">chantrea.pharmacie.licence.list</field>
+        <field name="model">chantrea.pharmacie.licence</field>
+        <field name="arch" type="xml">
+            <list string="Licences" decoration-danger="etat == 'expiree'" decoration-warning="etat == 'a_renouveler'">
+                <field name="pharmacie_id"/>
+                <field name="type_id"/>
+                <field name="numero"/>
+                <field name="date_emission" optional="show"/>
+                <field name="date_expiration"/>
+                <field name="etat" widget="badge" decoration-success="etat == 'valide'"
+                       decoration-warning="etat == 'a_renouveler'" decoration-danger="etat == 'expiree'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="licence_view_search" model="ir.ui.view">
+        <field name="name">chantrea.pharmacie.licence.search</field>
+        <field name="model">chantrea.pharmacie.licence</field>
+        <field name="arch" type="xml">
+            <search string="Licences">
+                <field name="numero"/>
+                <field name="pharmacie_id"/>
+                <field name="type_id"/>
+                <filter string="To renew" name="a_renouveler" domain="[('etat', '=', 'a_renouveler')]"/>
+                <filter string="Expired" name="expiree" domain="[('etat', '=', 'expiree')]"/>
+                <group>
+                    <filter string="Pharmacy" name="groupby_pharmacie" context="{'group_by': 'pharmacie_id'}"/>
+                    <filter string="Type" name="groupby_type" context="{'group_by': 'type_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_licences" model="ir.actions.act_window">
+        <field name="name">Licences</field>
+        <field name="res_model">chantrea.pharmacie.licence</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Record the Ministry of Health licence of each pharmacy</p>
+            <p>The responsible pharmacist is reminded before it expires.</p>
+        </field>
+    </record>
+
+    <record id="type_licence_view_list" model="ir.ui.view">
+        <field name="name">chantrea.pharmacie.type.licence.list</field>
+        <field name="model">chantrea.pharmacie.type.licence</field>
+        <field name="arch" type="xml">
+            <list string="Licence types" editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_types_licence" model="ir.actions.act_window">
+        <field name="name">Licence types</field>
+        <field name="res_model">chantrea.pharmacie.type.licence</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'active_test': False}</field>
+    </record>
+</odoo>

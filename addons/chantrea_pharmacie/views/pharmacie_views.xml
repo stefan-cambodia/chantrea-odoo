@@ -11,6 +11,10 @@
                                 invisible="not id" groups="stock.group_stock_user">
                             <span class="o_stat_text">Stock</span>
                         </button>
+                        <button name="action_voir_licences" type="object" class="oe_stat_button" icon="fa-certificate"
+                                invisible="not id">
+                            <field name="nb_licences" widget="statinfo" string="Licences"/>
+                        </button>
                         <button name="action_voir_employes" type="object" class="oe_stat_button" icon="fa-users"
                                 invisible="not id">
                             <field name="nb_employes" widget="statinfo" string="Staff"/>
@@ -45,11 +49,31 @@
                             <field name="vat"/>
                         </group>
                     </group>
+                    <div class="alert alert-warning" role="alert" invisible="not id or etat_licence in ('valide', 'absente')">
+                        <field name="etat_licence" invisible="1"/>
+                        <span invisible="etat_licence != 'a_renouveler'">The licence expires on <field name="licence_expiration" readonly="1" class="fw-bold"/>: renew it.</span>
+                        <span invisible="etat_licence != 'expiree'">The licence has expired.</span>
+                    </div>
+                    <div class="alert alert-danger" role="alert" invisible="not id or licence_id">
+                        <field name="licence_id" invisible="1"/>
+                        No Ministry of Health licence recorded for this pharmacy.
+                    </div>
                     <div class="text-muted" invisible="id">
                         Saving creates the branch of this pharmacy, its warehouse (first-expiry-first-out)
                         and its quarantine location.
                     </div>
                     <notebook invisible="not id">
+                        <page string="Licences" name="licences">
+                            <field name="licence_ids" context="{'default_pharmacie_id': id}">
+                                <list decoration-danger="etat == 'expiree'" decoration-warning="etat == 'a_renouveler'">
+                                    <field name="type_id"/>
+                                    <field name="numero"/>
+                                    <field name="date_emission"/>
+                                    <field name="date_expiration"/>
+                                    <field name="etat" widget="badge"/>
+                                </list>
+                            </field>
+                        </page>
                         <page string="Staff" name="personnel">
                             <field name="employee_ids" readonly="1">
                                 <list>
@@ -79,6 +103,7 @@
                 <field name="state_id" optional="show"/>
                 <field name="pharmacien_responsable_id" optional="show"/>
                 <field name="phone" optional="hide"/>
+                <field name="licence_expiration" optional="show"/>
             </list>
         </field>
     </record>
@@ -98,7 +123,11 @@
                         <div class="text-muted">
                             <field name="city"/> <field name="state_id"/>
                         </div>
-                        <field name="pharmacien_responsable_id" widget="many2one_avatar_employee"/>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <field name="pharmacien_responsable_id" widget="many2one_avatar_employee"/>
+                            <field name="etat_licence" widget="badge" decoration-success="etat_licence == 'valide'"
+                                   decoration-warning="etat_licence == 'a_renouveler'" decoration-danger="etat_licence == 'expiree'"/>
+                        </div>
                     </t>
                 </templates>
             </kanban>

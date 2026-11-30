@@ -3,6 +3,8 @@ import logging
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, ValidationError
 
+from .licence import ETATS_LICENCE
+
 _logger = logging.getLogger(__name__)
 
 # Champs d'adresse de la fiche pharmacie, lus et écrits sur sa branche (aucune donnée en double).
@@ -58,6 +60,13 @@ class ChantreaPharmacie(models.Model):
         "product.pricelist", string="Pricelist", check_company=True,
         help="Default pricelist of the tills of this pharmacy.")
 
+    licence_ids = fields.One2many("chantrea.pharmacie.licence", "pharmacie_id", string="Licences")
+    licence_id = fields.Many2one("chantrea.pharmacie.licence", string="Licence in force",
+                                 compute="_compute_licence")
+    licence_expiration = fields.Date(string="Licence expires on", compute="_compute_licence")
+    etat_licence = fields.Selection(ETATS_LICENCE, string="Licence status", compute="_compute_licence")
+    nb_licences = fields.Integer(compute="_compute_licence", string="Licence count")
+
     _code_unique = models.Constraint("unique(code)", "Another pharmacy already uses this code.")
     _company_unique = models.Constraint("unique(company_id)", "This branch already has a pharmacy.")
 
@@ -67,6 +76,33 @@ class ChantreaPharmacie(models.Model):
             employes = self.env["hr.employee"].search([("company_id", "=", pharmacie.company_id.id)])
             pharmacie.employee_ids = employes
             pharmacie.nb_employes = len(employes)
+
+    @api.depends("licence_ids.date_expiration", "licence_ids.date_emission")
+    def _compute_licence(self):
+        for pharmacie in self:
+            pharmacie.licence_id = pharmacie._licence_en_vigueur()
+            pharmacie.licence_expiration = pharmacie.licence_id.date_expiration
+            pharmacie.etat_licence = pharmacie.licence_id.etat or "absente"
+            pharmacie.nb_licences = len(pharmacie.licence_ids)
+
+    def _licence_en_vigueur(self, type_licence=None):
+        """Licence déjà délivrée qui expire le plus tard (d'un type donné, ou de tous types)."""
+        self.ensure_one()
+        aujourd_hui = fields.Date.context_today(self)
+        licences = self.licence_ids.filtered(
+            lambda licence: (not type_licence or licence.type_id == type_licence)
+            and (not licence.date_emission or licence.date_emission <= aujourd_hui))
+        return licences.sorted(lambda licence: (licence.date_expiration, licence.id))[-1:]
+
+    def _destinataire_des_rappels(self):
+        """Pharmacien responsable ; à défaut, un manager des pharmacies affecté à la pharmacie ;
+        à défaut, l'administrateur."""
+        self.ensure_one()
+        if self.pharmacien_responsable_id.user_id:
+            return self.pharmacien_responsable_id.user_id
+        managers = self.env.ref("chantrea_pharmacie.groupe_manager").all_user_ids.filtered(
+            lambda u: self.company_id in u.company_ids and not u.share)
+        return managers.sorted("id")[:1] or self.env.ref("base.user_admin")
 
     @api.constrains("warehouse_id", "company_id")
     def _check_entrepot(self):
@@ -165,6 +201,17 @@ class ChantreaPharmacie(models.Model):
                             ("location_id.usage", "=", "internal")]
         action["name"] = self.env._("Stock of %s", self.name)
         return action
+
+    def action_voir_licences(self):
+        self.ensure_one()
+        return {
+            "type": "ir.actions.act_window",
+            "name": self.env._("Licences of %s", self.name),
+            "res_model": "chantrea.pharmacie.licence",
+            "view_mode": "list,form",
+            "domain": [("pharmacie_id", "=", self.id)],
+            "context": {"default_pharmacie_id": self.id},
+        }
 
     def action_voir_employes(self):
         self.ensure_one()

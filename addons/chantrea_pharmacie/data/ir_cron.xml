@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Chaque jour à 7 h, heure de Phnom Penh (00:00 UTC). -->
+    <record id="cron_rappel_licences" model="ir.cron">
+        <field name="name">Pharmacies: licence renewal reminders</field>
+        <field name="model_id" ref="model_chantrea_pharmacie_licence"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_rappel_renouvellement()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="nextcall" eval="(DateTime.now() + timedelta(days=1)).strftime('%Y-%m-%d 00:00:00')"/>
+        <field name="active" eval="True"/>
+    </record>
+</odoo>
