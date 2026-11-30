@@ -249,7 +249,7 @@ msgstr "ប្រព័ន្ធបេះដូង និងសរសៃឈា�
 #. odoo-python
 #: code:addons/chantrea_pharmacie/models/pos_config.py:0
 msgid "Cash %s"
-msgstr ""
+msgstr "សាច់ប្រាក់ %s"
 
 #. module: chantrea_pharmacie
 #: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__city
@@ -1125,7 +1125,7 @@ msgstr "ថ្នាំបន្ធូរចិត្ត"
 #. module: chantrea_pharmacie
 #: model:ir.model,name:chantrea_pharmacie.model_hr_employee_public
 msgid "Public Employee"
-msgstr ""
+msgstr "ព័ត៌មានសាធារណៈរបស់បុគ្គលិក"
 
 #. module: chantrea_pharmacie
 #. odoo-python
