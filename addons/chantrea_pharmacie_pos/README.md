@@ -52,8 +52,9 @@ ou inconnu, visa invalide en mode « blocage ».
 ## Tests
 
 `scripts/tests.sh --profil pharmacie` : chargement des données, ventes reçues (délivrances, écarts,
-brouillon renvoyé), règles JavaScript (Node), et trois **tours** dans Chrome (image de test) : vente
-libre, vente sur ordonnance validée par PIN, paiement mixte dollars + riels.
+brouillon renvoyé), règles JavaScript (Node), et quatre **tours** dans Chrome (image de test) : vente
+libre, vente sur ordonnance validée par PIN, vente sans ordonnance et par boîte, paiement mixte
+dollars + riels.
 
 ## Limites connues
 
