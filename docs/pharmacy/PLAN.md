@@ -1,6 +1,6 @@
 # Pharmacies au Cambodge — plan
 
-État : **validé le 30/11/2026** (« vas-y ») ; **lots 0 et 1 terminés le 30/11/2026**, lot 2 en attente de ton feu vert. Décisions et hypothèses :
+État : **validé le 30/11/2026** (« vas-y ») ; **lots 0, 1 et 2 terminés le 30/11/2026**, lot 3 en attente de ton feu vert. Décisions et hypothèses :
 [DECISIONS.md](DECISIONS.md). Les règles réglementaires sont des hypothèses à valider avec le
 pharmacien responsable : elles sont configurables, jamais codées en dur.
 
@@ -214,7 +214,19 @@ caisse), `motif_derogation` (requis si dérogation), `employe_validateur_id` (ph
   Vues « Bientôt périmés » / « Périmés » sur `stock.quant` par pharmacie ; action
   « Mettre en quarantaine » (transfert interne vers l'emplacement de quarantaine), automatique en option.
 
-## 4. Flux de caisse (lot 2)
+## 4. Flux de caisse (lot 2 — terminé)
+
+Bilan du lot 2 : module `chantrea_pharmacie_pos`, 25 tests dont 3 tours dans Chrome (vente libre,
+vente sur ordonnance validée par PIN, paiement mixte USD/KHR) et 5 tests Node des règles ; parcours
+vérifié dans le navigateur sur la démo. Écarts au plan :
+- les rappels « vérifier la vente » sont des activités sur la **fiche pharmacie** (les commandes de
+  caisse n'ont pas d'activités dans Odoo 19), plus une note dans l'historique de la vente ;
+- le réglage « PIN même pour le pharmacien connecté » est commun à toute la société (D17) ;
+- tours : image de test avec Chrome for Testing (D28), l'image du serveur est inchangée ;
+- les champs patients sont lisibles par les caissiers qui les saisissent (D31) ;
+- défaut du lot 1 corrigé : fiche publique des employés (`chantrea_pharmacien`), sans laquelle un
+  caissier ne pouvait lire aucun employé.
+
 
 1. **Ouverture** : la caisse charge (mécanisme `pos.load.mixin`) les champs pharmacie des produits
    (`chantrea_delivrance`, `chantrea_medicament`, état du visa), la pharmacie (noms, licence, TVA,
@@ -302,7 +314,7 @@ comprimé + blister + boîte ; plusieurs lots par produit dont **un périmé** e
 |---|---|---|
 | **0** ✅ | séparation `chantrea_kh`, profils de base, projet Compose « pharmacie » | 1. `chantrea_kh` + déplacement du générique ; 2. dépendances et imports des modules existants ; 3. profils dans les scripts ; 4. Compose pharmacie |
 | **1** ✅ | socle back-office | 1. squelette, groupes, réglages ; 2. pharmacies, branches, entrepôt, FEFO, quarantaine ; 3. licences + alerte ; 4. médicaments, listes, visa, conditionnements ; 5. liaison caisse ; 6. règles d'accès + tests de cloisonnement ; 7. traductions, README ; 8. démo |
-| **2** | caisse de pharmacie | 1. chargement des données ; 2. lots FEFO, blocage, GS1 ; 3. délivrance : ordonnance + PIN, dérogation, stupéfiants ; 4. contrôles serveur ; 5. taux par pharmacie ; 6. ticket bilingue + deux polices khmères au choix (réglage admin) ; 7. tours ; 8. README, traductions |
+| **2** ✅ | caisse de pharmacie | 1. chargement des données ; 2. lots FEFO, blocage, GS1 ; 3. délivrance : ordonnance + PIN, dérogation, stupéfiants ; 4. contrôles serveur ; 5. taux par pharmacie ; 6. ticket bilingue + deux polices khmères au choix (réglage admin) ; 7. tours ; 8. README, traductions |
 | **3** | registres et pilotage | 1. ordonnances ; 2. registre des stupéfiants + PDF ; 3. dérogations ; 4. péremptions, quarantaine ; 5. réappro et transferts entre pharmacies ; 6. rapports et tableau de bord |
 | **4** (option) | données patients avancées (allergies, historique, consentement) ; KHQR par pharmacie (compte Bakong par branche) | le KHQR dynamique existe déjà dans `chantrea_caisse` |
 
