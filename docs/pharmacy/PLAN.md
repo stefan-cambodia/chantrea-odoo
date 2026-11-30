@@ -1,0 +1,298 @@
+# Pharmacies au Cambodge — plan
+
+État : **proposition, en attente de validation** (30/11/2026). Décisions et hypothèses :
+[DECISIONS.md](DECISIONS.md). Les règles réglementaires sont des hypothèses à valider avec le
+pharmacien responsable : elles sont configurables, jamais codées en dur.
+
+## 1. Cadre
+
+- **Une base Odoo par client** (une entreprise qui exploite une ou plusieurs pharmacies),
+  Chantrea Systems étant l'intégrateur. Aucune donnée de Chantrea Systems dans ces bases.
+- **Une pharmacie = une branche** (`res.company` avec `parent_id` = la société du client)
+  **= un entrepôt** (`stock.warehouse`, créé automatiquement par `stock` pour chaque société).
+  La branche porte l'adresse, le téléphone et, si elle est assujettie, son n° de TVA ; la société
+  mère porte la devise (USD), le plan comptable `l10n_kh` et les taxes (partagés par les branches).
+- Le cloisonnement entre pharmacies repose sur le **multi-sociétés natif** : un utilisateur est
+  « affecté » à une pharmacie quand la branche fait partie de ses sociétés autorisées. Les règles
+  multi-sociétés d'Odoo isolent déjà caisses, sessions, commandes, stock, entrepôts ; nos modèles
+  ajoutent les mêmes règles.
+- Réutilisation de l'existant : la caisse en dollars et en riels, le ticket khmer et le KHQR
+  vérifié auprès de Bakong (`chantrea_caisse`), les factures khmères et le taux officiel
+  (`chantrea_kh_facture`).
+
+## 2. Modules
+
+```
+chantrea_kh  (nouveau, lot 0)            socle cambodgien générique : USD + KHR, langues, chiffres et
+  │                                      dates khmers, libellés bilingues, correctif KHQR
+  ├── chantrea_base                      Chantrea Systems seulement (nom, logo, groupes, 2FA…)
+  ├── chantrea_kh_facture                factures khmères, taux officiel GDT/BNC
+  │     └── chantrea_caisse              caisse $/៛, ticket khmer, KHQR
+  │           └── chantrea_pharmacie_pos (lot 2) caisse de pharmacie
+  └── chantrea_pharmacie (lot 1)         socle back-office des pharmacies
+        ├── chantrea_pharmacie_pos       (dépend aussi de chantrea_caisse, pos_hr)
+        └── chantrea_pharmacie_registres (lot 3) ordonnances, registre des stupéfiants, péremptions, rapports
+```
+
+| Module | Dépendances Odoo | Licence |
+|---|---|---|
+| `chantrea_kh` | `account`, `l10n_kh` | LGPL-3 |
+| `chantrea_pharmacie` | `chantrea_kh`, `stock`, `product_expiry`, `point_of_sale`, `hr`, `barcodes_gs1_nomenclature` | LGPL-3 |
+| `chantrea_pharmacie_pos` | `chantrea_pharmacie`, `chantrea_caisse`, `pos_hr` | LGPL-3 |
+| `chantrea_pharmacie_registres` | `chantrea_pharmacie_pos`, `stock_account` | LGPL-3 |
+
+Aucun module OCA ni Enterprise, aucune bibliothèque nouvelle. Seul fichier tiers envisagé : la
+police Noto Sans Khmer (licence OFL) dans les assets de la caisse, **soumise à ton accord** (D14).
+
+### Lot 0 — séparation du socle cambodgien (préalable)
+
+Aujourd'hui `chantrea_caisse` → `chantrea_kh_facture` → `chantrea_base`, et l'installation de
+`chantrea_base` renomme la société en « Chantrea Systems », pose son logo et dépend de `project`,
+`hr_timesheet`, `sale_management`… Inutilisable chez une pharmacie.
+
+- Nouveau module `chantrea_kh`, qui reçoit **sans changement de comportement** la partie générique
+  de `chantrea_base` : `outils_km.py`, `libelles_documents.py`, `models/ir_actions_report.py`
+  (contexte `km` des rapports), `models/res_partner_bank.py` (correctif KHQR),
+  `models/account_chart_template.py` et la partie « devise USD, riel actif » du hook, activation
+  des langues, format de date anglais `jj/mm/aaaa`, et leurs tests (`test_outils_km`,
+  `test_libelles_documents`, `test_khqr`).
+- `chantrea_base` dépend de `chantrea_kh` et garde : nom, logo et couleurs, groupes Technicien /
+  Direction, paramètres (2FA, invitation, `report.url`), domaine d'alias.
+- `chantrea_kh_facture` et `chantrea_caisse` dépendent de `chantrea_kh` au lieu de `chantrea_base`.
+  Imports à corriger : `odoo.addons.chantrea_base.libelles_documents` / `.outils_km`
+  (caisse, factures, portail, parc).
+- Aucun champ ni enregistrement XML ne change de module (vérifié : `chantrea_base` ne définit
+  que des méthodes) ; `-u chantrea_base` installe `chantrea_kh` automatiquement (dépendance nouvelle).
+- **Profils de base** dans les scripts : `scripts/modules.txt` (Chantrea Systems, inchangé) et
+  `scripts/modules_pharmacie.txt` ; `scripts/tests.sh --profil pharmacie` (base `pharmacie_test`),
+  `scripts/lib/config_initiale_pharmacie.py` (société « Pharmacie (DÉMO) », Cambodge, USD).
+  `tests.sh --rapide` n'installe plus tous les `chantrea_*` dans chaque base, seulement ceux du profil.
+- Démo pharmacie en local : un second projet Compose (`-p pharmacie`, fichier `.env.pharmacie`,
+  base `pharmacie`, ports 8081/8444), sans toucher à la base de travail `chantrea`.
+- Contrôle : `scripts/tests.sh` (profil Chantrea) identique avant/après, et mise à jour d'une
+  **copie** de la base `chantrea` sans erreur ni avertissement.
+
+## 3. Modèle de données
+
+Noms techniques en français (D4), libellés en anglais.
+
+### 3.1 Pharmacies (`chantrea_pharmacie`, lot 1)
+
+**`chantrea.pharmacie`** (`mail.thread`, `mail.activity.mixin`)
+
+| Champ | Type | Remarque |
+|---|---|---|
+| `name` | Char, requis | nom en anglais |
+| `nom_km` | Char | nom en khmer (ticket, documents) |
+| `code` | Char, requis | unique par société mère (`models.Constraint`) ; préfixe des caisses |
+| `company_id` | M2O `res.company`, requis, unique | la branche ; créée automatiquement si vide (D2) |
+| `warehouse_id` | M2O `stock.warehouse`, requis | même société (`check_company`) ; défaut : l'entrepôt de la branche |
+| `street`, `city`, `state_id` (province), `phone`, `email` | related `company_id.*`, modifiables | aucune donnée en double |
+| `resource_calendar_id` | M2O `resource.calendar` | horaires d'ouverture (natif) |
+| `pharmacien_responsable_id` | M2O `hr.employee` | domaine : pharmaciens de la branche |
+| `employee_ids` | O2M calculé | employés de la branche |
+| `pricelist_id` | M2O `product.pricelist` | liste de prix par défaut des caisses de la pharmacie |
+| `licence_ids` | O2M `chantrea.pharmacie.licence` | |
+| `licence_id`, `licence_expiration`, `etat_licence` | calculés, stockés | licence en vigueur ; `valide` / `a_renouveler` / `expiree` / `absente` |
+| `config_ids` | O2M `pos.config` | caisses |
+| `taux_mode`, `taux_fixe` | Selection, Float | taux des riels de toutes les caisses de la pharmacie (lot 2) |
+| `active` | Boolean | |
+
+Boutons de la fiche : Caisses, Sessions (ouvertes), Stock (quants de l'entrepôt), Ventes du jour,
+Licences. Vue kanban « Pharmacies » = tableau de bord manager (lot 3 y ajoute les indicateurs).
+
+**`chantrea.pharmacie.licence`** : `pharmacie_id`, `type_id` (M2O
+**`chantrea.pharmacie.type.licence`**, liste configurable, données initiales « Pharmacy »,
+« Depot A », « Depot B »), `numero`, `date_emission`, `date_expiration`, `piece_jointe`
+(Binary `attachment=True` + nom), `etat` calculé. Contrainte : dates cohérentes.
+Alerte : tâche planifiée quotidienne, activité pour le pharmacien responsable (ou le manager)
+**N jours** avant l'expiration (réglage, défaut 60).
+
+**`hr.employee`** : `chantrea_pharmacien` (Boolean : peut valider ordonnances et dérogations),
+`chantrea_numero_ordre` (n° d'inscription du pharmacien, facultatif).
+
+**`pos.config`** : `chantrea_pharmacie_id` (M2O, requis dans la vue, contrainte Python), avec
+contraintes : `company_id` = société de la pharmacie, `picking_type_id.warehouse_id` = entrepôt
+de la pharmacie. Plusieurs caisses par pharmacie. Liste de prix proposée depuis la pharmacie.
+
+**`res.company`** (réglages de la société mère, écran Paramètres) : mode de contrôle du visa
+(`aucun` / `avertissement` / `blocage`, défaut avertissement), seuils de péremption (90 et 30 j),
+délai d'alerte des licences (60 j), délai de quarantaine. À la création d'une branche-pharmacie :
+`point_of_sale_update_stock_quantities = 'real'` (D9).
+
+### 3.2 Médicaments (`product.template`, lot 1)
+
+| Champ | Type | Remarque |
+|---|---|---|
+| `chantrea_medicament` | Boolean | active le reste ; impose `is_storable`, `tracking = 'lot'`, `use_expiration_date` |
+| `chantrea_dci` | Char | DCI / nom générique |
+| `chantrea_forme_id` | M2O `chantrea.pharmacie.forme` | forme galénique (liste configurable) |
+| `chantrea_dosage` | Char | « 500 mg », « 250 mg/5 ml » |
+| `chantrea_voie_id` | M2O `chantrea.pharmacie.voie` | voie d'administration (liste configurable) |
+| `chantrea_fabricant_id` | M2O `res.partner` | |
+| `chantrea_pays_origine_id` | M2O `res.country` | |
+| `chantrea_classe_id` | M2O `chantrea.pharmacie.classe` | classe thérapeutique, code ATC facultatif, hiérarchique |
+| `chantrea_conservation` | Selection | ambiante / < 25 °C / 2-8 °C (chaîne du froid) / congelé |
+| `chantrea_visa_numero`, `chantrea_visa_expiration` | Char, Date | enregistrement du Ministère de la Santé |
+| `chantrea_etat_visa` | calculé | `valide` / `expire` / `absent` ; bandeau sur la fiche, filtre |
+| `chantrea_delivrance` | Selection | `libre` (OTC) / `conseil` / `ordonnance` / `stupefiant` |
+| `chantrea_antibiotique` | Boolean | coché → délivrance « ordonnance » par défaut (modifiable) |
+
+Les listes (formes, voies, classes, types de licence) sont des modèles simples, traduisibles,
+avec données initiales modifiables (`noupdate`).
+
+**Conditionnements (solution native Odoo 19, D6).** Odoo 19 a supprimé les catégories d'unités et
+les « conditionnements » : chaque unité a une unité de référence (`relative_uom_id`) et un facteur,
+et un produit a une unité de base (`uom_id`) plus des « Packagings » (`uom_ids`), avec code-barres
+par conditionnement (`product.uom`). Donc :
+- unité de base du médicament = **plus petite unité délivrable** (comprimé, gélule, ampoule,
+  flacon) : le stock et les lots sont toujours dans cette unité, sans incohérence possible ;
+- blisters et boîtes = unités « Blister of 10 », « Box of 30 »… rattachées à « Units », mises dans
+  `uom_ids`, avec leur code-barres : à la caisse, scanner la boîte ajoute 30 comprimés (natif) ;
+- prix de vente unitaire ; prix dégressif de la boîte par une règle de liste de prix
+  (quantité minimale 30) ; achats possibles à la boîte (unité de la ligne d'achat).
+- lot 2 : deux boutons « + blister / + boîte » sur la ligne de caisse (patch OWL), qui ne font
+  qu'ajouter la quantité correspondante.
+
+**Lots et FEFO.** Catégorie « Medicines » et emplacement de stock de chaque pharmacie avec la
+stratégie de sortie « FEFO » de `product_expiry` (la caisse lit la stratégie de la catégorie).
+Emplacement « Quarantine » par entrepôt, interne mais **hors** de `WH/Stock` : la caisse ne le voit
+pas (elle ne lit que les sous-emplacements de son emplacement source).
+
+**GS1 DataMatrix.** `barcodes_gs1_nomenclature` est natif : avec la nomenclature GS1 sur la
+société, la caisse lit déjà GTIN + lot ; la réception aussi. Lot 2 : la caisse lit aussi la date
+de péremption (AI 17) et refuse un lot périmé.
+
+### 3.3 Caisse (`chantrea_pharmacie_pos`, lot 2)
+
+**`chantrea.delivrance`** (une par ordonnance ou dérogation et par commande ; modèle « dynamique »
+de la caisse, créé hors ligne avec un `uuid`, comme `pos.pack.operation.lot`) :
+`uuid`, `order_id` (O2M sur `pos.order`), `type` (`ordonnance` / `derogation`), `patient_nom`,
+`patient_age`, `patient_telephone` (facultatifs, collecte minimale), `prescripteur_nom`,
+`prescripteur_etablissement`, `date_ordonnance`, `numero_ordonnance`, `photo` (image réduite côté
+caisse), `motif_derogation` (requis si dérogation), `employe_validateur_id` (pharmacien),
+`date_validation`, `ordonnance_id` (lot 3).
+**`pos.order.line`** : `chantrea_delivrance_id` (M2O, résolu par `uuid` à la synchronisation).
+**`pos.order`** : `chantrea_anomalie` (Text) : contrôle serveur non respecté (voir D10).
+
+### 3.4 Registres (`chantrea_pharmacie_registres`, lot 3)
+
+- **`chantrea.ordonnance`** : `numero`, `patient_nom` (+ `partner_id` facultatif), `prescripteur_nom`,
+  `prescripteur_etablissement`, `date`, `ligne_ids` (produit, quantité prescrite, posologie,
+  quantité délivrée calculée), pièces jointes, `delivrance_ids` → commandes de caisse,
+  `pharmacien_id`, `etat` (`brouillon` / `partielle` / `delivree` / `annulee`), `company_id`.
+  Créée ou retrouvée (n° + prescripteur + date) à la synchronisation d'une délivrance.
+- **`chantrea.registre.stupefiant`** : vue SQL (`_auto = False`) sur `stock.move.line` validés des
+  produits « stupéfiant », par pharmacie, produit et lot : entrées, sorties, solde cumulé (fonction
+  de fenêtre), référence de l'ordonnance pour les sorties en caisse. Rapport PDF bilingue par
+  pharmacie et période (assistant). Aucune donnée en double : la source est le stock.
+- **Journal des dérogations** : vue liste/pivot des `chantrea.delivrance` de type dérogation.
+- **Péremptions** : tâche quotidienne, activités pour le pharmacien responsable de la pharmacie
+  qui détient le lot (pas le « responsable » du produit comme le fait `product_expiry`), aux
+  seuils 90 et 30 jours, une seule fois par seuil, lot et pharmacie (`chantrea.alerte.peremption`).
+  Vues « Bientôt périmés » / « Périmés » sur `stock.quant` par pharmacie ; action
+  « Mettre en quarantaine » (transfert interne vers l'emplacement de quarantaine), automatique en option.
+
+## 4. Flux de caisse (lot 2)
+
+1. **Ouverture** : la caisse charge (mécanisme `pos.load.mixin`) les champs pharmacie des produits
+   (`chantrea_delivrance`, `chantrea_medicament`, état du visa), la pharmacie (noms, licence, TVA,
+   taux), le drapeau pharmacien des employés (dans `hr.employee._load_pos_data_read`, à côté de
+   l'empreinte du PIN déjà chargée par `pos_hr`), et un **instantané des lots disponibles** de
+   l'entrepôt (nom, péremption, quantité) pour travailler hors ligne.
+2. **Ajout d'un médicament suivi par lot** : `get_existing_lots` (surchargé côté serveur) renvoie
+   la date de péremption, écarte les lots périmés et trie par péremption ; `editLots` (patché)
+   présélectionne le premier lot quand la stratégie est `fefo` (Odoo ne gère que `fifo`/`lifo`).
+   Hors ligne : même logique avec l'instantané. Saisie ou scan d'un lot périmé : refusé.
+3. **Produit « sur ordonnance »** : fenêtre OWL (patient, prescripteur, établissement, date, n°,
+   photo facultative ; « même ordonnance » pour les lignes suivantes), puis **PIN d'un pharmacien**
+   (même vérification que `pos_hr` : empreinte SHA1 locale, donc hors ligne). Si l'employé connecté
+   à la caisse est pharmacien, pas de second PIN (réglable). Sans ordonnance : **dérogation**,
+   motif obligatoire, PIN pharmacien.
+4. **Stupéfiant / psychotrope** : ordonnance obligatoire, aucune dérogation, photo de l'ordonnance
+   obligatoire si le réglage est coché (défaut : non).
+5. **Visa** : selon le réglage, avertissement ou blocage à l'ajout d'un produit au visa absent/expiré.
+6. **Paiement** : écran de `chantrea_caisse` inchangé (total en riels, espèces $ + ៛, rendu en riels
+   arrondi à 100 ៛, KHQR) ; le taux vient de la pharmacie. Validation impossible tant qu'une ligne
+   « ordonnance » n'a pas de délivrance validée.
+7. **Synchronisation** : commande, lignes, lots et délivrances partent ensemble (sérialisation
+   native par `uuid`). Le serveur revérifie (lot périmé, délivrance manquante, PIN d'un
+   non-pharmacien) ; il **n'annule pas** une vente déjà payée : il note l'anomalie et crée une
+   activité pour le pharmacien responsable (D10). Stock mis à jour à chaque vente (D9).
+8. **Ticket** : en-tête bilingue (nom khmer + anglais de la pharmacie, n° de licence, n° de TVA si
+   renseigné), totaux USD et KHR (déjà là), mention « Délivré sur ordonnance n° … » / « Dérogation »,
+   posologie = note client native de la ligne (D13). Police khmère embarquée (D14).
+9. **Clôture** : comptage $ et ៛ de `chantrea_caisse`, inchangé.
+
+## 5. Groupes et règles d'accès
+
+Privilège « Pharmacy » (`res.groups.privilege`), trois groupes cumulatifs :
+
+| Groupe | Implique | Peut |
+|---|---|---|
+| `groupe_assistant` (Assistant / cashier) | `base.group_user`, `point_of_sale.group_pos_user` | vendre ; délivrer sur ordonnance seulement avec le PIN d'un pharmacien |
+| `groupe_pharmacien` | assistant, `stock.group_stock_user` | ordonnances, dérogations, lots, réceptions, transferts, registres de ses pharmacies, données patients |
+| `groupe_manager` | pharmacien, `point_of_sale.group_pos_manager`, `stock.group_stock_manager`, `hr.group_hr_user` | pharmacies, licences, réglages, toutes les pharmacies auxquelles il a accès |
+
+- Règles multi-sociétés (`company_id in company_ids`) sur tous nos modèles ; les modèles natifs ont
+  déjà les leurs. Manager « toutes pharmacies » = toutes les branches dans ses sociétés autorisées.
+- Champs patients (`patient_*`, `photo`, ordonnances) : `groups="groupe_pharmacien"`, sauf ce que
+  la caisse doit écrire (création par la caisse en `sudo` contrôlé, lecture réservée).
+- Produits partagés entre pharmacies (`company_id` vide, D12) ; lots partagés de ce fait.
+
+## 6. Langues, fiscalité, rapports
+
+- Libellés en anglais, `i18n/chantrea_pharmacie*.pot`, `fr.po`, `km.po` ; ticket et registres
+  bilingues via `chantrea_kh.libelles_documents`.
+- TVA : taxes de `l10n_kh` uniquement, aucun taux dans le code ; n° de TVA de la branche sur le
+  ticket s'il est renseigné. Le modèle reste compatible avec une future e-facture CamInvoice
+  (hors périmètre).
+- Rapports (lot 3), natifs d'abord : analyse des ventes de caisse (`report.pos.order`) par
+  pharmacie (= société), caisse, session, vendeur (employé de `pos_hr`), marge ; valeur du stock
+  par entrepôt (`stock_account`) ; péremptions ; ordonnances délivrées ; dérogations. Tableau de
+  bord manager = kanban des pharmacies avec indicateurs (ventes du jour, sessions ouvertes, lots à
+  moins de 90 jours, licence).
+
+## 7. Tests
+
+| Lot | Tests |
+|---|---|
+| 0 | suite actuelle inchangée (profil Chantrea) ; `chantrea_kh` installé seul dans une base neuve sans renommer la société |
+| 1 | `TransactionCase` : création pharmacie → branche + entrepôt + FEFO + quarantaine ; contrainte caisse/entrepôt et caisse/société ; médicament → lot et péremption imposés ; antibiotique → ordonnance par défaut ; état du visa ; alerte licence (activité, une seule fois) ; **cloisonnement** : un pharmacien de Phnom Penh ne lit ni la pharmacie, ni les caisses, ni les sessions, ni le stock de Siem Reap |
+| 2 | `TransactionCase` : `get_existing_lots` (périmé exclu, ordre FEFO) ; synchronisation d'une commande avec délivrance (liens, anomalies : lot périmé, ordonnance manquante, validateur non pharmacien) ; stupéfiant sans dérogation. Tests Node des fonctions pures (choix FEFO, contrôle GS1). **Tours caisse** (`HttpCase.start_tour`) : vente OTC ; vente sur ordonnance validée par PIN ; paiement mixte USD/KHR |
+| 3 | création/rapprochement d'ordonnance ; solde du registre des stupéfiants (entrées, ventes, retours) ; rendu PDF ; alertes de péremption (seuils, unicité) ; mise en quarantaine ; réappro et transfert entre deux branches ; règles d'accès des rapports |
+
+Chaque étape : installation **et** mise à jour sans erreur ni avertissement, `scripts/tests.sh --profil pharmacie` vert.
+
+## 8. Données de démonstration
+
+Script `scripts/donnees_demo_pharmacie.sh` (même principe que `donnees_demo.sh` : poste local
+uniquement, base `pharmacie`) : société « Pharmacie (DÉMO) » ; branches **Phnom Penh** (2 caisses)
+et **Siem Reap** (1 caisse) ; utilisateurs manager, pharmacien (Phnom Penh), caissier (Phnom Penh)
+avec employés et PIN ; ~20 médicaments (paracétamol, ibuprofène, SRO, vitamine C… en OTC ;
+amoxicilline, azithromycine, ciprofloxacine… sur ordonnance ; 1 psychotrope, diazépam), unités
+comprimé + blister + boîte ; plusieurs lots par produit dont **un périmé** et **un à moins de
+30 jours** ; licences dont une à renouveler ; KHQR avec identifiant Bakong fictif.
+
+## 9. Lots de livraison
+
+| Lot | Contenu | Étapes (≈ un commit chacune) |
+|---|---|---|
+| **0** | séparation `chantrea_kh`, profils de base, projet Compose « pharmacie » | 1. `chantrea_kh` + déplacement du générique ; 2. dépendances et imports des modules existants ; 3. profils dans les scripts ; 4. Compose pharmacie |
+| **1** | socle back-office | 1. squelette, groupes, réglages ; 2. pharmacies, branches, entrepôt, FEFO, quarantaine ; 3. licences + alerte ; 4. médicaments, listes, visa, conditionnements ; 5. liaison caisse ; 6. règles d'accès + tests de cloisonnement ; 7. traductions, README ; 8. démo |
+| **2** | caisse de pharmacie | 1. chargement des données ; 2. lots FEFO, blocage, GS1 ; 3. délivrance : ordonnance + PIN, dérogation, stupéfiants ; 4. contrôles serveur ; 5. taux par pharmacie ; 6. ticket bilingue + police ; 7. tours ; 8. README, traductions |
+| **3** | registres et pilotage | 1. ordonnances ; 2. registre des stupéfiants + PDF ; 3. dérogations ; 4. péremptions, quarantaine ; 5. réappro et transferts entre pharmacies ; 6. rapports et tableau de bord |
+| **4** (option) | données patients avancées (allergies, historique, consentement) ; KHQR par pharmacie (compte Bakong par branche) | le KHQR dynamique existe déjà dans `chantrea_caisse` |
+
+À la fin de chaque lot : récapitulatif, test à la main, limites, mise à jour de ce plan et de
+DECISIONS.md, puis attente du feu vert.
+
+## 10. Points à vérifier pendant le développement
+
+- Création d'une branche par un manager qui n'est pas administrateur (droits sur `res.company`) :
+  création en `sudo` limitée au groupe manager, ou création par l'administrateur (D2).
+- Réapprovisionnement entre entrepôts de deux branches (emplacement de transit inter-sociétés
+  natif) : à valider au lot 3 avant d'écrire du code.
+- Rendu du khmer sur imprimante thermique : l'impression ePOS passe par une image du ticket
+  dessinée par le navigateur, d'où la police embarquée ; essai sur imprimante réelle à ta charge.
+- Valorisation du stock par entrepôt dans `stock_account` (Odoo 19 a revu la valorisation).

@@ -1,0 +1,27 @@
+# Pharmacies — décisions et hypothèses
+
+« Validé » = choisi par toi ; « Proposé » = choix par défaut (le plus simple et configurable),
+à confirmer ou corriger. Les règles réglementaires sont des hypothèses à faire valider par le
+pharmacien responsable.
+
+| # | Décision | Statut |
+|---|---|---|
+| D1 | **Une base Odoo par client pharmacie** ; Chantrea Systems est l'intégrateur. Les modules pharmacie ne dépendent d'aucun module propre à Chantrea Systems. | Validé (30/11/2026) |
+| D2 | **Une pharmacie = une branche** (`res.company` enfant de la société du client) **= un entrepôt**. La fiche pharmacie crée la branche si elle n'est pas fournie (création en `sudo`, réservée au groupe manager). | Validé (branches) / Proposé (création automatique) |
+| D3 | Réutiliser `chantrea_caisse` (riels, ticket khmer, KHQR vérifié) et `chantrea_kh_facture` ; en extraire le socle générique dans un nouveau module `chantrea_kh` (lot 0). `chantrea_kh_facture` garde sa dépendance à `sale_management` (application Community, utile pour les devis et ventes en gros). | Validé (réutilisation) / Proposé (nom `chantrea_kh`) |
+| D4 | Préfixe **`chantrea_pharmacie`** ; identifiants, commentaires et docstrings **en français**, libellés en anglais, comme le reste du dépôt (remplace la consigne initiale « code en anglais »). Les documents restent dans `docs/pharmacy/` comme demandé. | Validé |
+| D5 | Page de suivi **séparée** de celle de Chantrea Systems. Branche `feature/pharmacy` créée depuis `developpement`. | Validé |
+| D6 | Conditionnements : unité de base = plus petite unité délivrable (comprimé…) ; blisters et boîtes = « Packagings » natifs d'Odoo 19 (`uom_ids` + code-barres `product.uom`). Prix unitaire ; prix de la boîte par liste de prix à quantité minimale. Pas de variantes ni de produits séparés par conditionnement (stock incohérent). | Proposé |
+| D7 | « Affecté à une pharmacie » = la branche est dans les sociétés autorisées de l'utilisateur. Aucune règle d'accès supplémentaire sur les modèles natifs. | Proposé |
+| D8 | « Pharmacien » à la caisse = employé avec la case `chantrea_pharmacien` (PIN `pos_hr`) ; indépendant du groupe de l'utilisateur, car les employés de caisse n'ont pas tous un compte. | Proposé |
+| D9 | Stock des branches-pharmacies mis à jour **à chaque vente** (`point_of_sale_update_stock_quantities = 'real'`) : stock exact entre caisses et registre des stupéfiants relié à chaque commande. | Proposé |
+| D10 | Hors ligne, les contrôles (lot périmé, ordonnance, PIN) sont faits **par la caisse**. À la synchronisation, le serveur revérifie mais **n'annule pas** une vente payée : il note l'anomalie sur la commande et crée une activité pour le pharmacien responsable. | Proposé |
+| D11 | Visa du Ministère absent ou expiré : réglage `aucun` / `avertissement` / `blocage`, **défaut avertissement**. | Proposé |
+| D12 | Médicaments partagés par toutes les pharmacies du client (`company_id` vide) ; prix par pharmacie via listes de prix. | Proposé |
+| D13 | Posologie : **note client native** de la ligne de caisse (déjà imprimée sur le ticket), pas de champ nouveau. | Proposé |
+| D14 | Police khmère du ticket : embarquer **Noto Sans Khmer** (licence SIL OFL 1.1, fichier repris de `fonts-noto-core`, déjà dans l'image) dans les assets de la caisse. Fichier tiers : **ton accord est nécessaire**. Sans elle, le rendu dépend des polices de chaque poste de caisse. | À valider |
+| D15 | Données de démonstration par script (`scripts/donnees_demo_pharmacie.sh`), comme le reste du dépôt, et non par les données `demo` du module. | Proposé |
+| D16 | Délivrances classées `libre` / `conseil` / `ordonnance` / `stupefiant` ; antibiotique → `ordonnance` par défaut ; stupéfiant : ordonnance obligatoire, aucune dérogation ; dérogation pour `ordonnance` seulement, motif obligatoire, PIN pharmacien. `conseil` : simple rappel à la caisse, sans blocage. | Proposé (hypothèse réglementaire) |
+| D17 | Si l'employé connecté à la caisse est pharmacien, pas de second PIN pour valider (réglage par caisse). | Proposé |
+| D18 | Données patients minimales en lots 1-3 : nom, âge, téléphone facultatifs, lisibles par les pharmaciens seulement. Allergies et historique : lot 4. | Proposé |
+| D19 | Alertes de péremption adressées au pharmacien responsable de la pharmacie qui détient le lot (et non au responsable du produit, comportement natif de `product_expiry`), aux seuils 90 et 30 jours (réglables). | Proposé |
