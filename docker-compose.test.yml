@@ -1,0 +1,7 @@
+# Image de TEST (scripts/tests.sh seulement) : l'image Odoo + Chrome for Testing pour les tours
+# de caisse (docker/Dockerfile, étape « test »). Jamais sur le serveur ni pour la base de travail.
+services:
+  odoo:
+    build:
+      target: test
+    image: chantrea-odoo:19.0-test

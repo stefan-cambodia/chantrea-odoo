@@ -1,0 +1,141 @@
+// Tours de la caisse de pharmacie (tests/test_tours.py) : vente libre, vente sur ordonnance
+// validée par le PIN d'un pharmacien, paiement mixte en dollars et en riels.
+import * as PosHr from "@pos_hr/../tests/tours/utils/pos_hr_helpers";
+import * as ProductScreen from "@point_of_sale/../tests/pos/tours/utils/product_screen_util";
+import * as PaymentScreen from "@point_of_sale/../tests/pos/tours/utils/payment_screen_util";
+import * as ReceiptScreen from "@point_of_sale/../tests/pos/tours/utils/receipt_screen_util";
+import * as Chrome from "@point_of_sale/../tests/pos/tours/utils/chrome_util";
+import * as Dialog from "@point_of_sale/../tests/generic_helpers/dialog_util";
+import { registry } from "@web/core/registry";
+
+/** Ouverture de la caisse par la caissière (PIN 2222). */
+function ouvrir() {
+    return [
+        Chrome.clickBtn("Open Register"),
+        PosHr.loginScreenIsShown(),
+        PosHr.login("Dara (caissier test)", "2222"),
+        Dialog.confirm("Open Register"),
+        ProductScreen.isShown(),
+    ].flat();
+}
+
+function lotDeLaLigne(produit, lot) {
+    return {
+        content: `ligne ${produit} : lot ${lot}`,
+        trigger: `.orderline:has(.product-name:contains("${produit}")) .lot-number:contains("${lot}")`,
+    };
+}
+
+function payerEnEspeces() {
+    return [
+        ProductScreen.clickPayButton(),
+        {
+            // « Cash » seul : pas le bouton « Cash in dollars and riels » de chantrea_caisse.
+            content: "espèces en dollars",
+            trigger: ".paymentmethods .button.paymentmethod:not(.chantrea-especes-riels) .payment-name:contains(Cash)",
+            run: "click",
+        },
+        PaymentScreen.clickValidate(),
+        ReceiptScreen.isShown(),
+    ].flat();
+}
+
+function saisir(id, valeur) {
+    return { content: `saisir ${id}`, trigger: `.chantrea-delivrance-dialog #${id}`, run: `edit ${valeur}` };
+}
+
+function approuver() {
+    return { content: "approuver la délivrance", trigger: ".modal-footer .btn-primary:contains(Approve)", run: "click" };
+}
+
+registry.category("web_tour.tours").add("ChantreaPharmacieVenteLibre", {
+    steps: () =>
+        [
+            ouvrir(),
+            ProductScreen.clickDisplayedProduct("Paracetamol 500 mg (test)"),
+            // Lot qui périme le premier, choisi d'office ; jamais le lot périmé.
+            lotDeLaLigne("Paracetamol 500 mg (test)", "PROCHE"),
+            { content: "pas de fenêtre d'ordonnance", trigger: "body:not(:has(.chantrea-delivrance-dialog))" },
+            payerEnEspeces(),
+            {
+                content: "ticket : nom khmer de la pharmacie",
+                trigger: ".pos-receipt.chantrea-police-sans .chantrea-ticket-pharmacie:contains(ឱសថស្ថាន)",
+            },
+        ].flat(),
+});
+
+registry.category("web_tour.tours").add("ChantreaPharmacieVenteOrdonnance", {
+    steps: () =>
+        [
+            ouvrir(),
+            ProductScreen.clickDisplayedProduct("Amoxicillin 500 mg (test)"),
+            { content: "fenêtre d'ordonnance", trigger: ".chantrea-delivrance-dialog" },
+            saisir("chantrea_patient_nom", "Sok Dara"),
+            saisir("chantrea_prescripteur", "Dr Chan"),
+            saisir("chantrea_etablissement", "Calmette Hospital"),
+            saisir("chantrea_numero", "RX-TOUR-1"),
+            {
+                // Champ date : valeur ISO posée directement (l'outil « edit » des tours ne la gère pas).
+                content: "date de l'ordonnance",
+                trigger: ".chantrea-delivrance-dialog #chantrea_date",
+                run: function () {
+                    this.anchor.value = "2026-11-29";
+                    this.anchor.dispatchEvent(new Event("input", { bubbles: true }));
+                },
+            },
+            // Mauvais PIN : refusé.
+            saisir("chantrea_pin", "9999"),
+            approuver(),
+            { content: "PIN refusé", trigger: ".chantrea-delivrance-dialog .alert-danger:contains(Wrong PIN)" },
+            saisir("chantrea_pin", "1111"),
+            approuver(),
+            {
+                content: "ordonnance sous la ligne, avec le pharmacien",
+                trigger: ".orderline .chantrea-delivrance-ligne:contains(RX-TOUR-1):contains(Sokha)",
+            },
+            lotDeLaLigne("Amoxicillin 500 mg (test)", "PROCHE"),
+            // Stupéfiant : pas de dérogation possible ; même ordonnance reprise.
+            ProductScreen.clickDisplayedProduct("Diazepam 5 mg (test)"),
+            {
+                content: "stupéfiant : pas de bouton « dérogation »",
+                trigger: ".chantrea-delivrance-dialog .alert-danger:contains(no exception)",
+            },
+            {
+                content: "même ordonnance proposée",
+                trigger: ".chantrea-delivrance-dialog #chantrea_reprise:has(option:contains(RX-TOUR-1))",
+            },
+            approuver(),
+            {
+                content: "diazépam sur la même ordonnance",
+                trigger: ".orderline:has(.product-name:contains(Diazepam)) .chantrea-delivrance-ligne:contains(RX-TOUR-1)",
+            },
+            payerEnEspeces(),
+            {
+                content: "ticket : ordonnance et pharmacien",
+                trigger: ".pos-receipt .chantrea-ticket-delivrance:contains(RX-TOUR-1):contains(Sokha)",
+            },
+        ].flat(),
+});
+
+registry.category("web_tour.tours").add("ChantreaPharmacieMixteUsdKhr", {
+    steps: () =>
+        [
+            ouvrir(),
+            ProductScreen.clickDisplayedProduct("Thermometer (test)"),
+            ProductScreen.clickPayButton(),
+            {
+                content: "espèces en dollars et en riels",
+                trigger: ".paymentmethods .chantrea-especes-riels",
+                run: "click",
+            },
+            { content: "2 dollars", trigger: "#chantrea_usd", run: "edit 2" },
+            { content: "2 100 riels", trigger: "#chantrea_khr", run: "edit 2100" },
+            { content: "confirmer", trigger: ".modal-footer .chantrea-confirmer", run: "click" },
+            PaymentScreen.clickValidate(),
+            ReceiptScreen.isShown(),
+            {
+                content: "ticket : riels reçus",
+                trigger: ".pos-receipt .chantrea-ticket-recu:contains(2,100)",
+            },
+        ].flat(),
+});

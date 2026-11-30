@@ -21,6 +21,9 @@
             "chantrea_pharmacie_pos/static/src/xml/**/*",
             "chantrea_pharmacie_pos/static/src/scss/**/*",
         ],
+        "web.assets_tests": [
+            "chantrea_pharmacie_pos/static/tests/tours/**/*",
+        ],
     },
     "post_init_hook": "post_init_hook",
     "installable": True,

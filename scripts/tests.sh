@@ -9,6 +9,8 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 . scripts/lib/env.sh
+# Image de test (Chrome for Testing pour les tours de caisse, D28) : jamais celle du serveur.
+export COMPOSE_FILE="${COMPOSE_FILE:-docker-compose.yml}:docker-compose.test.yml"
 
 RAPIDE=0
 while [ $# -gt 0 ]; do
@@ -39,6 +41,7 @@ existe() {
     "SELECT 1 FROM pg_database WHERE datname='${DB}'" | grep -q 1
 }
 
+docker compose build -q odoo
 docker compose up -d db
 
 if [ "$RAPIDE" = 1 ] && existe; then

@@ -1,0 +1,52 @@
+"""Tours de la caisse de pharmacie (navigateur : image de test, docker-compose.test.yml)."""
+from odoo.tests import HttpCase, new_test_user, tagged
+
+from .common import CaissePharmacieCase
+
+
+@tagged("post_install", "-at_install", "chantrea")
+class TestToursCaisse(CaissePharmacieCase, HttpCase):
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        # Double authentification par courriel : pas pendant ce test (transaction annulée ensuite).
+        cls.env["ir.config_parameter"].sudo().set_param("auth_totp.policy", "optional")
+        # Manager de la pharmacie, interface en anglais (libellés des utilitaires de tours d'Odoo).
+        cls.utilisateur_tour = new_test_user(
+            cls.env, login="tour_pharmacie", groups="chantrea_pharmacie.groupe_manager,hr.group_hr_user",
+            company_id=cls.pp.company_id.id, company_ids=[(6, 0, (cls.pp.company_id | cls.mere).ids)],
+            lang="en_US", tz="Asia/Phnom_Penh")
+        # Moyen « Cash » nommé en anglais (créé dans la langue de la base, le français).
+        cls.caisse.payment_method_ids.filtered("is_cash_count").with_context(lang="en_US").name = "Cash"
+        cls.pp.nom_km = "ឱសថស្ថាន (test)"
+        cls.pp.write({"chantrea_taux_mode": "fixe", "chantrea_taux_fixe": 4000})
+        cls.thermometre = cls.env["product.product"].create({
+            "name": "Thermometer (test)", "list_price": 2.50, "available_in_pos": True, "taxes_id": [(5, 0, 0)]})
+
+    def lancer(self, tour):
+        self.start_tour(f"/pos/ui/{self.caisse.id}", tour, login="tour_pharmacie")
+        return self.caisse.current_session_id.order_ids.filtered(lambda o: o.state == "paid")
+
+    def test_vente_libre(self):
+        commande = self.lancer("ChantreaPharmacieVenteLibre")
+        self.assertEqual(len(commande), 1)
+        self.assertEqual(commande.lines.pack_lot_ids.lot_name, self.lots[(self.paracetamol, "PROCHE")].name)
+        self.assertFalse(commande.chantrea_a_verifier)
+
+    def test_vente_sur_ordonnance_validee_par_pin(self):
+        commande = self.lancer("ChantreaPharmacieVenteOrdonnance")
+        delivrance = commande.chantrea_delivrance_ids
+        self.assertEqual(len(delivrance), 1)
+        self.assertEqual(delivrance.numero_ordonnance, "RX-TOUR-1")
+        self.assertEqual(delivrance.employe_validateur_id, self.sokha)
+        self.assertEqual(commande.lines.chantrea_delivrance_id, delivrance, "amoxicilline et diazépam")
+        self.assertFalse(commande.chantrea_a_verifier, commande.chantrea_anomalie)
+
+    def test_paiement_mixte_dollars_et_riels(self):
+        commande = self.lancer("ChantreaPharmacieMixteUsdKhr")
+        especes = commande.payment_ids.filtered(lambda p: not p.is_change)
+        self.assertEqual(especes.chantrea_especes_usd, 2.0)
+        self.assertEqual(especes.chantrea_montant_khr, 2100)
+        self.assertEqual(commande.chantrea_taux, 4000)
+        self.assertEqual(commande.chantrea_rendu_khr, 100, "2 $ + 2 100 ៛ pour 2,50 $ : 100 ៛ rendus")

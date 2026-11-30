@@ -109,6 +109,8 @@ scripts/tests.sh --rapide   # réutilise la base de test (mise à jour des modul
 ```
 
 Les tests tournent dans une base séparée, jamais dans la base de travail.
+Ils utilisent une variante « test » de l'image (`docker-compose.test.yml`) qui ajoute Chrome for
+Testing, version épinglée, pour les tours de caisse ; l'image du serveur n'a pas de navigateur.
 
 ## Factures cambodgiennes et taux USD/KHR
 

@@ -2,7 +2,7 @@
 # Pour mettre à jour : docker pull odoo:19.0, relever la nouvelle empreinte
 # (docker image inspect odoo:19.0 --format '{{index .RepoDigests 0}}'),
 # la reporter ici et dans docs/MODULES.md.
-FROM odoo:19.0@sha256:03a47921f9eef2c225ded1167fe7828465d2b3177883f30d173bb1c3c792949b
+FROM odoo:19.0@sha256:03a47921f9eef2c225ded1167fe7828465d2b3177883f30d173bb1c3c792949b AS chantrea
 
 USER root
 
@@ -23,3 +23,30 @@ USER odoo
 
 ENTRYPOINT ["/usr/local/bin/entrypoint-chantrea.sh"]
 CMD ["odoo"]
+
+# --- Variante « test » (scripts/tests.sh seulement, docker-compose.test.yml) ----------------
+# Navigateur des tours de caisse (tests de bout en bout d'Odoo) : Chrome for Testing de Google,
+# version épinglée et vérifiée par sa somme SHA-256 (Ubuntu 24.04 ne fournit Chromium qu'en snap),
+# et le client websocket qu'Odoo utilise pour le piloter. Jamais dans l'image du serveur.
+# Pour changer de version : https://googlechromelabs.github.io/chrome-for-testing/ (archive
+# linux64 « chrome »), relever sa somme avec sha256sum.
+FROM chantrea AS test
+USER root
+ARG CHROME_VERSION=157.0.8103.78
+ARG CHROME_SHA256=9223832977a13db3646201b1341c1f9cf08afa3ceae92540116d7b0c062364fb
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends unzip python3-websocket \
+       fonts-liberation libasound2t64 libatk-bridge2.0-0t64 libatk1.0-0t64 libatspi2.0-0t64 libcairo2 \
+       libcups2t64 libdbus-1-3 libgbm1 libglib2.0-0t64 libgtk-3-0t64 libnspr4 libnss3 libpango-1.0-0 \
+       libvulkan1 libxcomposite1 libxdamage1 libxkbcommon0 libxrandr2 \
+    && curl -fsSL -o /tmp/chrome.zip \
+       "https://storage.googleapis.com/chrome-for-testing-public/${CHROME_VERSION}/linux64/chrome-linux64.zip" \
+    && echo "${CHROME_SHA256}  /tmp/chrome.zip" | sha256sum -c - \
+    && unzip -q /tmp/chrome.zip -d /opt \
+    && ln -s /opt/chrome-linux64/chrome /usr/local/bin/google-chrome \
+    && rm /tmp/chrome.zip \
+    && apt-get purge -y unzip && rm -rf /var/lib/apt/lists/*
+USER odoo
+
+# --- Image du serveur (cible par défaut : la dernière étape) -------------------------------
+FROM chantrea

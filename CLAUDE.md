@@ -46,6 +46,8 @@ docker compose run --rm -T odoo odoo shell -d chantrea --no-http < script.py
   `chantrea_kh_facture`, `chantrea_caisse`, jamais de `chantrea_base` ni des modules OCA.
 - Source Odoo 19 consultable : `docker compose exec odoo ls /usr/lib/python3/dist-packages/odoo/addons`
   (copier ce qu'il faut lire avec `docker compose cp odoo:<chemin> <dossier temporaire>`).
+- `scripts/tests.sh` utilise l'image de **test** (`docker-compose.test.yml`, étape « test » du
+  Dockerfile : Chrome for Testing épinglé pour les tours de caisse) ; l'image du serveur n'a pas de navigateur.
 - Après une modification JS/XML de la caisse : `docker compose restart odoo` (sinon l'ancien
   paquet `point_of_sale.assets_prod` reste servi).
 - Odoo local : <https://localhost:8443> (certificat Caddy local) ; courriels et codes 2FA : Mailpit
