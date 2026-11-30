@@ -4,3 +4,4 @@ from . import registre_stupefiant
 from . import res_company
 from . import res_config_settings
 from . import peremption
+from . import transfert

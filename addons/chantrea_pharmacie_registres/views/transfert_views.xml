@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="transfert_pharmacie_view_form" model="ir.ui.view">
+        <field name="name">chantrea.transfert.pharmacie.form</field>
+        <field name="model">chantrea.transfert.pharmacie</field>
+        <field name="arch" type="xml">
+            <form string="Request stock from another pharmacy">
+                <group>
+                    <group>
+                        <field name="source_id" options="{'no_create': True}"/>
+                    </group>
+                    <group>
+                        <field name="destination_id" options="{'no_create': True}"/>
+                    </group>
+                </group>
+                <field name="ligne_ids">
+                    <list editable="bottom">
+                        <field name="product_id" options="{'no_create': True}"/>
+                        <field name="quantite"/>
+                        <field name="uom_id"/>
+                        <field name="disponible_source"/>
+                    </list>
+                </field>
+                <div class="text-muted">
+                    Creates the delivery at the source pharmacy (lots picked first-expiry-first-out) and the receipt here.
+                </div>
+                <footer>
+                    <button name="action_demander" type="object" string="Request" class="btn-primary"/>
+                    <button special="cancel" string="Cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="pharmacie_view_form" model="ir.ui.view">
+        <field name="name">chantrea.pharmacie.form.inherit.registres</field>
+        <field name="model">chantrea.pharmacie</field>
+        <field name="inherit_id" ref="chantrea_pharmacie.pharmacie_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_nouvelle_caisse']" position="after">
+                <button name="action_demander_transfert" type="object" string="Request stock" class="btn-secondary"
+                        invisible="not id" groups="chantrea_pharmacie.groupe_pharmacien"/>
+            </xpath>
+            <xpath expr="//field[@name='pricelist_id']" position="after">
+                <field name="approvisionnee_par_ids" widget="many2many_tags" invisible="not id"
+                       options="{'no_create': True}" groups="stock.group_stock_manager"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

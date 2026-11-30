@@ -19,6 +19,7 @@
         "report/registre_stupefiants.xml",
         "views/peremption_views.xml",
         "views/res_config_settings_views.xml",
+        "views/transfert_views.xml",
         "data/ir_cron.xml",
         "views/menus.xml",
     ],
