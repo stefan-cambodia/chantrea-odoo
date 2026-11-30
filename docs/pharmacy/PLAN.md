@@ -225,7 +225,11 @@ vérifié dans le navigateur sur la démo. Écarts au plan :
 - tours : image de test avec Chrome for Testing (D28), l'image du serveur est inchangée ;
 - les champs patients sont lisibles par les caissiers qui les saisissent (D31) ;
 - défaut du lot 1 corrigé : fiche publique des employés (`chantrea_pharmacien`), sans laquelle un
-  caissier ne pouvait lire aucun employé.
+  caissier ne pouvait lire aucun employé ;
+- après ta précision (« au Cambodge les ordonnances ne sont pas obligatoires, on vend à la pièce ») :
+  ordonnance **facultative par défaut**, réglable (D33), stupéfiants toujours sur ordonnance (réglable) ;
+  bouton « Box / blister » (D34) ; le lot 3 traitera donc l'ordonnance comme une information enregistrée
+  quand elle existe, pas comme une condition de vente.
 
 
 1. **Ouverture** : la caisse charge (mécanisme `pos.load.mixin`) les champs pharmacie des produits
