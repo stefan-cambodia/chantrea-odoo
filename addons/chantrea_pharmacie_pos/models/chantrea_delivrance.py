@@ -26,6 +26,8 @@ class ChantreaDelivrance(models.Model):
     order_id = fields.Many2one("pos.order", string="Order", ondelete="cascade", index="btree_not_null")
     line_ids = fields.One2many("pos.order.line", "chantrea_delivrance_id", string="Order lines")
     company_id = fields.Many2one(related="order_id.company_id", store=True, index=True)
+    partner_id = fields.Many2one(related="order_id.partner_id", store=True, index="btree_not_null",
+                                 string="Customer")
     pharmacie_id = fields.Many2one(related="order_id.config_id.chantrea_pharmacie_id", store=True, index=True,
                                    string="Pharmacy")
     type = fields.Selection(TYPES_DELIVRANCE, string="Type", required=True, default="ordonnance")

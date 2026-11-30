@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 10:05+0000\n"
+"POT-Creation-Date: 2026-11-30 11:37+0000\n"
 "PO-Revision-Date: 2026-11-30 08:06+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -15,6 +15,18 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/js/caisse_pharmacie.js:0
+msgid "%(patient)s is allergic to %(allergies)s. Sell %(product)s anyway?"
+msgstr "%(patient)s est allergique à %(allergies)s. Vendre %(product)s quand même ?"
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/js/caisse_pharmacie.js:0
+msgid "%(patient)s is allergic to: %(details)s. Validate the sale anyway?"
+msgstr "%(patient)s est allergique à : %(details)s. Valider la vente quand même ?"
 
 #. module: chantrea_pharmacie_pos
 #. odoo-python
@@ -101,6 +113,36 @@ msgid "Age"
 msgstr "Âge"
 
 #. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_res_partner__chantrea_allergie_dci
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_res_users__chantrea_allergie_dci
+msgid "Allergies (generic names)"
+msgstr "Allergies (noms génériques)"
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_res_partner__chantrea_allergie_classe_ids
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_res_users__chantrea_allergie_classe_ids
+msgid "Allergies (therapeutic classes)"
+msgstr "Allergies (classes thérapeutiques)"
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_res_partner__chantrea_allergies_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_res_users__chantrea_allergies_pos
+msgid "Allergies (till)"
+msgstr "Allergies (caisse)"
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/js/caisse_pharmacie.js:0
+msgid "Allergy"
+msgstr "Allergie"
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_product_product__chantrea_cles_allergie
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_product_template__chantrea_cles_allergie
+msgid "Allergy keys (till)"
+msgstr "Clés d'allergie (caisse)"
+
+#. module: chantrea_pharmacie_pos
 #. odoo-javascript
 #: code:addons/chantrea_pharmacie_pos/static/src/xml/delivrance.xml:0
 msgid "Another prescription…"
@@ -134,6 +176,16 @@ msgstr "Validée le"
 #: model:ir.model.fields,help:chantrea_pharmacie_pos.field_res_config_settings__chantrea_pin_pharmacien_connecte
 msgid "Ask for a pharmacist's PIN to approve a prescription even when the employee logged in at the till is a pharmacist."
 msgstr "Demander le code PIN d'un pharmacien pour valider une ordonnance, même quand l'employé connecté à la caisse est pharmacien."
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_pharmacie__chantrea_bakong_id
+msgid "Bakong account ID"
+msgstr "Identifiant du compte Bakong"
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,help:chantrea_pharmacie_pos.field_chantrea_pharmacie__chantrea_bakong_id
+msgid "Bakong account of this pharmacy (e.g. pharmacy@aclb). « Set up KHQR » creates its bank journal and the KHQR payment methods (dollars and riels) of its tills."
+msgstr "Compte Bakong de cette pharmacie (par ex. pharmacy@aclb). « Configurer le KHQR » crée son journal de banque et les moyens de paiement KHQR (dollars et riels) de ses caisses."
 
 #. module: chantrea_pharmacie_pos
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_pos.res_config_settings_view_form
@@ -170,6 +222,19 @@ msgid "Choose the pharmacist who approves."
 msgstr "Choisissez le pharmacien qui valide."
 
 #. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,help:chantrea_pharmacie_pos.field_res_partner__chantrea_notes_sante
+#: model:ir.model.fields,help:chantrea_pharmacie_pos.field_res_users__chantrea_notes_sante
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_pos.res_partner_view_form
+msgid "Chronic conditions, pregnancy, current treatments…"
+msgstr "Maladies chroniques, grossesse, traitements en cours…"
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,help:chantrea_pharmacie_pos.field_res_partner__chantrea_allergie_dci
+#: model:ir.model.fields,help:chantrea_pharmacie_pos.field_res_users__chantrea_allergie_dci
+msgid "Comma-separated generic names, e.g. amoxicillin, aspirin. The till warns before selling them."
+msgstr "Noms génériques séparés par des virgules, par ex. amoxicilline, aspirine. La caisse prévient avant de les vendre."
+
+#. module: chantrea_pharmacie_pos
 #: model:ir.model,name:chantrea_pharmacie_pos.model_res_company
 msgid "Companies"
 msgstr "Sociétés"
@@ -185,6 +250,23 @@ msgid "Config Settings"
 msgstr "Paramètres de configuration"
 
 #. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_res_partner__chantrea_consentement_date
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_res_users__chantrea_consentement_date
+msgid "Consent given on"
+msgstr "Consentement donné le"
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_res_partner__chantrea_consentement_sante
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_res_users__chantrea_consentement_sante
+msgid "Consent to keep health data"
+msgstr "Consentement à la conservation des données de santé"
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model,name:chantrea_pharmacie_pos.model_res_partner
+msgid "Contact"
+msgstr "Contact"
+
+#. module: chantrea_pharmacie_pos
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_delivrance__create_uid
 msgid "Created by"
 msgstr "Créé par"
@@ -195,9 +277,33 @@ msgid "Created on"
 msgstr "Créé le"
 
 #. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_delivrance__partner_id
+msgid "Customer"
+msgstr "Client"
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_res_partner__chantrea_nb_delivrances
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_res_users__chantrea_nb_delivrances
+msgid "Dispensing count"
+msgstr "Nombre de délivrances"
+
+#. module: chantrea_pharmacie_pos
 #: model:ir.model.fields.selection,name:chantrea_pharmacie_pos.selection__chantrea_delivrance__type__derogation
 msgid "Dispensing exception"
 msgstr "Dérogation"
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_res_partner__chantrea_delivrance_ids
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_res_users__chantrea_delivrance_ids
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_pos.res_partner_view_form
+msgid "Dispensings"
+msgstr "Délivrances"
+
+#. module: chantrea_pharmacie_pos
+#. odoo-python
+#: code:addons/chantrea_pharmacie_pos/models/res_partner.py:0
+msgid "Dispensings of %s"
+msgstr "Délivrances de %s"
 
 #. module: chantrea_pharmacie_pos
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_delivrance__display_name
@@ -210,6 +316,7 @@ msgstr "Dérogation"
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_product_template__display_name
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_res_company__display_name
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_res_partner__display_name
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_stock_lot__display_name
 msgid "Display Name"
 msgstr "Nom d'affichage"
@@ -224,6 +331,18 @@ msgstr "Dr …"
 #: model:ir.model,name:chantrea_pharmacie_pos.model_hr_employee
 msgid "Employee"
 msgstr "Employé"
+
+#. module: chantrea_pharmacie_pos
+#. odoo-python
+#: code:addons/chantrea_pharmacie_pos/models/chantrea_pharmacie.py:0
+msgid "Enter the Bakong account ID of the pharmacy, e.g. pharmacy@aclb."
+msgstr "Saisissez l'identifiant Bakong de la pharmacie, par ex. pharmacy@aclb."
+
+#. module: chantrea_pharmacie_pos
+#. odoo-python
+#: code:addons/chantrea_pharmacie_pos/models/chantrea_pharmacie.py:0
+msgid "Enter the city of the pharmacy: KHQR codes show it to the customer."
+msgstr "Saisissez la ville de la pharmacie : les codes KHQR l'affichent au client."
 
 #. module: chantrea_pharmacie_pos
 #. odoo-javascript
@@ -294,6 +413,17 @@ msgid "Give the reason for the exception."
 msgstr "Indiquez le motif de la dérogation."
 
 #. module: chantrea_pharmacie_pos
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_pos.res_partner_view_form
+msgid "Health"
+msgstr "Santé"
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_res_partner__chantrea_notes_sante
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_res_users__chantrea_notes_sante
+msgid "Health notes"
+msgstr "Notes de santé"
+
+#. module: chantrea_pharmacie_pos
 #. odoo-javascript
 #: code:addons/chantrea_pharmacie_pos/static/src/xml/delivrance.xml:0
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_delivrance__prescripteur_etablissement
@@ -311,6 +441,7 @@ msgstr "Hôpital / clinique"
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_product_template__id
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_res_company__id
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_res_config_settings__id
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_res_partner__id
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_stock_lot__id
 msgid "ID"
 msgstr "ID"
@@ -319,6 +450,45 @@ msgstr "ID"
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_pos.res_config_settings_view_form
 msgid "In Cambodia prescriptions are often not presented: by default the till offers to record one, without blocking the sale."
 msgstr "Au Cambodge, l'ordonnance n'est souvent pas présentée : par défaut, la caisse propose de l'enregistrer, sans bloquer la vente."
+
+#. module: chantrea_pharmacie_pos
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_pos.pharmacie_view_form
+msgid "KHQR (Bakong)"
+msgstr "KHQR (Bakong)"
+
+#. module: chantrea_pharmacie_pos
+#. odoo-python
+#: code:addons/chantrea_pharmacie_pos/models/chantrea_pharmacie.py:0
+msgid "KHQR in dollars"
+msgstr "KHQR en dollars"
+
+#. module: chantrea_pharmacie_pos
+#. odoo-python
+#: code:addons/chantrea_pharmacie_pos/models/chantrea_pharmacie.py:0
+msgid "KHQR in riels"
+msgstr "KHQR en riels"
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_pharmacie__chantrea_khqr_methode_ids
+msgid "KHQR payment methods"
+msgstr "Moyens de paiement KHQR"
+
+#. module: chantrea_pharmacie_pos
+#. odoo-python
+#: code:addons/chantrea_pharmacie_pos/models/chantrea_pharmacie.py:0
+msgid "KHQR set up on the tills of %s."
+msgstr "KHQR configuré sur les caisses de %s."
+
+#. module: chantrea_pharmacie_pos
+#. odoo-python
+#: code:addons/chantrea_pharmacie_pos/models/chantrea_pharmacie.py:0
+msgid "KHQR set up. Close the session of %s, then click again to add it to these tills."
+msgstr "KHQR configuré. Fermez la session de %s, puis cliquez à nouveau pour l'ajouter à ces caisses."
+
+#. module: chantrea_pharmacie_pos
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_pos.res_partner_view_form
+msgid "Keep only what is needed for safe dispensing, with the patient's consent."
+msgstr "Ne gardez que le nécessaire pour délivrer en sécurité, avec le consentement du patient."
 
 #. module: chantrea_pharmacie_pos
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_config__chantrea_police_ticket
@@ -679,6 +849,12 @@ msgid "Reason for the exception"
 msgstr "Motif de la dérogation"
 
 #. module: chantrea_pharmacie_pos
+#. odoo-python
+#: code:addons/chantrea_pharmacie_pos/models/res_partner.py:0
+msgid "Record the consent of %s before keeping their health data."
+msgstr "Enregistrez le consentement de %s avant de conserver ses données de santé."
+
+#. module: chantrea_pharmacie_pos
 #: model:ir.model.fields.selection,name:chantrea_pharmacie_pos.selection__res_company__chantrea_ordonnance_mode__obligatoire
 msgid "Required"
 msgstr "Obligatoire"
@@ -742,6 +918,11 @@ msgid "Sell without prescription"
 msgstr "Vendre sans ordonnance"
 
 #. module: chantrea_pharmacie_pos
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_pos.pharmacie_view_form
+msgid "Set up KHQR"
+msgstr "Configurer le KHQR"
+
+#. module: chantrea_pharmacie_pos
 #: model:ir.model.fields,help:chantrea_pharmacie_pos.field_pos_config__chantrea_arrondi_khr
 msgid "Smallest riel note given back. Amounts to pay in riels are rounded up to it, change in riels to the nearest."
 msgstr "Plus petit billet en riels rendu. Les montants à payer en riels sont arrondis au-dessus, la monnaie en riels au plus proche."
@@ -757,6 +938,12 @@ msgid "The fixed till rate must be greater than zero."
 msgstr "Le taux fixe de la caisse doit être supérieur à zéro."
 
 #. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,help:chantrea_pharmacie_pos.field_res_partner__chantrea_consentement_sante
+#: model:ir.model.fields,help:chantrea_pharmacie_pos.field_res_users__chantrea_consentement_sante
+msgid "The patient agrees that the pharmacy keeps their allergies and health notes."
+msgstr "Le patient accepte que la pharmacie conserve ses allergies et ses notes de santé."
+
+#. module: chantrea_pharmacie_pos
 #: model:ir.model.constraint,message:chantrea_pharmacie_pos.constraint_chantrea_pharmacie_check_chantrea_arrondi_khr
 msgid "The riel rounding must be greater than zero."
 msgstr "L'arrondi des riels doit être supérieur à zéro."
@@ -766,6 +953,12 @@ msgstr "L'arrondi des riels doit être supérieur à zéro."
 #: code:addons/chantrea_pharmacie_pos/static/src/js/caisse_pharmacie.js:0
 msgid "The scanned box expired on %s: it cannot be sold."
 msgstr "La boîte scannée a expiré le %s : elle ne peut pas être vendue."
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,help:chantrea_pharmacie_pos.field_res_partner__chantrea_allergie_classe_ids
+#: model:ir.model.fields,help:chantrea_pharmacie_pos.field_res_users__chantrea_allergie_classe_ids
+msgid "The till warns before selling a medicine of these classes (or their sub-classes) to this patient."
+msgstr "La caisse prévient avant de vendre à ce patient un médicament de ces classes (ou de leurs sous-classes)."
 
 #. module: chantrea_pharmacie_pos
 #. odoo-javascript
@@ -817,10 +1010,20 @@ msgid "Wrong PIN."
 msgstr "Code PIN erroné."
 
 #. module: chantrea_pharmacie_pos
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_pos.res_partner_view_form
+msgid "e.g. amoxicillin, aspirin"
+msgstr "par ex. amoxicilline, aspirine"
+
+#. module: chantrea_pharmacie_pos
 #. odoo-javascript
 #: code:addons/chantrea_pharmacie_pos/static/src/xml/delivrance.xml:0
 msgid "e.g. renewal of a long-term treatment, prescription forgotten"
 msgstr "par ex. renouvellement d'un traitement au long cours, ordonnance oubliée"
+
+#. module: chantrea_pharmacie_pos
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_pos.pharmacie_view_form
+msgid "pharmacy@aclb"
+msgstr "pharmacy@aclb"
 
 #. module: chantrea_pharmacie_pos
 #. odoo-javascript

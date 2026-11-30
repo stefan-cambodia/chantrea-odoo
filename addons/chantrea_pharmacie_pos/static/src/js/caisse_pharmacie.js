@@ -9,7 +9,13 @@ import { ProductScreen } from "@point_of_sale/app/screens/product_screen/product
 import OrderPaymentValidation from "@point_of_sale/app/utils/order_payment_validation";
 import { ask, makeAwaitable } from "@point_of_sale/app/utils/make_awaitable_dialog";
 import { DelivranceDialog } from "@chantrea_pharmacie_pos/js/delivrance_dialog";
-import { controleVisa, estPerime, exigenceOrdonnance, lotsDisponibles } from "@chantrea_pharmacie_pos/js/regles";
+import {
+    allergiesConcernees,
+    controleVisa,
+    estPerime,
+    exigenceOrdonnance,
+    lotsDisponibles,
+} from "@chantrea_pharmacie_pos/js/regles";
 
 const { DateTime } = luxon;
 
@@ -20,6 +26,22 @@ export function exigence(config, modele) {
         config.chantrea_ordonnance_mode,
         config.chantrea_stupefiant_ordonnance
     );
+}
+
+/** Allergies du client de la commande concernées par ses médicaments : [{produit, allergies}]. */
+export function conflitsAllergies(order) {
+    const allergiesPatient = order.getPartner?.()?.chantrea_allergies_pos;
+    if (!allergiesPatient) {
+        return [];
+    }
+    return order
+        .getOrderlines()
+        .filter((line) => line.qty > 0)
+        .map((line) => ({
+            produit: line.product_id.display_name,
+            allergies: allergiesConcernees(line.product_id.product_tmpl_id?.chantrea_cles_allergie, allergiesPatient),
+        }))
+        .filter((conflit) => conflit.allergies.length);
 }
 
 /** Médicaments d'une commande dont l'ordonnance est obligatoire et absente. */
@@ -152,6 +174,23 @@ patch(PosStore.prototype, {
                 return;
             }
         }
+        // Allergie connue du client (fiche patient, lot 4) : le pharmacien décide.
+        const patient = order.getPartner?.();
+        const allergies = allergiesConcernees(modele.chantrea_cles_allergie, patient?.chantrea_allergies_pos);
+        if (allergies.length) {
+            const confirme = await ask(this.dialog, {
+                title: _t("Allergy"),
+                body: _t("%(patient)s is allergic to %(allergies)s. Sell %(product)s anyway?", {
+                    patient: patient.name,
+                    allergies: allergies.join(", "),
+                    product: modele.display_name,
+                }),
+            });
+            if (!confirme) {
+                return;
+            }
+            order.chantreaAllergiesConfirmees = true;
+        }
         // Lot lu dans un code-barres (GS1) : refusé s'il est périmé ou absent du stock.
         if (opts.code?.type === "lot") {
             const produit = vals.product_id || modele.product_variant_ids[0];
@@ -266,6 +305,21 @@ patch(OrderPaymentValidation.prototype, {
                 });
                 return false;
             }
+        }
+        // Client choisi après les médicaments : allergies rappelées avant le paiement.
+        const conflits = this.pos.chantreaPharmacie ? conflitsAllergies(this.order) : [];
+        if (conflits.length && !this.order.chantreaAllergiesConfirmees) {
+            const confirme = await ask(this.pos.dialog, {
+                title: _t("Allergy"),
+                body: _t("%(patient)s is allergic to: %(details)s. Validate the sale anyway?", {
+                    patient: this.order.getPartner().name,
+                    details: conflits.map((c) => `${c.produit} (${c.allergies.join(", ")})`).join("; "),
+                }),
+            });
+            if (!confirme) {
+                return false;
+            }
+            this.order.chantreaAllergiesConfirmees = true;
         }
         return super.isOrderValid(...arguments);
     },

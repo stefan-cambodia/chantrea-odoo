@@ -6,6 +6,7 @@ import * as PaymentScreen from "@point_of_sale/../tests/pos/tours/utils/payment_
 import * as ReceiptScreen from "@point_of_sale/../tests/pos/tours/utils/receipt_screen_util";
 import * as Chrome from "@point_of_sale/../tests/pos/tours/utils/chrome_util";
 import * as Dialog from "@point_of_sale/../tests/generic_helpers/dialog_util";
+import * as PartnerList from "@point_of_sale/../tests/pos/tours/utils/partner_list_util";
 import { registry } from "@web/core/registry";
 
 /** Ouverture de la caisse par la caissière (PIN 2222). */
@@ -152,6 +153,24 @@ registry.category("web_tour.tours").add("ChantreaPharmacieSansOrdonnanceBoite", 
             // Ordonnance facultative (réglage par défaut) : vente possible sans.
             ProductScreen.clickDisplayedProduct("Amoxicillin 500 mg (test)"),
             { content: "pas de dérogation à choisir", trigger: ".chantrea-delivrance-dialog:not(:has(.btn-group))" },
+            { content: "vendre sans ordonnance", trigger: ".modal-footer .chantrea-sans-ordonnance", run: "click" },
+            lotDeLaLigne("Amoxicillin 500 mg (test)", "PROCHE"),
+            payerEnEspeces(),
+        ].flat(),
+});
+
+registry.category("web_tour.tours").add("ChantreaPharmacieAllergie", {
+    steps: () =>
+        [
+            ouvrir(),
+            ProductScreen.clickPartnerButton(),
+            PartnerList.clickPartner("Sok Dara (patient test)"),
+            ProductScreen.clickDisplayedProduct("Amoxicillin 500 mg (test)"),
+            {
+                content: "alerte d'allergie",
+                trigger: ".modal:contains(Allergy):contains(J01)",
+            },
+            Dialog.confirm(),
             { content: "vendre sans ordonnance", trigger: ".modal-footer .chantrea-sans-ordonnance", run: "click" },
             lotDeLaLigne("Amoxicillin 500 mg (test)", "PROCHE"),
             payerEnEspeces(),

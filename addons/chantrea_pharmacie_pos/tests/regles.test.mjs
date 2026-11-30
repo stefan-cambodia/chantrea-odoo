@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 
 // Module ES servi par Odoo : chargé par son texte (Node de l'image Odoo).
 const source = readFileSync(new URL("../static/src/js/regles.js", import.meta.url), "utf8");
-const { enMillis, estPerime, lotsDisponibles, controleVisa, exigenceOrdonnance, erreursDelivrance } = await import(
+const { enMillis, estPerime, lotsDisponibles, controleVisa, exigenceOrdonnance, erreursDelivrance, allergiesConcernees } = await import(
     "data:text/javascript," + encodeURIComponent(source)
 );
 
@@ -63,4 +63,14 @@ test("ordonnance complète, dérogation motivée, jamais de dérogation pour un 
     assert.deepEqual(erreursDelivrance({ ...derogation, motif_derogation: "" }, "ordonnance"), ["motif"]);
     assert.deepEqual(erreursDelivrance(derogation, "stupefiant"), ["stupefiant"]);
     assert.deepEqual(erreursDelivrance({ ...ordonnance, patient_nom: "" }, "stupefiant"), ["patient"]);
+});
+
+test("allergies du patient : classe (ou classe parente) et nom générique", () => {
+    const allergies = { classes: [{ id: 7, nom: "J01 Antibacterials" }], dci: ["mefloquine", "aspirin"] };
+    // Amoxicilline : classe J01C, sous-classe de J01 (7).
+    assert.deepEqual(allergiesConcernees({ classes: [12, 7, 3], dci: "amoxicillin" }, allergies), ["J01 Antibacterials"]);
+    assert.deepEqual(allergiesConcernees({ classes: [40], dci: "artesunate + mefloquine" }, allergies), ["mefloquine"]);
+    assert.deepEqual(allergiesConcernees({ classes: [40], dci: "paracetamol" }, allergies), []);
+    assert.deepEqual(allergiesConcernees(false, allergies), []);
+    assert.deepEqual(allergiesConcernees({ classes: [7], dci: "" }, false), [], "patient sans allergie connue");
 });

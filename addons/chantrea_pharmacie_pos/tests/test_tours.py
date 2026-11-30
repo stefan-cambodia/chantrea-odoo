@@ -60,3 +60,12 @@ class TestToursCaisse(CaissePharmacieCase, HttpCase):
         self.assertEqual(lignes[self.paracetamol].qty, 30, "une boîte de 30 comprimés")
         self.assertFalse(lignes[self.amoxicilline].chantrea_delivrance_id, "vendu sans ordonnance")
         self.assertFalse(commande.chantrea_a_verifier, commande.chantrea_anomalie)
+
+    def test_alerte_allergie(self):
+        j01 = self.env.ref("chantrea_pharmacie.classe_atc_j01")
+        self.amoxicilline.product_tmpl_id.chantrea_classe_id = j01
+        self.env["res.partner"].create({"name": "Sok Dara (patient test)", "chantrea_consentement_sante": True,
+                                        "chantrea_allergie_classe_ids": [(6, 0, j01.ids)]})
+        commande = self.lancer("ChantreaPharmacieAllergie")
+        self.assertEqual(commande.partner_id.name, "Sok Dara (patient test)")
+        self.assertEqual(commande.lines.product_id, self.amoxicilline, "vendu après l'alerte, sur décision")

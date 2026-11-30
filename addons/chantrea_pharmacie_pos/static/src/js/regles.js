@@ -96,3 +96,23 @@ export function erreursDelivrance(saisie, delivrance) {
     }
     return erreurs;
 }
+
+/**
+ * Allergies du patient concernées par un médicament (libellés), vide sinon.
+ * @param {{classes: number[], dci: string}|false} cles classe du médicament et ses parentes, DCI (minuscules)
+ * @param {{classes: {id: number, nom: string}[], dci: string[]}|false} allergies du patient
+ */
+export function allergiesConcernees(cles, allergies) {
+    if (!cles || !allergies) {
+        return [];
+    }
+    const trouvees = (allergies.classes || [])
+        .filter((classe) => (cles.classes || []).includes(classe.id))
+        .map((classe) => classe.nom);
+    for (const motCle of allergies.dci || []) {
+        if (motCle && (cles.dci || "").includes(motCle)) {
+            trouvees.push(motCle);
+        }
+    }
+    return trouvees;
+}

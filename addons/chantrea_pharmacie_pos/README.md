@@ -33,6 +33,18 @@ synchronisation. Règles réglementaires : hypothèses réglables (`docs/pharmac
   (Noto Sans Khmer ou Noto Serif Khmer, licence OFL dans `static/src/fonts/OFL.txt`), chargée dès
   l'ouverture de la caisse pour imprimer aussi hors ligne.
 
+- **Allergies** : si le client de la vente a une allergie connue (classe thérapeutique, y compris ses
+  sous-classes, ou nom générique), la caisse le signale à l'ajout du médicament et avant le paiement ; le
+  pharmacien décide.
+- **KHQR par pharmacie** : identifiant Bakong sur la fiche pharmacie, bouton « Set up KHQR » (compte de la
+  branche, journal, « KHQR en dollars » et « KHQR en riels » sur toutes ses caisses).
+
+## Patients (fiche client, onglet « Health », pharmaciens)
+
+Consentement (obligatoire avant toute donnée de santé), allergies (classes ATC, noms génériques), notes de
+santé (réservées aux pharmaciens), bouton « Dispensings » : ordonnances et dérogations du patient. Les
+allergies sont lues par la caisse pour l'alerte ; rien d'autre n'y est chargé.
+
 ## Au serveur (réception d'une vente)
 
 La vente n'est **jamais refusée** (elle est payée). Les écarts aux règles **en vigueur** (selon les
