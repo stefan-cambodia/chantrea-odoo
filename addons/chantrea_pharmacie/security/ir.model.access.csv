@@ -5,3 +5,9 @@ access_type_licence_utilisateur,chantrea.pharmacie.type.licence utilisateur,mode
 access_type_licence_manager,chantrea.pharmacie.type.licence manager,model_chantrea_pharmacie_type_licence,groupe_manager,1,1,1,1
 access_licence_pharmacien,chantrea.pharmacie.licence pharmacien,model_chantrea_pharmacie_licence,groupe_pharmacien,1,0,0,0
 access_licence_manager,chantrea.pharmacie.licence manager,model_chantrea_pharmacie_licence,groupe_manager,1,1,1,1
+access_forme_utilisateur,chantrea.pharmacie.forme utilisateur,model_chantrea_pharmacie_forme,base.group_user,1,0,0,0
+access_forme_manager,chantrea.pharmacie.forme manager,model_chantrea_pharmacie_forme,groupe_manager,1,1,1,1
+access_voie_utilisateur,chantrea.pharmacie.voie utilisateur,model_chantrea_pharmacie_voie,base.group_user,1,0,0,0
+access_voie_manager,chantrea.pharmacie.voie manager,model_chantrea_pharmacie_voie,groupe_manager,1,1,1,1
+access_classe_utilisateur,chantrea.pharmacie.classe utilisateur,model_chantrea_pharmacie_classe,base.group_user,1,0,0,0
+access_classe_manager,chantrea.pharmacie.classe manager,model_chantrea_pharmacie_classe,groupe_manager,1,1,1,1

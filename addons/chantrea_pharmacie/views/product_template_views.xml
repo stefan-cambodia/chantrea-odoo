@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="product_template_view_form" model="ir.ui.view">
+        <field name="name">product.template.form.inherit.chantrea.pharmacie</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='options']" position="inside">
+                <span class="d-inline-flex">
+                    <field name="chantrea_medicament"/>
+                    <label for="chantrea_medicament"/>
+                </span>
+            </xpath>
+            <xpath expr="//div[@name='options']" position="after">
+                <div class="alert alert-warning mb-2" role="alert"
+                     invisible="not chantrea_medicament or chantrea_etat_visa != 'expire'">
+                    The Ministry of Health registration (visa) of this medicine has expired.
+                </div>
+                <div class="alert alert-warning mb-2" role="alert"
+                     invisible="not chantrea_medicament or chantrea_etat_visa != 'absent'">
+                    No Ministry of Health registration number (visa) for this medicine.
+                </div>
+            </xpath>
+            <xpath expr="//page[@name='general_information']" position="after">
+                <page string="Medicine" name="chantrea_medicament" invisible="not chantrea_medicament">
+                    <group>
+                        <group string="Identification">
+                            <field name="chantrea_dci" placeholder="e.g. Amoxicillin"/>
+                            <field name="chantrea_dosage" placeholder="e.g. 500 mg"/>
+                            <field name="chantrea_forme_id" options="{'no_create': True}"/>
+                            <field name="chantrea_voie_id" options="{'no_create': True}"/>
+                            <field name="chantrea_classe_id" options="{'no_create': True}"/>
+                            <field name="chantrea_fabricant_id"/>
+                            <field name="chantrea_pays_origine_id" options="{'no_create': True}"/>
+                        </group>
+                        <group string="Regulation">
+                            <field name="chantrea_antibiotique"/>
+                            <field name="chantrea_delivrance" required="chantrea_medicament" widget="radio"/>
+                            <field name="chantrea_visa_numero"/>
+                            <field name="chantrea_visa_expiration"/>
+                            <field name="chantrea_etat_visa" widget="badge" decoration-success="chantrea_etat_visa == 'valide'"
+                                   decoration-danger="chantrea_etat_visa in ('expire', 'absent')"/>
+                            <field name="chantrea_conservation"/>
+                            <field name="chantrea_chaine_froid" invisible="1"/>
+                        </group>
+                    </group>
+                    <div class="text-muted">
+                        Stock is kept in the smallest unit dispensed (tablet, capsule, ampoule…). Blisters and boxes
+                        are packagings of that unit (General Information tab): scanning a box at the till adds the
+                        corresponding number of units.
+                    </div>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="product_template_view_search" model="ir.ui.view">
+        <field name="name">product.template.search.inherit.chantrea.pharmacie</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_search_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='categ_id']" position="after">
+                <field name="chantrea_dci"/>
+                <field name="chantrea_classe_id"/>
+            </xpath>
+            <xpath expr="//filter[@name='favorites']" position="after">
+                <separator/>
+                <filter string="Medicines" name="chantrea_medicaments" domain="[('chantrea_medicament', '=', True)]"/>
+                <filter string="Prescription only" name="chantrea_ordonnance" domain="[('chantrea_delivrance', '=', 'ordonnance')]"/>
+                <filter string="Narcotics / psychotropics" name="chantrea_stupefiants" domain="[('chantrea_delivrance', '=', 'stupefiant')]"/>
+                <filter string="Antibiotics" name="chantrea_antibiotiques" domain="[('chantrea_antibiotique', '=', True)]"/>
+                <filter string="Cold chain" name="chantrea_chaine_froid" domain="[('chantrea_chaine_froid', '=', True)]"/>
+                <filter string="Registration expired or missing" name="chantrea_visa_a_regler"
+                        domain="[('chantrea_etat_visa', 'in', ['expire', 'absent'])]"/>
+                <filter string="Dispensing" name="groupby_chantrea_delivrance" context="{'group_by': 'chantrea_delivrance'}"/>
+                <filter string="Therapeutic class" name="groupby_chantrea_classe" context="{'group_by': 'chantrea_classe_id'}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="medicament_view_list" model="ir.ui.view">
+        <field name="name">product.template.list.chantrea.medicaments</field>
+        <field name="model">product.template</field>
+        <field name="mode">primary</field>
+        <field name="priority">50</field>
+        <field name="arch" type="xml">
+            <list string="Medicines" decoration-danger="chantrea_etat_visa in ('expire', 'absent')">
+                <field name="default_code" optional="show"/>
+                <field name="name"/>
+                <field name="chantrea_dci"/>
+                <field name="chantrea_dosage"/>
+                <field name="chantrea_forme_id" optional="show"/>
+                <field name="chantrea_classe_id" optional="hide"/>
+                <field name="chantrea_delivrance" widget="badge" decoration-info="chantrea_delivrance == 'conseil'"
+                       decoration-warning="chantrea_delivrance == 'ordonnance'" decoration-danger="chantrea_delivrance == 'stupefiant'"/>
+                <field name="chantrea_etat_visa" optional="show"/>
+                <field name="list_price" optional="show"/>
+                <field name="qty_available" optional="show" string="On hand"/>
+                <field name="uom_id" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_medicaments" model="ir.actions.act_window">
+        <field name="name">Medicines</field>
+        <field name="res_model">product.template</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="view_id" ref="medicament_view_list"/>
+        <field name="domain">[('chantrea_medicament', '=', True)]</field>
+        <field name="context">{'default_chantrea_medicament': True, 'default_is_storable': True,
+                               'default_tracking': 'lot', 'default_use_expiration_date': True}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your first medicine</p>
+            <p>Medicines are tracked by lot with an expiry date and sold first-expiry-first-out.</p>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Listes initiales des fiches médicaments : modifiables, archivables, extensibles. -->
+<odoo noupdate="1">
+    <record id="forme_tablet" model="chantrea.pharmacie.forme">
+        <field name="name">Tablet</field>
+        <field name="sequence">10</field>
+    </record>
+    <record id="forme_film_coated_tablet" model="chantrea.pharmacie.forme">
+        <field name="name">Film-coated tablet</field>
+        <field name="sequence">20</field>
+    </record>
+    <record id="forme_effervescent_tablet" model="chantrea.pharmacie.forme">
+        <field name="name">Effervescent tablet</field>
+        <field name="sequence">30</field>
+    </record>
+    <record id="forme_capsule" model="chantrea.pharmacie.forme">
+        <field name="name">Capsule</field>
+        <field name="sequence">40</field>
+    </record>
+    <record id="forme_syrup" model="chantrea.pharmacie.forme">
+        <field name="name">Syrup</field>
+        <field name="sequence">50</field>
+    </record>
+    <record id="forme_oral_suspension" model="chantrea.pharmacie.forme">
+        <field name="name">Oral suspension</field>
+        <field name="sequence">60</field>
+    </record>
+    <record id="forme_oral_solution" model="chantrea.pharmacie.forme">
+        <field name="name">Oral solution</field>
+        <field name="sequence">70</field>
+    </record>
+    <record id="forme_powder_for_oral_suspension" model="chantrea.pharmacie.forme">
+        <field name="name">Powder for oral suspension</field>
+        <field name="sequence">80</field>
+    </record>
+    <record id="forme_sachet" model="chantrea.pharmacie.forme">
+        <field name="name">Sachet</field>
+        <field name="sequence">90</field>
+    </record>
+    <record id="forme_injection" model="chantrea.pharmacie.forme">
+        <field name="name">Injection</field>
+        <field name="sequence">100</field>
+    </record>
+    <record id="forme_cream" model="chantrea.pharmacie.forme">
+        <field name="name">Cream</field>
+        <field name="sequence">110</field>
+    </record>
+    <record id="forme_ointment" model="chantrea.pharmacie.forme">
+        <field name="name">Ointment</field>
+        <field name="sequence">120</field>
+    </record>
+    <record id="forme_gel" model="chantrea.pharmacie.forme">
+        <field name="name">Gel</field>
+        <field name="sequence">130</field>
+    </record>
+    <record id="forme_eye_drops" model="chantrea.pharmacie.forme">
+        <field name="name">Eye drops</field>
+        <field name="sequence">140</field>
+    </record>
+    <record id="forme_ear_drops" model="chantrea.pharmacie.forme">
+        <field name="name">Ear drops</field>
+        <field name="sequence">150</field>
+    </record>
+    <record id="forme_nasal_spray" model="chantrea.pharmacie.forme">
+        <field name="name">Nasal spray</field>
+        <field name="sequence">160</field>
+    </record>
+    <record id="forme_inhaler" model="chantrea.pharmacie.forme">
+        <field name="name">Inhaler</field>
+        <field name="sequence">170</field>
+    </record>
+    <record id="forme_suppository" model="chantrea.pharmacie.forme">
+        <field name="name">Suppository</field>
+        <field name="sequence">180</field>
+    </record>
+    <record id="voie_oral" model="chantrea.pharmacie.voie">
+        <field name="name">Oral</field>
+        <field name="sequence">10</field>
+    </record>
+    <record id="voie_sublingual" model="chantrea.pharmacie.voie">
+        <field name="name">Sublingual</field>
+        <field name="sequence">20</field>
+    </record>
+    <record id="voie_topical" model="chantrea.pharmacie.voie">
+        <field name="name">Topical</field>
+        <field name="sequence">30</field>
+    </record>
+    <record id="voie_ophthalmic" model="chantrea.pharmacie.voie">
+        <field name="name">Ophthalmic</field>
+        <field name="sequence">40</field>
+    </record>
+    <record id="voie_otic" model="chantrea.pharmacie.voie">
+        <field name="name">Otic</field>
+        <field name="sequence">50</field>
+    </record>
+    <record id="voie_nasal" model="chantrea.pharmacie.voie">
+        <field name="name">Nasal</field>
+        <field name="sequence">60</field>
+    </record>
+    <record id="voie_inhalation" model="chantrea.pharmacie.voie">
+        <field name="name">Inhalation</field>
+        <field name="sequence">70</field>
+    </record>
+    <record id="voie_intravenous" model="chantrea.pharmacie.voie">
+        <field name="name">Intravenous</field>
+        <field name="sequence">80</field>
+    </record>
+    <record id="voie_intramuscular" model="chantrea.pharmacie.voie">
+        <field name="name">Intramuscular</field>
+        <field name="sequence">90</field>
+    </record>
+    <record id="voie_subcutaneous" model="chantrea.pharmacie.voie">
+        <field name="name">Subcutaneous</field>
+        <field name="sequence">100</field>
+    </record>
+    <record id="voie_rectal" model="chantrea.pharmacie.voie">
+        <field name="name">Rectal</field>
+        <field name="sequence">110</field>
+    </record>
+    <record id="voie_vaginal" model="chantrea.pharmacie.voie">
+        <field name="name">Vaginal</field>
+        <field name="sequence">120</field>
+    </record>
+    <!-- Classification ATC de l'OMS : groupes principaux et quelques sous-groupes courants. -->
+    <record id="classe_atc_a" model="chantrea.pharmacie.classe">
+        <field name="code">A</field>
+        <field name="name">Alimentary tract and metabolism</field>
+    </record>
+    <record id="classe_atc_b" model="chantrea.pharmacie.classe">
+        <field name="code">B</field>
+        <field name="name">Blood and blood forming organs</field>
+    </record>
+    <record id="classe_atc_c" model="chantrea.pharmacie.classe">
+        <field name="code">C</field>
+        <field name="name">Cardiovascular system</field>
+    </record>
+    <record id="classe_atc_d" model="chantrea.pharmacie.classe">
+        <field name="code">D</field>
+        <field name="name">Dermatologicals</field>
+    </record>
+    <record id="classe_atc_g" model="chantrea.pharmacie.classe">
+        <field name="code">G</field>
+        <field name="name">Genito-urinary system and sex hormones</field>
+    </record>
+    <record id="classe_atc_h" model="chantrea.pharmacie.classe">
+        <field name="code">H</field>
+        <field name="name">Systemic hormonal preparations, excluding sex hormones and insulins</field>
+    </record>
+    <record id="classe_atc_j" model="chantrea.pharmacie.classe">
+        <field name="code">J</field>
+        <field name="name">Antiinfectives for systemic use</field>
+    </record>
+    <record id="classe_atc_l" model="chantrea.pharmacie.classe">
+        <field name="code">L</field>
+        <field name="name">Antineoplastic and immunomodulating agents</field>
+    </record>
+    <record id="classe_atc_m" model="chantrea.pharmacie.classe">
+        <field name="code">M</field>
+        <field name="name">Musculo-skeletal system</field>
+    </record>
+    <record id="classe_atc_n" model="chantrea.pharmacie.classe">
+        <field name="code">N</field>
+        <field name="name">Nervous system</field>
+    </record>
+    <record id="classe_atc_p" model="chantrea.pharmacie.classe">
+        <field name="code">P</field>
+        <field name="name">Antiparasitic products, insecticides and repellents</field>
+    </record>
+    <record id="classe_atc_r" model="chantrea.pharmacie.classe">
+        <field name="code">R</field>
+        <field name="name">Respiratory system</field>
+    </record>
+    <record id="classe_atc_s" model="chantrea.pharmacie.classe">
+        <field name="code">S</field>
+        <field name="name">Sensory organs</field>
+    </record>
+    <record id="classe_atc_v" model="chantrea.pharmacie.classe">
+        <field name="code">V</field>
+        <field name="name">Various</field>
+    </record>
+    <record id="classe_atc_a02" model="chantrea.pharmacie.classe">
+        <field name="code">A02</field>
+        <field name="name">Drugs for acid related disorders</field>
+        <field name="parent_id" ref="classe_atc_a"/>
+    </record>
+    <record id="classe_atc_a07" model="chantrea.pharmacie.classe">
+        <field name="code">A07</field>
+        <field name="name">Antidiarrheals, intestinal antiinflammatory/antiinfective agents</field>
+        <field name="parent_id" ref="classe_atc_a"/>
+    </record>
+    <record id="classe_atc_a10" model="chantrea.pharmacie.classe">
+        <field name="code">A10</field>
+        <field name="name">Drugs used in diabetes</field>
+        <field name="parent_id" ref="classe_atc_a"/>
+    </record>
+    <record id="classe_atc_a11" model="chantrea.pharmacie.classe">
+        <field name="code">A11</field>
+        <field name="name">Vitamins</field>
+        <field name="parent_id" ref="classe_atc_a"/>
+    </record>
+    <record id="classe_atc_c09" model="chantrea.pharmacie.classe">
+        <field name="code">C09</field>
+        <field name="name">Agents acting on the renin-angiotensin system</field>
+        <field name="parent_id" ref="classe_atc_c"/>
+    </record>
+    <record id="classe_atc_j01" model="chantrea.pharmacie.classe">
+        <field name="code">J01</field>
+        <field name="name">Antibacterials for systemic use</field>
+        <field name="parent_id" ref="classe_atc_j"/>
+    </record>
+    <record id="classe_atc_j02" model="chantrea.pharmacie.classe">
+        <field name="code">J02</field>
+        <field name="name">Antimycotics for systemic use</field>
+        <field name="parent_id" ref="classe_atc_j"/>
+    </record>
+    <record id="classe_atc_m01" model="chantrea.pharmacie.classe">
+        <field name="code">M01</field>
+        <field name="name">Antiinflammatory and antirheumatic products</field>
+        <field name="parent_id" ref="classe_atc_m"/>
+    </record>
+    <record id="classe_atc_n02" model="chantrea.pharmacie.classe">
+        <field name="code">N02</field>
+        <field name="name">Analgesics</field>
+        <field name="parent_id" ref="classe_atc_n"/>
+    </record>
+    <record id="classe_atc_n05" model="chantrea.pharmacie.classe">
+        <field name="code">N05</field>
+        <field name="name">Psycholeptics</field>
+        <field name="parent_id" ref="classe_atc_n"/>
+    </record>
+    <record id="classe_atc_n06" model="chantrea.pharmacie.classe">
+        <field name="code">N06</field>
+        <field name="name">Psychoanaleptics</field>
+        <field name="parent_id" ref="classe_atc_n"/>
+    </record>
+    <record id="classe_atc_p01" model="chantrea.pharmacie.classe">
+        <field name="code">P01</field>
+        <field name="name">Antiprotozoals</field>
+        <field name="parent_id" ref="classe_atc_p"/>
+    </record>
+    <record id="classe_atc_r05" model="chantrea.pharmacie.classe">
+        <field name="code">R05</field>
+        <field name="name">Cough and cold preparations</field>
+        <field name="parent_id" ref="classe_atc_r"/>
+    </record>
+    <record id="classe_atc_r06" model="chantrea.pharmacie.classe">
+        <field name="code">R06</field>
+        <field name="name">Antihistamines for systemic use</field>
+        <field name="parent_id" ref="classe_atc_r"/>
+    </record>
+
+    <!-- Catégorie des médicaments : sortie « premier périmé, premier sorti » (FEFO),
+         lue aussi par la caisse pour choisir le lot. -->
+    <record id="categorie_medicaments" model="product.category">
+        <field name="name">Medicines</field>
+        <field name="removal_strategy_id" ref="product_expiry.removal_fefo"/>
+    </record>
+</odoo>

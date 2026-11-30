@@ -5,6 +5,8 @@
               groups="chantrea_pharmacie.groupe_pharmacien"/>
     <menuitem id="menu_pharmacies" name="Pharmacies" parent="menu_racine" sequence="10"
               action="action_pharmacies"/>
+    <menuitem id="menu_medicaments" name="Medicines" parent="menu_racine" sequence="15"
+              action="action_medicaments"/>
     <menuitem id="menu_licences" name="Licences" parent="menu_racine" sequence="20"
               action="action_licences"/>
     <menuitem id="menu_configuration" name="Configuration" parent="menu_racine" sequence="90"
@@ -13,4 +15,10 @@
               action="action_reglages" groups="base.group_system"/>
     <menuitem id="menu_types_licence" name="Licence types" parent="menu_configuration" sequence="20"
               action="action_types_licence"/>
+    <menuitem id="menu_formes" name="Dosage forms" parent="menu_configuration" sequence="30"
+              action="action_formes"/>
+    <menuitem id="menu_voies" name="Routes of administration" parent="menu_configuration" sequence="40"
+              action="action_voies"/>
+    <menuitem id="menu_classes" name="Therapeutic classes" parent="menu_configuration" sequence="50"
+              action="action_classes"/>
 </odoo>

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="forme_view_list" model="ir.ui.view">
+        <field name="name">chantrea.pharmacie.forme.list</field>
+        <field name="model">chantrea.pharmacie.forme</field>
+        <field name="arch" type="xml">
+            <list string="Dosage forms" editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_formes" model="ir.actions.act_window">
+        <field name="name">Dosage forms</field>
+        <field name="res_model">chantrea.pharmacie.forme</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'active_test': False}</field>
+    </record>
+
+    <record id="voie_view_list" model="ir.ui.view">
+        <field name="name">chantrea.pharmacie.voie.list</field>
+        <field name="model">chantrea.pharmacie.voie</field>
+        <field name="arch" type="xml">
+            <list string="Routes of administration" editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_voies" model="ir.actions.act_window">
+        <field name="name">Routes of administration</field>
+        <field name="res_model">chantrea.pharmacie.voie</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'active_test': False}</field>
+    </record>
+
+    <record id="classe_view_list" model="ir.ui.view">
+        <field name="name">chantrea.pharmacie.classe.list</field>
+        <field name="model">chantrea.pharmacie.classe</field>
+        <field name="arch" type="xml">
+            <list string="Therapeutic classes" editable="bottom">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="parent_id"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+    <record id="classe_view_search" model="ir.ui.view">
+        <field name="name">chantrea.pharmacie.classe.search</field>
+        <field name="model">chantrea.pharmacie.classe</field>
+        <field name="arch" type="xml">
+            <search string="Therapeutic classes">
+                <field name="complete_name"/>
+                <field name="code"/>
+                <filter string="Archived" name="inactive" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+    <record id="action_classes" model="ir.actions.act_window">
+        <field name="name">Therapeutic classes</field>
+        <field name="res_model">chantrea.pharmacie.classe</field>
+        <field name="view_mode">list</field>
+    </record>
+</odoo>
