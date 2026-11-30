@@ -8,4 +8,11 @@
               action="action_delivrances"/>
     <menuitem id="menu_journal_derogations" name="Exceptions journal" parent="menu_ordonnances_racine" sequence="30"
               action="action_journal_derogations"/>
+
+    <menuitem id="menu_registres_racine" name="Registers" parent="chantrea_pharmacie.menu_racine" sequence="40"
+              groups="chantrea_pharmacie.groupe_pharmacien"/>
+    <menuitem id="menu_registre_stupefiants" name="Narcotics register" parent="menu_registres_racine" sequence="10"
+              action="action_registre_stupefiants"/>
+    <menuitem id="menu_imprimer_registre_stupefiants" name="Print the narcotics register" parent="menu_registres_racine"
+              sequence="11" action="action_imprimer_registre_stupefiants"/>
 </odoo>

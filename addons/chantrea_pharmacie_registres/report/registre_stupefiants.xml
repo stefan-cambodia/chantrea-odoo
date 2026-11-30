@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_rapport_registre_stupefiants" model="ir.actions.report">
+        <field name="name">Narcotics register</field>
+        <field name="model">chantrea.registre.stupefiant.impression</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">chantrea_pharmacie_registres.registre_stupefiants</field>
+        <field name="report_file">chantrea_pharmacie_registres.registre_stupefiants</field>
+        <field name="print_report_name">'Narcotics register - %s - %s' % (object.pharmacie_id.code, object.date_fin)</field>
+    </record>
+
+    <!-- Registre bilingue khmer / anglais (titres fixes) : solde d'ouverture, entrées et sorties
+         de la période par produit et par lot, solde de clôture. -->
+    <template id="registre_stupefiants">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-set="company" t-value="o.pharmacie_id.company_id"/>
+                <t t-call="web.external_layout">
+                    <div class="page" t-translation="off" style="font-size: 10pt;">
+                        <h3 class="text-center">
+                            <div>បញ្ជីសារធាតុញៀន និងចិត្តសាស្ត្រ</div>
+                            <div>Narcotics and psychotropics register</div>
+                        </h3>
+                        <p class="text-center">
+                            <span t-out="o.pharmacie_id.nom_km"/> — <strong t-out="o.pharmacie_id.name"/><br/>
+                            <t t-if="o.pharmacie_id.licence_id">អាជ្ញាប័ណ្ណ / Licence <span t-out="o.pharmacie_id.licence_id.numero"/><br/></t>
+                            រយៈពេល / Period <span t-out="o.date_debut.strftime('%d/%m/%Y')"/> → <span t-out="o.date_fin.strftime('%d/%m/%Y')"/>
+                        </p>
+                        <t t-set="lignes_groupes" t-value="groupes[o.id]"/>
+                        <p t-if="not lignes_groupes" class="text-center fst-italic">គ្មានចលនា / No movement in this period.</p>
+                        <t t-foreach="lignes_groupes" t-as="g">
+                            <h5 class="mt-4 mb-1">
+                                <span t-out="g['produit'].display_name"/>
+                                — ឡូត៍ / Lot <span t-out="g['lot'].name or '—'"/>
+                                <t t-if="g['lot'].expiration_date">(ផុតកំណត់ / exp. <span t-out="g['lot'].expiration_date.strftime('%d/%m/%Y')"/>)</t>
+                            </h5>
+                            <table class="table table-sm table-bordered">
+                                <thead>
+                                    <tr>
+                                        <th>កាលបរិច្ឆេទ<br/>Date</th>
+                                        <th>ឯកសារ<br/>Reference</th>
+                                        <th>វេជ្ជបញ្ជា<br/>Prescription</th>
+                                        <th class="text-end">ចូល<br/>In</th>
+                                        <th class="text-end">ចេញ<br/>Out</th>
+                                        <th class="text-end">សមតុល្យ<br/>Balance</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="fst-italic">
+                                        <td colspan="5">សមតុល្យដើមគ្រា / Opening balance</td>
+                                        <td class="text-end" t-out="g['ouverture']" t-options="{'widget': 'float', 'precision': 0}"/>
+                                    </tr>
+                                    <t t-set="solde" t-value="g['ouverture']"/>
+                                    <tr t-foreach="g['lignes']" t-as="l">
+                                        <t t-set="solde" t-value="solde + l.entree - l.sortie"/>
+                                        <td t-out="l.date" t-options="{'widget': 'datetime', 'format': 'dd/MM/yyyy HH:mm'}"/>
+                                        <td><span t-out="l.reference"/><t t-if="l.commande_id"> · <span t-out="l.commande_id.name"/></t></td>
+                                        <td t-out="l.ordonnances or ''"/>
+                                        <td class="text-end"><t t-if="l.entree" t-out="l.entree" t-options="{'widget': 'float', 'precision': 0}"/></td>
+                                        <td class="text-end"><t t-if="l.sortie" t-out="l.sortie" t-options="{'widget': 'float', 'precision': 0}"/></td>
+                                        <td class="text-end" t-out="solde" t-options="{'widget': 'float', 'precision': 0}"/>
+                                    </tr>
+                                    <tr class="fw-bold">
+                                        <td colspan="3">សមតុល្យចុងគ្រា / Closing balance</td>
+                                        <td class="text-end" t-out="g['entrees']" t-options="{'widget': 'float', 'precision': 0}"/>
+                                        <td class="text-end" t-out="g['sorties']" t-options="{'widget': 'float', 'precision': 0}"/>
+                                        <td class="text-end" t-out="g['cloture']" t-options="{'widget': 'float', 'precision': 0}"/>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </t>
+                        <div class="row mt-5">
+                            <div class="col-6">ឱសថការីទទួលខុសត្រូវ / Responsible pharmacist<br/>
+                                <span t-out="o.pharmacie_id.pharmacien_responsable_id.name"/></div>
+                            <div class="col-6 text-end">ហត្ថលេខា / Signature<br/><br/>______________________</div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

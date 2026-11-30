@@ -15,6 +15,8 @@
         "security/regles.xml",
         "views/ordonnance_views.xml",
         "views/delivrance_views.xml",
+        "views/registre_stupefiant_views.xml",
+        "report/registre_stupefiants.xml",
         "views/menus.xml",
     ],
     "installable": True,

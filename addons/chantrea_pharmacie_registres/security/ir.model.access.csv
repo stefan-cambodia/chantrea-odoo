@@ -1,3 +1,5 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
 access_ordonnance_pharmacien,chantrea.ordonnance pharmacien,model_chantrea_ordonnance,chantrea_pharmacie.groupe_pharmacien,1,1,1,0
 access_ordonnance_manager,chantrea.ordonnance manager,model_chantrea_ordonnance,chantrea_pharmacie.groupe_manager,1,1,1,1
+access_registre_pharmacien,chantrea.registre.stupefiant pharmacien,model_chantrea_registre_stupefiant,chantrea_pharmacie.groupe_pharmacien,1,0,0,0
+access_registre_impression_pharmacien,chantrea.registre.stupefiant.impression pharmacien,model_chantrea_registre_stupefiant_impression,chantrea_pharmacie.groupe_pharmacien,1,1,1,0
