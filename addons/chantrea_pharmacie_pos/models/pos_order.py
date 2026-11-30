@@ -1,0 +1,130 @@
+import logging
+
+from odoo import api, fields, models
+from odoo.fields import Command
+
+_logger = logging.getLogger(__name__)
+
+DELIVRANCES_CONTROLEES = ("ordonnance", "stupefiant")
+
+
+class PosOrder(models.Model):
+    _inherit = "pos.order"
+
+    chantrea_delivrance_ids = fields.One2many(
+        "chantrea.delivrance", "order_id", string="Prescriptions and exceptions")
+    chantrea_anomalie = fields.Text(
+        string="Pharmacy check", readonly=True, copy=False,
+        help="Pharmacy rules not met by this sale, found when it reached the server (for instance a "
+             "sale made offline). The sale is kept; the responsible pharmacist is notified.")
+    chantrea_a_verifier = fields.Boolean(string="To check", readonly=True, copy=False, index=True)
+
+    def _process_order(self, order, existing_order):
+        # Commande brouillon déjà reçue : ses délivrances sont mises à jour, pas recréées
+        # (même traitement qu'Odoo pour les lignes et les paiements, par uuid).
+        if existing_order and order.get("chantrea_delivrance_ids"):
+            existantes = {d.uuid: d.id for d in existing_order.chantrea_delivrance_ids}
+            for commande in order["chantrea_delivrance_ids"]:
+                if (len(commande) == 3 and commande[0] == Command.CREATE
+                        and commande[2].get("uuid") in existantes):
+                    commande[0] = Command.UPDATE
+                    commande[1] = existantes[commande[2]["uuid"]]
+        return super()._process_order(order, existing_order)
+
+    def _process_saved_order(self, draft):
+        resultat = super()._process_saved_order(draft)
+        if not draft and self.state != "cancel" and self.config_id.chantrea_pharmacie_id:
+            self._chantrea_controler()
+        return resultat
+
+    def read_pos_data(self, data, config):
+        resultat = super().read_pos_data(data, config)
+        resultat["chantrea.delivrance"] = (
+            self.env["chantrea.delivrance"]._load_pos_data_read(self.chantrea_delivrance_ids, config)
+            if config else [])
+        return resultat
+
+    # ------------------------------------------------------------------
+    # Contrôle à la réception d'une vente (D10) : jamais de refus, un signalement
+    # ------------------------------------------------------------------
+    def _chantrea_anomalies(self):
+        """Règles de la pharmacie que la vente ne respecte pas (textes à afficher)."""
+        self.ensure_one()
+        anomalies = []
+        controle_visa = self.company_id.chantrea_controle_visa
+        for ligne in self.lines.filtered(lambda l: l.product_id.chantrea_medicament and l.qty > 0):
+            produit = ligne.product_id
+            nom = produit.display_name
+            delivrance = ligne.chantrea_delivrance_id
+            if produit.chantrea_delivrance in DELIVRANCES_CONTROLEES:
+                if not delivrance:
+                    anomalies.append(self.env._("%s: prescription medicine sold without a prescription "
+                                                "or an approved exception.", nom))
+                elif produit.chantrea_delivrance == "stupefiant" and delivrance.type == "derogation":
+                    anomalies.append(self.env._("%s: narcotic or psychotropic sold on an exception.", nom))
+                if delivrance and not delivrance.employe_validateur_id.chantrea_pharmacien:
+                    anomalies.append(self.env._("%s: dispensing not approved by a pharmacist.", nom))
+                if delivrance.type == "ordonnance" and not (
+                        delivrance.numero_ordonnance and delivrance.prescripteur_nom and delivrance.date_ordonnance):
+                    anomalies.append(self.env._("%s: incomplete prescription.", nom))
+                if delivrance.type == "derogation" and not delivrance.motif_derogation:
+                    anomalies.append(self.env._("%s: exception without a reason.", nom))
+            if controle_visa == "blocage" and produit.chantrea_etat_visa != "valide":
+                anomalies.append(self.env._("%s: sold without a valid Ministry registration (visa).", nom))
+            for nom_lot in ligne.pack_lot_ids.mapped("lot_name"):
+                lot = self.env["stock.lot"].search(
+                    [("product_id", "=", produit.id), ("name", "=", nom_lot)], limit=1)
+                if not lot:
+                    anomalies.append(self.env._("%(product)s: unknown lot %(lot)s.", product=nom, lot=nom_lot))
+                elif lot.expiration_date and lot.expiration_date < self.date_order:
+                    anomalies.append(self.env._("%(product)s: lot %(lot)s was expired when sold.",
+                                                product=nom, lot=nom_lot))
+        return anomalies
+
+    def _chantrea_controler(self):
+        """Signale les écarts sur la commande et au pharmacien responsable."""
+        commande = self.sudo()
+        anomalies = commande._chantrea_anomalies()
+        if not anomalies:
+            return
+        commande.write({"chantrea_anomalie": "\n".join(anomalies), "chantrea_a_verifier": True})
+        pharmacie = commande.config_id.chantrea_pharmacie_id
+        commande.activity_schedule(
+            "mail.mail_activity_data_todo",
+            summary=self.env._("Check the pharmacy rules of %s", commande.name),
+            note="<br/>".join(anomalies),
+            user_id=pharmacie._destinataire_des_rappels().id,
+        )
+        _logger.info("Vente %s (%s) : %d écart(s) aux règles de la pharmacie.",
+                     commande.name, pharmacie.name, len(anomalies))
+
+
+class PosOrderLine(models.Model):
+    _inherit = "pos.order.line"
+
+    chantrea_delivrance_id = fields.Many2one(
+        "chantrea.delivrance", string="Prescription / exception", index="btree_not_null", ondelete="set null")
+
+    @api.model
+    def _load_pos_data_fields(self, config):
+        return super()._load_pos_data_fields(config) + ["chantrea_delivrance_id"]
+
+    @api.model
+    def get_existing_lots(self, company_id, config_id, product_id):
+        """Lots disponibles : les lots périmés sont écartés, les autres triés par date de
+        péremption (le premier proposé est le premier à périmer, FEFO)."""
+        lots = super().get_existing_lots(company_id, config_id, product_id)
+        if not self.env["product.product"].browse(product_id).use_expiration_date:
+            return lots
+        peremptions = {lot.id: lot.expiration_date
+                       for lot in self.env["stock.lot"].sudo().browse([lot["id"] for lot in lots])}
+        maintenant = fields.Datetime.now()
+        disponibles = []
+        for lot in lots:
+            peremption = peremptions.get(lot["id"])
+            if peremption and peremption < maintenant:
+                continue
+            lot["expiration_date"] = fields.Datetime.to_string(peremption) if peremption else False
+            disponibles.append(lot)
+        disponibles.sort(key=lambda lot: (lot["expiration_date"] or "9999", lot["name"]))
+        return disponibles

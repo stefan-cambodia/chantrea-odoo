@@ -1,0 +1,60 @@
+// Tests des règles de la caisse de pharmacie, lancés par scripts/tests.sh (Node de l'image Odoo).
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+
+// Module ES servi par Odoo : chargé par son texte (Node de l'image Odoo).
+const source = readFileSync(new URL("../static/src/js/regles.js", import.meta.url), "utf8");
+const { enMillis, estPerime, lotsDisponibles, controleVisa, exigeDelivrance, erreursDelivrance } = await import(
+    "data:text/javascript," + encodeURIComponent(source)
+);
+
+const maintenant = Date.parse("2026-11-30T12:00:00Z");
+
+test("dates du serveur, de la caisse (luxon) ou absentes", () => {
+    assert.equal(enMillis("2026-11-30 12:00:00"), maintenant);
+    assert.equal(enMillis({ toMillis: () => 42 }), 42);
+    assert.equal(enMillis(false), null);
+    assert.ok(estPerime("2026-11-30 11:59:59", maintenant));
+    assert.ok(!estPerime("2026-11-30 12:00:01", maintenant));
+    assert.ok(!estPerime(false, maintenant), "sans date de péremption : vendable");
+});
+
+test("FEFO : le premier à périmer d'abord, jamais un lot périmé ni épuisé", () => {
+    const lots = [
+        { name: "B", expiration_date: "2027-06-01 00:00:00", product_qty: 10 },
+        { name: "PERIME", expiration_date: "2026-11-20 00:00:00", product_qty: 50 },
+        { name: "A", expiration_date: "2026-12-20 00:00:00", product_qty: 5 },
+        { name: "SANS-DATE", expiration_date: false, product_qty: 3 },
+    ];
+    assert.deepEqual(lotsDisponibles(lots, {}, maintenant).map((l) => l.name), ["A", "B", "SANS-DATE"]);
+    // Les 5 unités du lot A sont déjà dans une commande en cours : on passe au lot B.
+    assert.deepEqual(lotsDisponibles(lots, { A: 5 }, maintenant).map((l) => l.name), ["B", "SANS-DATE"]);
+});
+
+test("contrôle du visa selon le réglage", () => {
+    assert.equal(controleVisa("valide", "blocage"), null);
+    assert.equal(controleVisa("expire", "aucun"), null);
+    assert.equal(controleVisa("absent", "avertissement"), "avertissement");
+    assert.equal(controleVisa("expire", "blocage"), "blocage");
+    assert.equal(controleVisa(false, "blocage"), null, "pas un médicament");
+});
+
+test("délivrances contrôlées", () => {
+    assert.ok(exigeDelivrance("ordonnance"));
+    assert.ok(exigeDelivrance("stupefiant"));
+    assert.ok(!exigeDelivrance("conseil"));
+    assert.ok(!exigeDelivrance("libre"));
+});
+
+test("ordonnance complète, dérogation motivée, jamais de dérogation pour un stupéfiant", () => {
+    const ordonnance = { type: "ordonnance", patient_nom: "Sok", prescripteur_nom: "Dr Chan",
+                         date_ordonnance: "2026-11-29", numero_ordonnance: "RX-1" };
+    assert.deepEqual(erreursDelivrance(ordonnance, "ordonnance"), []);
+    assert.equal(erreursDelivrance({ ...ordonnance, numero_ordonnance: " " }, "ordonnance").length, 1);
+    const derogation = { type: "derogation", patient_nom: "Sok", motif_derogation: "Renewal, regular patient" };
+    assert.deepEqual(erreursDelivrance(derogation, "ordonnance"), []);
+    assert.equal(erreursDelivrance({ ...derogation, motif_derogation: "" }, "ordonnance").length, 1);
+    assert.equal(erreursDelivrance(derogation, "stupefiant").length, 1);
+    assert.equal(erreursDelivrance({ ...ordonnance, patient_nom: "" }, "stupefiant").length, 1);
+});

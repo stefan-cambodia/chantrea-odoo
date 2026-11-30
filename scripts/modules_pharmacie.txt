@@ -15,3 +15,4 @@ chantrea_kh
 chantrea_kh_facture
 chantrea_caisse
 chantrea_pharmacie
+chantrea_pharmacie_pos

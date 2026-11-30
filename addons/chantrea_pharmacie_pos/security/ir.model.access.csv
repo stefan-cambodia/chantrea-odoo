@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_delivrance_assistant,chantrea.delivrance assistant,model_chantrea_delivrance,chantrea_pharmacie.groupe_assistant,1,1,1,0
+access_delivrance_manager,chantrea.delivrance manager,model_chantrea_delivrance,chantrea_pharmacie.groupe_manager,1,1,1,1
+access_delivrance_pos_manager,chantrea.delivrance pos manager,model_chantrea_delivrance,point_of_sale.group_pos_manager,1,1,1,1

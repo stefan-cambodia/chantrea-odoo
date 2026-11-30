@@ -1,0 +1,58 @@
+"""Données chargées par la caisse d'une pharmacie à l'ouverture."""
+from odoo.tests import tagged
+
+from .common import CaissePharmacieCase
+
+
+@tagged("post_install", "-at_install", "chantrea")
+class TestChargement(CaissePharmacieCase):
+
+    def test_donnees_de_la_caisse(self):
+        type_licence = self.env.ref("chantrea_pharmacie.type_licence_pharmacie")
+        self.env["chantrea.pharmacie.licence"].create({
+            "pharmacie_id": self.pp.id, "type_id": type_licence.id, "numero": "MoH-PP-1",
+            "date_expiration": "2030-01-01"})
+        self.pp.nom_km = "ឱសថស្ថាន"
+        session = self.ouvrir_session()
+        donnees = session.with_user(self.caissier_pp).with_company(self.pp.company_id).load_data([])
+        config = donnees["pos.config"][0]
+        self.assertEqual(config["chantrea_pharmacie_nom_km"], "ឱសថស្ថាន")
+        self.assertEqual(config["chantrea_licence_numero"], "MoH-PP-1", "lu même par un caissier")
+        self.assertEqual(config["chantrea_controle_visa"], "avertissement")
+        self.assertEqual(config["chantrea_police_ticket"], "sans")
+        self.assertIn("chantrea.delivrance", donnees)
+        produits = {p["id"]: p for p in donnees["product.template"]}
+        amox = produits[self.amoxicilline.product_tmpl_id.id]
+        self.assertEqual(amox["chantrea_delivrance"], "ordonnance")
+        self.assertEqual(amox["chantrea_etat_visa"], "valide")
+
+    def test_instantane_des_lots_de_la_pharmacie(self):
+        """Lots du stock de la caisse avec leur quantité, lisibles par un caissier (hors ligne)."""
+        lot_sr = self.env["stock.lot"].create({"name": "SR-ONLY", "product_id": self.paracetamol.id})
+        self.env["stock.quant"]._update_available_quantity(
+            self.paracetamol, self.sr.warehouse_id.lot_stock_id, 10, lot_id=lot_sr)
+        session = self.ouvrir_session()
+        donnees = session.with_user(self.caissier_pp).with_company(self.pp.company_id).load_data(["stock.lot"])
+        lots = {lot["name"]: lot for lot in donnees["stock.lot"]}
+        self.assertNotIn("SR-ONLY", lots, "seulement le stock de la pharmacie de la caisse")
+        proche = lots[self.lots[(self.paracetamol, "PROCHE")].name]
+        self.assertEqual(proche["_chantrea_quantite"], 30)
+        self.assertTrue(proche["expiration_date"])
+        self.assertIn(self.lots[(self.paracetamol, "PERIME")].name, lots,
+                      "le lot périmé est connu de la caisse, qui le refuse")
+
+    def test_pharmaciens_reconnus_par_la_caisse(self):
+        self.caisse.module_pos_hr = True
+        session = self.ouvrir_session()
+        donnees = session.with_company(self.pp.company_id).load_data(["hr.employee"])
+        employes = {e["id"]: e for e in donnees["hr.employee"]}
+        self.assertTrue(employes[self.sokha.id]["chantrea_pharmacien"])
+        self.assertFalse(employes[self.dara.id]["chantrea_pharmacien"])
+        self.assertTrue(employes[self.sokha.id]["_pin"], "empreinte du PIN pour la validation hors ligne")
+
+    def test_lots_proposes_en_fefo_sans_les_perimes(self):
+        lots = self.env["pos.order.line"].get_existing_lots(
+            self.pp.company_id.id, self.caisse.id, self.amoxicilline.id)
+        self.assertEqual([lot["name"] for lot in lots],
+                         [self.lots[(self.amoxicilline, "PROCHE")].name, self.lots[(self.amoxicilline, "LOIN")].name])
+        self.assertTrue(all(lot["expiration_date"] for lot in lots))
