@@ -90,3 +90,11 @@ class TestCloisonnement(PharmacieCase):
         for utilisateur in (self.pharmacien_pp, self.caissier_pp):
             env = self.en_tant_que(utilisateur)
             self.assertTrue(env["product.product"].search([("id", "=", self.produit.id)]))
+
+    def test_employes_lisibles_sans_droits_rh(self):
+        """Un caissier (sans droits RH) lit les employés de sa pharmacie, case « Pharmacist » comprise."""
+        sokha = self.env["hr.employee"].create({"name": "Sokha (test)", "company_id": self.pp.company_id.id,
+                                                "chantrea_pharmacien": True})
+        env = self.en_tant_que(self.caissier_pp)
+        lu = env["hr.employee"].browse(sokha.id).read(["name", "chantrea_pharmacien"])[0]
+        self.assertTrue(lu["chantrea_pharmacien"])
