@@ -246,6 +246,9 @@ EMPLOYES = {
     pp: env["hr.employee"].search([("company_id", "=", pp.company_id.id)]),
     sr: env["hr.employee"].search([("company_id", "=", sr.company_id.id)]),
 }
+# Affluence de 7 h à 20 h : avant le travail, à midi et en fin de journée ; creux l'après-midi.
+HEURES = list(range(7, 21))
+AFFLUENCE = [9, 12, 8, 6, 7, 9, 6, 4, 4, 6, 10, 13, 11, 6]
 nb_ventes = 0
 jour = debut
 while jour < aujourd_hui:
@@ -271,7 +274,8 @@ while jour < aujourd_hui:
                 caisse.with_company(pharmacie.company_id).open_ui()
                 session = caisse.current_session_id
                 session.set_opening_control(50.0, None)
-            heures = sorted(utc(jour, random.randint(7, 20), random.randint(0, 59)) for _ in range(nombre))
+            heures = sorted(utc(jour, random.choices(HEURES, weights=AFFLUENCE)[0], random.randint(0, 59))
+                            for _ in range(nombre))
             for moment in heures:
                 with freeze_time(moment):
                     commande = vente(pharmacie, caisse, session, moment, random.choice(EMPLOYES[pharmacie]))
