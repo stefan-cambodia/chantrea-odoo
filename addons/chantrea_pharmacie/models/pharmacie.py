@@ -1,4 +1,7 @@
 import logging
+from datetime import datetime, time
+
+import pytz
 
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, ValidationError
@@ -67,6 +70,13 @@ class ChantreaPharmacie(models.Model):
     etat_licence = fields.Selection(ETATS_LICENCE, string="Licence status", compute="_compute_licence")
     nb_licences = fields.Integer(compute="_compute_licence", string="Licence count")
 
+    config_ids = fields.One2many("pos.config", "chantrea_pharmacie_id", string="Tills")
+    nb_caisses = fields.Integer(compute="_compute_ventes", string="Till count")
+    nb_sessions_ouvertes = fields.Integer(compute="_compute_ventes", string="Open sessions")
+    ventes_du_jour = fields.Monetary(compute="_compute_ventes", string="Sales today",
+                                     currency_field="currency_id")
+    currency_id = fields.Many2one(related="company_id.currency_id")
+
     _code_unique = models.Constraint("unique(code)", "Another pharmacy already uses this code.")
     _company_unique = models.Constraint("unique(company_id)", "This branch already has a pharmacy.")
 
@@ -76,6 +86,25 @@ class ChantreaPharmacie(models.Model):
             employes = self.env["hr.employee"].search([("company_id", "=", pharmacie.company_id.id)])
             pharmacie.employee_ids = employes
             pharmacie.nb_employes = len(employes)
+
+    def _debut_du_jour(self):
+        """Minuit aujourd'hui, heure locale (Phnom Penh par défaut), exprimé en UTC sans fuseau."""
+        fuseau = pytz.timezone(self.env.context.get("tz") or self.env.user.tz or "Asia/Phnom_Penh")
+        minuit = fuseau.localize(datetime.combine(fields.Date.context_today(self), time.min))
+        return minuit.astimezone(pytz.utc).replace(tzinfo=None)
+
+    def _domaine_ventes_du_jour(self):
+        return [("config_id", "in", self.config_ids.ids), ("date_order", ">=", self._debut_du_jour()),
+                ("state", "in", ("paid", "done"))]
+
+    @api.depends("config_ids")
+    def _compute_ventes(self):
+        for pharmacie in self:
+            pharmacie.nb_caisses = len(pharmacie.config_ids)
+            pharmacie.nb_sessions_ouvertes = self.env["pos.session"].search_count(
+                [("config_id", "in", pharmacie.config_ids.ids), ("state", "!=", "closed")])
+            commandes = self.env["pos.order"].search(pharmacie._domaine_ventes_du_jour())
+            pharmacie.ventes_du_jour = sum(commandes.mapped("amount_total"))
 
     @api.depends("licence_ids.date_expiration", "licence_ids.date_emission")
     def _compute_licence(self):
@@ -141,6 +170,11 @@ class ChantreaPharmacie(models.Model):
                     branche, vals, nouvelle=branche in nouvelles_branches).id
         pharmacies = super().create(vals_list)
         pharmacies._configurer_stock()
+        # Caisses déjà créées dans une branche existante : elles rejoignent leur pharmacie.
+        caisses = self.env["pos.config"].sudo().with_context(active_test=False).search(
+            [("company_id", "in", pharmacies.company_id.ids)])
+        if caisses:
+            self.env.add_to_compute(caisses._fields["chantrea_pharmacie_id"], caisses)
         return pharmacies
 
     def _creer_branche(self, nom, adresse):
@@ -201,6 +235,60 @@ class ChantreaPharmacie(models.Model):
                             ("location_id.usage", "=", "internal")]
         action["name"] = self.env._("Stock of %s", self.name)
         return action
+
+    def action_nouvelle_caisse(self):
+        """Caisse créée dans la branche (journaux et moyens de paiement de la branche), vendant
+        depuis l'entrepôt de la pharmacie, avec sa liste de prix."""
+        self.ensure_one()
+        Caisse = self.env["pos.config"].with_company(self.company_id).with_context(
+            allowed_company_ids=(self.company_id | self.env.companies).ids)
+        valeurs = {
+            "name": f"{self.code} – {self.env._('Till %s', self.nb_caisses + 1)}",
+            "company_id": self.company_id.id,
+            "picking_type_id": self.warehouse_id.pos_type_id.id,
+        }
+        if self.pricelist_id:
+            valeurs.update(use_pricelist=True, pricelist_id=self.pricelist_id.id,
+                           available_pricelist_ids=[(6, 0, self.pricelist_id.ids)])
+        caisse = Caisse.create(valeurs)
+        return {
+            "type": "ir.actions.act_window",
+            "res_model": "pos.config",
+            "res_id": caisse.id,
+            "view_mode": "form",
+            "context": {"allowed_company_ids": Caisse.env.context["allowed_company_ids"]},
+        }
+
+    def action_voir_caisses(self):
+        self.ensure_one()
+        return {
+            "type": "ir.actions.act_window",
+            "name": self.env._("Tills of %s", self.name),
+            "res_model": "pos.config",
+            "view_mode": "kanban,list,form",
+            "domain": [("chantrea_pharmacie_id", "=", self.id)],
+        }
+
+    def action_voir_sessions(self):
+        self.ensure_one()
+        return {
+            "type": "ir.actions.act_window",
+            "name": self.env._("Sessions of %s", self.name),
+            "res_model": "pos.session",
+            "view_mode": "list,form",
+            "domain": [("config_id", "in", self.config_ids.ids)],
+            "context": {"search_default_open_sessions": 1},
+        }
+
+    def action_voir_ventes_du_jour(self):
+        self.ensure_one()
+        return {
+            "type": "ir.actions.act_window",
+            "name": self.env._("Sales of %s", self.name),
+            "res_model": "pos.order",
+            "view_mode": "list,form",
+            "domain": self._domaine_ventes_du_jour(),
+        }
 
     def action_voir_licences(self):
         self.ensure_one()

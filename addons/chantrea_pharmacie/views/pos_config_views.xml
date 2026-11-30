@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="pos_config_view_form" model="ir.ui.view">
+        <field name="name">pos.config.form.inherit.chantrea.pharmacie</field>
+        <field name="model">pos.config</field>
+        <field name="inherit_id" ref="point_of_sale.pos_config_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@id='title']" position="after">
+                <div invisible="context.get('pos_config_create_mode', False)">
+                    <div class="mb-2" invisible="not chantrea_pharmacie_id">
+                        <label for="chantrea_pharmacie_id" class="me-2"/>
+                        <field name="chantrea_pharmacie_id" readonly="1"/>
+                    </div>
+                    <div class="alert alert-warning" role="alert" invisible="chantrea_pharmacie_id">
+                        This till belongs to no pharmacy: create it from the pharmacy (button « New till »)
+                        so that it sells from the pharmacy's own stock.
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="pos_config_view_list" model="ir.ui.view">
+        <field name="name">pos.config.list.inherit.chantrea.pharmacie</field>
+        <field name="model">pos.config</field>
+        <field name="inherit_id" ref="point_of_sale.view_pos_config_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="chantrea_pharmacie_id"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="pos_config_view_search" model="ir.ui.view">
+        <field name="name">pos.config.search.inherit.chantrea.pharmacie</field>
+        <field name="model">pos.config</field>
+        <field name="inherit_id" ref="point_of_sale.view_pos_config_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="chantrea_pharmacie_id"/>
+                <filter string="Pharmacy" name="groupby_chantrea_pharmacie" context="{'group_by': 'chantrea_pharmacie_id'}"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
