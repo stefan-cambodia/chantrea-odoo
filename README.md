@@ -73,7 +73,8 @@ CHANTREA_ENV=.env.pharmacie scripts/donnees_demo_pharmacie.sh   # 2 pharmacies, 
 ```
 
 Pharmacies, licences, médicaments, caisses et droits : [addons/chantrea_pharmacie/README.md](addons/chantrea_pharmacie/README.md) ;
-caisse de pharmacie (lots FEFO, ordonnances validées par PIN, ticket) : [addons/chantrea_pharmacie_pos/README.md](addons/chantrea_pharmacie_pos/README.md).
+caisse de pharmacie (lots FEFO, ordonnances validées par PIN, ticket) : [addons/chantrea_pharmacie_pos/README.md](addons/chantrea_pharmacie_pos/README.md) ;
+registres et pilotage (ordonnances, stupéfiants, péremptions, transferts, rapports) : [addons/chantrea_pharmacie_registres/README.md](addons/chantrea_pharmacie_registres/README.md).
 PIN de démonstration à la caisse : Sokha 1111 (pharmacien), Dara 2222 (caissière).
 Utilisateurs de démonstration : `manager@demo.example`, `pharmacist@demo.example`, `cashier@demo.example`
 (mot de passe `DEMO_CLIENT_PASSWORD` de `.env.pharmacie`, code de connexion dans Mailpit sur le port 8026).
