@@ -12,6 +12,16 @@
                            required="chantrea_taux_mode == 'fixe'"/>
                     <field name="chantrea_arrondi_khr"/>
                 </group>
+                <group string="KHQR (Bakong)" name="chantrea_khqr" invisible="not id">
+                    <label for="chantrea_bakong_id"/>
+                    <div class="o_row">
+                        <field name="chantrea_bakong_id" placeholder="pharmacy@aclb"/>
+                        <button name="action_configurer_khqr" type="object" string="Set up KHQR" class="btn-link"
+                                groups="chantrea_pharmacie.groupe_manager"/>
+                    </div>
+                    <field name="chantrea_khqr_methode_ids" widget="many2many_tags" readonly="1"
+                           invisible="not chantrea_khqr_methode_ids"/>
+                </group>
             </xpath>
         </field>
     </record>

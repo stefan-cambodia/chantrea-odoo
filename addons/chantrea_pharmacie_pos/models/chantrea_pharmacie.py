@@ -1,4 +1,7 @@
+import re
+
 from odoo import fields, models
+from odoo.exceptions import UserError
 
 MODES_TAUX = [("officiel", "Official rate of the day"), ("fixe", "Fixed till rate")]
 
@@ -16,6 +19,65 @@ class ChantreaPharmacie(models.Model):
     chantrea_arrondi_khr = fields.Integer(
         string="Riel rounding", default=100,
         help="Smallest riel note given back: amounts to pay in riels are rounded up to it.")
+
+    # KHQR (Bakong) de la pharmacie : son propre compte, sur toutes ses caisses (lot 4).
+    chantrea_bakong_id = fields.Char(
+        string="Bakong account ID", tracking=True,
+        help="Bakong account of this pharmacy (e.g. pharmacy@aclb). « Set up KHQR » creates its bank "
+             "journal and the KHQR payment methods (dollars and riels) of its tills.")
+    chantrea_khqr_methode_ids = fields.Many2many(
+        "pos.payment.method", string="KHQR payment methods", compute="_compute_chantrea_khqr_methode_ids")
+
+    def _compute_chantrea_khqr_methode_ids(self):
+        for pharmacie in self:
+            pharmacie.chantrea_khqr_methode_ids = self.env["pos.payment.method"].sudo().search([
+                ("company_id", "=", pharmacie.company_id.id), ("payment_method_type", "=", "qr_code"),
+                ("qr_code_method", "=", "emv_qr")]).with_env(self.env)
+
+    def action_configurer_khqr(self):
+        """Compte Bakong de la branche, journal de banque, moyens « KHQR en dollars » et « KHQR en
+        riels » ajoutés à toutes les caisses de la pharmacie (sans session ouverte). Relançable."""
+        self.ensure_one()
+        identifiant = (self.chantrea_bakong_id or "").strip()
+        if not re.match(r"^[a-zA-Z0-9_].*@[a-zA-Z0-9_].*$", identifiant) or len(identifiant) > 32:
+            raise UserError(self.env._("Enter the Bakong account ID of the pharmacy, e.g. pharmacy@aclb."))
+        if not self.city:
+            raise UserError(self.env._("Enter the city of the pharmacy: KHQR codes show it to the customer."))
+        branche = self.company_id.sudo()
+        Compte = self.env["res.partner.bank"].sudo().with_company(branche)
+        compte = Compte.search([("partner_id", "=", branche.partner_id.id), ("proxy_type", "=", "bakong_id_solo")],
+                               limit=1)
+        valeurs = {"proxy_type": "bakong_id_solo", "proxy_value": identifiant, "include_reference": True}
+        if compte:
+            compte.write(valeurs)
+        else:
+            compte = Compte.create({"acc_number": f"KHQR {self.code}", "partner_id": branche.partner_id.id,
+                                    "company_id": branche.id, **valeurs})
+        Journal = self.env["account.journal"].sudo().with_company(branche)
+        journal = Journal.search([("company_id", "=", branche.id), ("bank_account_id", "=", compte.id)], limit=1)
+        if not journal:
+            journal = Journal.create({"name": f"KHQR {self.name}", "type": "bank", "code": f"Q{self.code}"[:5],
+                                      "company_id": branche.id, "bank_account_id": compte.id})
+        Methode = self.env["pos.payment.method"].sudo().with_company(branche)
+        methodes = Methode
+        for nom, riels in ((self.env._("KHQR in dollars"), False), (self.env._("KHQR in riels"), True)):
+            methode = Methode.search([("journal_id", "=", journal.id), ("chantrea_khqr_riels", "=", riels)], limit=1)
+            methodes |= methode or Methode.create({
+                "name": nom, "journal_id": journal.id, "company_id": branche.id, "payment_method_type": "qr_code",
+                "qr_code_method": "emv_qr", "chantrea_khqr_riels": riels})
+        ouvertes = self.env["pos.config"]
+        for caisse in self.sudo().config_ids:
+            if caisse.current_session_id:
+                ouvertes |= caisse
+            elif methodes - caisse.payment_method_ids:
+                caisse.payment_method_ids |= methodes
+        if ouvertes:
+            return {"type": "ir.actions.client", "tag": "display_notification", "params": {
+                "type": "warning", "sticky": True,
+                "message": self.env._("KHQR set up. Close the session of %s, then click again to add it to these tills.",
+                                      ", ".join(ouvertes.mapped("name")))}}
+        return {"type": "ir.actions.client", "tag": "display_notification", "params": {
+            "type": "success", "message": self.env._("KHQR set up on the tills of %s.", self.name)}}
 
     _check_chantrea_taux_fixe = models.Constraint(
         "CHECK(chantrea_taux_mode != 'fixe' OR chantrea_taux_fixe > 0)",
