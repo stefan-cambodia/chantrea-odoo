@@ -178,9 +178,21 @@ if "chantrea.registre.stupefiant" in env:
     sr.approvisionnee_par_ids = pp  # Siem Reap peut demander du stock à Phnom Penh
     env["chantrea.pharmacie"]._cron_peremptions()  # rappels de péremption du jour
 
+# --- KHQR par pharmacie (identifiants Bakong FICTIFS : aucun paiement réel) et patiente ----------
+for pharmacie, bakong in ((pp, "pnh_demo@demo"), (sr, "rep_demo@demo")):
+    pharmacie.chantrea_bakong_id = bakong
+    pharmacie.action_configurer_khqr()
+patiente = env["res.partner"].create({
+    "name": "Sophea Chan (DEMO patient)", "phone": "+855 00 000 003", "lang": "km_KH",
+    "chantrea_consentement_sante": True, "chantrea_consentement_date": aujourd_hui,
+    "chantrea_allergie_classe_ids": [(6, 0, [env.ref("chantrea_pharmacie.classe_atc_j01").id])],
+    "chantrea_notes_sante": "Allergic reaction to amoxicillin in 2024 (DEMO).",
+})
+
 env.cr.commit()
 print(f"Pharmacies : {pp.name} ({len(pp.config_ids)} caisses), {sr.name} ({len(sr.config_ids)} caisse)")
 print(f"Utilisateurs : {manager.login}, {pharmacien.login}, {caissier.login} (mot de passe : DEMO_CLIENT_PASSWORD)")
 print("PIN à la caisse : Sokha 1111 (pharmacien PNH), Dara 2222, Vanna 3333 (pharmacien REP), Sreymom 4444")
+print(f"Patiente allergique aux antibactériens (J01) : {patiente.name} ; KHQR fictif sur les 3 caisses")
 print(f"Médicaments : {len(produits)} ; lots : {env['stock.lot'].search_count([])}, dont PNH-EXPIRED-01 (périmé) "
       "et PNH-SOON-01 (20 jours)")
