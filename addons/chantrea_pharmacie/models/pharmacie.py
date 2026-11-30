@@ -254,6 +254,7 @@ class ChantreaPharmacie(models.Model):
             valeurs.update(use_pricelist=True, pricelist_id=self.pricelist_id.id,
                            available_pricelist_ids=[(6, 0, self.pricelist_id.ids)])
         caisse = Caisse.create(valeurs)
+        caisse._chantrea_assurer_especes()
         return {
             "type": "ir.actions.act_window",
             "res_model": "pos.config",

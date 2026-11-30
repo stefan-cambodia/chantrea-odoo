@@ -27,6 +27,9 @@ class TestCaissePharmacie(PharmacieCase):
 
     def test_plusieurs_caisses_par_pharmacie(self):
         caisses = self.nouvelle_caisse(self.pp) | self.nouvelle_caisse(self.pp)
+        especes = [caisse.payment_method_ids.filtered("is_cash_count") for caisse in caisses]
+        self.assertTrue(all(especes), "chaque caisse a ses espèces")
+        self.assertNotEqual(especes[0].journal_id, especes[1].journal_id, "un tiroir (journal) par caisse")
         self.assertEqual(self.pp.config_ids, caisses)
         self.assertEqual(self.pp.nb_caisses, 2)
         self.assertNotEqual(caisses[0].name, caisses[1].name)

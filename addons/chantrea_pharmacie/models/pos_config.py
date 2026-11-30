@@ -11,6 +11,17 @@ class PosConfig(models.Model):
         "chantrea.pharmacie", string="Pharmacy", compute="_compute_chantrea_pharmacie_id", store=True,
         index=True, help="Pharmacy of the branch this till belongs to.")
 
+    def _chantrea_assurer_especes(self):
+        """Chaque caisse a son tiroir : Odoo ne crée un moyen « Espèces » (et son journal) que pour la
+        première caisse d'une société ; les suivantes d'une même pharmacie en reçoivent un ici."""
+        for config in self.filtered(lambda c: not c.payment_method_ids.filtered("is_cash_count")):
+            Caisse = config.with_company(config.company_id)
+            codes = set(self.env["account.journal"].sudo().search(
+                [("company_id", "=", config.company_id.id)]).mapped("code"))
+            code = next(f"CSH{n}" for n in range(1, 100) if f"CSH{n}" not in codes)
+            especes = Caisse._create_cash_payment_method({"name": self.env._("Cash %s", config.name), "code": code})
+            config.payment_method_ids |= especes
+
     @api.depends("company_id")
     def _compute_chantrea_pharmacie_id(self):
         pharmacies = self.env["chantrea.pharmacie"].sudo().with_context(active_test=False).search(
