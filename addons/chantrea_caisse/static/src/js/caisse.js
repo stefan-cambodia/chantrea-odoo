@@ -423,10 +423,11 @@ patch(OrderReceipt.prototype, {
         const taux = this.order.chantreaTaux;
         return nombreAnglais(taux, Number.isInteger(taux) ? 0 : 2);
     },
-    /** Adresse de la boutique sur une ligne, sans virgule en trop quand la rue est vide. */
+    /** Adresse de la boutique sur une ligne, sans virgule en trop quand la rue est vide ;
+     *  province en toutes lettres (les codes ISO « KH-12 » ne parlent à personne). */
     chantreaAdresse() {
         const societe = this.order.company;
-        return [societe.street, societe.city, societe.state_id?.code, societe.zip].filter(Boolean).join(", ");
+        return [societe.street, societe.city, societe.state_id?.name, societe.zip].filter(Boolean).join(", ");
     },
     chantreaMonnaie() {
         return Math.abs(this.order.change);
