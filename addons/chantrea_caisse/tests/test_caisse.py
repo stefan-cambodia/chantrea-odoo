@@ -24,6 +24,8 @@ class TestCaisse(TransactionCase):
         super().setUpClass()
         cls.env.user.group_ids |= cls.env.ref("point_of_sale.group_pos_manager")
         cls.company = cls.env.company
+        # Ville du commerçant : obligatoire dans un QR code KHQR.
+        cls.company.city = "Kampot"
         cls.usd, cls.khr = cls.env.ref("base.USD"), cls.env.ref("base.KHR")
         # Taux maîtrisés : on part d'une table vide.
         cls.env["res.currency.rate"].search([("currency_id", "=", cls.khr.id)]).unlink()
@@ -189,6 +191,7 @@ class TestVerificationBakong(TransactionCase):
     def setUpClass(cls):
         super().setUpClass()
         cls.usd, cls.khr = cls.env.ref("base.USD"), cls.env.ref("base.KHR")
+        cls.env.company.city = "Kampot"
         compte = cls.env["res.partner.bank"].create({
             "acc_number": "KHQR-BAKONG-1", "partner_id": cls.env.company.partner_id.id,
             "proxy_type": "bakong_id_solo", "proxy_value": "chantrea_test@aclb"})

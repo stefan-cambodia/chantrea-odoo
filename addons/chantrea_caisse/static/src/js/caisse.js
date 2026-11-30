@@ -380,7 +380,7 @@ patch(PaymentScreenStatus.prototype, {
 // khmer + français, russe ou chinois selon la langue du client de la vente ; khmer + anglais
 // pour un client anglais, khmer ou sans langue, et pour une vente sans client. Libellés
 // « ខ្មែរ / English » des gabarits traduits par chantreaTr (pos.config.chantrea_libelles,
-// voir chantrea_base/libelles_documents.py), données (produits, unités, paiements, taxes)
+// voir chantrea_kh/libelles_documents.py), données (produits, unités, paiements, taxes)
 // dans la même langue, montants écrits à l'anglaise, date en khmer puis jj/mm/aaaa,
 // comme les documents imprimés.
 // ---------------------------------------------------------------------------

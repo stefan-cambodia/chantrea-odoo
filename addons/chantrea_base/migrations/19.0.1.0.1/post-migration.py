@@ -2,7 +2,7 @@
 activées qu'à l'installation du module (post_init_hook) : une mise à jour ne le refait pas."""
 from odoo import SUPERUSER_ID, api
 
-from odoo.addons.chantrea_base.hooks import activer_langues
+from odoo.addons.chantrea_kh.hooks import activer_langues
 
 
 def migrate(cr, version):

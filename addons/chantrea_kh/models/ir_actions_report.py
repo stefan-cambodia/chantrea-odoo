@@ -1,6 +1,6 @@
 from odoo import models
 
-from odoo.addons.chantrea_base.outils_km import OutilsKm
+from odoo.addons.chantrea_kh.outils_km import OutilsKm
 
 
 class IrActionsReport(models.Model):

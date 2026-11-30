@@ -3,8 +3,8 @@ import datetime
 
 from odoo.tests import TransactionCase, tagged
 
-from odoo.addons.chantrea_base import outils_km
-from odoo.addons.chantrea_base.outils_km import OutilsKm
+from odoo.addons.chantrea_kh import outils_km
+from odoo.addons.chantrea_kh.outils_km import OutilsKm
 
 
 @tagged("post_install", "-at_install", "chantrea")

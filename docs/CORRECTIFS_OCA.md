@@ -36,7 +36,7 @@ qu'il apporte manquent à l'espace client ; ils sont rétablis par héritage.
 
 Comparés aux règles du SDK officiel de la Banque nationale du Cambodge (`bakong-khqr`,
 version 1.0.20 : longueurs maximales, format du montant, champs obligatoires).
-Corrigés par héritage dans `chantrea_base/models/res_partner_bank.py`, pour les comptes cambodgiens seulement.
+Corrigés par héritage dans `chantrea_kh/models/res_partner_bank.py`, pour les comptes cambodgiens seulement.
 
 | Défaut | Conséquence | Correctif | Test |
 |---|---|---|---|
@@ -52,7 +52,7 @@ Corrigés par héritage dans `chantrea_base/models/res_partner_bank.py`, pour le
   général ces courriels. `docker/entrypoint-chantrea.sh` règle `from_filter` sur `EMAIL_FROM` :
   tout part de cette adresse, le nom de l'auteur est conservé et les réponses lui reviennent.
 - Créer un domaine d'alias (réception des courriels) change l'expéditeur en `notifications@…` :
-  `chantrea_base` propose `EMAIL_FROM` à la place (`test_expediteur_du_domaine_d_alias`).
+  `chantrea_kh` propose `EMAIL_FROM` à la place (`test_expediteur_du_domaine_d_alias`).
 - Quand on impose l'auteur d'un message publié avec un modèle de courriel, Odoo ne reprend plus
   l'expéditeur du modèle : l'accusé de réception d'un ticket le donne lui-même, avec le nom de la
   société (`test_expediteur_de_l_accuse_de_reception`).

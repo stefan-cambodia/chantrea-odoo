@@ -64,7 +64,8 @@ Vérifié le 22/11/2026 avec `scripts/verifier_modules.sh` : tous à l'état *in
 
 | Module | Licence | Étape | État |
 |---|---|---|---|
-| chantrea_base | LGPL-3 | 2 | installé, testé |
+| chantrea_kh | LGPL-3 | lot 0 pharmacies | socle commun à toutes les bases au Cambodge (USD + KHR, langues, chiffres et dates khmers, libellés bilingues, correctif KHQR, expéditeur des courriels) : installé, testé |
+| chantrea_base | LGPL-3 | 2 | propre à Chantrea Systems (société, logo, groupes, double authentification, portail sur invitation) : installé, testé |
 | chantrea_kh_facture | LGPL-3 | 2 | installé, testé |
 | chantrea_parc | AGPL-3 (dépend de fieldservice) | 5 et 6 | parc et interventions signées installés, testés |
 | chantrea_portail | AGPL-3 (dépend de modules OCA) | 3, 4 et 7 | assistance, règles d'accès client, contrats, page d'accueil de l'espace client, traductions khmères et françaises des textes Odoo/OCA : installés et testés |

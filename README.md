@@ -14,7 +14,7 @@ Odoo 19.0 Community, auto-hébergé avec Docker. Interface interne en français 
 |---|---|
 | `docker/` | Image Odoo (polices khmères), génération de `odoo.conf`, Caddyfile |
 | `oca/` | Dépôts OCA en sous-modules git, épinglés à un commit — **jamais modifiés** |
-| `addons/` | Modules maison `chantrea_*` |
+| `addons/` | Modules maison `chantrea_*` (`chantrea_kh` : socle commun à toutes les bases au Cambodge ; `chantrea_base` : propre à Chantrea Systems) |
 | `scripts/` | Installation (locale ou serveur), mise à jour, vérification, sauvegarde et restauration |
 | `deploiement/` | Tâches planifiées du serveur (sauvegarde chaque nuit, essai de restauration chaque semaine) |
 | `docs/` | Documentation |
@@ -98,7 +98,7 @@ Les tests tournent dans une base séparée, jamais dans la base de travail.
   **et** en KHR. Les dates et les montants sont aussi écrits en chiffres khmers, au-dessus des
   chiffres habituels (« ថ្ងៃទី២៦ ខែវិច្ឆិកា ឆ្នាំ២០២៦ », « $ ៤៩៥.០០ », mêmes séparateurs que la ligne
   anglaise) ; de même pour les heures du rapport d'intervention. Les tableaux de lignes gardent
-  les chiffres habituels. Fonctions : `chantrea_base/outils_km.py`, nommées `km` dans les rapports. Le taux, sa date et sa source sont imprimés et mémorisés sur la facture
+  les chiffres habituels. Fonctions : `chantrea_kh/outils_km.py`, nommées `km` dans les rapports. Le taux, sa date et sa source sont imprimés et mémorisés sur la facture
   au moment de la validation ; ils ne changent plus ensuite.
 - Deux variantes, une seule numérotation (`INV/000001`, sans remise à zéro annuelle ;
   avoirs : `RINV/000001`) : **facture de TVA** (numéro de TVA du client obligatoire) et
@@ -221,7 +221,7 @@ Module `chantrea_caisse` (Point de vente d'Odoo). La caisse vend en dollars et a
   du ticket. Le même compte sert au QR code des factures (paiement des factures non vérifié).
   Réglage pas à pas : [docs/DEPLOIEMENT.md](docs/DEPLOIEMENT.md), étape 6 bis.
 - Odoo 19 produit des QR codes KHQR que le SDK de la Banque nationale refuse dans certains cas ;
-  corrigé dans `chantrea_base/models/res_partner_bank.py` (voir
+  corrigé dans `chantrea_kh/models/res_partner_bank.py` (voir
   [docs/CORRECTIFS_OCA.md](docs/CORRECTIFS_OCA.md)).
 - Calculs en riels de la caisse : `static/src/js/riels.js`, testés avec Node par `scripts/tests.sh`.
 - Démonstration (poste local) : `scripts/donnees_demo.sh` crée « Boutique Kampot (DÉMO) », trois
@@ -241,11 +241,11 @@ en khmer, puis dans la langue du client (champ « Langue » de sa fiche) :
 | Chinois simplifié | khmer + chinois |
 | Anglais, khmer, non renseignée ; vente sans client à la caisse | khmer + anglais |
 
-- Traductions des libellés : `chantrea_base/libelles_documents.py` (dictionnaire `LIBELLES`,
+- Traductions des libellés : `chantrea_kh/libelles_documents.py` (dictionnaire `LIBELLES`,
   clé = texte anglais du gabarit). Les gabarits écrivent `tr('Sub-total')` (rapports,
   `km.libelles(client)`) ou `chantreaTr('Sub-total')` (ticket, `pos.config.chantrea_libelles`).
   Un libellé ajouté sans traduction reste en anglais ; le test
-  `chantrea_base/tests/test_libelles_documents.py` le signale.
+  `chantrea_kh/tests/test_libelles_documents.py` le signale.
 - Les données suivent la même langue quand Odoo a la traduction : unités, taxes, produits et
   modes de paiement du ticket. Les désignations saisies sur les lignes restent telles quelles.
 - Les montants et les dates de la seconde ligne gardent le format anglais (1,234.50 ;

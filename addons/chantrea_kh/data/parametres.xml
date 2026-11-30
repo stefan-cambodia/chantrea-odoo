@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- noupdate : appliqué à l'installation seulement ; un réglage changé
+         ensuite dans l'interface n'est pas écrasé par une mise à jour. -->
+
+    <!-- Le moteur PDF (wkhtmltopdf) charge les styles depuis Odoo : il doit passer
+         par l'adresse interne du réseau Docker, pas par l'adresse publique HTTPS. -->
+    <function model="ir.config_parameter" name="set_param"
+              eval="('report.url', 'http://odoo:8069')"/>
+
+    <!-- Langue par défaut des nouveaux contacts (clients de la caisse et des factures) ET des
+         pages publiques de l'espace client (connexion, mot de passe oublié) : l'anglais, langue
+         la plus partagée au Cambodge après le khmer. Les documents s'impriment alors en
+         khmer + anglais ; la langue reste modifiable sur chaque fiche. -->
+    <function model="ir.default" name="set" eval="('res.partner', 'lang', 'en_US')"/>
+</odoo>

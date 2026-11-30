@@ -81,13 +81,13 @@ MOIS_EN = ("January", "February", "March", "April", "May", "June", "July", "Augu
 
 
 def textes_des_dates():
-    """Mots des dates et des heures écrites en khmer sur les documents (chantrea_base/outils_km.py)."""
-    source = (RACINE / "addons/chantrea_base/outils_km.py").read_text(encoding="utf-8")
+    """Mots des dates et des heures écrites en khmer sur les documents (chantrea_kh/outils_km.py)."""
+    source = (RACINE / "addons/chantrea_kh/outils_km.py").read_text(encoding="utf-8")
     mois = re.search(r"MOIS = \(([^)]*)\)", source).group(1)
     for km, en in zip(re.findall(r'"([^"]+)"', mois), MOIS_EN):
-        yield f"ខែ{km}", f"(month of) {en}", "chantrea_base"
-    yield "ថ្ងៃទី២៦ ខែវិច្ឆិកា ឆ្នាំ២០២៦", "26 November 2026 (date format)", "chantrea_base"
-    yield "ម៉ោង ១៤:៣០", "at 14:30 (time format)", "chantrea_base"
+        yield f"ខែ{km}", f"(month of) {en}", "chantrea_kh"
+    yield "ថ្ងៃទី២៦ ខែវិច្ឆិកា ឆ្នាំ២០២៦", "26 November 2026 (date format)", "chantrea_kh"
+    yield "ម៉ោង ១៤:៣០", "at 14:30 (time format)", "chantrea_kh"
 
 
 def textes_des_po(motif):
@@ -117,7 +117,7 @@ PARTIES = (
     ("1. Documents imprimés et pages Chantrea",
      "Libellés des devis, factures, rapports d'intervention, tickets de caisse et pages du parc matériel ; "
      "mois et format des dates écrites en khmer. "
-     "À corriger dans le gabarit XML du module indiqué (les mois : `chantrea_base/outils_km.py` ; « Free » du ticket de caisse : `chantrea_caisse/static/src/js/caisse.js`).",
+     "À corriger dans le gabarit XML du module indiqué (les mois : `chantrea_kh/outils_km.py` ; « Free » du ticket de caisse : `chantrea_caisse/static/src/js/caisse.js`).",
      lambda: itertools.chain(
          ((km, en, fichier.parts[1]) for km, en, fichier in textes_des_gabarits()),
          textes_du_javascript(),

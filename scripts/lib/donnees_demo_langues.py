@@ -7,7 +7,7 @@
 # courriels, documents imprimés) ; ses textes (nom, adresse, désignations, ticket, équipement)
 # sont saisis dans les deux langues de la paire, « première / seconde ». Les libellés des
 # documents imprimés sont en khmer + langue du compte (français, russe, chinois), khmer +
-# anglais pour un compte anglais ou khmer (chantrea_base/libelles_documents.py).
+# anglais pour un compte anglais ou khmer (chantrea_kh/libelles_documents.py).
 #   fr_km : compte en français, textes « Français / ខ្មែរ », documents khmer + français
 #   km    : compte en khmer, textes en khmer seulement, documents khmer + anglais
 #   en_fr : compte en anglais, textes « English / Français », documents khmer + anglais

@@ -11,6 +11,8 @@ class TestFactureKh(TransactionCase):
     def setUpClass(cls):
         super().setUpClass()
         cls.company = cls.env.company
+        # Ville du commerçant : obligatoire dans un QR code KHQR.
+        cls.company.city = "Kampot"
         cls.usd = cls.env.ref("base.USD")
         cls.khr = cls.env.ref("base.KHR")
         cls.taxe = cls.env["account.tax"].create({

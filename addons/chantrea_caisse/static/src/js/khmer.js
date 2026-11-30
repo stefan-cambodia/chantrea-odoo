@@ -1,5 +1,5 @@
 // Fonctions pures du ticket khmer/anglais, sans dépendance à Odoo (testées avec Node).
-// Mêmes règles que les documents imprimés (chantrea_base/outils_km.py) :
+// Mêmes règles que les documents imprimés (chantrea_kh/outils_km.py) :
 // chiffres khmers U+17E0–17E9, mois du calendrier solaire, séparateurs anglais.
 
 export const MOIS_KM = [
@@ -74,7 +74,7 @@ export function ligneKhmere(quantite, montant, devise) {
     };
 }
 
-// Seconde langue du ticket (voir chantrea_base/libelles_documents.py).
+// Seconde langue du ticket (voir chantrea_kh/libelles_documents.py).
 /** Seconde langue du ticket : « fr », « ru », « zh » selon le client de la vente, sinon « en ». */
 export function langueTicket(order) {
     const partenaire = order?.getPartner ? order.getPartner() : order?.partner_id;

@@ -4,7 +4,7 @@ from pathlib import Path
 
 from odoo.tests import TransactionCase, tagged
 
-from odoo.addons.chantrea_base.libelles_documents import LIBELLES, langue_seconde, traduire
+from odoo.addons.chantrea_kh.libelles_documents import LIBELLES, langue_seconde, traduire
 
 ADDONS = Path(__file__).resolve().parents[2]
 GABARITS = [

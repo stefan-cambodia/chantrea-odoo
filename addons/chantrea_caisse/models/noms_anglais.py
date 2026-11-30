@@ -2,14 +2,14 @@
 
 La caisse charge les noms dans la langue de la caissière (français) ; le ticket du client
 écrit les données dans sa seconde langue, comme les documents imprimés : la langue du client
-(français, russe, chinois), sinon l'anglais (chantrea_base/libelles_documents.py).
+(français, russe, chinois), sinon l'anglais (chantrea_kh/libelles_documents.py).
 - chantrea_nom_en : nom anglais ;
 - chantrea_noms : {"en": …, "fr": …, "ru": …, "zh": …}, pour les langues installées
   (un nom non traduit reste l'anglais).
 """
 from odoo import api, fields, models
 
-from odoo.addons.chantrea_base.libelles_documents import CODES_ODOO
+from odoo.addons.chantrea_kh.libelles_documents import CODES_ODOO
 
 
 def _calculer_noms(enregistrements, champ="name"):

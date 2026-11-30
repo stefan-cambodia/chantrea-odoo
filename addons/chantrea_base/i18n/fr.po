@@ -16,19 +16,9 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: chantrea_base
-#: model:ir.model,name:chantrea_base.model_account_chart_template
-msgid "Account Chart Template"
-msgstr "Modèle de plan comptable"
-
-#. module: chantrea_base
 #: model:res.groups.privilege,name:chantrea_base.privilege_chantrea
 msgid "Chantrea Systems"
 msgstr "Chantrea Systems"
-
-#. module: chantrea_base
-#: model:ir.model.fields,field_description:chantrea_base.field_account_chart_template__display_name
-msgid "Display Name"
-msgstr "Nom d'affichage"
 
 #. module: chantrea_base
 #: model:res.groups,comment:chantrea_base.groupe_direction
@@ -36,11 +26,6 @@ msgid ""
 "Everything a technician can do, plus sales, purchases, invoicing and "
 "accounting settings."
 msgstr "Tout ce que fait un technicien, plus les ventes, les achats, la facturation et les réglages comptables."
-
-#. module: chantrea_base
-#: model:ir.model.fields,field_description:chantrea_base.field_account_chart_template__id
-msgid "ID"
-msgstr "ID"
 
 #. module: chantrea_base
 #: model:res.groups,name:chantrea_base.groupe_direction

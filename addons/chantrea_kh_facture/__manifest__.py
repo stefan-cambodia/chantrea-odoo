@@ -1,11 +1,11 @@
 {
     "name": "Chantrea Systems – Factures cambodgiennes",
     "summary": "Devis et factures khmer/anglais, total USD et KHR, taux officiel GDT/BNC",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.0.1",
     "category": "Accounting/Localizations",
     "author": "Chantrea Systems",
     "license": "LGPL-3",
-    "depends": ["chantrea_base", "account", "sale_management", "mail"],
+    "depends": ["chantrea_kh", "account", "sale_management", "mail"],
     "external_dependencies": {"python": ["requests"]},
     "data": [
         "data/ir_cron.xml",

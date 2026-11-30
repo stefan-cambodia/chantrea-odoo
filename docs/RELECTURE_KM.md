@@ -17,7 +17,7 @@ et sur l'accueil), puis la partie 3.
 
 ## 1. Documents imprimés et pages Chantrea
 
-Libellés des devis, factures, rapports d'intervention, tickets de caisse et pages du parc matériel ; mois et format des dates écrites en khmer. À corriger dans le gabarit XML du module indiqué (les mois : `chantrea_base/outils_km.py` ; « Free » du ticket de caisse : `chantrea_caisse/static/src/js/caisse.js`).
+Libellés des devis, factures, rapports d'intervention, tickets de caisse et pages du parc matériel ; mois et format des dates écrites en khmer. À corriger dans le gabarit XML du module indiqué (les mois : `chantrea_kh/outils_km.py` ; « Free » du ticket de caisse : `chantrea_caisse/static/src/js/caisse.js`).
 
 0 / 98 textes relus.
 
@@ -107,20 +107,20 @@ Libellés des devis, factures, rapports d'intervention, tickets de caisse et pag
 | ⏳ à relire | កញ្ចប់ថែទាំព័ត៌មានវិទ្យាប្រចាំខែ (#START# – #END#) | Monthly IT maintenance plan | chantrea_portail |
 | ⏳ à relire | អាសយដ្ឋាននេះទទួលតែអ៊ីមែលពីអ្នកទំនាក់ទំនងដែលបានចុះឈ្មោះជាមួយ Chantrea Systems ប៉ុណ្ណោះ ដូច្នេះសាររបស់លោកអ្នកមិនត្រូវបានបញ្ជូនទៅដល់យើងទេ។ ប្រសិនបើលោកអ្នកជាអតិថិជន សូមសរសេរពីអាសយដ្ឋានអ៊ីមែលដែលលោកអ្នកបានផ្តល់ឱ្យយើង ឬផ្ញើសំណើរបស់លោកអ្នកពីតំបន់អតិថិជនរបស់លោកអ្នក។ | This address only accepts emails from contacts registered with Chantrea Systems, so your message was not delivered. If you are a customer, please write from the email address you gave us, or send your request from your customer area. | chantrea_portail |
 | ⏳ à relire | ឥតគិតថ្លៃ | Free | chantrea_caisse |
-| ⏳ à relire | ខែមករា | (month of) January | chantrea_base |
-| ⏳ à relire | ខែកុម្ភៈ | (month of) February | chantrea_base |
-| ⏳ à relire | ខែមីនា | (month of) March | chantrea_base |
-| ⏳ à relire | ខែមេសា | (month of) April | chantrea_base |
-| ⏳ à relire | ខែឧសភា | (month of) May | chantrea_base |
-| ⏳ à relire | ខែមិថុនា | (month of) June | chantrea_base |
-| ⏳ à relire | ខែកក្កដា | (month of) July | chantrea_base |
-| ⏳ à relire | ខែសីហា | (month of) August | chantrea_base |
-| ⏳ à relire | ខែកញ្ញា | (month of) September | chantrea_base |
-| ⏳ à relire | ខែតុលា | (month of) October | chantrea_base |
-| ⏳ à relire | ខែវិច្ឆិកា | (month of) November | chantrea_base |
-| ⏳ à relire | ខែធ្នូ | (month of) December | chantrea_base |
-| ⏳ à relire | ថ្ងៃទី២៦ ខែវិច្ឆិកា ឆ្នាំ២០២៦ | 26 November 2026 (date format) | chantrea_base |
-| ⏳ à relire | ម៉ោង ១៤:៣០ | at 14:30 (time format) | chantrea_base |
+| ⏳ à relire | ខែមករា | (month of) January | chantrea_kh |
+| ⏳ à relire | ខែកុម្ភៈ | (month of) February | chantrea_kh |
+| ⏳ à relire | ខែមីនា | (month of) March | chantrea_kh |
+| ⏳ à relire | ខែមេសា | (month of) April | chantrea_kh |
+| ⏳ à relire | ខែឧសភា | (month of) May | chantrea_kh |
+| ⏳ à relire | ខែមិថុនា | (month of) June | chantrea_kh |
+| ⏳ à relire | ខែកក្កដា | (month of) July | chantrea_kh |
+| ⏳ à relire | ខែសីហា | (month of) August | chantrea_kh |
+| ⏳ à relire | ខែកញ្ញា | (month of) September | chantrea_kh |
+| ⏳ à relire | ខែតុលា | (month of) October | chantrea_kh |
+| ⏳ à relire | ខែវិច្ឆិកា | (month of) November | chantrea_kh |
+| ⏳ à relire | ខែធ្នូ | (month of) December | chantrea_kh |
+| ⏳ à relire | ថ្ងៃទី២៦ ខែវិច្ឆិកា ឆ្នាំ២០២៦ | 26 November 2026 (date format) | chantrea_kh |
+| ⏳ à relire | ម៉ោង ១៤:៣០ | at 14:30 (time format) | chantrea_kh |
 
 ## 2. Modules Chantrea
 

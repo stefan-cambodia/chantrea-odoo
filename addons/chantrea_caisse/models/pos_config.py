@@ -2,7 +2,7 @@ import math
 
 from odoo import api, fields, models
 
-from odoo.addons.chantrea_base.libelles_documents import LIBELLES
+from odoo.addons.chantrea_kh.libelles_documents import LIBELLES
 
 
 def arrondir_riels(montant, pas, sens="proche"):

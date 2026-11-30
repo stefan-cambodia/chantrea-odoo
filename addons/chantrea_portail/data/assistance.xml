@@ -50,12 +50,6 @@
         <field name="sequence">90</field>
     </record>
 
-    <!-- Langue par défaut des nouveaux contacts ET des pages publiques de l'espace
-         client (connexion, mot de passe oublié) : l'anglais, langue la plus partagée
-         par les clients (khmer, anglais, français). Le sélecteur de langue reste
-         disponible ; un client connecté retrouve la langue de son compte. -->
-    <function model="ir.default" name="set" eval="('res.partner', 'lang', 'en_US')"/>
-
     <!-- Formulaire client : catégorie obligatoire, pas de choix d'équipe (une seule). -->
     <record id="base.main_company" model="res.company">
         <field name="helpdesk_mgmt_portal_select_category" eval="True"/>

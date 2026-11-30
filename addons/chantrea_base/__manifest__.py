@@ -1,11 +1,12 @@
 {
     "name": "Chantrea Systems – Base",
-    "summary": "Société, langues (fr/en/km/zh/ru), devises USD/KHR, portail, droits d'accès",
-    "version": "19.0.1.0.1",
+    "summary": "Société Chantrea Systems, portail, double authentification, droits d'accès",
+    "version": "19.0.1.0.2",
     "category": "Hidden",
     "author": "Chantrea Systems",
     "license": "LGPL-3",
     "depends": [
+        "chantrea_kh",
         "account",
         "l10n_kh",
         "auth_totp_mail",
@@ -21,7 +22,6 @@
     "data": [
         "security/chantrea_groupes.xml",
         "data/parametres.xml",
-        "data/langues.xml",
     ],
     "post_init_hook": "post_init_hook",
     "installable": True,

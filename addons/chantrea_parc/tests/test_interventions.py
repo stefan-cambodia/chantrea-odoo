@@ -88,7 +88,7 @@ class TestInterventions(HttpCase):
         from datetime import timedelta
         self.assertEqual(locale, (self.intervention_a.signed_on + timedelta(hours=7)).strftime("%d/%m/%Y %H:%M"))
         # Et en chiffres khmers, au-dessus.
-        from odoo.addons.chantrea_base.outils_km import date_heure
+        from odoo.addons.chantrea_kh.outils_km import date_heure
         self.assertIn(date_heure(self.intervention_a.signed_on), html)
         self.assertIn("ម៉ោង", html)
 

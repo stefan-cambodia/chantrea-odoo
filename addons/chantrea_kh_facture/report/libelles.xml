@@ -6,7 +6,7 @@
         <span class="km">texte khmer</span><span class="en" t-out="tr('English text')">English text</span>
     Le khmer est au-dessus, la langue du client juste en dessous : français, russe ou
     chinois, sinon anglais (client anglais, khmer ou sans langue). « tr » vient de
-    km.libelles(client) (chantrea_base/libelles_documents.py), défini par chaque document ;
+    km.libelles(client) (chantrea_kh/libelles_documents.py), défini par chaque document ;
     le texte anglais du gabarit est la clé de la traduction. Ces paires sont extraites
     par scripts/relecture_km.py pour la relecture par un locuteur natif.
     t-translation="off" : ces textes ne passent jamais par les traductions d'Odoo.

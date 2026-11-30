@@ -14,7 +14,7 @@ const {
 const MOMENT = { jour: 26, mois: 11, annee: 2026, heure: 5, minute: 35 };
 
 test("mois identiques à ceux des documents imprimés (outils_km.py)", () => {
-    const python = readFileSync(new URL("../../chantrea_base/outils_km.py", import.meta.url), "utf8");
+    const python = readFileSync(new URL("../../chantrea_kh/outils_km.py", import.meta.url), "utf8");
     const bloc = python.match(/MOIS = \(([^)]*)\)/)[1];
     assert.deepEqual([...bloc.matchAll(/"([^"]+)"/g)].map((m) => m[1]), MOIS_KM);
     assert.equal(MOIS_KM.length, 12);
