@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Ventes : analyse native des ventes de caisse, avec la pharmacie. -->
+    <record id="report_pos_order_view_search" model="ir.ui.view">
+        <field name="name">report.pos.order.search.inherit.chantrea.pharmacie</field>
+        <field name="model">report.pos.order</field>
+        <field name="inherit_id" ref="point_of_sale.view_report_pos_order_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='config_id']" position="before">
+                <field name="chantrea_pharmacie_id"/>
+            </xpath>
+            <xpath expr="//filter[@name='pos']" position="before">
+                <filter string="Pharmacy" name="groupby_pharmacie" context="{'group_by': 'chantrea_pharmacie_id'}"/>
+                <filter string="Session" name="groupby_session" context="{'group_by': 'session_id'}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_ventes_pharmacies" model="ir.actions.act_window">
+        <field name="name">Sales by pharmacy</field>
+        <field name="res_model">report.pos.order</field>
+        <field name="view_mode">pivot,graph</field>
+        <field name="search_view_id" ref="point_of_sale.view_report_pos_order_search"/>
+        <field name="domain">[('chantrea_pharmacie_id', '!=', False)]</field>
+        <field name="context">{'search_default_not_cancelled': 1, 'search_default_groupby_pharmacie': 1,
+                               'search_default_order_month': 1, 'pivot_measures': ['price_total', 'margin', 'product_qty']}</field>
+    </record>
+
+    <!-- Valeur du stock par pharmacie (managers du stock : la valeur leur est réservée par Odoo). -->
+    <record id="quant_valeur_view_list" model="ir.ui.view">
+        <field name="name">stock.quant.list.chantrea.valeur</field>
+        <field name="model">stock.quant</field>
+        <field name="arch" type="xml">
+            <list string="Stock value" create="0" edit="0">
+                <field name="chantrea_pharmacie_id"/>
+                <field name="product_id"/>
+                <field name="lot_id"/>
+                <field name="location_id" optional="hide"/>
+                <field name="quantity" sum="Total"/>
+                <field name="value" sum="Total"/>
+                <field name="currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_valeur_stock" model="ir.actions.act_window">
+        <field name="name">Stock value by pharmacy</field>
+        <field name="res_model">stock.quant</field>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="quant_valeur_view_list"/>
+        <field name="search_view_id" ref="quant_peremption_view_search"/>
+        <field name="domain">[('chantrea_pharmacie_id', '!=', False), ('location_id.usage', '=', 'internal'), ('quantity', '!=', 0)]</field>
+        <field name="context">{'search_default_groupby_pharmacie': 1}</field>
+    </record>
+
+    <!-- Ordonnances délivrées et dérogations, par pharmacie et par mois. -->
+    <record id="delivrance_view_pivot" model="ir.ui.view">
+        <field name="name">chantrea.delivrance.pivot</field>
+        <field name="model">chantrea.delivrance</field>
+        <field name="arch" type="xml">
+            <pivot string="Dispensings">
+                <field name="pharmacie_id" type="row"/>
+                <field name="date_validation" interval="month" type="col"/>
+                <field name="type" type="col"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="action_rapport_delivrances" model="ir.actions.act_window">
+        <field name="name">Prescriptions and exceptions</field>
+        <field name="res_model">chantrea.delivrance</field>
+        <field name="view_mode">pivot,graph,list</field>
+    </record>
+
+    <!-- Tableau de bord : indicateurs sur les cartes des pharmacies. -->
+    <record id="pharmacie_view_kanban" model="ir.ui.view">
+        <field name="name">chantrea.pharmacie.kanban.inherit.registres</field>
+        <field name="model">chantrea.pharmacie</field>
+        <field name="inherit_id" ref="chantrea_pharmacie.pharmacie_view_kanban"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='pharmacien_responsable_id']/.." position="before">
+                <div class="d-flex flex-wrap gap-1 my-1">
+                    <span class="badge text-bg-light"><field name="nb_sessions_ouvertes"/> open session(s)</span>
+                    <span class="badge" t-att-class="record.nb_lots_bientot_perimes.raw_value ? 'text-bg-warning' : 'text-bg-light'">
+                        <field name="nb_lots_bientot_perimes"/> lot(s) expiring soon</span>
+                    <span class="badge" t-att-class="record.nb_lots_perimes.raw_value ? 'text-bg-danger' : 'text-bg-light'">
+                        <field name="nb_lots_perimes"/> expired lot(s) in stock</span>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="pharmacie_view_form_peremptions" model="ir.ui.view">
+        <field name="name">chantrea.pharmacie.form.inherit.peremptions</field>
+        <field name="model">chantrea.pharmacie</field>
+        <field name="inherit_id" ref="chantrea_pharmacie.pharmacie_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="%(action_perimes)d" type="action" class="oe_stat_button" icon="fa-exclamation-triangle"
+                        invisible="not id or not nb_lots_perimes" groups="chantrea_pharmacie.groupe_pharmacien">
+                    <field name="nb_lots_perimes" widget="statinfo" string="Expired lots"/>
+                </button>
+                <button name="%(action_bientot_perimes)d" type="action" class="oe_stat_button" icon="fa-hourglass-half"
+                        invisible="not id or not nb_lots_bientot_perimes" groups="chantrea_pharmacie.groupe_pharmacien">
+                    <field name="nb_lots_bientot_perimes" widget="statinfo" string="Expiring soon"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>
