@@ -333,17 +333,23 @@ comprimé + blister + boîte ; plusieurs lots par produit dont **un périmé** e
 | **2** ✅ | caisse de pharmacie | 1. chargement des données ; 2. lots FEFO, blocage, GS1 ; 3. délivrance : ordonnance + PIN, dérogation, stupéfiants ; 4. contrôles serveur ; 5. taux par pharmacie ; 6. ticket bilingue + deux polices khmères au choix (réglage admin) ; 7. tours ; 8. README, traductions |
 | **3** ✅ | registres et pilotage | 1. ordonnances ; 2. registre des stupéfiants + PDF ; 3. dérogations ; 4. péremptions, quarantaine ; 5. réappro et transferts entre pharmacies ; 6. rapports et tableau de bord |
 | **4** ✅ (option) | données patients ; KHQR par pharmacie | 1. KHQR par pharmacie (compte Bakong de la branche, moyens $ et ៛ sur ses caisses, D39) ; 2. patients : consentement, allergies (alerte à la caisse), notes de santé réservées aux pharmaciens, historique des délivrances (D38). Le KHQR dynamique vérifié auprès de Bakong existait déjà (`chantrea_caisse`). |
-| **5** (consolidation, en cours) | limites connues levées, démo pour les analyses | 1. historique de démonstration de six semaines (D40) et correctifs trouvés en le générant (espèces de chaque caisse, rappels de péremption lancés à la main) ; 2. fin de lot : la ligne passe sur les lots suivants (D41) ; 3. moyens de paiement nommés dans chaque langue ; 4. analyse des ventes : classe thérapeutique, antibiotiques, ventes sur ordonnance / dérogation / sans ordonnance, heures d'affluence |
+| **5** ✅ (consolidation) | limites connues levées, démo pour les analyses | 1. historique de démonstration de six semaines (D40) et correctifs trouvés en le générant (espèces de chaque caisse, rappels de péremption lancés à la main) ; 2. fin de lot : la ligne passe sur les lots suivants (D41) ; 3. moyens de paiement nommés dans chaque langue ; 4. analyse des ventes : classe thérapeutique, antibiotiques, ventes sur ordonnance / dérogation / sans ordonnance, heures d'affluence |
 
 À la fin de chaque lot : récapitulatif, test à la main, limites, mise à jour de ce plan et de
 DECISIONS.md, puis attente du feu vert.
 
 ## 10. Points à vérifier pendant le développement
 
-- Création d'une branche par un manager qui n'est pas administrateur (droits sur `res.company`) :
-  création en `sudo` limitée au groupe manager, ou création par l'administrateur (D2).
-- Réapprovisionnement entre entrepôts de deux branches (emplacement de transit inter-sociétés
-  natif) : à valider au lot 3 avant d'écrire du code.
-- Rendu du khmer sur imprimante thermique : l'impression ePOS passe par une image du ticket
-  dessinée par le navigateur, d'où la police embarquée ; essai sur imprimante réelle à ta charge.
-- Valorisation du stock par entrepôt dans `stock_account` (Odoo 19 a revu la valorisation).
+- ✅ Création d'une branche par un manager qui n'est pas administrateur : création en `sudo` limitée
+  au groupe manager (`chantrea.pharmacie.create`), testée (`test_seul_un_manager_cree_une_pharmacie`,
+  `test_managers_ont_acces_a_la_nouvelle_branche`) (D2, D24).
+- ✅ Réapprovisionnement entre entrepôts de deux branches : transit inter-sociétés natif validé et
+  utilisé au lot 3 (D36, `test_transferts`).
+- ⏳ Rendu du khmer sur imprimante thermique : l'impression ePOS passe par une image du ticket
+  dessinée par le navigateur, d'où la police embarquée ; **essai sur imprimante réelle à ta charge**.
+- ✅ Valorisation du stock par entrepôt : rapport « Stock value by pharmacy » (valeur des quants par
+  pharmacie, réservée par Odoo aux managers du stock), testé (`test_valeur_du_stock_par_pharmacie`).
+
+Restent de ton côté : l'essai sur imprimante, la validation des décisions « Proposé » de
+DECISIONS.md, celle des hypothèses réglementaires (D16, D33) par le pharmacien responsable, et la
+relecture du khmer (`docs/RELECTURE_KM.md`).
