@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 10:58+0000\n"
-"PO-Revision-Date: 2026-11-30 10:58+0000\n"
+"POT-Creation-Date: 2026-11-30 17:22+0000\n"
+"PO-Revision-Date: 2026-11-30 17:22+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -70,6 +70,16 @@ msgid "Age"
 msgstr ""
 
 #. module: chantrea_pharmacie_registres
+#: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_report_pos_order__chantrea_antibiotique
+msgid "Antibiotic"
+msgstr ""
+
+#. module: chantrea_pharmacie_registres
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.report_pos_order_view_search
+msgid "Antibiotics"
+msgstr ""
+
+#. module: chantrea_pharmacie_registres
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.delivrance_view_search
 msgid "Approved on"
 msgstr ""
@@ -99,6 +109,12 @@ msgstr ""
 #: model:ir.model.fields,help:chantrea_pharmacie_registres.field_chantrea_ordonnance__company_id
 msgid ""
 "Branch of the company that runs this pharmacy. Created with the pharmacy."
+msgstr ""
+
+#. module: chantrea_pharmacie_registres
+#: model:ir.actions.act_window,name:chantrea_pharmacie_registres.action_heures_affluence
+#: model:ir.ui.menu,name:chantrea_pharmacie_registres.menu_heures_affluence
+msgid "Busy hours"
 msgstr ""
 
 #. module: chantrea_pharmacie_registres
@@ -171,8 +187,19 @@ msgid "Default unit of measure used for all stock operations."
 msgstr ""
 
 #. module: chantrea_pharmacie_registres
+#: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_report_pos_order__chantrea_mode_delivrance
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.report_pos_order_view_search
+msgid "Dispensed"
+msgstr ""
+
+#. module: chantrea_pharmacie_registres
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.delivrance_view_form
 msgid "Dispensing"
+msgstr ""
+
+#. module: chantrea_pharmacie_registres
+#: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_report_pos_order__chantrea_delivrance
+msgid "Dispensing class"
 msgstr ""
 
 #. module: chantrea_pharmacie_registres
@@ -333,6 +360,11 @@ msgid "Font awesome icon e.g. fa-tasks"
 msgstr ""
 
 #. module: chantrea_pharmacie_registres
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_registres.selection__report_pos_order__chantrea_jour__5
+msgid "Friday"
+msgstr ""
+
+#. module: chantrea_pharmacie_registres
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_registre_stupefiant__location_id
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_registre_stupefiant_impression__date_debut
 msgid "From"
@@ -344,6 +376,12 @@ msgid "From pharmacy"
 msgstr ""
 
 #. module: chantrea_pharmacie_registres
+#: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_report_pos_order__chantrea_dci
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.report_pos_order_view_search
+msgid "Generic name (INN)"
+msgstr ""
+
+#. module: chantrea_pharmacie_registres
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_ordonnance__has_message
 msgid "Has Message"
 msgstr ""
@@ -351,6 +389,12 @@ msgstr ""
 #. module: chantrea_pharmacie_registres
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_ordonnance__prescripteur_etablissement
 msgid "Hospital / clinic"
+msgstr ""
+
+#. module: chantrea_pharmacie_registres
+#: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_report_pos_order__chantrea_heure
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.report_pos_order_view_search
+msgid "Hour"
 msgstr ""
 
 #. module: chantrea_pharmacie_registres
@@ -431,6 +475,11 @@ msgid "Last Updated on"
 msgstr ""
 
 #. module: chantrea_pharmacie_registres
+#: model:ir.model.fields,help:chantrea_pharmacie_registres.field_report_pos_order__chantrea_heure
+msgid "Local time of the pharmacy."
+msgstr ""
+
+#. module: chantrea_pharmacie_registres
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.quant_peremption_view_search
 msgid "Location"
 msgstr ""
@@ -457,13 +506,23 @@ msgstr ""
 
 #. module: chantrea_pharmacie_registres
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_transfert_pharmacie__ligne_ids
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.report_pos_order_view_search
 msgid "Medicines"
 msgstr ""
 
 #. module: chantrea_pharmacie_registres
+#: model:ir.actions.act_window,name:chantrea_pharmacie_registres.action_ventes_medicaments
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_ordonnance__ligne_ids
+#: model:ir.ui.menu,name:chantrea_pharmacie_registres.menu_ventes_medicaments
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.ordonnance_view_form
 msgid "Medicines dispensed"
+msgstr ""
+
+#. module: chantrea_pharmacie_registres
+#: model:ir.model.fields,help:chantrea_pharmacie_registres.field_report_pos_order__chantrea_mode_delivrance
+msgid ""
+"Medicines only: on prescription, on a pharmacist's exception, or without "
+"prescription."
 msgstr ""
 
 #. module: chantrea_pharmacie_registres
@@ -474,6 +533,11 @@ msgstr ""
 #. module: chantrea_pharmacie_registres
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_ordonnance__message_ids
 msgid "Messages"
+msgstr ""
+
+#. module: chantrea_pharmacie_registres
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_registres.selection__report_pos_order__chantrea_jour__1
+msgid "Monday"
 msgstr ""
 
 #. module: chantrea_pharmacie_registres
@@ -490,6 +554,11 @@ msgstr ""
 #. module: chantrea_pharmacie_registres
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_ordonnance__my_activity_date_deadline
 msgid "My Activity Deadline"
+msgstr ""
+
+#. module: chantrea_pharmacie_registres
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_registres.selection__report_pos_order__chantrea_delivrance__stupefiant
+msgid "Narcotic / psychotropic"
 msgstr ""
 
 #. module: chantrea_pharmacie_registres
@@ -565,6 +634,16 @@ msgid "Number of messages with delivery error"
 msgstr ""
 
 #. module: chantrea_pharmacie_registres
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_registres.selection__report_pos_order__chantrea_mode_delivrance__derogation
+msgid "On exception"
+msgstr ""
+
+#. module: chantrea_pharmacie_registres
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_registres.selection__report_pos_order__chantrea_mode_delivrance__ordonnance
+msgid "On prescription"
+msgstr ""
+
+#. module: chantrea_pharmacie_registres
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_registre_stupefiant__sortie
 msgid "Out"
 msgstr ""
@@ -572,6 +651,11 @@ msgstr ""
 #. module: chantrea_pharmacie_registres
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.quant_peremption_view_search
 msgid "Outside quarantine"
+msgstr ""
+
+#. module: chantrea_pharmacie_registres
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_registres.selection__report_pos_order__chantrea_delivrance__libre
+msgid "Over the counter"
 msgstr ""
 
 #. module: chantrea_pharmacie_registres
@@ -600,6 +684,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_ordonnance__pharmacien_id
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.delivrance_view_search
 msgid "Pharmacist"
+msgstr ""
+
+#. module: chantrea_pharmacie_registres
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_registres.selection__report_pos_order__chantrea_delivrance__conseil
+msgid "Pharmacist advice"
 msgstr ""
 
 #. module: chantrea_pharmacie_registres
@@ -666,6 +755,12 @@ msgid ""
 msgstr ""
 
 #. module: chantrea_pharmacie_registres
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_registres.selection__report_pos_order__chantrea_delivrance__ordonnance
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.report_pos_order_view_search
+msgid "Prescription only"
+msgstr ""
+
+#. module: chantrea_pharmacie_registres
 #: model:ir.actions.act_window,name:chantrea_pharmacie_registres.action_ordonnances
 #: model:ir.ui.menu,name:chantrea_pharmacie_registres.menu_ordonnances
 #: model:ir.ui.menu,name:chantrea_pharmacie_registres.menu_ordonnances_racine
@@ -699,6 +794,14 @@ msgstr ""
 #: model:ir.ui.menu,name:chantrea_pharmacie_registres.menu_imprimer_registre_stupefiants
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.registre_stupefiant_impression_view_form
 msgid "Print the narcotics register"
+msgstr ""
+
+#. module: chantrea_pharmacie_registres
+#: model_terms:ir.actions.act_window,help:chantrea_pharmacie_registres.action_ventes_medicaments
+msgid ""
+"Quantities and sales of medicines, by therapeutic class, sold on prescription, on a\n"
+"               pharmacist's exception or without prescription. Use the « Antibiotics » filter to follow\n"
+"               antibiotics sold without prescription."
 msgstr ""
 
 #. module: chantrea_pharmacie_registres
@@ -777,9 +880,21 @@ msgid "Sales"
 msgstr ""
 
 #. module: chantrea_pharmacie_registres
+#: model_terms:ir.actions.act_window,help:chantrea_pharmacie_registres.action_heures_affluence
+msgid ""
+"Sales by hour of the day and weekday, in the pharmacy's local time: plan staff and\n"
+"               pharmacist presence."
+msgstr ""
+
+#. module: chantrea_pharmacie_registres
 #: model:ir.actions.act_window,name:chantrea_pharmacie_registres.action_ventes_pharmacies
 #: model:ir.ui.menu,name:chantrea_pharmacie_registres.menu_ventes_pharmacies
 msgid "Sales by pharmacy"
+msgstr ""
+
+#. module: chantrea_pharmacie_registres
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_registres.selection__report_pos_order__chantrea_jour__6
+msgid "Saturday"
 msgstr ""
 
 #. module: chantrea_pharmacie_registres
@@ -835,6 +950,11 @@ msgid "Stock value by pharmacy"
 msgstr ""
 
 #. module: chantrea_pharmacie_registres
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_registres.selection__report_pos_order__chantrea_jour__7
+msgid "Sunday"
+msgstr ""
+
+#. module: chantrea_pharmacie_registres
 #. odoo-python
 #: code:addons/chantrea_pharmacie_registres/wizard/registre_stupefiant_impression.py:0
 msgid "The end of the period is before its start."
@@ -853,6 +973,17 @@ msgstr ""
 msgid ""
 "The responsible pharmacist receives an activity when a lot in stock reaches "
 "each threshold, then when it has expired."
+msgstr ""
+
+#. module: chantrea_pharmacie_registres
+#: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_report_pos_order__chantrea_classe_id
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.report_pos_order_view_search
+msgid "Therapeutic class"
+msgstr ""
+
+#. module: chantrea_pharmacie_registres
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_registres.selection__report_pos_order__chantrea_jour__4
+msgid "Thursday"
 msgstr ""
 
 #. module: chantrea_pharmacie_registres
@@ -895,6 +1026,11 @@ msgid "Transfer between pharmacies: line"
 msgstr ""
 
 #. module: chantrea_pharmacie_registres
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_registres.selection__report_pos_order__chantrea_jour__2
+msgid "Tuesday"
+msgstr ""
+
+#. module: chantrea_pharmacie_registres
 #: model:ir.model.fields,help:chantrea_pharmacie_registres.field_chantrea_ordonnance__activity_exception_decoration
 msgid "Type of the exception activity on record."
 msgstr ""
@@ -913,6 +1049,23 @@ msgstr ""
 #. module: chantrea_pharmacie_registres
 #: model:ir.model.fields,help:chantrea_pharmacie_registres.field_chantrea_ordonnance__website_message_ids
 msgid "Website communication history"
+msgstr ""
+
+#. module: chantrea_pharmacie_registres
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_registres.selection__report_pos_order__chantrea_jour__3
+msgid "Wednesday"
+msgstr ""
+
+#. module: chantrea_pharmacie_registres
+#: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_report_pos_order__chantrea_jour
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.report_pos_order_view_search
+msgid "Weekday"
+msgstr ""
+
+#. module: chantrea_pharmacie_registres
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_registres.selection__report_pos_order__chantrea_mode_delivrance__sans
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.report_pos_order_view_search
+msgid "Without prescription"
 msgstr ""
 
 #. module: chantrea_pharmacie_registres

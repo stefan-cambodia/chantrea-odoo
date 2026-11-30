@@ -34,7 +34,13 @@ pharmaciens et aux managers ; chacun ne voit que ses pharmacies.
 ## Rapports et tableau de bord (menu *Reporting*)
 
 - Ventes par pharmacie (analyse native des ventes de caisse : pharmacie, caisse, session, vendeur, mois ;
-  chiffre d'affaires, marge, quantités).
+  chiffre d'affaires, marge, quantités), complétée par la classe thérapeutique, le nom générique, la
+  classe de délivrance, les antibiotiques, le mode de délivrance (sur ordonnance, sur dérogation, sans
+  ordonnance), l'heure et le jour de la semaine à l'heure de la pharmacie (fuseau de la branche, Phnom
+  Penh à défaut).
+- **Medicines dispensed** : médicaments par classe thérapeutique et mode de délivrance ; avec le filtre
+  *Antibiotics*, la part des antibiotiques vendus sans ordonnance.
+- **Busy hours** : ventes par heure et par jour de la semaine, pour planifier le personnel.
 - Valeur du stock par pharmacie (managers du stock : Odoo leur réserve la valeur).
 - Ordonnances et dérogations par pharmacie et par mois ; périmés.
 - Tableau de bord : cartes des pharmacies (caisses, ventes du jour, sessions ouvertes, lots bientôt périmés,

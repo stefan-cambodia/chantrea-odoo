@@ -24,6 +24,10 @@
               groups="chantrea_pharmacie.groupe_pharmacien"/>
     <menuitem id="menu_ventes_pharmacies" name="Sales by pharmacy" parent="menu_rapports_racine" sequence="10"
               action="action_ventes_pharmacies"/>
+    <menuitem id="menu_ventes_medicaments" name="Medicines dispensed" parent="menu_rapports_racine" sequence="12"
+              action="action_ventes_medicaments"/>
+    <menuitem id="menu_heures_affluence" name="Busy hours" parent="menu_rapports_racine" sequence="14"
+              action="action_heures_affluence"/>
     <menuitem id="menu_valeur_stock" name="Stock value by pharmacy" parent="menu_rapports_racine" sequence="20"
               action="action_valeur_stock" groups="stock.group_stock_manager"/>
     <menuitem id="menu_rapport_delivrances" name="Prescriptions and exceptions" parent="menu_rapports_racine"

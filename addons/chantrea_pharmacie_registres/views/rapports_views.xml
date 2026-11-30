@@ -8,10 +8,28 @@
         <field name="arch" type="xml">
             <xpath expr="//field[@name='config_id']" position="before">
                 <field name="chantrea_pharmacie_id"/>
+                <field name="chantrea_dci"/>
+                <field name="chantrea_classe_id"/>
+            </xpath>
+            <xpath expr="//filter[@name='not_cancelled']" position="after">
+                <separator/>
+                <filter string="Medicines" name="medicaments" domain="[('chantrea_mode_delivrance', '!=', False)]"/>
+                <filter string="Antibiotics" name="antibiotiques" domain="[('chantrea_antibiotique', '=', True)]"/>
+                <filter string="Prescription only" name="sur_ordonnance"
+                        domain="[('chantrea_delivrance', 'in', ('ordonnance', 'stupefiant'))]"/>
+                <separator/>
+                <filter string="Without prescription" name="sans_ordonnance"
+                        domain="[('chantrea_mode_delivrance', '=', 'sans')]"/>
             </xpath>
             <xpath expr="//filter[@name='pos']" position="before">
                 <filter string="Pharmacy" name="groupby_pharmacie" context="{'group_by': 'chantrea_pharmacie_id'}"/>
                 <filter string="Session" name="groupby_session" context="{'group_by': 'session_id'}"/>
+                <filter string="Therapeutic class" name="groupby_classe" context="{'group_by': 'chantrea_classe_id'}"/>
+                <filter string="Generic name (INN)" name="groupby_dci" context="{'group_by': 'chantrea_dci'}"/>
+                <filter string="Dispensed" name="groupby_mode_delivrance"
+                        context="{'group_by': 'chantrea_mode_delivrance'}"/>
+                <filter string="Hour" name="groupby_heure" context="{'group_by': 'chantrea_heure'}"/>
+                <filter string="Weekday" name="groupby_jour" context="{'group_by': 'chantrea_jour'}"/>
             </xpath>
         </field>
     </record>
@@ -24,6 +42,44 @@
         <field name="domain">[('chantrea_pharmacie_id', '!=', False)]</field>
         <field name="context">{'search_default_not_cancelled': 1, 'search_default_groupby_pharmacie': 1,
                                'search_default_order_month': 1, 'pivot_measures': ['price_total', 'margin', 'product_qty']}</field>
+    </record>
+
+    <!-- Médicaments vendus : sur ordonnance, sur dérogation ou sans ordonnance, par classe thérapeutique
+         (part des antibiotiques vendus sans ordonnance, etc.). -->
+    <record id="action_ventes_medicaments" model="ir.actions.act_window">
+        <field name="name">Medicines dispensed</field>
+        <field name="res_model">report.pos.order</field>
+        <field name="view_mode">pivot,graph</field>
+        <field name="search_view_id" ref="point_of_sale.view_report_pos_order_search"/>
+        <field name="domain">[('chantrea_pharmacie_id', '!=', False), ('chantrea_mode_delivrance', '!=', False)]</field>
+        <field name="context">{'search_default_not_cancelled': 1, 'pivot_row_groupby': ['chantrea_classe_id'],
+                               'pivot_column_groupby': ['chantrea_mode_delivrance'],
+                               'pivot_measures': ['product_qty', 'price_total'],
+                               'graph_groupbys': ['chantrea_classe_id', 'chantrea_mode_delivrance'],
+                               'graph_measure': 'product_qty', 'graph_type': 'bar', 'graph_stacked': True}</field>
+        <field name="help" type="html">
+            <p>Quantities and sales of medicines, by therapeutic class, sold on prescription, on a
+               pharmacist's exception or without prescription. Use the « Antibiotics » filter to follow
+               antibiotics sold without prescription.</p>
+        </field>
+    </record>
+
+    <!-- Heures d'affluence : ventes par heure et par jour de la semaine, à l'heure de la pharmacie. -->
+    <record id="action_heures_affluence" model="ir.actions.act_window">
+        <field name="name">Busy hours</field>
+        <field name="res_model">report.pos.order</field>
+        <field name="view_mode">graph,pivot</field>
+        <field name="search_view_id" ref="point_of_sale.view_report_pos_order_search"/>
+        <field name="domain">[('chantrea_pharmacie_id', '!=', False)]</field>
+        <field name="context">{'search_default_not_cancelled': 1,
+                               'graph_groupbys': ['chantrea_heure', 'chantrea_pharmacie_id'],
+                               'graph_measure': 'price_total', 'graph_type': 'bar',
+                               'pivot_row_groupby': ['chantrea_heure'], 'pivot_column_groupby': ['chantrea_jour'],
+                               'pivot_measures': ['price_total']}</field>
+        <field name="help" type="html">
+            <p>Sales by hour of the day and weekday, in the pharmacy's local time: plan staff and
+               pharmacist presence.</p>
+        </field>
     </record>
 
     <!-- Valeur du stock par pharmacie (managers du stock : la valeur leur est réservée par Odoo). -->

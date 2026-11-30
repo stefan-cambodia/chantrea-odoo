@@ -22,6 +22,37 @@ class TestRapports(VenteCaisseCase):
         action = self.env.ref("chantrea_pharmacie_registres.action_ventes_pharmacies")
         self.assertIn("margin", action.context)
 
+    def test_analyse_des_medicaments_et_heures(self):
+        """Ordonnance, dérogation ou sans ordonnance ; antibiotiques ; heure et jour à l'heure de la pharmacie."""
+        self.amoxicilline.product_tmpl_id.chantrea_classe_id = self.env.ref("chantrea_pharmacie.classe_atc_j01")
+        self.pp.company_id.partner_id.tz = "Asia/Phnom_Penh"
+        amox = self.lots[(self.amoxicilline, "LOIN")]
+        ordonnance = self.delivrance()
+        derogation = self.delivrance(type="derogation", motif_derogation="Renouvellement")
+        commande = self.commande([
+            self.ligne(self.amoxicilline, amox, 2, ordonnance["uuid"]),
+            self.ligne(self.amoxicilline, amox, 3, derogation["uuid"]),
+            self.ligne(self.amoxicilline, amox, 5),
+            self.ligne(self.paracetamol, self.lots[(self.paracetamol, "LOIN")], 4),
+        ], delivrances=[ordonnance, derogation])
+        commande.date_order = "2026-11-30 02:30:00"  # lundi, 9 h 30 à Phnom Penh
+        self.env.flush_all()
+        Rapport = self.env["report.pos.order"]
+        domaine = [("order_id", "=", commande.id)]
+        modes = dict(Rapport._read_group(domaine + [("chantrea_antibiotique", "=", True)],
+                                         ["chantrea_mode_delivrance"], ["product_qty:sum"]))
+        self.assertEqual(modes, {"ordonnance": 2, "derogation": 3, "sans": 5})
+        classes = dict(Rapport._read_group(domaine, ["chantrea_classe_id"], ["product_qty:sum"]))
+        self.assertEqual(classes[self.amoxicilline.chantrea_classe_id], 10)
+        lignes = Rapport.search(domaine)
+        self.assertEqual(set(lignes.mapped("chantrea_heure")), {"09"})
+        self.assertEqual(set(lignes.mapped("chantrea_jour")), {"1"})
+        self.assertEqual(set(lignes.filtered(lambda l: l.product_id == self.paracetamol).mapped("chantrea_mode_delivrance")),
+                         {"sans"})
+        for xmlid in ("action_ventes_medicaments", "action_heures_affluence"):
+            action = self.env.ref(f"chantrea_pharmacie_registres.{xmlid}")
+            self.assertTrue(Rapport.search_count(safe_eval(action.domain) + domaine))
+
     def test_valeur_du_stock_par_pharmacie(self):
         self.amoxicilline.standard_price = 0.06
         action = self.env.ref("chantrea_pharmacie_registres.action_valeur_stock")
