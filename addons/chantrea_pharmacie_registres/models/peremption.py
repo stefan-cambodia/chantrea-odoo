@@ -138,7 +138,7 @@ class ChantreaPharmacie(models.Model):
     @api.model
     def _cron_peremptions(self):
         aujourd_hui = fields.Date.context_today(self)
-        Alerte = self.env["chantrea.alerte.peremption"]
+        Alerte = self.env["chantrea.alerte.peremption"].sudo()  # registre interne des rappels envoyés
         type_activite = self.env.ref("mail.mail_activity_data_todo")
         for pharmacie in self.search([]):
             societe = pharmacie.company_id

@@ -65,3 +65,10 @@ class TestPeremptions(CaissePharmacieCase):
             self.assertEqual(self.quants(self.lots[(produit, "PERIME")]).location_id, self.pp.quarantaine_location_id)
             self.assertNotEqual(self.quants(self.lots[(produit, "PROCHE")]).location_id,
                                 self.pp.quarantaine_location_id, "seulement les lots périmés")
+
+    def test_rappels_lances_par_un_manager(self):
+        """« Exécuter manuellement » par un manager (et non par la tâche planifiée)."""
+        manager = self.env["chantrea.pharmacie"].with_user(self.manager).with_context(
+            allowed_company_ids=self.manager.company_ids.ids)
+        manager._cron_peremptions()
+        self.assertTrue(self.activites(self.lots[(self.paracetamol, "PROCHE")]))
