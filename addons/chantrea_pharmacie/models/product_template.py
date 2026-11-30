@@ -53,6 +53,14 @@ class ProductTemplate(models.Model):
              "prescription or exception approved by a pharmacist. Narcotic / psychotropic: prescription "
              "always, no exception, recorded in the register.")
 
+    @api.model
+    def get_import_templates(self):
+        """Modèle d'import du catalogue de médicaments, proposé par le bouton « Import » d'Odoo."""
+        return super().get_import_templates() + [{
+            "label": self.env._("Import template for medicines"),
+            "template": "/chantrea_pharmacie/static/import/medicaments.csv",
+        }]
+
     @api.depends("chantrea_conservation")
     def _compute_chantrea_chaine_froid(self):
         for produit in self:

@@ -1,0 +1,4 @@
+name,default_code,barcode,chantrea_medicament,chantrea_dci,chantrea_dosage,chantrea_forme_id,chantrea_voie_id,chantrea_classe_id,chantrea_delivrance,list_price,standard_price,chantrea_visa_numero,chantrea_visa_expiration,available_in_pos
+Paracetamol 500 mg,PARA500,8850000000017,1,Paracetamol,500 mg,Tablet,Oral,N02,Over the counter,0.05,0.02,KH-0001-2024,2028-06-30,1
+Amoxicillin 500 mg,AMOX500,8850000000024,1,Amoxicillin,500 mg,Capsule,Oral,J01,Prescription only,0.10,0.04,KH-0002-2024,2027-12-31,1
+Oral rehydration salts,ORS,8850000000031,1,Oral rehydration salts,20.5 g,Sachet,Oral,A07,Over the counter,0.30,0.12,KH-0003-2024,2028-01-31,1
