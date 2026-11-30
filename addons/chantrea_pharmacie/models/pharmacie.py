@@ -7,6 +7,7 @@ from odoo import api, fields, models
 from odoo.exceptions import AccessError, ValidationError
 
 from .licence import ETATS_LICENCE
+from .outils import nommer_dans_les_langues
 
 _logger = logging.getLogger(__name__)
 
@@ -253,7 +254,11 @@ class ChantreaPharmacie(models.Model):
         if self.pricelist_id:
             valeurs.update(use_pricelist=True, pricelist_id=self.pricelist_id.id,
                            available_pricelist_ids=[(6, 0, self.pricelist_id.ids)])
+        avant = self.env["pos.payment.method"].sudo().search([("company_id", "=", self.company_id.id)])
         caisse = Caisse.create(valeurs)
+        # Espèces créées par Odoo pour la première caisse de la branche : nommées dans chaque langue.
+        nommer_dans_les_langues(caisse.sudo().payment_method_ids.filtered("is_cash_count") - avant, "name",
+                                lambda env: env._("Cash"))
         caisse._chantrea_assurer_especes()
         return {
             "type": "ir.actions.act_window",

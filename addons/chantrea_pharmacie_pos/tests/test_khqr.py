@@ -15,6 +15,8 @@ class TestKhqrPharmacie(CaissePharmacieCase):
         self.assertEqual(len(methodes), 2)
         self.assertEqual(sorted(methodes.mapped("chantrea_khqr_riels")), [False, True])
         self.assertTrue(methodes <= self.caisse.payment_method_ids, "ajoutés aux caisses de la pharmacie")
+        self.assertEqual(sorted(methodes.with_context(lang="en_US").mapped("name")), ["KHQR in dollars", "KHQR in riels"],
+                         "nommés dans chaque langue, pas seulement celle de la personne qui configure")
         compte = methodes.journal_id.bank_account_id
         self.assertEqual(compte.partner_id, self.pp.company_id.partner_id)
         self.assertEqual(compte.proxy_value, "pharmacie_pp@aclb")

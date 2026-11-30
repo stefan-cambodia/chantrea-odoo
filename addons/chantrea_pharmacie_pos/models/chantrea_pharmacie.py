@@ -3,6 +3,8 @@ import re
 from odoo import fields, models
 from odoo.exceptions import UserError
 
+from odoo.addons.chantrea_pharmacie.models.outils import nommer_dans_les_langues
+
 MODES_TAUX = [("officiel", "Official rate of the day"), ("fixe", "Fixed till rate")]
 
 
@@ -60,11 +62,14 @@ class ChantreaPharmacie(models.Model):
                                       "company_id": branche.id, "bank_account_id": compte.id})
         Methode = self.env["pos.payment.method"].sudo().with_company(branche)
         methodes = Methode
-        for nom, riels in ((self.env._("KHQR in dollars"), False), (self.env._("KHQR in riels"), True)):
+        for libelle, riels in ((lambda env: env._("KHQR in dollars"), False), (lambda env: env._("KHQR in riels"), True)):
             methode = Methode.search([("journal_id", "=", journal.id), ("chantrea_khqr_riels", "=", riels)], limit=1)
-            methodes |= methode or Methode.create({
-                "name": nom, "journal_id": journal.id, "company_id": branche.id, "payment_method_type": "qr_code",
-                "qr_code_method": "emv_qr", "chantrea_khqr_riels": riels})
+            if not methode:
+                methode = Methode.create({
+                    "name": libelle(self.env), "journal_id": journal.id, "company_id": branche.id,
+                    "payment_method_type": "qr_code", "qr_code_method": "emv_qr", "chantrea_khqr_riels": riels})
+                nommer_dans_les_langues(methode, "name", libelle)
+            methodes |= methode
         ouvertes = self.env["pos.config"]
         for caisse in self.sudo().config_ids:
             if caisse.current_session_id:

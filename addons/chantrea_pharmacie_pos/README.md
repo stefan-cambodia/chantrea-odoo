@@ -77,4 +77,5 @@ dollars + riels.
 - Hors ligne, le stock des lots est celui de l'ouverture de la session, moins les commandes en cours :
   les ventes déjà payées de la session n'en sont pas déduites avant leur synchronisation.
 - Une délivrance « même ordonnance » n'est pas revalidée par PIN.
-- Les noms des moyens de paiement et des caisses sont ceux de la langue de la personne qui les a créés.
+- Les noms des caisses ne sont pas traduisibles dans Odoo (« PNH – Till 2 » reste dans la langue de la
+  personne qui l'a créée) ; ceux des moyens de paiement créés par la pharmacie le sont (espèces, KHQR).

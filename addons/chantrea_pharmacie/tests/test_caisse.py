@@ -30,6 +30,11 @@ class TestCaissePharmacie(PharmacieCase):
         especes = [caisse.payment_method_ids.filtered("is_cash_count") for caisse in caisses]
         self.assertTrue(all(especes), "chaque caisse a ses espèces")
         self.assertNotEqual(especes[0].journal_id, especes[1].journal_id, "un tiroir (journal) par caisse")
+        # Noms dans chaque langue installée, quelle que soit celle de la personne qui crée la caisse.
+        self.assertEqual(especes[1].with_context(lang="en_US").name, f"Cash {caisses[1].name}")
+        if "fr_FR" in dict(self.env["res.lang"].get_installed()):
+            self.assertEqual(especes[0].with_context(lang="fr_FR").name, "Espèces")
+            self.assertEqual(especes[1].with_context(lang="fr_FR").name, f"Espèces {caisses[1].name}")
         self.assertEqual(self.pp.config_ids, caisses)
         self.assertEqual(self.pp.nb_caisses, 2)
         self.assertNotEqual(caisses[0].name, caisses[1].name)

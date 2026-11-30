@@ -1,6 +1,8 @@
 from odoo import api, fields, models
 from odoo.exceptions import ValidationError
 
+from .outils import nommer_dans_les_langues
+
 
 class PosConfig(models.Model):
     _inherit = "pos.config"
@@ -21,6 +23,7 @@ class PosConfig(models.Model):
             code = next(f"CSH{n}" for n in range(1, 100) if f"CSH{n}" not in codes)
             especes = Caisse._create_cash_payment_method({"name": self.env._("Cash %s", config.name), "code": code})
             config.payment_method_ids |= especes
+            nommer_dans_les_langues(especes, "name", lambda env, nom=config.name: env._("Cash %s", nom))
 
     @api.depends("company_id")
     def _compute_chantrea_pharmacie_id(self):

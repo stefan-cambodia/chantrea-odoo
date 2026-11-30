@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 14:33+0000\n"
-"PO-Revision-Date: 2026-11-30 14:33+0000\n"
+"POT-Creation-Date: 2026-11-30 16:44+0000\n"
+"PO-Revision-Date: 2026-11-30 16:44+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -249,6 +249,12 @@ msgstr ""
 #. module: chantrea_pharmacie
 #: model:chantrea.pharmacie.classe,name:chantrea_pharmacie.classe_atc_c
 msgid "Cardiovascular system"
+msgstr ""
+
+#. module: chantrea_pharmacie
+#. odoo-python
+#: code:addons/chantrea_pharmacie/models/pharmacie.py:0
+msgid "Cash"
 msgstr ""
 
 #. module: chantrea_pharmacie
