@@ -73,6 +73,8 @@ CHANTREA_ENV=.env.pharmacie scripts/donnees_demo_pharmacie.sh   # 2 pharmacies, 
 #   puis 6 semaines de ventes, sessions, achats (~20 min) ; « --ventes » : l'historique seul ; DEMO_JOURS=60 : plus long
 ```
 
+Mettre un client pharmacie en service (serveur, réglages, catalogue, stock d'ouverture, caisses) :
+[docs/pharmacy/DEMARRAGE.md](docs/pharmacy/DEMARRAGE.md).
 Pharmacies, licences, médicaments, caisses et droits : [addons/chantrea_pharmacie/README.md](addons/chantrea_pharmacie/README.md) ;
 caisse de pharmacie (lots FEFO, ordonnances validées par PIN, ticket) : [addons/chantrea_pharmacie_pos/README.md](addons/chantrea_pharmacie_pos/README.md) ;
 registres et pilotage (ordonnances, stupéfiants, péremptions, transferts, rapports) : [addons/chantrea_pharmacie_registres/README.md](addons/chantrea_pharmacie_registres/README.md).

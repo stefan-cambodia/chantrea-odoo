@@ -1,0 +1,89 @@
+# Mettre une pharmacie cliente en service
+
+Guide de démarrage d'un client pharmacie (lot 6). Un client = **sa propre base Odoo**, et une
+pharmacie = une branche de cette base (D1, D2). Les noms de menus sont ceux de l'interface en
+anglais ; ils sont traduits en français et en khmer.
+
+## 1. Le serveur du client
+
+Suivre [`docs/DEPLOIEMENT.md`](../DEPLOIEMENT.md) (serveur, domaine, courriels, sauvegardes) avec,
+dans le `.env` du client :
+
+| Variable | Valeur |
+|---|---|
+| `PROFIL` | `pharmacie` : modules de `scripts/modules_pharmacie.txt`, sans les modules de Chantrea Systems. |
+| `SOCIETE_NOM` | Nom de la société mère du client, par exemple `Sokha Pharmacies Co., Ltd.` |
+| `ODOO_DB_NAME` | Nom de la base, par exemple `pharmacie`. |
+
+Puis `scripts/init_serveur.sh`. **Un serveur par client** : chaque installation a son propre Caddy
+sur les ports 80 et 443 ; plusieurs clients sur un même serveur demanderaient un proxy commun, non
+prévu ici.
+
+## 2. Réglages généraux (administrateur)
+
+- *Pharmacies › Configuration › Settings* : contrôle du visa (aucun / avertissement / blocage),
+  rappel des licences, ordonnance des médicaments « sur ordonnance » (facultative par défaut, D33),
+  stupéfiants toujours sur ordonnance, PIN du pharmacien connecté, police khmère du ticket, seuils
+  des rappels de péremption, quarantaine automatique.
+- Taux USD/KHR du jour présent (*Invoicing › Configuration*), récupéré chaque jour sur le site de la
+  GDT.
+
+## 3. Pharmacies, licences, personnel
+
+1. *Pharmacies › Pharmacies › New* : nom (anglais et khmer), code de 5 caractères au plus (préfixe des
+   caisses et des tickets), adresse et province. La branche, l'entrepôt (FEFO) et l'emplacement de
+   quarantaine sont créés d'office.
+2. *Licences* : la licence du Ministère de la Santé en vigueur (rappel avant échéance).
+3. Employés de la branche (bouton *Staff*) : cocher **Pharmacist** et donner un **code PIN** à
+   chaque pharmacien (il valide ordonnances et dérogations à la caisse) ; choisir le **pharmacien
+   responsable** sur la fiche de la pharmacie.
+4. Utilisateurs (*Settings › Users*) : rôle *Pharmacy* — *Assistant / Cashier*, *Pharmacist* ou
+   *Pharmacies Manager* — et, dans les sociétés autorisées, la ou les branches de leurs pharmacies.
+
+## 4. Catalogue
+
+*Pharmacies › Medicines › Import* (bouton d'import d'Odoo) : modèle « Import template for
+medicines » (`addons/chantrea_pharmacie/static/import/medicaments.csv`) — nom, référence interne,
+code-barres, nom générique, dosage, forme, voie, classe ATC par son code (J01, N02…), délivrance
+(*Over the counter*, *Prescription only*…), prix, coût, n° et échéance du visa. Les antibiotiques
+(J01) passent d'office sur ordonnance. Ensuite, sur chaque fiche au besoin : conditionnements
+(*Packagings* : blister de 10, boîte de 100) pour le bouton *Box / blister* de la caisse.
+
+## 5. Stock d'ouverture
+
+Sur la fiche de chaque pharmacie, **Import opening stock** (managers) : un fichier CSV d'une ligne
+par lot (modèle `addons/chantrea_pharmacie/static/import/stock_ouverture.csv`) — produit (référence
+interne, code-barres ou nom), lot, péremption (`2027-06-30`, `30/06/2027` ou `06/2027` pour la fin du
+mois), quantité **dans l'unité du produit** (comprimé, flacon…), coût unitaire facultatif.
+
+*Read the file* montre chaque ligne : erreurs en rouge (à corriger dans le fichier, puis relire),
+lots périmés en orange (ils iront en quarantaine). *Validate the opening stock* fait entrer le stock
+par un ajustement d'inventaire : registre des stupéfiants et valeur du stock partent du bon solde
+(D42). Ne jamais saisir le stock d'ouverture en modifiant directement les quantités.
+
+## 6. Caisses
+
+1. **New till** sur la fiche de la pharmacie : caisse de la branche, avec son tiroir d'espèces et la
+   connexion par employés (PIN).
+2. KHQR : identifiant Bakong de la pharmacie sur sa fiche (section *KHQR (Bakong)*), puis
+   **Set up KHQR** (moyens « KHQR in dollars » et « KHQR in riels » sur ses caisses). Voir aussi
+   `docs/DEPLOIEMENT.md`, « Caisse et paiement KHQR », pour le jeton Bakong.
+3. Riels à la caisse : taux officiel du jour ou taux fixe de la pharmacie, arrondi (100 ៛).
+4. Imprimante de tickets : à essayer avec un ticket khmer (police embarquée).
+
+## 7. Avant d'ouvrir
+
+- La fiche de chaque pharmacie n'affiche plus **To do before opening** (pharmacien responsable,
+  licence, pharmacien coché, caisse et connexion par employés, stock d'ouverture).
+- Vente d'essai à la caisse : un médicament en vente libre, un antibiotique avec ordonnance (PIN du
+  pharmacien), paiement en dollars et riels, ticket bilingue ; clôture de la session.
+- Le stock a baissé du bon lot (*Stock* sur la fiche) ; l'ordonnance est dans *Prescriptions*.
+- La liste de contrôle de `docs/DEPLOIEMENT.md` (§ 11) est cochée : sauvegardes, restauration
+  d'essai, alertes.
+
+## 8. Au quotidien
+
+- Ouvrir et clôturer les sessions de caisse (comptage des dollars et des riels).
+- Rappels de péremption chaque matin (90 et 30 jours, puis périmé) : mettre en quarantaine.
+- Registre des stupéfiants : PDF mensuel signé (*Stock and registers › Print the narcotics register*).
+- Analyses : *Reporting* (cocher les pharmacies dans le sélecteur de sociétés, en haut à droite).
