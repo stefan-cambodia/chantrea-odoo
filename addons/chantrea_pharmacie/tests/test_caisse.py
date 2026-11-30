@@ -35,6 +35,9 @@ class TestCaissePharmacie(PharmacieCase):
         if "fr_FR" in dict(self.env["res.lang"].get_installed()):
             self.assertEqual(especes[0].with_context(lang="fr_FR").name, "Espèces")
             self.assertEqual(especes[1].with_context(lang="fr_FR").name, f"Espèces {caisses[1].name}")
+        noms = caisses.payment_method_ids.with_context(lang="en_US").mapped("name")
+        self.assertNotIn("Espèces", noms)
+        self.assertNotIn("Carte", noms)
         self.assertEqual(self.pp.config_ids, caisses)
         self.assertEqual(self.pp.nb_caisses, 2)
         self.assertNotEqual(caisses[0].name, caisses[1].name)

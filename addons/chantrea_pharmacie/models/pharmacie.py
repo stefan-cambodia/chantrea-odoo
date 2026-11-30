@@ -256,9 +256,13 @@ class ChantreaPharmacie(models.Model):
                            available_pricelist_ids=[(6, 0, self.pricelist_id.ids)])
         avant = self.env["pos.payment.method"].sudo().search([("company_id", "=", self.company_id.id)])
         caisse = Caisse.create(valeurs)
-        # Espèces créées par Odoo pour la première caisse de la branche : nommées dans chaque langue.
-        nommer_dans_les_langues(caisse.sudo().payment_method_ids.filtered("is_cash_count") - avant, "name",
-                                lambda env: env._("Cash"))
+        # Moyens créés par Odoo avec la première caisse de la branche : nommés dans chaque langue.
+        nouveaux = caisse.sudo().payment_method_ids - avant
+        nommer_dans_les_langues(nouveaux.filtered("is_cash_count"), "name", lambda env: env._("Cash"))
+        nommer_dans_les_langues(nouveaux.filtered(lambda m: m.type == "pay_later"), "name",
+                                lambda env: env._("Customer Account"))
+        nommer_dans_les_langues(nouveaux.filtered(lambda m: m.type == "bank" and m.payment_method_type == "none"),
+                                "name", lambda env: env._("Card"))
         caisse._chantrea_assurer_especes()
         return {
             "type": "ir.actions.act_window",

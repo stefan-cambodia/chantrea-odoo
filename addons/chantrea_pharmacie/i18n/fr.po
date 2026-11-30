@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 16:44+0000\n"
+"POT-Creation-Date: 2026-11-30 16:57+0000\n"
 "PO-Revision-Date: 2026-11-30 06:07+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -241,6 +241,12 @@ msgid "Capsule"
 msgstr "Gélule"
 
 #. module: chantrea_pharmacie
+#. odoo-python
+#: code:addons/chantrea_pharmacie/models/pharmacie.py:0
+msgid "Card"
+msgstr "Carte"
+
+#. module: chantrea_pharmacie
 #: model:chantrea.pharmacie.classe,name:chantrea_pharmacie.classe_atc_c
 msgid "Cardiovascular system"
 msgstr "Système cardiovasculaire"
@@ -349,6 +355,12 @@ msgstr "Créé le"
 #: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__currency_id
 msgid "Currency"
 msgstr "Devise"
+
+#. module: chantrea_pharmacie
+#. odoo-python
+#: code:addons/chantrea_pharmacie/models/pharmacie.py:0
+msgid "Customer Account"
+msgstr "Compte client"
 
 #. module: chantrea_pharmacie
 #: model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_pharmacie__pricelist_id
