@@ -51,10 +51,10 @@ test("ordonnance complète, dérogation motivée, jamais de dérogation pour un 
     const ordonnance = { type: "ordonnance", patient_nom: "Sok", prescripteur_nom: "Dr Chan",
                          date_ordonnance: "2026-11-29", numero_ordonnance: "RX-1" };
     assert.deepEqual(erreursDelivrance(ordonnance, "ordonnance"), []);
-    assert.equal(erreursDelivrance({ ...ordonnance, numero_ordonnance: " " }, "ordonnance").length, 1);
+    assert.deepEqual(erreursDelivrance({ ...ordonnance, numero_ordonnance: " " }, "ordonnance"), ["numero"]);
     const derogation = { type: "derogation", patient_nom: "Sok", motif_derogation: "Renewal, regular patient" };
     assert.deepEqual(erreursDelivrance(derogation, "ordonnance"), []);
-    assert.equal(erreursDelivrance({ ...derogation, motif_derogation: "" }, "ordonnance").length, 1);
-    assert.equal(erreursDelivrance(derogation, "stupefiant").length, 1);
-    assert.equal(erreursDelivrance({ ...ordonnance, patient_nom: "" }, "stupefiant").length, 1);
+    assert.deepEqual(erreursDelivrance({ ...derogation, motif_derogation: "" }, "ordonnance"), ["motif"]);
+    assert.deepEqual(erreursDelivrance(derogation, "stupefiant"), ["stupefiant"]);
+    assert.deepEqual(erreursDelivrance({ ...ordonnance, patient_nom: "" }, "stupefiant"), ["patient"]);
 });

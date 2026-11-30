@@ -1,0 +1,57 @@
+# chantrea_pharmacie_pos — caisse de pharmacie
+
+Caisse des pharmacies (`chantrea_pharmacie`), construite sur la caisse en dollars et en riels de
+`chantrea_caisse` et la connexion des employés de `pos_hr`. Tout fonctionne **hors ligne** : lots et
+pharmaciens sont chargés à l'ouverture, les délivrances sont enregistrées avec la vente à la
+synchronisation. Règles réglementaires : hypothèses réglables (`docs/pharmacy/DECISIONS.md`).
+
+## À la caisse
+
+- **Lots (FEFO)** : à l'ajout d'un médicament, le lot qui périme le premier est choisi d'office, sans
+  question ; les lots périmés ou épuisés (y compris par les commandes en cours) sont écartés. Un lot
+  changé à la main, saisi ou lu dans un code-barres GS1 DataMatrix est refusé s'il est périmé ou absent
+  du stock de la pharmacie ; une boîte dont la date de péremption (AI 17) est passée est refusée au scan.
+- **Visa du Ministère** absent ou expiré : rien, avertissement ou refus, selon le réglage.
+- **Conseil pharmacien** : rappel à l'ajout du médicament.
+- **Sur ordonnance** : fenêtre « ordonnance ou dérogation » — patient (nom, âge, téléphone facultatif),
+  prescripteur, établissement, n° et date de l'ordonnance, photo facultative ; ou dérogation avec motif
+  obligatoire. Validation par un **pharmacien** (employé coché « Pharmacist ») avec son **PIN**, vérifié
+  sur place (empreinte chargée par `pos_hr`, donc hors ligne). Le pharmacien connecté à la caisse n'a pas
+  à retaper son PIN (réglable). « Même ordonnance » pour les médicaments suivants de la vente.
+- **Stupéfiants / psychotropes** : ordonnance obligatoire, aucune dérogation possible.
+- **Paiement** impossible tant qu'un médicament sur ordonnance n'a pas sa délivrance validée.
+- **Riels** : taux officiel ou fixe et arrondi réglés sur la fiche pharmacie (« Riels at the till »),
+  repris par toutes ses caisses, modifiables une à une. Espèces $ + ៛, KHQR : `chantrea_caisse`.
+- **Ticket** khmer + langue du client : nom khmer et anglais de la pharmacie, n° de licence, n° de TVA de
+  la branche s'il est renseigné, totaux en USD et en KHR, ordonnances et dérogations (n°, date,
+  prescripteur, pharmacien). Posologie : note client de la ligne (native). Police khmère embarquée
+  (Noto Sans Khmer ou Noto Serif Khmer, licence OFL dans `static/src/fonts/OFL.txt`), chargée dès
+  l'ouverture de la caisse pour imprimer aussi hors ligne.
+
+## Au serveur (réception d'une vente)
+
+La vente n'est **jamais refusée** (elle est payée). Les écarts sont notés sur la commande (« Pharmacy
+check », filtre « To check »), dans son historique, et une activité est créée pour le pharmacien
+responsable sur la fiche de la pharmacie : médicament sur ordonnance sans délivrance, stupéfiant sur
+dérogation, validation par un non-pharmacien, ordonnance incomplète, dérogation sans motif, lot périmé
+ou inconnu, visa invalide en mode « blocage ».
+
+## Configuration
+
+- *Pharmacies › Configuration › Settings* (administrateur) : police khmère du ticket, PIN même pour le
+  pharmacien connecté, contrôle du visa.
+- Fiche pharmacie : « Riels at the till ». Les caisses créées par « New till » se connectent avec les
+  employés ; donner un **PIN** aux pharmaciens et aux caissiers (fiche employé, onglet Paramètres RH).
+
+## Tests
+
+`scripts/tests.sh --profil pharmacie` : chargement des données, ventes reçues (délivrances, écarts,
+brouillon renvoyé), règles JavaScript (Node), et trois **tours** dans Chrome (image de test) : vente
+libre, vente sur ordonnance validée par PIN, paiement mixte dollars + riels.
+
+## Limites connues
+
+- Une ligne prend un seul lot : si la quantité dépasse ce qui reste du lot, la caisse ne bascule pas sur
+  le lot suivant (le stock du lot devient négatif ; à corriger par un inventaire).
+- Une délivrance « même ordonnance » n'est pas revalidée par PIN.
+- Les noms des moyens de paiement et des caisses sont ceux de la langue de la personne qui les a créés.

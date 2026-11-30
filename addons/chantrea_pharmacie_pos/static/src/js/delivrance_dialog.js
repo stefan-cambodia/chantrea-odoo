@@ -7,6 +7,16 @@ import { _t } from "@web/core/l10n/translation";
 import { Dialog } from "@web/core/dialog/dialog";
 import { erreursDelivrance } from "@chantrea_pharmacie_pos/js/regles";
 
+// Textes des erreurs de saisie (codes de regles.js), écrits ici pour les traductions.
+const MESSAGES = {
+    stupefiant: () => _t("No exception is allowed for a narcotic or psychotropic: a prescription is required."),
+    motif: () => _t("Give the reason for the exception."),
+    numero: () => _t("Enter the prescription number."),
+    prescripteur: () => _t("Enter the prescriber."),
+    date: () => _t("Enter the prescription date."),
+    patient: () => _t("Enter the patient's name."),
+};
+
 // Photo de l'ordonnance réduite avant l'envoi (taille du stockage hors ligne et de la synchronisation).
 const PHOTO_COTE_MAX = 1600;
 
@@ -92,7 +102,7 @@ export class DelivranceDialog extends Component {
             this.props.close();
             return;
         }
-        const erreurs = erreursDelivrance(this.state, this.props.delivrance).map((texte) => _t(texte));
+        const erreurs = erreursDelivrance(this.state, this.props.delivrance).map((code) => MESSAGES[code]());
         const pharmacien = this.pharmacien;
         if (!pharmacien) {
             erreurs.push(_t("Choose the pharmacist who approves."));

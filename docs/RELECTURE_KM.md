@@ -13,13 +13,13 @@ Les noms de pays ne sont pas listés : ils viennent du référentiel Unicode CLD
 Ordre conseillé : parties 1 et 2 d'abord (ce que chaque client voit sur ses documents
 et sur l'accueil), puis la partie 3.
 
-**0 / 1005 textes relus.**
+**0 / 1110 textes relus.**
 
 ## 1. Documents imprimés et pages Chantrea
 
 Libellés des devis, factures, rapports d'intervention, tickets de caisse et pages du parc matériel ; mois et format des dates écrites en khmer. À corriger dans le gabarit XML du module indiqué (les mois : `chantrea_kh/outils_km.py` ; « Free » du ticket de caisse : `chantrea_caisse/static/src/js/caisse.js`).
 
-0 / 98 textes relus.
+0 / 103 textes relus.
 
 | Statut | Khmer | Anglais | Module(s) |
 |---|---|---|---|
@@ -104,6 +104,11 @@ Libellés des devis, factures, rapports d'intervention, tickets de caisse et pag
 | ⏳ à relire | ការងារដែលបានធ្វើ | Work done | chantrea_parc, home |
 | ⏳ à relire | ហត្ថលេខាអតិថិជន | Customer's signature | chantrea_parc |
 | ⏳ à relire | មិនទាន់ចុះហត្ថលេខា | Not signed yet | chantrea_parc |
+| ⏳ à relire | លេខអាជ្ញាប័ណ្ណ | Licence No. | chantrea_pharmacie_pos, home |
+| ⏳ à relire | ការលើកលែង | Dispensed without prescription | chantrea_pharmacie_pos |
+| ⏳ à relire | វេជ្ជបញ្ជា | Prescription | chantrea_pharmacie_pos, home |
+| ⏳ à relire | វេជ្ជបណ្ឌិត | Prescriber | chantrea_pharmacie_pos |
+| ⏳ à relire | ឱសថការី | Pharmacist | chantrea_pharmacie_pos, home |
 | ⏳ à relire | កញ្ចប់ថែទាំព័ត៌មានវិទ្យាប្រចាំខែ (#START# – #END#) | Monthly IT maintenance plan | chantrea_portail |
 | ⏳ à relire | អាសយដ្ឋាននេះទទួលតែអ៊ីមែលពីអ្នកទំនាក់ទំនងដែលបានចុះឈ្មោះជាមួយ Chantrea Systems ប៉ុណ្ណោះ ដូច្នេះសាររបស់លោកអ្នកមិនត្រូវបានបញ្ជូនទៅដល់យើងទេ។ ប្រសិនបើលោកអ្នកជាអតិថិជន សូមសរសេរពីអាសយដ្ឋានអ៊ីមែលដែលលោកអ្នកបានផ្តល់ឱ្យយើង ឬផ្ញើសំណើរបស់លោកអ្នកពីតំបន់អតិថិជនរបស់លោកអ្នក។ | This address only accepts emails from contacts registered with Chantrea Systems, so your message was not delivered. If you are a customer, please write from the email address you gave us, or send your request from your customer area. | chantrea_portail |
 | ⏳ à relire | ឥតគិតថ្លៃ | Free | chantrea_caisse |
@@ -126,7 +131,7 @@ Libellés des devis, factures, rapports d'intervention, tickets de caisse et pag
 
 Catégories de tickets, courriels, accueil de l'espace client… À corriger dans `addons/<module>/i18n/km.po`.
 
-0 / 343 textes relus.
+0 / 444 textes relus.
 
 | Statut | Khmer | Anglais | Module(s) |
 |---|---|---|---|
@@ -196,7 +201,7 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | ថ្នាំប្រឆាំងមហារីក និងកែប្រែប្រព័ន្ធភាពស៊ាំ | Antineoplastic and immunomodulating agents | home |
 | ⏳ à relire | ថ្នាំប្រឆាំងប៉ារ៉ាស៊ីត ថ្នាំសម្លាប់សត្វល្អិត និងថ្នាំការពារសត្វល្អិត | Antiparasitic products, insecticides and repellents | home |
 | ⏳ à relire | ថ្នាំប្រឆាំងប្រូតូហ្សូអ៊ែរ | Antiprotozoals | home |
-| ⏳ à relire | ឯកសារ | Archived | home |
+| ⏳ à relire | បានទុកក្នុងបណ្ណសារ | Archived | home |
 | ⏳ à relire | ជំនួយការ / អ្នកគិតលុយ | Assistant / Cashier | home |
 | ⏳ à relire | ចំនួនឯកសារភ្ជាប់ | Attachment Count | home |
 | ⏳ à relire | ក្រោម 25 °C | Below 25 °C | home |
@@ -267,10 +272,9 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | ចាក់តាមសរសៃឈាមវ៉ែន | Intravenous | home |
 | ⏳ à relire | ជាអ្នកតាមដាន | Is Follower | home |
 | ⏳ à relire | ចេញនៅ | Issued on | home |
-| ⏳ à relire | ផ្លាស់ប្តូរចុងក្រោយ | Last Updated by | home |
-| ⏳ à relire | ផ្លាស់ប្តូរចុងក្រោយ | Last Updated on | home |
+| ⏳ à relire | កែប្រែចុងក្រោយដោយ | Last Updated by | home |
+| ⏳ à relire | កែប្រែចុងក្រោយនៅ | Last Updated on | home |
 | ⏳ à relire | អាជ្ញាប័ណ្ណ | Licence | home |
-| ⏳ à relire | លេខអាជ្ញាប័ណ្ណ | Licence No. | home |
 | ⏳ à relire | អាជ្ញាប័ណ្ណលេខ %(number)s ផុតកំណត់នៅ %(date)s។ | Licence No. %(number)s expires on %(date)s. | home |
 | ⏳ à relire | ចំនួនអាជ្ញាប័ណ្ណ | Licence count | home |
 | ⏳ à relire | អាជ្ញាប័ណ្ណផុតកំណត់នៅ | Licence expires on | home |
@@ -337,7 +341,6 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | ឱសថស្ថាន | Pharmacies | home |
 | ⏳ à relire | អ្នកគ្រប់គ្រងឱសថស្ថាន | Pharmacies Manager | home |
 | ⏳ à relire | ឱសថស្ថាន៖ ការរំលឹកបន្តអាជ្ញាប័ណ្ណ | Pharmacies: licence renewal reminders | home |
-| ⏳ à relire | ឱសថការី | Pharmacist | home |
 | ⏳ à relire | តាមដំបូន្មានឱសថការី | Pharmacist advice | home |
 | ⏳ à relire | លេខចុះឈ្មោះឱសថការី | Pharmacist registration No. | home |
 | ⏳ à relire | ឱសថស្ថាន | Pharmacy | home |
@@ -392,6 +395,7 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | ស្ថានភាពផ្អែកលើសកម្មភាព ហួសកំណត់៖ ថ្ងៃកំណត់បានកន្លងផុតហើយ ថ្ងៃនេះ៖ សកម្មភាពនៅថ្ងៃនេះ គ្រោងទុក៖ សកម្មភាពនាពេលអនាគត។ | Status based on activities Overdue: Due date is already passed Today: Activity date is today Planned: Future activities. | home |
 | ⏳ à relire | ស្តុកត្រូវបានរក្សាជាឯកតាតូចបំផុតដែលផ្តល់ (គ្រាប់ កន្សោម អំពូល…)។ បន្ទះ និងប្រអប់ ជាកញ្ចប់នៃឯកតានោះ (ផ្ទាំងព័ត៌មានទូទៅ)៖ ការស្កេនប្រអប់នៅបញ្ជរគិតប្រាក់នឹងបន្ថែម ចំនួនឯកតាដែលត្រូវគ្នា។ | Stock is kept in the smallest unit dispensed (tablet, capsule, ampoule…). Blisters and boxes are packagings of that unit (General Information tab): scanning a box at the till adds the corresponding number of units. | home |
 | ⏳ à relire | ស្តុករបស់ %s | Stock of %s | home |
+| ⏳ à relire | ការរក្សាទុក | Storage | home |
 | ⏳ à relire | ផ្លូវ | Street | home |
 | ⏳ à relire | ផ្លូវ ២… | Street 2… | home |
 | ⏳ à relire | ផ្លូវ ២ | Street2 | home |
@@ -444,6 +448,108 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | បញ្ជរគិតប្រាក់, | till(s), | home |
 | ⏳ à relire | ថ្ងៃនេះ | today | home |
 | ⏳ à relire | ឱសថស្ថាន… | ឱសថស្ថាន… | home |
+| ⏳ à relire | %(product)s៖ ឡូត៍ %(lot)s បានផុតកំណត់នៅពេលលក់។ | %(product)s: lot %(lot)s was expired when sold. | home |
+| ⏳ à relire | %(product)s៖ មិនស្គាល់ឡូត៍ %(lot)s។ | %(product)s: unknown lot %(lot)s. | home |
+| ⏳ à relire | %s គ្មានការចុះបញ្ជីត្រឹមត្រូវនៅក្រសួងសុខាភិបាល (វីសា)។ | %s has no valid Ministry of Health registration (visa). | home |
+| ⏳ à relire | %s គ្មានការចុះបញ្ជីត្រឹមត្រូវនៅក្រសួងសុខាភិបាល (វីសា)។ នៅតែលក់ឬ? | %s has no valid Ministry of Health registration (visa). Sell it anyway? | home |
+| ⏳ à relire | %s៖ ការផ្តល់ឱសថមិនត្រូវបានឱសថការីអនុម័ត។ | %s: dispensing not approved by a pharmacist. | home |
+| ⏳ à relire | %s៖ ការលើកលែងគ្មានមូលហេតុ។ | %s: exception without a reason. | home |
+| ⏳ à relire | %s៖ សូមផ្តល់ដំបូន្មានរបស់ឱសថការី។ | %s: give the pharmacist's advice. | home |
+| ⏳ à relire | %s៖ វេជ្ជបញ្ជាមិនពេញលេញ។ | %s: incomplete prescription. | home |
+| ⏳ à relire | %s៖ សារធាតុញៀន ឬចិត្តសាស្ត្រ ត្រូវបានលក់ដោយការលើកលែង។ | %s: narcotic or psychotropic sold on an exception. | home |
+| ⏳ à relire | %s៖ ឱសថតាមវេជ្ជបញ្ជាត្រូវបានលក់ដោយគ្មានវេជ្ជបញ្ជា ឬការលើកលែងដែលបានអនុម័ត។ | %s: prescription medicine sold without a prescription or an approved exception. | home |
+| ⏳ à relire | %s៖ ត្រូវបានលក់ដោយគ្មានការចុះបញ្ជីត្រឹមត្រូវនៅក្រសួង (វីសា)។ | %s: sold without a valid Ministry registration (visa). | home |
+| ⏳ à relire | ការផ្តល់ឱសថដែលមាន uuid នេះមានរួចហើយ។ | A dispensing with this uuid already exists. | home |
+| ⏳ à relire | ឱសថការីត្រូវអនុម័តឱសថនេះ ប៉ុន្តែគ្មានឱសថការីត្រូវបានកំណត់នៅបញ្ជរគិតប្រាក់នេះទេ (បុគ្គលិកដែលធីក «ឱសថការី» ហើយបើក «ចូលដោយបុគ្គលិក»)។ | A pharmacist must approve this medicine, but no pharmacist is set up on this till (employees with « Pharmacist » ticked, and « Log in with Employees » enabled). | home |
+| ⏳ à relire | អាយុ | Age | home |
+| ⏳ à relire | វេជ្ជបញ្ជាផ្សេងទៀត… | Another prescription… | home |
+| ⏳ à relire | អនុម័ត | Approve | home |
+| ⏳ à relire | អនុម័តដោយ | Approved by | home |
+| ⏳ à relire | អនុម័តដោយឱសថការី | Approved by pharmacist | home |
+| ⏳ à relire | អនុម័តនៅ | Approved on | home |
+| ⏳ à relire | ទាមទារលេខ PIN របស់ឱសថការីដើម្បីអនុម័តវេជ្ជបញ្ជា ទោះបីបុគ្គលិកដែលចូលបញ្ជរគិតប្រាក់ជាឱសថការីក៏ដោយ។ | Ask for a pharmacist's PIN to approve a prescription even when the employee logged in at the till is a pharmacist. | home |
+| ⏳ à relire | ពុម្ពអក្សរទាំងពីរត្រូវបានបញ្ចូលក្នុងបញ្ជរគិតប្រាក់ ដូច្នេះបង្កាន់ដៃបោះពុម្ពដូចគ្នានៅលើគ្រប់ឧបករណ៍។ | Both fonts are embedded in the till, so receipts print the same on every device. | home |
+| ⏳ à relire | តាមលំនាំដើម ឱសថការីដែលបានចូលបញ្ជរគិតប្រាក់ អនុម័តវេជ្ជបញ្ជាដោយមិនចាំបាច់វាយលេខ PIN ម្តងទៀត។ | By default, a pharmacist logged in at the till approves prescriptions without typing their PIN again. | home |
+| ⏳ à relire | បោះបង់ | Cancel | auth_passkey, auth_totp, home, mail, portal, sale, web |
+| ⏳ à relire | ពិនិត្យការលក់ %s | Check the sale %s | home |
+| ⏳ à relire | សូមជ្រើសរើសឱសថការីដែលអនុម័ត។ | Choose the pharmacist who approves. | home |
+| ⏳ à relire | ក្រុមហ៊ុន | Company | home |
+| ⏳ à relire | ការលើកលែង | Dispensing exception | home |
+| ⏳ à relire | វេជ្ជ. … | Dr … | home |
+| ⏳ à relire | សូមបញ្ចូលឈ្មោះអ្នកជំងឺ។ | Enter the patient's name. | home |
+| ⏳ à relire | សូមបញ្ចូលវេជ្ជបណ្ឌិតដែលចេញវេជ្ជបញ្ជា។ | Enter the prescriber. | home |
+| ⏳ à relire | សូមបញ្ចូលកាលបរិច្ឆេទវេជ្ជបញ្ជា។ | Enter the prescription date. | home |
+| ⏳ à relire | សូមបញ្ចូលលេខវេជ្ជបញ្ជា។ | Enter the prescription number. | home |
+| ⏳ à relire | ការលើកលែង | Exception | home |
+| ⏳ à relire | ការលើកលែងដោយគ្មានវេជ្ជបញ្ជា | Exception without prescription | home |
+| ⏳ à relire | ការលើកលែង – %s | Exception – %s | home |
+| ⏳ à relire | ឱសថផុតកំណត់ | Expired medicine | home |
+| ⏳ à relire | អត្រាថេររបស់បញ្ជរគិតប្រាក់ | Fixed till rate | home |
+| ⏳ à relire | ពុម្ពអក្សរដែលបញ្ចូលក្នុងបញ្ជរគិតប្រាក់សម្រាប់អក្សរខ្មែរលើបង្កាន់ដៃ (D14)។ | Font embedded in the till for the Khmer text of receipts (D14). | home |
+| ⏳ à relire | សូមបញ្ជាក់មូលហេតុនៃការលើកលែង។ | Give the reason for the exception. | home |
+| ⏳ à relire | មន្ទីរពេទ្យ / គ្លីនិក | Hospital / clinic | home |
+| ⏳ à relire | លេខសម្គាល់ | ID | home |
+| ⏳ à relire | ពុម្ពអក្សរខ្មែរលើបង្កាន់ដៃ | Khmer font of receipts | home |
+| ⏳ à relire | ឡូត៍ %(lot)s នៃ %(product)s បានផុតកំណត់៖ មិនអាចលក់បានទេ។ | Lot %(lot)s of %(product)s has expired: it cannot be sold. | home |
+| ⏳ à relire | ឡូត៍ %(lot)s នៃ %(product)s មិនមាននៅក្នុងស្តុករបស់ឱសថស្ថាននេះទេ។ | Lot %(lot)s of %(product)s is not in the stock of this pharmacy. | home |
+| ⏳ à relire | ឡូត៍ត្រូវបានបដិសេធ | Lot refused | home |
+| ⏳ à relire | ឡូត៍/លេខស៊េរី | Lot/Serial | home |
+| ⏳ à relire | ការចុះបញ្ជីនៅក្រសួង | Ministry registration | home |
+| ⏳ à relire | មិនអនុញ្ញាតការលើកលែងសម្រាប់សារធាតុញៀន ឬចិត្តសាស្ត្រទេ៖ ត្រូវមានវេជ្ជបញ្ជា។ | No exception is allowed for a narcotic or psychotropic: a prescription is required. | home |
+| ⏳ à relire | គ្មានឡូត៍ | No lot available | home |
+| ⏳ à relire | គ្មានឡូត៍ណាមួយនៃ %s អាចលក់បាននៅឱសថស្ថាននេះទេ (មិនរាប់ឡូត៍ផុតកំណត់)។ | No lot of %s can be sold in this pharmacy (expired lots are excluded). | home |
+| ⏳ à relire | គ្មានឱសថការី | No pharmacist | home |
+| ⏳ à relire | លេខអាជ្ញាប័ណ្ណដែលកំពុងមានសុពលភាព បោះពុម្ពលើបង្កាន់ដៃ។ | Number of the licence in force, printed on receipts. | home |
+| ⏳ à relire | អត្រាផ្លូវការប្រចាំថ្ងៃ | Official rate of the day | home |
+| ⏳ à relire | អត្រាផ្លូវការ៖ អត្រា USD/KHR ចុងក្រោយដែលអគ្គនាយកដ្ឋានពន្ធដារ (ឬធនាគារជាតិ) បានប្រកាស ដូចនៅលើវិក្កយបត្រ។ អត្រាថេរ៖ អត្រាដែលបិទនៅហាង ឧ. 4,000 រៀលក្នុង 1 ដុល្លារ។ | Official rate: the last USD/KHR rate published by the GDT (or NBC), as on invoices. Fixed rate: the rate posted in the shop, for example 4,000 riels per dollar. | home |
+| ⏳ à relire | អត្រាផ្លូវការ៖ អត្រា USD/KHR ចុងក្រោយដែលអគ្គនាយកដ្ឋានពន្ធដារ (ឬធនាគារជាតិ) បានប្រកាស។ អត្រាថេរ៖ អត្រាដែលបិទនៅឱសថស្ថាន ឧ. 4,000 រៀលក្នុង 1 ដុល្លារ។ | Official rate: the last USD/KHR rate published by the GDT (or NBC). Fixed rate: the rate posted in the pharmacy, for example 4,000 riels per dollar. | home |
+| ⏳ à relire | ការបញ្ជាទិញ | Order | home |
+| ⏳ à relire | បន្ទាត់ការបញ្ជាទិញ | Order lines | home |
+| ⏳ à relire | PIN សូម្បីតែឱសថការីដែលបានចូល | PIN even for the logged-in pharmacist | home |
+| ⏳ à relire | អ្នកជំងឺ | Patient | home |
+| ⏳ à relire | ទូរស័ព្ទអ្នកជំងឺ | Patient phone | home |
+| ⏳ à relire | ឱសថការីបានចូលបញ្ជរគិតប្រាក់ | Pharmacist logged in at the till | home |
+| ⏳ à relire | លេខ PIN របស់ឱសថការី | Pharmacist's PIN | home |
+| ⏳ à relire | ការត្រួតពិនិត្យឱសថស្ថាន | Pharmacy check | home |
+| ⏳ à relire | ឈ្មោះឱសថស្ថាន | Pharmacy name | home |
+| ⏳ à relire | ឈ្មោះឱសថស្ថានជាភាសាខ្មែរ | Pharmacy name in Khmer | home |
+| ⏳ à relire | វិធានរបស់ឱសថស្ថានដែលការលក់នេះមិនបានគោរព បានរកឃើញពេលការលក់មកដល់ម៉ាស៊ីនមេ (ឧ. ការលក់ក្រៅបណ្តាញ)។ ការលក់ត្រូវបានរក្សាទុក ហើយឱសថការីទទួលខុសត្រូវត្រូវបានជូនដំណឹង។ | Pharmacy rules not met by this sale, found when it reached the server (for instance a sale made offline). The sale is kept; the responsible pharmacist is notified. | home |
+| ⏳ à relire | វិធានរបស់ឱសថស្ថានដែលមិនបានគោរព៖ | Pharmacy rules not met: | home |
+| ⏳ à relire | ទូរស័ព្ទ (ស្រេចចិត្ត) | Phone (optional) | home |
+| ⏳ à relire | បានភ្ជាប់រូបថត | Photo attached | home |
+| ⏳ à relire | រូបថតវេជ្ជបញ្ជា | Photo of the prescription | home |
+| ⏳ à relire | រូបថតវេជ្ជបញ្ជា (ស្រេចចិត្ត) | Photo of the prescription (optional) | home |
+| ⏳ à relire | បន្ទាត់ការបញ្ជាទិញនៃផ្ទាំងលក់ | Point of Sale Order Lines | home |
+| ⏳ à relire | ការបញ្ជាទិញនៃផ្ទាំងលក់ | Point of Sale Orders | home |
+| ⏳ à relire | វគ្គនៃផ្ទាំងលក់ | Point of Sale Session | home |
+| ⏳ à relire | វេជ្ជបណ្ឌិតចេញវេជ្ជបញ្ជា | Prescriber | home |
+| ⏳ à relire | វេជ្ជបញ្ជា %s | Prescription %s | home |
+| ⏳ à relire | វេជ្ជបញ្ជា / ការលើកលែង | Prescription / exception | home |
+| ⏳ à relire | លេខវេជ្ជបញ្ជា | Prescription No. | home |
+| ⏳ à relire | កាលបរិច្ឆេទវេជ្ជបញ្ជា | Prescription date | home |
+| ⏳ à relire | ការផ្តល់ឱសថតាមវេជ្ជបញ្ជា | Prescription dispensing | home |
+| ⏳ à relire | ត្រូវការវេជ្ជបញ្ជា | Prescription required | home |
+| ⏳ à relire | វេជ្ជបញ្ជា និងការលើកលែង | Prescriptions and exceptions | home |
+| ⏳ à relire | មូលហេតុនៃការលើកលែង | Reason for the exception | home |
+| ⏳ à relire | អត្រាប្រាក់រៀល | Riel rate | home |
+| ⏳ à relire | ការបង្គត់ប្រាក់រៀល | Riel rounding | home |
+| ⏳ à relire | ប្រាក់រៀលនៅបញ្ជរគិតប្រាក់ | Riels at the till | home |
+| ⏳ à relire | ចំនួនរៀលក្នុង 1 ដុល្លារអាមេរិក ពេលអត្រាថេរ។ | Riels for 1 US dollar when the rate is fixed. | home |
+| ⏳ à relire | ចំនួនរៀលក្នុង 1 ដុល្លារអាមេរិក ប្រើពេលអត្រាបញ្ជរគិតប្រាក់ថេរ។ | Riels for 1 US dollar, used when the till rate is fixed. | home |
+| ⏳ à relire | ការលក់ត្រូវបានបដិសេធ | Sale refused | home |
+| ⏳ à relire | វេជ្ជបញ្ជាដដែល៖ | Same prescription: | home |
+| ⏳ à relire | ក្រដាសប្រាក់រៀលតូចបំផុតដែលអាប់ឱ្យ។ ចំនួនត្រូវបង់ជារៀលត្រូវបង្គត់ឡើង ប្រាក់អាប់ជារៀលត្រូវបង្គត់ទៅជិតបំផុត។ | Smallest riel note given back. Amounts to pay in riels are rounded up to it, change in riels to the nearest. | home |
+| ⏳ à relire | ក្រដាសប្រាក់រៀលតូចបំផុតដែលអាប់ឱ្យ៖ ចំនួនត្រូវបង់ជារៀលត្រូវបង្គត់ឡើង។ | Smallest riel note given back: amounts to pay in riels are rounded up to it. | home |
+| ⏳ à relire | អត្រាថេររបស់បញ្ជរគិតប្រាក់ត្រូវធំជាងសូន្យ។ | The fixed till rate must be greater than zero. | home |
+| ⏳ à relire | ការបង្គត់ប្រាក់រៀលត្រូវធំជាងសូន្យ។ | The riel rounding must be greater than zero. | home |
+| ⏳ à relire | ប្រអប់ដែលបានស្កេនបានផុតកំណត់នៅ %s៖ មិនអាចលក់បានទេ។ | The scanned box expired on %s: it cannot be sold. | home |
+| ⏳ à relire | ឱសថទាំងនេះត្រូវការវេជ្ជបញ្ជា ឬការលើកលែងដែលឱសថការីអនុម័ត៖ %s។ សូមដកចេញ ហើយបន្ថែមម្តងទៀតដើម្បីបញ្ចូល។ | These medicines need a prescription or an exception approved by a pharmacist: %s. Remove them and add them again to enter it. | home |
+| ⏳ à relire | ឱសថការីនេះគ្មានលេខ PIN ទេ៖ សូមកំណត់នៅលើបុគ្គលិក (ផ្ទាំងការកំណត់ធនធានមនុស្ស)។ | This pharmacist has no PIN: set it on the employee (HR Settings tab). | home |
+| ⏳ à relire | ត្រូវពិនិត្យ | To check | home |
+| ⏳ à relire | លេខ PIN មិនត្រឹមត្រូវ។ | Wrong PIN. | home |
+| ⏳ à relire | ឧ. បន្តការព្យាបាលរយៈពេលវែង ភ្លេចយកវេជ្ជបញ្ជាមក | e.g. renewal of a long-term treatment, prescription forgotten | home |
+| ⏳ à relire | — សារធាតុញៀន ឬចិត្តសាស្ត្រ៖ ត្រូវមានវេជ្ជបញ្ជា គ្មានការលើកលែង។ | — narcotic or psychotropic: prescription required, no exception. | home |
+| ⏳ à relire | — តាមវេជ្ជបញ្ជា៖ វេជ្ជបញ្ជា ឬការលើកលែងដែលឱសថការីអនុម័ត។ | — prescription only: prescription, or exception approved by a pharmacist. | home |
 | ⏳ à relire | សួស្តី Dara , យើងបានទទួលសំណើរបស់លោកអ្នក Printer out of order ក្រោមលេខ HT00001 ហើយ។ អ្នកបច្ចេកទេសនឹងឆ្លើយតបទៅលោកអ្នកឆាប់ៗនេះ។ លោកអ្នកអាចតាមដានសំណើនេះ និងឆ្លើយតបនៅក្នុងតំបន់អតិថិជនរបស់លោកអ្នក។ មើលសំណើរបស់ខ្ញុំ Chantrea Systems | Hello Dara , We have received your request Printer out of order under number HT00001 . A technician will get back to you as soon as possible. You can follow this request and reply to it in your customer area. View my request Chantrea Systems | home |
 | ⏳ à relire | ការបម្រុងទុក និងទិន្នន័យ | Backup and data | home |
 | ⏳ à relire | ផ្នែកជំនួយ Chantrea Systems | Chantrea Systems support | home |
@@ -478,7 +584,7 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 
 Pages standard de l'espace client, fenêtres et courriels d'Odoo et des modules OCA. À corriger dans `addons/chantrea_portail/i18n_clients/km.po` (la colonne indique le module d'origine).
 
-0 / 564 textes relus.
+0 / 563 textes relus.
 
 | Statut | Khmer | Anglais | Module(s) |
 |---|---|---|---|
@@ -734,7 +840,6 @@ Pages standard de l'espace client, fenêtres et courriels d'Odoo et des modules 
 | ⏳ à relire | ផុតកំណត់ថ្ងៃនេះ | due today | account_payment |
 | ⏳ à relire | ត្រូវបានអនុវត្តហើយ។ | has been applied. | account_payment |
 | ⏳ à relire | ហួសកំណត់ | overdue | account_payment |
-| ⏳ à relire | បោះបង់ | Cancel | auth_passkey, auth_totp, mail, portal, sale, web |
 | ⏳ à relire | បង្កើត | Create | auth_passkey, auth_passkey_portal |
 | ⏳ à relire | រក្សាទុក | Save | auth_passkey |
 | ⏳ à relire | បង្កើត Passkey | Create Passkey | auth_passkey_portal |

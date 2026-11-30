@@ -1,0 +1,785 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* chantrea_pharmacie_pos
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20261112\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-30 08:06+0000\n"
+"PO-Revision-Date: 2026-11-30 08:06+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: chantrea_pharmacie_pos
+#. odoo-python
+#: code:addons/chantrea_pharmacie_pos/models/pos_order.py:0
+msgid "%(product)s: lot %(lot)s was expired when sold."
+msgstr "%(product)s : le lot %(lot)s était périmé à la vente."
+
+#. module: chantrea_pharmacie_pos
+#. odoo-python
+#: code:addons/chantrea_pharmacie_pos/models/pos_order.py:0
+msgid "%(product)s: unknown lot %(lot)s."
+msgstr "%(product)s : lot %(lot)s inconnu."
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/js/caisse_pharmacie.js:0
+msgid "%s has no valid Ministry of Health registration (visa)."
+msgstr "%s n'a pas d'enregistrement valide au Ministère de la Santé (visa)."
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/js/caisse_pharmacie.js:0
+msgid ""
+"%s has no valid Ministry of Health registration (visa). Sell it anyway?"
+msgstr "%s n'a pas d'enregistrement valide au Ministère de la Santé (visa). Le vendre quand même ?"
+
+#. module: chantrea_pharmacie_pos
+#. odoo-python
+#: code:addons/chantrea_pharmacie_pos/models/pos_order.py:0
+msgid "%s: dispensing not approved by a pharmacist."
+msgstr "%s : délivrance non validée par un pharmacien."
+
+#. module: chantrea_pharmacie_pos
+#. odoo-python
+#: code:addons/chantrea_pharmacie_pos/models/pos_order.py:0
+msgid "%s: exception without a reason."
+msgstr "%s : dérogation sans motif."
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/js/caisse_pharmacie.js:0
+msgid "%s: give the pharmacist's advice."
+msgstr "%s : donnez le conseil du pharmacien."
+
+#. module: chantrea_pharmacie_pos
+#. odoo-python
+#: code:addons/chantrea_pharmacie_pos/models/pos_order.py:0
+msgid "%s: incomplete prescription."
+msgstr "%s : ordonnance incomplète."
+
+#. module: chantrea_pharmacie_pos
+#. odoo-python
+#: code:addons/chantrea_pharmacie_pos/models/pos_order.py:0
+msgid "%s: narcotic or psychotropic sold on an exception."
+msgstr "%s : stupéfiant ou psychotrope vendu par dérogation."
+
+#. module: chantrea_pharmacie_pos
+#. odoo-python
+#: code:addons/chantrea_pharmacie_pos/models/pos_order.py:0
+msgid ""
+"%s: prescription medicine sold without a prescription or an approved "
+"exception."
+msgstr "%s : médicament sur ordonnance vendu sans ordonnance ni dérogation validée."
+
+#. module: chantrea_pharmacie_pos
+#. odoo-python
+#: code:addons/chantrea_pharmacie_pos/models/pos_order.py:0
+msgid "%s: sold without a valid Ministry registration (visa)."
+msgstr "%s : vendu sans enregistrement valide au Ministère (visa)."
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.constraint,message:chantrea_pharmacie_pos.constraint_chantrea_delivrance_unique_uuid
+msgid "A dispensing with this uuid already exists."
+msgstr "Une délivrance avec cet uuid existe déjà."
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/js/caisse_pharmacie.js:0
+msgid ""
+"A pharmacist must approve this medicine, but no pharmacist is set up on this"
+" till (employees with « Pharmacist » ticked, and « Log in with Employees » "
+"enabled)."
+msgstr "Un pharmacien doit valider ce médicament, mais aucun pharmacien n'est configuré sur cette caisse (employés avec « Pharmacien » coché, et « Connexion avec les employés » activée)."
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/xml/delivrance.xml:0
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_delivrance__patient_age
+msgid "Age"
+msgstr "Âge"
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/xml/delivrance.xml:0
+msgid "Another prescription…"
+msgstr "Autre ordonnance…"
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/xml/delivrance.xml:0
+msgid "Approve"
+msgstr "Valider"
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_delivrance__employe_validateur_id
+msgid "Approved by"
+msgstr "Validée par"
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/xml/delivrance.xml:0
+msgid "Approved by pharmacist"
+msgstr "Validée par le pharmacien"
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_delivrance__date_validation
+msgid "Approved on"
+msgstr "Validée le"
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,help:chantrea_pharmacie_pos.field_pos_config__chantrea_pin_pharmacien_connecte
+#: model:ir.model.fields,help:chantrea_pharmacie_pos.field_res_company__chantrea_pin_pharmacien_connecte
+#: model:ir.model.fields,help:chantrea_pharmacie_pos.field_res_config_settings__chantrea_pin_pharmacien_connecte
+msgid ""
+"Ask for a pharmacist's PIN to approve a prescription even when the employee "
+"logged in at the till is a pharmacist."
+msgstr "Demander le code PIN d'un pharmacien pour valider une ordonnance, même quand l'employé connecté à la caisse est pharmacien."
+
+#. module: chantrea_pharmacie_pos
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_pos.res_config_settings_view_form
+msgid ""
+"Both fonts are embedded in the till, so receipts print the same on every "
+"device."
+msgstr "Les deux polices sont intégrées à la caisse : les tickets s'impriment de la même façon sur tous les appareils."
+
+#. module: chantrea_pharmacie_pos
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_pos.res_config_settings_view_form
+msgid ""
+"By default, a pharmacist logged in at the till approves prescriptions "
+"without typing their PIN again."
+msgstr "Par défaut, un pharmacien connecté à la caisse valide les ordonnances sans retaper son code PIN."
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/xml/delivrance.xml:0
+msgid "Cancel"
+msgstr "Annuler"
+
+#. module: chantrea_pharmacie_pos
+#. odoo-python
+#: code:addons/chantrea_pharmacie_pos/models/pos_order.py:0
+msgid "Check the sale %s"
+msgstr "Vérifier la vente %s"
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/js/delivrance_dialog.js:0
+msgid "Choose the pharmacist who approves."
+msgstr "Choisissez le pharmacien qui valide."
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model,name:chantrea_pharmacie_pos.model_res_company
+msgid "Companies"
+msgstr "Sociétés"
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_delivrance__company_id
+msgid "Company"
+msgstr "Société"
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model,name:chantrea_pharmacie_pos.model_res_config_settings
+msgid "Config Settings"
+msgstr "Paramètres de configuration"
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_delivrance__create_uid
+msgid "Created by"
+msgstr "Créé par"
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_delivrance__create_date
+msgid "Created on"
+msgstr "Créé le"
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_pos.selection__chantrea_delivrance__type__derogation
+msgid "Dispensing exception"
+msgstr "Dérogation"
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_delivrance__display_name
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_pharmacie__display_name
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_hr_employee__display_name
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_config__display_name
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_order__display_name
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_order_line__display_name
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_session__display_name
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_product_template__display_name
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_res_company__display_name
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_stock_lot__display_name
+msgid "Display Name"
+msgstr "Nom d'affichage"
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/xml/delivrance.xml:0
+msgid "Dr …"
+msgstr "Dr …"
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model,name:chantrea_pharmacie_pos.model_hr_employee
+msgid "Employee"
+msgstr "Employé"
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/js/delivrance_dialog.js:0
+msgid "Enter the patient's name."
+msgstr "Saisissez le nom du patient."
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/js/delivrance_dialog.js:0
+msgid "Enter the prescriber."
+msgstr "Saisissez le prescripteur."
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/js/delivrance_dialog.js:0
+msgid "Enter the prescription date."
+msgstr "Saisissez la date de l'ordonnance."
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/js/delivrance_dialog.js:0
+msgid "Enter the prescription number."
+msgstr "Saisissez le numéro de l'ordonnance."
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/xml/delivrance.xml:0
+msgid "Exception"
+msgstr "Dérogation"
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/xml/delivrance.xml:0
+msgid "Exception without prescription"
+msgstr "Dérogation sans ordonnance"
+
+#. module: chantrea_pharmacie_pos
+#. odoo-python
+#: code:addons/chantrea_pharmacie_pos/models/chantrea_delivrance.py:0
+msgid "Exception – %s"
+msgstr "Dérogation – %s"
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/js/caisse_pharmacie.js:0
+msgid "Expired medicine"
+msgstr "Médicament périmé"
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_pharmacie__chantrea_taux_fixe
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_config__chantrea_taux_fixe
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_pos.selection__chantrea_pharmacie__chantrea_taux_mode__fixe
+msgid "Fixed till rate"
+msgstr "Taux fixe de la caisse"
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,help:chantrea_pharmacie_pos.field_pos_config__chantrea_police_ticket
+#: model:ir.model.fields,help:chantrea_pharmacie_pos.field_res_company__chantrea_police_ticket
+#: model:ir.model.fields,help:chantrea_pharmacie_pos.field_res_config_settings__chantrea_police_ticket
+msgid "Font embedded in the till for the Khmer text of receipts (D14)."
+msgstr "Police intégrée à la caisse pour le texte khmer des tickets (D14)."
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/js/delivrance_dialog.js:0
+msgid "Give the reason for the exception."
+msgstr "Indiquez le motif de la dérogation."
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/xml/delivrance.xml:0
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_delivrance__prescripteur_etablissement
+msgid "Hospital / clinic"
+msgstr "Hôpital / clinique"
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_delivrance__id
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_pharmacie__id
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_hr_employee__id
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_config__id
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_order__id
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_order_line__id
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_session__id
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_product_template__id
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_res_company__id
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_res_config_settings__id
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_stock_lot__id
+msgid "ID"
+msgstr "ID"
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_config__chantrea_police_ticket
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_res_company__chantrea_police_ticket
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_res_config_settings__chantrea_police_ticket
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_pos.res_config_settings_view_form
+msgid "Khmer font of receipts"
+msgstr "Police khmère des tickets"
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_delivrance__write_uid
+msgid "Last Updated by"
+msgstr "Dernière mise à jour par"
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_delivrance__write_date
+msgid "Last Updated on"
+msgstr "Dernière mise à jour le"
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_config__chantrea_licence_numero
+msgid "Licence No."
+msgstr "N° de licence"
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/js/caisse_pharmacie.js:0
+msgid "Lot %(lot)s of %(product)s has expired: it cannot be sold."
+msgstr "Le lot %(lot)s de %(product)s est périmé : il ne peut pas être vendu."
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/js/caisse_pharmacie.js:0
+msgid "Lot %(lot)s of %(product)s is not in the stock of this pharmacy."
+msgstr "Le lot %(lot)s de %(product)s n'est pas dans le stock de cette pharmacie."
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/js/caisse_pharmacie.js:0
+msgid "Lot refused"
+msgstr "Lot refusé"
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model,name:chantrea_pharmacie_pos.model_stock_lot
+msgid "Lot/Serial"
+msgstr "Lot/série"
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_delivrance__produits
+msgid "Medicines"
+msgstr "Médicaments"
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/js/caisse_pharmacie.js:0
+msgid "Ministry registration"
+msgstr "Enregistrement au Ministère"
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_config__chantrea_controle_visa
+msgid "Ministry registration check"
+msgstr "Contrôle de l'enregistrement au Ministère"
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,help:chantrea_pharmacie_pos.field_pos_config__chantrea_pharmacie_nom
+msgid "Name of the pharmacy in English, as on the licence."
+msgstr "Nom de la pharmacie en anglais, comme sur la licence."
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/js/delivrance_dialog.js:0
+msgid ""
+"No exception is allowed for a narcotic or psychotropic: a prescription is "
+"required."
+msgstr "Aucune dérogation n'est permise pour un stupéfiant ou un psychotrope : une ordonnance est obligatoire."
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/js/caisse_pharmacie.js:0
+msgid "No lot available"
+msgstr "Aucun lot disponible"
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/js/caisse_pharmacie.js:0
+msgid "No lot of %s can be sold in this pharmacy (expired lots are excluded)."
+msgstr "Aucun lot de %s ne peut être vendu dans cette pharmacie (les lots périmés sont exclus)."
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/js/caisse_pharmacie.js:0
+msgid "No pharmacist"
+msgstr "Aucun pharmacien"
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_pos.selection__res_company__chantrea_police_ticket__sans
+msgid "Noto Sans Khmer"
+msgstr "Noto Sans Khmer"
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_pos.selection__res_company__chantrea_police_ticket__serif
+msgid "Noto Serif Khmer"
+msgstr "Noto Serif Khmer"
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,help:chantrea_pharmacie_pos.field_pos_config__chantrea_licence_numero
+msgid "Number of the licence in force, printed on receipts."
+msgstr "Numéro de la licence en vigueur, imprimé sur les tickets."
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_pos.selection__chantrea_pharmacie__chantrea_taux_mode__officiel
+msgid "Official rate of the day"
+msgstr "Taux officiel du jour"
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,help:chantrea_pharmacie_pos.field_pos_config__chantrea_taux_mode
+msgid ""
+"Official rate: the last USD/KHR rate published by the GDT (or NBC), as on "
+"invoices. Fixed rate: the rate posted in the shop, for example 4,000 riels "
+"per dollar."
+msgstr ""
+"Taux officiel : le dernier taux USD/KHR publié par le GDT (ou la BNC), comme"
+" sur les factures. Taux fixe : le taux affiché dans la boutique, par exemple"
+" 4 000 riels pour un dollar."
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,help:chantrea_pharmacie_pos.field_chantrea_pharmacie__chantrea_taux_mode
+msgid ""
+"Official rate: the last USD/KHR rate published by the GDT (or NBC). Fixed "
+"rate: the rate posted in the pharmacy, for example 4,000 riels per dollar."
+msgstr "Taux officiel : le dernier taux USD/KHR publié par la DGI (ou la BNC). Taux fixe : le taux affiché dans la pharmacie, par exemple 4 000 riels pour un dollar."
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_delivrance__order_id
+msgid "Order"
+msgstr "Commande"
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_delivrance__line_ids
+msgid "Order lines"
+msgstr "Lignes de commande"
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_config__chantrea_pin_pharmacien_connecte
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_res_company__chantrea_pin_pharmacien_connecte
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_res_config_settings__chantrea_pin_pharmacien_connecte
+msgid "PIN even for the logged-in pharmacist"
+msgstr "PIN même pour le pharmacien connecté"
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/xml/delivrance.xml:0
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_delivrance__patient_nom
+msgid "Patient"
+msgstr "Patient"
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_delivrance__patient_telephone
+msgid "Patient phone"
+msgstr "Téléphone du patient"
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/xml/delivrance.xml:0
+msgid "Pharmacist logged in at the till"
+msgstr "Pharmacien connecté à la caisse"
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/xml/delivrance.xml:0
+msgid "Pharmacist's PIN"
+msgstr "Code PIN du pharmacien"
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model,name:chantrea_pharmacie_pos.model_chantrea_pharmacie
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_delivrance__pharmacie_id
+msgid "Pharmacy"
+msgstr "Pharmacie"
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_order__chantrea_anomalie
+msgid "Pharmacy check"
+msgstr "Contrôle pharmacie"
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_config__chantrea_pharmacie_nom
+msgid "Pharmacy name"
+msgstr "Nom de la pharmacie"
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_config__chantrea_pharmacie_nom_km
+msgid "Pharmacy name in Khmer"
+msgstr "Nom de la pharmacie en khmer"
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,help:chantrea_pharmacie_pos.field_chantrea_delivrance__pharmacie_id
+msgid "Pharmacy of the branch this till belongs to."
+msgstr "Pharmacie de la branche à laquelle appartient cette caisse."
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,help:chantrea_pharmacie_pos.field_pos_order__chantrea_anomalie
+msgid ""
+"Pharmacy rules not met by this sale, found when it reached the server (for "
+"instance a sale made offline). The sale is kept; the responsible pharmacist "
+"is notified."
+msgstr "Règles de la pharmacie non respectées par cette vente, constatées à son arrivée sur le serveur (par exemple une vente faite hors ligne). La vente est conservée ; le pharmacien responsable est prévenu."
+
+#. module: chantrea_pharmacie_pos
+#. odoo-python
+#: code:addons/chantrea_pharmacie_pos/models/pos_order.py:0
+msgid "Pharmacy rules not met:"
+msgstr "Règles de la pharmacie non respectées :"
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/xml/delivrance.xml:0
+msgid "Phone (optional)"
+msgstr "Téléphone (facultatif)"
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/xml/delivrance.xml:0
+msgid "Photo attached"
+msgstr "Photo jointe"
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_delivrance__photo
+msgid "Photo of the prescription"
+msgstr "Photo de l'ordonnance"
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/xml/delivrance.xml:0
+msgid "Photo of the prescription (optional)"
+msgstr "Photo de l'ordonnance (facultatif)"
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model,name:chantrea_pharmacie_pos.model_pos_config
+msgid "Point of Sale Configuration"
+msgstr "Configuration du point de vente"
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model,name:chantrea_pharmacie_pos.model_pos_order_line
+msgid "Point of Sale Order Lines"
+msgstr "Lignes des commandes du point de vente"
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model,name:chantrea_pharmacie_pos.model_pos_order
+msgid "Point of Sale Orders"
+msgstr "Commandes du point de vente"
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model,name:chantrea_pharmacie_pos.model_pos_session
+msgid "Point of Sale Session"
+msgstr "Session du point de vente"
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/xml/delivrance.xml:0
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_delivrance__prescripteur_nom
+msgid "Prescriber"
+msgstr "Prescripteur"
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/xml/delivrance.xml:0
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_pos.selection__chantrea_delivrance__type__ordonnance
+msgid "Prescription"
+msgstr "Ordonnance"
+
+#. module: chantrea_pharmacie_pos
+#. odoo-python
+#: code:addons/chantrea_pharmacie_pos/models/chantrea_delivrance.py:0
+msgid "Prescription %s"
+msgstr "Ordonnance %s"
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_order_line__chantrea_delivrance_id
+msgid "Prescription / exception"
+msgstr "Ordonnance / dérogation"
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/xml/delivrance.xml:0
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_delivrance__numero_ordonnance
+msgid "Prescription No."
+msgstr "N° d'ordonnance"
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/xml/delivrance.xml:0
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_delivrance__date_ordonnance
+msgid "Prescription date"
+msgstr "Date de l'ordonnance"
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model,name:chantrea_pharmacie_pos.model_chantrea_delivrance
+msgid "Prescription dispensing"
+msgstr "Délivrance sur ordonnance"
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/js/caisse_pharmacie.js:0
+#: code:addons/chantrea_pharmacie_pos/static/src/xml/delivrance.xml:0
+msgid "Prescription required"
+msgstr "Ordonnance obligatoire"
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_order__chantrea_delivrance_ids
+msgid "Prescriptions and exceptions"
+msgstr "Ordonnances et dérogations"
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,help:chantrea_pharmacie_pos.field_pos_config__chantrea_pharmacie_nom_km
+msgid "Printed on receipts and documents, above the English name."
+msgstr "Imprimé sur les tickets et les documents, au-dessus du nom anglais."
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model,name:chantrea_pharmacie_pos.model_product_template
+msgid "Product"
+msgstr "Produit"
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/xml/delivrance.xml:0
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_delivrance__motif_derogation
+msgid "Reason for the exception"
+msgstr "Motif de la dérogation"
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_pharmacie__chantrea_taux_mode
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_config__chantrea_taux_mode
+msgid "Riel rate"
+msgstr "Taux du riel"
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_pharmacie__chantrea_arrondi_khr
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_config__chantrea_arrondi_khr
+msgid "Riel rounding"
+msgstr "Arrondi en riels"
+
+#. module: chantrea_pharmacie_pos
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_pos.pharmacie_view_form
+msgid "Riels at the till"
+msgstr "Riels à la caisse"
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,help:chantrea_pharmacie_pos.field_chantrea_pharmacie__chantrea_taux_fixe
+msgid "Riels for 1 US dollar when the rate is fixed."
+msgstr "Riels pour 1 dollar US quand le taux est fixe."
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,help:chantrea_pharmacie_pos.field_pos_config__chantrea_taux_fixe
+msgid "Riels for 1 US dollar, used when the till rate is fixed."
+msgstr "Riels pour 1 dollar, quand le taux de la caisse est fixe."
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/js/caisse_pharmacie.js:0
+msgid "Sale refused"
+msgstr "Vente refusée"
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/xml/delivrance.xml:0
+msgid "Same prescription:"
+msgstr "Même ordonnance :"
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,help:chantrea_pharmacie_pos.field_pos_config__chantrea_arrondi_khr
+msgid ""
+"Smallest riel note given back. Amounts to pay in riels are rounded up to it,"
+" change in riels to the nearest."
+msgstr ""
+"Plus petit billet en riels rendu. Les montants à payer en riels sont "
+"arrondis au-dessus, la monnaie en riels au plus proche."
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,help:chantrea_pharmacie_pos.field_chantrea_pharmacie__chantrea_arrondi_khr
+msgid ""
+"Smallest riel note given back: amounts to pay in riels are rounded up to it."
+msgstr "Plus petit billet en riels rendu : les montants à payer en riels sont arrondis au-dessus."
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.constraint,message:chantrea_pharmacie_pos.constraint_chantrea_pharmacie_check_chantrea_taux_fixe
+msgid "The fixed till rate must be greater than zero."
+msgstr "Le taux fixe de la caisse doit être supérieur à zéro."
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.constraint,message:chantrea_pharmacie_pos.constraint_chantrea_pharmacie_check_chantrea_arrondi_khr
+msgid "The riel rounding must be greater than zero."
+msgstr "L'arrondi des riels doit être supérieur à zéro."
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/js/caisse_pharmacie.js:0
+msgid "The scanned box expired on %s: it cannot be sold."
+msgstr "La boîte scannée a expiré le %s : elle ne peut pas être vendue."
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/js/caisse_pharmacie.js:0
+msgid ""
+"These medicines need a prescription or an exception approved by a "
+"pharmacist: %s. Remove them and add them again to enter it."
+msgstr "Ces médicaments exigent une ordonnance ou une dérogation validée par un pharmacien : %s. Retirez-les puis ajoutez-les à nouveau pour la saisir."
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/js/delivrance_dialog.js:0
+msgid "This pharmacist has no PIN: set it on the employee (HR Settings tab)."
+msgstr "Ce pharmacien n'a pas de code PIN : renseignez-le sur la fiche de l'employé (onglet Paramètres RH)."
+
+#. module: chantrea_pharmacie_pos
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_pos.res_config_settings_view_form
+msgid "Tills"
+msgstr "Caisses"
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_order__chantrea_a_verifier
+msgid "To check"
+msgstr "À vérifier"
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_delivrance__type
+msgid "Type"
+msgstr "Type"
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_delivrance__uuid
+msgid "Uuid"
+msgstr "Uuid"
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,help:chantrea_pharmacie_pos.field_pos_config__chantrea_controle_visa
+msgid ""
+"What happens when a medicine without a valid Ministry of Health registration"
+" (visa) is sold: nothing, a warning, or the sale is refused."
+msgstr "Ce qui se passe quand un médicament sans enregistrement valide au Ministère de la Santé (visa) est vendu : rien, un avertissement, ou la vente est refusée."
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/js/delivrance_dialog.js:0
+msgid "Wrong PIN."
+msgstr "Code PIN erroné."
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/xml/delivrance.xml:0
+msgid "e.g. renewal of a long-term treatment, prescription forgotten"
+msgstr "par ex. renouvellement d'un traitement au long cours, ordonnance oubliée"
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/xml/delivrance.xml:0
+msgid "— narcotic or psychotropic: prescription required, no exception."
+msgstr "— stupéfiant ou psychotrope : ordonnance obligatoire, aucune dérogation."
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/xml/delivrance.xml:0
+msgid ""
+"— prescription only: prescription, or exception approved by a pharmacist."
+msgstr "— sur ordonnance : ordonnance, ou dérogation validée par un pharmacien."

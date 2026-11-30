@@ -52,32 +52,34 @@ export function exigeDelivrance(delivrance) {
 }
 
 /**
- * Erreurs d'une délivrance saisie à la caisse (textes anglais, traduits par l'appelant).
+ * Erreurs d'une délivrance saisie à la caisse, sous forme de codes (textes dans la fenêtre,
+ * pour les traductions) : « stupefiant », « motif », « numero », « prescripteur », « date », « patient ».
  * @param {object} saisie {type, patient_nom, prescripteur_nom, date_ordonnance, numero_ordonnance, motif_derogation}
  * @param {string} delivrance « ordonnance » ou « stupefiant »
  */
 export function erreursDelivrance(saisie, delivrance) {
+    const vide = (valeur) => !(valeur || "").toString().trim();
     const erreurs = [];
     if (saisie.type === "derogation") {
         if (delivrance === "stupefiant") {
-            erreurs.push("No exception is allowed for a narcotic or psychotropic: a prescription is required.");
+            erreurs.push("stupefiant");
         }
-        if (!(saisie.motif_derogation || "").trim()) {
-            erreurs.push("Give the reason for the exception.");
+        if (vide(saisie.motif_derogation)) {
+            erreurs.push("motif");
         }
     } else {
-        for (const [champ, message] of [
-            ["numero_ordonnance", "Enter the prescription number."],
-            ["prescripteur_nom", "Enter the prescriber."],
-            ["date_ordonnance", "Enter the prescription date."],
+        for (const [champ, code] of [
+            ["numero_ordonnance", "numero"],
+            ["prescripteur_nom", "prescripteur"],
+            ["date_ordonnance", "date"],
         ]) {
-            if (!(saisie[champ] || "").toString().trim()) {
-                erreurs.push(message);
+            if (vide(saisie[champ])) {
+                erreurs.push(code);
             }
         }
     }
-    if (!(saisie.patient_nom || "").trim()) {
-        erreurs.push("Enter the patient's name.");
+    if (vide(saisie.patient_nom)) {
+        erreurs.push("patient");
     }
     return erreurs;
 }
