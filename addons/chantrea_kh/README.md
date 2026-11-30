@@ -10,6 +10,7 @@ nom, logo, groupes et réglages de la société sont dans `chantrea_base`.
   cambodgien (`l10n_kh`) impose le riel (`models/account_chart_template.py`, `hooks.py`) ; listes de
   prix créées en riels passées en dollars ; journal des ventes « INV » ; langues khmer, anglais,
   français, chinois simplifié et russe.
+- Les 25 provinces du Cambodge (codes ISO 3166-2:KH, `data/res.country.state.csv`), absentes d'Odoo 19.
 - Dates `jj/mm/aaaa` en anglais (`data/langues.xml`, réappliqué à chaque mise à jour).
 - `outils_km.py` : chiffres, dates et heures en khmer, disponibles dans tous les rapports sous le nom `km`.
 - `libelles_documents.py` : seconde langue des documents et du ticket de caisse (khmer + langue du client).

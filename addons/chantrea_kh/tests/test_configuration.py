@@ -36,3 +36,10 @@ class TestConfigurationKh(TransactionCase):
     def test_dates_jour_mois_annee(self):
         for code in ("fr_FR", "en_US", "km_KH"):
             self.assertEqual(self.env["res.lang"]._lang_get(code).date_format, "%d/%m/%Y", code)
+
+    def test_provinces_du_cambodge(self):
+        """Les 25 provinces (ISO 3166-2:KH), absentes d'Odoo 19 : adresse des sociétés et pharmacies."""
+        provinces = self.env["res.country.state"].search([("country_id", "=", self.env.ref("base.kh").id)])
+        self.assertEqual(len(provinces), 25)
+        self.assertEqual(self.env.ref("chantrea_kh.state_kh_12").name, "Phnom Penh")
+        self.assertEqual(self.env.ref("chantrea_kh.state_kh_17").code, "KH-17")
