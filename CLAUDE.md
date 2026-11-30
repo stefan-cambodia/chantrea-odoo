@@ -34,11 +34,16 @@ Odoo **19.0 Community** auto-hébergé avec Docker (image `odoo:19.0` épinglée
 ```bash
 scripts/tests.sh --rapide          # tests des modules maison, base « chantrea_test » réutilisée
 scripts/tests.sh                   # idem sur une base neuve (~6 min)
+scripts/tests.sh --profil pharmacie [--rapide]   # base d'un client pharmacie (« pharmacie_test »)
+CHANTREA_ENV=.env.pharmacie scripts/mettre_a_jour.sh chantrea_xxx   # démo pharmacie locale (https://localhost:8444)
 scripts/mettre_a_jour.sh chantrea_xxx[,chantrea_yyy]   # -u dans la base de travail « chantrea »
 docker compose logs -f odoo
 docker compose run --rm -T odoo odoo shell -d chantrea --no-http < script.py
 ```
 
+- Profils (`scripts/lib/env.sh`) : `chantrea` (`scripts/modules.txt`) ou `pharmacie`
+  (`scripts/modules_pharmacie.txt`). Les modules pharmacie ne dépendent que de `chantrea_kh`,
+  `chantrea_kh_facture`, `chantrea_caisse`, jamais de `chantrea_base` ni des modules OCA.
 - Source Odoo 19 consultable : `docker compose exec odoo ls /usr/lib/python3/dist-packages/odoo/addons`
   (copier ce qu'il faut lire avec `docker compose cp odoo:<chemin> <dossier temporaire>`).
 - Après une modification JS/XML de la caisse : `docker compose restart odoo` (sinon l'ancien
