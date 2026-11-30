@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="delivrance_view_form" model="ir.ui.view">
+        <field name="name">chantrea.delivrance.form</field>
+        <field name="model">chantrea.delivrance</field>
+        <field name="arch" type="xml">
+            <form string="Dispensing" create="0">
+                <sheet>
+                    <field name="photo" widget="image" class="oe_avatar" readonly="1" options="{'zoom': True}"/>
+                    <div class="oe_title">
+                        <h1><field name="display_name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="type" readonly="1"/>
+                            <field name="order_id" readonly="1"/>
+                            <field name="pharmacie_id" readonly="1"/>
+                            <field name="employe_validateur_id" readonly="1"/>
+                            <field name="date_validation" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="patient_nom"/>
+                            <field name="patient_age"/>
+                            <field name="patient_telephone"/>
+                            <field name="ordonnance_id" invisible="type != 'ordonnance'"/>
+                            <field name="motif_derogation" invisible="type != 'derogation'"/>
+                        </group>
+                    </group>
+                    <field name="line_ids" readonly="1">
+                        <list>
+                            <field name="full_product_name"/>
+                            <field name="qty"/>
+                            <field name="pack_lot_ids" widget="many2many_tags"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="delivrance_view_list" model="ir.ui.view">
+        <field name="name">chantrea.delivrance.list</field>
+        <field name="model">chantrea.delivrance</field>
+        <field name="arch" type="xml">
+            <list string="Dispensings" create="0">
+                <field name="date_validation"/>
+                <field name="type" widget="badge" decoration-warning="type == 'derogation'"/>
+                <field name="pharmacie_id"/>
+                <field name="order_id"/>
+                <field name="patient_nom"/>
+                <field name="produits"/>
+                <field name="numero_ordonnance" optional="show"/>
+                <field name="motif_derogation" optional="show"/>
+                <field name="employe_validateur_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="delivrance_view_search" model="ir.ui.view">
+        <field name="name">chantrea.delivrance.search</field>
+        <field name="model">chantrea.delivrance</field>
+        <field name="arch" type="xml">
+            <search string="Dispensings">
+                <field name="patient_nom"/>
+                <field name="numero_ordonnance"/>
+                <field name="employe_validateur_id"/>
+                <field name="pharmacie_id"/>
+                <filter string="Exceptions" name="derogations" domain="[('type', '=', 'derogation')]"/>
+                <filter string="Prescriptions" name="ordonnances" domain="[('type', '=', 'ordonnance')]"/>
+                <filter string="Approved on" name="date_validation" date="date_validation"/>
+                <group>
+                    <filter string="Pharmacy" name="groupby_pharmacie" context="{'group_by': 'pharmacie_id'}"/>
+                    <filter string="Pharmacist" name="groupby_pharmacien" context="{'group_by': 'employe_validateur_id'}"/>
+                    <filter string="Month" name="groupby_mois" context="{'group_by': 'date_validation:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_delivrances" model="ir.actions.act_window">
+        <field name="name">Dispensings</field>
+        <field name="res_model">chantrea.delivrance</field>
+        <field name="view_mode">list,form,pivot,graph</field>
+    </record>
+
+    <!-- Journal des dérogations : délivrances sans ordonnance, avec leur motif et le pharmacien. -->
+    <record id="action_journal_derogations" model="ir.actions.act_window">
+        <field name="name">Exceptions journal</field>
+        <field name="res_model">chantrea.delivrance</field>
+        <field name="view_mode">list,form,pivot</field>
+        <field name="domain">[('type', '=', 'derogation')]</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_empty_folder">No dispensing exception</p>
+            <p>Prescription medicines sold without a prescription, approved by a pharmacist, appear here with their reason.</p>
+        </field>
+    </record>
+</odoo>

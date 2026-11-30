@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="ordonnance_view_form" model="ir.ui.view">
+        <field name="name">chantrea.ordonnance.form</field>
+        <field name="model">chantrea.ordonnance</field>
+        <field name="arch" type="xml">
+            <form string="Prescription">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_voir_ventes" type="object" class="oe_stat_button" icon="fa-shopping-basket"
+                                invisible="not nb_ventes">
+                            <field name="nb_ventes" widget="statinfo" string="Sales"/>
+                        </button>
+                    </div>
+                    <field name="photo" widget="image" class="oe_avatar" options="{'zoom': True, 'preview_image': 'photo'}"/>
+                    <div class="oe_title">
+                        <label for="numero"/>
+                        <h1><field name="numero" placeholder="Prescription No."/></h1>
+                    </div>
+                    <group>
+                        <group string="Patient">
+                            <field name="patient_nom"/>
+                            <field name="patient_age"/>
+                            <field name="patient_telephone" widget="phone"/>
+                        </group>
+                        <group string="Prescription">
+                            <field name="date"/>
+                            <field name="prescripteur_nom"/>
+                            <field name="prescripteur_etablissement"/>
+                            <field name="pharmacie_id" options="{'no_create': True}"/>
+                            <field name="pharmacien_id" options="{'no_create': True}"/>
+                            <field name="company_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Medicines dispensed" name="medicaments">
+                            <field name="ligne_ids">
+                                <list>
+                                    <field name="order_id"/>
+                                    <field name="full_product_name"/>
+                                    <field name="qty"/>
+                                    <field name="pack_lot_ids" widget="many2many_tags"/>
+                                    <field name="customer_note" string="Dosage"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Notes" name="notes">
+                            <field name="note"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="ordonnance_view_list" model="ir.ui.view">
+        <field name="name">chantrea.ordonnance.list</field>
+        <field name="model">chantrea.ordonnance</field>
+        <field name="arch" type="xml">
+            <list string="Prescriptions">
+                <field name="date"/>
+                <field name="numero"/>
+                <field name="patient_nom"/>
+                <field name="prescripteur_nom"/>
+                <field name="prescripteur_etablissement" optional="show"/>
+                <field name="pharmacie_id" optional="show"/>
+                <field name="pharmacien_id" optional="show"/>
+                <field name="nb_ventes" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="ordonnance_view_search" model="ir.ui.view">
+        <field name="name">chantrea.ordonnance.search</field>
+        <field name="model">chantrea.ordonnance</field>
+        <field name="arch" type="xml">
+            <search string="Prescriptions">
+                <field name="numero"/>
+                <field name="patient_nom"/>
+                <field name="prescripteur_nom"/>
+                <field name="prescripteur_etablissement"/>
+                <field name="pharmacie_id"/>
+                <filter string="Date" name="date" date="date"/>
+                <group>
+                    <filter string="Pharmacy" name="groupby_pharmacie" context="{'group_by': 'pharmacie_id'}"/>
+                    <filter string="Prescriber" name="groupby_prescripteur" context="{'group_by': 'prescripteur_nom'}"/>
+                    <filter string="Month" name="groupby_mois" context="{'group_by': 'date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_ordonnances" model="ir.actions.act_window">
+        <field name="name">Prescriptions</field>
+        <field name="res_model">chantrea.ordonnance</field>
+        <field name="view_mode">list,form,pivot</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_empty_folder">No prescription yet</p>
+            <p>Prescriptions recorded at the till appear here, with the medicines dispensed.</p>
+        </field>
+    </record>
+</odoo>

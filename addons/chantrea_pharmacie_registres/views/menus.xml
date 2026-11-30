@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_ordonnances_racine" name="Prescriptions" parent="chantrea_pharmacie.menu_racine" sequence="30"
+              groups="chantrea_pharmacie.groupe_pharmacien"/>
+    <menuitem id="menu_ordonnances" name="Prescriptions" parent="menu_ordonnances_racine" sequence="10"
+              action="action_ordonnances"/>
+    <menuitem id="menu_delivrances" name="Dispensings" parent="menu_ordonnances_racine" sequence="20"
+              action="action_delivrances"/>
+    <menuitem id="menu_journal_derogations" name="Exceptions journal" parent="menu_ordonnances_racine" sequence="30"
+              action="action_journal_derogations"/>
+</odoo>

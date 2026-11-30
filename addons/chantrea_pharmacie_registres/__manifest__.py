@@ -1,0 +1,21 @@
+{
+    "name": "Chantrea – Registres des pharmacies",
+    # Odoo lit le README comme du reStructuredText : description courte à la place.
+    "description": "Ordonnances, registre des stupéfiants, péremptions, transferts, rapports. "
+                   "Documentation : README.md du module et docs/pharmacy/.",
+    "summary": "Pharmacies : ordonnances et délivrances, journal des dérogations, registre des "
+               "stupéfiants (PDF), alertes de péremption et quarantaine, transferts entre pharmacies, rapports",
+    "version": "19.0.1.0.0",
+    "category": "Sales/Point of Sale",
+    "author": "Chantrea Systems",
+    "license": "LGPL-3",
+    "depends": ["chantrea_pharmacie_pos", "stock_account"],
+    "data": [
+        "security/ir.model.access.csv",
+        "security/regles.xml",
+        "views/ordonnance_views.xml",
+        "views/delivrance_views.xml",
+        "views/menus.xml",
+    ],
+    "installable": True,
+}
