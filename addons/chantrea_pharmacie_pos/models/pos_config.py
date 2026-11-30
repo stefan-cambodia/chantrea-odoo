@@ -14,6 +14,25 @@ class PosConfig(models.Model):
         string="Licence No.", compute="_compute_chantrea_licence_numero", compute_sudo=True,
         help="Number of the licence in force, printed on receipts.")
 
+    # Taux des riels (chantrea_caisse) : celui de la pharmacie, modifiable caisse par caisse.
+    chantrea_taux_mode = fields.Selection(compute="_compute_chantrea_riels_pharmacie", store=True, readonly=False)
+    chantrea_taux_fixe = fields.Float(compute="_compute_chantrea_riels_pharmacie", store=True, readonly=False)
+    chantrea_arrondi_khr = fields.Integer(compute="_compute_chantrea_riels_pharmacie", store=True, readonly=False)
+
+    @api.depends("chantrea_pharmacie_id.chantrea_taux_mode", "chantrea_pharmacie_id.chantrea_taux_fixe",
+                 "chantrea_pharmacie_id.chantrea_arrondi_khr")
+    def _compute_chantrea_riels_pharmacie(self):
+        for config in self:
+            pharmacie = config.chantrea_pharmacie_id
+            if pharmacie:
+                config.chantrea_taux_mode = pharmacie.chantrea_taux_mode
+                config.chantrea_taux_fixe = pharmacie.chantrea_taux_fixe
+                config.chantrea_arrondi_khr = pharmacie.chantrea_arrondi_khr
+            else:  # caisse hors pharmacie : réglages de chantrea_caisse inchangés
+                config.chantrea_taux_mode = config.chantrea_taux_mode or "officiel"
+                config.chantrea_taux_fixe = config.chantrea_taux_fixe or 4000.0
+                config.chantrea_arrondi_khr = config.chantrea_arrondi_khr or 100
+
     @api.depends("chantrea_pharmacie_id.licence_ids")
     def _compute_chantrea_licence_numero(self):
         for config in self:

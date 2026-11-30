@@ -56,3 +56,15 @@ class TestChargement(CaissePharmacieCase):
         self.assertEqual([lot["name"] for lot in lots],
                          [self.lots[(self.amoxicilline, "PROCHE")].name, self.lots[(self.amoxicilline, "LOIN")].name])
         self.assertTrue(all(lot["expiration_date"] for lot in lots))
+
+    def test_taux_des_riels_de_la_pharmacie(self):
+        self.pp.write({"chantrea_taux_mode": "fixe", "chantrea_taux_fixe": 4050, "chantrea_arrondi_khr": 500})
+        self.assertEqual(self.caisse.chantrea_taux_mode, "fixe")
+        self.assertEqual(self.caisse.chantrea_taux_caisse, 4050)
+        self.assertEqual(self.caisse.chantrea_arrondi_khr, 500)
+        autre = self.env["pos.config"].browse(self.sr.action_nouvelle_caisse()["res_id"])
+        self.assertEqual(autre.chantrea_taux_mode, "officiel", "chaque pharmacie a son taux")
+        # Exception pour une caisse, gardée tant que la pharmacie ne change pas son réglage.
+        self.caisse.chantrea_taux_fixe = 4100
+        self.assertEqual(self.caisse.chantrea_taux_caisse, 4100)
+        self.assertTrue(autre.module_pos_hr, "caisse de pharmacie connectée avec les employés")

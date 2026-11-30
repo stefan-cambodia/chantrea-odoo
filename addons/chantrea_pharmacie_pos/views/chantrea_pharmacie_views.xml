@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="pharmacie_view_form" model="ir.ui.view">
+        <field name="name">chantrea.pharmacie.form.inherit.pos</field>
+        <field name="model">chantrea.pharmacie</field>
+        <field name="inherit_id" ref="chantrea_pharmacie.pharmacie_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='vat']/.." position="after">
+                <group string="Riels at the till" name="chantrea_riels" invisible="not id">
+                    <field name="chantrea_taux_mode" widget="radio"/>
+                    <field name="chantrea_taux_fixe" invisible="chantrea_taux_mode != 'fixe'"
+                           required="chantrea_taux_mode == 'fixe'"/>
+                    <field name="chantrea_arrondi_khr"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

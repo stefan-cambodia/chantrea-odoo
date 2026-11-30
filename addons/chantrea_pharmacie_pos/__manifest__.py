@@ -13,6 +13,7 @@
         "security/ir.model.access.csv",
         "security/regles.xml",
         "views/res_config_settings_views.xml",
+        "views/chantrea_pharmacie_views.xml",
     ],
     "assets": {
         "point_of_sale._assets_pos": [
