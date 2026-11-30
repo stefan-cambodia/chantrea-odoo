@@ -1,5 +1,7 @@
 import logging
 
+from markupsafe import Markup
+
 from odoo import api, fields, models
 from odoo.fields import Command
 
@@ -24,11 +26,12 @@ class PosOrder(models.Model):
         # (même traitement qu'Odoo pour les lignes et les paiements, par uuid).
         if existing_order and order.get("chantrea_delivrance_ids"):
             existantes = {d.uuid: d.id for d in existing_order.chantrea_delivrance_ids}
-            for commande in order["chantrea_delivrance_ids"]:
-                if (len(commande) == 3 and commande[0] == Command.CREATE
-                        and commande[2].get("uuid") in existantes):
-                    commande[0] = Command.UPDATE
-                    commande[1] = existantes[commande[2]["uuid"]]
+            order["chantrea_delivrance_ids"] = [
+                [Command.UPDATE, existantes[commande[2]["uuid"]], commande[2]]
+                if len(commande) == 3 and commande[0] == Command.CREATE and commande[2].get("uuid") in existantes
+                else commande
+                for commande in order["chantrea_delivrance_ids"]
+            ]
         return super()._process_order(order, existing_order)
 
     def _process_saved_order(self, draft):
@@ -88,11 +91,14 @@ class PosOrder(models.Model):
         if not anomalies:
             return
         commande.write({"chantrea_anomalie": "\n".join(anomalies), "chantrea_a_verifier": True})
+        liste = Markup("<ul>%s</ul>") % Markup().join(Markup("<li>%s</li>") % a for a in anomalies)
+        commande.message_post(body=Markup("%s%s") % (self.env._("Pharmacy rules not met:"), liste))
+        # Les commandes de caisse n'ont pas d'activités : rappel sur la fiche de la pharmacie.
         pharmacie = commande.config_id.chantrea_pharmacie_id
-        commande.activity_schedule(
+        pharmacie.activity_schedule(
             "mail.mail_activity_data_todo",
-            summary=self.env._("Check the pharmacy rules of %s", commande.name),
-            note="<br/>".join(anomalies),
+            summary=self.env._("Check the sale %s", commande.name),
+            note=Markup("%s%s") % (commande._get_html_link(), liste),
             user_id=pharmacie._destinataire_des_rappels().id,
         )
         _logger.info("Vente %s (%s) : %d écart(s) aux règles de la pharmacie.",

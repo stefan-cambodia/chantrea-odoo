@@ -1,0 +1,254 @@
+// Caisse de pharmacie : visa, lots FEFO et péremption, ordonnances et dérogations validées
+// par le PIN d'un pharmacien, contrôle avant paiement. Tout fonctionne hors ligne (lots et
+// pharmaciens chargés à l'ouverture), le serveur revérifie à la synchronisation.
+import { _t } from "@web/core/l10n/translation";
+import { patch } from "@web/core/utils/patch";
+import { AlertDialog } from "@web/core/confirmation_dialog/confirmation_dialog";
+import { PosStore } from "@point_of_sale/app/services/pos_store";
+import { ProductScreen } from "@point_of_sale/app/screens/product_screen/product_screen";
+import OrderPaymentValidation from "@point_of_sale/app/utils/order_payment_validation";
+import { ask, makeAwaitable } from "@point_of_sale/app/utils/make_awaitable_dialog";
+import { DelivranceDialog } from "@chantrea_pharmacie_pos/js/delivrance_dialog";
+import { controleVisa, estPerime, exigeDelivrance, lotsDisponibles } from "@chantrea_pharmacie_pos/js/regles";
+
+const { DateTime } = luxon;
+
+/** Médicaments d'une commande qui exigent une délivrance validée et n'en ont pas. */
+export function lignesSansDelivrance(order) {
+    return order
+        .getOrderlines()
+        .filter(
+            (line) =>
+                line.qty > 0 &&
+                exigeDelivrance(line.product_id?.product_tmpl_id?.chantrea_delivrance) &&
+                !line.chantrea_delivrance_id
+        );
+}
+
+patch(PosStore.prototype, {
+    get chantreaPharmacie() {
+        return Boolean(this.config.chantrea_pharmacie_id);
+    },
+
+    /** Quantités de chaque lot déjà prises dans les commandes en cours de la caisse. */
+    chantreaLotsUtilises(product) {
+        const utilises = {};
+        for (const lot of this.models["pos.pack.operation.lot"].getAll()) {
+            const ligne = lot.pos_order_line_id;
+            if (ligne?.product_id?.id === product.id && ligne.order_id?.state === "draft") {
+                utilises[lot.lot_name] = (utilises[lot.lot_name] || 0) + (ligne.qty || 0);
+            }
+        }
+        return utilises;
+    },
+
+    /** Lot de l'instantané chargé à l'ouverture (nom, péremption, quantité). */
+    chantreaLotConnu(product, nom) {
+        return this.models["stock.lot"]?.find((lot) => lot.product_id?.id === product.id && lot.name === nom);
+    },
+
+    /** Lots vendables d'un médicament, le premier à périmer en tête. En ligne : stock du serveur ;
+     *  hors ligne : instantané de l'ouverture. */
+    async chantreaLotsVendables(product) {
+        let lots;
+        try {
+            lots = await this.data.call("pos.order.line", "get_existing_lots", [
+                this.company.id,
+                this.config.id,
+                product.id,
+            ]);
+        } catch {
+            lots = (this.models["stock.lot"]?.getAll() || [])
+                .filter((lot) => lot.product_id?.id === product.id)
+                .map((lot) => ({ name: lot.name, expiration_date: lot.expiration_date, product_qty: lot._chantrea_quantite }));
+        }
+        return lotsDisponibles(lots, this.chantreaLotsUtilises(product), Date.now());
+    },
+
+    /** Message d'erreur si ce lot ne peut pas être vendu, sinon null. */
+    async chantreaRefusLot(product, nom) {
+        const connu = this.chantreaLotConnu(product, nom);
+        if (connu && estPerime(connu.expiration_date, Date.now())) {
+            return _t("Lot %(lot)s of %(product)s has expired: it cannot be sold.", {
+                lot: nom,
+                product: product.display_name,
+            });
+        }
+        if (!connu && !(await this.chantreaLotsVendables(product)).some((lot) => lot.name === nom)) {
+            return _t("Lot %(lot)s of %(product)s is not in the stock of this pharmacy.", {
+                lot: nom,
+                product: product.display_name,
+            });
+        }
+        return null;
+    },
+
+    async editLots(product, packLotLinesToEdit) {
+        if (!this.chantreaPharmacie || !product.product_tmpl_id?.chantrea_medicament) {
+            return super.editLots(...arguments);
+        }
+        if (!packLotLinesToEdit.length) {
+            // Nouvelle ligne : le lot qui périme le premier, sans rien demander (FEFO).
+            const lots = await this.chantreaLotsVendables(product);
+            if (!lots.length) {
+                this.dialog.add(AlertDialog, {
+                    title: _t("No lot available"),
+                    body: _t("No lot of %s can be sold in this pharmacy (expired lots are excluded).", product.display_name),
+                });
+                return null;
+            }
+            return { newPackLotLines: [{ lot_name: lots[0].name }] };
+        }
+        // Lot changé à la main : refusé s'il est périmé ou absent du stock.
+        const resultat = await super.editLots(...arguments);
+        if (!resultat) {
+            return resultat;
+        }
+        const noms = [
+            ...Object.values(resultat.modifiedPackLotLines || {}),
+            ...(resultat.newPackLotLines || []).map((lot) => lot.lot_name),
+        ];
+        for (const nom of noms) {
+            const refus = await this.chantreaRefusLot(product, nom);
+            if (refus) {
+                this.dialog.add(AlertDialog, { title: _t("Lot refused"), body: refus });
+                return null;
+            }
+        }
+        return resultat;
+    },
+
+    async addLineToOrder(vals, order, opts = {}, configure = true) {
+        const modele = typeof vals.product_tmpl_id === "number"
+            ? this.data.models["product.template"].get(vals.product_tmpl_id)
+            : vals.product_tmpl_id;
+        if (!this.chantreaPharmacie || !modele?.chantrea_medicament) {
+            return super.addLineToOrder(...arguments);
+        }
+        // Visa du Ministère absent ou expiré : avertissement ou refus, selon le réglage.
+        const visa = controleVisa(modele.chantrea_etat_visa, this.config.chantrea_controle_visa);
+        if (visa === "blocage") {
+            this.dialog.add(AlertDialog, {
+                title: _t("Sale refused"),
+                body: _t("%s has no valid Ministry of Health registration (visa).", modele.display_name),
+            });
+            return;
+        }
+        if (visa === "avertissement") {
+            const confirme = await ask(this.dialog, {
+                title: _t("Ministry registration"),
+                body: _t("%s has no valid Ministry of Health registration (visa). Sell it anyway?", modele.display_name),
+            });
+            if (!confirme) {
+                return;
+            }
+        }
+        // Lot lu dans un code-barres (GS1) : refusé s'il est périmé ou absent du stock.
+        if (opts.code?.type === "lot") {
+            const produit = vals.product_id || modele.product_variant_ids[0];
+            const refus = await this.chantreaRefusLot(produit, opts.code.code);
+            if (refus) {
+                this.dialog.add(AlertDialog, { title: _t("Lot refused"), body: refus });
+                return;
+            }
+        }
+        const line = await super.addLineToOrder(...arguments);
+        if (!line || line.qty < 0) {
+            return line;
+        }
+        if (modele.chantrea_delivrance === "conseil") {
+            this.notification.add(_t("%s: give the pharmacist's advice.", modele.display_name), { type: "info" });
+        }
+        if (exigeDelivrance(modele.chantrea_delivrance) && !line.chantrea_delivrance_id) {
+            if (!(await this.chantreaDemanderDelivrance(order, line, modele))) {
+                line.delete();
+                return;
+            }
+        }
+        return line;
+    },
+
+    /** Ordonnance ou dérogation pour une ligne, validée par un pharmacien. Faux si abandonnée. */
+    async chantreaDemanderDelivrance(order, line, modele) {
+        const pharmaciens = this.models["hr.employee"]?.filter((e) => e.chantrea_pharmacien) || [];
+        if (!pharmaciens.length) {
+            this.dialog.add(AlertDialog, {
+                title: _t("No pharmacist"),
+                body: _t(
+                    "A pharmacist must approve this medicine, but no pharmacist is set up on this till " +
+                        "(employees with « Pharmacist » ticked, and « Log in with Employees » enabled)."
+                ),
+            });
+            return false;
+        }
+        const caissier = this.getCashier?.();
+        const pharmacienConnecte =
+            caissier?.chantrea_pharmacien && !this.config.chantrea_pin_pharmacien_connecte ? caissier : null;
+        const existantes = (order.chantrea_delivrance_ids || []).filter((d) => d.type === "ordonnance");
+        const saisie = await makeAwaitable(this.dialog, DelivranceDialog, {
+            produit: modele.display_name,
+            delivrance: modele.chantrea_delivrance,
+            existantes,
+            pharmaciens,
+            pharmacienConnecte,
+        });
+        if (!saisie) {
+            return false;
+        }
+        if (saisie.existante) {
+            line.update({ chantrea_delivrance_id: saisie.existante });
+            return true;
+        }
+        const { valeurs, pharmacien } = saisie;
+        const delivrance = this.models["chantrea.delivrance"].create({
+            ...valeurs,
+            date_ordonnance: valeurs.date_ordonnance ? DateTime.fromISO(valeurs.date_ordonnance) : false,
+            order_id: order,
+            employe_validateur_id: pharmacien,
+            date_validation: DateTime.now(),
+        });
+        line.update({ chantrea_delivrance_id: delivrance });
+        return true;
+    },
+});
+
+// Code GS1 (DataMatrix) avec date de péremption (AI 17) : médicament périmé refusé au scan.
+patch(ProductScreen.prototype, {
+    async _barcodeGS1Action(parsed_results) {
+        const peremption = parsed_results.find((element) => element.type === "expiration_date");
+        if (this.pos.chantreaPharmacie && peremption?.value instanceof Date) {
+            const finDuJour = new Date(peremption.value);
+            finDuJour.setHours(23, 59, 59, 999);
+            if (finDuJour.getTime() < Date.now()) {
+                this.sound.play("scan-error");
+                this.dialog.add(AlertDialog, {
+                    title: _t("Expired medicine"),
+                    body: _t("The scanned box expired on %s: it cannot be sold.", peremption.value.toLocaleDateString()),
+                });
+                return;
+            }
+        }
+        return super._barcodeGS1Action(...arguments);
+    },
+});
+
+// Paiement : impossible tant qu'un médicament sur ordonnance n'a pas sa délivrance validée.
+patch(OrderPaymentValidation.prototype, {
+    async isOrderValid(isForceValidate) {
+        if (this.pos.chantreaPharmacie) {
+            const manquantes = lignesSansDelivrance(this.order);
+            if (manquantes.length) {
+                this.pos.dialog.add(AlertDialog, {
+                    title: _t("Prescription required"),
+                    body: _t(
+                        "These medicines need a prescription or an exception approved by a pharmacist: %s. " +
+                            "Remove them and add them again to enter it.",
+                        manquantes.map((line) => line.product_id.display_name).join(", ")
+                    ),
+                });
+                return false;
+            }
+        }
+        return super.isOrderValid(...arguments);
+    },
+});

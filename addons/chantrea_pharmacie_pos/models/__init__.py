@@ -6,3 +6,5 @@ from . import pos_config
 from . import product_template
 from . import hr_employee
 from . import stock_lot
+from . import chantrea_pharmacie
+from . import res_config_settings

@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+
+    <!-- Fenêtre de délivrance : ordonnance (ou dérogation) + validation par un pharmacien. -->
+    <t t-name="chantrea_pharmacie_pos.DelivranceDialog">
+        <Dialog title.translate="Prescription required" size="'lg'">
+            <div class="chantrea-delivrance-dialog d-flex flex-column gap-3">
+                <div class="alert mb-0" t-att-class="stupefiant ? 'alert-danger' : 'alert-warning'" role="alert">
+                    <strong t-esc="props.produit"/>
+                    <span t-if="stupefiant"> — narcotic or psychotropic: prescription required, no exception.</span>
+                    <span t-else=""> — prescription only: prescription, or exception approved by a pharmacist.</span>
+                </div>
+
+                <div t-if="props.existantes.length" class="d-flex flex-column gap-1">
+                    <label class="form-label fw-bold mb-0" for="chantrea_reprise">Prescription</label>
+                    <select id="chantrea_reprise" class="form-select" t-model="state.reprise">
+                        <option t-foreach="props.existantes" t-as="existante" t-key="existante.uuid" t-att-value="existante.uuid">
+                            Same prescription: <t t-esc="existante.numero_ordonnance"/> (<t t-esc="existante.patient_nom"/>)
+                        </option>
+                        <option value="">Another prescription…</option>
+                    </select>
+                </div>
+
+                <t t-if="!state.reprise">
+                    <div t-if="!stupefiant" class="btn-group" role="group">
+                        <button type="button" class="btn" t-att-class="state.type === 'ordonnance' ? 'btn-primary' : 'btn-outline-primary'"
+                                t-on-click="() => state.type = 'ordonnance'">Prescription</button>
+                        <button type="button" class="btn" t-att-class="state.type === 'derogation' ? 'btn-primary' : 'btn-outline-primary'"
+                                t-on-click="() => state.type = 'derogation'">Exception without prescription</button>
+                    </div>
+
+                    <div class="row g-2">
+                        <div class="col-md-6">
+                            <label class="form-label mb-0" for="chantrea_patient_nom">Patient</label>
+                            <input id="chantrea_patient_nom" class="form-control" t-model="state.patient_nom"/>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label mb-0" for="chantrea_patient_age">Age</label>
+                            <input id="chantrea_patient_age" type="number" min="0" class="form-control" t-model="state.patient_age"/>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label mb-0" for="chantrea_patient_telephone">Phone (optional)</label>
+                            <input id="chantrea_patient_telephone" type="tel" class="form-control" t-model="state.patient_telephone"/>
+                        </div>
+                    </div>
+
+                    <t t-if="state.type === 'ordonnance'">
+                        <div class="row g-2">
+                            <div class="col-md-6">
+                                <label class="form-label mb-0" for="chantrea_prescripteur">Prescriber</label>
+                                <input id="chantrea_prescripteur" class="form-control" t-model="state.prescripteur_nom" placeholder="Dr …"/>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label mb-0" for="chantrea_etablissement">Hospital / clinic</label>
+                                <input id="chantrea_etablissement" class="form-control" t-model="state.prescripteur_etablissement"/>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label mb-0" for="chantrea_numero">Prescription No.</label>
+                                <input id="chantrea_numero" class="form-control" t-model="state.numero_ordonnance"/>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label mb-0" for="chantrea_date">Prescription date</label>
+                                <input id="chantrea_date" type="date" class="form-control" t-model="state.date_ordonnance"/>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="form-label mb-0" for="chantrea_photo">Photo of the prescription (optional)</label>
+                            <input id="chantrea_photo" type="file" accept="image/*" capture="environment" class="form-control"
+                                   t-on-change="choisirPhoto"/>
+                            <small t-if="state.photo" class="text-success"><i class="fa fa-check me-1"/>Photo attached</small>
+                        </div>
+                    </t>
+                    <div t-else="">
+                        <label class="form-label mb-0" for="chantrea_motif">Reason for the exception</label>
+                        <textarea id="chantrea_motif" class="form-control" rows="2" t-model="state.motif_derogation"
+                                  placeholder="e.g. renewal of a long-term treatment, prescription forgotten"/>
+                    </div>
+
+                    <div class="row g-2 align-items-end border-top pt-3">
+                        <div class="col-md-7">
+                            <label class="form-label mb-0" for="chantrea_pharmacien">Approved by pharmacist</label>
+                            <select id="chantrea_pharmacien" class="form-select" t-model="state.pharmacien_id">
+                                <option t-foreach="props.pharmaciens" t-as="pharmacien" t-key="pharmacien.id"
+                                        t-att-value="pharmacien.id" t-esc="pharmacien.name"/>
+                            </select>
+                        </div>
+                        <div class="col-md-5">
+                            <t t-if="sansPin">
+                                <span class="text-muted"><i class="fa fa-user-md me-1"/>Pharmacist logged in at the till</span>
+                            </t>
+                            <t t-else="">
+                                <label class="form-label mb-0" for="chantrea_pin">Pharmacist's PIN</label>
+                                <input id="chantrea_pin" type="password" inputmode="numeric" autocomplete="off"
+                                       class="form-control" t-model="state.pin" t-on-keydown="(ev) => ev.key === 'Enter' and confirmer()"/>
+                            </t>
+                        </div>
+                    </div>
+                </t>
+
+                <div t-if="state.erreurs.length" class="alert alert-danger mb-0" role="alert">
+                    <div t-foreach="state.erreurs" t-as="erreur" t-key="erreur_index" t-esc="erreur"/>
+                </div>
+            </div>
+            <t t-set-slot="footer">
+                <button class="btn btn-primary btn-lg" t-on-click="confirmer">Approve</button>
+                <button class="btn btn-secondary btn-lg" t-on-click="props.close">Cancel</button>
+            </t>
+        </Dialog>
+    </t>
+
+    <!-- Ligne de commande (écran de vente) : ordonnance ou dérogation et pharmacien validateur. -->
+    <t t-name="chantrea_pharmacie_pos.Orderline" t-inherit="point_of_sale.Orderline" t-inherit-mode="extension">
+        <xpath expr="//li[@t-if='vals.lotLines']" position="before">
+            <li t-if="!vals.isReceipt and line.chantrea_delivrance_id" class="chantrea-delivrance-ligne text-muted">
+                <t t-set="delivrance" t-value="line.chantrea_delivrance_id"/>
+                <i class="fa fa-file-text-o me-1"/>
+                <t t-if="delivrance.type === 'derogation'">Exception</t>
+                <t t-else="">Prescription <t t-esc="delivrance.numero_ordonnance"/></t>
+                · <t t-esc="delivrance.employe_validateur_id?.name"/>
+            </li>
+        </xpath>
+    </t>
+</templates>

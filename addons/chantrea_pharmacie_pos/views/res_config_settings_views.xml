@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.chantrea.pharmacie.pos</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="chantrea_pharmacie.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@name='chantrea_licences']" position="before">
+                <block title="Tills" name="chantrea_caisses">
+                    <setting id="chantrea_police_ticket" string="Khmer font of receipts"
+                             help="Both fonts are embedded in the till, so receipts print the same on every device.">
+                        <field name="chantrea_police_ticket" widget="radio"/>
+                    </setting>
+                    <setting id="chantrea_pin_pharmacien_connecte"
+                             help="By default, a pharmacist logged in at the till approves prescriptions without typing their PIN again.">
+                        <field name="chantrea_pin_pharmacien_connecte"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

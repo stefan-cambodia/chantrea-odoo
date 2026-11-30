@@ -12,6 +12,7 @@
     "data": [
         "security/ir.model.access.csv",
         "security/regles.xml",
+        "views/res_config_settings_views.xml",
     ],
     "assets": {
         "point_of_sale._assets_pos": [
@@ -20,5 +21,6 @@
             "chantrea_pharmacie_pos/static/src/scss/**/*",
         ],
     },
+    "post_init_hook": "post_init_hook",
     "installable": True,
 }
