@@ -68,7 +68,7 @@ class TestStockOuverture(PharmacieCase):
             "TPARA;L5;2027-01-01;0;\n"               # quantité nulle
             "8850000000999;;;5;3.5\n")               # par code-barres, sans lot
         lignes = assistant.ligne_ids
-        self.assertEqual(lignes[0].peremption.date(), date(2027, 6, 30))
+        self.assertEqual(lignes[0].peremption, date(2027, 6, 30))
         self.assertAlmostEqual(lignes[0].cout, 0.02)
         self.assertTrue(lignes[1].perime)
         self.assertFalse(lignes[1].erreur)

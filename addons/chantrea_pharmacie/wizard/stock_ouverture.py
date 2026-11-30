@@ -153,11 +153,11 @@ class ChantreaStockOuverture(models.TransientModel):
                 if existant.expiration_date and peremption and existant.expiration_date.date() != peremption:
                     erreurs.append(self.env._("lot %(lot)s already exists with another expiry date (%(date)s)",
                                               lot=lot_nom, date=existant.expiration_date.date()))
-            echeance = datetime.combine(peremption, time.min) if peremption else False
             valeurs_lignes.append({
                 "numero": numero, "produit_texte": colonnes.get("produit"), "product_id": produit.id or False,
-                "lot_nom": lot_nom, "peremption": echeance, "quantite": quantite or 0.0, "cout": cout or 0.0,
-                "perime": bool(echeance and echeance < maintenant), "erreur": "; ".join(erreurs),
+                "lot_nom": lot_nom, "peremption": peremption or False, "quantite": quantite or 0.0,
+                "cout": cout or 0.0, "perime": bool(peremption and datetime.combine(peremption, time.min) < maintenant),
+                "erreur": "; ".join(erreurs),
             })
         if not valeurs_lignes:
             raise UserError(self.env._("The file has no lines."))
@@ -195,7 +195,7 @@ class ChantreaStockOuverture(models.TransientModel):
                 lot = Lot.search([("product_id", "=", ligne.product_id.id), ("name", "=", ligne.lot_nom)], limit=1)
                 if not lot:
                     lot = Lot.create({"name": ligne.lot_nom, "product_id": ligne.product_id.id,
-                                      "expiration_date": ligne.peremption})
+                                      "expiration_date": ligne.peremption and datetime.combine(ligne.peremption, time.min)})
             emplacement = quarantaine if ligne.perime else stock
             a_ajouter[(ligne.product_id, emplacement, lot)] += ligne.quantite
         quants = Quant.browse()
@@ -222,7 +222,7 @@ class ChantreaStockOuvertureLigne(models.TransientModel):
     produit_texte = fields.Char(string="In the file")
     product_id = fields.Many2one("product.product", string="Product")
     lot_nom = fields.Char(string="Lot")
-    peremption = fields.Datetime(string="Expiry date")
+    peremption = fields.Date(string="Expiry date")
     quantite = fields.Float(string="Quantity", digits="Product Unit")
     cout = fields.Float(string="Unit cost", digits="Product Price")
     perime = fields.Boolean(string="Expired", help="Expired lot: it goes straight to quarantine.")

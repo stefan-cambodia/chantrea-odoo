@@ -29,11 +29,11 @@
                         <field name="produit_texte"/>
                         <field name="product_id"/>
                         <field name="lot_nom"/>
-                        <field name="peremption" widget="date"/>
+                        <field name="peremption"/>
                         <field name="quantite"/>
                         <field name="cout" optional="show"/>
-                        <field name="perime" optional="show"/>
-                        <field name="erreur"/>
+                        <field name="perime" optional="hide"/>
+                        <field name="erreur" class="text-wrap text-break"/>
                     </list>
                 </field>
                 <footer>
