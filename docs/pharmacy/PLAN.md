@@ -1,6 +1,6 @@
 # Pharmacies au Cambodge — plan
 
-État : **validé le 30/11/2026** (« vas-y ») ; **lots 0 à 3 terminés le 30/11/2026** ; lot 4 (optionnel) en attente de ta décision. Décisions et hypothèses :
+État : **validé le 30/11/2026** (« vas-y ») ; **lots 0 à 4 terminés le 30/11/2026**. Décisions et hypothèses :
 [DECISIONS.md](DECISIONS.md). Les règles réglementaires sont des hypothèses à valider avec le
 pharmacien responsable : elles sont configurables, jamais codées en dur.
 
@@ -332,7 +332,7 @@ comprimé + blister + boîte ; plusieurs lots par produit dont **un périmé** e
 | **1** ✅ | socle back-office | 1. squelette, groupes, réglages ; 2. pharmacies, branches, entrepôt, FEFO, quarantaine ; 3. licences + alerte ; 4. médicaments, listes, visa, conditionnements ; 5. liaison caisse ; 6. règles d'accès + tests de cloisonnement ; 7. traductions, README ; 8. démo |
 | **2** ✅ | caisse de pharmacie | 1. chargement des données ; 2. lots FEFO, blocage, GS1 ; 3. délivrance : ordonnance + PIN, dérogation, stupéfiants ; 4. contrôles serveur ; 5. taux par pharmacie ; 6. ticket bilingue + deux polices khmères au choix (réglage admin) ; 7. tours ; 8. README, traductions |
 | **3** ✅ | registres et pilotage | 1. ordonnances ; 2. registre des stupéfiants + PDF ; 3. dérogations ; 4. péremptions, quarantaine ; 5. réappro et transferts entre pharmacies ; 6. rapports et tableau de bord |
-| **4** (option) | données patients avancées (allergies, historique, consentement) ; KHQR par pharmacie (compte Bakong par branche) | le KHQR dynamique existe déjà dans `chantrea_caisse` |
+| **4** ✅ (option) | données patients ; KHQR par pharmacie | 1. KHQR par pharmacie (compte Bakong de la branche, moyens $ et ៛ sur ses caisses, D39) ; 2. patients : consentement, allergies (alerte à la caisse), notes de santé réservées aux pharmaciens, historique des délivrances (D38). Le KHQR dynamique vérifié auprès de Bakong existait déjà (`chantrea_caisse`). |
 
 À la fin de chaque lot : récapitulatif, test à la main, limites, mise à jour de ce plan et de
 DECISIONS.md, puis attente du feu vert.
