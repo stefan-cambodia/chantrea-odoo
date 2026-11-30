@@ -65,6 +65,7 @@ Vérifié le 22/11/2026 avec `scripts/verifier_modules.sh` : tous à l'état *in
 | Module | Licence | Étape | État |
 |---|---|---|---|
 | chantrea_kh | LGPL-3 | lot 0 pharmacies | socle commun à toutes les bases au Cambodge (USD + KHR, langues, chiffres et dates khmers, libellés bilingues, correctif KHQR, expéditeur des courriels) : installé, testé |
+| chantrea_pharmacie | LGPL-3 | lot 1 pharmacies | pharmacies (branches, entrepôts FEFO, quarantaine), licences, médicaments, liaison caisses, profils d'accès : installé dans les bases pharmacie, testé |
 | chantrea_base | LGPL-3 | 2 | propre à Chantrea Systems (société, logo, groupes, double authentification, portail sur invitation) : installé, testé |
 | chantrea_kh_facture | LGPL-3 | 2 | installé, testé |
 | chantrea_parc | AGPL-3 (dépend de fieldservice) | 5 et 6 | parc et interventions signées installés, testés |

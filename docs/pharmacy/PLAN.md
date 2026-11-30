@@ -1,6 +1,6 @@
 # Pharmacies au Cambodge — plan
 
-État : **validé le 30/11/2026** (« vas-y ») ; **lot 0 terminé le 30/11/2026**, lot 1 en attente de ton feu vert. Décisions et hypothèses :
+État : **validé le 30/11/2026** (« vas-y ») ; **lots 0 et 1 terminés le 30/11/2026**, lot 2 en attente de ton feu vert. Décisions et hypothèses :
 [DECISIONS.md](DECISIONS.md). Les règles réglementaires sont des hypothèses à valider avec le
 pharmacien responsable : elles sont configurables, jamais codées en dur.
 
@@ -87,7 +87,17 @@ Aujourd'hui `chantrea_caisse` → `chantrea_kh_facture` → `chantrea_base`, et 
 
 Noms techniques en français (D4), libellés en anglais.
 
-### 3.1 Pharmacies (`chantrea_pharmacie`, lot 1)
+### 3.1 Pharmacies (`chantrea_pharmacie`, lot 1 — terminé)
+
+Bilan du lot 1 : 49 tests du module (109 avec les modules dont il dépend ; profil Chantrea : 149), démo chargée dans la
+base `pharmacie`, contrôle dans le navigateur. Écarts au plan :
+- la pharmacie d'une caisse **découle de sa branche** (champ calculé) au lieu d'être saisie (D23) ;
+- les pharmacies et licences sont visibles de toute personne affectée, branche cochée ou non (D24) ;
+- `taux_mode`/`taux_fixe` par pharmacie : reportés au lot 2, avec la caisse ;
+- les 25 provinces du Cambodge, absentes d'Odoo 19, ajoutées à `chantrea_kh` ;
+- les champs de la fiche ci-dessous portent leurs noms définitifs (`nom_km`, `horaires_id`,
+  `quarantaine_location_id`, `nb_caisses`, `ventes_du_jour`…).
+
 
 **`chantrea.pharmacie`** (`mail.thread`, `mail.activity.mixin`)
 
@@ -290,7 +300,7 @@ comprimé + blister + boîte ; plusieurs lots par produit dont **un périmé** e
 | Lot | Contenu | Étapes (≈ un commit chacune) |
 |---|---|---|
 | **0** ✅ | séparation `chantrea_kh`, profils de base, projet Compose « pharmacie » | 1. `chantrea_kh` + déplacement du générique ; 2. dépendances et imports des modules existants ; 3. profils dans les scripts ; 4. Compose pharmacie |
-| **1** | socle back-office | 1. squelette, groupes, réglages ; 2. pharmacies, branches, entrepôt, FEFO, quarantaine ; 3. licences + alerte ; 4. médicaments, listes, visa, conditionnements ; 5. liaison caisse ; 6. règles d'accès + tests de cloisonnement ; 7. traductions, README ; 8. démo |
+| **1** ✅ | socle back-office | 1. squelette, groupes, réglages ; 2. pharmacies, branches, entrepôt, FEFO, quarantaine ; 3. licences + alerte ; 4. médicaments, listes, visa, conditionnements ; 5. liaison caisse ; 6. règles d'accès + tests de cloisonnement ; 7. traductions, README ; 8. démo |
 | **2** | caisse de pharmacie | 1. chargement des données ; 2. lots FEFO, blocage, GS1 ; 3. délivrance : ordonnance + PIN, dérogation, stupéfiants ; 4. contrôles serveur ; 5. taux par pharmacie ; 6. ticket bilingue + police ; 7. tours ; 8. README, traductions |
 | **3** | registres et pilotage | 1. ordonnances ; 2. registre des stupéfiants + PDF ; 3. dérogations ; 4. péremptions, quarantaine ; 5. réappro et transferts entre pharmacies ; 6. rapports et tableau de bord |
 | **4** (option) | données patients avancées (allergies, historique, consentement) ; KHQR par pharmacie (compte Bakong par branche) | le KHQR dynamique existe déjà dans `chantrea_caisse` |
