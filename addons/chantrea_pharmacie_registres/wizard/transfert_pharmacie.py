@@ -50,7 +50,8 @@ class ChantreaTransfertPharmacieLigne(models.TransientModel):
     _name = "chantrea.transfert.pharmacie.ligne"
     _description = "Transfer between pharmacies: line"
 
-    transfert_id = fields.Many2one("chantrea.transfert.pharmacie", required=True, ondelete="cascade")
+    transfert_id = fields.Many2one("chantrea.transfert.pharmacie", string="Transfer", required=True,
+                                   ondelete="cascade")
     product_id = fields.Many2one("product.product", string="Medicine", required=True,
                                  domain="[('is_storable', '=', True)]")
     quantite = fields.Float(string="Quantity", digits="Product Unit", default=1.0,

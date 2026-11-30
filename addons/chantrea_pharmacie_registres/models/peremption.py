@@ -12,8 +12,9 @@ class ChantreaAlertePeremption(models.Model):
     _description = "Expiry reminder sent"
     _order = "id desc"
 
-    lot_id = fields.Many2one("stock.lot", required=True, ondelete="cascade", index=True)
-    pharmacie_id = fields.Many2one("chantrea.pharmacie", required=True, ondelete="cascade", index=True)
+    lot_id = fields.Many2one("stock.lot", string="Lot", required=True, ondelete="cascade", index=True)
+    pharmacie_id = fields.Many2one("chantrea.pharmacie", string="Pharmacy", required=True, ondelete="cascade",
+                                   index=True)
     seuil = fields.Integer(string="Days before expiry", required=True)
 
     _unique_alerte = models.Constraint("unique(lot_id, pharmacie_id, seuil)", "Reminder already sent.")

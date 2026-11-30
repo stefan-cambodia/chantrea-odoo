@@ -42,7 +42,8 @@ class ChantreaOrdonnance(models.Model):
     @api.depends("delivrance_ids.employe_validateur_id")
     def _compute_pharmacien(self):
         for ordonnance in self:
-            ordonnance.pharmacien_id = (ordonnance.delivrance_ids.sorted("id")[:1].employe_validateur_id
+            premiere = ordonnance.delivrance_ids.sorted(lambda d: d.id)[:1]
+            ordonnance.pharmacien_id = (premiere.employe_validateur_id
                                         or ordonnance.pharmacien_id)
 
     @api.depends("numero", "patient_nom")

@@ -1,0 +1,59 @@
+# chantrea_pharmacie_registres — registres et pilotage des pharmacies
+
+Back-office des pharmacies (`chantrea_pharmacie`, `chantrea_pharmacie_pos`) : ordonnances, registre des
+stupéfiants, péremptions et quarantaine, transferts entre pharmacies, rapports. Menus réservés aux
+pharmaciens et aux managers ; chacun ne voit que ses pharmacies.
+
+## Ordonnances (menu *Prescriptions*)
+
+- Au Cambodge l'ordonnance est souvent absente (réglage de la caisse, D33) : une ordonnance est
+  **enregistrée quand le patient en apporte une**. À la réception d'une vente, chaque ordonnance saisie à
+  la caisse est retrouvée (même pharmacie, n°, prescripteur — casse et espaces près — et date) ou créée :
+  patient, prescripteur, établissement, photo, pharmacien, médicaments délivrés (lots, posologie) et ventes.
+  Une ordonnance peut aussi être saisie au back-office.
+- *Dispensings* : toutes les délivrances (ordonnances et dérogations) ; *Exceptions journal* : les
+  dérogations, avec leur motif et le pharmacien qui les a validées.
+
+## Stock et registres (menu *Stock and registers*)
+
+- **Registre des stupéfiants et psychotropes** : tiré des mouvements de stock validés (aucune saisie en
+  double) — entrées, sorties, solde cumulé par pharmacie, produit et lot, n° d'ordonnance des ventes. Un
+  mouvement interne (quarantaine) ne change pas le solde ; un transfert sort d'une pharmacie et entre dans
+  l'autre. **PDF** khmer / anglais par pharmacie et par période : solde d'ouverture, mouvements, solde de
+  clôture, pharmacien responsable et signature.
+- **Péremptions** : chaque jour à 7 h, activité pour le pharmacien responsable de la pharmacie qui détient
+  le lot, à **90** puis **30** jours (réglables) et à la péremption, une seule fois par lot, pharmacie et
+  seuil. Vues *Expiring soon* et *Expired* par pharmacie, bouton **Move to quarantine** (transfert interne
+  validé vers l'emplacement de quarantaine, que les caisses ne voient pas) ; quarantaine automatique en
+  option.
+- **Transferts entre pharmacies** : sur la fiche, « Resupplied by » (réapprovisionnement natif d'Odoo par
+  le transit inter-sociétés des branches) et bouton **Request stock** : livraison chez la pharmacie source
+  (lots en FEFO, jamais périmés), réception chez la destination. Les règles de réapprovisionnement min/max
+  natives (Inventaire › Opérations › Réapprovisionnement) peuvent utiliser ces routes.
+
+## Rapports et tableau de bord (menu *Reporting*)
+
+- Ventes par pharmacie (analyse native des ventes de caisse : pharmacie, caisse, session, vendeur, mois ;
+  chiffre d'affaires, marge, quantités).
+- Valeur du stock par pharmacie (managers du stock : Odoo leur réserve la valeur).
+- Ordonnances et dérogations par pharmacie et par mois ; périmés.
+- Tableau de bord : cartes des pharmacies (caisses, ventes du jour, sessions ouvertes, lots bientôt périmés,
+  lots périmés en stock, licence).
+
+## Configuration
+
+*Pharmacies › Configuration › Settings* (administrateur) : seuils des rappels de péremption, quarantaine
+automatique. Fiche pharmacie : « Resupplied by ».
+
+## Tests
+
+`scripts/tests.sh --profil pharmacie` : ordonnances (création, rapprochement, droits), registre (entrées,
+ventes, quarantaine, cloisonnement, PDF par période), péremptions (seuils, unicité, quarantaine manuelle et
+automatique), transferts (FEFO, réception, registres des deux pharmacies), rapports.
+
+## Limites connues
+
+- Les quantités prescrites ne sont pas saisies à la caisse : une ordonnance n'a pas d'état « partiellement
+  délivrée » ; elle liste ce qui a été délivré.
+- Le registre ne reprend que les mouvements faits dans Odoo : les stocks d'ouverture doivent être saisis
+  par un inventaire (pas par une modification directe des quantités).
