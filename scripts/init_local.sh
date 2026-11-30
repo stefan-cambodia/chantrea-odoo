@@ -42,4 +42,4 @@ docker compose up -d
 scripts/verifier_modules.sh
 echo
 echo "Odoo : https://${DOMAINE}:${HTTPS_PORT}   (identifiant : admin)"
-echo "Courriels de test (Mailpit) : http://localhost:8025"
+echo "Courriels de test (Mailpit) : http://localhost:${MAILPIT_PORT:-8025}"
