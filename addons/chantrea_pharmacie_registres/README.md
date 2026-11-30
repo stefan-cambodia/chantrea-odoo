@@ -61,5 +61,6 @@ automatique), transferts (FEFO, réception, registres des deux pharmacies), rapp
 
 - Les quantités prescrites ne sont pas saisies à la caisse : une ordonnance n'a pas d'état « partiellement
   délivrée » ; elle liste ce qui a été délivré.
-- Le registre ne reprend que les mouvements faits dans Odoo : les stocks d'ouverture doivent être saisis
-  par un inventaire (pas par une modification directe des quantités).
+- Le registre ne reprend que les mouvements faits dans Odoo : le stock d'ouverture passe par l'import
+  *Import opening stock* de la fiche pharmacie (un inventaire), jamais par une modification directe des
+  quantités.

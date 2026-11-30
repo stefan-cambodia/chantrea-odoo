@@ -8,6 +8,8 @@
                 <header>
                     <button name="action_nouvelle_caisse" type="object" string="New till" class="btn-secondary"
                             invisible="not id" groups="chantrea_pharmacie.groupe_manager"/>
+                    <button name="action_stock_ouverture" type="object" string="Import opening stock"
+                            class="btn-secondary" invisible="not id" groups="chantrea_pharmacie.groupe_manager"/>
                 </header>
                 <sheet>
                     <div class="oe_button_box" name="button_box">

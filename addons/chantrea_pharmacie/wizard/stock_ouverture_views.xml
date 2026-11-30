@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="stock_ouverture_view_form" model="ir.ui.view">
+        <field name="name">chantrea.stock.ouverture.form</field>
+        <field name="model">chantrea.stock.ouverture</field>
+        <field name="arch" type="xml">
+            <form string="Opening stock">
+                <div class="alert alert-info" role="status" invisible="ligne_ids">
+                    One line per lot: product (internal reference, barcode or name), lot, expiry date
+                    (2027-06-30, 30/06/2027 or 06/2027), quantity in the product's unit (tablet, bottle…),
+                    unit cost (optional). The stock enters by an inventory adjustment, so the registers
+                    start from the right balance; expired lots go straight to quarantine.
+                    <a href="/chantrea_pharmacie/static/import/stock_ouverture.csv" download="">Download the template</a>
+                </div>
+                <div class="alert alert-danger" role="alert" invisible="not nb_erreurs">
+                    <field name="nb_erreurs" class="oe_inline"/> line(s) in error: correct the file and read it again.
+                </div>
+                <div class="alert alert-warning" role="status" invisible="not nb_perimes">
+                    <field name="nb_perimes" class="oe_inline"/> expired lot(s): they will go to quarantine.
+                </div>
+                <group>
+                    <field name="pharmacie_id"/>
+                    <field name="fichier" filename="nom_fichier"/>
+                    <field name="nom_fichier" invisible="1"/>
+                </group>
+                <field name="ligne_ids" invisible="not ligne_ids">
+                    <list decoration-danger="erreur" decoration-warning="perime and not erreur">
+                        <field name="numero"/>
+                        <field name="produit_texte"/>
+                        <field name="product_id"/>
+                        <field name="lot_nom"/>
+                        <field name="peremption" widget="date"/>
+                        <field name="quantite"/>
+                        <field name="cout" optional="show"/>
+                        <field name="perime" optional="show"/>
+                        <field name="erreur"/>
+                    </list>
+                </field>
+                <footer>
+                    <button name="action_lire" type="object" string="Read the file" class="btn-primary"
+                            invisible="ligne_ids and not nb_erreurs"/>
+                    <button name="action_lire" type="object" string="Read again" class="btn-secondary"
+                            invisible="not ligne_ids or nb_erreurs"/>
+                    <button name="action_appliquer" type="object" string="Validate the opening stock"
+                            class="btn-primary" invisible="not ligne_ids or nb_erreurs"
+                            confirm="The stock of these lots will be added to the pharmacy by an inventory adjustment. Continue?"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

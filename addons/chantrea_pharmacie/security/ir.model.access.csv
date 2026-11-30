@@ -11,3 +11,5 @@ access_voie_utilisateur,chantrea.pharmacie.voie utilisateur,model_chantrea_pharm
 access_voie_manager,chantrea.pharmacie.voie manager,model_chantrea_pharmacie_voie,groupe_manager,1,1,1,1
 access_classe_utilisateur,chantrea.pharmacie.classe utilisateur,model_chantrea_pharmacie_classe,base.group_user,1,0,0,0
 access_classe_manager,chantrea.pharmacie.classe manager,model_chantrea_pharmacie_classe,groupe_manager,1,1,1,1
+access_stock_ouverture_manager,chantrea.stock.ouverture manager,model_chantrea_stock_ouverture,groupe_manager,1,1,1,1
+access_stock_ouverture_ligne_manager,chantrea.stock.ouverture.ligne manager,model_chantrea_stock_ouverture_ligne,groupe_manager,1,1,1,1

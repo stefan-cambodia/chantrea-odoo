@@ -32,6 +32,7 @@
         "views/pos_config_views.xml",
         "views/hr_employee_views.xml",
         "views/menus.xml",
+        "wizard/stock_ouverture_views.xml",
     ],
     "installable": True,
     "application": True,

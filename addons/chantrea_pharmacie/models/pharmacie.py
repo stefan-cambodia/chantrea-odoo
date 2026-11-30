@@ -240,6 +240,12 @@ class ChantreaPharmacie(models.Model):
         action["name"] = self.env._("Stock of %s", self.name)
         return action
 
+    def action_stock_ouverture(self):
+        """Stock d'ouverture importé d'un fichier, par inventaire (D42)."""
+        self.ensure_one()
+        assistant = self.env["chantrea.stock.ouverture"].create({"pharmacie_id": self.id})
+        return assistant._rouvrir()
+
     def action_nouvelle_caisse(self):
         """Caisse créée dans la branche (journaux et moyens de paiement de la branche), vendant
         depuis l'entrepôt de la pharmacie, avec sa liste de prix."""

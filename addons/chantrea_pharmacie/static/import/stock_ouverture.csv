@@ -1,0 +1,4 @@
+product,lot,expiration_date,quantity,unit_cost
+PARA500,P24-118,2027-06-30,1000,0.02
+PARA500,P25-031,03/2028,500,0.02
+AMOX500,A24-552,31/12/2026,300,0.04

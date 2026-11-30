@@ -60,7 +60,17 @@ pharmacies du client.
    recopiés sur toutes les pharmacies.
 3. Créer les pharmacies, puis leurs caisses (bouton *New till*), les employés (case « Pharmacist » et
    code PIN pour les pharmaciens), les licences, les médicaments.
-4. Donner aux utilisateurs leur profil et les branches de leurs pharmacies (sociétés autorisées).
+4. **Catalogue** : *Medicines › Import* (bouton d'import d'Odoo) propose le modèle
+   `static/import/medicaments.csv` (nom générique, dosage, forme, voie, classe ATC par son code,
+   délivrance, prix, coût, visa). Lot et date de péremption restent imposés aux médicaments importés.
+5. **Stock d'ouverture** (managers) : bouton *Import opening stock* de la fiche pharmacie, fichier CSV
+   d'une ligne par lot (modèle `static/import/stock_ouverture.csv` : produit par référence interne,
+   code-barres ou nom ; lot ; péremption 2027-06-30, 30/06/2027 ou 06/2027 — fin du mois — ; quantité
+   dans l'unité du produit ; coût unitaire facultatif). Lecture et aperçu ligne par ligne (erreurs en
+   rouge, lots périmés en orange), puis validation par **ajustement d'inventaire** : les registres et la
+   valorisation partent d'un solde juste (D42). Les lots périmés vont directement en quarantaine ; le
+   coût moyen des lignes devient le coût du produit dans la branche.
+6. Donner aux utilisateurs leur profil et les branches de leurs pharmacies (sociétés autorisées).
 
 Listes modifiables : *Configuration › Licence types, Dosage forms, Routes of administration, Therapeutic
 classes*. Traductions : `i18n/fr.po`, `i18n/km.po` (khmer à faire relire, `docs/RELECTURE_KM.md`).

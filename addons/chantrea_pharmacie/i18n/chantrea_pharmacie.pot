@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 23:28+0000\n"
-"PO-Revision-Date: 2026-11-30 23:28+0000\n"
+"POT-Creation-Date: 2026-11-30 23:33+0000\n"
+"PO-Revision-Date: 2026-11-30 23:33+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -27,6 +27,12 @@ msgstr ""
 msgid ""
 "%(product)s is a medicine: it must be tracked in stock, by lot, with an "
 "expiry date."
+msgstr ""
+
+#. module: chantrea_pharmacie
+#. odoo-python
+#: code:addons/chantrea_pharmacie/wizard/stock_ouverture.py:0
+msgid "%s is not a stored product"
 msgstr ""
 
 #. module: chantrea_pharmacie
@@ -242,6 +248,11 @@ msgid ""
 msgstr ""
 
 #. module: chantrea_pharmacie
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.stock_ouverture_view_form
+msgid "Cancel"
+msgstr ""
+
+#. module: chantrea_pharmacie
 #: model:chantrea.pharmacie.forme,name:chantrea_pharmacie.forme_capsule
 msgid "Capsule"
 msgstr ""
@@ -267,6 +278,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/chantrea_pharmacie/models/pos_config.py:0
 msgid "Cash %s"
+msgstr ""
+
+#. module: chantrea_pharmacie
+#. odoo-python
+#: code:addons/chantrea_pharmacie/wizard/stock_ouverture.py:0
+msgid "Choose the file to import."
 msgstr ""
 
 #. module: chantrea_pharmacie
@@ -307,6 +324,12 @@ msgid "Configuration"
 msgstr ""
 
 #. module: chantrea_pharmacie
+#. odoo-python
+#: code:addons/chantrea_pharmacie/wizard/stock_ouverture.py:0
+msgid "Correct the %s line(s) in error in the file, then read it again."
+msgstr ""
+
+#. module: chantrea_pharmacie
 #: model:chantrea.pharmacie.classe,name:chantrea_pharmacie.classe_atc_r05
 msgid "Cough and cold preparations"
 msgstr ""
@@ -344,6 +367,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__create_uid
 #: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_type_licence__create_uid
 #: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_voie__create_uid
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture__create_uid
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture_ligne__create_uid
 msgid "Created by"
 msgstr ""
 
@@ -354,6 +379,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__create_date
 #: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_type_licence__create_date
 #: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_voie__create_date
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture__create_date
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture_ligne__create_date
 msgid "Created on"
 msgstr ""
 
@@ -402,6 +429,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__display_name
 #: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_type_licence__display_name
 #: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_voie__display_name
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture__display_name
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture_ligne__display_name
 #: model:ir.model.fields,field_description:chantrea_pharmacie.field_hr_employee__display_name
 #: model:ir.model.fields,field_description:chantrea_pharmacie.field_hr_employee_public__display_name
 #: model:ir.model.fields,field_description:chantrea_pharmacie.field_pos_config__display_name
@@ -424,6 +453,11 @@ msgstr ""
 #: model:ir.ui.menu,name:chantrea_pharmacie.menu_formes
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.forme_view_list
 msgid "Dosage forms"
+msgstr ""
+
+#. module: chantrea_pharmacie
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.stock_ouverture_view_form
+msgid "Download the template"
 msgstr ""
 
 #. module: chantrea_pharmacie
@@ -462,6 +496,16 @@ msgid "Employee"
 msgstr ""
 
 #. module: chantrea_pharmacie
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture_ligne__erreur
+msgid "Error"
+msgstr ""
+
+#. module: chantrea_pharmacie
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture__nb_erreurs
+msgid "Errors"
+msgstr ""
+
+#. module: chantrea_pharmacie
 #: model:res.groups,comment:chantrea_pharmacie.groupe_manager
 msgid ""
 "Everything a pharmacist can do, plus pharmacies, licences, medicines and "
@@ -476,11 +520,22 @@ msgid ""
 msgstr ""
 
 #. module: chantrea_pharmacie
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture_ligne__perime
 #: model:ir.model.fields.selection,name:chantrea_pharmacie.selection__chantrea_pharmacie__etat_licence__expiree
 #: model:ir.model.fields.selection,name:chantrea_pharmacie.selection__chantrea_pharmacie_licence__etat__expiree
 #: model:ir.model.fields.selection,name:chantrea_pharmacie.selection__product_template__chantrea_etat_visa__expire
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.licence_view_search
 msgid "Expired"
+msgstr ""
+
+#. module: chantrea_pharmacie
+#: model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_stock_ouverture_ligne__perime
+msgid "Expired lot: it goes straight to quarantine."
+msgstr ""
+
+#. module: chantrea_pharmacie
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture__nb_perimes
+msgid "Expired lots"
 msgstr ""
 
 #. module: chantrea_pharmacie
@@ -496,6 +551,11 @@ msgid "Expires on"
 msgstr ""
 
 #. module: chantrea_pharmacie
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture_ligne__peremption
+msgid "Expiry date"
+msgstr ""
+
+#. module: chantrea_pharmacie
 #: model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_pharmacie_licence__alerte_date_expiration
 msgid ""
 "Expiry date for which the renewal reminder was sent; a new date gets a new "
@@ -508,7 +568,13 @@ msgid "Eye drops"
 msgstr ""
 
 #. module: chantrea_pharmacie
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture__fichier
+msgid "File (CSV)"
+msgstr ""
+
+#. module: chantrea_pharmacie
 #: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__piece_jointe_nom
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture__nom_fichier
 msgid "File name"
 msgstr ""
 
@@ -574,6 +640,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__id
 #: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_type_licence__id
 #: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_voie__id
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture__id
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture_ligne__id
 #: model:ir.model.fields,field_description:chantrea_pharmacie.field_hr_employee__id
 #: model:ir.model.fields,field_description:chantrea_pharmacie.field_hr_employee_public__id
 #: model:ir.model.fields,field_description:chantrea_pharmacie.field_pos_config__id
@@ -615,9 +683,19 @@ msgid "If checked, some messages have a delivery error."
 msgstr ""
 
 #. module: chantrea_pharmacie
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.pharmacie_view_form
+msgid "Import opening stock"
+msgstr ""
+
+#. module: chantrea_pharmacie
 #. odoo-python
 #: code:addons/chantrea_pharmacie/models/product_template.py:0
 msgid "Import template for medicines"
+msgstr ""
+
+#. module: chantrea_pharmacie
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture_ligne__produit_texte
+msgid "In the file"
 msgstr ""
 
 #. module: chantrea_pharmacie
@@ -669,6 +747,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__write_uid
 #: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_type_licence__write_uid
 #: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_voie__write_uid
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture__write_uid
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture_ligne__write_uid
 msgid "Last Updated by"
 msgstr ""
 
@@ -679,6 +759,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__write_date
 #: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_type_licence__write_date
 #: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_voie__write_date
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture__write_date
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture_ligne__write_date
 msgid "Last Updated on"
 msgstr ""
 
@@ -759,6 +841,21 @@ msgid "Licences of %s"
 msgstr ""
 
 #. module: chantrea_pharmacie
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture_ligne__numero
+msgid "Line"
+msgstr ""
+
+#. module: chantrea_pharmacie
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture__ligne_ids
+msgid "Lines"
+msgstr ""
+
+#. module: chantrea_pharmacie
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture_ligne__lot_nom
+msgid "Lot"
+msgstr ""
+
+#. module: chantrea_pharmacie
 #: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_product__chantrea_fabricant_id
 #: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__chantrea_fabricant_id
 msgid "Manufacturer"
@@ -834,6 +931,14 @@ msgstr ""
 #. module: chantrea_pharmacie
 #: model:ir.model.fields.selection,name:chantrea_pharmacie.selection__product_template__chantrea_etat_visa__absent
 msgid "Missing"
+msgstr ""
+
+#. module: chantrea_pharmacie
+#. odoo-python
+#: code:addons/chantrea_pharmacie/wizard/stock_ouverture.py:0
+msgid ""
+"Missing columns: %s. Use the template (product, lot, expiration_date, "
+"quantity, unit_cost)."
 msgstr ""
 
 #. module: chantrea_pharmacie
@@ -979,6 +1084,15 @@ msgid "On hand"
 msgstr ""
 
 #. module: chantrea_pharmacie
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.stock_ouverture_view_form
+msgid ""
+"One line per lot: product (internal reference, barcode or name), lot, expiry date\n"
+"                    (2027-06-30, 30/06/2027 or 06/2027), quantity in the product's unit (tablet, bottle…),\n"
+"                    unit cost (optional). The stock enters by an inventory adjustment, so the registers\n"
+"                    start from the right balance; expired lots go straight to quarantine."
+msgstr ""
+
+#. module: chantrea_pharmacie
 #. odoo-python
 #: code:addons/chantrea_pharmacie/models/pharmacie.py:0
 msgid "Only a pharmacies manager can create a pharmacy."
@@ -1000,6 +1114,24 @@ msgstr ""
 #. module: chantrea_pharmacie
 #: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__horaires_id
 msgid "Opening hours"
+msgstr ""
+
+#. module: chantrea_pharmacie
+#. odoo-python
+#: code:addons/chantrea_pharmacie/wizard/stock_ouverture.py:0
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture_ligne__assistant_id
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.stock_ouverture_view_form
+msgid "Opening stock"
+msgstr ""
+
+#. module: chantrea_pharmacie
+#: model:ir.model,name:chantrea_pharmacie.model_chantrea_stock_ouverture_ligne
+msgid "Opening stock line"
+msgstr ""
+
+#. module: chantrea_pharmacie
+#: model:ir.model,name:chantrea_pharmacie.model_chantrea_stock_ouverture
+msgid "Opening stock of a pharmacy"
 msgstr ""
 
 #. module: chantrea_pharmacie
@@ -1099,6 +1231,7 @@ msgstr ""
 #: model:chantrea.pharmacie.type.licence,name:chantrea_pharmacie.type_licence_pharmacie
 #: model:ir.model,name:chantrea_pharmacie.model_chantrea_pharmacie
 #: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__pharmacie_id
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture__pharmacie_id
 #: model:ir.model.fields,field_description:chantrea_pharmacie.field_pos_config__chantrea_pharmacie_id
 #: model:res.groups.privilege,name:chantrea_pharmacie.privilege_pharmacie
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.licence_view_search
@@ -1155,6 +1288,7 @@ msgstr ""
 
 #. module: chantrea_pharmacie
 #: model:ir.model,name:chantrea_pharmacie.model_product_template
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture_ligne__product_id
 msgid "Product"
 msgstr ""
 
@@ -1180,6 +1314,11 @@ msgid "Public Employee"
 msgstr ""
 
 #. module: chantrea_pharmacie
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture_ligne__quantite
+msgid "Quantity"
+msgstr ""
+
+#. module: chantrea_pharmacie
 #. odoo-python
 #: code:addons/chantrea_pharmacie/models/pharmacie.py:0
 msgid "Quarantine"
@@ -1188,6 +1327,22 @@ msgstr ""
 #. module: chantrea_pharmacie
 #: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__quarantaine_location_id
 msgid "Quarantine location"
+msgstr ""
+
+#. module: chantrea_pharmacie
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.stock_ouverture_view_form
+msgid "Read again"
+msgstr ""
+
+#. module: chantrea_pharmacie
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.stock_ouverture_view_form
+msgid "Read the file"
+msgstr ""
+
+#. module: chantrea_pharmacie
+#. odoo-python
+#: code:addons/chantrea_pharmacie/wizard/stock_ouverture.py:0
+msgid "Read the file first."
 msgstr ""
 
 #. module: chantrea_pharmacie
@@ -1477,6 +1632,18 @@ msgid ""
 msgstr ""
 
 #. module: chantrea_pharmacie
+#. odoo-python
+#: code:addons/chantrea_pharmacie/wizard/stock_ouverture.py:0
+msgid "The file has no lines."
+msgstr ""
+
+#. module: chantrea_pharmacie
+#. odoo-python
+#: code:addons/chantrea_pharmacie/wizard/stock_ouverture.py:0
+msgid "The file must be a CSV file encoded in UTF-8."
+msgstr ""
+
+#. module: chantrea_pharmacie
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.pharmacie_view_form
 msgid "The licence expires on"
 msgstr ""
@@ -1496,6 +1663,13 @@ msgstr ""
 msgid ""
 "The responsible pharmacist receives an activity this many days before a "
 "licence expires."
+msgstr ""
+
+#. module: chantrea_pharmacie
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.stock_ouverture_view_form
+msgid ""
+"The stock of these lots will be added to the pharmacy by an inventory "
+"adjustment. Continue?"
 msgstr ""
 
 #. module: chantrea_pharmacie
@@ -1597,6 +1771,11 @@ msgid "Type of the exception activity on record."
 msgstr ""
 
 #. module: chantrea_pharmacie
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture_ligne__cout
+msgid "Unit cost"
+msgstr ""
+
+#. module: chantrea_pharmacie
 #: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__vat
 msgid "VAT number (VATTIN)"
 msgstr ""
@@ -1611,6 +1790,11 @@ msgstr ""
 #: model:ir.model.fields.selection,name:chantrea_pharmacie.selection__chantrea_pharmacie_licence__etat__valide
 #: model:ir.model.fields.selection,name:chantrea_pharmacie.selection__product_template__chantrea_etat_visa__valide
 msgid "Valid"
+msgstr ""
+
+#. module: chantrea_pharmacie
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.stock_ouverture_view_form
+msgid "Validate the opening stock"
 msgstr ""
 
 #. module: chantrea_pharmacie
@@ -1695,6 +1879,46 @@ msgid "e.g. Phnom Penh Central Pharmacy"
 msgstr ""
 
 #. module: chantrea_pharmacie
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.stock_ouverture_view_form
+msgid "expired lot(s): they will go to quarantine."
+msgstr ""
+
+#. module: chantrea_pharmacie
+#. odoo-python
+#: code:addons/chantrea_pharmacie/wizard/stock_ouverture.py:0
+msgid "expiry date required"
+msgstr ""
+
+#. module: chantrea_pharmacie
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.stock_ouverture_view_form
+msgid "line(s) in error: correct the file and read it again."
+msgstr ""
+
+#. module: chantrea_pharmacie
+#. odoo-python
+#: code:addons/chantrea_pharmacie/wizard/stock_ouverture.py:0
+msgid "lot %(lot)s already exists with another expiry date (%(date)s)"
+msgstr ""
+
+#. module: chantrea_pharmacie
+#. odoo-python
+#: code:addons/chantrea_pharmacie/wizard/stock_ouverture.py:0
+msgid "lot number required"
+msgstr ""
+
+#. module: chantrea_pharmacie
+#. odoo-python
+#: code:addons/chantrea_pharmacie/wizard/stock_ouverture.py:0
+msgid "quantity must be a positive number"
+msgstr ""
+
+#. module: chantrea_pharmacie
+#. odoo-python
+#: code:addons/chantrea_pharmacie/wizard/stock_ouverture.py:0
+msgid "several products match « %s »"
+msgstr ""
+
+#. module: chantrea_pharmacie
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.pharmacie_view_kanban
 msgid "till(s),"
 msgstr ""
@@ -1702,6 +1926,24 @@ msgstr ""
 #. module: chantrea_pharmacie
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.pharmacie_view_kanban
 msgid "today"
+msgstr ""
+
+#. module: chantrea_pharmacie
+#. odoo-python
+#: code:addons/chantrea_pharmacie/wizard/stock_ouverture.py:0
+msgid "unit cost must be a number"
+msgstr ""
+
+#. module: chantrea_pharmacie
+#. odoo-python
+#: code:addons/chantrea_pharmacie/wizard/stock_ouverture.py:0
+msgid "unknown product « %s »"
+msgstr ""
+
+#. module: chantrea_pharmacie
+#. odoo-python
+#: code:addons/chantrea_pharmacie/wizard/stock_ouverture.py:0
+msgid "unreadable expiry date « %s » (2027-06-30, 30/06/2027 or 06/2027)"
 msgstr ""
 
 #. module: chantrea_pharmacie
