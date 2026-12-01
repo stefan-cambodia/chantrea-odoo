@@ -51,8 +51,8 @@ class TestOrdonnances(VenteCaisseCase):
 
     def test_ordonnance_creee_par_un_caissier(self):
         """La caisse (caissier, sans droit sur les ordonnances) crée quand même l'ordonnance."""
-        delivrance = self.env["chantrea.delivrance"].with_user(self.caissier_pp).with_company(
-            self.pp.company_id).create({"type": "ordonnance", "order_id": self.commande(
-                [self.ligne(self.paracetamol, self.lots[(self.paracetamol, "LOIN")])]).id,
-                "numero_ordonnance": "RX-300", "patient_nom": "Dara"})
-        self.assertEqual(delivrance.sudo().ordonnance_id.numero, "RX-300")
+        self.env = self.en_tant_que(self.caissier_pp)
+        saisie = self.delivrance(numero_ordonnance="RX-300", patient_nom="Dara")
+        commande = self.commande([self.ligne(self.amoxicilline, self.lots[(self.amoxicilline, "LOIN")], 1,
+                                             saisie["uuid"])], [saisie])
+        self.assertEqual(commande.chantrea_delivrance_ids.sudo().ordonnance_id.numero, "RX-300")
