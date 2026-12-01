@@ -15,6 +15,14 @@ class ResCompany(models.Model):
         string="Expired lots to quarantine automatically",
         help="Every day, expired lots are moved from the stock of the pharmacy to its quarantine location.")
 
+    # Réapprovisionnement d'après les ventes (lot 7).
+    chantrea_reappro_delai = fields.Integer(
+        string="Supplier lead time (days)", default=7,
+        help="Days between an order and its reception: the minimum stock covers sales during this time.")
+    chantrea_reappro_couverture = fields.Integer(
+        string="Stock to keep (days of sales)", default=30,
+        help="Above the minimum, an order brings the stock up to this many days of sales.")
+
     _check_chantrea_seuils = models.Constraint(
         "CHECK(chantrea_peremption_seuil_1 >= 0 AND chantrea_peremption_seuil_2 >= 0)",
         "Expiry alerts cannot be negative.")
@@ -22,4 +30,5 @@ class ResCompany(models.Model):
     def _get_company_root_delegated_field_names(self):
         return super()._get_company_root_delegated_field_names() + [
             "chantrea_peremption_seuil_1", "chantrea_peremption_seuil_2", "chantrea_quarantaine_auto",
+            "chantrea_reappro_delai", "chantrea_reappro_couverture",
         ]

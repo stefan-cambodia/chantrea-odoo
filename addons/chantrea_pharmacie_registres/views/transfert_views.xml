@@ -40,6 +40,8 @@
             <xpath expr="//button[@name='action_nouvelle_caisse']" position="after">
                 <button name="action_demander_transfert" type="object" string="Request stock" class="btn-secondary"
                         invisible="not id" groups="chantrea_pharmacie.groupe_pharmacien"/>
+                <button name="action_regles_reappro" type="object" string="Reorder from sales" class="btn-secondary"
+                        invisible="not id" groups="chantrea_pharmacie.groupe_manager"/>
             </xpath>
             <xpath expr="//field[@name='pricelist_id']" position="after">
                 <field name="approvisionnee_par_ids" widget="many2many_tags" invisible="not id"

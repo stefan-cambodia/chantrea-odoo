@@ -11,4 +11,16 @@
         <field name="nextcall" eval="(DateTime.now() + timedelta(days=1)).strftime('%Y-%m-%d 00:00:00')"/>
         <field name="active" eval="True"/>
     </record>
+
+    <!-- Chaque semaine : règles de réapprovisionnement mises à jour d'après les ventes (lot 7). -->
+    <record id="cron_regles_reappro" model="ir.cron">
+        <field name="name">Pharmacies: reordering rules from sales</field>
+        <field name="model_id" ref="chantrea_pharmacie.model_chantrea_pharmacie"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_regles_reappro()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">weeks</field>
+        <field name="nextcall" eval="(DateTime.now() + timedelta(days=1)).strftime('%Y-%m-%d 00:30:00')"/>
+        <field name="active" eval="True"/>
+    </record>
 </odoo>

@@ -21,6 +21,7 @@
         "views/res_config_settings_views.xml",
         "views/transfert_views.xml",
         "views/rapports_views.xml",
+        "views/couverture_views.xml",
         "data/ir_cron.xml",
         "views/menus.xml",
     ],

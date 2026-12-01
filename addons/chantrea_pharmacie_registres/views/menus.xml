@@ -15,6 +15,8 @@
               action="action_bientot_perimes"/>
     <menuitem id="menu_perimes" name="Expired" parent="menu_registres_racine" sequence="2"
               action="action_perimes"/>
+    <menuitem id="menu_couverture_stock" name="Stock cover" parent="menu_registres_racine" sequence="5"
+              action="action_couverture_stock"/>
     <menuitem id="menu_registre_stupefiants" name="Narcotics register" parent="menu_registres_racine" sequence="10"
               action="action_registre_stupefiants"/>
     <menuitem id="menu_imprimer_registre_stupefiants" name="Print the narcotics register" parent="menu_registres_racine"
