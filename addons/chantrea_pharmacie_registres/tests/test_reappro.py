@@ -59,3 +59,34 @@ class TestReappro(VenteCaisseCase):
         lignes = self.en_tant_que(self.pharmacien_pp)["chantrea.couverture.stock"].search([])
         self.assertTrue(lignes)
         self.assertEqual(lignes.pharmacie_id, self.pp)
+
+
+@tagged("post_install", "-at_install", "chantrea")
+class TestRisquePeremption(VenteCaisseCase):
+
+    def test_calcul_fefo(self):
+        from odoo.addons.chantrea_pharmacie_registres.models.risque_peremption import quantites_a_risque
+        # 1 par jour : A (10, 5 jours) perd 5 ; B (10, 20 jours) : 20 ventes en tout, 5 servies par A → 5 restent.
+        self.assertEqual(quantites_a_risque([("A", 10, 5), ("B", 10, 20)], 1), [("A", 5), ("B", 0)])
+        self.assertEqual(quantites_a_risque([("A", 10, 5), ("B", 30, 20)], 1), [("A", 5), ("B", 15)])
+        self.assertEqual(quantites_a_risque([("A", 10, 5)], 0), [("A", 10)], "aucune vente : tout est perdu")
+        self.assertEqual(quantites_a_risque([("A", 10, 50)], 1), [("A", 0)])
+
+    def test_lots_a_risque_et_valeur(self):
+        # Paracétamol : 0,2 par jour ; PROCHE (30, ~20 jours) et LOIN (100, ~400 jours) ; PERIME exclu.
+        self.paracetamol.with_company(self.pp.company_id).standard_price = 0.02
+        self.commande([self.ligne(self.paracetamol, self.lots[(self.paracetamol, "LOIN")], 6)])
+        self.env.flush_all()
+        self.env["chantrea.risque.peremption"]._chantrea_recalculer()
+        risques = {r.lot_id.name: r for r in self.env["chantrea.risque.peremption"].search(
+            [("product_id", "=", self.paracetamol.id)])}
+        proche = risques[self.lots[(self.paracetamol, "PROCHE")].name]
+        self.assertAlmostEqual(proche.quantite_a_risque, 30 - 0.2 * 20, delta=0.3)
+        self.assertAlmostEqual(proche.valeur_a_risque, proche.quantite_a_risque * 0.02, places=3)
+        self.assertNotIn(self.lots[(self.paracetamol, "PERIME")].name, risques, "périmé : déjà perdu, à part")
+        # Recalcul : pas de doublon ; pharmacien d'une autre pharmacie : rien.
+        self.env["chantrea.risque.peremption"]._chantrea_recalculer()
+        self.assertEqual(self.env["chantrea.risque.peremption"].search_count(
+            [("lot_id", "=", self.lots[(self.paracetamol, "PROCHE")].id)]), 1)
+        with self.assertRaises(AccessError):
+            self.en_tant_que(self.caissier_pp)["chantrea.risque.peremption"].action_recalculer()

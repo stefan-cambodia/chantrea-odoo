@@ -24,4 +24,10 @@
         <field name="model_id" ref="model_chantrea_couverture_stock"/>
         <field name="domain_force">[('company_id', 'in', company_ids)]</field>
     </record>
+
+    <record id="regle_risque_peremption_societes" model="ir.rule">
+        <field name="name">Expiry risk: own pharmacies</field>
+        <field name="model_id" ref="model_chantrea_risque_peremption"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
 </odoo>

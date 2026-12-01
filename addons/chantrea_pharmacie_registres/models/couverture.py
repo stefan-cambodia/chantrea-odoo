@@ -32,9 +32,9 @@ class ChantreaCouvertureStock(models.Model):
                                help="Receptions and transfers to come.")
     vendu_30 = fields.Float(string="Sold (30 days)", digits="Product Unit", readonly=True)
     vendu_90 = fields.Float(string="Sold (90 days)", digits="Product Unit", readonly=True)
-    moyenne_jour = fields.Float(string="Sold per day", digits=(16, 2), readonly=True,
+    moyenne_jour = fields.Float(string="Sold per day", digits=(16, 2), readonly=True, aggregator=None,
                                 help="Average of the last 30 days, returns deducted.")
-    couverture_jours = fields.Float(string="Days of cover", digits=(16, 1), readonly=True,
+    couverture_jours = fields.Float(string="Days of cover", digits=(16, 1), readonly=True, aggregator=None,
                                     help="Sellable stock divided by the sales per day. Empty: no sale in 30 days.")
     derniere_vente = fields.Datetime(string="Last sale", readonly=True)
     a_commander = fields.Boolean(string="To order", compute="_compute_a_commander", search="_search_a_commander",

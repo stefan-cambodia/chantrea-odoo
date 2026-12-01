@@ -31,6 +31,21 @@ pharmaciens et aux managers ; chacun ne voit que ses pharmacies.
   (lots en FEFO, jamais périmés), réception chez la destination. Les règles de réapprovisionnement min/max
   natives (Inventaire › Opérations › Réapprovisionnement) peuvent utiliser ces routes.
 
+## Réapprovisionnement et pertes (menu *Stock and registers*, lot 7)
+
+- **Stock cover** : par pharmacie et produit, stock vendable (non périmé, hors quarantaine), périmé encore
+  en stock, en commande, ventes nettes des retours sur 30 et 90 jours, moyenne par jour, jours de
+  couverture. Filtres **To order** (vendu, et le stock avec ce qui arrive dure moins que le délai
+  fournisseur, en rouge), **Dormant stock** (aucune vente en 90 jours, en gris), **Expired in stock**.
+- **Reorder from sales** (fiche pharmacie, managers ; et chaque semaine) : règles de réapprovisionnement
+  min/max natives d'après les ventes — minimum = ventes pendant le délai fournisseur, maximum = minimum +
+  stock à garder (réglages, 7 et 30 jours par défaut) — puis l'écran natif *Replenishment* : « Order » crée
+  la demande de prix au fournisseur du produit, ou le transfert depuis une pharmacie qui la réapprovisionne.
+  Une règle faite à la main n'est jamais modifiée.
+- **Expiry risk** (recalculé chaque matin, bouton *Recompute*) : lots qui périmeront avant d'être vendus au
+  rythme actuel, le premier à périmer vendu d'abord ; quantité et **valeur au coût**, et la pharmacie qui
+  vend ce produit plus vite (« Sells faster » : un transfert peut sauver le lot) (D44).
+
 ## Rapports et tableau de bord (menu *Reporting*)
 
 - Ventes par pharmacie (analyse native des ventes de caisse : pharmacie, caisse, session, vendeur, mois ;
@@ -49,7 +64,7 @@ pharmaciens et aux managers ; chacun ne voit que ses pharmacies.
 ## Configuration
 
 *Pharmacies › Configuration › Settings* (administrateur) : seuils des rappels de péremption, quarantaine
-automatique. Fiche pharmacie : « Resupplied by ».
+automatique, délai fournisseur et stock à garder (réapprovisionnement). Fiche pharmacie : « Resupplied by ».
 
 ## Tests
 

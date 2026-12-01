@@ -298,7 +298,17 @@ while jour < aujourd_hui:
         print(f"… {jour:%d/%m/%Y} : {nb_ventes} ventes")
     jour += timedelta(days=1)
 
-Pharmacie._cron_peremptions()
+# Risque de péremption (lot 7) : dans chaque pharmacie, un lot trop gros pour les ventes, qui périme bientôt.
+for code, dci, nom_lot, quantite, jours in (("PNH", "Ciprofloxacin", "PNH-CIP-SLOW", 2000, 75),
+                                            ("REP", "Chloramphenicol", "REP-CHL-SLOW", 120, 60)):
+    pharmacie = Pharmacie.search([("code", "=", code)])
+    produit = env["product.template"].search([("chantrea_dci", "=", dci), ("name", "ilike", "(DEMO)")], limit=1)
+    lot = env["stock.lot"].create({"name": nom_lot, "product_id": produit.product_variant_id.id,
+                                   "expiration_date": fields.Datetime.now() + timedelta(days=jours)})
+    env["stock.quant"].with_company(pharmacie.company_id).with_context(inventory_mode=True).create({
+        "product_id": produit.product_variant_id.id, "location_id": pharmacie.warehouse_id.lot_stock_id.id,
+        "lot_id": lot.id, "inventory_quantity": quantite}).with_context(inventory_name="Opening stock").action_apply_inventory()
+Pharmacie._cron_peremptions()  # rappels, quarantaine, risque de péremption
 env.cr.commit()
 print(f"Historique : {nb_ventes} ventes sur {JOURS} jours ({debut:%d/%m/%Y} → {aujourd_hui - timedelta(days=1):%d/%m/%Y}), "
       f"{env['purchase.order'].search_count([('partner_id', '=', fournisseur.id)])} achats, "

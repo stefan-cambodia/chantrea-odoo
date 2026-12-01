@@ -47,11 +47,78 @@
         <field name="name">Stock cover</field>
         <field name="res_model">chantrea.couverture.stock</field>
         <field name="view_mode">list</field>
-        <field name="context">{'search_default_groupby_pharmacie': 1, 'search_default_medicaments': 1}</field>
+        <field name="context">{'search_default_medicaments': 1}</field>
         <field name="help" type="html">
             <p>Sellable stock of each pharmacy against its sales of the last 30 days: days of cover, what to
                order (in red), dormant stock (no sale in 90 days, in grey), expired lots still in stock.</p>
             <p>Nothing here? Tick the pharmacies in the company switcher (top right).</p>
+        </field>
+    </record>
+
+    <!-- Risque de péremption : ce qui périmera avant d'être vendu au rythme actuel. -->
+    <record id="risque_peremption_view_list" model="ir.ui.view">
+        <field name="name">chantrea.risque.peremption.list</field>
+        <field name="model">chantrea.risque.peremption</field>
+        <field name="arch" type="xml">
+            <list string="Expiry risk" create="0" edit="0" delete="0" decoration-danger="jours_restants &lt;= 30">
+                <header>
+                    <button name="action_recalculer" type="object" string="Recompute" display="always"/>
+                </header>
+                <field name="pharmacie_id"/>
+                <field name="product_id"/>
+                <field name="lot_id"/>
+                <field name="expiration_date" widget="date"/>
+                <field name="jours_restants"/>
+                <field name="quantite"/>
+                <field name="moyenne_jour"/>
+                <field name="quantite_a_risque" sum="Total"/>
+                <field name="valeur_a_risque" sum="Total"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="pharmacie_suggeree_id" optional="show"/>
+                <field name="moyenne_suggeree" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="risque_peremption_view_search" model="ir.ui.view">
+        <field name="name">chantrea.risque.peremption.search</field>
+        <field name="model">chantrea.risque.peremption</field>
+        <field name="arch" type="xml">
+            <search string="Expiry risk">
+                <field name="product_id"/>
+                <field name="lot_id"/>
+                <field name="pharmacie_id"/>
+                <filter string="Within 90 days" name="sous_90" domain="[('jours_restants', '&lt;=', 90)]"/>
+                <filter string="Can be transferred" name="transferable" domain="[('pharmacie_suggeree_id', '!=', False)]"/>
+                <group>
+                    <filter string="Pharmacy" name="groupby_pharmacie" context="{'group_by': 'pharmacie_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="risque_peremption_view_pivot" model="ir.ui.view">
+        <field name="name">chantrea.risque.peremption.pivot</field>
+        <field name="model">chantrea.risque.peremption</field>
+        <field name="arch" type="xml">
+            <pivot string="Expiry risk">
+                <field name="pharmacie_id" type="row"/>
+                <field name="valeur_a_risque" type="measure"/>
+                <field name="quantite_a_risque" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="action_risque_peremption" model="ir.actions.act_window">
+        <field name="name">Expiry risk</field>
+        <field name="res_model">chantrea.risque.peremption</field>
+        <field name="view_mode">list,pivot</field>
+        <field name="context">{'search_default_groupby_pharmacie': 1}</field>
+        <field name="help" type="html">
+            <p>Lots that will expire before being sold at the current pace of sales (first-expiring lots sold
+               first), with their value at cost. Recomputed every morning. « Sells faster »: another pharmacy
+               that could sell the lot in time (Request stock from that pharmacy).</p>
+            <p>Nothing here? No lot at risk, or tick the pharmacies in the company switcher (top right).</p>
         </field>
     </record>
 </odoo>

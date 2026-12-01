@@ -181,3 +181,4 @@ class ChantreaPharmacie(models.Model):
                 perimes = quants.filtered(lambda q: q.expiration_date and q.expiration_date.date() < aujourd_hui)
                 if perimes:
                     pharmacie._chantrea_mettre_en_quarantaine(perimes)
+        self.env["chantrea.risque.peremption"]._chantrea_recalculer()
