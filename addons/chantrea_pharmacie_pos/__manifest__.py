@@ -15,6 +15,7 @@
         "views/res_config_settings_views.xml",
         "views/chantrea_pharmacie_views.xml",
         "views/res_partner_views.xml",
+        "views/hr_employee_views.xml",
     ],
     "assets": {
         "point_of_sale._assets_pos": [

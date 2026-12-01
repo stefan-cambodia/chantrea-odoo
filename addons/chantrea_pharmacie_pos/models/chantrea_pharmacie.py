@@ -38,6 +38,12 @@ class ChantreaPharmacie(models.Model):
 
     def _points_mise_en_service(self):
         points = super()._points_mise_en_service()
+        if self.company_id.chantrea_validation_serveur != "non":
+            sans_code = self.sudo().employee_ids.filtered(
+                lambda e: e.chantrea_pharmacien and not e.chantrea_code_validation_defini)
+            if sans_code:
+                points.append(self.env._("Set a validation code for %s (employee form): approvals at the till are "
+                                         "checked by the server.", ", ".join(sans_code.mapped("name"))))
         caisses = self.sudo().config_ids.filtered(lambda caisse: not caisse.module_pos_hr)
         if caisses:
             points.append(self.env._("Enable « Log in with Employees » on %s: the pharmacists approve "

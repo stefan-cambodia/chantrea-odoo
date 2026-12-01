@@ -84,11 +84,12 @@ registry.category("web_tour.tours").add("ChantreaPharmacieVenteOrdonnance", {
                     this.anchor.dispatchEvent(new Event("input", { bubbles: true }));
                 },
             },
-            // Mauvais PIN : refusé.
-            saisir("chantrea_pin", "9999"),
+            // Code de validation vérifié par le serveur (D43) : un faux code est refusé.
+            { content: "code de validation demandé", trigger: ".chantrea-delivrance-dialog label:contains(validation code)" },
+            saisir("chantrea_pin", "999999"),
             approuver(),
-            { content: "PIN refusé", trigger: ".chantrea-delivrance-dialog .alert-danger:contains(Wrong PIN)" },
-            saisir("chantrea_pin", "1111"),
+            { content: "code refusé", trigger: ".chantrea-delivrance-dialog .alert-danger:contains(Wrong validation code)" },
+            saisir("chantrea_pin", "135790"),
             approuver(),
             {
                 content: "ordonnance sous la ligne, avec le pharmacien",
@@ -195,3 +196,33 @@ registry.category("web_tour.tours").add("ChantreaPharmacieFinDeLot", {
             ReceiptScreen.isShown(),
         ].flat(),
 });
+
+registry.category("web_tour.tours").add("ChantreaPharmacieSansCodeDeValidation", {
+    steps: () =>
+        [
+            ouvrir(),
+            ProductScreen.clickDisplayedProduct("Amoxicillin 500 mg (test)"),
+            { content: "fenêtre d'ordonnance", trigger: ".chantrea-delivrance-dialog" },
+            saisir("chantrea_patient_nom", "Sok Dara"),
+            saisir("chantrea_prescripteur", "Dr Chan"),
+            saisir("chantrea_numero", "RX-TOUR-2"),
+            {
+                content: "date de l'ordonnance",
+                trigger: ".chantrea-delivrance-dialog #chantrea_date",
+                run: function () {
+                    this.anchor.value = "2026-11-29";
+                    this.anchor.dispatchEvent(new Event("input", { bubbles: true }));
+                },
+            },
+            // Pharmacien sans code de validation : PIN de la caisse, délivrance signalée ensuite.
+            { content: "PIN de la caisse demandé", trigger: ".chantrea-delivrance-dialog label:contains(till PIN)" },
+            saisir("chantrea_pin", "1111"),
+            approuver(),
+            {
+                content: "ordonnance sous la ligne",
+                trigger: ".orderline .chantrea-delivrance-ligne:contains(RX-TOUR-2):contains(Sokha)",
+            },
+            payerEnEspeces(),
+        ].flat(),
+});
+

@@ -16,6 +16,7 @@
                             <field name="order_id" readonly="1"/>
                             <field name="pharmacie_id" readonly="1"/>
                             <field name="employe_validateur_id" readonly="1"/>
+                            <field name="validation_verifiee"/>
                             <field name="date_validation" readonly="1"/>
                         </group>
                         <group>
@@ -52,6 +53,7 @@
                 <field name="numero_ordonnance" optional="show"/>
                 <field name="motif_derogation" optional="show"/>
                 <field name="employe_validateur_id"/>
+                <field name="validation_verifiee" optional="show"/>
             </list>
         </field>
     </record>
@@ -67,6 +69,7 @@
                 <field name="pharmacie_id"/>
                 <filter string="Exceptions" name="derogations" domain="[('type', '=', 'derogation')]"/>
                 <filter string="Prescriptions" name="ordonnances" domain="[('type', '=', 'ordonnance')]"/>
+                <filter string="Code not checked" name="non_verifiees" domain="[('validation_verifiee', '=', False)]"/>
                 <filter string="Approved on" name="date_validation" date="date_validation"/>
                 <group>
                     <filter string="Pharmacy" name="groupby_pharmacie" context="{'group_by': 'pharmacie_id'}"/>

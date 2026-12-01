@@ -1,10 +1,13 @@
 /* global Sha1 */
 // Fenêtre de délivrance d'un médicament sur ordonnance : ordonnance (ou dérogation motivée),
-// validée par le PIN d'un pharmacien. Vérification du PIN sur place (empreinte chargée par
-// pos_hr) : fonctionne hors ligne.
+// validée par un pharmacien (D43). En ligne : son code de validation, vérifié par le serveur, qui
+// renvoie un jeton signé lié à la délivrance. Hors ligne (ou pharmacien sans code) : son PIN de la
+// caisse, vérifié sur place (empreinte chargée par pos_hr) ; la délivrance sera signalée.
 import { Component, useState } from "@odoo/owl";
 import { _t } from "@web/core/l10n/translation";
+import { ConnectionLostError } from "@web/core/network/rpc";
 import { Dialog } from "@web/core/dialog/dialog";
+import { uuidv4 } from "@point_of_sale/utils";
 import { erreursDelivrance } from "@chantrea_pharmacie_pos/js/regles";
 
 // Textes des erreurs de saisie (codes de regles.js), écrits ici pour les traductions.
@@ -51,6 +54,8 @@ export class DelivranceDialog extends Component {
         pharmaciens: Array, // employés pharmaciens chargés par la caisse
         pharmacienConnecte: { optional: true }, // employé pharmacien connecté à la caisse, ou null
         facultative: { type: Boolean, optional: true }, // ordonnance facultative : vente possible sans
+        modeValidation: { type: String, optional: true }, // en_ligne, toujours, non (réglage, D43)
+        verifier: { type: Function, optional: true }, // (employé, code, uuid) → {ok, jeton | erreur}
         getPayload: Function,
         close: Function,
     };
@@ -72,8 +77,24 @@ export class DelivranceDialog extends Component {
             photoNom: "",
             pharmacien_id: connecte ? String(connecte.id) : String(this.props.pharmaciens[0]?.id || ""),
             pin: "",
+            horsLigne: false,
+            verification: false,
             erreurs: [],
         });
+        this.uuid = uuidv4();
+    }
+
+    get mode() {
+        return this.props.modeValidation || "non";
+    }
+    /** Vrai si le PIN de la caisse est demandé (vérifié sur place) plutôt que le code de validation. */
+    get pinCaisse() {
+        const pharmacien = this.pharmacien;
+        return (
+            this.mode === "non" ||
+            this.state.horsLigne ||
+            (this.mode === "en_ligne" && pharmacien && !pharmacien.chantrea_code_validation_defini)
+        );
     }
 
     get titre() {
@@ -84,7 +105,7 @@ export class DelivranceDialog extends Component {
     }
     get sansPin() {
         const connecte = this.props.pharmacienConnecte;
-        return Boolean(connecte && String(connecte.id) === this.state.pharmacien_id);
+        return Boolean(this.mode === "non" && connecte && String(connecte.id) === this.state.pharmacien_id);
     }
     get pharmacien() {
         return this.props.pharmaciens.find((p) => String(p.id) === this.state.pharmacien_id);
@@ -104,7 +125,64 @@ export class DelivranceDialog extends Component {
         this.props.close();
     }
 
-    confirmer() {
+    /** PIN de la caisse, vérifié sur place : {} si bon, {erreur} sinon. */
+    verifierPinCaisse(pharmacien) {
+        if (!pharmacien._pin) {
+            return { erreur: _t("This pharmacist has no PIN: set it on the employee (HR Settings tab).") };
+        }
+        if (Sha1.hash(this.state.pin) !== pharmacien._pin) {
+            this.state.pin = "";
+            return { erreur: _t("Wrong PIN.") };
+        }
+        return {};
+    }
+
+    /** {jeton} si le serveur a vérifié le code, {} si le PIN de la caisse suffit, {erreur} sinon. */
+    async verifierPharmacien(pharmacien) {
+        if (this.sansPin) {
+            return {};
+        }
+        if (this.pinCaisse) {
+            return this.verifierPinCaisse(pharmacien);
+        }
+        if (!pharmacien.chantrea_code_validation_defini) {
+            return { erreur: _t("This pharmacist has no validation code: set it on the employee form.") };
+        }
+        this.state.verification = true;
+        try {
+            const resultat = await this.props.verifier(pharmacien.id, this.state.pin, this.uuid);
+            if (resultat.ok) {
+                return { jeton: resultat.jeton };
+            }
+            this.state.pin = "";
+            if (resultat.erreur === "bloque") {
+                return { erreur: _t("Too many wrong codes: this pharmacist is blocked for 15 minutes.") };
+            }
+            return { erreur: _t("Wrong validation code.") };
+        } catch (error) {
+            if (!(error instanceof ConnectionLostError)) {
+                throw error;
+            }
+            this.state.pin = "";
+            if (this.mode === "toujours") {
+                return { erreur: _t("The server cannot be reached: approvals need the server (setting).") };
+            }
+            this.state.horsLigne = true;
+            return {
+                erreur: _t(
+                    "Offline: the server cannot check the validation code. Enter the pharmacist's till PIN " +
+                        "instead; the dispensing will be flagged for review."
+                ),
+            };
+        } finally {
+            this.state.verification = false;
+        }
+    }
+
+    async confirmer() {
+        if (this.state.verification) {
+            return;
+        }
         if (this.state.reprise) {
             const existante = this.props.existantes.find((d) => d.uuid === this.state.reprise);
             this.props.getPayload({ existante });
@@ -113,15 +191,16 @@ export class DelivranceDialog extends Component {
         }
         const erreurs = erreursDelivrance(this.state, this.props.delivrance).map((code) => MESSAGES[code]());
         const pharmacien = this.pharmacien;
+        let jeton = false;
         if (!pharmacien) {
             erreurs.push(_t("Choose the pharmacist who approves."));
-        } else if (!this.sansPin) {
-            if (!pharmacien._pin) {
-                erreurs.push(_t("This pharmacist has no PIN: set it on the employee (HR Settings tab)."));
-            } else if (Sha1.hash(this.state.pin) !== pharmacien._pin) {
-                erreurs.push(_t("Wrong PIN."));
-                this.state.pin = "";
+        } else if (!erreurs.length) {
+            // Code vérifié seulement quand la saisie est complète (un essai compte au serveur).
+            const verification = await this.verifierPharmacien(pharmacien);
+            if (verification.erreur) {
+                erreurs.push(verification.erreur);
             }
+            jeton = verification.jeton || false;
         }
         this.state.erreurs = erreurs;
         if (erreurs.length) {
@@ -130,6 +209,8 @@ export class DelivranceDialog extends Component {
         const s = this.state;
         this.props.getPayload({
             valeurs: {
+                uuid: this.uuid,
+                jeton_validation: jeton,
                 type: s.type,
                 patient_nom: s.patient_nom.trim(),
                 patient_age: parseInt(s.patient_age, 10) || 0,

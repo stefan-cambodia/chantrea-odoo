@@ -85,6 +85,11 @@ class PosOrder(models.Model):
             if delivrance:
                 if not delivrance.employe_validateur_id.chantrea_pharmacien:
                     anomalies.append(self.env._("%s: dispensing not approved by a pharmacist.", nom))
+                elif (self.company_id.chantrea_validation_serveur != "non"
+                      and not delivrance.sudo().validation_verifiee):
+                    anomalies.append(self.env._("%(product)s: approved by %(pharmacist)s without the server checking "
+                                                "their validation code (offline, or no code).", product=nom,
+                                                pharmacist=delivrance.employe_validateur_id.name))
                 if delivrance.type == "ordonnance" and not (
                         delivrance.numero_ordonnance and delivrance.prescripteur_nom and delivrance.date_ordonnance):
                     anomalies.append(self.env._("%s: incomplete prescription.", nom))

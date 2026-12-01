@@ -21,9 +21,14 @@ synchronisation. Règles réglementaires : hypothèses réglables (`docs/pharmac
   pas présentée) : **facultative** par défaut (la caisse propose de l'enregistrer, bouton « Vendre sans
   ordonnance »), **obligatoire** (ordonnance, ou dérogation avec motif obligatoire), ou **non demandée**.
   Fenêtre : patient (nom, âge, téléphone facultatif), prescripteur, établissement, n° et date de
-  l'ordonnance, photo facultative. Validation par un **pharmacien** (employé coché « Pharmacist ») avec son **PIN**, vérifié
-  sur place (empreinte chargée par `pos_hr`, donc hors ligne). Le pharmacien connecté à la caisse n'a pas
-  à retaper son PIN (réglable). « Même ordonnance » pour les médicaments suivants de la vente.
+  l'ordonnance, photo facultative. Validation par un **pharmacien** (employé coché « Pharmacist ») avec son
+  **code de validation** (D43) : 6 à 12 chiffres, haché sur le serveur, **jamais envoyé à la caisse**. Caisse
+  en ligne : le serveur vérifie le code et renvoie un jeton signé lié à la délivrance, qui arrive « vérifiée » ;
+  5 codes faux bloquent le pharmacien 15 minutes. Hors ligne (ou pharmacien sans code) : PIN de la caisse
+  vérifié sur place, et la délivrance est signalée au pharmacien responsable à la synchronisation. Réglage
+  « Pharmacist approval » : vérifiée en ligne (défaut), toujours (aucune validation hors ligne), ou PIN de la
+  caisse seulement (ancien fonctionnement : l'empreinte du PIN chargée par `pos_hr` le laisse retrouver en
+  moins d'une seconde). « Même ordonnance » pour les médicaments suivants de la vente.
 - **Stupéfiants / psychotropes** : ordonnance obligatoire, aucune dérogation possible (réglage
   « Narcotics: prescription always required », coché par défaut).
 - **Paiement** impossible tant qu'un médicament dont l'ordonnance est obligatoire n'a pas sa délivrance.
@@ -61,9 +66,10 @@ ou inconnu, visa invalide en mode « blocage ».
 ## Configuration
 
 - *Pharmacies › Configuration › Settings* (administrateur) : ordonnances (obligatoire / facultative / non
-  demandée), stupéfiants, police khmère du ticket, PIN même pour le pharmacien connecté, contrôle du visa.
+  demandée), stupéfiants, validation par le pharmacien (D43), police khmère du ticket, contrôle du visa.
 - Fiche pharmacie : « Riels at the till ». Les caisses créées par « New till » se connectent avec les
-  employés ; donner un **PIN** aux pharmaciens et aux caissiers (fiche employé, onglet Paramètres RH).
+  employés ; donner un **PIN** aux pharmaciens et aux caissiers (fiche employé, onglet Paramètres RH), et un
+  **code de validation** à chaque pharmacien (fiche employé, sous « Pharmacist » ; managers et RH).
 
 ## Tests
 

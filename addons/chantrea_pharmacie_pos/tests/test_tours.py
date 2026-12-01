@@ -31,6 +31,14 @@ class TestToursCaisse(CaissePharmacieCase, HttpCase):
         self.start_tour(f"/pos/ui/{self.caisse.id}", tour, login=login)
         return self.caisse.current_session_id.order_ids.filtered(lambda o: o.state == "paid")
 
+    def test_pharmacien_sans_code_de_validation(self):
+        """Repli sur le PIN de la caisse (D43) : la vente passe, la délivrance est signalée."""
+        self.sokha.sudo().chantrea_code_validation_hash = False
+        commande = self.lancer("ChantreaPharmacieSansCodeDeValidation")
+        self.assertFalse(commande.chantrea_delivrance_ids.validation_verifiee)
+        self.assertTrue(commande.chantrea_a_verifier)
+        self.assertIn("validation code", commande.chantrea_anomalie)
+
     def test_vente_sur_ordonnance_par_un_caissier(self):
         """Un utilisateur qui n'a que le rôle « Assistant / Cashier » (ni stock, ni gestion de la caisse)
         ouvre la caisse et vend sur ordonnance : lots, délivrance, PIN du pharmacien."""

@@ -137,5 +137,7 @@ class TestMiseEnService(PharmacieCase):
         produit = self.env["product.product"].create({"name": "Gauze (test)", "is_storable": True, "type": "consu"})
         self.env["stock.quant"]._update_available_quantity(produit, self.sr.warehouse_id.lot_stock_id, 5)
         self.sr.invalidate_recordset()
-        restants = [p for p in self.sr._points_mise_en_service() if "Log in with Employees" not in p]
+        # Points ajoutés par chantrea_pharmacie_pos (connexion par employés, code de validation) : à part.
+        restants = [p for p in self.sr._points_mise_en_service()
+                    if "Log in with Employees" not in p and "validation code" not in p]
         self.assertEqual(restants, [])

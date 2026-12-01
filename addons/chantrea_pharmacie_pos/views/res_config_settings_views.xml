@@ -21,7 +21,11 @@
                              help="Both fonts are embedded in the till, so receipts print the same on every device.">
                         <field name="chantrea_police_ticket" widget="radio"/>
                     </setting>
-                    <setting id="chantrea_pin_pharmacien_connecte"
+                    <setting id="chantrea_validation_serveur" string="Pharmacist approval"
+                             help="Validation code of each pharmacist (employee form), checked by the server and never sent to the till.">
+                        <field name="chantrea_validation_serveur" widget="radio"/>
+                    </setting>
+                    <setting id="chantrea_pin_pharmacien_connecte" invisible="chantrea_validation_serveur != 'non'"
                              help="By default, a pharmacist logged in at the till approves prescriptions without typing their PIN again.">
                         <field name="chantrea_pin_pharmacien_connecte"/>
                     </setting>

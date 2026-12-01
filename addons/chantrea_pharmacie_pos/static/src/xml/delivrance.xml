@@ -90,7 +90,8 @@
                                 <span class="text-muted"><i class="fa fa-user-md me-1"/>Pharmacist logged in at the till</span>
                             </t>
                             <t t-else="">
-                                <label class="form-label mb-0" for="chantrea_pin">Pharmacist's PIN</label>
+                                <label t-if="pinCaisse" class="form-label mb-0" for="chantrea_pin">Pharmacist's till PIN</label>
+                                <label t-else="" class="form-label mb-0" for="chantrea_pin">Pharmacist's validation code</label>
                                 <input id="chantrea_pin" type="password" inputmode="numeric" autocomplete="off"
                                        class="form-control" t-model="state.pin" t-on-keydown="(ev) => ev.key === 'Enter' and confirmer()"/>
                             </t>
@@ -103,7 +104,7 @@
                 </div>
             </div>
             <t t-set-slot="footer">
-                <button class="btn btn-primary btn-lg" t-on-click="confirmer">Approve</button>
+                <button class="btn btn-primary btn-lg" t-on-click="confirmer" t-att-disabled="state.verification">Approve</button>
                 <button t-if="props.facultative" class="btn btn-secondary btn-lg chantrea-sans-ordonnance"
                         t-on-click="vendreSansOrdonnance">Sell without prescription</button>
                 <button class="btn btn-secondary btn-lg" t-on-click="props.close">Cancel</button>

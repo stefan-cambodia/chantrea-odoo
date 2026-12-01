@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 00:43+0000\n"
+"POT-Creation-Date: 2026-12-01 02:09+0000\n"
 "PO-Revision-Date: 2026-11-30 08:06+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -27,6 +27,12 @@ msgstr "%(patient)s est allergique à %(allergies)s. Vendre %(product)s quand m�
 #: code:addons/chantrea_pharmacie_pos/static/src/js/caisse_pharmacie.js:0
 msgid "%(patient)s is allergic to: %(details)s. Validate the sale anyway?"
 msgstr "%(patient)s est allergique à : %(details)s. Valider la vente quand même ?"
+
+#. module: chantrea_pharmacie_pos
+#. odoo-python
+#: code:addons/chantrea_pharmacie_pos/models/pos_order.py:0
+msgid "%(product)s: approved by %(pharmacist)s without the server checking their validation code (offline, or no code)."
+msgstr "%(product)s : validé par %(pharmacist)s sans que le serveur vérifie son code de validation (hors ligne, ou pas de code)."
 
 #. module: chantrea_pharmacie_pos
 #. odoo-python
@@ -95,6 +101,18 @@ msgid "%s: sold without a valid Ministry registration (visa)."
 msgstr "%s : vendu sans enregistrement valide au Ministère (visa)."
 
 #. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,help:chantrea_pharmacie_pos.field_hr_employee__chantrea_code_validation
+msgid "6 to 12 digits, typed by the pharmacist to approve a prescription or an exception at the till. Checked by the server, never sent to the till: different from the till PIN."
+msgstr "6 à 12 chiffres, tapés par le pharmacien pour valider une ordonnance ou une dérogation à la caisse. Vérifié par le serveur, jamais envoyé à la caisse : différent du PIN de la caisse."
+
+#. module: chantrea_pharmacie_pos
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_pos.hr_employee_view_form
+msgid ""
+"<span invisible=\"not chantrea_code_validation_defini\"><i class=\"fa fa-lock me-1\"/>A validation code is set.</span>\n"
+"                    <span invisible=\"chantrea_code_validation_defini\" class=\"text-warning\"><i class=\"fa fa-warning me-1\"/>No validation code: approvals at the till are not checked by the server.</span>"
+msgstr "<span invisible=\"not chantrea_code_validation_defini\"><i class=\"fa fa-lock me-1\"/>Un code de validation est défini.</span>\n                    <span invisible=\"chantrea_code_validation_defini\" class=\"text-warning\"><i class=\"fa fa-warning me-1\"/>Pas de code de validation : les validations à la caisse ne sont pas vérifiées par le serveur.</span>"
+
+#. module: chantrea_pharmacie_pos
 #: model:ir.model.constraint,message:chantrea_pharmacie_pos.constraint_chantrea_delivrance_unique_uuid
 msgid "A dispensing with this uuid already exists."
 msgstr "Une délivrance avec cet uuid existe déjà."
@@ -141,6 +159,11 @@ msgstr "Allergie"
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_product_template__chantrea_cles_allergie
 msgid "Allergy keys (till)"
 msgstr "Clés d'allergie (caisse)"
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_pos.selection__res_company__chantrea_validation_serveur__toujours
+msgid "Always verified by the server (no approval offline)"
+msgstr "Toujours vérifiée par le serveur (aucune validation hors ligne)"
 
 #. module: chantrea_pharmacie_pos
 #. odoo-javascript
@@ -229,6 +252,11 @@ msgid "Chronic conditions, pregnancy, current treatments…"
 msgstr "Maladies chroniques, grossesse, traitements en cours…"
 
 #. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_delivrance__validation_verifiee
+msgid "Code checked by the server"
+msgstr "Code vérifié par le serveur"
+
+#. module: chantrea_pharmacie_pos
 #: model:ir.model.fields,help:chantrea_pharmacie_pos.field_res_partner__chantrea_allergie_dci
 #: model:ir.model.fields,help:chantrea_pharmacie_pos.field_res_users__chantrea_allergie_dci
 msgid "Comma-separated generic names, e.g. amoxicillin, aspirin. The till warns before selling them."
@@ -309,6 +337,7 @@ msgstr "Délivrances de %s"
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_delivrance__display_name
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_pharmacie__display_name
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_hr_employee__display_name
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_hr_employee_public__display_name
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_config__display_name
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_order__display_name
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_order_line__display_name
@@ -419,6 +448,12 @@ msgid "Give the reason for the exception."
 msgstr "Indiquez le motif de la dérogation."
 
 #. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_hr_employee__chantrea_code_validation_defini
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_hr_employee_public__chantrea_code_validation_defini
+msgid "Has a validation code"
+msgstr "A un code de validation"
+
+#. module: chantrea_pharmacie_pos
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_pos.res_partner_view_form
 msgid "Health"
 msgstr "Santé"
@@ -440,6 +475,7 @@ msgstr "Hôpital / clinique"
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_delivrance__id
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_pharmacie__id
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_hr_employee__id
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_hr_employee_public__id
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_config__id
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_order__id
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_order_line__id
@@ -583,6 +619,11 @@ msgid "Narcotics: prescription always required"
 msgstr "Stupéfiants : ordonnance toujours obligatoire"
 
 #. module: chantrea_pharmacie_pos
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_pos.hr_employee_view_form
+msgid "New code (6 to 12 digits)"
+msgstr "Nouveau code (6 à 12 chiffres)"
+
+#. module: chantrea_pharmacie_pos
 #. odoo-javascript
 #: code:addons/chantrea_pharmacie_pos/static/src/js/delivrance_dialog.js:0
 msgid "No exception is allowed for a narcotic or psychotropic: a prescription is required."
@@ -648,10 +689,22 @@ msgid "Official rate: the last USD/KHR rate published by the GDT (or NBC). Fixed
 msgstr "Taux officiel : le dernier taux USD/KHR publié par la DGI (ou la BNC). Taux fixe : le taux affiché dans la pharmacie, par exemple 4 000 riels pour un dollar."
 
 #. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/js/delivrance_dialog.js:0
+msgid "Offline: the server cannot check the validation code. Enter the pharmacist's till PIN instead; the dispensing will be flagged for review."
+msgstr "Hors ligne : le serveur ne peut pas vérifier le code de validation. Tapez plutôt le PIN de caisse du pharmacien ; la délivrance sera signalée pour contrôle."
+
+#. module: chantrea_pharmacie_pos
 #. odoo-python
 #: code:addons/chantrea_pharmacie_pos/models/chantrea_pharmacie.py:0
 msgid "Only a pharmacies manager can set up KHQR payments."
 msgstr "Seul un manager des pharmacies peut configurer les paiements KHQR."
+
+#. module: chantrea_pharmacie_pos
+#. odoo-python
+#: code:addons/chantrea_pharmacie_pos/models/hr_employee.py:0
+msgid "Only till users can check a pharmacist's code."
+msgstr "Seuls les utilisateurs de la caisse peuvent vérifier le code d'un pharmacien."
 
 #. module: chantrea_pharmacie_pos
 #: model:ir.model.fields.selection,name:chantrea_pharmacie_pos.selection__res_company__chantrea_ordonnance_mode__facultative
@@ -688,6 +741,14 @@ msgid "Patient phone"
 msgstr "Téléphone du patient"
 
 #. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_config__chantrea_validation_serveur
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_res_company__chantrea_validation_serveur
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_res_config_settings__chantrea_validation_serveur
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_pos.res_config_settings_view_form
+msgid "Pharmacist approval"
+msgstr "Validation par le pharmacien"
+
+#. module: chantrea_pharmacie_pos
 #. odoo-javascript
 #: code:addons/chantrea_pharmacie_pos/static/src/xml/delivrance.xml:0
 msgid "Pharmacist logged in at the till"
@@ -696,8 +757,14 @@ msgstr "Pharmacien connecté à la caisse"
 #. module: chantrea_pharmacie_pos
 #. odoo-javascript
 #: code:addons/chantrea_pharmacie_pos/static/src/xml/delivrance.xml:0
-msgid "Pharmacist's PIN"
-msgstr "Code PIN du pharmacien"
+msgid "Pharmacist's till PIN"
+msgstr "PIN de caisse du pharmacien"
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/xml/delivrance.xml:0
+msgid "Pharmacist's validation code"
+msgstr "Code de validation du pharmacien"
 
 #. module: chantrea_pharmacie_pos
 #: model:ir.model,name:chantrea_pharmacie_pos.model_chantrea_pharmacie
@@ -850,6 +917,13 @@ msgid "Prescriptions and exceptions"
 msgstr "Ordonnances et dérogations"
 
 #. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,help:chantrea_pharmacie_pos.field_pos_config__chantrea_validation_serveur
+#: model:ir.model.fields,help:chantrea_pharmacie_pos.field_res_company__chantrea_validation_serveur
+#: model:ir.model.fields,help:chantrea_pharmacie_pos.field_res_config_settings__chantrea_validation_serveur
+msgid "Prescriptions and exceptions are approved with the pharmacist's validation code, checked by the server and never sent to the till (D43). Offline, the till PIN is checked on the spot and the dispensing is flagged to the responsible pharmacist. « Always »: no approval offline. « Till PIN only »: former behaviour; the till PIN can be recovered from the till's data."
+msgstr "Ordonnances et dérogations sont validées par le code de validation du pharmacien, vérifié par le serveur et jamais envoyé à la caisse (D43). Hors ligne, le PIN de la caisse est vérifié sur place et la délivrance est signalée au pharmacien responsable. « Toujours » : aucune validation hors ligne. « PIN de la caisse seulement » : ancien fonctionnement ; le PIN de la caisse peut être retrouvé à partir des données de la caisse."
+
+#. module: chantrea_pharmacie_pos
 #. odoo-python
 #: code:addons/chantrea_pharmacie_pos/models/chantrea_delivrance.py:0
 msgid "Prescriptions and exceptions are recorded by the till; only a pharmacist can correct them."
@@ -864,6 +938,11 @@ msgstr "Imprimé sur les tickets et les documents, au-dessus du nom anglais."
 #: model:ir.model,name:chantrea_pharmacie_pos.model_product_template
 msgid "Product"
 msgstr "Produit"
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model,name:chantrea_pharmacie_pos.model_hr_employee_public
+msgid "Public Employee"
+msgstr "Employé public"
 
 #. module: chantrea_pharmacie_pos
 #. odoo-javascript
@@ -942,6 +1021,12 @@ msgid "Sell without prescription"
 msgstr "Vendre sans ordonnance"
 
 #. module: chantrea_pharmacie_pos
+#. odoo-python
+#: code:addons/chantrea_pharmacie_pos/models/chantrea_pharmacie.py:0
+msgid "Set a validation code for %s (employee form): approvals at the till are checked by the server."
+msgstr "Définir un code de validation pour %s (fiche employé) : les validations à la caisse sont vérifiées par le serveur."
+
+#. module: chantrea_pharmacie_pos
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_pos.pharmacie_view_form
 msgid "Set up KHQR"
 msgstr "Configurer le KHQR"
@@ -968,6 +1053,11 @@ msgid "The patient agrees that the pharmacy keeps their allergies and health not
 msgstr "Le patient accepte que la pharmacie conserve ses allergies et ses notes de santé."
 
 #. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,help:chantrea_pharmacie_pos.field_chantrea_delivrance__validation_verifiee
+msgid "The pharmacist's validation code was checked by the server when approving. Not checked: approved offline with the till PIN (or before D43)."
+msgstr "Le code de validation du pharmacien a été vérifié par le serveur lors de la validation. Non vérifié : validé hors ligne avec le PIN de la caisse (ou avant D43)."
+
+#. module: chantrea_pharmacie_pos
 #: model:ir.model.constraint,message:chantrea_pharmacie_pos.constraint_chantrea_pharmacie_check_chantrea_arrondi_khr
 msgid "The riel rounding must be greater than zero."
 msgstr "L'arrondi des riels doit être supérieur à zéro."
@@ -979,10 +1069,22 @@ msgid "The scanned box expired on %s: it cannot be sold."
 msgstr "La boîte scannée a expiré le %s : elle ne peut pas être vendue."
 
 #. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/js/delivrance_dialog.js:0
+msgid "The server cannot be reached: approvals need the server (setting)."
+msgstr "Le serveur est injoignable : les validations demandent le serveur (réglage)."
+
+#. module: chantrea_pharmacie_pos
 #: model:ir.model.fields,help:chantrea_pharmacie_pos.field_res_partner__chantrea_allergie_classe_ids
 #: model:ir.model.fields,help:chantrea_pharmacie_pos.field_res_users__chantrea_allergie_classe_ids
 msgid "The till warns before selling a medicine of these classes (or their sub-classes) to this patient."
 msgstr "La caisse prévient avant de vendre à ce patient un médicament de ces classes (ou de leurs sous-classes)."
+
+#. module: chantrea_pharmacie_pos
+#. odoo-python
+#: code:addons/chantrea_pharmacie_pos/models/hr_employee.py:0
+msgid "The validation code must have 6 to 12 digits."
+msgstr "Le code de validation doit avoir 6 à 12 chiffres."
 
 #. module: chantrea_pharmacie_pos
 #. odoo-javascript
@@ -991,10 +1093,27 @@ msgid "These medicines need a prescription or an exception approved by a pharmac
 msgstr "Ces médicaments exigent une ordonnance ou une dérogation validée par un pharmacien : %s. Retirez-les puis ajoutez-les à nouveau pour la saisir."
 
 #. module: chantrea_pharmacie_pos
+#. odoo-python
+#: code:addons/chantrea_pharmacie_pos/models/hr_employee.py:0
+msgid "This employee cannot approve dispensings here."
+msgstr "Cet employé ne peut pas valider de délivrances ici."
+
+#. module: chantrea_pharmacie_pos
 #. odoo-javascript
 #: code:addons/chantrea_pharmacie_pos/static/src/js/delivrance_dialog.js:0
 msgid "This pharmacist has no PIN: set it on the employee (HR Settings tab)."
 msgstr "Ce pharmacien n'a pas de code PIN : renseignez-le sur la fiche de l'employé (onglet Paramètres RH)."
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/js/delivrance_dialog.js:0
+msgid "This pharmacist has no validation code: set it on the employee form."
+msgstr "Ce pharmacien n'a pas de code de validation : définissez-le sur sa fiche employé."
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_pos.selection__res_company__chantrea_validation_serveur__non
+msgid "Till PIN only (not recommended)"
+msgstr "PIN de la caisse seulement (déconseillé)"
 
 #. module: chantrea_pharmacie_pos
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_pos.res_config_settings_view_form
@@ -1005,6 +1124,12 @@ msgstr "Caisses"
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_order__chantrea_a_verifier
 msgid "To check"
 msgstr "À vérifier"
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/js/delivrance_dialog.js:0
+msgid "Too many wrong codes: this pharmacist is blocked for 15 minutes."
+msgstr "Trop de codes faux : ce pharmacien est bloqué 15 minutes."
 
 #. module: chantrea_pharmacie_pos
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_delivrance__type
@@ -1023,6 +1148,36 @@ msgid "Uuid"
 msgstr "Uuid"
 
 #. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_hr_employee__chantrea_validation_bloquee_jusqu
+msgid "Validation blocked until"
+msgstr "Validation bloquée jusqu'au"
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_hr_employee__chantrea_code_validation
+msgid "Validation code"
+msgstr "Code de validation"
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_hr_employee__chantrea_code_validation_hash
+msgid "Validation code (hash)"
+msgstr "Code de validation (empreinte)"
+
+#. module: chantrea_pharmacie_pos
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_pos.res_config_settings_view_form
+msgid "Validation code of each pharmacist (employee form), checked by the server and never sent to the till."
+msgstr "Code de validation de chaque pharmacien (fiche employé), vérifié par le serveur et jamais envoyé à la caisse."
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_delivrance__jeton_validation
+msgid "Validation token"
+msgstr "Jeton de validation"
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_pos.selection__res_company__chantrea_validation_serveur__en_ligne
+msgid "Verified by the server when the till is online"
+msgstr "Vérifiée par le serveur quand la caisse est en ligne"
+
+#. module: chantrea_pharmacie_pos
 #: model:ir.model.fields,help:chantrea_pharmacie_pos.field_pos_config__chantrea_controle_visa
 msgid "What happens when a medicine without a valid Ministry of Health registration (visa) is sold: nothing, a warning, or the sale is refused."
 msgstr "Ce qui se passe quand un médicament sans enregistrement valide au Ministère de la Santé (visa) est vendu : rien, un avertissement, ou la vente est refusée."
@@ -1032,6 +1187,17 @@ msgstr "Ce qui se passe quand un médicament sans enregistrement valide au Minis
 #: code:addons/chantrea_pharmacie_pos/static/src/js/delivrance_dialog.js:0
 msgid "Wrong PIN."
 msgstr "Code PIN erroné."
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/js/delivrance_dialog.js:0
+msgid "Wrong validation code."
+msgstr "Code de validation faux."
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_hr_employee__chantrea_validation_echecs
+msgid "Wrong validation codes"
+msgstr "Codes de validation faux"
 
 #. module: chantrea_pharmacie_pos
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_pos.res_partner_view_form

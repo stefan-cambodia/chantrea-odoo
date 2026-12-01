@@ -1,8 +1,12 @@
 from contextvars import ContextVar
 from uuid import uuid4
 
+import hmac
+
 from odoo import api, fields, models
 from odoo.exceptions import AccessError
+
+from .hr_employee import jeton_validation
 
 PHARMACIENS = "chantrea_pharmacie.groupe_pharmacien"
 # Vrai pendant l'enregistrement d'une vente reçue de la caisse (pos.order._process_order). Variable
@@ -49,6 +53,13 @@ class ChantreaDelivrance(models.Model):
     motif_derogation = fields.Text(string="Reason for the exception")
     employe_validateur_id = fields.Many2one("hr.employee", string="Approved by", ondelete="restrict")
     date_validation = fields.Datetime(string="Approved on")
+    # Jeton signé par le serveur quand il a vérifié le code du pharmacien (D43) : reçu de la caisse,
+    # contrôlé, jamais conservé. Seul le résultat l'est.
+    jeton_validation = fields.Char(string="Validation token", copy=False)
+    validation_verifiee = fields.Boolean(
+        string="Code checked by the server", readonly=True, copy=False,
+        help="The pharmacist's validation code was checked by the server when approving. Not checked: "
+             "approved offline with the till PIN (or before D43).")
     produits = fields.Char(string="Medicines", compute="_compute_produits")
 
     _unique_uuid = models.Constraint("unique (uuid)", "A dispensing with this uuid already exists.")
@@ -62,14 +73,35 @@ class ChantreaDelivrance(models.Model):
         raise AccessError(self.env._(
             "Prescriptions and exceptions are recorded by the till; only a pharmacist can correct them."))
 
+    def _chantrea_jeton_valide(self, jeton, delivrance_uuid, employe_id):
+        if not (jeton and delivrance_uuid and employe_id):
+            return False
+        return hmac.compare_digest(str(jeton), jeton_validation(self.env, delivrance_uuid, employe_id))
+
     @api.model_create_multi
     def create(self, vals_list):
         self._chantrea_verifier_ecriture()
+        for vals in vals_list:
+            vals.setdefault("uuid", str(uuid4()))
+            # Jamais pris de la saisie : « vérifiée » seulement avec un jeton du serveur.
+            vals["validation_verifiee"] = self._chantrea_jeton_valide(
+                vals.pop("jeton_validation", None), vals["uuid"], vals.get("employe_validateur_id"))
         return super().create(vals_list)
 
     def write(self, vals):
         self._chantrea_verifier_ecriture()
-        return super().write(vals)
+        vals = dict(vals)
+        jeton = vals.pop("jeton_validation", None)
+        vals.pop("validation_verifiee", None)
+        if jeton is None and "employe_validateur_id" not in vals:
+            return super().write(vals)
+        resultat = True
+        for delivrance in self:
+            employe = vals.get("employe_validateur_id", delivrance.employe_validateur_id.id)
+            verifiee = self._chantrea_jeton_valide(jeton, delivrance.uuid, employe) if jeton is not None else (
+                delivrance.validation_verifiee and employe == delivrance.employe_validateur_id.id)
+            resultat &= super(ChantreaDelivrance, delivrance).write({**vals, "validation_verifiee": verifiee})
+        return resultat
 
     @api.depends("line_ids.product_id")
     def _compute_produits(self):
@@ -92,4 +124,5 @@ class ChantreaDelivrance(models.Model):
     def _load_pos_data_fields(self, config):
         return ["uuid", "order_id", "type", "patient_nom", "patient_age", "patient_telephone",
                 "prescripteur_nom", "prescripteur_etablissement", "date_ordonnance", "numero_ordonnance",
-                "motif_derogation", "employe_validateur_id", "date_validation", "photo", "write_date"]
+                "motif_derogation", "employe_validateur_id", "date_validation", "photo", "write_date",
+                "jeton_validation"]

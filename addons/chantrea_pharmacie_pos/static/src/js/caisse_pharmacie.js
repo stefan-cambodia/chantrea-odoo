@@ -285,8 +285,11 @@ patch(PosStore.prototype, {
             return false;
         }
         const caissier = this.getCashier?.();
+        const modeValidation = this.config.chantrea_validation_serveur || "non";
         const pharmacienConnecte =
-            caissier?.chantrea_pharmacien && !this.config.chantrea_pin_pharmacien_connecte ? caissier : null;
+            modeValidation === "non" && caissier?.chantrea_pharmacien && !this.config.chantrea_pin_pharmacien_connecte
+                ? caissier
+                : null;
         const existantes = (order.chantrea_delivrance_ids || []).filter((d) => d.type === "ordonnance");
         const saisie = await makeAwaitable(this.dialog, DelivranceDialog, {
             produit: modele.display_name,
@@ -294,6 +297,9 @@ patch(PosStore.prototype, {
             existantes,
             pharmaciens,
             pharmacienConnecte,
+            modeValidation,
+            verifier: (employe, code, uuid) =>
+                this.data.call("hr.employee", "chantrea_verifier_code", [employe, code, uuid]),
             facultative: demande === "facultative",
         });
         if (!saisie) {

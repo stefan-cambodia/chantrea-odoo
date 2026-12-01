@@ -5,6 +5,11 @@ MODES_ORDONNANCE = [
     ("facultative", "Optional"),
     ("aucune", "Not asked"),
 ]
+MODES_VALIDATION = [
+    ("en_ligne", "Verified by the server when the till is online"),
+    ("toujours", "Always verified by the server (no approval offline)"),
+    ("non", "Till PIN only (not recommended)"),
+]
 POLICES_TICKET = [
     ("sans", "Noto Sans Khmer"),
     ("serif", "Noto Serif Khmer"),
@@ -27,6 +32,12 @@ class ResCompany(models.Model):
         string="Narcotics: prescription always required", default=True,
         help="Narcotics and psychotropics always need a prescription approved by a pharmacist, "
              "whatever the setting for prescription-only medicines.")
+    chantrea_validation_serveur = fields.Selection(
+        MODES_VALIDATION, string="Pharmacist approval", default="en_ligne", required=True,
+        help="Prescriptions and exceptions are approved with the pharmacist's validation code, checked by "
+             "the server and never sent to the till (D43). Offline, the till PIN is checked on the spot and "
+             "the dispensing is flagged to the responsible pharmacist. « Always »: no approval offline. "
+             "« Till PIN only »: former behaviour; the till PIN can be recovered from the till's data.")
     chantrea_pin_pharmacien_connecte = fields.Boolean(
         string="PIN even for the logged-in pharmacist",
         help="Ask for a pharmacist's PIN to approve a prescription even when the employee logged in "
@@ -38,4 +49,5 @@ class ResCompany(models.Model):
             "chantrea_ordonnance_mode",
             "chantrea_stupefiant_ordonnance",
             "chantrea_pin_pharmacien_connecte",
+            "chantrea_validation_serveur",
         ]

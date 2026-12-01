@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 00:43+0000\n"
-"PO-Revision-Date: 2026-12-01 00:43+0000\n"
+"POT-Creation-Date: 2026-12-01 02:09+0000\n"
+"PO-Revision-Date: 2026-12-01 02:09+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -127,6 +127,11 @@ msgstr ""
 #. odoo-python
 #: code:addons/chantrea_pharmacie_registres/wizard/transfert_pharmacie.py:0
 msgid "Choose two different pharmacies."
+msgstr ""
+
+#. module: chantrea_pharmacie_registres
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.delivrance_view_search
+msgid "Code not checked"
 msgstr ""
 
 #. module: chantrea_pharmacie_registres

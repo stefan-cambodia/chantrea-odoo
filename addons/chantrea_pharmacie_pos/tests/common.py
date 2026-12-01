@@ -5,6 +5,7 @@ from datetime import timedelta
 from odoo import fields
 
 from odoo.addons.chantrea_pharmacie.tests.common import PharmacieCase
+from odoo.addons.chantrea_pharmacie_pos.models.hr_employee import jeton_validation
 
 
 class CaissePharmacieCase(PharmacieCase):
@@ -16,7 +17,8 @@ class CaissePharmacieCase(PharmacieCase):
         cls.caisse = cls.env["pos.config"].browse(cls.pp.action_nouvelle_caisse()["res_id"])
         Employe = cls.env["hr.employee"]
         cls.sokha = Employe.create({"name": "Sokha (pharmacien test)", "company_id": cls.pp.company_id.id,
-                                    "chantrea_pharmacien": True, "pin": "1111", "user_id": cls.pharmacien_pp.id})
+                                    "chantrea_pharmacien": True, "pin": "1111", "user_id": cls.pharmacien_pp.id,
+                                    "chantrea_code_validation": "135790"})
         cls.dara = Employe.create({"name": "Dara (caissier test)", "company_id": cls.pp.company_id.id,
                                    "pin": "2222", "user_id": cls.caissier_pp.id})
         cls.pp.pharmacien_responsable_id = cls.sokha
@@ -69,11 +71,16 @@ class VenteCaisseCase(CaissePharmacieCase):
                    "pack_lot_ids": [[0, 0, {"lot_name": lot.name}]]}
         return valeurs, delivrance_uuid
 
-    def delivrance(self, **valeurs):
-        return {"uuid": str(uuid.uuid4()), "type": "ordonnance", "patient_nom": "Sok (test)",
-                "prescripteur_nom": "Dr Chan", "date_ordonnance": fields.Date.today(),
-                "numero_ordonnance": "RX-1", "employe_validateur_id": self.sokha.id,
-                "date_validation": fields.Datetime.now(), **valeurs}
+    def delivrance(self, verifiee=True, **valeurs):
+        """Délivrance saisie à la caisse ; vérifiée = code du pharmacien vérifié par le serveur (jeton, D43)."""
+        delivrance = {"uuid": str(uuid.uuid4()), "type": "ordonnance", "patient_nom": "Sok (test)",
+                      "prescripteur_nom": "Dr Chan", "date_ordonnance": fields.Date.today(),
+                      "numero_ordonnance": "RX-1", "employe_validateur_id": self.sokha.id,
+                      "date_validation": fields.Datetime.now(), **valeurs}
+        if verifiee:
+            delivrance["jeton_validation"] = jeton_validation(
+                self.env, delivrance["uuid"], delivrance["employe_validateur_id"])
+        return delivrance
 
     def commande(self, lignes, delivrances=(), etat="paid", uuid_commande=None):
         total = sum(l["price_subtotal_incl"] for l, _d in lignes)
