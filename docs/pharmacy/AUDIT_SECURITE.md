@@ -29,7 +29,8 @@ Vérifié sans faille : création de pharmacie, de caisse, du stock d'ouverture 
 pharmacie par un caissier ; lecture des notes de santé et du consentement ; lecture des ordonnances
 et du registre par un caissier ; modification des médicaments et des lots par un caissier ; lots,
 délivrances, ordonnances, registre, ventes et quarantaine d'une autre pharmacie ; impression du
-registre d'une autre pharmacie (vide) ; nom de caisse contenant du HTML dans « To do before
+registre d'une autre pharmacie (vide) ; demande de stock à une autre pharmacie **pour la sienne**
+(fonction voulue, D36 : la route de réapprovisionnement est déclarée au passage) ; nom de caisse contenant du HTML dans « To do before
 opening » (échappé).
 
 ## Risques résiduels (décisions à prendre)
