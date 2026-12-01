@@ -13,3 +13,4 @@ access_classe_utilisateur,chantrea.pharmacie.classe utilisateur,model_chantrea_p
 access_classe_manager,chantrea.pharmacie.classe manager,model_chantrea_pharmacie_classe,groupe_manager,1,1,1,1
 access_stock_ouverture_manager,chantrea.stock.ouverture manager,model_chantrea_stock_ouverture,groupe_manager,1,1,1,1
 access_stock_ouverture_ligne_manager,chantrea.stock.ouverture.ligne manager,model_chantrea_stock_ouverture_ligne,groupe_manager,1,1,1,1
+access_stock_lot_assistant,stock.lot assistant (lecture),stock.model_stock_lot,groupe_assistant,1,0,0,0

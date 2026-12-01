@@ -27,9 +27,20 @@ class TestToursCaisse(CaissePharmacieCase, HttpCase):
         cls.thermometre = cls.env["product.product"].create({
             "name": "Thermometer (test)", "list_price": 2.50, "available_in_pos": True, "taxes_id": [(5, 0, 0)]})
 
-    def lancer(self, tour):
-        self.start_tour(f"/pos/ui/{self.caisse.id}", tour, login="tour_pharmacie")
+    def lancer(self, tour, login="tour_pharmacie"):
+        self.start_tour(f"/pos/ui/{self.caisse.id}", tour, login=login)
         return self.caisse.current_session_id.order_ids.filtered(lambda o: o.state == "paid")
+
+    def test_vente_sur_ordonnance_par_un_caissier(self):
+        """Un utilisateur qui n'a que le rôle « Assistant / Cashier » (ni stock, ni gestion de la caisse)
+        ouvre la caisse et vend sur ordonnance : lots, délivrance, PIN du pharmacien."""
+        new_test_user(self.env, login="tour_caissier", groups="chantrea_pharmacie.groupe_assistant",
+                      company_id=self.pp.company_id.id, company_ids=[(6, 0, self.pp.company_id.ids)],
+                      lang="en_US", tz="Asia/Phnom_Penh")
+        commande = self.lancer("ChantreaPharmacieVenteOrdonnance", login="tour_caissier")
+        self.assertEqual(commande.chantrea_delivrance_ids.numero_ordonnance, "RX-TOUR-1")
+        self.assertEqual(commande.picking_ids.state, "done")
+        self.assertFalse(commande.chantrea_a_verifier, commande.chantrea_anomalie)
 
     def test_vente_libre(self):
         commande = self.lancer("ChantreaPharmacieVenteLibre")
