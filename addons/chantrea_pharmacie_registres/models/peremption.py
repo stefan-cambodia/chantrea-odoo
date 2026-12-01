@@ -2,6 +2,7 @@ import logging
 from collections import defaultdict
 
 from odoo import api, fields, models
+from odoo.exceptions import AccessError
 
 _logger = logging.getLogger(__name__)
 
@@ -72,7 +73,12 @@ class StockQuant(models.Model):
         }
 
     def action_chantrea_quarantaine(self):
-        """Déplace ces quantités vers l'emplacement de quarantaine de leur pharmacie (transfert validé)."""
+        """Déplace ces quantités vers l'emplacement de quarantaine de leur pharmacie (transfert validé).
+        Réservé aux pharmaciens : le transfert est fait par le système, et un lot en quarantaine
+        n'est plus vendu."""
+        if not (self.env.su or self.env.user.has_group("chantrea_pharmacie.groupe_pharmacien")):
+            raise AccessError(self.env._("Only a pharmacist can move lots to quarantine."))
+        self.check_access("read")
         transferts = self.env["stock.picking"]
         for pharmacie, quants in self.filtered(lambda q: q.quantity > 0 and q.chantrea_pharmacie_id).grouped(
                 "chantrea_pharmacie_id").items():

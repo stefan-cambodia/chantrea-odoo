@@ -1,7 +1,7 @@
 import re
 
 from odoo import fields, models
-from odoo.exceptions import UserError
+from odoo.exceptions import AccessError, UserError
 
 from odoo.addons.chantrea_pharmacie.models.outils import nommer_dans_les_langues
 
@@ -46,8 +46,11 @@ class ChantreaPharmacie(models.Model):
 
     def action_configurer_khqr(self):
         """Compte Bakong de la branche, journal de banque, moyens « KHQR en dollars » et « KHQR en
-        riels » ajoutés à toutes les caisses de la pharmacie (sans session ouverte). Relançable."""
+        riels » ajoutés à toutes les caisses de la pharmacie (sans session ouverte). Relançable.
+        Réservé aux managers : comptes, journaux et moyens de paiement sont créés par le système."""
         self.ensure_one()
+        if not (self.env.su or self.env.user.has_group("chantrea_pharmacie.groupe_manager")):
+            raise AccessError(self.env._("Only a pharmacies manager can set up KHQR payments."))
         identifiant = (self.chantrea_bakong_id or "").strip()
         if not re.match(r"^[a-zA-Z0-9_].*@[a-zA-Z0-9_].*$", identifiant) or len(identifiant) > 32:
             raise UserError(self.env._("Enter the Bakong account ID of the pharmacy, e.g. pharmacy@aclb."))

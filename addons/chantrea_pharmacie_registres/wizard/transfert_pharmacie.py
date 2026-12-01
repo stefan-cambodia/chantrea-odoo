@@ -23,6 +23,8 @@ class ChantreaTransfertPharmacie(models.TransientModel):
         self.ensure_one()
         if not self.ligne_ids.filtered(lambda l: l.quantite > 0):
             raise UserError(self.env._("Add at least one medicine with a quantity."))
+        # Le stock est demandé pour une pharmacie de l'utilisateur (la suite est faite par le système).
+        self.destination_id.check_access("read")
         destination, source = self.destination_id.sudo(), self.source_id.sudo()
         route = destination._route_depuis(source)
         origine = f"{source.code} → {destination.code}"

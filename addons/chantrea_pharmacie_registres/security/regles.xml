@@ -11,4 +11,11 @@
         <field name="model_id" ref="model_chantrea_registre_stupefiant"/>
         <field name="domain_force">[('company_id', 'in', company_ids)]</field>
     </record>
+
+    <!-- Rappels de péremption : ceux des pharmacies de l'utilisateur. -->
+    <record id="regle_alerte_peremption_societes" model="ir.rule">
+        <field name="name">Expiry reminders: own pharmacies</field>
+        <field name="model_id" ref="model_chantrea_alerte_peremption"/>
+        <field name="domain_force">[('pharmacie_id.company_id', 'in', company_ids)]</field>
+    </record>
 </odoo>

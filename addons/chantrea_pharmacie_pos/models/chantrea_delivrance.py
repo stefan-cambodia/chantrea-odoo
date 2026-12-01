@@ -1,6 +1,13 @@
+from contextvars import ContextVar
 from uuid import uuid4
 
 from odoo import api, fields, models
+from odoo.exceptions import AccessError
+
+PHARMACIENS = "chantrea_pharmacie.groupe_pharmacien"
+# Vrai pendant l'enregistrement d'une vente reçue de la caisse (pos.order._process_order). Variable
+# du serveur et non clé du contexte : le contexte d'un appel RPC est fourni par le client.
+SYNCHRONISATION_CAISSE = ContextVar("chantrea_synchronisation_caisse", default=False)
 
 TYPES_DELIVRANCE = [
     ("ordonnance", "Prescription"),
@@ -45,6 +52,24 @@ class ChantreaDelivrance(models.Model):
     produits = fields.Char(string="Medicines", compute="_compute_produits")
 
     _unique_uuid = models.Constraint("unique (uuid)", "A dispensing with this uuid already exists.")
+
+    def _chantrea_verifier_ecriture(self):
+        """Une délivrance est la trace d'une validation par un pharmacien : elle entre par la caisse
+        (synchronisation d'une vente) ; hors de ce chemin, seul un pharmacien la crée ou la corrige.
+        Un caissier ne peut donc ni fabriquer ni modifier une délivrance par un appel direct."""
+        if self.env.su or SYNCHRONISATION_CAISSE.get() or self.env.user.has_group(PHARMACIENS):
+            return
+        raise AccessError(self.env._(
+            "Prescriptions and exceptions are recorded by the till; only a pharmacist can correct them."))
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        self._chantrea_verifier_ecriture()
+        return super().create(vals_list)
+
+    def write(self, vals):
+        self._chantrea_verifier_ecriture()
+        return super().write(vals)
 
     @api.depends("line_ids.product_id")
     def _compute_produits(self):

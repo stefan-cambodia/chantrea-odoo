@@ -5,6 +5,8 @@ from markupsafe import Markup
 from odoo import api, fields, models
 from odoo.fields import Command
 
+from .chantrea_delivrance import SYNCHRONISATION_CAISSE
+
 _logger = logging.getLogger(__name__)
 
 DELIVRANCES_CONTROLEES = ("ordonnance", "stupefiant")
@@ -32,7 +34,11 @@ class PosOrder(models.Model):
                 else commande
                 for commande in order["chantrea_delivrance_ids"]
             ]
-        return super()._process_order(order, existing_order)
+        jeton = SYNCHRONISATION_CAISSE.set(True)
+        try:
+            return super()._process_order(order, existing_order)
+        finally:
+            SYNCHRONISATION_CAISSE.reset(jeton)
 
     def _process_saved_order(self, draft):
         resultat = super()._process_saved_order(draft)
