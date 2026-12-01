@@ -20,6 +20,7 @@ from freezegun import freeze_time
 from odoo import fields
 
 from odoo.addons.chantrea_caisse.models.pos_config import arrondir_riels
+from odoo.addons.chantrea_pharmacie_pos.models.hr_employee import jeton_validation
 
 random.seed(2026)
 JOURS = int(os.environ.get("DEMO_JOURS") or 42)
@@ -155,6 +156,10 @@ def vente(pharmacie, caisse, session, moment, employe):
         lignes.append([0, 0, valeurs])
     if not lignes:
         return None
+    # Code du pharmacien vérifié par le serveur (D43) ; quelques validations hors ligne, signalées.
+    for delivrance in delivrances:
+        if random.random() > 0.03:
+            delivrance["jeton_validation"] = jeton_validation(env, delivrance["uuid"], delivrance["employe_validateur_id"])
     # Totaux calculés comme Odoo (arrondi global de la TVA, réglage de la société) : la taxe s'applique
     # à la somme hors taxe de chaque groupe de taxes, sinon Odoo trouve un centime d'écart.
     groupes = {}

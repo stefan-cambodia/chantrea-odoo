@@ -73,11 +73,12 @@ caissier = utilisateur("Dara Kim (DEMO)", "cashier@demo.example", "chantrea_phar
 Employe = env["hr.employee"]
 sokha = Employe.create({"name": "Sokha Chan (DEMO)", "company_id": pp.company_id.id, "user_id": pharmacien.id,
                         "job_title": "Responsible pharmacist", "chantrea_pharmacien": True,
-                        "chantrea_numero_ordre": "DEMO-PH-001", "pin": "1111"})
+                        "chantrea_numero_ordre": "DEMO-PH-001", "pin": "1111", "chantrea_code_validation": "111111"})
 Employe.create({"name": "Dara Kim (DEMO)", "company_id": pp.company_id.id, "user_id": caissier.id,
                 "job_title": "Cashier", "pin": "2222"})
 vanna = Employe.create({"name": "Vanna Sok (DEMO)", "company_id": sr.company_id.id, "job_title": "Pharmacist",
-                        "chantrea_pharmacien": True, "chantrea_numero_ordre": "DEMO-PH-002", "pin": "3333"})
+                        "chantrea_pharmacien": True, "chantrea_numero_ordre": "DEMO-PH-002", "pin": "3333",
+                        "chantrea_code_validation": "333333"})
 Employe.create({"name": "Sreymom Ouk (DEMO)", "company_id": sr.company_id.id, "job_title": "Cashier", "pin": "4444"})
 pp.pharmacien_responsable_id = sokha
 sr.pharmacien_responsable_id = vanna

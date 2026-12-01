@@ -23,7 +23,8 @@ prévu ici.
 
 - *Pharmacies › Configuration › Settings* : contrôle du visa (aucun / avertissement / blocage),
   rappel des licences, ordonnance des médicaments « sur ordonnance » (facultative par défaut, D33),
-  stupéfiants toujours sur ordonnance, PIN du pharmacien connecté, police khmère du ticket, seuils
+  stupéfiants toujours sur ordonnance, validation par le pharmacien (code vérifié par le serveur,
+  D43), police khmère du ticket, seuils
   des rappels de péremption, quarantaine automatique.
 - Taux USD/KHR du jour présent (*Invoicing › Configuration*), récupéré chaque jour sur le site de la
   GDT.
@@ -34,9 +35,10 @@ prévu ici.
    caisses et des tickets), adresse et province. La branche, l'entrepôt (FEFO) et l'emplacement de
    quarantaine sont créés d'office.
 2. *Licences* : la licence du Ministère de la Santé en vigueur (rappel avant échéance).
-3. Employés de la branche (bouton *Staff*) : cocher **Pharmacist** et donner un **code PIN** à
-   chaque pharmacien (il valide ordonnances et dérogations à la caisse) ; choisir le **pharmacien
-   responsable** sur la fiche de la pharmacie.
+3. Employés de la branche (bouton *Staff*) : un **code PIN** pour chacun (connexion à la caisse) ;
+   pour chaque pharmacien, cocher **Pharmacist** et saisir son **code de validation** (6 à 12 chiffres,
+   différent du PIN : il valide ordonnances et dérogations et n'est jamais envoyé à la caisse, D43) ;
+   choisir le **pharmacien responsable** sur la fiche de la pharmacie.
 4. Utilisateurs (*Settings › Users*) : rôle *Pharmacy* — *Assistant / Cashier*, *Pharmacist* ou
    *Pharmacies Manager* — et, dans les sociétés autorisées, la ou les branches de leurs pharmacies.
 
@@ -75,7 +77,7 @@ par un ajustement d'inventaire : registre des stupéfiants et valeur du stock pa
 
 - La fiche de chaque pharmacie n'affiche plus **To do before opening** (pharmacien responsable,
   licence, pharmacien coché, caisse et connexion par employés, stock d'ouverture).
-- Vente d'essai à la caisse : un médicament en vente libre, un antibiotique avec ordonnance (PIN du
+- Vente d'essai à la caisse : un médicament en vente libre, un antibiotique avec ordonnance (code de validation du
   pharmacien), paiement en dollars et riels, ticket bilingue ; clôture de la session.
 - Le stock a baissé du bon lot (*Stock* sur la fiche) ; l'ordonnance est dans *Prescriptions*.
 - La liste de contrôle de `docs/DEPLOIEMENT.md` (§ 11) est cochée : sauvegardes, restauration

@@ -78,7 +78,8 @@ Mettre un client pharmacie en service (serveur, réglages, catalogue, stock d'ou
 Pharmacies, licences, médicaments, caisses et droits : [addons/chantrea_pharmacie/README.md](addons/chantrea_pharmacie/README.md) ;
 caisse de pharmacie (lots FEFO, ordonnances validées par PIN, ticket) : [addons/chantrea_pharmacie_pos/README.md](addons/chantrea_pharmacie_pos/README.md) ;
 registres et pilotage (ordonnances, stupéfiants, péremptions, transferts, rapports) : [addons/chantrea_pharmacie_registres/README.md](addons/chantrea_pharmacie_registres/README.md).
-PIN de démonstration à la caisse : Sokha 1111 (pharmacien), Dara 2222 (caissière).
+PIN de démonstration à la caisse : Sokha 1111 (pharmacien), Dara 2222 (caissière) ; codes de validation
+des pharmaciens (D43) : Sokha 111111, Vanna 333333.
 Utilisateurs de démonstration : `manager@demo.example`, `pharmacist@demo.example`, `cashier@demo.example`
 (mot de passe `DEMO_CLIENT_PASSWORD` de `.env.pharmacie`, code de connexion dans Mailpit sur le port 8026).
 
