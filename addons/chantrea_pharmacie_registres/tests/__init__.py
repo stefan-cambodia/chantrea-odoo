@@ -5,3 +5,4 @@ from . import test_transferts
 from . import test_rapports
 from . import test_securite
 from . import test_reappro
+from . import test_reception

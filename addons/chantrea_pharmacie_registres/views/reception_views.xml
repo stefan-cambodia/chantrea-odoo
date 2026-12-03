@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Réception fournisseur d'une pharmacie (lot 8, D46) : contrôle des péremptions avant validation. -->
+    <record id="picking_reception_view_form" model="ir.ui.view">
+        <field name="name">stock.picking.form.chantrea.reception</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@name='action_cancel']" position="before">
+                <button name="action_chantrea_accepter_courtes" type="object" string="Accept short-dated lots"
+                        groups="chantrea_pharmacie.groupe_pharmacien"
+                        invisible="not chantrea_alerte_reception"
+                        confirm="These lots will enter the stock of the pharmacy despite their short shelf life. Accept them?"/>
+            </xpath>
+            <xpath expr="//div[hasclass('alert-info')][field[@name='picking_warning_text']]" position="after">
+                <field name="chantrea_reception_pharmacie_id" invisible="1"/>
+                <div class="alert alert-warning" role="alert" invisible="not chantrea_alerte_reception">
+                    <field name="chantrea_alerte_reception" class="text-break"/>
+                </div>
+            </xpath>
+            <xpath expr="//field[@name='origin']" position="after">
+                <field name="chantrea_courtes_acceptees_par" invisible="not chantrea_courtes_acceptees_par"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

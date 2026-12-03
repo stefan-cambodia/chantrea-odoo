@@ -23,6 +23,12 @@ class ResCompany(models.Model):
         string="Stock to keep (days of sales)", default=30,
         help="Above the minimum, an order brings the stock up to this many days of sales.")
 
+    # Réception fournisseur (lot 8, D46).
+    chantrea_reception_duree_min = fields.Integer(
+        string="Minimum shelf life at reception (days)", default=180,
+        help="A lot received from a supplier that expires within this many days needs a pharmacist's approval. "
+             "0: no check.")
+
     _check_chantrea_seuils = models.Constraint(
         "CHECK(chantrea_peremption_seuil_1 >= 0 AND chantrea_peremption_seuil_2 >= 0)",
         "Expiry alerts cannot be negative.")
@@ -30,5 +36,5 @@ class ResCompany(models.Model):
     def _get_company_root_delegated_field_names(self):
         return super()._get_company_root_delegated_field_names() + [
             "chantrea_peremption_seuil_1", "chantrea_peremption_seuil_2", "chantrea_quarantaine_auto",
-            "chantrea_reappro_delai", "chantrea_reappro_couverture",
+            "chantrea_reappro_delai", "chantrea_reappro_couverture", "chantrea_reception_duree_min",
         ]

@@ -22,6 +22,7 @@
         "views/transfert_views.xml",
         "views/rapports_views.xml",
         "views/couverture_views.xml",
+        "views/reception_views.xml",
         "data/ir_cron.xml",
         "views/menus.xml",
     ],
