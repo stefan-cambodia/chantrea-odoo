@@ -88,6 +88,12 @@ par un ajustement d'inventaire : registre des stupéfiants et valeur du stock pa
 ## 8. Au quotidien
 
 - Ouvrir et clôturer les sessions de caisse (comptage des dollars et des riels).
+- Réception d'une commande fournisseur : **Scan boxes** (codes GS1 des boîtes) ou saisie du lot et de la
+  **date imprimée sur la boîte** ; un lot périmé est refusé, un lot qui périme dans moins de 180 jours
+  (réglable) demande **Accept short-dated lots** par un pharmacien.
 - Rappels de péremption chaque matin (90 et 30 jours, puis périmé) : mettre en quarantaine.
+- Lots en quarantaine : **Return to supplier** (listes *Expiring soon* et *Expired*) si le fournisseur
+  les reprend, sinon *Stock and registers › Destruction reports* — procès-verbal validé devant un
+  témoin (et un représentant des autorités pour les stupéfiants), PDF à faire signer.
 - Registre des stupéfiants : PDF mensuel signé (*Stock and registers › Print the narcotics register*).
 - Analyses : *Reporting* (cocher les pharmacies dans le sélecteur de sociétés, en haut à droite).

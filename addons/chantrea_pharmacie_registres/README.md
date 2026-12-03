@@ -49,6 +49,32 @@ pharmaciens et aux managers ; chacun ne voit que ses pharmacies.
   rythme actuel, le premier à périmer vendu d'abord ; quantité et **valeur au coût**, et la pharmacie qui
   vend ce produit plus vite (« Sells faster » : un transfert peut sauver le lot) (D44).
 
+## Réceptions, retours et destructions (lot 8)
+
+- **Réception d'un fournisseur** (transfert natif d'Odoo, dans une pharmacie) : chaque médicament doit
+  avoir un lot et la **date de péremption imprimée sur la boîte** (sans saisie, Odoo daterait le lot du
+  jour de la réception). Un lot périmé, ou sans date, bloque la validation ; un lot qui périme dans moins
+  de **180 jours** (réglable, 0 = sans contrôle) n'entre qu'après le bouton **Accept short-dated lots**
+  d'un pharmacien, tracé sur la réception (qui, quels lots, quelles dates). Un lot ajouté ou une date
+  changée ensuite demande un nouvel accord. Un bandeau annonce ces lots avant la validation (D46).
+- **Scan boxes** (sur la réception) : un code GS1 DataMatrix ou GS1-128 par ligne, lu par la nomenclature
+  GS1 native — GTIN (01) → produit par son code-barres ou celui d'un conditionnement (la quantité de la
+  boîte), péremption (17, jour 00 = fin du mois), lot (10), quantité (30/37). Les boîtes sont regroupées
+  par produit et lot ; les codes non reconnus restent dans la fenêtre avec leur motif, rien n'est ajouté
+  pour eux. Un lot déjà connu garde sa date (D47).
+- **Return to supplier** (listes *Expiring soon* et *Expired*, pharmaciens) : lots d'une seule pharmacie,
+  en quarantaine ou en stock ; fournisseur proposé = celui de la dernière réception du lot (à choisir pour
+  un lot entré par inventaire), motif, quantités. Le transfert de sortie est préparé avec ces lots exacts
+  et validé quand la marchandise part ; le registre des stupéfiants le montre alors en sortie. L'avoir du
+  fournisseur se demande dans les Achats natifs (D48).
+- **Destruction reports** : procès-verbal par pharmacie — date, méthode, lieu, témoin (obligatoire),
+  représentant des autorités (obligatoire s'il contient un stupéfiant ou un psychotrope : hypothèse à
+  faire valider par le pharmacien responsable). **Add quarantine stock** le remplit ; la validation par un
+  pharmacien crée les rebuts natifs (sortie du stock et de sa valeur), numérote le procès-verbal
+  (`DEST/<code>/<année>/<n°>`) et le fige ; un procès-verbal validé ne s'annule ni ne se supprime. Le
+  registre des stupéfiants montre ces sorties sous le numéro du procès-verbal. **PDF** khmer / anglais pour
+  les signatures (D49).
+
 ## Rapports et tableau de bord (menu *Reporting*)
 
 - Ventes par pharmacie (analyse native des ventes de caisse : pharmacie, caisse, session, vendeur, mois ;
@@ -61,19 +87,23 @@ pharmaciens et aux managers ; chacun ne voit que ses pharmacies.
 - **Busy hours** : ventes par heure et par jour de la semaine, pour planifier le personnel.
 - Valeur du stock par pharmacie (managers du stock : Odoo leur réserve la valeur).
 - Ordonnances et dérogations par pharmacie et par mois ; périmés.
+- **Losses** : valeur au coût des médicaments détruits (procès-verbaux validés), par pharmacie et par mois.
 - Tableau de bord : cartes des pharmacies (caisses, ventes du jour, sessions ouvertes, lots bientôt périmés,
   lots périmés en stock, licence).
 
 ## Configuration
 
 *Pharmacies › Configuration › Settings* (administrateur) : seuils des rappels de péremption, quarantaine
-automatique, délai fournisseur et stock à garder (réapprovisionnement). Fiche pharmacie : « Resupplied by ».
+automatique, délai fournisseur et stock à garder (réapprovisionnement), durée de vie minimale d'un lot à
+la réception. Fiche pharmacie : « Resupplied by ».
 
 ## Tests
 
 `scripts/tests.sh --profil pharmacie` : ordonnances (création, rapprochement, droits), registre (entrées,
 ventes, quarantaine, cloisonnement, PDF par période), péremptions (seuils, unicité, quarantaine manuelle et
-automatique), transferts (FEFO, réception, registres des deux pharmacies), rapports.
+automatique), transferts (FEFO, réception, registres des deux pharmacies), rapports, couverture et
+réapprovisionnement, réceptions (date de la boîte, accord du pharmacien, scan GS1), retours au fournisseur,
+destructions (rebuts, valeur, stupéfiants devant les autorités, droits).
 
 ## Limites connues
 
@@ -82,3 +112,10 @@ automatique), transferts (FEFO, réception, registres des deux pharmacies), rapp
 - Le registre ne reprend que les mouvements faits dans Odoo : le stock d'ouverture passe par l'import
   *Import opening stock* de la fiche pharmacie (un inventaire), jamais par une modification directe des
   quantités.
+- Réception contrôlée : seules les réceptions d'un fournisseur dans l'entrepôt d'une pharmacie ; un
+  transfert entre pharmacies garde les lots et les dates de la pharmacie source.
+- Scan des boîtes : une fenêtre de saisie pour douchette (un code par ligne), pas d'application mobile
+  de codes-barres. Un code sans lot ni péremption (EAN-13 simple) n'ajoute rien : saisie à la main.
+- Retour au fournisseur : l'avoir n'est pas créé, il se demande dans les Achats.
+- Destruction de stupéfiants devant un représentant des autorités : hypothèse à faire valider par le
+  pharmacien responsable (comme D16).
