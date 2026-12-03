@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Feuilles de comptage du stock (lot 9, D50). -->
+    <record id="inventaire_view_form" model="ir.ui.view">
+        <field name="name">chantrea.inventaire.form</field>
+        <field name="model">chantrea.inventaire</field>
+        <field name="arch" type="xml">
+            <form string="Stock count">
+                <header>
+                    <button name="action_demarrer" type="object" string="Start counting" class="oe_highlight"
+                            invisible="state != 'draft'" groups="chantrea_pharmacie.groupe_pharmacien"/>
+                    <button name="action_terminer" type="object" string="Counting finished" class="oe_highlight"
+                            invisible="state != 'counting'"
+                            confirm="The quantities entered will be compared with the stock. Finish the count?"/>
+                    <button name="action_recompter" type="object" string="Recount the variances"
+                            invisible="state != 'review'" groups="chantrea_pharmacie.groupe_pharmacien"/>
+                    <button name="action_annuler" type="object" string="Cancel"
+                            invisible="state in ('done', 'cancel')" groups="chantrea_pharmacie.groupe_pharmacien"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,counting,review,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_voir_lignes" type="object" class="oe_stat_button" icon="fa-list-ol"
+                                invisible="state == 'draft'">
+                            <field name="nb_a_compter" widget="statinfo" string="To count"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <div class="alert alert-info" role="alert" invisible="state != 'counting'">
+                        Enter the quantity found on the shelf for each lot. Tick « Counted » for a lot that is no
+                        longer there. Add a line for a lot that is not in the list.
+                    </div>
+                    <group>
+                        <group>
+                            <field name="pharmacie_id" readonly="state != 'draft'" options="{'no_create': True}"/>
+                            <field name="date" readonly="state != 'draft'"/>
+                            <field name="perimetre" readonly="state != 'draft'"/>
+                            <field name="location_id" readonly="state != 'draft'" options="{'no_create': True}"
+                                   invisible="perimetre != 'location'" required="perimetre == 'location'"/>
+                            <field name="product_ids" readonly="state != 'draft'" widget="many2many_tags"
+                                   options="{'no_create': True}"
+                                   invisible="perimetre != 'products'" required="perimetre == 'products'"/>
+                        </group>
+                        <group>
+                            <field name="compteur_id" readonly="state not in ('draft', 'counting')"
+                                   options="{'no_create': True}" groups="chantrea_pharmacie.groupe_pharmacien"/>
+                            <field name="compteur_id" readonly="1" options="{'no_open': True}"
+                                   groups="!chantrea_pharmacie.groupe_pharmacien"/>
+                            <field name="date_reference" readonly="state in ('done', 'cancel')"/>
+                            <field name="nb_ecarts" invisible="state not in ('review', 'done')"/>
+                            <field name="valeur_ecarts" invisible="state not in ('review', 'done')"/>
+                            <field name="company_id" invisible="1"/>
+                            <field name="stock_location_id" invisible="1"/>
+                            <field name="a_des_lots_trouves" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Lots" name="lots">
+                            <field name="ligne_ids" readonly="state not in ('counting', 'review')"
+                                   context="{'default_location_id': stock_location_id}">
+                                <list editable="bottom" limit="200" decoration-muted="not comptee">
+                                    <field name="ajoutee" column_invisible="1"/>
+                                    <field name="company_id" column_invisible="1"/>
+                                    <field name="location_id" readonly="not ajoutee" options="{'no_create': True}"/>
+                                    <field name="product_id" readonly="not ajoutee" options="{'no_create': True}"/>
+                                    <field name="lot_id" readonly="not ajoutee" options="{'no_create': True}"/>
+                                    <!-- Lot trouvé : colonnes de saisie, gardées après le comptage s'il en reste un. -->
+                                    <field name="lot_nom" readonly="not ajoutee or lot_id"
+                                           column_invisible="parent.state != 'counting' and not parent.a_des_lots_trouves"/>
+                                    <field name="peremption" readonly="not ajoutee or lot_id"
+                                           column_invisible="parent.state != 'counting' and not parent.a_des_lots_trouves"/>
+                                    <field name="expiration_date" options="{'show_time': false}"/>
+                                    <field name="quantite_comptee"/>
+                                    <field name="uom_id" optional="hide"/>
+                                    <field name="comptee"/>
+                                    <field name="quantite_theorique"
+                                           column_invisible="parent.state not in ('review', 'done')"/>
+                                    <field name="ecart" column_invisible="parent.state not in ('review', 'done')"
+                                           decoration-danger="ecart &lt; 0" decoration-success="ecart &gt; 0"/>
+                                    <field name="valeur_ecart" sum="Total"
+                                           column_invisible="parent.state not in ('review', 'done')"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Notes" name="notes">
+                            <field name="note" readonly="state in ('done', 'cancel')"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="inventaire_view_list" model="ir.ui.view">
+        <field name="name">chantrea.inventaire.list</field>
+        <field name="model">chantrea.inventaire</field>
+        <field name="arch" type="xml">
+            <list string="Stock counts" decoration-muted="state == 'cancel'" decoration-info="state == 'counting'"
+                  decoration-warning="state == 'review'">
+                <field name="name"/>
+                <field name="date"/>
+                <field name="pharmacie_id"/>
+                <field name="perimetre"/>
+                <field name="compteur_id" widget="many2one_avatar_user"/>
+                <field name="nb_lignes" optional="show"/>
+                <field name="nb_a_compter" optional="show"/>
+                <field name="state" widget="badge" decoration-success="state == 'done'"
+                       decoration-info="state == 'counting'" decoration-warning="state == 'review'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="inventaire_view_search" model="ir.ui.view">
+        <field name="name">chantrea.inventaire.search</field>
+        <field name="model">chantrea.inventaire</field>
+        <field name="arch" type="xml">
+            <search string="Stock counts">
+                <field name="name"/>
+                <field name="pharmacie_id"/>
+                <field name="compteur_id"/>
+                <field name="ligne_ids" string="Product" filter_domain="[('ligne_ids.product_id', 'ilike', self)]"/>
+                <filter string="My counts" name="mes_comptages" domain="[('compteur_id', '=', uid)]"/>
+                <separator/>
+                <filter string="Counting" name="en_cours" domain="[('state', '=', 'counting')]"/>
+                <filter string="To validate" name="a_valider" domain="[('state', '=', 'review')]"/>
+                <filter string="Done" name="fait" domain="[('state', '=', 'done')]"/>
+                <separator/>
+                <filter string="Narcotics" name="stupefiants" domain="[('perimetre', '=', 'narcotics')]"/>
+                <separator/>
+                <filter string="Date" name="date" date="date"/>
+                <group>
+                    <filter string="Pharmacy" name="groupby_pharmacie" context="{'group_by': 'pharmacie_id'}"/>
+                    <filter string="Counted by" name="groupby_compteur" context="{'group_by': 'compteur_id'}"/>
+                    <filter string="Status" name="groupby_etat" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_inventaires" model="ir.actions.act_window">
+        <field name="name">Stock counts</field>
+        <field name="res_model">chantrea.inventaire</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No stock count to do</p>
+            <p>A pharmacist opens a count and chooses who counts. The quantities are entered without seeing
+               the stock; the variances appear when the count is finished.</p>
+        </field>
+    </record>
+
+    <!-- Lignes d'une feuille en pleine page : recherche par produit, code-barres ou lot. -->
+    <record id="inventaire_ligne_view_list" model="ir.ui.view">
+        <field name="name">chantrea.inventaire.ligne.list</field>
+        <field name="model">chantrea.inventaire.ligne</field>
+        <field name="arch" type="xml">
+            <list string="Lots to count" editable="bottom" decoration-muted="not comptee">
+                <field name="ajoutee" column_invisible="1"/>
+                <field name="company_id" column_invisible="1"/>
+                <field name="state" column_invisible="1"/>
+                <field name="inventaire_id" column_invisible="1"/>
+                <field name="location_id" readonly="not ajoutee" options="{'no_create': True}"/>
+                <field name="product_id" readonly="not ajoutee" options="{'no_create': True}"/>
+                <field name="lot_id" readonly="not ajoutee" options="{'no_create': True}"/>
+                <field name="lot_nom" optional="show" readonly="not ajoutee or lot_id"/>
+                <field name="peremption" optional="show" readonly="not ajoutee or lot_id"/>
+                <field name="expiration_date" options="{'show_time': false}"/>
+                <field name="quantite_comptee" readonly="state not in ('counting', 'review')"/>
+                <field name="uom_id" optional="hide"/>
+                <field name="comptee" readonly="state not in ('counting', 'review')"/>
+                <field name="quantite_theorique" column_invisible="context.get('chantrea_a_l_aveugle')"
+                       invisible="state not in ('review', 'done')"/>
+                <field name="ecart" column_invisible="context.get('chantrea_a_l_aveugle')"
+                       invisible="state not in ('review', 'done')"
+                       decoration-danger="ecart &lt; 0" decoration-success="ecart &gt; 0"/>
+                <field name="valeur_ecart" column_invisible="context.get('chantrea_a_l_aveugle')"
+                       invisible="state not in ('review', 'done')" sum="Total"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="inventaire_ligne_view_search" model="ir.ui.view">
+        <field name="name">chantrea.inventaire.ligne.search</field>
+        <field name="model">chantrea.inventaire.ligne</field>
+        <field name="arch" type="xml">
+            <search string="Lots to count">
+                <field name="product_id"/>
+                <field name="lot_id"/>
+                <field name="location_id"/>
+                <filter string="To count" name="a_compter" domain="[('comptee', '=', False)]"/>
+                <filter string="Counted" name="comptees" domain="[('comptee', '=', True)]"/>
+                <separator/>
+                <filter string="With a variance" name="en_ecart" domain="[('ecart', '!=', 0)]"
+                        groups="chantrea_pharmacie.groupe_pharmacien"/>
+                <filter string="Narcotics" name="stupefiants" domain="[('stupefiant', '=', True)]"/>
+                <filter string="Added by hand" name="ajoutees" domain="[('ajoutee', '=', True)]"/>
+                <group>
+                    <filter string="Location" name="groupby_emplacement" context="{'group_by': 'location_id'}"/>
+                    <filter string="Product" name="groupby_produit" context="{'group_by': 'product_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_inventaire_lignes" model="ir.actions.act_window">
+        <field name="name">Lots to count</field>
+        <field name="res_model">chantrea.inventaire.ligne</field>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="inventaire_ligne_view_list"/>
+        <field name="search_view_id" ref="inventaire_ligne_view_search"/>
+    </record>
+</odoo>

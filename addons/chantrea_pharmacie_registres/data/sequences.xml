@@ -9,4 +9,12 @@
         <field name="implementation">no_gap</field>
         <field name="company_id" eval="False"/>
     </record>
+
+    <!-- Numéro des feuilles de comptage : INV/<pharmacie>/<année>/<numéro> (lot 9), pris à l'ouverture. -->
+    <record id="sequence_inventaire" model="ir.sequence">
+        <field name="name">Stock counts</field>
+        <field name="code">chantrea.inventaire</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
 </odoo>

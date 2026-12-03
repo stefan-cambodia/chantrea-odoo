@@ -28,6 +28,7 @@
         "views/reception_views.xml",
         "views/destruction_views.xml",
         "report/destruction.xml",
+        "views/inventaire_views.xml",
         "data/sequences.xml",
         "data/ir_cron.xml",
         "views/menus.xml",

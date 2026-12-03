@@ -10,3 +10,4 @@ from . import reappro
 from . import risque_peremption
 from . import reception
 from . import destruction
+from . import inventaire

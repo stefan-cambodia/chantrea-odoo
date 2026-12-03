@@ -26,6 +26,10 @@
     <menuitem id="menu_imprimer_registre_stupefiants" name="Print the narcotics register" parent="menu_registres_racine"
               sequence="11" action="action_imprimer_registre_stupefiants"/>
 
+    <!-- Comptages : seul menu des assistants dans l'application (ils comptent, le pharmacien valide). -->
+    <menuitem id="menu_inventaires" name="Stock counts" parent="chantrea_pharmacie.menu_racine" sequence="45"
+              action="action_inventaires" groups="chantrea_pharmacie.groupe_assistant"/>
+
     <menuitem id="menu_rapports_racine" name="Reporting" parent="chantrea_pharmacie.menu_racine" sequence="80"
               groups="chantrea_pharmacie.groupe_pharmacien"/>
     <menuitem id="menu_ventes_pharmacies" name="Sales by pharmacy" parent="menu_rapports_racine" sequence="10"

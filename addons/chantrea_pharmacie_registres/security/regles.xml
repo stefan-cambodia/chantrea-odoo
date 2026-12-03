@@ -42,4 +42,41 @@
         <field name="model_id" ref="model_chantrea_destruction_ligne"/>
         <field name="domain_force">[('company_id', 'in', company_ids)]</field>
     </record>
+
+    <!-- Comptages (lot 9) : ceux des pharmacies de l'utilisateur ; un assistant ne voit que les
+         comptages en cours dont il est le compteur (les écarts sont pour le pharmacien). -->
+    <record id="regle_inventaire_societes" model="ir.rule">
+        <field name="name">Stock counts: own pharmacies</field>
+        <field name="model_id" ref="model_chantrea_inventaire"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="regle_inventaire_compteur" model="ir.rule">
+        <field name="name">Stock counts: assigned and in progress</field>
+        <field name="model_id" ref="model_chantrea_inventaire"/>
+        <field name="groups" eval="[(4, ref('chantrea_pharmacie.groupe_assistant'))]"/>
+        <field name="domain_force">[('compteur_id', '=', user.id), ('state', '=', 'counting')]</field>
+    </record>
+    <record id="regle_inventaire_pharmacien" model="ir.rule">
+        <field name="name">Stock counts: all for pharmacists</field>
+        <field name="model_id" ref="model_chantrea_inventaire"/>
+        <field name="groups" eval="[(4, ref('chantrea_pharmacie.groupe_pharmacien'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+    <record id="regle_inventaire_ligne_societes" model="ir.rule">
+        <field name="name">Stock count lines: own pharmacies</field>
+        <field name="model_id" ref="model_chantrea_inventaire_ligne"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="regle_inventaire_ligne_compteur" model="ir.rule">
+        <field name="name">Stock count lines: assigned and in progress</field>
+        <field name="model_id" ref="model_chantrea_inventaire_ligne"/>
+        <field name="groups" eval="[(4, ref('chantrea_pharmacie.groupe_assistant'))]"/>
+        <field name="domain_force">[('inventaire_id.compteur_id', '=', user.id), ('state', '=', 'counting')]</field>
+    </record>
+    <record id="regle_inventaire_ligne_pharmacien" model="ir.rule">
+        <field name="name">Stock count lines: all for pharmacists</field>
+        <field name="model_id" ref="model_chantrea_inventaire_ligne"/>
+        <field name="groups" eval="[(4, ref('chantrea_pharmacie.groupe_pharmacien'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
 </odoo>
