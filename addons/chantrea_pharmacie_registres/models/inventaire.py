@@ -19,7 +19,9 @@ from odoo.exceptions import AccessError, UserError
 _logger = logging.getLogger(__name__)
 
 PERIMETRES = [("all", "All stock"), ("narcotics", "Narcotics and psychotropics"),
-              ("location", "One location"), ("products", "Chosen products")]
+              ("location", "One location"), ("products", "Chosen products"), ("due", "Products due for counting")]
+CLASSES_ABC = [("a", "A"), ("b", "B"), ("c", "C")]
+JAMAIS_COMPTE = 10 ** 6  # retard, en jours, d'un produit qui n'a jamais été compté
 ETATS = [("draft", "Draft"), ("counting", "Counting"), ("review", "To validate"), ("approval", "To approve"),
          ("done", "Done"), ("cancel", "Cancelled")]
 ETATS_ECARTS = ("review", "approval", "done")  # le stock théorique est calculé
@@ -160,7 +162,67 @@ class ChantreaInventaire(models.Model):
             if not self.product_ids:
                 raise UserError(self.env._("Choose the products to count."))
             domaine.append(("product_id", "in", self.product_ids.ids))
+        elif self.perimetre == "due":
+            produits = self._produits_a_compter()
+            if not produits:
+                raise UserError(self.env._("No product is due for counting."))
+            domaine.append(("product_id", "in", produits))
         return domaine
+
+    # ------------------------------------------------------------------
+    # Comptage tournant (D53)
+    # ------------------------------------------------------------------
+    def _classes_abc(self):
+        """Classe de chaque produit vendu par la pharmacie, d'après la valeur vendue au coût en 90 jours :
+        A = les produits qui font 80 % de cette valeur, B = les 15 % suivants, C = le reste. Un produit
+        sans vente n'est pas dans le résultat : il est en classe C."""
+        self.ensure_one()
+        societe = self.company_id
+        self.env["stock.move"].flush_model()  # la couverture est une vue SQL des mouvements de stock
+        valeurs = {
+            ligne.product_id.id: ligne.vendu_90 * ligne.product_id.with_company(societe).standard_price
+            for ligne in self.env["chantrea.couverture.stock"].sudo().search(
+                [("pharmacie_id", "=", self.pharmacie_id.id), ("vendu_90", ">", 0)])}
+        total = sum(valeurs.values())
+        classes, cumul = {}, 0.0
+        for produit, valeur in sorted(valeurs.items(), key=lambda paire: (-paire[1], paire[0])):
+            classes[produit] = "a" if cumul < 0.8 * total else "b" if cumul < 0.95 * total else "c"
+            cumul += valeur
+        return classes
+
+    def _derniers_comptages(self, produits):
+        """Date du dernier comptage validé de chaque produit dans la pharmacie."""
+        self.ensure_one()
+        return {produit.id: date for produit, date in self.env["chantrea.inventaire.ligne"].sudo()._read_group(
+            [("pharmacie_id", "=", self.pharmacie_id.id), ("state", "=", "done"), ("comptee", "=", True),
+             ("product_id", "in", produits)], ["product_id"], ["date:max"])}
+
+    def _produits_a_compter(self):
+        """Produits en stock dont le comptage est dû (classe A tous les 30 jours, B 90, C 180 : réglages),
+        les plus en retard d'abord, dans la limite du nombre de produits par feuille."""
+        self.ensure_one()
+        societe = self.company_id
+        frequences = {"a": societe.chantrea_inventaire_frequence_a, "b": societe.chantrea_inventaire_frequence_b,
+                      "c": societe.chantrea_inventaire_frequence_c}
+        produits = self.env["stock.quant"].sudo().search([
+            ("chantrea_pharmacie_id", "=", self.pharmacie_id.id), ("location_id.usage", "=", "internal"),
+            ("quantity", "!=", 0)]).product_id
+        # Un produit déjà sur une feuille ouverte attend qu'elle soit validée.
+        produits -= self.env["chantrea.inventaire.ligne"].sudo().search([
+            ("pharmacie_id", "=", self.pharmacie_id.id), ("inventaire_id", "!=", self.id),
+            ("state", "in", ("counting", "review", "approval"))]).product_id
+        classes, derniers = self._classes_abc(), self._derniers_comptages(produits.ids)
+        dus = []
+        for produit in produits:
+            classe = classes.get(produit.id, "c")
+            if not frequences[classe]:
+                continue  # 0 : cette classe n'est pas comptée d'office
+            dernier = derniers.get(produit.id)
+            retard = (self.date - dernier).days - frequences[classe] if dernier else JAMAIS_COMPTE
+            if retard >= 0:
+                dus.append((-retard, classe, produit.display_name, produit.id))
+        limite = societe.chantrea_inventaire_produits_par_feuille or len(dus)
+        return [produit for _retard, _classe, _nom, produit in sorted(dus)[:limite]]
 
     def action_demarrer(self):
         """Numéro et lignes : une par produit, lot et emplacement en stock dans le périmètre."""
@@ -176,10 +238,14 @@ class ChantreaInventaire(models.Model):
             cles = dict.fromkeys((q.product_id.id, q.lot_id.id, q.location_id.id) for q in quants)
             self.env["chantrea.inventaire.ligne"]._verifier_cles_libres(cles, inventaire)
             numero = self.env["ir.sequence"].sudo().next_by_code("chantrea.inventaire") or "0"
+            classes = inventaire._classes_abc()
+            derniers = inventaire._derniers_comptages(list({cle[0] for cle in cles}))
             inventaire.sudo().write({
                 "name": f"INV/{pharmacie.code}/{inventaire.date.year}/{numero}", "state": "counting",
                 "ligne_ids": [(0, 0, {"product_id": produit, "lot_id": lot, "location_id": emplacement,
-                                      "ajoutee": False}) for produit, lot, emplacement in cles]})
+                                      "ajoutee": False, "classe_abc": classes.get(produit, "c"),
+                                      "dernier_comptage": derniers.get(produit)})
+                              for produit, lot, emplacement in cles]})
             _logger.info("Pharmacie %s : comptage %s ouvert par %s (%d lignes, compteur %s).", pharmacie.name,
                          inventaire.name, self.env.user.login, len(cles), inventaire.compteur_id.login)
         return True
@@ -387,6 +453,12 @@ class ChantreaInventaireLigne(models.Model):
     stupefiant = fields.Boolean(string="Narcotic", compute="_compute_stupefiant", store=True)
     ajoutee = fields.Boolean(string="Added by hand", default=True, readonly=True,
                              help="Found on the shelf, not in the stock when the count was started.")
+    classe_abc = fields.Selection(
+        CLASSES_ABC, string="ABC class", readonly=True,
+        help="From the value sold at cost in 90 days when the count was started: A = the products that make "
+             "80 % of it, B = the next 15 %, C = the rest and the products not sold.")
+    dernier_comptage = fields.Date(string="Previous count", readonly=True,
+                                   help="Date of the last validated count of this product before this one.")
     quantite_comptee = fields.Float(string="Counted quantity", digits="Product Unit")
     comptee = fields.Boolean(string="Counted", help="Tick it for a lot that is no longer on the shelf (quantity 0).")
     date_comptage = fields.Datetime(string="Counted on", readonly=True)

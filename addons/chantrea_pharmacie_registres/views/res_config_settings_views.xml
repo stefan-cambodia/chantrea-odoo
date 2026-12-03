@@ -39,6 +39,15 @@
                             Approval above <field name="chantrea_inventaire_seuil" class="o_light_label" style="width: 5rem;"/>
                         </div>
                     </setting>
+                    <setting id="chantrea_inventaire_tournant" string="Rolling stock count"
+                             help="Products are ranked by the value sold in 90 days: A = 80 % of it, B = the next 15 %, C = the rest. A count of the products due for counting takes the most overdue first (0 days: class not counted; 0 products: all the products due).">
+                        <div class="d-flex gap-2 align-items-center flex-wrap">
+                            A every <field name="chantrea_inventaire_frequence_a" class="o_light_label" style="width: 4rem;"/> days,
+                            B every <field name="chantrea_inventaire_frequence_b" class="o_light_label" style="width: 4rem;"/> days,
+                            C every <field name="chantrea_inventaire_frequence_c" class="o_light_label" style="width: 4rem;"/> days,
+                            <field name="chantrea_inventaire_produits_par_feuille" class="o_light_label" style="width: 4rem;"/> products per sheet
+                        </div>
+                    </setting>
                 </block>
             </xpath>
         </field>

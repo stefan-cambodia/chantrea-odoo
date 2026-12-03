@@ -36,6 +36,21 @@ class ResCompany(models.Model):
              "this needs the approval of a pharmacies manager. A variance on a narcotic always needs it. "
              "0: no threshold.")
 
+    # Comptage tournant (D53) : jours entre deux comptages d'un produit selon sa classe ABC.
+    chantrea_inventaire_frequence_a = fields.Integer(
+        string="Stock count: class A every (days)", default=30,
+        help="Products that make 80 % of the value sold in 90 days. 0: not counted by the rolling count.")
+    chantrea_inventaire_frequence_b = fields.Integer(
+        string="Stock count: class B every (days)", default=90,
+        help="Products that make the next 15 % of the value sold. 0: not counted by the rolling count.")
+    chantrea_inventaire_frequence_c = fields.Integer(
+        string="Stock count: class C every (days)", default=180,
+        help="The other products, sold or not. 0: not counted by the rolling count.")
+    chantrea_inventaire_produits_par_feuille = fields.Integer(
+        string="Stock count: products per sheet", default=30,
+        help="A count of the products due for counting takes this many products, the most overdue first. "
+             "0: all the products due.")
+
     _check_chantrea_seuils = models.Constraint(
         "CHECK(chantrea_peremption_seuil_1 >= 0 AND chantrea_peremption_seuil_2 >= 0)",
         "Expiry alerts cannot be negative.")
@@ -44,5 +59,6 @@ class ResCompany(models.Model):
         return super()._get_company_root_delegated_field_names() + [
             "chantrea_peremption_seuil_1", "chantrea_peremption_seuil_2", "chantrea_quarantaine_auto",
             "chantrea_reappro_delai", "chantrea_reappro_couverture", "chantrea_reception_duree_min",
-            "chantrea_inventaire_seuil",
+            "chantrea_inventaire_seuil", "chantrea_inventaire_frequence_a", "chantrea_inventaire_frequence_b",
+            "chantrea_inventaire_frequence_c", "chantrea_inventaire_produits_par_feuille",
         ]

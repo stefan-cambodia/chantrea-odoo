@@ -27,7 +27,7 @@
 
     <!-- En-tête commun aux deux documents, bilingue khmer / anglais (titres fixes). -->
     <template id="inventaire_entete">
-        <t t-set="perimetres" t-value="{'all': 'ស្តុកទាំងអស់', 'narcotics': 'សារធាតុញៀន និងចិត្តសាស្ត្រ', 'location': 'ទីតាំងមួយ', 'products': 'ផលិតផលដែលបានជ្រើស'}"/>
+        <t t-set="perimetres" t-value="{'all': 'ស្តុកទាំងអស់', 'narcotics': 'សារធាតុញៀន និងចិត្តសាស្ត្រ', 'location': 'ទីតាំងមួយ', 'products': 'ផលិតផលដែលបានជ្រើស', 'due': 'ផលិតផលដល់ពេលត្រូវរាប់'}"/>
         <p class="text-center">
             លេខ / No. <strong t-out="o.name"/><br/>
             <span t-out="o.pharmacie_id.nom_km"/> — <strong t-out="o.pharmacie_id.name"/>

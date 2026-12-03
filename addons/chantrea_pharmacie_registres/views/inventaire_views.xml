@@ -93,6 +93,8 @@
                                     <field name="peremption" readonly="not ajoutee or lot_id"
                                            column_invisible="parent.state != 'counting' and not parent.a_des_lots_trouves"/>
                                     <field name="expiration_date" options="{'show_time': false}"/>
+                                    <field name="classe_abc" optional="hide"/>
+                                    <field name="dernier_comptage" optional="hide"/>
                                     <field name="quantite_comptee"/>
                                     <field name="uom_id" optional="hide"/>
                                     <field name="comptee"/>
@@ -162,6 +164,7 @@
                 <filter string="Done" name="fait" domain="[('state', '=', 'done')]"/>
                 <separator/>
                 <filter string="Narcotics" name="stupefiants" domain="[('perimetre', '=', 'narcotics')]"/>
+                <filter string="Rolling counts" name="tournants" domain="[('perimetre', '=', 'due')]"/>
                 <separator/>
                 <filter string="Date" name="date" date="date"/>
                 <group>
@@ -212,6 +215,8 @@
                 <field name="lot_nom" optional="show" readonly="not ajoutee or lot_id"/>
                 <field name="peremption" optional="show" readonly="not ajoutee or lot_id"/>
                 <field name="expiration_date" options="{'show_time': false}"/>
+                <field name="classe_abc" optional="hide"/>
+                <field name="dernier_comptage" optional="hide"/>
                 <field name="quantite_comptee" readonly="state not in ('counting', 'review')"/>
                 <field name="uom_id" optional="hide"/>
                 <field name="comptee" readonly="state not in ('counting', 'review')"/>
@@ -249,6 +254,7 @@
                 <filter string="Added by hand" name="ajoutees" domain="[('ajoutee', '=', True)]"/>
                 <group>
                     <filter string="Location" name="groupby_emplacement" context="{'group_by': 'location_id'}"/>
+                    <filter string="ABC class" name="groupby_classe" context="{'group_by': 'classe_abc'}"/>
                     <filter string="Product" name="groupby_produit" context="{'group_by': 'product_id'}"/>
                 </group>
             </search>

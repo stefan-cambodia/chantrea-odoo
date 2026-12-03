@@ -421,3 +421,81 @@ class TestComptageStupefiants(InventaireCase):
         # Le mois suivant, une nouvelle feuille.
         Pharmacie._cron_comptage_stupefiants()
         self.assertEqual(len(self.env["chantrea.inventaire"].search(ouvertes)), 1)
+
+
+@tagged("post_install", "-at_install", "chantrea")
+class TestComptageTournant(InventaireCase):
+    """Lot 9, D53 : classes ABC d'après les ventes, produits dont le comptage est dû."""
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.mere.write({"chantrea_inventaire_frequence_a": 30, "chantrea_inventaire_frequence_b": 90,
+                        "chantrea_inventaire_frequence_c": 180, "chantrea_inventaire_produits_par_feuille": 2})
+        cls.produits, cls.lots = {}, {}
+        for nom in ("Alpha", "Bravo", "Charlie"):
+            cls.produits[nom] = cls.env["product.template"].create({
+                "name": f"{nom} 10 mg (test)", "chantrea_medicament": True}).product_variant_id
+            cls.produits[nom].with_company(cls.pp.company_id).standard_price = 1
+
+    def vendre(self, lot, quantite):
+        """Sortie vers les clients, comme une vente de la caisse."""
+        stock, clients = self.pp.warehouse_id.lot_stock_id, self.env.ref("stock.stock_location_customers")
+        mouvement = self.env["stock.move"].with_company(self.pp.company_id).create({
+            "product_id": lot.product_id.id, "product_uom_qty": quantite, "product_uom": lot.product_id.uom_id.id,
+            "location_id": stock.id, "location_dest_id": clients.id, "company_id": self.pp.company_id.id,
+            "move_line_ids": [(0, 0, {
+                "product_id": lot.product_id.id, "lot_id": lot.id, "quantity": quantite, "location_id": stock.id,
+                "location_dest_id": clients.id, "company_id": self.pp.company_id.id})]})
+        mouvement.picked = True
+        mouvement._action_done()
+
+    def compter_juste(self, feuille):
+        """Tout compté à la quantité en stock, terminé et validé."""
+        for ligne in feuille.ligne_ids:
+            self.compter(ligne, sum(self.env["stock.quant"].search([
+                ("lot_id", "=", ligne.lot_id.id), ("location_id", "=", ligne.location_id.id)]).mapped("quantity")))
+        feuille.action_terminer()
+        feuille.action_valider()
+        self.assertEqual((feuille.state, feuille.nb_ecarts), ("done", 0))
+
+    def due(self, **valeurs):
+        return self.Inventaire.create({"pharmacie_id": self.pp.id, "perimetre": "due", **valeurs})
+
+    def test_classes_abc_et_produits_dus(self):
+        lots = {nom: self.entrer(produit, f"{nom.upper()}-1", 1000) for nom, produit in self.produits.items()}
+        self.entrer(self.morphine, "MOR-T", 10)  # jamais vendue : classe C
+        for nom, quantite in (("Alpha", 800), ("Bravo", 150), ("Charlie", 50)):
+            self.vendre(lots[nom], quantite)
+        alpha, bravo, charlie = (self.produits[nom] for nom in ("Alpha", "Bravo", "Charlie"))
+        premiere = self.due()
+        self.assertEqual(premiere._classes_abc(), {alpha.id: "a", bravo.id: "b", charlie.id: "c"},
+                         "80 % de la valeur vendue, puis 15 %, puis le reste")
+        # Jamais comptés : tout est dû ; deux produits par feuille, la classe A d'abord.
+        premiere.action_demarrer()
+        self.assertEqual(premiere.ligne_ids.product_id, alpha | bravo)
+        self.assertEqual(premiere.ligne_ids.mapped("classe_abc"), ["a", "b"])
+        self.assertFalse(any(premiere.ligne_ids.mapped("dernier_comptage")))
+        # Un produit déjà sur une feuille ouverte n'est pas repris : la suivante prend les deux autres.
+        seconde = self.due()
+        seconde.action_demarrer()
+        self.assertEqual(seconde.ligne_ids.product_id, charlie | self.morphine)
+        self.assertEqual(seconde.ligne_ids.mapped("classe_abc"), ["c", "c"])
+        self.compter_juste(premiere)
+        self.compter_juste(seconde)
+        with self.assertRaisesRegex(UserError, "No product is due"):
+            self.due().action_demarrer()
+        # Un mois plus tard : la classe A est de nouveau due, pas les autres.
+        aujourd_hui = fields.Date.context_today(self.Inventaire)
+        plus_tard = self.due(date=aujourd_hui + timedelta(days=31))
+        self.assertEqual(plus_tard._produits_a_compter(), alpha.ids)
+        plus_tard.action_demarrer()
+        self.assertEqual(plus_tard.ligne_ids.dernier_comptage, aujourd_hui)
+        plus_tard.action_annuler()
+        # Six mois plus tard : tout est dû, les plus en retard (classe A) d'abord ; sans limite, tout vient.
+        self.mere.chantrea_inventaire_produits_par_feuille = 0
+        self.assertEqual(self.due(date=aujourd_hui + timedelta(days=200))._produits_a_compter(),
+                         [alpha.id, bravo.id, charlie.id, self.morphine.id])
+        # Fréquence 0 : la classe n'est plus comptée d'office.
+        self.mere.chantrea_inventaire_frequence_a = 0
+        self.assertFalse(self.due(date=aujourd_hui + timedelta(days=31))._produits_a_compter())
