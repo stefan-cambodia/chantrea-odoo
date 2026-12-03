@@ -25,7 +25,8 @@ prévu ici.
   rappel des licences, ordonnance des médicaments « sur ordonnance » (facultative par défaut, D33),
   stupéfiants toujours sur ordonnance, validation par le pharmacien (code vérifié par le serveur,
   D43), police khmère du ticket, seuils
-  des rappels de péremption, quarantaine automatique.
+  des rappels de péremption, quarantaine automatique, seuil d'approbation des écarts de comptage
+  (20 $), fréquences du comptage tournant (A 30 jours, B 90, C 180) et produits par feuille (30).
 - Taux USD/KHR du jour présent (*Invoicing › Configuration*), récupéré chaque jour sur le site de la
   GDT.
 
@@ -95,5 +96,9 @@ par un ajustement d'inventaire : registre des stupéfiants et valeur du stock pa
 - Lots en quarantaine : **Return to supplier** (listes *Expiring soon* et *Expired*) si le fournisseur
   les reprend, sinon *Stock and registers › Destruction reports* — procès-verbal validé devant un
   témoin (et un représentant des autorités pour les stupéfiants), PDF à faire signer.
+- Comptages (*Stock counts*) : le 1ᵉʳ du mois, démarrer la feuille des stupéfiants préparée
+  d'office ; chaque semaine, une feuille *Products due for counting* (comptage tournant, 30 produits)
+  confiée à un assistant. Le pharmacien recompte les écarts, donne les motifs et valide ; au-delà du
+  seuil, un manager approuve. Suivi de la démarque : *Reporting › Stock variances*.
 - Registre des stupéfiants : PDF mensuel signé (*Stock and registers › Print the narcotics register*).
 - Analyses : *Reporting* (cocher les pharmacies dans le sélecteur de sociétés, en haut à droite).

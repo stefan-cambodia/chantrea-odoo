@@ -75,6 +75,34 @@ pharmaciens et aux managers ; chacun ne voit que ses pharmacies.
   registre des stupéfiants montre ces sorties sous le numéro du procès-verbal. **PDF** khmer / anglais pour
   les signatures (D49).
 
+## Comptages et écarts (menu *Stock counts*, lot 9)
+
+- **Feuille de comptage à l'aveugle** : un pharmacien ouvre une feuille pour une pharmacie — tout le stock,
+  les stupéfiants, un emplacement, des produits choisis ou **les produits dus** (comptage tournant) — et
+  désigne le compteur, assistant compris. **Start** crée une ligne par produit, lot et emplacement en stock
+  (numéro `INV/<code>/<année>/<n°>`). Le compteur saisit les quantités sans voir le stock théorique et
+  ajoute un lot trouvé sur l'étagère (nom et date de la boîte). Le théorique est calculé à **Finish**, à
+  l'instant où chaque ligne a été comptée : la pharmacie reste ouverte pendant le comptage. Pour un
+  comptage sur papier saisi plus tard, renseigner *Counted at* (D50).
+- **Validation** par un pharmacien : second comptage à l'aveugle des lignes en écart (**Recount**),
+  motif par ligne (obligatoire pour un stupéfiant). Chaque écart devient un ajustement d'inventaire natif
+  au numéro de la feuille, appliqué comme une **différence** (les ventes faites depuis le comptage
+  restent ; le stock ne passe pas sous zéro). Coût de la branche figé à la validation. Au-dessus du seuil
+  (20 $ par défaut) ou dès qu'un stupéfiant a un écart, un manager des pharmacies approuve ou renvoie la
+  feuille. PDF khmer / anglais : feuille de comptage (sans quantités) et procès-verbal des écarts (D51).
+- **Stupéfiants** : le 1ᵉʳ de chaque mois, une feuille « stupéfiants » est préparée dans chaque pharmacie
+  qui en détient, avec un rappel au pharmacien responsable ; la fiche de la pharmacie montre la date du
+  dernier comptage ; le registre PDF liste les comptages validés de la période (D52).
+- **Comptage tournant** : les produits sont classés A, B ou C d'après la valeur vendue au coût en
+  90 jours dans la pharmacie (A = 80 % de cette valeur, B = les 15 % suivants, C = le reste et les
+  produits non vendus) et recomptés tous les 30, 90 et 180 jours. Le périmètre *Products due for
+  counting* prend les plus en retard d'abord (jamais comptés en tête), 30 par feuille, sans ceux d'une
+  feuille déjà ouverte ni les stupéfiants (comptés chaque mois). Chaque ligne garde sa classe et la date
+  du comptage précédent (D53).
+- **Stock variances** (*Reporting*) : écarts des comptages validés, en valeur et en quantité, par
+  pharmacie, mois, motif, produit, compteur, classe ABC ; filtres manques, excédents, inexpliqués,
+  stupéfiants.
+
 ## Rapports et tableau de bord (menu *Reporting*)
 
 - Ventes par pharmacie (analyse native des ventes de caisse : pharmacie, caisse, session, vendeur, mois ;
@@ -88,6 +116,7 @@ pharmaciens et aux managers ; chacun ne voit que ses pharmacies.
 - Valeur du stock par pharmacie (managers du stock : Odoo leur réserve la valeur).
 - Ordonnances et dérogations par pharmacie et par mois ; périmés.
 - **Losses** : valeur au coût des médicaments détruits (procès-verbaux validés), par pharmacie et par mois.
+- **Stock variances** : démarque constatée aux comptages (voir ci-dessus).
 - Tableau de bord : cartes des pharmacies (caisses, ventes du jour, sessions ouvertes, lots bientôt périmés,
   lots périmés en stock, licence).
 
@@ -95,7 +124,8 @@ pharmaciens et aux managers ; chacun ne voit que ses pharmacies.
 
 *Pharmacies › Configuration › Settings* (administrateur) : seuils des rappels de péremption, quarantaine
 automatique, délai fournisseur et stock à garder (réapprovisionnement), durée de vie minimale d'un lot à
-la réception. Fiche pharmacie : « Resupplied by ».
+la réception, seuil d'approbation des écarts de comptage, fréquences du comptage tournant par classe
+et nombre de produits par feuille. Fiche pharmacie : « Resupplied by ».
 
 ## Tests
 
@@ -103,7 +133,9 @@ la réception. Fiche pharmacie : « Resupplied by ».
 ventes, quarantaine, cloisonnement, PDF par période), péremptions (seuils, unicité, quarantaine manuelle et
 automatique), transferts (FEFO, réception, registres des deux pharmacies), rapports, couverture et
 réapprovisionnement, réceptions (date de la boîte, accord du pharmacien, scan GS1), retours au fournisseur,
-destructions (rebuts, valeur, stupéfiants devant les autorités, droits).
+destructions (rebuts, valeur, stupéfiants devant les autorités, droits), comptages (aveugle, théorique à
+l'instant du comptage, écarts appliqués en différence, approbation, comptage mensuel des stupéfiants,
+classes ABC et produits dus, droits du compteur).
 
 ## Limites connues
 
