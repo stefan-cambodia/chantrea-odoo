@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Numéro des procès-verbaux de destruction : DEST/<pharmacie>/<année>/<numéro> (lot 8). -->
+    <record id="sequence_destruction" model="ir.sequence">
+        <field name="name">Destruction reports</field>
+        <field name="code">chantrea.destruction</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>

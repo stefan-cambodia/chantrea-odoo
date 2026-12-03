@@ -30,4 +30,16 @@
         <field name="model_id" ref="model_chantrea_risque_peremption"/>
         <field name="domain_force">[('company_id', 'in', company_ids)]</field>
     </record>
+
+    <record id="regle_destruction_societes" model="ir.rule">
+        <field name="name">Destruction reports: own pharmacies</field>
+        <field name="model_id" ref="model_chantrea_destruction"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="regle_destruction_ligne_societes" model="ir.rule">
+        <field name="name">Destruction report lines: own pharmacies</field>
+        <field name="model_id" ref="model_chantrea_destruction_ligne"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
 </odoo>

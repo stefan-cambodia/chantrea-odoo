@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_rapport_destruction" model="ir.actions.report">
+        <field name="name">Destruction report</field>
+        <field name="model">chantrea.destruction</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">chantrea_pharmacie_registres.destruction</field>
+        <field name="report_file">chantrea_pharmacie_registres.destruction</field>
+        <field name="print_report_name">'Destruction - %s' % object.name.replace('/', '-')</field>
+        <field name="binding_model_id" ref="model_chantrea_destruction"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- Procès-verbal bilingue khmer / anglais (titres fixes), à signer par le pharmacien, le témoin
+         et, pour les stupéfiants, le représentant des autorités. -->
+    <template id="destruction">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-set="company" t-value="o.pharmacie_id.company_id"/>
+                <t t-set="methodes" t-value="{'incineration': 'ដុតកម្ទេច', 'authority': 'ប្រគល់ឱ្យអាជ្ញាធរសុខាភិបាល', 'encapsulation': 'វេចខ្ចប់ / ធ្វើឱ្យអសកម្ម', 'other': 'ផ្សេងៗ'}"/>
+                <t t-call="web.external_layout">
+                    <div class="page" t-translation="off" style="font-size: 10pt;">
+                        <h3 class="text-center">
+                            <div>កំណត់ហេតុនៃការបំផ្លាញឱសថ</div>
+                            <div>Report of destruction of medicines</div>
+                        </h3>
+                        <p t-if="o.state == 'draft'" class="text-center fw-bold text-danger">សេចក្តីព្រាង / DRAFT — not validated</p>
+                        <p class="text-center">
+                            លេខ / No. <strong t-out="o.name"/><br/>
+                            <span t-out="o.pharmacie_id.nom_km"/> — <strong t-out="o.pharmacie_id.name"/><br/>
+                            <t t-if="o.pharmacie_id.licence_id">អាជ្ញាប័ណ្ណ / Licence <span t-out="o.pharmacie_id.licence_id.numero"/><br/></t>
+                        </p>
+                        <table class="table table-sm table-borderless w-auto">
+                            <tr><td>កាលបរិច្ឆេទ / Date</td><td t-out="o.date.strftime('%d/%m/%Y')"/></tr>
+                            <tr t-if="o.lieu"><td>ទីកន្លែង / Place</td><td t-out="o.lieu"/></tr>
+                            <tr><td>វិធីសាស្ត្រ / Method</td>
+                                <td><span t-out="methodes.get(o.methode)"/> / <span t-out="dict(o._fields['methode'].selection).get(o.methode)"/></td></tr>
+                        </table>
+                        <p>
+                            យើងខ្ញុំជាអ្នកចុះហត្ថលេខាខាងក្រោម បញ្ជាក់ថាឱសថដែលមានរាយខាងក្រោមត្រូវបានបំផ្លាញ។<br/>
+                            We, the undersigned, certify that the medicines listed below were destroyed.
+                        </p>
+                        <table class="table table-sm table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>ផលិតផល<br/>Product</th>
+                                    <th>ឡូត៍<br/>Lot</th>
+                                    <th>ផុតកំណត់<br/>Expiry</th>
+                                    <th class="text-end">បរិមាណ<br/>Quantity</th>
+                                    <th>ឯកតា<br/>Unit</th>
+                                    <th class="text-end">តម្លៃ<br/>Value</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="o.ligne_ids" t-as="l">
+                                    <td><span t-out="l.product_id.display_name"/>
+                                        <t t-if="l.product_id.product_tmpl_id.chantrea_delivrance == 'stupefiant'"> ★</t></td>
+                                    <td t-out="l.lot_id.name"/>
+                                    <td><t t-if="l.expiration_date" t-out="l.expiration_date.strftime('%d/%m/%Y')"/></td>
+                                    <td class="text-end" t-out="l.quantite" t-options="{'widget': 'float', 'precision': 0}"/>
+                                    <td t-out="l.uom_id.name"/>
+                                    <td class="text-end" t-out="l.valeur" t-options="{'widget': 'monetary', 'display_currency': company.currency_id}"/>
+                                </tr>
+                                <tr class="fw-bold">
+                                    <td colspan="5">សរុប / Total</td>
+                                    <td class="text-end" t-out="o.valeur" t-options="{'widget': 'monetary', 'display_currency': company.currency_id}"/>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p t-if="o.contient_stupefiant" class="small">★ សារធាតុញៀន ឬចិត្តសាស្ត្រ / Narcotic or psychotropic</p>
+                        <p t-if="o.note" t-out="o.note"/>
+                        <div class="row mt-5">
+                            <div class="col-4">ឱសថការី / Pharmacist<br/>
+                                <span t-out="(o.pharmacien_id or o.pharmacie_id.pharmacien_responsable_id).name"/><br/><br/>______________________</div>
+                            <div class="col-4">សាក្សី / Witness<br/>
+                                <span t-out="o.temoin or ''"/><br/><br/>______________________</div>
+                            <div class="col-4" t-if="o.contient_stupefiant or o.autorite">តំណាងអាជ្ញាធរ / Authority representative<br/>
+                                <span t-out="o.autorite or ''"/><br/><br/>______________________</div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

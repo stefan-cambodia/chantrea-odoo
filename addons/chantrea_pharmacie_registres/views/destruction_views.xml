@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Procès-verbaux de destruction (lot 8, D49). -->
+    <record id="destruction_view_form" model="ir.ui.view">
+        <field name="name">chantrea.destruction.form</field>
+        <field name="model">chantrea.destruction</field>
+        <field name="arch" type="xml">
+            <form string="Destruction report">
+                <header>
+                    <button name="action_remplir_quarantaine" type="object" string="Add quarantine stock"
+                            invisible="state != 'draft'" class="btn-secondary"/>
+                    <button name="action_valider" type="object" string="Validate the destruction" class="oe_highlight"
+                            invisible="state != 'draft'"
+                            confirm="The lots leave the stock for good (scrap). Validate in front of the witness?"/>
+                    <button name="action_imprimer" type="object" string="Print" invisible="state == 'cancel'"/>
+                    <button name="action_annuler" type="object" string="Cancel" invisible="state != 'draft'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <div class="alert alert-warning" role="alert" invisible="not contient_stupefiant or state != 'draft'">
+                        Narcotics or psychotropics: destroyed in front of a representative of the health authority.
+                    </div>
+                    <group>
+                        <group>
+                            <field name="pharmacie_id" readonly="state != 'draft'" options="{'no_create': True}"/>
+                            <field name="date" readonly="state != 'draft'"/>
+                            <field name="methode" readonly="state != 'draft'"/>
+                            <field name="lieu" readonly="state != 'draft'"/>
+                        </group>
+                        <group>
+                            <field name="temoin" readonly="state != 'draft'"/>
+                            <field name="autorite" readonly="state != 'draft'" required="contient_stupefiant and state == 'draft'"/>
+                            <field name="pharmacien_id" invisible="not pharmacien_id"/>
+                            <field name="valeur"/>
+                            <field name="contient_stupefiant" invisible="1"/>
+                            <field name="company_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Lots" name="lots">
+                            <field name="ligne_ids" readonly="state != 'draft'">
+                                <list editable="bottom">
+                                    <field name="product_id"/>
+                                    <field name="lot_id"/>
+                                    <field name="expiration_date" widget="date"/>
+                                    <field name="location_id"/>
+                                    <field name="quantite"/>
+                                    <field name="uom_id" optional="show"/>
+                                    <field name="cout_unitaire" optional="show"/>
+                                    <field name="valeur" sum="Total"/>
+                                    <field name="company_id" column_invisible="1"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Notes" name="notes">
+                            <field name="note"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="destruction_view_list" model="ir.ui.view">
+        <field name="name">chantrea.destruction.list</field>
+        <field name="model">chantrea.destruction</field>
+        <field name="arch" type="xml">
+            <list string="Destruction reports" decoration-muted="state == 'cancel'" decoration-info="state == 'draft'">
+                <field name="name"/>
+                <field name="date"/>
+                <field name="pharmacie_id"/>
+                <field name="methode"/>
+                <field name="temoin" optional="show"/>
+                <field name="pharmacien_id" optional="show"/>
+                <field name="valeur" sum="Total"/>
+                <field name="state" widget="badge" decoration-success="state == 'done'" decoration-info="state == 'draft'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="destruction_view_search" model="ir.ui.view">
+        <field name="name">chantrea.destruction.search</field>
+        <field name="model">chantrea.destruction</field>
+        <field name="arch" type="xml">
+            <search string="Destruction reports">
+                <field name="name"/>
+                <field name="pharmacie_id"/>
+                <field name="ligne_ids" string="Lot" filter_domain="[('ligne_ids.lot_id.name', 'ilike', self)]"/>
+                <filter string="Draft" name="brouillon" domain="[('state', '=', 'draft')]"/>
+                <filter string="Done" name="fait" domain="[('state', '=', 'done')]"/>
+                <filter string="Contains narcotics" name="stupefiants" domain="[('contient_stupefiant', '=', True)]"/>
+                <separator/>
+                <filter string="Date" name="date" date="date"/>
+                <group>
+                    <filter string="Pharmacy" name="groupby_pharmacie" context="{'group_by': 'pharmacie_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_destructions" model="ir.actions.act_window">
+        <field name="name">Destruction reports</field>
+        <field name="res_model">chantrea.destruction</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Record the destruction of expired or damaged medicines</p>
+            <p>Fill the report from the quarantine, validate it in front of the witness, print it for signatures.
+               The lots leave the stock and its value; narcotics appear in the register.</p>
+        </field>
+    </record>
+
+    <!-- Pertes : valeur détruite par pharmacie et par mois. -->
+    <record id="destruction_ligne_view_pivot" model="ir.ui.view">
+        <field name="name">chantrea.destruction.ligne.pivot</field>
+        <field name="model">chantrea.destruction.ligne</field>
+        <field name="arch" type="xml">
+            <pivot string="Losses" sample="1">
+                <field name="pharmacie_id" type="row"/>
+                <field name="date" interval="month" type="col"/>
+                <field name="valeur" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="destruction_ligne_view_graph" model="ir.ui.view">
+        <field name="name">chantrea.destruction.ligne.graph</field>
+        <field name="model">chantrea.destruction.ligne</field>
+        <field name="arch" type="xml">
+            <graph string="Losses" type="bar" stacked="1" sample="1">
+                <field name="date" interval="month"/>
+                <field name="pharmacie_id"/>
+                <field name="valeur" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="destruction_ligne_view_list" model="ir.ui.view">
+        <field name="name">chantrea.destruction.ligne.list</field>
+        <field name="model">chantrea.destruction.ligne</field>
+        <field name="arch" type="xml">
+            <list string="Losses" create="0">
+                <field name="date"/>
+                <field name="destruction_id"/>
+                <field name="pharmacie_id"/>
+                <field name="product_id"/>
+                <field name="lot_id"/>
+                <field name="quantite"/>
+                <field name="valeur" sum="Total"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="destruction_ligne_view_search" model="ir.ui.view">
+        <field name="name">chantrea.destruction.ligne.search</field>
+        <field name="model">chantrea.destruction.ligne</field>
+        <field name="arch" type="xml">
+            <search string="Losses">
+                <field name="product_id"/>
+                <field name="lot_id"/>
+                <field name="pharmacie_id"/>
+                <filter string="Date" name="date" date="date"/>
+                <group>
+                    <filter string="Pharmacy" name="groupby_pharmacie" context="{'group_by': 'pharmacie_id'}"/>
+                    <filter string="Product" name="groupby_produit" context="{'group_by': 'product_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_pertes" model="ir.actions.act_window">
+        <field name="name">Losses (destructions)</field>
+        <field name="res_model">chantrea.destruction.ligne</field>
+        <field name="view_mode">graph,pivot,list</field>
+        <field name="domain">[('state', '=', 'done')]</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No destruction yet</p>
+            <p>Value at cost of the medicines destroyed, by pharmacy and month.</p>
+        </field>
+    </record>
+</odoo>
