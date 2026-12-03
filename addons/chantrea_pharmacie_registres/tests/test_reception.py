@@ -1,15 +1,17 @@
 """Lot 8 : réception fournisseur contrôlée (D46)."""
-from datetime import timedelta
+import calendar
+from datetime import date, timedelta
 
 from odoo import fields
+from odoo.tools.barcode import get_barcode_check_digit
 from odoo.exceptions import AccessError, UserError
 from odoo.tests import tagged
 
 from odoo.addons.chantrea_pharmacie.tests.common import PharmacieCase
 
 
-@tagged("post_install", "-at_install", "chantrea")
-class TestReception(PharmacieCase):
+class ReceptionCase(PharmacieCase):
+    """Un médicament, un fournisseur, des réceptions dans Phnom Penh."""
 
     @classmethod
     def setUpClass(cls):
@@ -43,6 +45,10 @@ class TestReception(PharmacieCase):
             env["stock.move.line"].create(valeurs)
             mouvement.picked = True
         return transfert
+
+
+@tagged("post_install", "-at_install", "chantrea")
+class TestReception(ReceptionCase):
 
     def test_date_de_la_boite_obligatoire(self):
         # Sans date saisie, Odoo mettrait la date de réception : le lot naîtrait périmé.
@@ -90,3 +96,63 @@ class TestReception(PharmacieCase):
         transfert = self.reception([(self.medicament, "CET-SANS", 100, 20)])
         transfert.button_validate()
         self.assertEqual(transfert.state, "done")
+
+
+def gtin(debut12):
+    """EAN-13 valide (clé de contrôle calculée)."""
+    return debut12 + str(get_barcode_check_digit(debut12 + "0"))
+
+
+@tagged("post_install", "-at_install", "chantrea")
+class TestReceptionScan(ReceptionCase):
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.ean = gtin("885000000001")
+        cls.ean_boite = gtin("885000000002")
+        cls.medicament.barcode = cls.ean
+        boite30 = cls.env["uom.uom"].create({"name": "Box of 30 (test)", "relative_factor": 30,
+                                             "relative_uom_id": cls.medicament.uom_id.id})
+        cls.env["product.uom"].create({"product_id": cls.medicament.id, "uom_id": boite30.id, "barcode": cls.ean_boite})
+
+    def code(self, ean, peremption, lot):
+        return f"01{'0' + ean}17{peremption:%y%m%d}10{lot}"
+
+    def scanner(self, transfert, codes):
+        assistant = self.env["chantrea.reception.scan"].create({"picking_id": transfert.id, "codes": "\n".join(codes)})
+        assistant.action_ajouter()
+        return assistant
+
+    def test_boites_regroupees_par_lot(self):
+        transfert = self.reception([(self.medicament, "PREVU", 1, 400)])
+        transfert.move_line_ids.unlink()
+        dans_2_ans = date.today() + timedelta(days=730)
+        codes = [self.code(self.ean, dans_2_ans, "A1")] * 3 + [self.code(self.ean_boite, dans_2_ans, "B2")] * 2
+        assistant = self.scanner(transfert, codes + ["9999999999999", self.ean, ""])
+        lignes = {ml.lot_name: ml for ml in transfert.move_line_ids}
+        self.assertEqual(set(lignes), {"A1", "B2"})
+        self.assertEqual((lignes["A1"].quantity, lignes["B2"].quantity), (3, 60), "boîte de 30 = 30 unités")
+        self.assertEqual(lignes["A1"].expiration_date.date(), dans_2_ans)
+        self.assertIn("unknown code", assistant.resultat)
+        self.assertIn("no lot or expiry date", assistant.resultat)
+        self.assertEqual(assistant.codes, f"9999999999999\n{self.ean}", "codes refusés laissés à corriger")
+        # Un second scan du même lot s'ajoute à sa ligne.
+        self.scanner(transfert, [self.code(self.ean, dans_2_ans, "A1")])
+        self.assertEqual(transfert.move_line_ids.filtered(lambda ml: ml.lot_name == "A1").quantity, 4)
+        transfert.button_validate()
+        self.assertEqual(transfert.state, "done")
+
+    def test_jour_00_et_lot_connu(self):
+        transfert = self.reception([(self.medicament, "CET-CONNU", 5, 400)])
+        transfert.button_validate()
+        connu = self.env["stock.lot"].search([("name", "=", "CET-CONNU")])
+        nouveau = self.reception([(self.medicament, "PREVU", 1, 400)])
+        nouveau.move_line_ids.unlink()
+        annee = date.today().year + 2
+        self.scanner(nouveau, [f"01{'0' + self.ean}17{annee % 100:02d}020010FIN-MOIS",
+                               self.code(self.ean, date.today() + timedelta(days=500), "CET-CONNU")])
+        fin_mois = nouveau.move_line_ids.filtered(lambda ml: ml.lot_name == "FIN-MOIS")
+        self.assertEqual(fin_mois.expiration_date.date(), date(annee, 2, calendar.monthrange(annee, 2)[1]))
+        self.assertEqual(nouveau.move_line_ids.filtered(lambda ml: ml.lot_id == connu).quantity, 1,
+                         "lot déjà connu : rattaché, sa date fait foi")

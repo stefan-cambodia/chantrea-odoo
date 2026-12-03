@@ -103,6 +103,11 @@ class StockPicking(models.Model):
                     picking=transfert.name, days=transfert.company_id.chantrea_reception_duree_min,
                     lots="; ".join(nom for _l, nom in courtes)))
 
+    def action_chantrea_scanner(self):
+        self.ensure_one()
+        return {"type": "ir.actions.act_window", "res_model": "chantrea.reception.scan", "view_mode": "form",
+                "target": "new", "name": self.env._("Scan boxes"), "context": {"default_picking_id": self.id}}
+
     def action_chantrea_accepter_courtes(self):
         """Un pharmacien accepte les lots à péremption courte de la réception, tels qu'ils sont :
         un lot ajouté ou une date changée ensuite demande un nouvel accord."""

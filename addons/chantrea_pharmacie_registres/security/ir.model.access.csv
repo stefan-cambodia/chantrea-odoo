@@ -8,3 +8,4 @@ access_transfert_pharmacien,chantrea.transfert.pharmacie pharmacien,model_chantr
 access_transfert_ligne_pharmacien,chantrea.transfert.pharmacie.ligne pharmacien,model_chantrea_transfert_pharmacie_ligne,chantrea_pharmacie.groupe_pharmacien,1,1,1,1
 access_couverture_pharmacien,chantrea.couverture.stock pharmacien,model_chantrea_couverture_stock,chantrea_pharmacie.groupe_pharmacien,1,0,0,0
 access_risque_peremption_pharmacien,chantrea.risque.peremption pharmacien,model_chantrea_risque_peremption,chantrea_pharmacie.groupe_pharmacien,1,0,0,0
+access_reception_scan_stock,chantrea.reception.scan stock,model_chantrea_reception_scan,stock.group_stock_user,1,1,1,0

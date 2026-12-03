@@ -7,6 +7,8 @@
         <field name="inherit_id" ref="stock.view_picking_form"/>
         <field name="arch" type="xml">
             <xpath expr="//header/button[@name='action_cancel']" position="before">
+                <button name="action_chantrea_scanner" type="object" string="Scan boxes" groups="stock.group_stock_user"
+                        invisible="not chantrea_reception_pharmacie_id" data-hotkey="shift+s"/>
                 <button name="action_chantrea_accepter_courtes" type="object" string="Accept short-dated lots"
                         groups="chantrea_pharmacie.groupe_pharmacien"
                         invisible="not chantrea_alerte_reception"
@@ -21,6 +23,28 @@
             <xpath expr="//field[@name='origin']" position="after">
                 <field name="chantrea_courtes_acceptees_par" invisible="not chantrea_courtes_acceptees_par"/>
             </xpath>
+        </field>
+    </record>
+
+    <record id="reception_scan_view_form" model="ir.ui.view">
+        <field name="name">chantrea.reception.scan.form</field>
+        <field name="model">chantrea.reception.scan</field>
+        <field name="arch" type="xml">
+            <form string="Scan boxes">
+                <field name="picking_id" invisible="1"/>
+                <p class="text-muted">
+                    Scan each box (GS1 DataMatrix or GS1-128 code with product, lot and expiry date): one code per line.
+                    Boxes are added to the reception, grouped by product and lot.
+                </p>
+                <field name="codes" nolabel="1" placeholder="Scan the boxes here…" class="font-monospace"
+                       options="{'resizable': true}" default_focus="1"/>
+                <field name="resultat" nolabel="1" invisible="not resultat" class="font-monospace text-break"/>
+                <footer>
+                    <button name="action_ajouter" type="object" string="Add to the reception" class="btn-primary"
+                            data-hotkey="q"/>
+                    <button string="Close" special="cancel" class="btn-secondary" data-hotkey="x"/>
+                </footer>
+            </form>
         </field>
     </record>
 </odoo>
