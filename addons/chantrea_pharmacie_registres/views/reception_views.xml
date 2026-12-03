@@ -57,7 +57,7 @@
                 <group>
                     <group>
                         <field name="pharmacie_id"/>
-                        <field name="partner_id"/>
+                        <field name="partner_id" required="1"/>
                     </group>
                     <group>
                         <field name="motif"/>

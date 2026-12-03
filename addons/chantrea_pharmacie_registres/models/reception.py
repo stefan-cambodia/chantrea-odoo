@@ -116,7 +116,7 @@ class StockPicking(models.Model):
     def action_chantrea_accepter_courtes(self):
         """Un pharmacien accepte les lots à péremption courte de la réception, tels qu'ils sont :
         un lot ajouté ou une date changée ensuite demande un nouvel accord."""
-        if not self.env.user.has_group("chantrea_pharmacie.groupe_pharmacien"):
+        if not (self.env.su or self.env.user.has_group("chantrea_pharmacie.groupe_pharmacien")):
             raise AccessError(self.env._("Only a pharmacist can accept short-dated lots."))
         self.check_access("write")
         for transfert in self:

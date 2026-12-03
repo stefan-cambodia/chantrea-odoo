@@ -5,6 +5,8 @@
         <field name="name">Destruction reports</field>
         <field name="code">chantrea.destruction</field>
         <field name="padding">4</field>
+        <!-- Sans trou : un numéro pris par une validation qui échoue est rendu (procès-verbaux numérotés). -->
+        <field name="implementation">no_gap</field>
         <field name="company_id" eval="False"/>
     </record>
 </odoo>

@@ -56,7 +56,8 @@ class ChantreaRetourFournisseur(models.TransientModel):
     _description = "Return to supplier"
 
     pharmacie_id = fields.Many2one("chantrea.pharmacie", string="Pharmacy", required=True, readonly=True)
-    partner_id = fields.Many2one("res.partner", string="Supplier", required=True,
+    # Pas obligatoire en base : un lot entré par inventaire n'a pas de fournisseur à proposer.
+    partner_id = fields.Many2one("res.partner", string="Supplier",
                                  help="Proposed: the supplier of the last reception of these lots.")
     motif = fields.Selection(MOTIFS, string="Reason", required=True, default="expired")
     note = fields.Char(string="Note")
@@ -65,8 +66,10 @@ class ChantreaRetourFournisseur(models.TransientModel):
     def action_preparer(self):
         """Transfert de sortie vers le fournisseur, prêt à valider, avec les lots choisis."""
         self.ensure_one()
-        if not self.env.user.has_group("chantrea_pharmacie.groupe_pharmacien"):
+        if not (self.env.su or self.env.user.has_group("chantrea_pharmacie.groupe_pharmacien")):
             raise AccessError(self.env._("Only a pharmacist can return goods to a supplier."))
+        if not self.partner_id:
+            raise UserError(self.env._("Choose the supplier."))
         lignes = self.ligne_ids.filtered(lambda l: l.quantite > 0)
         if not lignes:
             raise UserError(self.env._("Enter a quantity to return."))

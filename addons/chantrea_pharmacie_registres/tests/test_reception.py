@@ -186,6 +186,23 @@ class TestRetourFournisseur(ReceptionCase):
         self.assertEqual(transfert.state, "done")
         self.assertEqual(quant.quantity, 40)
 
+    def test_lot_sans_fournisseur_connu(self):
+        """Lot entré par inventaire : pas de fournisseur proposé, à choisir avant de préparer le retour."""
+        lot = self.env["stock.lot"].create({"name": "CET-INV", "product_id": self.medicament.id,
+                                            "expiration_date": fields.Datetime.now() + timedelta(days=50)})
+        self.env["stock.quant"]._update_available_quantity(self.medicament, self.pp.warehouse_id.lot_stock_id, 5, lot_id=lot)
+        quant = self.env["stock.quant"].search([("lot_id", "=", lot.id)])
+        env_pharmacien = self.en_tant_que(self.pharmacien_pp)
+        retour = env_pharmacien["chantrea.retour.fournisseur"].browse(
+            quant.with_env(env_pharmacien).action_chantrea_retour_fournisseur()["res_id"])
+        self.assertFalse(retour.partner_id)
+        self.assertEqual(retour.motif, "short")
+        with self.assertRaisesRegex(UserError, "Choose the supplier"):
+            retour.action_preparer()
+        retour.partner_id = self.fournisseur
+        self.assertEqual(env_pharmacien["stock.picking"].browse(retour.action_preparer()["res_id"]).partner_id,
+                         self.fournisseur)
+
     def test_trop_rendre_refuse(self):
         self.reception([(self.medicament, "CET-RET2", 10, 400)]).button_validate()
         quant = self.env["stock.quant"].search([("lot_id.name", "=", "CET-RET2"), ("quantity", ">", 0)])
