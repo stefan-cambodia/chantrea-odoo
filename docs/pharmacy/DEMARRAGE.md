@@ -47,7 +47,9 @@ prévu ici.
 *Pharmacies › Medicines › Import* (bouton d'import d'Odoo) : modèle « Import template for
 medicines » (`addons/chantrea_pharmacie/static/import/medicaments.csv`) — nom, référence interne,
 code-barres, nom générique, dosage, forme, voie, classe ATC par son code (J01, N02…), délivrance
-(*Over the counter*, *Prescription only*…), prix, coût, n° et échéance du visa. Les antibiotiques
+(*Over the counter*, *Prescription only*…), prix, coût, n° et échéance du visa, fournisseur (avec son
+prix d'achat et son délai ; cocher « créer s'il n'existe pas » sur cette colonne à l'import). Le
+fournisseur sert au bouton « Order » de l'écran *Replenishment* (lot 7). Les antibiotiques
 (J01) passent d'office sur ordonnance. Ensuite, sur chaque fiche au besoin : conditionnements
 (*Packagings* : blister de 10, boîte de 100) pour le bouton *Box / blister* de la caisse.
 

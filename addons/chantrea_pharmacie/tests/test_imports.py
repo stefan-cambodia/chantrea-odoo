@@ -24,6 +24,8 @@ class TestImportCatalogue(TransactionCase):
         apercu = Import.parse_preview(options)
         self.assertFalse(apercu.get("error"), apercu.get("error"))
         colonnes = apercu["headers"]
+        # Fournisseur créé s'il n'existe pas (case à cocher de l'écran d'import).
+        options["name_create_enabled_fields"] = {"seller_ids/partner_id": True}
         resultat = Import.execute_import(colonnes, colonnes, options)
         self.assertFalse([m for m in resultat["messages"] if m["type"] == "error"], resultat["messages"])
         amoxicilline = self.env["product.template"].search([("default_code", "=", "AMOX500")])
@@ -35,6 +37,9 @@ class TestImportCatalogue(TransactionCase):
         self.assertEqual(amoxicilline.chantrea_delivrance, "ordonnance")
         self.assertEqual(amoxicilline.chantrea_forme_id.name, "Capsule")
         self.assertEqual(str(amoxicilline.chantrea_visa_expiration), "2027-12-31")
+        fournisseur = amoxicilline.seller_ids
+        self.assertEqual((fournisseur.partner_id.name, fournisseur.price, fournisseur.delay),
+                         ("Phnom Penh Medical Wholesale", 0.04, 7), "fournisseur, prix d'achat et délai")
         self.assertEqual(modele["label"], "Import template for medicines")
 
 

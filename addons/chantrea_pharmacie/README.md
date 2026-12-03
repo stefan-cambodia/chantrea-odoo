@@ -62,7 +62,9 @@ pharmacies du client.
    code PIN pour les pharmaciens), les licences, les médicaments.
 4. **Catalogue** : *Medicines › Import* (bouton d'import d'Odoo) propose le modèle
    `static/import/medicaments.csv` (nom générique, dosage, forme, voie, classe ATC par son code,
-   délivrance, prix, coût, visa). Lot et date de péremption restent imposés aux médicaments importés.
+   délivrance, prix, coût, visa, fournisseur avec son prix d'achat et son délai — cocher « créer s'il
+   n'existe pas » sur la colonne du fournisseur —). Lot et date de péremption restent imposés aux
+   médicaments importés.
 5. **Stock d'ouverture** (managers) : bouton *Import opening stock* de la fiche pharmacie, fichier CSV
    d'une ligne par lot (modèle `static/import/stock_ouverture.csv` : produit par référence interne,
    code-barres ou nom ; lot ; péremption 2027-06-30, 30/06/2027 ou 06/2027 — fin du mois — ; quantité
