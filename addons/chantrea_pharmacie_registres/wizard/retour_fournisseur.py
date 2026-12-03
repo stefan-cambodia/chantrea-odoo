@@ -116,7 +116,7 @@ class ChantreaRetourFournisseurLigne(models.TransientModel):
     _name = "chantrea.retour.fournisseur.ligne"
     _description = "Return to supplier: lot"
 
-    retour_id = fields.Many2one("chantrea.retour.fournisseur", required=True, ondelete="cascade")
+    retour_id = fields.Many2one("chantrea.retour.fournisseur", string="Return", required=True, ondelete="cascade")
     quant_id = fields.Many2one("stock.quant", string="Stock", required=True, readonly=True)
     product_id = fields.Many2one(related="quant_id.product_id", string="Product")
     lot_id = fields.Many2one(related="quant_id.lot_id", string="Lot")

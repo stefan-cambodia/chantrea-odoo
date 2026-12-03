@@ -45,7 +45,7 @@
                                 <list editable="bottom">
                                     <field name="product_id"/>
                                     <field name="lot_id"/>
-                                    <field name="expiration_date" widget="date"/>
+                                    <field name="expiration_date" options="{'show_time': false}"/>
                                     <field name="location_id"/>
                                     <field name="quantite"/>
                                     <field name="uom_id" optional="show"/>

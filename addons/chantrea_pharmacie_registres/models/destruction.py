@@ -125,7 +125,8 @@ class ChantreaDestructionLigne(models.Model):
     _description = "Destruction report: lot"
     _order = "destruction_id, product_id, id"
 
-    destruction_id = fields.Many2one("chantrea.destruction", required=True, ondelete="cascade", index=True)
+    destruction_id = fields.Many2one("chantrea.destruction", string="Destruction report", required=True,
+                                     ondelete="cascade", index=True)
     pharmacie_id = fields.Many2one(related="destruction_id.pharmacie_id", store=True, string="Pharmacy")
     company_id = fields.Many2one(related="destruction_id.company_id", store=True, string="Branch")
     date = fields.Date(related="destruction_id.date", store=True, string="Date")

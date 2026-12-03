@@ -50,6 +50,9 @@ destruction = env["chantrea.destruction"].create({
     "note": "Expired stock found during the monthly check."})
 destruction.action_remplir_quarantaine()
 if destruction.ligne_ids:
+    pharmacienne = env["res.users"].search([("login", "=", "pharmacist@demo.example")], limit=1)
+    if pharmacienne:  # validé par la pharmacienne de Phnom Penh, avec ses droits
+        destruction = destruction.with_user(pharmacienne).with_context(allowed_company_ids=pharmacienne.company_ids.ids)
     destruction.action_valider()
 else:
     destruction.unlink()
