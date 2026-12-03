@@ -9,8 +9,10 @@
 # Ventes : à la pièce ou par boîte, avec ou sans client, ordonnance pour une partie des médicaments
 # « sur ordonnance » et toujours pour le diazépam, quelques dérogations ; espèces en dollars (monnaie en
 # riels), dollars + riels, riels, KHQR en dollars ou en riels. Noms marqués « DEMO ».
+import math
 import os
 import random
+from collections import defaultdict
 import uuid
 from datetime import datetime, time, timedelta
 
@@ -81,7 +83,46 @@ POPULARITE = {"Paracetamol": 10, "Oral rehydration salts": 6, "Ibuprofen": 6, "A
               "Insulin glargine": 1, "Losartan": 3, "Salbutamol": 2, "Artesunate + mefloquine": 2, "Diazepam": 1}
 modeles = env["product.template"].search([("chantrea_medicament", "=", True), ("name", "ilike", "(DEMO)")])
 produits = [m.product_variant_id for m in modeles]
-poids = [POPULARITE.get(m.chantrea_dci, 2) for m in modeles]
+poids = [POPULARITE.get(m.chantrea_dci, 2) for m in modeles]  # recalculé chaque jour (saisons)
+
+# Saisons du Cambodge : pluies (juin à octobre : diarrhées, dengue, paludisme), saison fraîche (novembre à
+# février : toux, infections respiratoires), saison chaude (mars à mai : déshydratation, peau, yeux).
+PLUIES, FRAICHE, CHAUDE = (6, 7, 8, 9, 10), (11, 12, 1, 2), (3, 4, 5)
+SAISONS = {
+    "Oral rehydration salts": {PLUIES: 2.0, CHAUDE: 1.5}, "Zinc sulfate": {PLUIES: 2.0},
+    "Metronidazole": {PLUIES: 1.6}, "Ciprofloxacin": {PLUIES: 1.4},
+    "Paracetamol": {PLUIES: 1.4, FRAICHE: 1.2}, "Artesunate + mefloquine": {PLUIES: 2.5, FRAICHE: 0.6, CHAUDE: 0.5},
+    "Dextromethorphan": {FRAICHE: 2.2, PLUIES: 0.8, CHAUDE: 0.6}, "Salbutamol": {FRAICHE: 1.6},
+    "Amoxicillin": {FRAICHE: 1.4, PLUIES: 1.2}, "Azithromycin": {FRAICHE: 1.3}, "Ascorbic acid": {FRAICHE: 1.3},
+    "Loratadine": {FRAICHE: 1.3, CHAUDE: 1.4}, "Hydrocortisone": {CHAUDE: 1.4, PLUIES: 1.2},
+    "Chloramphenicol": {CHAUDE: 1.5},
+}
+
+
+def facteur_saison(dci, mois):
+    return next((f for saison, f in SAISONS.get(dci, {}).items() if mois in saison), 1.0)
+
+
+# Fêtes (pharmacies presque vides) : Nouvel An khmer (14-16 avril), Pchum Ben (dates lunaires, approchées).
+FETES = {(4, 14), (4, 15), (4, 16)}
+PCHUM_BEN = {2025: [(9, 21), (9, 22), (9, 23)], 2026: [(10, 10), (10, 11), (10, 12)], 2027: [(9, 29), (9, 30), (10, 1)]}
+
+
+def affluence_du_jour(pharmacie, jour):
+    facteur = 1.3 if jour.weekday() >= 5 else 1.0  # plus de monde le week-end
+    if (jour.month, jour.day) in FETES:
+        facteur *= 0.35
+    if (jour.month, jour.day) in PCHUM_BEN.get(jour.year, []):
+        facteur *= 0.5
+    if pharmacie.code == "REP":  # Siem Reap : haute saison touristique de novembre à mars
+        facteur *= 1.3 if jour.month in (11, 12, 1, 2, 3) else 0.85 if jour.month in (5, 6, 7, 8, 9) else 1.0
+    return facteur * (1 + 0.2 * (jour - debut).days / max(JOURS, 1))  # +20 % sur la période (croissance)
+
+
+# Quantités vendues par pharmacie et produit, jour par jour (achats d'après les ventes récentes), et lots
+# déjà pris dans la journée (le stock n'est mis à jour qu'à la clôture de la session, voir plus bas).
+ventes_jour = defaultdict(lambda: defaultdict(float))
+pris = defaultdict(float)
 # Coût des médicaments : propre à chaque société dans Odoo ; repris dans les branches (marge juste).
 for pharmacie in (pp, sr):
     for produit in produits:
@@ -98,12 +139,18 @@ def quantite(produit):
 
 
 def lot_fefo(pharmacie, produit, qte, moment):
-    """Lot non périmé à ce moment, qui périme le premier, avec assez de stock (comme la caisse)."""
+    """Lot non périmé à ce moment, qui périme le premier, avec assez de stock (comme la caisse), déduction
+    faite de ce que la journée a déjà pris."""
     quants = env["stock.quant"].search([
         ("product_id", "=", produit.id), ("location_id", "=", pharmacie.warehouse_id.lot_stock_id.id),
-        ("quantity", ">=", qte), ("lot_id", "!=", False)])
-    quants = quants.filtered(lambda q: not q.lot_id.expiration_date or q.lot_id.expiration_date > moment)
-    return quants.sorted(lambda q: q.lot_id.expiration_date or datetime.max)[:1].lot_id
+        ("quantity", ">", 0), ("lot_id", "!=", False)])
+    quants = quants.filtered(lambda q: (not q.lot_id.expiration_date or q.lot_id.expiration_date > moment)
+                             and q.quantity - pris[(pharmacie.id, q.lot_id.id)] >= qte)
+    lot = quants.sorted(lambda q: q.lot_id.expiration_date or datetime.max)[:1].lot_id
+    if lot:
+        pris[(pharmacie.id, lot.id)] += qte
+        ventes_jour[(pharmacie.id, produit.id)][moment.date()] += qte
+    return lot
 
 
 # --- Une vente telle que la caisse l'envoie (sync_from_ui) -------------------------------------------
@@ -221,8 +268,11 @@ def reapprovisionner(pharmacie, jour):
         stock = sum(env["stock.quant"].search([("product_id", "=", produit.id),
                                                ("location_id", "=", entrepot.lot_stock_id.id)]).mapped("quantity"))
         a_la_piece = bool(produit.product_tmpl_id.uom_ids)
-        if stock < (400 if a_la_piece else 15):
-            lignes.append((produit, 1000 if a_la_piece else 40))
+        # Ventes des 3 dernières semaines : commande pour 3 semaines quand il reste moins de 10 jours.
+        ventes = ventes_jour[(pharmacie.id, produit.id)]
+        par_jour = sum(q for d, q in ventes.items() if (jour - d).days <= 21) / 21
+        if stock < max(400 if a_la_piece else 15, par_jour * 10):
+            lignes.append((produit, max(1000 if a_la_piece else 40, math.ceil(par_jour * 21 - stock))))
     if not lignes:
         return
     achat = env["purchase.order"].with_company(pharmacie.company_id).create({
@@ -256,7 +306,12 @@ HEURES = list(range(7, 21))
 AFFLUENCE = [9, 12, 8, 6, 7, 9, 6, 4, 4, 6, 10, 13, 11, 6]
 nb_ventes = 0
 jour = debut
+# Pendant la génération, le stock est mis à jour à la clôture de chaque session (un bon de livraison par
+# session au lieu d'un par vente : 18 mois en une à deux heures) ; « en temps réel » remis après (D9).
+(pp | sr).company_id.write({"point_of_sale_update_stock_quantities": "closing"})
 while jour < aujourd_hui:
+    pris.clear()
+    poids = [POPULARITE.get(m.chantrea_dci, 2) * facteur_saison(m.chantrea_dci, jour.month) for m in modeles]
     for pharmacie in (pp, sr):
         if jour.weekday() == 0 or jour == debut:
             with freeze_time(utc(jour, 7, 30)):
@@ -271,7 +326,7 @@ while jour < aujourd_hui:
                     picking.action_assign()
                     picking.move_ids.picked = True
                     picking.button_validate()
-        affluence = 1.3 if jour.weekday() >= 5 else 1.0  # plus de monde le week-end
+        affluence = affluence_du_jour(pharmacie, jour)
         for caisse in pharmacie.config_ids:
             base = 13 if pharmacie == pp else 9
             nombre = max(3, round(random.gauss(base * affluence, 3)))
@@ -297,6 +352,8 @@ while jour < aujourd_hui:
     if jour.weekday() == 6:
         print(f"… {jour:%d/%m/%Y} : {nb_ventes} ventes")
     jour += timedelta(days=1)
+(pp | sr).company_id.write({"point_of_sale_update_stock_quantities": "real"})
+env.cr.commit()
 
 # Risque de péremption (lot 7) : dans chaque pharmacie, un lot trop gros pour les ventes, qui périme bientôt.
 for code, dci, nom_lot, quantite, jours in (("PNH", "Ciprofloxacin", "PNH-CIP-SLOW", 2000, 75),

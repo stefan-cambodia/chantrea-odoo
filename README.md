@@ -70,7 +70,8 @@ scripts/tests.sh --profil pharmacie            # tests dans une base « pharmaci
 cp .env.pharmacie.example .env.pharmacie       # base de démonstration à côté de celle de Chantrea
 CHANTREA_ENV=.env.pharmacie scripts/init_local.sh   # → https://localhost:8444, Mailpit http://localhost:8026
 CHANTREA_ENV=.env.pharmacie scripts/donnees_demo_pharmacie.sh   # 2 pharmacies, 3 caisses, 20 médicaments, lots,
-#   puis 6 semaines de ventes, sessions, achats (~20 min) ; « --ventes » : l'historique seul ; DEMO_JOURS=60 : plus long
+#   puis 6 semaines de ventes, sessions, achats (~20 min) ; « --ventes » : l'historique seul ;
+#   DEMO_JOURS=548 : 18 mois avec les saisons (1 à 2 h)
 ```
 
 Mettre un client pharmacie en service (serveur, réglages, catalogue, stock d'ouverture, caisses) :
