@@ -321,6 +321,11 @@ msgid "Exceptions journal"
 msgstr "បញ្ជីការលើកលែង"
 
 #. module: chantrea_pharmacie_registres
+#: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_couverture_stock__moyenne_prevue
+msgid "Expected per day"
+msgstr "រំពឹងទុកក្នុងមួយថ្ងៃ"
+
+#. module: chantrea_pharmacie_registres
 #. odoo-python
 #: code:addons/chantrea_pharmacie_registres/models/peremption.py:0
 #: model:ir.actions.server,name:chantrea_pharmacie_registres.action_perimes
@@ -589,6 +594,11 @@ msgstr "កែប្រែចុងក្រោយនៅ"
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_couverture_stock__derniere_vente
 msgid "Last sale"
 msgstr "ការលក់ចុងក្រោយ"
+
+#. module: chantrea_pharmacie_registres
+#: model:ir.model.fields,help:chantrea_pharmacie_registres.field_chantrea_couverture_stock__facteur_saison
+msgid "Last year, sales of the coming 30 days compared with the past 30 days: change of the whole pharmacy, times the change of this product in all pharmacies. Counts less when last year's sales were few or irregular; between 0.5 and 3; 1: no sale last year at that time."
+msgstr "ឆ្នាំមុន ការលក់នៃ 30 ថ្ងៃខាងមុខ ធៀបនឹង 30 ថ្ងៃកន្លងមក ៖ ការប្រែប្រួលនៃឱសថស្ថានទាំងមូល គុណនឹងការប្រែប្រួលនៃផលិតផលនេះនៅគ្រប់ឱសថស្ថាន។ រាប់តិចជាង នៅពេលការលក់ឆ្នាំមុនមានតិច ឬមិនទៀងទាត់ ៖ ចន្លោះ 0.5 និង 3 ៖ 1 ៖ គ្មានការលក់ឆ្នាំមុននៅពេលនោះ។"
 
 #. module: chantrea_pharmacie_registres
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.res_config_settings_view_form
@@ -1131,6 +1141,11 @@ msgid "Saturday"
 msgstr "ថ្ងៃសៅរ៍"
 
 #. module: chantrea_pharmacie_registres
+#: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_couverture_stock__facteur_saison
+msgid "Season"
+msgstr "រដូវ"
+
+#. module: chantrea_pharmacie_registres
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_res_company__chantrea_peremption_seuil_2
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_res_config_settings__chantrea_peremption_seuil_2
 msgid "Second expiry alert (days)"
@@ -1149,8 +1164,8 @@ msgstr "ស្តុកអាចលក់បាន"
 
 #. module: chantrea_pharmacie_registres
 #: model:ir.model.fields,help:chantrea_pharmacie_registres.field_chantrea_couverture_stock__couverture_jours
-msgid "Sellable stock divided by the sales per day. Empty: no sale in 30 days."
-msgstr "ស្តុកអាចលក់បាន ចែកនឹងការលក់ក្នុងមួយថ្ងៃ។ ទទេ ៖ គ្មានការលក់ក្នុង 30 ថ្ងៃ។"
+msgid "Sellable stock divided by the expected sales per day. Empty: no sale in 30 days."
+msgstr "ស្តុកអាចលក់បាន ចែកនឹងការលក់រំពឹងទុកក្នុងមួយថ្ងៃ។ ទទេ ៖ គ្មានការលក់ក្នុង 30 ថ្ងៃ។"
 
 #. module: chantrea_pharmacie_registres
 #: model_terms:ir.actions.act_window,help:chantrea_pharmacie_registres.action_couverture_stock
@@ -1189,6 +1204,11 @@ msgstr "លក់ក្នុងមួយថ្ងៃ"
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_risque_peremption__moyenne_suggeree
 msgid "Sold per day there"
 msgstr "លក់ក្នុងមួយថ្ងៃនៅទីនោះ"
+
+#. module: chantrea_pharmacie_registres
+#: model:ir.model.fields,help:chantrea_pharmacie_registres.field_chantrea_couverture_stock__moyenne_prevue
+msgid "Sold per day, times the season factor: used for cover, orders and rules."
+msgstr "លក់ក្នុងមួយថ្ងៃ គុណនឹងកត្តារដូវ ៖ ប្រើសម្រាប់ការគ្របដណ្តប់ ការបញ្ជាទិញ និងវិធាន។"
 
 #. module: chantrea_pharmacie_registres
 #: model:ir.model.fields,help:chantrea_pharmacie_registres.field_chantrea_couverture_stock__a_commander

@@ -1,4 +1,5 @@
-"""Règles de réapprovisionnement min/max calculées d'après les ventes de chaque pharmacie (lot 7).
+"""Règles de réapprovisionnement min/max calculées d'après les ventes de chaque pharmacie (lot 7),
+corrigées de la saison d'après l'an dernier (D45).
 
 Odoo fait le reste : l'écran natif *Replenishment* propose les quantités à commander, et le bouton
 « Order » crée la demande de prix au fournisseur ou le transfert depuis une autre pharmacie (route de
@@ -35,7 +36,7 @@ class ChantreaPharmacie(models.Model):
             delai = societe.chantrea_reappro_delai
             garde = societe.chantrea_reappro_couverture
             stock = pharmacie.warehouse_id.lot_stock_id
-            moyennes = {ligne.product_id: ligne.moyenne_jour
+            moyennes = {ligne.product_id: ligne.moyenne_prevue
                         for ligne in Couverture.search([("pharmacie_id", "=", pharmacie.id), ("medicament", "=", True)])}
             existantes = {regle.product_id: regle for regle in Regle.search([("location_id", "=", stock.id)])}
             for produit, moyenne in moyennes.items():

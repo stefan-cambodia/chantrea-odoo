@@ -3,12 +3,32 @@ from odoo import api, fields, models, tools
 from odoo.fields import Domain
 
 JOURS_MOYENNE = 30
+# Saisons (D45) : l'an dernier, ventes des 30 jours qui viennent rapportées aux 30 jours passés. Ce rapport
+# brut est surtout du bruit (une boîte de 100 au lieu de quelques comprimés double un mois) : il est
+# compté d'autant moins que les ventes étaient rares ou irrégulières (« ventes équivalentes » de Kish,
+# (Σq)² / Σq², poids τ² / (τ² + 1/n₁ + 1/n₂) sur son logarithme), puis borné.
+FACTEUR_MIN, FACTEUR_MAX = 0.5, 3.0
+TAU_SAISON = 0.25  # écart de saison attendu (logarithme) ; choisi sur les 18 mois de démo
+
+
+def _log_saison(avant, apres, avant_carres, apres_carres, reference="0"):
+    """Expression SQL : logarithme du rapport de saison, moins « reference », pondéré par la quantité
+    d'historique ; 0 sans vente dans l'une des deux fenêtres."""
+    tau2 = TAU_SAISON ** 2
+    return f"""(CASE WHEN {avant} > 0 AND {apres} > 0 AND {avant_carres} > 0 AND {apres_carres} > 0
+                     THEN (LN({apres} / {avant}) - {reference})
+                          * {tau2} / ({tau2} + {avant_carres} / ({avant} * {avant}) + {apres_carres} / ({apres} * {apres}))
+                     ELSE 0 END)"""
 
 
 class ChantreaCouvertureStock(models.Model):
     """Par pharmacie et produit : stock vendable (non périmé, hors quarantaine), périmé encore en
-    stock, en commande, ventes nettes des retours sur 30 et 90 jours, moyenne par jour et jours de
-    couverture. Vue SQL : calculée à chaque lecture, sans saisie."""
+    stock, en commande, ventes nettes des retours sur 30 et 90 jours, moyenne par jour, facteur de
+    saison (l'an dernier), moyenne prévue et jours de couverture. Vue SQL : calculée à chaque lecture.
+
+    Saison = évolution de toute la pharmacie l'an dernier (tourisme, fêtes) × écart propre au produit,
+    mesuré sur toutes les pharmacies de la base (le climat est le même) ; chacun pondéré par la quantité
+    d'historique, le tout borné entre 0,5 et 3."""
     _name = "chantrea.couverture.stock"
     _description = "Stock cover of a pharmacy"
     _auto = False
@@ -34,8 +54,15 @@ class ChantreaCouvertureStock(models.Model):
     vendu_90 = fields.Float(string="Sold (90 days)", digits="Product Unit", readonly=True)
     moyenne_jour = fields.Float(string="Sold per day", digits=(16, 2), readonly=True, aggregator=None,
                                 help="Average of the last 30 days, returns deducted.")
+    facteur_saison = fields.Float(
+        string="Season", digits=(16, 2), readonly=True, aggregator=None,
+        help="Last year, sales of the coming 30 days compared with the past 30 days: change of the whole pharmacy, "
+             "times the change of this product in all pharmacies. Counts less when last year's sales were few or "
+             "irregular; between 0.5 and 3; 1: no sale last year at that time.")
+    moyenne_prevue = fields.Float(string="Expected per day", digits=(16, 2), readonly=True, aggregator=None,
+                                  help="Sold per day, times the season factor: used for cover, orders and rules.")
     couverture_jours = fields.Float(string="Days of cover", digits=(16, 1), readonly=True, aggregator=None,
-                                    help="Sellable stock divided by the sales per day. Empty: no sale in 30 days.")
+                                    help="Sellable stock divided by the expected sales per day. Empty: no sale in 30 days.")
     derniere_vente = fields.Datetime(string="Last sale", readonly=True)
     a_commander = fields.Boolean(string="To order", compute="_compute_a_commander", search="_search_a_commander",
                                  help="Sold, and the stock (with what is incoming) lasts less than the supplier lead time.")
@@ -45,8 +72,8 @@ class ChantreaCouvertureStock(models.Model):
     def _compute_a_commander(self):
         """Délai fournisseur de la pharmacie (réglage recopié sur sa branche)."""
         for ligne in self:
-            ligne.a_commander = ligne.moyenne_jour > 0 and (
-                ligne.stock_vendable + ligne.en_commande) < ligne.moyenne_jour * ligne.company_id.chantrea_reappro_delai
+            ligne.a_commander = ligne.moyenne_prevue > 0 and (
+                ligne.stock_vendable + ligne.en_commande) < ligne.moyenne_prevue * ligne.company_id.chantrea_reappro_delai
 
     def _search_a_commander(self, operator, value):
         if operator not in ("=", "!=") or not isinstance(value, bool):
@@ -54,8 +81,8 @@ class ChantreaCouvertureStock(models.Model):
         self.env.flush_all()  # ventes et stock encore en mémoire
         self.env.cr.execute(f"""
             SELECT c.id FROM {self._table} c JOIN res_company co ON co.id = c.company_id
-             WHERE c.moyenne_jour > 0
-               AND c.stock_vendable + c.en_commande < c.moyenne_jour * COALESCE(co.chantrea_reappro_delai, 0)""")
+             WHERE c.moyenne_prevue > 0
+               AND c.stock_vendable + c.en_commande < c.moyenne_prevue * COALESCE(co.chantrea_reappro_delai, 0)""")
         ids = [ligne[0] for ligne in self.env.cr.fetchall()]
         positif = (operator == "=") == value
         return Domain("id", "in" if positif else "not in", ids)
@@ -82,19 +109,48 @@ class ChantreaCouvertureStock(models.Model):
                   JOIN pharmacies ph ON l.parent_path LIKE ph.chemin || '%%'
              LEFT JOIN stock_lot lot ON lot.id = q.lot_id
                  GROUP BY ph.pharmacie_id, q.product_id
-            ), ventes AS (
-                SELECT ph.pharmacie_id, m.product_id,
-                       SUM(CASE WHEN dst.usage = 'customer' THEN m.product_qty ELSE -m.product_qty END)
-                           FILTER (WHERE m.date >= (SELECT t FROM maintenant) - interval '{JOURS_MOYENNE} days') AS vendu_30,
-                       SUM(CASE WHEN dst.usage = 'customer' THEN m.product_qty ELSE -m.product_qty END) AS vendu_90,
-                       MAX(m.date) FILTER (WHERE dst.usage = 'customer') AS derniere_vente
+            ), mouvements AS (
+                -- ventes (quantité positive) et retours (négative) ; « avant » / « apres » : l'an dernier,
+                -- les 30 jours avant et après la date d'aujourd'hui
+                SELECT ph.pharmacie_id, m.product_id, m.date, dst.usage = 'customer' AS sortie,
+                       CASE WHEN dst.usage = 'customer' THEN m.product_qty ELSE -m.product_qty END AS q,
+                       m.date >= mt.t - interval '{365 + JOURS_MOYENNE} days' AND m.date < mt.t - interval '365 days' AS avant,
+                       m.date >= mt.t - interval '365 days'
+                           AND m.date < mt.t - interval '{365 - JOURS_MOYENNE} days' AS apres,
+                       m.date >= mt.t - interval '{JOURS_MOYENNE} days' AS recent,
+                       m.date >= mt.t - interval '90 days' AS recent_90
                   FROM stock_move m
+                  CROSS JOIN maintenant mt
                   JOIN stock_location src ON src.id = m.location_id
                   JOIN stock_location dst ON dst.id = m.location_dest_id
                   JOIN pharmacies ph ON (dst.usage = 'customer' AND src.parent_path LIKE ph.chemin || '%%')
                                      OR (src.usage = 'customer' AND dst.parent_path LIKE ph.chemin || '%%')
-                 WHERE m.state = 'done' AND m.date >= (SELECT t FROM maintenant) - interval '90 days'
-                 GROUP BY ph.pharmacie_id, m.product_id
+                 WHERE m.state = 'done' AND m.date >= mt.t - interval '{365 + JOURS_MOYENNE} days'
+            ), ventes AS (
+                SELECT pharmacie_id, product_id,
+                       SUM(q) FILTER (WHERE recent) AS vendu_30,
+                       SUM(q) FILTER (WHERE recent_90) AS vendu_90,
+                       SUM(q) FILTER (WHERE avant) AS av, SUM(q * q) FILTER (WHERE avant) AS av2,
+                       SUM(q) FILTER (WHERE apres) AS ap, SUM(q * q) FILTER (WHERE apres) AS ap2,
+                       MAX(date) FILTER (WHERE sortie) AS derniere_vente
+                  FROM mouvements
+                 GROUP BY pharmacie_id, product_id
+            ), saison_pharmacie AS (
+                SELECT pharmacie_id, {_log_saison("SUM(av)", "SUM(ap)", "SUM(av2)", "SUM(ap2)")} AS lg
+                  FROM ventes GROUP BY pharmacie_id
+            ), saison_ensemble AS (
+                SELECT CASE WHEN SUM(av) > 0 AND SUM(ap) > 0 THEN LN(SUM(ap) / SUM(av)) ELSE 0 END AS lg
+                  FROM ventes
+            ), saison_produit AS (
+                SELECT product_id, {_log_saison("SUM(av)", "SUM(ap)", "SUM(av2)", "SUM(ap2)",
+                                                "(SELECT lg FROM saison_ensemble)")} AS lg
+                  FROM ventes GROUP BY product_id
+            ), saisons AS (
+                SELECT v.pharmacie_id, v.product_id,
+                       LEAST(GREATEST(EXP(sph.lg + spr.lg), {FACTEUR_MIN}), {FACTEUR_MAX}) AS facteur
+                  FROM ventes v
+                  JOIN saison_pharmacie sph ON sph.pharmacie_id = v.pharmacie_id
+                  JOIN saison_produit spr ON spr.product_id = v.product_id
             ), entrees AS (
                 SELECT ph.pharmacie_id, m.product_id, SUM(m.product_qty) AS en_commande
                   FROM stock_move m
@@ -106,7 +162,7 @@ class ChantreaCouvertureStock(models.Model):
                  GROUP BY ph.pharmacie_id, m.product_id
             ), cles AS (
                 SELECT pharmacie_id, product_id FROM stock WHERE vendable > 0 OR perime > 0
-                UNION SELECT pharmacie_id, product_id FROM ventes
+                UNION SELECT pharmacie_id, product_id FROM ventes WHERE vendu_90 IS NOT NULL
                 UNION SELECT pharmacie_id, product_id FROM entrees
             )
             SELECT c.pharmacie_id::bigint * 1000000 + c.product_id AS id,
@@ -118,8 +174,11 @@ class ChantreaCouvertureStock(models.Model):
                    COALESCE(v.vendu_30, 0) AS vendu_30,
                    COALESCE(v.vendu_90, 0) AS vendu_90,
                    GREATEST(COALESCE(v.vendu_30, 0), 0) / {JOURS_MOYENNE}.0 AS moyenne_jour,
+                   COALESCE(sa.facteur, 1.0) AS facteur_saison,
+                   GREATEST(COALESCE(v.vendu_30, 0), 0) / {JOURS_MOYENNE}.0 * COALESCE(sa.facteur, 1.0) AS moyenne_prevue,
                    CASE WHEN COALESCE(v.vendu_30, 0) > 0
-                        THEN COALESCE(s.vendable, 0) / (v.vendu_30 / {JOURS_MOYENNE}.0) END AS couverture_jours,
+                        THEN COALESCE(s.vendable, 0) / (v.vendu_30 / {JOURS_MOYENNE}.0 * COALESCE(sa.facteur, 1.0))
+                   END AS couverture_jours,
                    v.derniere_vente,
                    (COALESCE(s.vendable, 0) > 0 AND COALESCE(v.vendu_90, 0) <= 0) AS dormant
               FROM cles c
@@ -128,5 +187,6 @@ class ChantreaCouvertureStock(models.Model):
               JOIN product_template pt ON pt.id = pp.product_tmpl_id
          LEFT JOIN stock s ON s.pharmacie_id = c.pharmacie_id AND s.product_id = c.product_id
          LEFT JOIN ventes v ON v.pharmacie_id = c.pharmacie_id AND v.product_id = c.product_id
+         LEFT JOIN saisons sa ON sa.pharmacie_id = c.pharmacie_id AND sa.product_id = c.product_id
          LEFT JOIN entrees e ON e.pharmacie_id = c.pharmacie_id AND e.product_id = c.product_id
             )""")

@@ -15,6 +15,8 @@
                 <field name="vendu_30"/>
                 <field name="vendu_90" optional="hide"/>
                 <field name="moyenne_jour"/>
+                <field name="facteur_saison" optional="show"/>
+                <field name="moyenne_prevue" optional="show"/>
                 <field name="couverture_jours"/>
                 <field name="derniere_vente" optional="show"/>
                 <field name="uom_id" optional="hide"/>

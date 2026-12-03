@@ -321,6 +321,11 @@ msgid "Exceptions journal"
 msgstr "Journal des dérogations"
 
 #. module: chantrea_pharmacie_registres
+#: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_couverture_stock__moyenne_prevue
+msgid "Expected per day"
+msgstr "Prévu par jour"
+
+#. module: chantrea_pharmacie_registres
 #. odoo-python
 #: code:addons/chantrea_pharmacie_registres/models/peremption.py:0
 #: model:ir.actions.server,name:chantrea_pharmacie_registres.action_perimes
@@ -589,6 +594,11 @@ msgstr "Dernière mise à jour le"
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_couverture_stock__derniere_vente
 msgid "Last sale"
 msgstr "Dernière vente"
+
+#. module: chantrea_pharmacie_registres
+#: model:ir.model.fields,help:chantrea_pharmacie_registres.field_chantrea_couverture_stock__facteur_saison
+msgid "Last year, sales of the coming 30 days compared with the past 30 days: change of the whole pharmacy, times the change of this product in all pharmacies. Counts less when last year's sales were few or irregular; between 0.5 and 3; 1: no sale last year at that time."
+msgstr "L'an dernier, ventes des 30 jours qui viennent comparées aux 30 jours passés : évolution de toute la pharmacie, multipliée par celle de ce produit dans toutes les pharmacies. Compte moins quand les ventes de l'an dernier étaient rares ou irrégulières ; entre 0,5 et 3 ; 1 : aucune vente l'an dernier à cette période."
 
 #. module: chantrea_pharmacie_registres
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.res_config_settings_view_form
@@ -1131,6 +1141,11 @@ msgid "Saturday"
 msgstr "Samedi"
 
 #. module: chantrea_pharmacie_registres
+#: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_couverture_stock__facteur_saison
+msgid "Season"
+msgstr "Saison"
+
+#. module: chantrea_pharmacie_registres
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_res_company__chantrea_peremption_seuil_2
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_res_config_settings__chantrea_peremption_seuil_2
 msgid "Second expiry alert (days)"
@@ -1149,8 +1164,8 @@ msgstr "Stock vendable"
 
 #. module: chantrea_pharmacie_registres
 #: model:ir.model.fields,help:chantrea_pharmacie_registres.field_chantrea_couverture_stock__couverture_jours
-msgid "Sellable stock divided by the sales per day. Empty: no sale in 30 days."
-msgstr "Stock vendable divisé par les ventes par jour. Vide : aucune vente depuis 30 jours."
+msgid "Sellable stock divided by the expected sales per day. Empty: no sale in 30 days."
+msgstr "Stock vendable divisé par les ventes prévues par jour. Vide : aucune vente depuis 30 jours."
 
 #. module: chantrea_pharmacie_registres
 #: model_terms:ir.actions.act_window,help:chantrea_pharmacie_registres.action_couverture_stock
@@ -1189,6 +1204,11 @@ msgstr "Vendu par jour"
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_risque_peremption__moyenne_suggeree
 msgid "Sold per day there"
 msgstr "Vendu par jour là-bas"
+
+#. module: chantrea_pharmacie_registres
+#: model:ir.model.fields,help:chantrea_pharmacie_registres.field_chantrea_couverture_stock__moyenne_prevue
+msgid "Sold per day, times the season factor: used for cover, orders and rules."
+msgstr "Vendu par jour, multiplié par le facteur de saison : sert à la couverture, aux commandes et aux règles."
 
 #. module: chantrea_pharmacie_registres
 #: model:ir.model.fields,help:chantrea_pharmacie_registres.field_chantrea_couverture_stock__a_commander

@@ -1,4 +1,6 @@
 """Lot 7 : couverture du stock et règles de réapprovisionnement d'après les ventes."""
+import math
+
 from odoo.exceptions import AccessError
 from odoo.tests import tagged
 
@@ -52,6 +54,65 @@ class TestReappro(VenteCaisseCase):
         self.assertEqual(regle.product_min_qty, 100)
         with self.assertRaises(AccessError):
             self.en_tant_que(self.pharmacien_pp)["chantrea.pharmacie"].browse(self.pp.id).action_regles_reappro()
+
+    def historique(self, produit, jours, quantites, pharmacie=None):
+        """Ventes faites il y a « jours » jours, une par quantité : une vraie vente de la caisse, dont le
+        mouvement de stock est recopié puis redaté (et déplacé dans une autre pharmacie si demandé)."""
+        commande = self.commande([self.ligne(produit, self.lots[(produit, "LOIN")], 1)])
+        modele = commande.picking_ids.move_ids
+        mouvements = modele + modele.browse([modele.copy().id for _ in quantites[1:]])
+        self.env.flush_all()
+        source = (pharmacie or self.pp).warehouse_id.lot_stock_id.id
+        for mouvement, quantite in zip(mouvements, quantites):
+            self.env.cr.execute(
+                "UPDATE stock_move SET state = 'done', product_uom_qty = %s, product_qty = %s, location_id = %s, "
+                "date = (now() AT TIME ZONE 'UTC') - %s * interval '1 day' WHERE id = %s",
+                [quantite, quantite, source, jours, mouvement.id])
+
+    @staticmethod
+    def facteur_attendu(rapport, ventes_avant, ventes_apres, tau=0.25):
+        """Rapport de saison pondéré, pour des ventes d'une unité chacune (D45)."""
+        return math.exp(math.log(rapport) * tau ** 2 / (tau ** 2 + 1 / ventes_avant + 1 / ventes_apres))
+
+    def test_saison_d_apres_l_an_dernier(self):
+        """L'an dernier, les 30 jours suivants ont vendu deux fois plus que les 30 précédents (D45)."""
+        self.vendre(self.paracetamol, "LOIN", 30)                    # 1 par jour ces 30 derniers jours
+        self.historique(self.paracetamol, 380, [1] * 40)             # mêmes 30 jours, l'an dernier
+        self.historique(self.paracetamol, 350, [1] * 80)             # 30 jours suivants, l'an dernier
+        facteur = self.facteur_attendu(2, 40, 80)                    # ≈ 1,54 : 120 ventes, poids 0,625
+        ligne = self.couverture(self.paracetamol)
+        self.assertAlmostEqual(ligne.moyenne_jour, 1)
+        self.assertAlmostEqual(ligne.facteur_saison, facteur, places=2)
+        self.assertAlmostEqual(ligne.moyenne_prevue, facteur, places=2)
+        self.assertEqual(ligne.stock_vendable, 98, "130 vendables, 30 vendus, 2 ventes modèles de l'historique")
+        self.assertAlmostEqual(ligne.couverture_jours, 98 / facteur, places=1)
+        self.assertEqual(ligne.vendu_90, 30, "les ventes de l'an dernier ne comptent pas dans les 90 jours")
+        self.pp.company_id.root_id.write({"chantrea_reappro_delai": 7, "chantrea_reappro_couverture": 30})
+        self.pp._chantrea_calculer_regles_reappro()
+        regle = self.env["stock.warehouse.orderpoint"].search([("product_id", "=", self.paracetamol.id)])
+        self.assertEqual((regle.product_min_qty, regle.product_max_qty),
+                         (math.ceil(facteur * 7), math.ceil(facteur * 37)))
+
+    def test_saison_apprise_dans_les_autres_pharmacies(self):
+        """Phnom Penh n'a pas d'historique : la saison du paracétamol vient de Siem Reap, où il a doublé
+        quand le reste des ventes ne bougeait pas (l'ensemble a fait × 1,5)."""
+        self.historique(self.paracetamol, 380, [1] * 40, self.sr)
+        self.historique(self.paracetamol, 350, [1] * 80, self.sr)
+        self.historique(self.amoxicilline, 380, [1] * 40, self.sr)
+        self.historique(self.amoxicilline, 350, [1] * 40, self.sr)
+        self.vendre(self.paracetamol, "LOIN", 30)
+        self.assertAlmostEqual(self.couverture(self.paracetamol).facteur_saison,
+                               self.facteur_attendu(2 / 1.5, 40, 80), places=2)
+
+    def test_saison_peu_d_historique(self):
+        self.vendre(self.paracetamol, "LOIN", 30)
+        self.assertEqual(self.couverture(self.paracetamol).facteur_saison, 1, "pas d'historique : pas de saison")
+        # Une seule vente de chaque côté, une boîte de 50 contre un comprimé : presque rien.
+        self.historique(self.paracetamol, 380, [1])
+        self.historique(self.paracetamol, 350, [50])
+        facteur = self.couverture(self.paracetamol).facteur_saison
+        self.assertAlmostEqual(facteur, self.facteur_attendu(50, 1, 1), places=2)
+        self.assertLess(facteur, 1.15)
 
     def test_couverture_cloisonnee(self):
         self.vendre(self.paracetamol, "LOIN", 10)

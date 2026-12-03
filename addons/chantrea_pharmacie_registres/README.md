@@ -34,11 +34,14 @@ pharmaciens et aux managers ; chacun ne voit que ses pharmacies.
 ## Réapprovisionnement et pertes (menu *Stock and registers*, lot 7)
 
 - **Stock cover** : par pharmacie et produit, stock vendable (non périmé, hors quarantaine), périmé encore
-  en stock, en commande, ventes nettes des retours sur 30 et 90 jours, moyenne par jour, jours de
-  couverture. Filtres **To order** (vendu, et le stock avec ce qui arrive dure moins que le délai
+  en stock, en commande, ventes nettes des retours sur 30 et 90 jours, moyenne par jour, **saison** (l'an
+  dernier, les 30 jours qui viennent comparés aux 30 derniers : évolution de toute la pharmacie × celle du
+  produit dans toutes les pharmacies, comptée d'autant moins que les ventes étaient rares ou irrégulières,
+  entre 0,5 et 3 ; D45), moyenne prévue et
+  jours de couverture. Filtres **To order** (vendu, et le stock avec ce qui arrive dure moins que le délai
   fournisseur, en rouge), **Dormant stock** (aucune vente en 90 jours, en gris), **Expired in stock**.
 - **Reorder from sales** (fiche pharmacie, managers ; et chaque semaine) : règles de réapprovisionnement
-  min/max natives d'après les ventes — minimum = ventes pendant le délai fournisseur, maximum = minimum +
+  min/max natives d'après les ventes prévues (saison comprise) — minimum = ventes pendant le délai fournisseur, maximum = minimum +
   stock à garder (réglages, 7 et 30 jours par défaut) — puis l'écran natif *Replenishment* : « Order » crée
   la demande de prix au fournisseur du produit, ou le transfert depuis une pharmacie qui la réapprovisionne.
   Une règle faite à la main n'est jamais modifiée.
