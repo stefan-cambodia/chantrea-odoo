@@ -156,3 +156,42 @@ class TestReceptionScan(ReceptionCase):
         self.assertEqual(fin_mois.expiration_date.date(), date(annee, 2, calendar.monthrange(annee, 2)[1]))
         self.assertEqual(nouveau.move_line_ids.filtered(lambda ml: ml.lot_id == connu).quantity, 1,
                          "lot déjà connu : rattaché, sa date fait foi")
+
+
+@tagged("post_install", "-at_install", "chantrea")
+class TestRetourFournisseur(ReceptionCase):
+
+    def test_retour_d_un_lot_perime_en_quarantaine(self):
+        self.reception([(self.medicament, "CET-RET", 100, 400)]).button_validate()
+        lot = self.env["stock.lot"].search([("name", "=", "CET-RET")])
+        lot.expiration_date = fields.Datetime.now() - timedelta(days=2)
+        quant = self.env["stock.quant"].search([("lot_id", "=", lot.id), ("quantity", ">", 0)])
+        env_pharmacien = self.en_tant_que(self.pharmacien_pp)
+        quant.with_env(env_pharmacien).action_chantrea_quarantaine()
+        quant = self.env["stock.quant"].search([("lot_id", "=", lot.id), ("quantity", ">", 0)])
+        self.assertEqual(quant.location_id, self.pp.quarantaine_location_id)
+        with self.assertRaises(AccessError):
+            quant.with_user(self.caissier_pp).action_chantrea_retour_fournisseur()
+        action = quant.with_env(env_pharmacien).action_chantrea_retour_fournisseur()
+        retour = env_pharmacien["chantrea.retour.fournisseur"].browse(action["res_id"])
+        self.assertEqual((retour.partner_id, retour.motif), (self.fournisseur, "expired"),
+                         "fournisseur de la réception d'origine, lot périmé")
+        retour.ligne_ids.quantite = 60
+        transfert = env_pharmacien["stock.picking"].browse(retour.action_preparer()["res_id"])
+        self.assertEqual(transfert.state, "assigned")
+        self.assertEqual((transfert.move_line_ids.lot_id, transfert.move_line_ids.quantity), (lot, 60))
+        self.assertEqual(transfert.move_line_ids.location_id, self.pp.quarantaine_location_id)
+        # Lot périmé : validé sans l'écran de confirmation des péremptions.
+        self.assertIs(transfert.button_validate(), True)
+        self.assertEqual(transfert.state, "done")
+        self.assertEqual(quant.quantity, 40)
+
+    def test_trop_rendre_refuse(self):
+        self.reception([(self.medicament, "CET-RET2", 10, 400)]).button_validate()
+        quant = self.env["stock.quant"].search([("lot_id.name", "=", "CET-RET2"), ("quantity", ">", 0)])
+        env_pharmacien = self.en_tant_que(self.pharmacien_pp)
+        retour = env_pharmacien["chantrea.retour.fournisseur"].browse(
+            quant.with_env(env_pharmacien).action_chantrea_retour_fournisseur()["res_id"])
+        retour.ligne_ids.quantite = 11
+        with self.assertRaisesRegex(UserError, "only 10"):
+            retour.action_preparer()

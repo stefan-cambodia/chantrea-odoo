@@ -17,6 +17,8 @@
                 <header>
                     <button name="action_chantrea_quarantaine" type="object" string="Move to quarantine"
                             class="btn-secondary" groups="chantrea_pharmacie.groupe_pharmacien"/>
+                    <button name="action_chantrea_retour_fournisseur" type="object" string="Return to supplier"
+                            class="btn-secondary" groups="chantrea_pharmacie.groupe_pharmacien"/>
                 </header>
             </list>
         </field>

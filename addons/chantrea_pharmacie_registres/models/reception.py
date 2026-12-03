@@ -103,6 +103,11 @@ class StockPicking(models.Model):
                     picking=transfert.name, days=transfert.company_id.chantrea_reception_duree_min,
                     lots="; ".join(nom for _l, nom in courtes)))
 
+    def _check_expired_lots(self):
+        # Un retour au fournisseur sort justement des lots périmés : pas d'écran de confirmation
+        # (qui proposerait de les retirer du transfert).
+        return super()._check_expired_lots().filtered(lambda transfert: transfert.location_dest_id.usage != "supplier")
+
     def action_chantrea_scanner(self):
         self.ensure_one()
         return {"type": "ir.actions.act_window", "res_model": "chantrea.reception.scan", "view_mode": "form",

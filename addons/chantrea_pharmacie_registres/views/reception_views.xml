@@ -47,4 +47,43 @@
             </form>
         </field>
     </record>
+
+    <!-- Retour au fournisseur (lot 8, D48). -->
+    <record id="retour_fournisseur_view_form" model="ir.ui.view">
+        <field name="name">chantrea.retour.fournisseur.form</field>
+        <field name="model">chantrea.retour.fournisseur</field>
+        <field name="arch" type="xml">
+            <form string="Return to supplier">
+                <group>
+                    <group>
+                        <field name="pharmacie_id"/>
+                        <field name="partner_id"/>
+                    </group>
+                    <group>
+                        <field name="motif"/>
+                        <field name="note"/>
+                    </group>
+                </group>
+                <field name="ligne_ids">
+                    <list editable="bottom" create="0">
+                        <field name="product_id"/>
+                        <field name="lot_id"/>
+                        <field name="expiration_date" widget="date"/>
+                        <field name="location_id"/>
+                        <field name="disponible"/>
+                        <field name="quantite"/>
+                    </list>
+                </field>
+                <p class="text-muted">
+                    The return is prepared with these lots; validate it when the goods leave the pharmacy.
+                    Ask the supplier for a credit note in Purchase.
+                </p>
+                <footer>
+                    <button name="action_preparer" type="object" string="Prepare the return" class="btn-primary"
+                            data-hotkey="q"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
 </odoo>
