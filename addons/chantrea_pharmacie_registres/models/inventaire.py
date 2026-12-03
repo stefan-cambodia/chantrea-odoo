@@ -199,14 +199,15 @@ class ChantreaInventaire(models.Model):
 
     def _produits_a_compter(self):
         """Produits en stock dont le comptage est dû (classe A tous les 30 jours, B 90, C 180 : réglages),
-        les plus en retard d'abord, dans la limite du nombre de produits par feuille."""
+        les plus en retard d'abord, dans la limite du nombre de produits par feuille. Les stupéfiants n'y
+        sont jamais : ils ont leur comptage mensuel (D52), qu'une feuille tournante ouverte bloquerait."""
         self.ensure_one()
         societe = self.company_id
         frequences = {"a": societe.chantrea_inventaire_frequence_a, "b": societe.chantrea_inventaire_frequence_b,
                       "c": societe.chantrea_inventaire_frequence_c}
         produits = self.env["stock.quant"].sudo().search([
             ("chantrea_pharmacie_id", "=", self.pharmacie_id.id), ("location_id.usage", "=", "internal"),
-            ("quantity", "!=", 0)]).product_id
+            ("quantity", "!=", 0), ("product_id.product_tmpl_id.chantrea_delivrance", "!=", "stupefiant")]).product_id
         # Un produit déjà sur une feuille ouverte attend qu'elle soit validée.
         produits -= self.env["chantrea.inventaire.ligne"].sudo().search([
             ("pharmacie_id", "=", self.pharmacie_id.id), ("inventaire_id", "!=", self.id),

@@ -464,7 +464,7 @@ class TestComptageTournant(InventaireCase):
 
     def test_classes_abc_et_produits_dus(self):
         lots = {nom: self.entrer(produit, f"{nom.upper()}-1", 1000) for nom, produit in self.produits.items()}
-        self.entrer(self.morphine, "MOR-T", 10)  # jamais vendue : classe C
+        self.entrer(self.morphine, "MOR-T", 10)  # stupéfiant : compté chaque mois, jamais par le tournant
         for nom, quantite in (("Alpha", 800), ("Bravo", 150), ("Charlie", 50)):
             self.vendre(lots[nom], quantite)
         alpha, bravo, charlie = (self.produits[nom] for nom in ("Alpha", "Bravo", "Charlie"))
@@ -476,11 +476,16 @@ class TestComptageTournant(InventaireCase):
         self.assertEqual(premiere.ligne_ids.product_id, alpha | bravo)
         self.assertEqual(premiere.ligne_ids.mapped("classe_abc"), ["a", "b"])
         self.assertFalse(any(premiere.ligne_ids.mapped("dernier_comptage")))
-        # Un produit déjà sur une feuille ouverte n'est pas repris : la suivante prend les deux autres.
+        # Un produit déjà sur une feuille ouverte n'est pas repris : la suivante prend le dernier.
         seconde = self.due()
         seconde.action_demarrer()
-        self.assertEqual(seconde.ligne_ids.product_id, charlie | self.morphine)
-        self.assertEqual(seconde.ligne_ids.mapped("classe_abc"), ["c", "c"])
+        self.assertEqual(seconde.ligne_ids.product_id, charlie)
+        self.assertEqual(seconde.ligne_ids.classe_abc, "c")
+        # Le comptage mensuel des stupéfiants démarre malgré les feuilles tournantes ouvertes.
+        stupefiants = self.Inventaire.create({"pharmacie_id": self.pp.id, "perimetre": "narcotics"})
+        stupefiants.action_demarrer()
+        self.assertEqual(stupefiants.ligne_ids.product_id, self.morphine)
+        stupefiants.action_annuler()
         self.compter_juste(premiere)
         self.compter_juste(seconde)
         with self.assertRaisesRegex(UserError, "No product is due"):
@@ -495,7 +500,7 @@ class TestComptageTournant(InventaireCase):
         # Six mois plus tard : tout est dû, les plus en retard (classe A) d'abord ; sans limite, tout vient.
         self.mere.chantrea_inventaire_produits_par_feuille = 0
         self.assertEqual(self.due(date=aujourd_hui + timedelta(days=200))._produits_a_compter(),
-                         [alpha.id, bravo.id, charlie.id, self.morphine.id])
+                         [alpha.id, bravo.id, charlie.id])
         # Fréquence 0 : la classe n'est plus comptée d'office.
         self.mere.chantrea_inventaire_frequence_a = 0
         self.assertFalse(self.due(date=aujourd_hui + timedelta(days=31))._produits_a_compter())
