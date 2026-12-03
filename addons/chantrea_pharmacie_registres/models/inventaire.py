@@ -470,6 +470,7 @@ class ChantreaInventaireLigne(models.Model):
                          groups="chantrea_pharmacie.groupe_pharmacien",
                          help="Counted minus expected. Negative: stock is missing.")
     cout_unitaire = fields.Float(string="Unit cost", digits="Product Price", compute="_compute_cout", store=True,
+                                 aggregator=None,
                                  help="Cost of the product in the branch, fixed at validation.")
     valeur_ecart = fields.Float(string="Variance value", digits="Product Price", compute="_compute_ecart", store=True,
                                 groups="chantrea_pharmacie.groupe_pharmacien")

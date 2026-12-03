@@ -44,6 +44,8 @@
               sequence="30" action="action_rapport_delivrances"/>
     <menuitem id="menu_pertes" name="Losses" parent="menu_rapports_racine" sequence="42"
               action="action_pertes"/>
+    <menuitem id="menu_ecarts_inventaire" name="Stock variances" parent="menu_rapports_racine" sequence="44"
+              action="action_ecarts_inventaire"/>
     <menuitem id="menu_rapport_perimes" name="Expired" parent="menu_rapports_racine" sequence="40"
               action="action_perimes"/>
 </odoo>
