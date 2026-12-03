@@ -184,6 +184,18 @@
         </field>
     </record>
 
+    <!-- Fiche pharmacie : date du dernier comptage des stupéfiants (D52). -->
+    <record id="pharmacie_view_form_inventaire" model="ir.ui.view">
+        <field name="name">chantrea.pharmacie.form.inventaire</field>
+        <field name="model">chantrea.pharmacie</field>
+        <field name="inherit_id" ref="chantrea_pharmacie.pharmacie_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='pharmacien_responsable_id']" position="after">
+                <field name="dernier_comptage_stupefiants" invisible="not id"/>
+            </xpath>
+        </field>
+    </record>
+
     <!-- Lignes d'une feuille en pleine page : recherche par produit, code-barres ou lot. -->
     <record id="inventaire_ligne_view_list" model="ir.ui.view">
         <field name="name">chantrea.inventaire.ligne.list</field>

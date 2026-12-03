@@ -27,6 +27,7 @@ MOTIFS = [("dispensing", "Dispensing error"), ("reception", "Reception error"), 
           ("theft", "Theft or loss"), ("expired", "Expired, not recorded"), ("count", "Earlier counting error"),
           ("other", "Other")]
 ACTIVITE_APPROBATION = "chantrea_pharmacie_registres.activite_approbation_inventaire"
+ACTIVITE_RAPPEL = "mail.mail_activity_data_todo"  # rappel du comptage mensuel des stupéfiants (D52)
 # Ce qu'un compteur qui n'est pas pharmacien peut écrire sur une ligne, et à la création d'une ligne.
 CHAMPS_COMPTEUR = {"quantite_comptee", "comptee", "lot_nom", "peremption"}
 CHAMPS_COMPTEUR_CREATION = CHAMPS_COMPTEUR | {"inventaire_id", "product_id", "lot_id", "location_id"}
@@ -230,7 +231,7 @@ class ChantreaInventaire(models.Model):
             raise UserError(self.env._("A validated count cannot be cancelled: the stock has been adjusted."))
         self.check_access("write")
         self.sudo().state = "cancel"
-        self.sudo().activity_unlink([ACTIVITE_APPROBATION])
+        self.sudo().activity_unlink([ACTIVITE_APPROBATION, ACTIVITE_RAPPEL])
         return True
 
     # ------------------------------------------------------------------
@@ -335,7 +336,7 @@ class ChantreaInventaire(models.Model):
             # Odoo demande une confirmation (quantité changée entre-temps, produit suivi sans lot).
             raise UserError(self.env._("The stock could not be adjusted: validate the count again."))
         feuille.state = "done"
-        feuille.activity_feedback([ACTIVITE_APPROBATION])
+        feuille.activity_feedback([ACTIVITE_APPROBATION, ACTIVITE_RAPPEL])
         corps = self.env._("Count validated by %(user)s: %(nb)s variance(s) applied to the stock, value %(value).2f.",
                            user=self.env.user.name, nb=feuille.nb_ecarts, value=feuille.valeur_ecarts)
         if limites:
@@ -589,3 +590,45 @@ class ChantreaInventaireLigne(models.Model):
             cle = (ligne.product_id.id, ligne.lot_id.id, ligne.location_id.id)
             ligne.quantite_theorique = actuel[cle] - sum(
                 quantite for date, quantite in depuis[cle] if date > instants[ligne.id])
+
+
+class ChantreaPharmacie(models.Model):
+    _inherit = "chantrea.pharmacie"
+
+    dernier_comptage_stupefiants = fields.Date(
+        string="Last narcotics count", compute="_compute_dernier_comptage_stupefiants",
+        help="Date of the last validated stock count on which narcotics or psychotropics were counted.")
+
+    def _compute_dernier_comptage_stupefiants(self):
+        Ligne = self.env["chantrea.inventaire.ligne"].sudo()
+        for pharmacie in self:
+            pharmacie.dernier_comptage_stupefiants = Ligne.search([
+                ("pharmacie_id", "=", pharmacie.id), ("state", "=", "done"), ("stupefiant", "=", True),
+                ("comptee", "=", True)], order="date desc", limit=1).date
+
+    @api.model
+    def _cron_comptage_stupefiants(self):
+        """Le 1ᵉʳ du mois : une feuille « stupéfiants » en brouillon dans chaque pharmacie qui en détient,
+        avec un rappel pour le pharmacien responsable. Il la démarre le jour où il compte : la liste des
+        lots est alors celle du stock de ce jour (D52)."""
+        aujourd_hui = fields.Date.context_today(self)
+        for pharmacie in self.search([]):
+            Inventaire = self.env["chantrea.inventaire"].sudo().with_company(pharmacie.company_id)
+            if Inventaire.search_count([("pharmacie_id", "=", pharmacie.id), ("perimetre", "=", "narcotics"),
+                                        ("state", "in", ("draft", "counting", "review", "approval"))], limit=1):
+                continue  # le comptage précédent n'est pas terminé : pas de seconde feuille
+            if not self.env["stock.quant"].sudo().search_count([
+                    ("chantrea_pharmacie_id", "=", pharmacie.id), ("location_id.usage", "=", "internal"),
+                    ("quantity", ">", 0),
+                    ("product_id.product_tmpl_id.chantrea_delivrance", "=", "stupefiant")], limit=1):
+                continue
+            responsable = pharmacie._destinataire_des_rappels()
+            feuille = Inventaire.create({"pharmacie_id": pharmacie.id, "perimetre": "narcotics",
+                                         "date": aujourd_hui, "compteur_id": responsable.id})
+            feuille.activity_schedule(
+                ACTIVITE_RAPPEL, user_id=responsable.id, date_deadline=fields.Date.add(aujourd_hui, days=5),
+                summary=self.env._("Monthly count of narcotics (%s)", pharmacie.name),
+                note=self.env._("Start the count, count each lot of narcotics and psychotropics, then validate "
+                                "the count. The register shows the counts of the month."))
+            _logger.info("Pharmacie %s : comptage mensuel des stupéfiants préparé pour %s.", pharmacie.name,
+                         responsable.login)

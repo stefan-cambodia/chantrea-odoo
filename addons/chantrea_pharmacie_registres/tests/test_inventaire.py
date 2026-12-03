@@ -373,3 +373,51 @@ class TestInventaireValidation(InventaireCase):
         self.assertEqual(self.env.ref("chantrea_pharmacie_registres.action_rapport_ecarts").group_ids,
                          self.env.ref("chantrea_pharmacie.groupe_pharmacien"))
         self.assertTrue(lot)
+
+
+@tagged("post_install", "-at_install", "chantrea")
+class TestComptageStupefiants(InventaireCase):
+    """Lot 9, D52 : comptage mensuel des stupéfiants."""
+
+    def test_comptage_mensuel(self):
+        self.entrer(self.medicament, "CET-M", 20)
+        Pharmacie = self.env["chantrea.pharmacie"]
+        ouvertes = [("perimetre", "=", "narcotics"), ("state", "=", "draft"),
+                    ("pharmacie_id", "in", (self.pp | self.sr).ids)]
+        Pharmacie._cron_comptage_stupefiants()
+        self.assertFalse(self.env["chantrea.inventaire"].search(ouvertes), "aucun stupéfiant en stock : rien à compter")
+        lot = self.entrer(self.morphine, "MOR-M", 10)
+        Pharmacie._cron_comptage_stupefiants()
+        feuille = self.env["chantrea.inventaire"].search(ouvertes)
+        self.assertEqual(feuille.pharmacie_id, self.pp, "une feuille, dans la pharmacie qui détient des stupéfiants")
+        responsable = self.pp._destinataire_des_rappels()
+        self.assertEqual((feuille.compteur_id, feuille.activity_ids.user_id), (responsable, responsable))
+        self.assertIn("Monthly count of narcotics", feuille.activity_ids.summary)
+        Pharmacie._cron_comptage_stupefiants()
+        self.assertEqual(self.env["chantrea.inventaire"].search(ouvertes), feuille, "pas de seconde feuille")
+        self.assertFalse(self.pp.dernier_comptage_stupefiants)
+
+        # Le pharmacien démarre le jour où il compte, compte juste et valide : rappel soldé.
+        feuille = feuille.with_env(self.env_pharmacien)
+        feuille.action_demarrer()
+        self.assertEqual(feuille.ligne_ids.lot_id, lot)
+        self.compter(self.ligne(feuille, lot), 10)
+        feuille.action_terminer()
+        feuille.action_valider()
+        self.assertEqual(feuille.state, "done")
+        self.assertFalse(feuille.activity_ids)
+        self.pp.invalidate_recordset(["dernier_comptage_stupefiants"])
+        self.assertEqual(self.pp.dernier_comptage_stupefiants, feuille.date)
+        self.assertFalse(self.sr.dernier_comptage_stupefiants)
+
+        # Le registre de la période liste ce comptage.
+        impression = self.env_pharmacien["chantrea.registre.stupefiant.impression"].create({
+            "pharmacie_id": self.pp.id, "date_debut": feuille.date, "date_fin": feuille.date})
+        self.assertEqual(impression._comptages_de_la_periode(), [{"feuille": feuille, "lots": 1, "ecarts": 0}])
+        html = self.env_pharmacien["ir.actions.report"]._render_qweb_html(
+            "chantrea_pharmacie_registres.registre_stupefiants", impression.ids)[0].decode()
+        self.assertIn(feuille.name, html)
+        self.assertIn("Stock counts in the period", html)
+        # Le mois suivant, une nouvelle feuille.
+        Pharmacie._cron_comptage_stupefiants()
+        self.assertEqual(len(self.env["chantrea.inventaire"].search(ouvertes)), 1)

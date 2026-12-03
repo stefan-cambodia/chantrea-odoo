@@ -69,6 +69,30 @@
                                 </tbody>
                             </table>
                         </t>
+                        <h5 class="mt-4 mb-1">ការរាប់ស្តុកក្នុងរយៈពេលនេះ / Stock counts in the period</h5>
+                        <p t-if="not comptages[o.id]">គ្មានការរាប់ស្តុក / No stock count.</p>
+                        <table t-if="comptages[o.id]" class="table table-sm table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>កាលបរិច្ឆេទ<br/>Date</th>
+                                    <th>លេខ<br/>No.</th>
+                                    <th>អ្នករាប់<br/>Counted by</th>
+                                    <th>ឱសថការី<br/>Validated by</th>
+                                    <th class="text-end">ឡូត៍បានរាប់<br/>Lots counted</th>
+                                    <th class="text-end">គម្លាត<br/>Variances</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="comptages[o.id]" t-as="c">
+                                    <td t-out="c['feuille'].date.strftime('%d/%m/%Y')"/>
+                                    <td t-out="c['feuille'].name"/>
+                                    <td t-out="c['feuille'].compteur_id.name"/>
+                                    <td t-out="c['feuille'].valide_par_id.name"/>
+                                    <td class="text-end" t-out="c['lots']"/>
+                                    <td class="text-end" t-out="c['ecarts']"/>
+                                </tr>
+                            </tbody>
+                        </table>
                         <div class="row mt-5">
                             <div class="col-6">ឱសថការីទទួលខុសត្រូវ / Responsible pharmacist<br/>
                                 <span t-out="o.pharmacie_id.pharmacien_responsable_id.name"/></div>

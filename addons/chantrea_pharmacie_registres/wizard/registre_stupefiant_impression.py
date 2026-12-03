@@ -50,6 +50,17 @@ class ChantreaRegistreStupefiantImpression(models.TransientModel):
             })
         return groupes
 
+    def _comptages_de_la_periode(self):
+        """Comptages validés de la période où des stupéfiants ont été comptés (lot 9, D52)."""
+        self.ensure_one()
+        lignes = self.env["chantrea.inventaire.ligne"].search([
+            ("pharmacie_id", "=", self.pharmacie_id.id), ("state", "=", "done"), ("stupefiant", "=", True),
+            ("comptee", "=", True), ("date", ">=", self.date_debut), ("date", "<=", self.date_fin)])
+        return [{"feuille": feuille,
+                 "lots": len(lignes.filtered(lambda l: l.inventaire_id == feuille)),
+                 "ecarts": len(lignes.filtered(lambda l: l.inventaire_id == feuille and l._a_un_ecart()))}
+                for feuille in lignes.inventaire_id.sorted(lambda f: (f.date, f.id))]
+
 
 class RapportRegistreStupefiants(models.AbstractModel):
     _name = "report.chantrea_pharmacie_registres.registre_stupefiants"
@@ -63,4 +74,5 @@ class RapportRegistreStupefiants(models.AbstractModel):
             "doc_model": "chantrea.registre.stupefiant.impression",
             "docs": impressions,
             "groupes": {impression.id: impression._donnees_registre() for impression in impressions},
+            "comptages": {impression.id: impression._comptages_de_la_periode() for impression in impressions},
         }
