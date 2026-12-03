@@ -12,8 +12,21 @@
                     <button name="action_terminer" type="object" string="Counting finished" class="oe_highlight"
                             invisible="state != 'counting'"
                             confirm="The quantities entered will be compared with the stock. Finish the count?"/>
+                    <button name="action_valider" type="object" string="Validate" class="oe_highlight"
+                            invisible="state != 'review'" groups="chantrea_pharmacie.groupe_pharmacien"
+                            confirm="The variances will be applied to the stock. Validate the count?"/>
+                    <button name="action_approuver" type="object" string="Approve" class="oe_highlight"
+                            invisible="state != 'approval'" groups="chantrea_pharmacie.groupe_manager"
+                            confirm="The variances will be applied to the stock. Approve the count?"/>
+                    <button name="action_renvoyer" type="object" string="Send back"
+                            invisible="state != 'approval'" groups="chantrea_pharmacie.groupe_manager"/>
                     <button name="action_recompter" type="object" string="Recount the variances"
                             invisible="state != 'review'" groups="chantrea_pharmacie.groupe_pharmacien"/>
+                    <button name="%(action_rapport_feuille_comptage)d" type="action" string="Print the count sheet"
+                            invisible="state != 'counting'"/>
+                    <button name="%(action_rapport_ecarts)d" type="action" string="Print the variance report"
+                            invisible="state not in ('review', 'approval', 'done')"
+                            groups="chantrea_pharmacie.groupe_pharmacien"/>
                     <button name="action_annuler" type="object" string="Cancel"
                             invisible="state in ('done', 'cancel')" groups="chantrea_pharmacie.groupe_pharmacien"/>
                     <field name="state" widget="statusbar" statusbar_visible="draft,counting,review,done"/>
@@ -32,6 +45,11 @@
                         Enter the quantity found on the shelf for each lot. Tick « Counted » for a lot that is no
                         longer there. Add a line for a lot that is not in the list.
                     </div>
+                    <div class="alert alert-warning" role="alert" groups="chantrea_pharmacie.groupe_pharmacien"
+                         invisible="not approbation_requise or state not in ('review', 'approval')">
+                        A narcotic has a variance, or the variances are worth more than the threshold: a
+                        pharmacies manager approves this count before the stock is adjusted.
+                    </div>
                     <group>
                         <group>
                             <field name="pharmacie_id" readonly="state != 'draft'" options="{'no_create': True}"/>
@@ -48,9 +66,12 @@
                                    options="{'no_create': True}" groups="chantrea_pharmacie.groupe_pharmacien"/>
                             <field name="compteur_id" readonly="1" options="{'no_open': True}"
                                    groups="!chantrea_pharmacie.groupe_pharmacien"/>
-                            <field name="date_reference" readonly="state in ('done', 'cancel')"/>
-                            <field name="nb_ecarts" invisible="state not in ('review', 'done')"/>
-                            <field name="valeur_ecarts" invisible="state not in ('review', 'done')"/>
+                            <field name="date_reference" readonly="state not in ('draft', 'counting', 'review')"/>
+                            <field name="nb_ecarts" invisible="state not in ('review', 'approval', 'done')"/>
+                            <field name="valeur_ecarts" invisible="state not in ('review', 'approval', 'done')"/>
+                            <field name="approbation_requise" invisible="1"/>
+                            <field name="valide_par_id" invisible="not valide_par_id"/>
+                            <field name="approuve_par_id" invisible="not approuve_par_id"/>
                             <field name="company_id" invisible="1"/>
                             <field name="stock_location_id" invisible="1"/>
                             <field name="a_des_lots_trouves" invisible="1"/>
@@ -76,11 +97,20 @@
                                     <field name="uom_id" optional="hide"/>
                                     <field name="comptee"/>
                                     <field name="quantite_theorique"
-                                           column_invisible="parent.state not in ('review', 'done')"/>
-                                    <field name="ecart" column_invisible="parent.state not in ('review', 'done')"
+                                           column_invisible="parent.state not in ('review', 'approval', 'done')"/>
+                                    <field name="ecart"
+                                           column_invisible="parent.state not in ('review', 'approval', 'done')"
                                            decoration-danger="ecart &lt; 0" decoration-success="ecart &gt; 0"/>
                                     <field name="valeur_ecart" sum="Total"
-                                           column_invisible="parent.state not in ('review', 'done')"/>
+                                           column_invisible="parent.state not in ('review', 'approval', 'done')"/>
+                                    <field name="stupefiant" column_invisible="1"/>
+                                    <field name="motif" readonly="parent.state != 'review'"
+                                           required="stupefiant and ecart != 0 and parent.state == 'review'"
+                                           column_invisible="parent.state not in ('review', 'approval', 'done')"/>
+                                    <field name="commentaire" optional="hide" readonly="parent.state != 'review'"
+                                           column_invisible="parent.state not in ('review', 'approval', 'done')"/>
+                                    <field name="ecart_applique" optional="hide"
+                                           column_invisible="parent.state != 'done'"/>
                                 </list>
                             </field>
                         </page>
@@ -99,7 +129,7 @@
         <field name="model">chantrea.inventaire</field>
         <field name="arch" type="xml">
             <list string="Stock counts" decoration-muted="state == 'cancel'" decoration-info="state == 'counting'"
-                  decoration-warning="state == 'review'">
+                  decoration-warning="state in ('review', 'approval')">
                 <field name="name"/>
                 <field name="date"/>
                 <field name="pharmacie_id"/>
@@ -107,8 +137,10 @@
                 <field name="compteur_id" widget="many2one_avatar_user"/>
                 <field name="nb_lignes" optional="show"/>
                 <field name="nb_a_compter" optional="show"/>
+                <field name="nb_ecarts" optional="show"/>
+                <field name="valeur_ecarts" optional="show" sum="Total"/>
                 <field name="state" widget="badge" decoration-success="state == 'done'"
-                       decoration-info="state == 'counting'" decoration-warning="state == 'review'"/>
+                       decoration-info="state == 'counting'" decoration-warning="state in ('review', 'approval')"/>
             </list>
         </field>
     </record>
@@ -126,6 +158,7 @@
                 <separator/>
                 <filter string="Counting" name="en_cours" domain="[('state', '=', 'counting')]"/>
                 <filter string="To validate" name="a_valider" domain="[('state', '=', 'review')]"/>
+                <filter string="To approve" name="a_approuver" domain="[('state', '=', 'approval')]"/>
                 <filter string="Done" name="fait" domain="[('state', '=', 'done')]"/>
                 <separator/>
                 <filter string="Narcotics" name="stupefiants" domain="[('perimetre', '=', 'narcotics')]"/>
@@ -171,12 +204,18 @@
                 <field name="uom_id" optional="hide"/>
                 <field name="comptee" readonly="state not in ('counting', 'review')"/>
                 <field name="quantite_theorique" column_invisible="context.get('chantrea_a_l_aveugle')"
-                       invisible="state not in ('review', 'done')"/>
+                       invisible="state not in ('review', 'approval', 'done')"/>
                 <field name="ecart" column_invisible="context.get('chantrea_a_l_aveugle')"
-                       invisible="state not in ('review', 'done')"
+                       invisible="state not in ('review', 'approval', 'done')"
                        decoration-danger="ecart &lt; 0" decoration-success="ecart &gt; 0"/>
                 <field name="valeur_ecart" column_invisible="context.get('chantrea_a_l_aveugle')"
-                       invisible="state not in ('review', 'done')" sum="Total"/>
+                       invisible="state not in ('review', 'approval', 'done')" sum="Total"/>
+                <field name="stupefiant" column_invisible="1"/>
+                <field name="motif" column_invisible="context.get('chantrea_a_l_aveugle')"
+                       readonly="state != 'review'" required="stupefiant and ecart != 0 and state == 'review'"
+                       invisible="state not in ('review', 'approval', 'done')"/>
+                <field name="commentaire" optional="hide" column_invisible="context.get('chantrea_a_l_aveugle')"
+                       readonly="state != 'review'"/>
             </list>
         </field>
     </record>

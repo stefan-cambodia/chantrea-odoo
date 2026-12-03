@@ -29,6 +29,13 @@ class ResCompany(models.Model):
         help="A lot received from a supplier that expires within this many days needs a pharmacist's approval. "
              "0: no check.")
 
+    # Comptages du stock (lot 9, D51).
+    chantrea_inventaire_seuil = fields.Float(
+        string="Stock count: variance value to approve", default=20.0, digits="Product Price",
+        help="A stock count whose variances (shortages and surpluses added up, at cost) are worth more than "
+             "this needs the approval of a pharmacies manager. A variance on a narcotic always needs it. "
+             "0: no threshold.")
+
     _check_chantrea_seuils = models.Constraint(
         "CHECK(chantrea_peremption_seuil_1 >= 0 AND chantrea_peremption_seuil_2 >= 0)",
         "Expiry alerts cannot be negative.")
@@ -37,4 +44,5 @@ class ResCompany(models.Model):
         return super()._get_company_root_delegated_field_names() + [
             "chantrea_peremption_seuil_1", "chantrea_peremption_seuil_2", "chantrea_quarantaine_auto",
             "chantrea_reappro_delai", "chantrea_reappro_couverture", "chantrea_reception_duree_min",
+            "chantrea_inventaire_seuil",
         ]

@@ -146,6 +146,7 @@ class TestInventaire(InventaireCase):
         ligne.quantite_comptee = 88
         self.assertEqual((ligne.quantite_theorique, ligne.ecart), (90, -2))
         # Comptage sur papier : l'heure de la feuille vaut pour toutes les lignes.
+        feuille.action_annuler()
         self.dater(vente, 30)
         papier = self.feuille(perimetre="products", product_ids=[(6, 0, self.medicament.ids)])
         self.compter(self.ligne(papier, lot), 100)
@@ -162,8 +163,14 @@ class TestInventaire(InventaireCase):
         lot_q.expiration_date = fields.Datetime.now() - timedelta(days=1)
         self.env["stock.quant"].search([("lot_id", "=", lot_q.id), ("quantity", ">", 0)]).with_env(
             self.env_pharmacien).action_chantrea_quarantaine()
-        self.assertEqual(self.feuille().ligne_ids.lot_id, lot_a | lot_m | lot_q, "tout, quarantaine comprise")
-        self.assertEqual(self.feuille(perimetre="narcotics").ligne_ids.lot_id, lot_m)
+        tout = self.feuille()
+        self.assertEqual(tout.ligne_ids.lot_id, lot_a | lot_m | lot_q, "tout, quarantaine comprise")
+        # Un lot n'est que sur une feuille ouverte à la fois (le même manque serait appliqué deux fois).
+        with self.assertRaisesRegex(UserError, "already on the count"):
+            self.feuille(perimetre="narcotics")
+        tout.action_annuler()
+        stupefiants = self.feuille(perimetre="narcotics")
+        self.assertEqual(stupefiants.ligne_ids.lot_id, lot_m)
         quarantaine = self.feuille(perimetre="location", location_id=self.pp.quarantaine_location_id.id)
         self.assertEqual(quarantaine.ligne_ids.lot_id, lot_q)
         with self.assertRaisesRegex(UserError, "products to count"):
@@ -203,3 +210,166 @@ class TestInventaire(InventaireCase):
         sienne.action_terminer()
         trouvee = trouvee.with_env(self.env_pharmacien)
         self.assertEqual((trouvee.quantite_theorique, trouvee.ecart), (0, 6))
+
+
+@tagged("post_install", "-at_install", "chantrea")
+class TestInventaireValidation(InventaireCase):
+    """Lot 9, D51 : validation des écarts, approbation d'un manager, PDF."""
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.mere.chantrea_inventaire_seuil = 20  # recopié sur les branches
+        cls.env_manager = cls.en_tant_que(cls.manager)
+        cls.stock = cls.pp.warehouse_id.lot_stock_id
+
+    def en_stock(self, lot):
+        return sum(self.env["stock.quant"].search(
+            [("lot_id", "=", lot.id), ("location_id", "=", self.stock.id)]).mapped("quantity"))
+
+    def comptee(self, comptages, minutes=2, **valeurs):
+        """Feuille comptée il y a deux minutes et terminée ; « comptages » : {lot: quantité}."""
+        feuille = self.feuille(**valeurs)
+        for lot, quantite in comptages.items():
+            self.compter(self.ligne(feuille, lot), quantite, minutes=minutes)
+        feuille.action_terminer()
+        return feuille
+
+    def test_ecarts_appliques_au_stock(self):
+        lot_a = self.entrer(self.medicament, "CET-VA", 100)
+        lot_b = self.entrer(self.medicament, "CET-VB", 50)
+        lot_c = self.entrer(self.medicament, "CET-VC", 30)
+        feuille = self.comptee({lot_a: 97, lot_b: 52, lot_c: 30})
+        self.sortir(lot_a, 10)  # vendu après le comptage : l'écart reste de 3
+        self.assertFalse(feuille.approbation_requise, "1,25 $ d'écarts, sous le seuil")
+        with self.assertRaises(AccessError):
+            feuille.with_env(self.env_caissier).action_valider()
+        self.ligne(feuille, lot_a).write({"motif": "breakage", "commentaire": "Blister dropped"})
+        feuille.action_valider()
+        self.assertEqual((feuille.state, feuille.valide_par_id), ("done", self.pharmacien_pp))
+        self.assertFalse(feuille.approuve_par_id)
+        self.assertEqual((self.en_stock(lot_a), self.en_stock(lot_b), self.en_stock(lot_c)), (87, 52, 30))
+        ligne_a, ligne_b = self.ligne(feuille, lot_a), self.ligne(feuille, lot_b)
+        self.assertEqual((ligne_a.ecart, ligne_a.ecart_applique, ligne_b.ecart_applique), (-3, -3, 2))
+        mouvements = self.env["stock.move"].search([("reference", "=", feuille.name)])
+        self.assertEqual(sorted(mouvements.mapped("quantity")), [2, 3], "deux ajustements au numéro de la feuille")
+        self.assertTrue(all(mouvements.mapped("is_inventory")))
+        # Coût figé à la validation ; feuille figée.
+        self.medicament.with_company(self.pp.company_id).standard_price = 9
+        self.assertAlmostEqual(ligne_a.valeur_ecart, -0.75)
+        self.assertAlmostEqual(feuille.valeur_ecarts, -0.25)
+        with self.assertRaises(UserError):
+            ligne_a.quantite_comptee = 100
+        with self.assertRaises(UserError):
+            feuille.compteur_id = self.manager
+        with self.assertRaisesRegex(UserError, "cannot be cancelled"):
+            feuille.action_annuler()
+        with self.assertRaises(UserError):
+            feuille.action_valider()
+        # PDF : écarts pour le pharmacien, jamais pour un assistant.
+        Rapport = self.env_pharmacien["ir.actions.report"]
+        html, _type = Rapport._render_qweb_html("chantrea_pharmacie_registres.action_rapport_ecarts", feuille.ids)
+        self.assertIn(feuille.name.encode(), html)
+        self.assertIn(b"CET-VA", html)
+        self.assertIn(b"Breakage", html)
+        self.assertIn(b"Blister dropped", html)
+        self.assertNotIn(b"CET-VC", html, "sans écart : pas sur le procès-verbal")
+        self.assertNotIn(b"NOT VALIDATED", html)
+
+    def test_stock_jamais_negatif(self):
+        lot = self.entrer(self.medicament, "CET-VN", 100)
+        feuille = self.comptee({lot: 95})
+        self.sortir(lot, 98)  # presque tout vendu depuis : il reste 2, l'écart est de 5
+        feuille.action_valider()
+        ligne = self.ligne(feuille, lot)
+        self.assertEqual((ligne.ecart, ligne.ecart_applique, self.en_stock(lot)), (-5, -2, 0))
+        self.assertIn("applied in part", feuille.message_ids[0].body)
+
+    def test_approbation_d_un_manager(self):
+        lot = self.entrer(self.medicament, "CET-VM", 500)
+        feuille = self.comptee({lot: 400}, compteur_id=self.caissier_pp.id)  # 100 × 0,25 $ = 25 $
+        self.assertTrue(feuille.approbation_requise)
+        feuille.action_valider()
+        self.assertEqual((feuille.state, self.en_stock(lot)), ("approval", 500), "rien n'est ajusté avant l'accord")
+        activites = feuille.activity_ids
+        self.assertIn(self.manager, activites.user_id, "chaque manager des pharmacies de la branche")
+        self.assertNotIn(self.pharmacien_pp, activites.user_id)
+        self.assertEqual(activites.activity_type_id, self.env.ref(
+            "chantrea_pharmacie_registres.activite_approbation_inventaire"))
+        with self.assertRaises(AccessError):
+            feuille.action_approuver()
+        with self.assertRaises(UserError):
+            self.ligne(feuille, lot).quantite_comptee = 500
+        html, _type = self.env_pharmacien["ir.actions.report"]._render_qweb_html(
+            "chantrea_pharmacie_registres.action_rapport_ecarts", feuille.ids)
+        self.assertIn(b"NOT VALIDATED", html)
+        # Le manager renvoie la feuille, le pharmacien explique et valide de nouveau.
+        du_manager = feuille.with_env(self.env_manager)
+        du_manager.action_renvoyer()
+        self.assertEqual(feuille.state, "review")
+        self.assertFalse(feuille.activity_ids or feuille.valide_par_id)
+        self.ligne(feuille, lot).motif = "reception"
+        feuille.action_valider()
+        du_manager.action_approuver()
+        self.assertEqual((feuille.state, feuille.approuve_par_id, self.en_stock(lot)), ("done", self.manager, 400))
+        self.assertFalse(feuille.activity_ids)
+        # Un manager qui valide lui-même approuve du même geste ; sans seuil, la valeur ne compte plus.
+        seconde = self.comptee({lot: 200}, minutes=0).with_env(self.env_manager)
+        seconde.action_valider()
+        self.assertEqual((seconde.state, seconde.approuve_par_id, self.en_stock(lot)), ("done", self.manager, 200))
+        self.mere.chantrea_inventaire_seuil = 0
+        troisieme = self.comptee({lot: 50}, minutes=0)
+        self.assertFalse(troisieme.approbation_requise)
+
+    def test_stupefiant_motif_et_registre(self):
+        lot = self.entrer(self.morphine, "MOR-V", 10)
+        feuille = self.comptee({lot: 9}, perimetre="narcotics")
+        self.assertTrue(feuille.approbation_requise, "un stupéfiant en écart, quelle que soit la valeur")
+        with self.assertRaisesRegex(UserError, "reason for the variance"):
+            feuille.action_valider()
+        self.ligne(feuille, lot).motif = "dispensing"
+        feuille.action_valider()
+        self.assertEqual(feuille.state, "approval")
+        feuille.with_env(self.env_manager).action_approuver()
+        registre = self.env["chantrea.registre.stupefiant"].search([("lot_id", "=", lot.id)], order="date, id")
+        self.assertEqual((registre[-1].sortie, registre[-1].solde, registre[-1].reference), (1, 9, feuille.name))
+        # Un comptage juste d'un stupéfiant se valide sans manager.
+        juste = self.comptee({lot: 9}, minutes=0, perimetre="narcotics")
+        self.assertFalse(juste.approbation_requise)
+        juste.action_valider()
+        self.assertEqual(juste.state, "done")
+        self.assertFalse(self.env["stock.move"].search([("reference", "=", juste.name)]))
+
+    def test_lot_trouve_cree_a_la_validation(self):
+        lot = self.entrer(self.medicament, "CET-VL", 30)
+        feuille = self.feuille()
+        self.compter(self.ligne(feuille, lot), 30)
+        peremption = fields.Date.today() + timedelta(days=300)
+        trouvee = self.env_pharmacien["chantrea.inventaire.ligne"].create({
+            "inventaire_id": feuille.id, "product_id": self.medicament.id, "location_id": self.stock.id,
+            "lot_nom": "CET-FOUND", "peremption": peremption, "quantite_comptee": 6})
+        # Feuille de comptage à l'aveugle : le compteur l'imprime, sans les écarts.
+        html, _type = self.env_pharmacien["ir.actions.report"]._render_qweb_html(
+            "chantrea_pharmacie_registres.action_rapport_feuille_comptage", feuille.ids)
+        self.assertIn(b"CET-VL", html)
+        self.assertIn(b"CET-FOUND", html)
+        feuille.action_terminer()
+        self.assertEqual(trouvee.ecart, 6)
+        feuille.action_valider()
+        nouveau = trouvee.lot_id
+        self.assertEqual((nouveau.name, nouveau.expiration_date.date(), trouvee.lot_nom), ("CET-FOUND", peremption, False))
+        self.assertEqual(self.en_stock(nouveau), 6)
+
+    def test_pdf_reserve_au_pharmacien(self):
+        lot = self.entrer(self.medicament, "CET-VP", 30)
+        feuille = self.feuille(compteur_id=self.caissier_pp.id)
+        Rapport = self.env_caissier["ir.actions.report"]
+        html, _type = Rapport._render_qweb_html(
+            "chantrea_pharmacie_registres.action_rapport_feuille_comptage", feuille.ids)
+        self.assertIn(b"CET-VP", html)
+        self.assertNotIn(b"30.0", html, "pas de quantité sur la feuille à l'aveugle")
+        with self.assertRaises(AccessError):
+            Rapport._render_qweb_html("chantrea_pharmacie_registres.action_rapport_ecarts", feuille.ids)
+        self.assertEqual(self.env.ref("chantrea_pharmacie_registres.action_rapport_ecarts").group_ids,
+                         self.env.ref("chantrea_pharmacie.groupe_pharmacien"))
+        self.assertTrue(lot)

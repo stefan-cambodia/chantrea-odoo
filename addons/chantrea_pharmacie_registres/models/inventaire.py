@@ -1,12 +1,17 @@
-"""Feuille de comptage du stock d'une pharmacie (lot 9, D50).
+"""Feuille de comptage du stock d'une pharmacie (lot 9, D50 et D51).
 
 Un pharmacien ouvre la feuille (périmètre, compteur) ; le compteur, qui peut être un assistant, saisit
 les quantités par lot et par emplacement sans voir le stock théorique. Celui-ci n'est calculé qu'à la
 fin du comptage, à l'instant où chaque ligne a été comptée (quantité actuelle moins les mouvements
 faits depuis) : la pharmacie reste ouverte, une vente faite après le comptage ne crée pas d'écart.
+
+Un pharmacien valide ensuite la feuille : chaque écart est appliqué au stock comme une différence, par un
+ajustement d'inventaire natif qui porte le numéro de la feuille. Au-dessus d'un seuil de valeur, ou pour
+un stupéfiant, un manager des pharmacies approuve d'abord.
 """
 import logging
 from collections import defaultdict
+from datetime import datetime, time
 
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError
@@ -15,8 +20,13 @@ _logger = logging.getLogger(__name__)
 
 PERIMETRES = [("all", "All stock"), ("narcotics", "Narcotics and psychotropics"),
               ("location", "One location"), ("products", "Chosen products")]
-ETATS = [("draft", "Draft"), ("counting", "Counting"), ("review", "To validate"),
+ETATS = [("draft", "Draft"), ("counting", "Counting"), ("review", "To validate"), ("approval", "To approve"),
          ("done", "Done"), ("cancel", "Cancelled")]
+ETATS_ECARTS = ("review", "approval", "done")  # le stock théorique est calculé
+MOTIFS = [("dispensing", "Dispensing error"), ("reception", "Reception error"), ("breakage", "Breakage"),
+          ("theft", "Theft or loss"), ("expired", "Expired, not recorded"), ("count", "Earlier counting error"),
+          ("other", "Other")]
+ACTIVITE_APPROBATION = "chantrea_pharmacie_registres.activite_approbation_inventaire"
 # Ce qu'un compteur qui n'est pas pharmacien peut écrire sur une ligne, et à la création d'une ligne.
 CHAMPS_COMPTEUR = {"quantite_comptee", "comptee", "lot_nom", "peremption"}
 CHAMPS_COMPTEUR_CREATION = CHAMPS_COMPTEUR | {"inventaire_id", "product_id", "lot_id", "location_id"}
@@ -25,6 +35,8 @@ CHAMPS_LIGNE_PREVUE = {"product_id", "lot_id", "location_id", "inventaire_id"}
 CHAMPS_FEUILLE_COMPTEUR = {"ligne_ids", "note", "date_reference"}
 CHAMPS_FEUILLE_ACTIONS = {"state", "name"}
 CHAMPS_FEUILLE_BROUILLON = {"pharmacie_id", "perimetre", "location_id", "product_ids", "date"}
+CHAMPS_FEUILLE_COMPTAGE = {"compteur_id", "date_reference"}
+ETATS_OUVERTS = ("draft", "counting", "review")
 
 
 class ChantreaInventaire(models.Model):
@@ -67,19 +79,35 @@ class ChantreaInventaire(models.Model):
     valeur_ecarts = fields.Float(string="Variance value", compute="_compute_totaux", compute_sudo=True,
                                  digits="Product Price", groups="chantrea_pharmacie.groupe_pharmacien",
                                  help="Counted minus expected, at the cost of the branch. Negative: stock is missing.")
+    approbation_requise = fields.Boolean(
+        string="Approval needed", compute="_compute_totaux", compute_sudo=True,
+        groups="chantrea_pharmacie.groupe_pharmacien",
+        help="A narcotic has a variance, or the variances (shortages and surpluses added up) are worth more "
+             "than the threshold of the settings: a pharmacies manager approves the count.")
+    valide_par_id = fields.Many2one("res.users", string="Validated by", readonly=True, copy=False, tracking=True)
+    date_validation = fields.Datetime(string="Validated on", readonly=True, copy=False)
+    approuve_par_id = fields.Many2one("res.users", string="Approved by", readonly=True, copy=False, tracking=True)
 
-    @api.depends("ligne_ids.comptee", "ligne_ids.ecart", "ligne_ids.valeur_ecart", "ligne_ids.lot_nom")
+    @api.depends("ligne_ids.comptee", "ligne_ids.ecart", "ligne_ids.valeur_ecart", "ligne_ids.lot_nom",
+                 "ligne_ids.stupefiant", "company_id")
     def _compute_totaux(self):
         for inventaire in self:
             lignes = inventaire.ligne_ids
             inventaire.nb_lignes = len(lignes)
             inventaire.nb_a_compter = len(lignes.filtered(lambda l: not l.comptee))
             inventaire.a_des_lots_trouves = bool(lignes.filtered("lot_nom"))
-            inventaire.nb_ecarts = len(lignes.filtered(lambda l: l._a_un_ecart()))
-            inventaire.valeur_ecarts = sum(lignes.mapped("valeur_ecart"))
+            ecarts = lignes.filtered(lambda l: l._a_un_ecart())
+            inventaire.nb_ecarts = len(ecarts)
+            inventaire.valeur_ecarts = sum(ecarts.mapped("valeur_ecart"))
+            seuil = inventaire.company_id.chantrea_inventaire_seuil
+            inventaire.approbation_requise = bool(ecarts.filtered("stupefiant")) or bool(
+                seuil and sum(abs(ligne.valeur_ecart) for ligne in ecarts) > seuil)
 
     def _est_pharmacien(self):
         return self.env.su or self.env.user.has_group("chantrea_pharmacie.groupe_pharmacien")
+
+    def _est_manager(self):
+        return self.env.su or self.env.user.has_group("chantrea_pharmacie.groupe_manager")
 
     def _verifier_pharmacien(self):
         if not self._est_pharmacien():
@@ -102,13 +130,19 @@ class ChantreaInventaire(models.Model):
                 raise AccessError(self.env._("The status of a stock count is changed with its buttons."))
             if champs & CHAMPS_FEUILLE_BROUILLON and self.filtered(lambda i: i.state != "draft"):
                 raise UserError(self.env._("The scope of a count that has been started cannot be changed."))
+            if champs & CHAMPS_FEUILLE_COMPTAGE and self.filtered(lambda i: i.state not in ETATS_OUVERTS):
+                raise UserError(self.env._("This count can no longer be changed."))
             if not self._est_pharmacien():
                 if champs - CHAMPS_FEUILLE_COMPTEUR:
                     raise AccessError(self.env._("Only a pharmacist can change a stock count."))
                 if self.filtered(lambda i: i.state != "counting" or i.compteur_id != self.env.user):
                     raise AccessError(self.env._(
                         "You can only enter quantities on a count in progress that is assigned to you."))
-        return super().write(vals)
+        resultat = super().write(vals)
+        if "date_reference" in vals:
+            # Heure d'un comptage sur papier saisie pendant la revue : écarts recalculés à cette heure.
+            self.filtered(lambda i: i.state == "review").ligne_ids._calculer_theorique()
+        return resultat
 
     def _domaine_quants(self):
         """Stock à compter : tout ce que détient la pharmacie, quarantaine comprise, selon le périmètre."""
@@ -139,6 +173,7 @@ class ChantreaInventaire(models.Model):
             if not quants:
                 raise UserError(self.env._("Nothing in stock in this scope."))
             cles = dict.fromkeys((q.product_id.id, q.lot_id.id, q.location_id.id) for q in quants)
+            self.env["chantrea.inventaire.ligne"]._verifier_cles_libres(cles, inventaire)
             numero = self.env["ir.sequence"].sudo().next_by_code("chantrea.inventaire") or "0"
             inventaire.sudo().write({
                 "name": f"INV/{pharmacie.code}/{inventaire.date.year}/{numero}", "state": "counting",
@@ -184,7 +219,8 @@ class ChantreaInventaire(models.Model):
             if not ecarts:
                 raise UserError(self.env._("No variance to recount."))
             ecarts.sudo().write({"comptee": False, "quantite_comptee": 0, "quantite_theorique": 0,
-                                 "date_comptage": False, "compte_par_id": False})
+                                 "date_comptage": False, "compte_par_id": False, "motif": False,
+                                 "commentaire": False})
             inventaire.sudo().state = "counting"
         return True
 
@@ -194,7 +230,119 @@ class ChantreaInventaire(models.Model):
             raise UserError(self.env._("A validated count cannot be cancelled: the stock has been adjusted."))
         self.check_access("write")
         self.sudo().state = "cancel"
+        self.sudo().activity_unlink([ACTIVITE_APPROBATION])
         return True
+
+    # ------------------------------------------------------------------
+    # Validation des écarts (D51)
+    # ------------------------------------------------------------------
+    def action_valider(self):
+        """Validation par un pharmacien : les écarts sont appliqués au stock, ou la feuille attend
+        l'approbation d'un manager (stupéfiant en écart, valeur au-dessus du seuil)."""
+        self._verifier_pharmacien()
+        manager = self._est_manager()
+        for inventaire in self:
+            if inventaire.state != "review":
+                raise UserError(self.env._("Only a count waiting for validation can be validated."))
+            inventaire.check_access("write")
+            feuille = inventaire.sudo()
+            sans_motif = feuille.ligne_ids.filtered(lambda l: l._a_un_ecart() and l.stupefiant and not l.motif)
+            if sans_motif:
+                raise UserError(self.env._("Give the reason for the variance of each narcotic: %s.",
+                                           ", ".join(ligne._nom() for ligne in sans_motif)))
+            feuille.write({"valide_par_id": self.env.uid, "date_validation": fields.Datetime.now()})
+            if feuille.approbation_requise and not manager:
+                feuille.state = "approval"
+                feuille._demander_approbation()
+            else:
+                if feuille.approbation_requise:
+                    feuille.approuve_par_id = self.env.uid
+                feuille._appliquer_ecarts()
+        return True
+
+    def action_approuver(self):
+        if not self._est_manager():
+            raise AccessError(self.env._("Only a pharmacies manager can approve a stock count."))
+        for inventaire in self:
+            if inventaire.state != "approval":
+                raise UserError(self.env._("This count is not waiting for approval."))
+            inventaire.check_access("write")
+            feuille = inventaire.sudo()
+            feuille.approuve_par_id = self.env.uid
+            feuille._appliquer_ecarts()
+        return True
+
+    def action_renvoyer(self):
+        """Le manager n'approuve pas : la feuille revient au pharmacien (second comptage, motifs)."""
+        if not self._est_manager():
+            raise AccessError(self.env._("Only a pharmacies manager can send a stock count back."))
+        for inventaire in self:
+            if inventaire.state != "approval":
+                raise UserError(self.env._("This count is not waiting for approval."))
+            inventaire.check_access("write")
+            feuille = inventaire.sudo()
+            feuille.write({"state": "review", "valide_par_id": False, "date_validation": False})
+            feuille.activity_unlink([ACTIVITE_APPROBATION])
+            feuille.message_post(body=self.env._("Sent back by %s: to recount or explain before validating again.",
+                                                 self.env.user.name))
+        return True
+
+    def _demander_approbation(self):
+        """Activité pour chaque manager des pharmacies qui a accès à la branche."""
+        self.ensure_one()
+        managers = self.env.ref("chantrea_pharmacie.groupe_manager").sudo().all_user_ids.filtered(
+            lambda u: u.active and not u.share and self.company_id in u.company_ids)
+        for manager in managers:
+            langue = self.with_context(lang=manager.lang or self.env.lang)
+            langue.activity_schedule(
+                ACTIVITE_APPROBATION, user_id=manager.id, summary=langue.env._("Stock count to approve"),
+                note=langue.env._(
+                    "%(count)s of %(pharmacy)s: %(nb)s variance(s), value %(value).2f. Validated by %(user)s.",
+                    count=self.name, pharmacy=self.pharmacie_id.name, nb=self.nb_ecarts,
+                    value=self.valeur_ecarts, user=self.env.user.name))
+        if not managers:
+            _logger.warning("Comptage %s : aucun manager des pharmacies à prévenir pour l'approbation.", self.name)
+
+    def _appliquer_ecarts(self):
+        """Chaque écart devient un ajustement d'inventaire natif au numéro de la feuille. L'écart est
+        ajouté au stock de maintenant (les ventes faites depuis le comptage restent), sans le faire passer
+        sous zéro ; le coût des lignes est figé ; le lot trouvé sur l'étagère est créé."""
+        self.ensure_one()
+        feuille = self.sudo()
+        societe = feuille.company_id
+        Quant = self.env["stock.quant"].sudo().with_company(societe).with_context(inventory_mode=True)
+        for ligne in feuille.ligne_ids:
+            ligne.cout_unitaire = ligne.product_id.with_company(societe).standard_price
+        quants = Quant.browse()
+        limites = []
+        for ligne in feuille.ligne_ids.filtered(lambda l: l._a_un_ecart()):
+            lot = ligne.lot_id or ligne._creer_lot_trouve()
+            quant = Quant._gather(ligne.product_id, ligne.location_id, lot_id=lot, strict=True)[:1]
+            actuel = quant.quantity if quant else 0.0
+            cible = max(actuel + ligne.ecart, 0.0)
+            ligne.ecart_applique = cible - actuel
+            if ligne.uom_id.compare(ligne.ecart_applique, ligne.ecart):
+                limites.append(ligne._nom())
+            if not ligne.uom_id.compare(cible, actuel):
+                continue
+            if quant:
+                quant.inventory_quantity = cible
+            else:
+                quant = Quant.create({"product_id": ligne.product_id.id, "location_id": ligne.location_id.id,
+                                      "lot_id": lot.id or False, "inventory_quantity": cible})
+            quants |= quant
+        if quants and isinstance(quants.with_context(inventory_name=feuille.name).action_apply_inventory(), dict):
+            # Odoo demande une confirmation (quantité changée entre-temps, produit suivi sans lot).
+            raise UserError(self.env._("The stock could not be adjusted: validate the count again."))
+        feuille.state = "done"
+        feuille.activity_feedback([ACTIVITE_APPROBATION])
+        corps = self.env._("Count validated by %(user)s: %(nb)s variance(s) applied to the stock, value %(value).2f.",
+                           user=self.env.user.name, nb=feuille.nb_ecarts, value=feuille.valeur_ecarts)
+        if limites:
+            corps += " " + self.env._("Stock sold since the count, shortage applied in part: %s.", ", ".join(limites))
+        feuille.message_post(body=corps)
+        _logger.info("Pharmacie %s : comptage %s validé par %s (%d écarts, valeur %.2f).", feuille.pharmacie_id.name,
+                     feuille.name, self.env.user.login, feuille.nb_ecarts, feuille.valeur_ecarts)
 
     def action_voir_lignes(self):
         """Lignes de la feuille en pleine page, avec recherche (produit, code-barres, lot)."""
@@ -252,6 +400,14 @@ class ChantreaInventaireLigne(models.Model):
                                  help="Cost of the product in the branch, fixed at validation.")
     valeur_ecart = fields.Float(string="Variance value", digits="Product Price", compute="_compute_ecart", store=True,
                                 groups="chantrea_pharmacie.groupe_pharmacien")
+    motif = fields.Selection(MOTIFS, string="Reason", groups="chantrea_pharmacie.groupe_pharmacien",
+                             help="Why the stock differs from the count. Empty: unexplained.")
+    commentaire = fields.Char(string="Comment", groups="chantrea_pharmacie.groupe_pharmacien")
+    ecart_applique = fields.Float(
+        string="Applied to stock", digits="Product Unit", readonly=True, copy=False,
+        groups="chantrea_pharmacie.groupe_pharmacien",
+        help="Quantity added to or removed from the stock at validation. A shortage is applied in part when "
+             "the stock was sold in the meantime: the stock never goes below zero.")
 
     @api.depends("product_id.product_tmpl_id.chantrea_delivrance")
     def _compute_stupefiant(self):
@@ -268,7 +424,7 @@ class ChantreaInventaireLigne(models.Model):
     def _compute_ecart(self):
         """Pas d'écart tant que le comptage est en cours : le stock théorique n'est pas encore calculé."""
         for ligne in self:
-            connu = ligne.comptee and ligne.inventaire_id.state in ("review", "done")
+            connu = ligne.comptee and ligne.inventaire_id.state in ETATS_ECARTS
             ligne.ecart = ligne.quantite_comptee - ligne.quantite_theorique if connu else 0.0
             ligne.valeur_ecart = ligne.ecart * ligne.cout_unitaire
 
@@ -280,6 +436,17 @@ class ChantreaInventaireLigne(models.Model):
         self.ensure_one()
         lot = self.lot_id.name or self.lot_nom
         return f"{self.product_id.display_name}, lot {lot}" if lot else self.product_id.display_name
+
+    def _creer_lot_trouve(self):
+        """Lot trouvé sur l'étagère et inconnu d'Odoo : créé à la validation, avec la date de la boîte."""
+        self.ensure_one()
+        if not self.lot_nom:
+            return self.env["stock.lot"]
+        lot = self.env["stock.lot"].sudo().with_company(self.company_id).create({
+            "name": self.lot_nom.strip(), "product_id": self.product_id.id,
+            "expiration_date": self.peremption and datetime.combine(self.peremption, time.min)})
+        self.sudo().write({"lot_id": lot.id, "lot_nom": False, "peremption": False})
+        return lot
 
     # ------------------------------------------------------------------
     # Saisie
@@ -348,6 +515,25 @@ class ChantreaInventaireLigne(models.Model):
     # ------------------------------------------------------------------
     # Fin du comptage
     # ------------------------------------------------------------------
+    @api.model
+    def _verifier_cles_libres(self, cles, feuilles):
+        """Un lot n'est que sur une feuille ouverte à la fois : deux feuilles qui trouvent le même manque
+        l'appliqueraient deux fois au stock. « cles » : (produit, lot, emplacement) ; « feuilles » : ignorées."""
+        cles = set(cles)
+        for autre in self.sudo().search([
+                ("inventaire_id", "not in", feuilles.ids), ("state", "in", ("counting", "review", "approval")),
+                ("product_id", "in", list({cle[0] for cle in cles})),
+                ("location_id", "in", list({cle[2] for cle in cles}))]):
+            if (autre.product_id.id, autre.lot_id.id, autre.location_id.id) in cles:
+                raise UserError(self.env._(
+                    "%(lot)s is already on the count %(count)s: validate or cancel that count first.",
+                    lot=autre._nom(), count=autre.inventaire_id.name))
+
+    def _verifier_autres_feuilles(self):
+        lignes = self.sudo()
+        self._verifier_cles_libres({(l.product_id.id, l.lot_id.id, l.location_id.id) for l in lignes},
+                                   lignes.inventaire_id)
+
     def _verifier_lots(self):
         """Lots trouvés rattachés à un lot connu ; pas deux lignes pour le même lot au même endroit ;
         lot (et péremption d'un nouveau lot de médicament) obligatoires sur une ligne comptée."""
@@ -371,6 +557,7 @@ class ChantreaInventaireLigne(models.Model):
             if ligne.lot_nom and ligne.quantite_comptee > 0 and not ligne.peremption \
                     and ligne.product_id.product_tmpl_id.chantrea_medicament:
                 raise UserError(self.env._("%s: enter the expiry date printed on the box.", ligne._nom()))
+        lignes.filtered("ajoutee")._verifier_autres_feuilles()
 
     def _calculer_theorique(self):
         """Stock de chaque ligne comptée à l'instant de son comptage (à l'heure de la feuille pour un

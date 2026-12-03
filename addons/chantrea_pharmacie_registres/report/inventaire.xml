@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Feuille de comptage à l'aveugle : pour compter sur papier, sans le stock théorique (lot 9, D50). -->
+    <record id="action_rapport_feuille_comptage" model="ir.actions.report">
+        <field name="name">Count sheet</field>
+        <field name="model">chantrea.inventaire</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">chantrea_pharmacie_registres.feuille_comptage</field>
+        <field name="report_file">chantrea_pharmacie_registres.feuille_comptage</field>
+        <field name="print_report_name">'Count sheet - %s' % object.name.replace('/', '-')</field>
+        <field name="binding_model_id" ref="model_chantrea_inventaire"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- Procès-verbal des écarts : réservé aux pharmaciens (D51). -->
+    <record id="action_rapport_ecarts" model="ir.actions.report">
+        <field name="name">Stock variance report</field>
+        <field name="model">chantrea.inventaire</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">chantrea_pharmacie_registres.ecarts_inventaire</field>
+        <field name="report_file">chantrea_pharmacie_registres.ecarts_inventaire</field>
+        <field name="print_report_name">'Stock variances - %s' % object.name.replace('/', '-')</field>
+        <field name="binding_model_id" ref="model_chantrea_inventaire"/>
+        <field name="binding_type">report</field>
+        <field name="group_ids" eval="[(4, ref('chantrea_pharmacie.groupe_pharmacien'))]"/>
+    </record>
+
+    <!-- En-tête commun aux deux documents, bilingue khmer / anglais (titres fixes). -->
+    <template id="inventaire_entete">
+        <t t-set="perimetres" t-value="{'all': 'ស្តុកទាំងអស់', 'narcotics': 'សារធាតុញៀន និងចិត្តសាស្ត្រ', 'location': 'ទីតាំងមួយ', 'products': 'ផលិតផលដែលបានជ្រើស'}"/>
+        <p class="text-center">
+            លេខ / No. <strong t-out="o.name"/><br/>
+            <span t-out="o.pharmacie_id.nom_km"/> — <strong t-out="o.pharmacie_id.name"/>
+        </p>
+        <table class="table table-sm table-borderless w-auto">
+            <tr><td>កាលបរិច្ឆេទ / Date</td><td t-out="o.date.strftime('%d/%m/%Y')"/></tr>
+            <tr><td>វិសាលភាព / Scope</td>
+                <td><span t-out="perimetres.get(o.perimetre)"/> / <span t-out="dict(o._fields['perimetre'].selection).get(o.perimetre)"/>
+                    <t t-if="o.perimetre == 'location'"> — <span t-out="o.location_id.display_name"/></t></td></tr>
+            <tr><td>អ្នករាប់ / Counted by</td><td t-out="o.compteur_id.name"/></tr>
+        </table>
+    </template>
+
+    <template id="feuille_comptage">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-set="company" t-value="o.pharmacie_id.company_id"/>
+                <t t-call="web.external_layout">
+                    <div class="page" t-translation="off" style="font-size: 10pt;">
+                        <h3 class="text-center">
+                            <div>សន្លឹករាប់ស្តុក</div>
+                            <div>Stock count sheet</div>
+                        </h3>
+                        <t t-call="chantrea_pharmacie_registres.inventaire_entete"/>
+                        <p>
+                            សូមសរសេរបរិមាណដែលរាប់បានលើធ្នើសម្រាប់ឡូត៍នីមួយៗ។ ឡូត៍ដែលលែងមាន៖ សរសេរ 0។<br/>
+                            Write the quantity found on the shelf for each lot. A lot that is no longer there: write 0.
+                        </p>
+                        <table class="table table-sm table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>ទីតាំង<br/>Location</th>
+                                    <th>ផលិតផល<br/>Product</th>
+                                    <th>ឡូត៍<br/>Lot</th>
+                                    <th>ផុតកំណត់<br/>Expiry</th>
+                                    <th>ឯកតា<br/>Unit</th>
+                                    <th style="width: 18%;">បរិមាណរាប់បាន<br/>Quantity counted</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="o.ligne_ids" t-as="l">
+                                    <td t-out="l.location_id.display_name"/>
+                                    <td><span t-out="l.product_id.display_name"/><t t-if="l.stupefiant"> ★</t></td>
+                                    <td t-out="l.lot_id.name or l.lot_nom"/>
+                                    <td><t t-if="l.expiration_date" t-out="l.expiration_date.strftime('%d/%m/%Y')"/></td>
+                                    <td t-out="l.uom_id.name"/>
+                                    <td/>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p class="fw-bold mt-4">ឡូត៍ផ្សេងទៀតដែលរកឃើញលើធ្នើ / Other lots found on the shelf</p>
+                        <table class="table table-sm table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>ទីតាំង<br/>Location</th>
+                                    <th>ផលិតផល<br/>Product</th>
+                                    <th>ឡូត៍<br/>Lot</th>
+                                    <th>ផុតកំណត់<br/>Expiry</th>
+                                    <th style="width: 18%;">បរិមាណរាប់បាន<br/>Quantity counted</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="range(4)" t-as="vide"><td style="height: 2em;"/><td/><td/><td/><td/></tr>
+                            </tbody>
+                        </table>
+                        <p class="small">★ សារធាតុញៀន ឬចិត្តសាស្ត្រ / Narcotic or psychotropic</p>
+                        <div class="row mt-5">
+                            <div class="col-6">ម៉ោងរាប់ / Counted at<br/><br/>______________________</div>
+                            <div class="col-6">អ្នករាប់ / Counted by<br/>
+                                <span t-out="o.compteur_id.name"/><br/><br/>______________________</div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <template id="ecarts_inventaire">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-set="company" t-value="o.pharmacie_id.company_id"/>
+                <t t-set="motifs" t-value="{'dispensing': 'កំហុសពេលចេញឱសថ', 'reception': 'កំហុសពេលទទួលទំនិញ', 'breakage': 'បែកបាក់', 'theft': 'លួច ឬបាត់បង់', 'expired': 'ផុតកំណត់ មិនបានកត់ត្រា', 'count': 'កំហុសរាប់លើកមុន', 'other': 'ផ្សេងៗ'}"/>
+                <t t-set="ecarts" t-value="o.ligne_ids.filtered(lambda l: l._a_un_ecart())"/>
+                <t t-set="comptees" t-value="o.ligne_ids.filtered('comptee')"/>
+                <t t-call="web.external_layout">
+                    <div class="page" t-translation="off" style="font-size: 10pt;">
+                        <h3 class="text-center">
+                            <div>របាយការណ៍គម្លាតស្តុក</div>
+                            <div>Stock variance report</div>
+                        </h3>
+                        <p t-if="o.state != 'done'" class="text-center fw-bold text-danger">មិនទាន់បានអនុម័ត / NOT VALIDATED — stock not adjusted</p>
+                        <t t-call="chantrea_pharmacie_registres.inventaire_entete"/>
+                        <p>
+                            ឡូត៍បានរាប់ / Lots counted: <strong t-out="len(comptees)"/> —
+                            មិនទាន់រាប់ / not counted: <strong t-out="len(o.ligne_ids) - len(comptees)"/> —
+                            គម្លាត / variances: <strong t-out="len(ecarts)"/>
+                        </p>
+                        <p t-if="not ecarts">
+                            គ្មានគម្លាត៖ ស្តុកត្រូវនឹងការរាប់។<br/>
+                            No variance: the stock matches the count.
+                        </p>
+                        <table t-if="ecarts" class="table table-sm table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>ផលិតផល<br/>Product</th>
+                                    <th>ឡូត៍<br/>Lot</th>
+                                    <th>ផុតកំណត់<br/>Expiry</th>
+                                    <th class="text-end">ស្តុកតាមប្រព័ន្ធ<br/>Expected</th>
+                                    <th class="text-end">រាប់បាន<br/>Counted</th>
+                                    <th class="text-end">គម្លាត<br/>Variance</th>
+                                    <th class="text-end">តម្លៃ<br/>Value</th>
+                                    <th>មូលហេតុ<br/>Reason</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="ecarts" t-as="l">
+                                    <td><span t-out="l.product_id.display_name"/><t t-if="l.stupefiant"> ★</t></td>
+                                    <td t-out="l.lot_id.name or l.lot_nom"/>
+                                    <td><t t-if="l.expiration_date" t-out="l.expiration_date.strftime('%d/%m/%Y')"/></td>
+                                    <td class="text-end" t-out="l.quantite_theorique" t-options="{'widget': 'float', 'decimal_precision': 'Product Unit'}"/>
+                                    <td class="text-end" t-out="l.quantite_comptee" t-options="{'widget': 'float', 'decimal_precision': 'Product Unit'}"/>
+                                    <td class="text-end fw-bold" t-out="l.ecart" t-options="{'widget': 'float', 'decimal_precision': 'Product Unit'}"/>
+                                    <td class="text-end" t-out="l.valeur_ecart" t-options="{'widget': 'monetary', 'display_currency': company.currency_id}"/>
+                                    <td>
+                                        <t t-if="l.motif"><span t-out="motifs.get(l.motif)"/> / <span t-out="dict(l._fields['motif'].selection).get(l.motif)"/></t>
+                                        <t t-else="">មិនអាចពន្យល់បាន / Unexplained</t>
+                                        <t t-if="l.commentaire"><br/><span t-out="l.commentaire"/></t>
+                                    </td>
+                                </tr>
+                                <tr class="fw-bold">
+                                    <td colspan="6">សរុប / Total</td>
+                                    <td class="text-end" t-out="o.valeur_ecarts" t-options="{'widget': 'monetary', 'display_currency': company.currency_id}"/>
+                                    <td/>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p t-if="ecarts.filtered('stupefiant')" class="small">★ សារធាតុញៀន ឬចិត្តសាស្ត្រ / Narcotic or psychotropic</p>
+                        <p t-if="o.note" t-out="o.note"/>
+                        <div class="row mt-5">
+                            <div class="col-4">អ្នករាប់ / Counted by<br/>
+                                <span t-out="o.compteur_id.name"/><br/><br/>______________________</div>
+                            <div class="col-4">ឱសថការី / Pharmacist<br/>
+                                <span t-out="o.valide_par_id.name or ''"/>
+                                <t t-if="o.date_validation"> — <span t-out="o.date_validation" t-options="{'widget': 'date'}"/></t>
+                                <br/><br/>______________________</div>
+                            <div class="col-4" t-if="o.approbation_requise or o.approuve_par_id">អ្នកគ្រប់គ្រង / Manager<br/>
+                                <span t-out="o.approuve_par_id.name or ''"/><br/><br/>______________________</div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

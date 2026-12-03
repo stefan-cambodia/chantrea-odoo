@@ -33,6 +33,12 @@
                             Minimum shelf life <field name="chantrea_reception_duree_min" class="o_light_label" style="width: 4rem;"/> days
                         </div>
                     </setting>
+                    <setting id="chantrea_inventaire" string="Stock counts"
+                             help="A pharmacist validates the variances of a stock count. Above this value at cost (shortages and surpluses added up), or for a narcotic, a pharmacies manager approves first (0: no threshold).">
+                        <div class="d-flex gap-2 align-items-center">
+                            Approval above <field name="chantrea_inventaire_seuil" class="o_light_label" style="width: 5rem;"/>
+                        </div>
+                    </setting>
                 </block>
             </xpath>
         </field>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Approbation d'un comptage par un manager des pharmacies (lot 9, D51). -->
+    <record id="activite_approbation_inventaire" model="mail.activity.type">
+        <field name="name">Stock count to approve</field>
+        <field name="icon">fa-balance-scale</field>
+        <field name="res_model">chantrea.inventaire</field>
+        <field name="delay_count">0</field>
+    </record>
+</odoo>

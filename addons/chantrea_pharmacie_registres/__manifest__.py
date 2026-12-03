@@ -28,6 +28,8 @@
         "views/reception_views.xml",
         "views/destruction_views.xml",
         "report/destruction.xml",
+        "data/mail_activity_type.xml",
+        "report/inventaire.xml",
         "views/inventaire_views.xml",
         "data/sequences.xml",
         "data/ir_cron.xml",
