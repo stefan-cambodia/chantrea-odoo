@@ -49,6 +49,26 @@ synchronisation. Règles réglementaires : hypothèses réglables (`docs/pharmac
 - **KHQR par pharmacie** : identifiant Bakong sur la fiche pharmacie, bouton « Set up KHQR » (compte de la
   branche, journal, « KHQR en dollars » et « KHQR en riels » sur toutes ses caisses).
 
+## Conseil au comptoir (lot 12)
+
+- **Posologie** (D63) : la posologie habituelle du médicament préremplit la ligne ; bouton **Posology**
+  pour la changer (quantité, unité, moments, repas, durée, note), aperçu en direct. Phrases **fixes** en
+  khmer (chiffres khmers) et en anglais, écrites dans `static/src/js/regles.js` (à faire relire en khmer) ;
+  affichées sous la ligne et sur le ticket, enregistrées sur la ligne de vente.
+- **Étiquettes de délivrance** (D64) : une par médicament, après le ticket — pharmacie, patient,
+  médicament et générique, posologie en khmer et en anglais avec pictogrammes (matin, midi, soir, coucher,
+  repas), lot, péremption, pharmacien. Réglage par caisse (*Point of Sale › Settings › Dispensing labels*) :
+  pas d'étiquettes, imprimante de tickets (une coupe par étiquette, par défaut) ou imprimante d'étiquettes
+  du poste (impression du navigateur au format réglé, 70 × 40 mm par défaut ; Chrome en « kiosk printing »
+  évite la fenêtre d'impression). Bouton **Print labels** sur l'écran du ticket.
+- **Équivalents** (D65) : un médicament sans lot vendable fait proposer ses équivalents en stock (même nom
+  générique, dosage et forme) ; bouton **Equivalents** sur la ligne pour remplacer le médicament (quantité,
+  posologie et ordonnance gardées). Le pharmacien choisit, rien n'est remplacé d'office.
+- **Contre-indications et interactions** (D66) : à l'ajout d'un médicament, la caisse montre ses
+  contre-indications et ses interactions avec la vente en cours et les médicaments du patient des 30
+  derniers jours ; le pharmacien confirme (« Checked, sell ») ou renonce ; les alertes confirmées sont
+  notées sur la ligne de vente.
+
 ## Patients (fiche client, onglet « Health », pharmaciens)
 
 Consentement (obligatoire avant toute donnée de santé), allergies (classes ATC, noms génériques), notes de
@@ -101,3 +121,6 @@ dollars + riels.
 - Une délivrance « même ordonnance » n'est pas revalidée par PIN.
 - Les noms des caisses ne sont pas traduisibles dans Odoo (« PNH – Till 2 » reste dans la langue de la
   personne qui l'a créée) ; ceux des moyens de paiement créés par la pharmacie le sont (espèces, KHQR).
+- Conseil au comptoir : les interactions ne sont vérifiées qu'à l'ajout d'un médicament (pas si le patient
+  est choisi après) ; l'âge, la grossesse et l'allaitement du patient ne sont pas saisis, la caisse les
+  rappelle seulement.

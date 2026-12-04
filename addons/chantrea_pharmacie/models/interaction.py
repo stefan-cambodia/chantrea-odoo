@@ -13,7 +13,7 @@ class ChantreaInteraction(models.Model):
     _name = "chantrea.interaction"
     _description = "Drug interaction"
     _inherit = ["pos.load.mixin"]
-    _order = "gravite desc, name"
+    _order = "rang desc, name"
 
     name = fields.Char(string="Interaction", compute="_compute_name", store=True)
     a_dci = fields.Char(string="Generic name A", help="e.g. Warfarin. Empty: use the class.")
@@ -21,9 +21,17 @@ class ChantreaInteraction(models.Model):
     b_dci = fields.Char(string="Generic name B")
     b_classe_id = fields.Many2one("chantrea.pharmacie.classe", string="Class B", ondelete="restrict")
     gravite = fields.Selection(GRAVITES, string="Seriousness", required=True, default="eviter")
+    rang = fields.Integer(string="Rank", compute="_compute_rang", store=True,
+                          help="Order of the list: contraindicated first, then avoid, then precaution.")
     conseil_en = fields.Char(string="Advice (English)", required=True)
     conseil_km = fields.Char(string="Advice (Khmer)")
     active = fields.Boolean(default=True)
+
+    @api.depends("gravite")
+    def _compute_rang(self):
+        rangs = {"contre_indique": 3, "eviter": 2, "precaution": 1}
+        for interaction in self:
+            interaction.rang = rangs.get(interaction.gravite, 0)
 
     @api.depends("a_dci", "a_classe_id", "b_dci", "b_classe_id")
     def _compute_name(self):

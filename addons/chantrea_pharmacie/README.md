@@ -34,6 +34,13 @@ avant l'expiration, une seule fois par date.
   et ajoutées aux *Packagings* du produit, avec leur code-barres. Scanner une boîte à la caisse ajoute
   30 comprimés ; prix de la boîte par une règle de liste de prix à quantité minimale.
 
+- **Conseil au comptoir** (lot 12) : sur l'onglet *Medicine*, la **posologie habituelle** (quantité par prise
+  et unité, matin, midi, soir, coucher, repas, durée, note) qui préremplit la ligne de caisse (D63) ; les
+  **contre-indications** (âge minimum, grossesse, allaitement) rappelées avant la vente ; une **clé
+  générique** (nom générique, dosage, forme) qui désigne les équivalents (D65). *Pharmacies › Drug
+  interactions* : liste tenue par les pharmaciens (nom générique ou classe de chaque côté, gravité, conseil
+  en anglais et en khmer) ; **aucune donnée clinique n'est fournie** (D66).
+
 **Caisses** : la pharmacie d'une caisse est celle de sa branche ; une caisse doit vendre depuis
 l'entrepôt de sa pharmacie.
 

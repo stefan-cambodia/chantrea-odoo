@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 23:35+0000\n"
+"POT-Creation-Date: 2026-12-04 08:34+0000\n"
 "PO-Revision-Date: 2026-11-30 06:07+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -33,6 +33,16 @@ msgstr "%(product)s est un médicament : il doit être suivi en stock, par lot, 
 #: code:addons/chantrea_pharmacie/wizard/stock_ouverture.py:0
 msgid "%s is not a stored product"
 msgstr "%s n'est pas un produit stocké"
+
+#. module: chantrea_pharmacie
+#: model:ir.model.fields,help:chantrea_pharmacie.field_product_product__chantrea_age_min model:ir.model.fields,help:chantrea_pharmacie.field_product_template__chantrea_age_min
+msgid "0: no limit."
+msgstr "0 : pas de limite."
+
+#. module: chantrea_pharmacie
+#: model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_posologie_mixin__chantrea_poso_duree model:ir.model.fields,help:chantrea_pharmacie.field_product_product__chantrea_poso_duree model:ir.model.fields,help:chantrea_pharmacie.field_product_template__chantrea_poso_duree
+msgid "0: not given (long-term treatment)."
+msgstr "0 : non précisée (traitement au long cours)."
 
 #. module: chantrea_pharmacie
 #: model:ir.model.fields.selection,name:chantrea_pharmacie.selection__product_template__chantrea_conservation__froid
@@ -76,41 +86,32 @@ msgid "ATC code"
 msgstr "Code ATC"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__message_needaction
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__message_needaction
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__message_needaction model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__message_needaction
 msgid "Action Needed"
 msgstr "Nécessite une action"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__active
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_classe__active
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_forme__active
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_type_licence__active
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_voie__active
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_interaction__active model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__active model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_classe__active model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_forme__active model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_type_licence__active model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_voie__active
 msgid "Active"
 msgstr "Actif"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__activity_ids
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__activity_ids
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__activity_ids model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__activity_ids
 msgid "Activities"
 msgstr "Activités"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__activity_exception_decoration
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__activity_exception_decoration
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__activity_exception_decoration model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__activity_exception_decoration
 msgid "Activity Exception Decoration"
 msgstr "Indicateur d’exception d’activité"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__activity_state
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__activity_state
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__activity_state model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__activity_state
 msgid "Activity State"
 msgstr "Statut de l'activité"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__activity_type_icon
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__activity_type_icon
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__activity_type_icon model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__activity_type_icon
 msgid "Activity Type Icon"
 msgstr "Icône de type d'activité"
 
@@ -118,6 +119,21 @@ msgstr "Icône de type d'activité"
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.pharmacie_view_form
 msgid "Address"
 msgstr "Adresse"
+
+#. module: chantrea_pharmacie
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_interaction__conseil_en
+msgid "Advice (English)"
+msgstr "Conseil (anglais)"
+
+#. module: chantrea_pharmacie
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_interaction__conseil_km
+msgid "Advice (Khmer)"
+msgstr "Conseil (khmer)"
+
+#. module: chantrea_pharmacie
+#: model:ir.model.fields.selection,name:chantrea_pharmacie.selection__chantrea_posologie_mixin__chantrea_poso_repas__apres model:ir.model.fields.selection,name:chantrea_pharmacie.selection__pos_order_line__chantrea_poso_repas__apres model:ir.model.fields.selection,name:chantrea_pharmacie.selection__product_template__chantrea_poso_repas__apres
+msgid "After meals"
+msgstr "Après le repas"
 
 #. module: chantrea_pharmacie
 #: model:chantrea.pharmacie.classe,name:chantrea_pharmacie.classe_atc_c09
@@ -145,8 +161,7 @@ msgid "Antibacterials for systemic use"
 msgstr "Antibactériens à usage systémique"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_product__chantrea_antibiotique
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__chantrea_antibiotique
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_product__chantrea_antibiotique model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__chantrea_antibiotique
 msgid "Antibiotic"
 msgstr "Antibiotique"
 
@@ -196,9 +211,12 @@ msgid "Antiprotozoals"
 msgstr "Antiprotozoaires"
 
 #. module: chantrea_pharmacie
-#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.classe_view_search
-#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.pharmacie_view_form
-#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.pharmacie_view_search
+#: model:ir.model.fields.selection,name:chantrea_pharmacie.selection__chantrea_posologie_mixin__chantrea_poso_unite__application model:ir.model.fields.selection,name:chantrea_pharmacie.selection__pos_order_line__chantrea_poso_unite__application model:ir.model.fields.selection,name:chantrea_pharmacie.selection__product_template__chantrea_poso_unite__application
+msgid "Application"
+msgstr "Application"
+
+#. module: chantrea_pharmacie
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.classe_view_search model_terms:ir.ui.view,arch_db:chantrea_pharmacie.interaction_view_search model_terms:ir.ui.view,arch_db:chantrea_pharmacie.pharmacie_view_form model_terms:ir.ui.view,arch_db:chantrea_pharmacie.pharmacie_view_search
 msgid "Archived"
 msgstr "Archivé"
 
@@ -208,10 +226,24 @@ msgid "Assistant / Cashier"
 msgstr "Assistant / caissier"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__message_attachment_count
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__message_attachment_count
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__message_attachment_count model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__message_attachment_count
 msgid "Attachment Count"
 msgstr "Nombre de pièces jointes"
+
+#. module: chantrea_pharmacie
+#: model:ir.model.fields.selection,name:chantrea_pharmacie.selection__chantrea_interaction__gravite__eviter
+msgid "Avoid"
+msgstr "À éviter"
+
+#. module: chantrea_pharmacie
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_posologie_mixin__chantrea_poso_coucher model:ir.model.fields,field_description:chantrea_pharmacie.field_product_product__chantrea_poso_coucher model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__chantrea_poso_coucher
+msgid "Bedtime"
+msgstr "Coucher"
+
+#. module: chantrea_pharmacie
+#: model:ir.model.fields.selection,name:chantrea_pharmacie.selection__chantrea_posologie_mixin__chantrea_poso_repas__avant model:ir.model.fields.selection,name:chantrea_pharmacie.selection__pos_order_line__chantrea_poso_repas__avant model:ir.model.fields.selection,name:chantrea_pharmacie.selection__product_template__chantrea_poso_repas__avant
+msgid "Before meals"
+msgstr "Avant le repas"
 
 #. module: chantrea_pharmacie
 #: model:ir.model.fields.selection,name:chantrea_pharmacie.selection__product_template__chantrea_conservation__moins_25
@@ -229,20 +261,22 @@ msgid "Blood and blood forming organs"
 msgstr "Sang et organes hématopoïétiques"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__company_id
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__company_id
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__company_id model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__company_id
 msgid "Branch"
 msgstr "Branche"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_pharmacie__company_id
-#: model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_pharmacie_licence__company_id
+#: model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_pharmacie__company_id model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_pharmacie_licence__company_id
 msgid "Branch of the company that runs this pharmacy. Created with the pharmacy."
 msgstr "Branche de la société qui exploite cette pharmacie. Créée avec la pharmacie."
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,help:chantrea_pharmacie.field_hr_employee__chantrea_pharmacien
-#: model:ir.model.fields,help:chantrea_pharmacie.field_hr_employee_public__chantrea_pharmacien
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_product__chantrea_allaitement model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__chantrea_allaitement
+msgid "Breastfeeding"
+msgstr "Allaitement"
+
+#. module: chantrea_pharmacie
+#: model:ir.model.fields,help:chantrea_pharmacie.field_hr_employee__chantrea_pharmacien model:ir.model.fields,help:chantrea_pharmacie.field_hr_employee_public__chantrea_pharmacien
 msgid "Can approve prescriptions and dispensing exceptions at the till with their PIN."
 msgstr "Peut valider les ordonnances et les dérogations à la caisse avec son code PIN."
 
@@ -252,7 +286,7 @@ msgid "Cancel"
 msgstr "Annuler"
 
 #. module: chantrea_pharmacie
-#: model:chantrea.pharmacie.forme,name:chantrea_pharmacie.forme_capsule
+#: model:chantrea.pharmacie.forme,name:chantrea_pharmacie.forme_capsule model:ir.model.fields.selection,name:chantrea_pharmacie.selection__chantrea_posologie_mixin__chantrea_poso_unite__capsule model:ir.model.fields.selection,name:chantrea_pharmacie.selection__pos_order_line__chantrea_poso_unite__capsule model:ir.model.fields.selection,name:chantrea_pharmacie.selection__product_template__chantrea_poso_unite__capsule
 msgid "Capsule"
 msgstr "Gélule"
 
@@ -297,14 +331,22 @@ msgid "City"
 msgstr "Ville"
 
 #. module: chantrea_pharmacie
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_interaction__a_classe_id
+msgid "Class A"
+msgstr "Classe A"
+
+#. module: chantrea_pharmacie
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_interaction__b_classe_id
+msgid "Class B"
+msgstr "Classe B"
+
+#. module: chantrea_pharmacie
 #: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__code
 msgid "Code"
 msgstr "Code"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_product__chantrea_chaine_froid
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__chantrea_chaine_froid
-#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.product_template_view_search
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_product__chantrea_chaine_froid model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__chantrea_chaine_froid model_terms:ir.ui.view,arch_db:chantrea_pharmacie.product_template_view_search
 msgid "Cold chain"
 msgstr "Chaîne du froid"
 
@@ -329,6 +371,16 @@ msgid "Configuration"
 msgstr "Configuration"
 
 #. module: chantrea_pharmacie
+#: model:ir.model.fields.selection,name:chantrea_pharmacie.selection__chantrea_interaction__gravite__contre_indique model:ir.model.fields.selection,name:chantrea_pharmacie.selection__product_template__chantrea_allaitement__contre_indique model:ir.model.fields.selection,name:chantrea_pharmacie.selection__product_template__chantrea_grossesse__contre_indique model_terms:ir.ui.view,arch_db:chantrea_pharmacie.interaction_view_search
+msgid "Contraindicated"
+msgstr "Contre-indiqué"
+
+#. module: chantrea_pharmacie
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.product_template_view_form
+msgid "Contraindications"
+msgstr "Contre-indications"
+
+#. module: chantrea_pharmacie
 #. odoo-python
 #: code:addons/chantrea_pharmacie/wizard/stock_ouverture.py:0
 msgid "Correct the %s line(s) in error in the file, then read it again."
@@ -345,8 +397,7 @@ msgid "Country"
 msgstr "Pays"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_product__chantrea_pays_origine_id
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__chantrea_pays_origine_id
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_product__chantrea_pays_origine_id model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__chantrea_pays_origine_id
 msgid "Country of origin"
 msgstr "Pays d'origine"
 
@@ -372,26 +423,12 @@ msgid "Create your first pharmacy"
 msgstr "Créez votre première pharmacie"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__create_uid
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_classe__create_uid
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_forme__create_uid
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__create_uid
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_type_licence__create_uid
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_voie__create_uid
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture__create_uid
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture_ligne__create_uid
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_interaction__create_uid model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__create_uid model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_classe__create_uid model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_forme__create_uid model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__create_uid model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_type_licence__create_uid model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_voie__create_uid model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture__create_uid model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture_ligne__create_uid
 msgid "Created by"
 msgstr "Créé par"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__create_date
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_classe__create_date
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_forme__create_date
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__create_date
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_type_licence__create_date
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_voie__create_date
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture__create_date
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture_ligne__create_date
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_interaction__create_date model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__create_date model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_classe__create_date model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_forme__create_date model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__create_date model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_type_licence__create_date model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_voie__create_date model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture__create_date model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture_ligne__create_date
 msgid "Created on"
 msgstr "Créé le"
 
@@ -427,49 +464,59 @@ msgid "Dermatologicals"
 msgstr "Médicaments dermatologiques"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_product__chantrea_delivrance
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__chantrea_delivrance
-#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.product_template_view_search
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_product__chantrea_delivrance model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__chantrea_delivrance model_terms:ir.ui.view,arch_db:chantrea_pharmacie.product_template_view_search
 msgid "Dispensing"
 msgstr "Délivrance"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__display_name
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_classe__display_name
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_forme__display_name
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__display_name
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_type_licence__display_name
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_voie__display_name
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture__display_name
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture_ligne__display_name
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_hr_employee__display_name
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_hr_employee_public__display_name
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_pos_config__display_name
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__display_name
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_res_company__display_name
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_interaction__display_name model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__display_name model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_classe__display_name model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_forme__display_name model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__display_name model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_type_licence__display_name model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_voie__display_name model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_posologie_mixin__display_name model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture__display_name model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture_ligne__display_name model:ir.model.fields,field_description:chantrea_pharmacie.field_hr_employee__display_name model:ir.model.fields,field_description:chantrea_pharmacie.field_hr_employee_public__display_name model:ir.model.fields,field_description:chantrea_pharmacie.field_pos_config__display_name model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__display_name model:ir.model.fields,field_description:chantrea_pharmacie.field_res_company__display_name model:ir.model.fields,field_description:chantrea_pharmacie.field_res_config_settings__display_name
 msgid "Display Name"
 msgstr "Nom d'affichage"
 
 #. module: chantrea_pharmacie
-#: model:ir.model,name:chantrea_pharmacie.model_chantrea_pharmacie_forme
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_forme__name
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_product__chantrea_forme_id
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__chantrea_forme_id
+#: model:ir.model,name:chantrea_pharmacie.model_chantrea_pharmacie_forme model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_forme__name model:ir.model.fields,field_description:chantrea_pharmacie.field_product_product__chantrea_forme_id model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__chantrea_forme_id
 msgid "Dosage form"
 msgstr "Forme galénique"
 
 #. module: chantrea_pharmacie
-#: model:ir.actions.act_window,name:chantrea_pharmacie.action_formes
-#: model:ir.ui.menu,name:chantrea_pharmacie.menu_formes
-#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.forme_view_list
+#: model:ir.actions.act_window,name:chantrea_pharmacie.action_formes model:ir.ui.menu,name:chantrea_pharmacie.menu_formes model_terms:ir.ui.view,arch_db:chantrea_pharmacie.forme_view_list
 msgid "Dosage forms"
 msgstr "Formes galéniques"
+
+#. module: chantrea_pharmacie
+#: model:ir.model,name:chantrea_pharmacie.model_chantrea_posologie_mixin
+msgid "Dosage instructions"
+msgstr "Posologie"
+
+#. module: chantrea_pharmacie
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_posologie_mixin__chantrea_poso_note model:ir.model.fields,field_description:chantrea_pharmacie.field_product_product__chantrea_poso_note model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__chantrea_poso_note
+msgid "Dosage note"
+msgstr "Note de posologie"
+
+#. module: chantrea_pharmacie
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_posologie_mixin__chantrea_poso_quantite model:ir.model.fields,field_description:chantrea_pharmacie.field_product_product__chantrea_poso_quantite model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__chantrea_poso_quantite
+msgid "Dose per intake"
+msgstr "Dose par prise"
 
 #. module: chantrea_pharmacie
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.stock_ouverture_view_form
 msgid "Download the template"
 msgstr "Télécharger le modèle"
+
+#. module: chantrea_pharmacie
+#: model:ir.model.fields.selection,name:chantrea_pharmacie.selection__chantrea_posologie_mixin__chantrea_poso_unite__drop model:ir.model.fields.selection,name:chantrea_pharmacie.selection__pos_order_line__chantrea_poso_unite__drop model:ir.model.fields.selection,name:chantrea_pharmacie.selection__product_template__chantrea_poso_unite__drop
+msgid "Drop"
+msgstr "Goutte"
+
+#. module: chantrea_pharmacie
+#: model:ir.model,name:chantrea_pharmacie.model_chantrea_interaction
+msgid "Drug interaction"
+msgstr "Interaction médicamenteuse"
+
+#. module: chantrea_pharmacie
+#: model:ir.actions.act_window,name:chantrea_pharmacie.action_interactions model:ir.ui.menu,name:chantrea_pharmacie.menu_interactions model_terms:ir.ui.view,arch_db:chantrea_pharmacie.interaction_view_list model_terms:ir.ui.view,arch_db:chantrea_pharmacie.interaction_view_search
+msgid "Drug interactions"
+msgstr "Interactions médicamenteuses"
 
 #. module: chantrea_pharmacie
 #: model:chantrea.pharmacie.classe,name:chantrea_pharmacie.classe_atc_a02
@@ -482,9 +529,25 @@ msgid "Drugs used in diabetes"
 msgstr "Médicaments du diabète"
 
 #. module: chantrea_pharmacie
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_posologie_mixin__chantrea_poso_duree model:ir.model.fields,field_description:chantrea_pharmacie.field_product_product__chantrea_poso_duree model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__chantrea_poso_duree
+msgid "Duration (days)"
+msgstr "Durée (jours)"
+
+#. module: chantrea_pharmacie
 #: model_terms:ir.actions.act_window,help:chantrea_pharmacie.action_pharmacies
 msgid "Each pharmacy gets its own branch, warehouse and tills."
 msgstr "Chaque pharmacie a sa branche, son entrepôt et ses caisses."
+
+#. module: chantrea_pharmacie
+#. odoo-python
+#: code:addons/chantrea_pharmacie/models/interaction.py:0
+msgid "Each side of an interaction needs a generic name or a class."
+msgstr "Chaque côté d'une interaction demande un nom générique ou une classe."
+
+#. module: chantrea_pharmacie
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.product_template_view_form
+msgid "Each time"
+msgstr "À chaque prise"
 
 #. module: chantrea_pharmacie
 #: model:chantrea.pharmacie.forme,name:chantrea_pharmacie.forme_ear_drops
@@ -517,6 +580,11 @@ msgid "Errors"
 msgstr "Erreurs"
 
 #. module: chantrea_pharmacie
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_posologie_mixin__chantrea_poso_soir model:ir.model.fields,field_description:chantrea_pharmacie.field_product_product__chantrea_poso_soir model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__chantrea_poso_soir
+msgid "Evening"
+msgstr "Soir"
+
+#. module: chantrea_pharmacie
 #: model:res.groups,comment:chantrea_pharmacie.groupe_manager
 msgid "Everything a pharmacist can do, plus pharmacies, licences, medicines and settings, in every pharmacy they have access to."
 msgstr "Tout ce que fait un pharmacien, plus les pharmacies, les licences, les médicaments et les réglages, dans toutes les pharmacies auxquelles il a accès."
@@ -527,11 +595,7 @@ msgid "Everything an assistant can do, plus prescriptions, dispensing exceptions
 msgstr "Tout ce que fait un assistant, plus les ordonnances, les dérogations, les lots, les réceptions et les transferts des pharmacies auxquelles il est affecté."
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture_ligne__perime
-#: model:ir.model.fields.selection,name:chantrea_pharmacie.selection__chantrea_pharmacie__etat_licence__expiree
-#: model:ir.model.fields.selection,name:chantrea_pharmacie.selection__chantrea_pharmacie_licence__etat__expiree
-#: model:ir.model.fields.selection,name:chantrea_pharmacie.selection__product_template__chantrea_etat_visa__expire
-#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.licence_view_search
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture_ligne__perime model:ir.model.fields.selection,name:chantrea_pharmacie.selection__chantrea_pharmacie__etat_licence__expiree model:ir.model.fields.selection,name:chantrea_pharmacie.selection__chantrea_pharmacie_licence__etat__expiree model:ir.model.fields.selection,name:chantrea_pharmacie.selection__product_template__chantrea_etat_visa__expire model_terms:ir.ui.view,arch_db:chantrea_pharmacie.licence_view_search
 msgid "Expired"
 msgstr "Expiré"
 
@@ -576,8 +640,7 @@ msgid "File (CSV)"
 msgstr "Fichier (CSV)"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__piece_jointe_nom
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture__nom_fichier
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__piece_jointe_nom model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture__nom_fichier
 msgid "File name"
 msgstr "Nom du fichier"
 
@@ -587,22 +650,24 @@ msgid "Film-coated tablet"
 msgstr "Comprimé pelliculé"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__message_follower_ids
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__message_follower_ids
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__message_follower_ids model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__message_follower_ids
 msgid "Followers"
 msgstr "Abonnés"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__message_partner_ids
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__message_partner_ids
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__message_partner_ids model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__message_partner_ids
 msgid "Followers (Partners)"
 msgstr "Abonnés (Partenaires)"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_pharmacie__activity_type_icon
-#: model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_pharmacie_licence__activity_type_icon
+#: model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_pharmacie__activity_type_icon model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_pharmacie_licence__activity_type_icon
 msgid "Font awesome icon e.g. fa-tasks"
 msgstr "Icône Font Awesome par ex. fa-tasks"
+
+#. module: chantrea_pharmacie
+#: model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_posologie_mixin__chantrea_poso_note model:ir.model.fields,help:chantrea_pharmacie.field_product_product__chantrea_poso_note model:ir.model.fields,help:chantrea_pharmacie.field_product_template__chantrea_poso_note
+msgid "Free advice, e.g. shake well, keep in the fridge."
+msgstr "Conseil libre, par ex. bien agiter, garder au réfrigérateur."
 
 #. module: chantrea_pharmacie
 #: model:ir.model.fields.selection,name:chantrea_pharmacie.selection__product_template__chantrea_conservation__congele
@@ -620,10 +685,29 @@ msgid "Gel"
 msgstr "Gel"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_product__chantrea_dci
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__chantrea_dci
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_product__chantrea_cle_generique model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__chantrea_cle_generique
+msgid "Generic key"
+msgstr "Clé générique"
+
+#. module: chantrea_pharmacie
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_product__chantrea_dci model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__chantrea_dci
 msgid "Generic name (INN)"
 msgstr "DCI (nom générique)"
+
+#. module: chantrea_pharmacie
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_interaction__a_dci
+msgid "Generic name A"
+msgstr "Nom générique A"
+
+#. module: chantrea_pharmacie
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_interaction__b_dci
+msgid "Generic name B"
+msgstr "Nom générique B"
+
+#. module: chantrea_pharmacie
+#: model:ir.model.fields,help:chantrea_pharmacie.field_product_product__chantrea_cle_generique model:ir.model.fields,help:chantrea_pharmacie.field_product_template__chantrea_cle_generique
+msgid "Generic name, strength and dosage form, normalised: medicines with the same key are equivalents."
+msgstr "Nom générique, dosage et forme, normalisés : les médicaments de même clé sont des équivalents."
 
 #. module: chantrea_pharmacie
 #: model:chantrea.pharmacie.classe,name:chantrea_pharmacie.classe_atc_g
@@ -631,38 +715,22 @@ msgid "Genito-urinary system and sex hormones"
 msgstr "Système génito-urinaire et hormones sexuelles"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__has_message
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__has_message
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__has_message model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__has_message
 msgid "Has Message"
 msgstr "A un message"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__id
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_classe__id
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_forme__id
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__id
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_type_licence__id
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_voie__id
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture__id
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture_ligne__id
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_hr_employee__id
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_hr_employee_public__id
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_pos_config__id
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__id
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_res_company__id
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_res_config_settings__id
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_interaction__id model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__id model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_classe__id model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_forme__id model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__id model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_type_licence__id model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_voie__id model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_posologie_mixin__id model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture__id model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture_ligne__id model:ir.model.fields,field_description:chantrea_pharmacie.field_hr_employee__id model:ir.model.fields,field_description:chantrea_pharmacie.field_hr_employee_public__id model:ir.model.fields,field_description:chantrea_pharmacie.field_pos_config__id model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__id model:ir.model.fields,field_description:chantrea_pharmacie.field_res_company__id model:ir.model.fields,field_description:chantrea_pharmacie.field_res_config_settings__id
 msgid "ID"
 msgstr "ID"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__activity_exception_icon
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__activity_exception_icon
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__activity_exception_icon model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__activity_exception_icon
 msgid "Icon"
 msgstr "Icône"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_pharmacie__activity_exception_icon
-#: model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_pharmacie_licence__activity_exception_icon
+#: model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_pharmacie__activity_exception_icon model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_pharmacie_licence__activity_exception_icon
 msgid "Icon to indicate an exception activity."
 msgstr "Icône pour indiquer une activité d'exception."
 
@@ -672,16 +740,12 @@ msgid "Identification"
 msgstr "Identification"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_pharmacie__message_needaction
-#: model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_pharmacie_licence__message_needaction
+#: model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_pharmacie__message_needaction model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_pharmacie_licence__message_needaction
 msgid "If checked, new messages require your attention."
 msgstr "Si coché, de nouveaux messages demandent votre attention."
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_pharmacie__message_has_error
-#: model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_pharmacie__message_has_sms_error
-#: model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_pharmacie_licence__message_has_error
-#: model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_pharmacie_licence__message_has_sms_error
+#: model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_pharmacie__message_has_error model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_pharmacie__message_has_sms_error model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_pharmacie_licence__message_has_error model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_pharmacie_licence__message_has_sms_error
 msgid "If checked, some messages have a delivery error."
 msgstr "Si coché, certains messages ont une erreur de livraison."
 
@@ -723,8 +787,12 @@ msgid "Injection"
 msgstr "Injectable"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,help:chantrea_pharmacie.field_product_product__chantrea_dci
-#: model:ir.model.fields,help:chantrea_pharmacie.field_product_template__chantrea_dci
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_interaction__name
+msgid "Interaction"
+msgstr "Interaction"
+
+#. module: chantrea_pharmacie
+#: model:ir.model.fields,help:chantrea_pharmacie.field_product_product__chantrea_dci model:ir.model.fields,help:chantrea_pharmacie.field_product_template__chantrea_dci
 msgid "International non-proprietary name, e.g. Amoxicillin."
 msgstr "Dénomination commune internationale, par ex. Amoxicilline."
 
@@ -739,8 +807,7 @@ msgid "Intravenous"
 msgstr "Intraveineuse"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__message_is_follower
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__message_is_follower
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__message_is_follower model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__message_is_follower
 msgid "Is Follower"
 msgstr "Est un abonné"
 
@@ -750,26 +817,12 @@ msgid "Issued on"
 msgstr "Délivrée le"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__write_uid
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_classe__write_uid
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_forme__write_uid
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__write_uid
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_type_licence__write_uid
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_voie__write_uid
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture__write_uid
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture_ligne__write_uid
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_interaction__write_uid model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__write_uid model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_classe__write_uid model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_forme__write_uid model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__write_uid model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_type_licence__write_uid model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_voie__write_uid model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture__write_uid model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture_ligne__write_uid
 msgid "Last Updated by"
 msgstr "Mis à jour par"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__write_date
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_classe__write_date
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_forme__write_date
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__write_date
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_type_licence__write_date
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_voie__write_date
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture__write_date
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture_ligne__write_date
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_interaction__write_date model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__write_date model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_classe__write_date model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_forme__write_date model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__write_date model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_type_licence__write_date model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_voie__write_date model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture__write_date model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture_ligne__write_date
 msgid "Last Updated on"
 msgstr "Mis à jour le"
 
@@ -805,8 +858,7 @@ msgid "Licence in force"
 msgstr "Licence en vigueur"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_res_company__chantrea_alerte_licence_jours
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_res_config_settings__chantrea_alerte_licence_jours
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_res_company__chantrea_alerte_licence_jours model:ir.model.fields,field_description:chantrea_pharmacie.field_res_config_settings__chantrea_alerte_licence_jours
 msgid "Licence renewal alert (days)"
 msgstr "Rappel de renouvellement des licences (jours)"
 
@@ -826,20 +878,12 @@ msgid "Licence type"
 msgstr "Type de licence"
 
 #. module: chantrea_pharmacie
-#: model:ir.actions.act_window,name:chantrea_pharmacie.action_types_licence
-#: model:ir.ui.menu,name:chantrea_pharmacie.menu_types_licence
-#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.type_licence_view_list
+#: model:ir.actions.act_window,name:chantrea_pharmacie.action_types_licence model:ir.ui.menu,name:chantrea_pharmacie.menu_types_licence model_terms:ir.ui.view,arch_db:chantrea_pharmacie.type_licence_view_list
 msgid "Licence types"
 msgstr "Types de licence"
 
 #. module: chantrea_pharmacie
-#: model:ir.actions.act_window,name:chantrea_pharmacie.action_licences
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__licence_ids
-#: model:ir.ui.menu,name:chantrea_pharmacie.menu_licences
-#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.licence_view_list
-#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.licence_view_search
-#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.pharmacie_view_form
-#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.res_config_settings_view_form
+#: model:ir.actions.act_window,name:chantrea_pharmacie.action_licences model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__licence_ids model:ir.ui.menu,name:chantrea_pharmacie.menu_licences model_terms:ir.ui.view,arch_db:chantrea_pharmacie.licence_view_list model_terms:ir.ui.view,arch_db:chantrea_pharmacie.licence_view_search model_terms:ir.ui.view,arch_db:chantrea_pharmacie.pharmacie_view_form model_terms:ir.ui.view,arch_db:chantrea_pharmacie.res_config_settings_view_form
 msgid "Licences"
 msgstr "Licences"
 
@@ -865,15 +909,17 @@ msgid "Lot"
 msgstr "Lot"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_product__chantrea_fabricant_id
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__chantrea_fabricant_id
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_product__chantrea_fabricant_id model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__chantrea_fabricant_id
 msgid "Manufacturer"
 msgstr "Fabricant"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_product__chantrea_medicament
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__chantrea_medicament
-#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.product_template_view_form
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_posologie_mixin__chantrea_poso_repas model:ir.model.fields,field_description:chantrea_pharmacie.field_product_product__chantrea_poso_repas model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__chantrea_poso_repas
+msgid "Meals"
+msgstr "Repas"
+
+#. module: chantrea_pharmacie
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_product__chantrea_medicament model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__chantrea_medicament model_terms:ir.ui.view,arch_db:chantrea_pharmacie.product_template_view_form
 msgid "Medicine"
 msgstr "Médicament"
 
@@ -883,17 +929,12 @@ msgid "Medicine sold without a valid Ministry of Health registration number. Sha
 msgstr "Médicament vendu sans numéro d'enregistrement valide du Ministère de la Santé. Réglage commun à toutes les pharmacies de la société."
 
 #. module: chantrea_pharmacie
-#: model:ir.actions.act_window,name:chantrea_pharmacie.action_medicaments
-#: model:ir.ui.menu,name:chantrea_pharmacie.menu_medicaments
-#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.medicament_view_list
-#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.product_template_view_search
-#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.res_config_settings_view_form
+#: model:ir.actions.act_window,name:chantrea_pharmacie.action_medicaments model:ir.ui.menu,name:chantrea_pharmacie.menu_medicaments model_terms:ir.ui.view,arch_db:chantrea_pharmacie.medicament_view_list model_terms:ir.ui.view,arch_db:chantrea_pharmacie.product_template_view_search model_terms:ir.ui.view,arch_db:chantrea_pharmacie.res_config_settings_view_form
 msgid "Medicines"
 msgstr "Médicaments"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,help:chantrea_pharmacie.field_product_product__chantrea_medicament
-#: model:ir.model.fields,help:chantrea_pharmacie.field_product_template__chantrea_medicament
+#: model:ir.model.fields,help:chantrea_pharmacie.field_product_product__chantrea_medicament model:ir.model.fields,help:chantrea_pharmacie.field_product_template__chantrea_medicament
 msgid "Medicines are stored, tracked by lot with an expiry date, and sold first-expiry-first-out."
 msgstr "Les médicaments sont stockés, suivis par lot avec une date de péremption, et vendus selon « premier périmé, premier sorti »."
 
@@ -903,20 +944,22 @@ msgid "Medicines are tracked by lot with an expiry date and sold first-expiry-fi
 msgstr "Les médicaments sont suivis par lot avec une date de péremption et vendus selon « premier périmé, premier sorti »."
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__message_has_error
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__message_has_error
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__message_has_error model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__message_has_error
 msgid "Message Delivery error"
 msgstr "Erreur d'envoi du message"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__message_ids
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__message_ids
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__message_ids model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__message_ids
 msgid "Messages"
 msgstr "Messages"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,help:chantrea_pharmacie.field_product_product__chantrea_visa_numero
-#: model:ir.model.fields,help:chantrea_pharmacie.field_product_template__chantrea_visa_numero
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_product__chantrea_age_min model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__chantrea_age_min
+msgid "Minimum age (years)"
+msgstr "Âge minimum (ans)"
+
+#. module: chantrea_pharmacie
+#: model:ir.model.fields,help:chantrea_pharmacie.field_product_product__chantrea_visa_numero model:ir.model.fields,help:chantrea_pharmacie.field_product_template__chantrea_visa_numero
 msgid "Ministry of Health registration number of the medicine."
 msgstr "Numéro d'enregistrement du médicament au Ministère de la Santé."
 
@@ -926,8 +969,7 @@ msgid "Ministry registration (visa)"
 msgstr "Enregistrement au Ministère (visa)"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_res_company__chantrea_controle_visa
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_res_config_settings__chantrea_controle_visa
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_res_company__chantrea_controle_visa model:ir.model.fields,field_description:chantrea_pharmacie.field_res_config_settings__chantrea_controle_visa
 msgid "Ministry registration check"
 msgstr "Contrôle de l'enregistrement au Ministère"
 
@@ -943,13 +985,17 @@ msgid "Missing columns: %s. Use the template (product, lot, expiration_date, qua
 msgstr "Colonnes manquantes : %s. Utilisez le modèle (product, lot, expiration_date, quantity, unit_cost)."
 
 #. module: chantrea_pharmacie
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_posologie_mixin__chantrea_poso_matin model:ir.model.fields,field_description:chantrea_pharmacie.field_product_product__chantrea_poso_matin model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__chantrea_poso_matin
+msgid "Morning"
+msgstr "Matin"
+
+#. module: chantrea_pharmacie
 #: model:chantrea.pharmacie.classe,name:chantrea_pharmacie.classe_atc_m
 msgid "Musculo-skeletal system"
 msgstr "Système musculo-squelettique"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__my_activity_date_deadline
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__my_activity_date_deadline
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__my_activity_date_deadline model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__my_activity_date_deadline
 msgid "My Activity Deadline"
 msgstr "Échéance de mon activité"
 
@@ -999,20 +1045,17 @@ msgid "New till"
 msgstr "Nouvelle caisse"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__activity_date_deadline
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__activity_date_deadline
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__activity_date_deadline model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__activity_date_deadline
 msgid "Next Activity Deadline"
 msgstr "Date limite de l'activité à venir"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__activity_summary
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__activity_summary
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__activity_summary model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__activity_summary
 msgid "Next Activity Summary"
 msgstr "Résumé de l'activité suivante"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__activity_type_id
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__activity_type_id
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__activity_type_id model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__activity_type_id
 msgid "Next Activity Type"
 msgstr "Type d'activités à venir"
 
@@ -1032,10 +1075,24 @@ msgid "No check"
 msgstr "Aucun contrôle"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields.selection,name:chantrea_pharmacie.selection__chantrea_pharmacie__etat_licence__absente
-#: model:ir.model.fields.selection,name:chantrea_pharmacie.selection__chantrea_pharmacie_licence__etat__absente
+#: model_terms:ir.actions.act_window,help:chantrea_pharmacie.action_interactions
+msgid "No drug interaction recorded"
+msgstr "Aucune interaction enregistrée"
+
+#. module: chantrea_pharmacie
+#: model:ir.model.fields.selection,name:chantrea_pharmacie.selection__chantrea_pharmacie__etat_licence__absente model:ir.model.fields.selection,name:chantrea_pharmacie.selection__chantrea_pharmacie_licence__etat__absente
 msgid "No licence"
 msgstr "Aucune licence"
+
+#. module: chantrea_pharmacie
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_posologie_mixin__chantrea_poso_midi model:ir.model.fields,field_description:chantrea_pharmacie.field_product_product__chantrea_poso_midi model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__chantrea_poso_midi
+msgid "Noon"
+msgstr "Midi"
+
+#. module: chantrea_pharmacie
+#: model:ir.model.fields.selection,name:chantrea_pharmacie.selection__product_template__chantrea_allaitement__deconseille model:ir.model.fields.selection,name:chantrea_pharmacie.selection__product_template__chantrea_grossesse__deconseille
+msgid "Not recommended"
+msgstr "Déconseillé"
 
 #. module: chantrea_pharmacie
 #: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__note
@@ -1043,32 +1100,27 @@ msgid "Notes"
 msgstr "Notes"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__message_needaction_counter
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__message_needaction_counter
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__message_needaction_counter model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__message_needaction_counter
 msgid "Number of Actions"
 msgstr "Nombre d'actions"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,help:chantrea_pharmacie.field_res_company__chantrea_alerte_licence_jours
-#: model:ir.model.fields,help:chantrea_pharmacie.field_res_config_settings__chantrea_alerte_licence_jours
+#: model:ir.model.fields,help:chantrea_pharmacie.field_res_company__chantrea_alerte_licence_jours model:ir.model.fields,help:chantrea_pharmacie.field_res_config_settings__chantrea_alerte_licence_jours
 msgid "Number of days before a pharmacy licence expires when the responsible pharmacist receives a reminder."
 msgstr "Nombre de jours avant l'expiration d'une licence auquel le pharmacien responsable reçoit un rappel."
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__message_has_error_counter
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__message_has_error_counter
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__message_has_error_counter model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__message_has_error_counter
 msgid "Number of errors"
 msgstr "Nombre d'erreurs"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_pharmacie__message_needaction_counter
-#: model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_pharmacie_licence__message_needaction_counter
+#: model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_pharmacie__message_needaction_counter model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_pharmacie_licence__message_needaction_counter
 msgid "Number of messages requiring action"
 msgstr "Nombre de messages nécessitant une action"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_pharmacie__message_has_error_counter
-#: model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_pharmacie_licence__message_has_error_counter
+#: model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_pharmacie__message_has_error_counter model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_pharmacie_licence__message_has_error_counter
 msgid "Number of messages with delivery error"
 msgstr "Nombre de messages avec des erreurs d'envoi"
 
@@ -1103,8 +1155,7 @@ msgid "Only if this pharmacy is registered for VAT. Printed on receipts and invo
 msgstr "Seulement si cette pharmacie est assujettie à la TVA. Imprimé sur les tickets et les factures."
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__nb_sessions_ouvertes
-#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.pharmacie_view_form
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__nb_sessions_ouvertes model_terms:ir.ui.view,arch_db:chantrea_pharmacie.pharmacie_view_form
 msgid "Open sessions"
 msgstr "Sessions ouvertes"
 
@@ -1115,9 +1166,7 @@ msgstr "Horaires d'ouverture"
 
 #. module: chantrea_pharmacie
 #. odoo-python
-#: code:addons/chantrea_pharmacie/wizard/stock_ouverture.py:0
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture_ligne__assistant_id
-#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.stock_ouverture_view_form
+#: code:addons/chantrea_pharmacie/wizard/stock_ouverture.py:0 model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture_ligne__assistant_id model_terms:ir.ui.view,arch_db:chantrea_pharmacie.stock_ouverture_view_form
 msgid "Opening stock"
 msgstr "Stock d'ouverture"
 
@@ -1152,6 +1201,11 @@ msgid "Oral suspension"
 msgstr "Suspension buvable"
 
 #. module: chantrea_pharmacie
+#: model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_interaction__rang
+msgid "Order of the list: contraindicated first, then avoid, then precaution."
+msgstr "Ordre de la liste : contre-indiqué d'abord, puis à éviter, puis précaution."
+
+#. module: chantrea_pharmacie
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.pharmacie_view_form
 msgid "Organisation"
 msgstr "Organisation"
@@ -1167,8 +1221,7 @@ msgid "Over the counter"
 msgstr "Vente libre"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,help:chantrea_pharmacie.field_product_product__chantrea_delivrance
-#: model:ir.model.fields,help:chantrea_pharmacie.field_product_template__chantrea_delivrance
+#: model:ir.model.fields,help:chantrea_pharmacie.field_product_product__chantrea_delivrance model:ir.model.fields,help:chantrea_pharmacie.field_product_template__chantrea_delivrance
 msgid "Over the counter: free sale. Pharmacist advice: a reminder at the till. Prescription only: prescription or exception approved by a pharmacist. Narcotic / psychotropic: prescription always, no exception, recorded in the register."
 msgstr "Vente libre : sans condition. Conseil pharmacien : rappel à la caisse. Sur ordonnance : ordonnance ou dérogation validée par un pharmacien. Stupéfiant / psychotrope : toujours sur ordonnance, sans dérogation, inscrit au registre."
 
@@ -1183,12 +1236,7 @@ msgid "Parent class"
 msgstr "Classe parente"
 
 #. module: chantrea_pharmacie
-#: model:ir.actions.act_window,name:chantrea_pharmacie.action_pharmacies
-#: model:ir.ui.menu,name:chantrea_pharmacie.menu_pharmacies
-#: model:ir.ui.menu,name:chantrea_pharmacie.menu_racine
-#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.pharmacie_view_list
-#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.pharmacie_view_search
-#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.res_config_settings_view_form
+#: model:ir.actions.act_window,name:chantrea_pharmacie.action_pharmacies model:ir.ui.menu,name:chantrea_pharmacie.menu_pharmacies model:ir.ui.menu,name:chantrea_pharmacie.menu_racine model_terms:ir.ui.view,arch_db:chantrea_pharmacie.pharmacie_view_list model_terms:ir.ui.view,arch_db:chantrea_pharmacie.pharmacie_view_search model_terms:ir.ui.view,arch_db:chantrea_pharmacie.res_config_settings_view_form
 msgid "Pharmacies"
 msgstr "Pharmacies"
 
@@ -1203,9 +1251,7 @@ msgid "Pharmacies: licence renewal reminders"
 msgstr "Pharmacies : rappels de renouvellement des licences"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_hr_employee__chantrea_pharmacien
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_hr_employee_public__chantrea_pharmacien
-#: model:res.groups,name:chantrea_pharmacie.groupe_pharmacien
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_hr_employee__chantrea_pharmacien model:ir.model.fields,field_description:chantrea_pharmacie.field_hr_employee_public__chantrea_pharmacien model:res.groups,name:chantrea_pharmacie.groupe_pharmacien
 msgid "Pharmacist"
 msgstr "Pharmacien"
 
@@ -1215,21 +1261,12 @@ msgid "Pharmacist advice"
 msgstr "Conseil pharmacien"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_hr_employee__chantrea_numero_ordre
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_hr_employee_public__chantrea_numero_ordre
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_hr_employee__chantrea_numero_ordre model:ir.model.fields,field_description:chantrea_pharmacie.field_hr_employee_public__chantrea_numero_ordre
 msgid "Pharmacist registration No."
 msgstr "N° d'inscription du pharmacien"
 
 #. module: chantrea_pharmacie
-#: model:chantrea.pharmacie.type.licence,name:chantrea_pharmacie.type_licence_pharmacie
-#: model:ir.model,name:chantrea_pharmacie.model_chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__pharmacie_id
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture__pharmacie_id
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_pos_config__chantrea_pharmacie_id
-#: model:res.groups.privilege,name:chantrea_pharmacie.privilege_pharmacie
-#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.licence_view_search
-#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.pharmacie_view_form
-#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.pos_config_view_search
+#: model:chantrea.pharmacie.type.licence,name:chantrea_pharmacie.type_licence_pharmacie model:ir.model,name:chantrea_pharmacie.model_chantrea_pharmacie model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__pharmacie_id model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture__pharmacie_id model:ir.model.fields,field_description:chantrea_pharmacie.field_pos_config__chantrea_pharmacie_id model:res.groups.privilege,name:chantrea_pharmacie.privilege_pharmacie model_terms:ir.ui.view,arch_db:chantrea_pharmacie.licence_view_search model_terms:ir.ui.view,arch_db:chantrea_pharmacie.pharmacie_view_form model_terms:ir.ui.view,arch_db:chantrea_pharmacie.pos_config_view_search
 msgid "Pharmacy"
 msgstr "Pharmacie"
 
@@ -1264,8 +1301,17 @@ msgid "Powder for oral suspension"
 msgstr "Poudre pour suspension buvable"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields.selection,name:chantrea_pharmacie.selection__product_template__chantrea_delivrance__ordonnance
-#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.product_template_view_search
+#: model:ir.model.fields.selection,name:chantrea_pharmacie.selection__chantrea_interaction__gravite__precaution
+msgid "Precaution"
+msgstr "Précaution"
+
+#. module: chantrea_pharmacie
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_product__chantrea_grossesse model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__chantrea_grossesse
+msgid "Pregnancy"
+msgstr "Grossesse"
+
+#. module: chantrea_pharmacie
+#: model:ir.model.fields.selection,name:chantrea_pharmacie.selection__product_template__chantrea_delivrance__ordonnance model_terms:ir.ui.view,arch_db:chantrea_pharmacie.product_template_view_search
 msgid "Prescription only"
 msgstr "Sur ordonnance"
 
@@ -1280,14 +1326,12 @@ msgid "Printed on receipts and documents, above the English name."
 msgstr "Imprimé sur les tickets et les documents, au-dessus du nom anglais."
 
 #. module: chantrea_pharmacie
-#: model:ir.model,name:chantrea_pharmacie.model_product_template
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture_ligne__product_id
+#: model:ir.model,name:chantrea_pharmacie.model_product_template model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture_ligne__product_id
 msgid "Product"
 msgstr "Produit"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__state_id
-#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.pharmacie_view_search
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__state_id model_terms:ir.ui.view,arch_db:chantrea_pharmacie.pharmacie_view_search
 msgid "Province"
 msgstr "Province"
 
@@ -1307,9 +1351,19 @@ msgid "Public Employee"
 msgstr "Employé public"
 
 #. module: chantrea_pharmacie
+#: model:ir.model.fields.selection,name:chantrea_pharmacie.selection__chantrea_posologie_mixin__chantrea_poso_unite__puff model:ir.model.fields.selection,name:chantrea_pharmacie.selection__pos_order_line__chantrea_poso_unite__puff model:ir.model.fields.selection,name:chantrea_pharmacie.selection__product_template__chantrea_poso_unite__puff
+msgid "Puff"
+msgstr "Bouffée"
+
+#. module: chantrea_pharmacie
 #: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture_ligne__quantite
 msgid "Quantity"
 msgstr "Quantité"
+
+#. module: chantrea_pharmacie
+#: model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_posologie_mixin__chantrea_poso_quantite model:ir.model.fields,help:chantrea_pharmacie.field_product_product__chantrea_poso_quantite model:ir.model.fields,help:chantrea_pharmacie.field_product_template__chantrea_poso_quantite
+msgid "Quantity taken each time, e.g. 1 tablet, 5 ml."
+msgstr "Quantité prise à chaque fois, par ex. 1 comprimé, 5 ml."
 
 #. module: chantrea_pharmacie
 #. odoo-python
@@ -1321,6 +1375,11 @@ msgstr "Quarantaine"
 #: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__quarantaine_location_id
 msgid "Quarantine location"
 msgstr "Emplacement de quarantaine"
+
+#. module: chantrea_pharmacie
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_interaction__rang
+msgid "Rank"
+msgstr "Rang"
 
 #. module: chantrea_pharmacie
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.stock_ouverture_view_form
@@ -1360,14 +1419,12 @@ msgid "Rectal"
 msgstr "Rectale"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_product__chantrea_etat_visa
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__chantrea_etat_visa
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_product__chantrea_etat_visa model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__chantrea_etat_visa
 msgid "Registration"
 msgstr "Enregistrement"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_product__chantrea_visa_numero
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__chantrea_visa_numero
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_product__chantrea_visa_numero model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__chantrea_visa_numero
 msgid "Registration No. (visa)"
 msgstr "N° d'enregistrement (visa)"
 
@@ -1377,14 +1434,12 @@ msgid "Registration expired or missing"
 msgstr "Enregistrement expiré ou absent"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_product__chantrea_visa_expiration
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__chantrea_visa_expiration
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_product__chantrea_visa_expiration model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__chantrea_visa_expiration
 msgid "Registration expires on"
 msgstr "Enregistrement expirant le"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,help:chantrea_pharmacie.field_hr_employee__chantrea_numero_ordre
-#: model:ir.model.fields,help:chantrea_pharmacie.field_hr_employee_public__chantrea_numero_ordre
+#: model:ir.model.fields,help:chantrea_pharmacie.field_hr_employee__chantrea_numero_ordre model:ir.model.fields,help:chantrea_pharmacie.field_hr_employee_public__chantrea_numero_ordre
 msgid "Registration number of the pharmacist with the professional body (optional)."
 msgstr "Numéro d'inscription du pharmacien à l'ordre professionnel (facultatif)."
 
@@ -1410,8 +1465,7 @@ msgid "Respiratory system"
 msgstr "Système respiratoire"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__activity_user_id
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__activity_user_id
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__activity_user_id model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__activity_user_id
 msgid "Responsible User"
 msgstr "Utilisateur responsable"
 
@@ -1426,32 +1480,27 @@ msgid "Room temperature"
 msgstr "Température ambiante"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_product__chantrea_voie_id
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__chantrea_voie_id
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_product__chantrea_voie_id model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__chantrea_voie_id
 msgid "Route"
 msgstr "Voie"
 
 #. module: chantrea_pharmacie
-#: model:ir.model,name:chantrea_pharmacie.model_chantrea_pharmacie_voie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_voie__name
+#: model:ir.model,name:chantrea_pharmacie.model_chantrea_pharmacie_voie model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_voie__name
 msgid "Route of administration"
 msgstr "Voie d'administration"
 
 #. module: chantrea_pharmacie
-#: model:ir.actions.act_window,name:chantrea_pharmacie.action_voies
-#: model:ir.ui.menu,name:chantrea_pharmacie.menu_voies
-#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.voie_view_list
+#: model:ir.actions.act_window,name:chantrea_pharmacie.action_voies model:ir.ui.menu,name:chantrea_pharmacie.menu_voies model_terms:ir.ui.view,arch_db:chantrea_pharmacie.voie_view_list
 msgid "Routes of administration"
 msgstr "Voies d'administration"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__message_has_sms_error
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__message_has_sms_error
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__message_has_sms_error model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__message_has_sms_error
 msgid "SMS Delivery error"
 msgstr "Erreur d'envoi SMS"
 
 #. module: chantrea_pharmacie
-#: model:chantrea.pharmacie.forme,name:chantrea_pharmacie.forme_sachet
+#: model:chantrea.pharmacie.forme,name:chantrea_pharmacie.forme_sachet model:ir.model.fields.selection,name:chantrea_pharmacie.selection__chantrea_posologie_mixin__chantrea_poso_unite__sachet model:ir.model.fields.selection,name:chantrea_pharmacie.selection__pos_order_line__chantrea_poso_unite__sachet model:ir.model.fields.selection,name:chantrea_pharmacie.selection__product_template__chantrea_poso_unite__sachet
 msgid "Sachet"
 msgstr "Sachet"
 
@@ -1491,11 +1540,14 @@ msgid "Sensory organs"
 msgstr "Organes sensoriels"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_forme__sequence
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_type_licence__sequence
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_voie__sequence
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_forme__sequence model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_type_licence__sequence model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_voie__sequence
 msgid "Sequence"
 msgstr "Séquence"
+
+#. module: chantrea_pharmacie
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_interaction__gravite
+msgid "Seriousness"
+msgstr "Gravité"
 
 #. module: chantrea_pharmacie
 #. odoo-python
@@ -1504,8 +1556,7 @@ msgid "Sessions of %s"
 msgstr "Sessions de %s"
 
 #. module: chantrea_pharmacie
-#: model:ir.actions.act_window,name:chantrea_pharmacie.action_reglages
-#: model:ir.ui.menu,name:chantrea_pharmacie.menu_reglages
+#: model:ir.actions.act_window,name:chantrea_pharmacie.action_reglages model:ir.ui.menu,name:chantrea_pharmacie.menu_reglages
 msgid "Settings"
 msgstr "Paramètres"
 
@@ -1520,8 +1571,7 @@ msgid "Short code (5 characters at most): code of the warehouse and prefix of it
 msgstr "Code court (5 caractères au plus) : code de l'entrepôt et préfixe de ses caisses."
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__employee_ids
-#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.pharmacie_view_form
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__employee_ids model_terms:ir.ui.view,arch_db:chantrea_pharmacie.pharmacie_view_form
 msgid "Staff"
 msgstr "Personnel"
 
@@ -1542,8 +1592,7 @@ msgid "Status"
 msgstr "Statut"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_pharmacie__activity_state
-#: model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_pharmacie_licence__activity_state
+#: model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_pharmacie__activity_state model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_pharmacie_licence__activity_state
 msgid ""
 "Status based on activities\n"
 "Overdue: Due date is already passed\n"
@@ -1573,8 +1622,7 @@ msgid "Stock of %s"
 msgstr "Stock de %s"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_product__chantrea_conservation
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__chantrea_conservation
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_product__chantrea_conservation model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__chantrea_conservation
 msgid "Storage"
 msgstr "Conservation"
 
@@ -1599,8 +1647,7 @@ msgid "Street…"
 msgstr "Rue…"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_product__chantrea_dosage
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__chantrea_dosage
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_product__chantrea_dosage model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__chantrea_dosage
 msgid "Strength"
 msgstr "Dosage"
 
@@ -1615,7 +1662,7 @@ msgid "Sublingual"
 msgstr "Sublinguale"
 
 #. module: chantrea_pharmacie
-#: model:chantrea.pharmacie.forme,name:chantrea_pharmacie.forme_suppository
+#: model:chantrea.pharmacie.forme,name:chantrea_pharmacie.forme_suppository model:ir.model.fields.selection,name:chantrea_pharmacie.selection__chantrea_posologie_mixin__chantrea_poso_unite__suppository model:ir.model.fields.selection,name:chantrea_pharmacie.selection__pos_order_line__chantrea_poso_unite__suppository model:ir.model.fields.selection,name:chantrea_pharmacie.selection__product_template__chantrea_poso_unite__suppository
 msgid "Suppository"
 msgstr "Suppositoire"
 
@@ -1630,7 +1677,7 @@ msgid "Systemic hormonal preparations, excluding sex hormones and insulins"
 msgstr "Hormones systémiques, hormones sexuelles et insulines exclues"
 
 #. module: chantrea_pharmacie
-#: model:chantrea.pharmacie.forme,name:chantrea_pharmacie.forme_tablet
+#: model:chantrea.pharmacie.forme,name:chantrea_pharmacie.forme_tablet model:ir.model.fields.selection,name:chantrea_pharmacie.selection__chantrea_posologie_mixin__chantrea_poso_unite__tablet model:ir.model.fields.selection,name:chantrea_pharmacie.selection__pos_order_line__chantrea_poso_unite__tablet model:ir.model.fields.selection,name:chantrea_pharmacie.selection__product_template__chantrea_poso_unite__tablet
 msgid "Tablet"
 msgstr "Comprimé"
 
@@ -1672,6 +1719,17 @@ msgid "The responsible pharmacist receives an activity this many days before a l
 msgstr "Le pharmacien responsable reçoit une activité ce nombre de jours avant l'expiration d'une licence."
 
 #. module: chantrea_pharmacie
+#: model_terms:ir.actions.act_window,help:chantrea_pharmacie.action_interactions
+msgid ""
+"The responsible pharmacist records the interactions to check: generic name or therapeutic class on\n"
+"               each side, seriousness and advice in English and Khmer. The till warns when a sale, or the patient's\n"
+"               medicines of the last 30 days, bring both sides together. No clinical list is supplied."
+msgstr ""
+"Le pharmacien responsable enregistre les interactions à vérifier : nom générique ou classe thérapeutique de\n"
+"               chaque côté, gravité et conseil en anglais et en khmer. La caisse alerte quand une vente, ou les médicaments\n"
+"               du patient des 30 derniers jours, réunissent les deux côtés. Aucune liste clinique n'est fournie."
+
+#. module: chantrea_pharmacie
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.stock_ouverture_view_form
 msgid "The stock of these lots will be added to the pharmacy by an inventory adjustment. Continue?"
 msgstr "Le stock de ces lots sera ajouté à la pharmacie par un ajustement d'inventaire. Continuer ?"
@@ -1689,19 +1747,12 @@ msgid "The warehouse of %(pharmacy)s must belong to its branch."
 msgstr "L'entrepôt de %(pharmacy)s doit appartenir à sa branche."
 
 #. module: chantrea_pharmacie
-#: model:ir.model,name:chantrea_pharmacie.model_chantrea_pharmacie_classe
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_classe__name
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_product__chantrea_classe_id
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__chantrea_classe_id
-#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.product_template_view_search
+#: model:ir.model,name:chantrea_pharmacie.model_chantrea_pharmacie_classe model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_classe__name model:ir.model.fields,field_description:chantrea_pharmacie.field_product_product__chantrea_classe_id model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__chantrea_classe_id model_terms:ir.ui.view,arch_db:chantrea_pharmacie.product_template_view_search
 msgid "Therapeutic class"
 msgstr "Classe thérapeutique"
 
 #. module: chantrea_pharmacie
-#: model:ir.actions.act_window,name:chantrea_pharmacie.action_classes
-#: model:ir.ui.menu,name:chantrea_pharmacie.menu_classes
-#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.classe_view_list
-#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.classe_view_search
+#: model:ir.actions.act_window,name:chantrea_pharmacie.action_classes model:ir.ui.menu,name:chantrea_pharmacie.menu_classes model_terms:ir.ui.view,arch_db:chantrea_pharmacie.classe_view_list model_terms:ir.ui.view,arch_db:chantrea_pharmacie.classe_view_search
 msgid "Therapeutic classes"
 msgstr "Classes thérapeutiques"
 
@@ -1726,8 +1777,7 @@ msgid "Tick « Pharmacist » on the employee form of each pharmacist."
 msgstr "Cocher « Pharmacist » sur la fiche employé de chaque pharmacien."
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,help:chantrea_pharmacie.field_product_product__chantrea_antibiotique
-#: model:ir.model.fields,help:chantrea_pharmacie.field_product_template__chantrea_antibiotique
+#: model:ir.model.fields,help:chantrea_pharmacie.field_product_product__chantrea_antibiotique model:ir.model.fields,help:chantrea_pharmacie.field_product_template__chantrea_antibiotique
 msgid "Ticked for the therapeutic classes J01 (antibacterials); prescription only by default."
 msgstr "Coché pour les classes thérapeutiques J01 (antibactériens) ; sur ordonnance par défaut."
 
@@ -1743,8 +1793,7 @@ msgid "Till count"
 msgstr "Nombre de caisses"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__config_ids
-#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.pharmacie_view_form
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__config_ids model_terms:ir.ui.view,arch_db:chantrea_pharmacie.pharmacie_view_form
 msgid "Tills"
 msgstr "Caisses"
 
@@ -1760,9 +1809,7 @@ msgid "To do before opening"
 msgstr "À faire avant l'ouverture"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields.selection,name:chantrea_pharmacie.selection__chantrea_pharmacie__etat_licence__a_renouveler
-#: model:ir.model.fields.selection,name:chantrea_pharmacie.selection__chantrea_pharmacie_licence__etat__a_renouveler
-#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.licence_view_search
+#: model:ir.model.fields.selection,name:chantrea_pharmacie.selection__chantrea_pharmacie__etat_licence__a_renouveler model:ir.model.fields.selection,name:chantrea_pharmacie.selection__chantrea_pharmacie_licence__etat__a_renouveler model_terms:ir.ui.view,arch_db:chantrea_pharmacie.licence_view_search
 msgid "To renew"
 msgstr "À renouveler"
 
@@ -1772,14 +1819,12 @@ msgid "Topical"
 msgstr "Cutanée"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__type_id
-#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.licence_view_search
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__type_id model_terms:ir.ui.view,arch_db:chantrea_pharmacie.licence_view_search
 msgid "Type"
 msgstr "Type"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_pharmacie__activity_exception_decoration
-#: model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_pharmacie_licence__activity_exception_decoration
+#: model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_pharmacie__activity_exception_decoration model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_pharmacie_licence__activity_exception_decoration
 msgid "Type of the exception activity on record."
 msgstr "Type d'activité d'exception enregistrée."
 
@@ -1787,6 +1832,16 @@ msgstr "Type d'activité d'exception enregistrée."
 #: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture_ligne__cout
 msgid "Unit cost"
 msgstr "Coût unitaire"
+
+#. module: chantrea_pharmacie
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_posologie_mixin__chantrea_poso_unite model:ir.model.fields,field_description:chantrea_pharmacie.field_product_product__chantrea_poso_unite model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__chantrea_poso_unite
+msgid "Unit of the dose"
+msgstr "Unité de la prise"
+
+#. module: chantrea_pharmacie
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.product_template_view_form
+msgid "Usual dosage"
+msgstr "Posologie habituelle"
 
 #. module: chantrea_pharmacie
 #: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__vat
@@ -1799,9 +1854,7 @@ msgid "Vaginal"
 msgstr "Vaginale"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields.selection,name:chantrea_pharmacie.selection__chantrea_pharmacie__etat_licence__valide
-#: model:ir.model.fields.selection,name:chantrea_pharmacie.selection__chantrea_pharmacie_licence__etat__valide
-#: model:ir.model.fields.selection,name:chantrea_pharmacie.selection__product_template__chantrea_etat_visa__valide
+#: model:ir.model.fields.selection,name:chantrea_pharmacie.selection__chantrea_pharmacie__etat_licence__valide model:ir.model.fields.selection,name:chantrea_pharmacie.selection__chantrea_pharmacie_licence__etat__valide model:ir.model.fields.selection,name:chantrea_pharmacie.selection__product_template__chantrea_etat_visa__valide
 msgid "Valid"
 msgstr "Valide"
 
@@ -1836,22 +1889,24 @@ msgid "Warning"
 msgstr "Avertissement"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__website_message_ids
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__website_message_ids
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__website_message_ids model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__website_message_ids
 msgid "Website Messages"
 msgstr "Messages du site web"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_pharmacie__website_message_ids
-#: model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_pharmacie_licence__website_message_ids
+#: model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_pharmacie__website_message_ids model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_pharmacie_licence__website_message_ids
 msgid "Website communication history"
 msgstr "Historique de communication du site web"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,help:chantrea_pharmacie.field_res_company__chantrea_controle_visa
-#: model:ir.model.fields,help:chantrea_pharmacie.field_res_config_settings__chantrea_controle_visa
+#: model:ir.model.fields,help:chantrea_pharmacie.field_res_company__chantrea_controle_visa model:ir.model.fields,help:chantrea_pharmacie.field_res_config_settings__chantrea_controle_visa
 msgid "What happens when a medicine without a valid Ministry of Health registration (visa) is sold: nothing, a warning, or the sale is refused."
 msgstr "Ce qui se passe quand un médicament sans enregistrement valide au Ministère de la Santé (visa) est vendu : rien, un avertissement, ou la vente est refusée."
+
+#. module: chantrea_pharmacie
+#: model:ir.model.fields.selection,name:chantrea_pharmacie.selection__chantrea_posologie_mixin__chantrea_poso_repas__pendant model:ir.model.fields.selection,name:chantrea_pharmacie.selection__pos_order_line__chantrea_poso_repas__pendant model:ir.model.fields.selection,name:chantrea_pharmacie.selection__product_template__chantrea_poso_repas__pendant
+msgid "With meals"
+msgstr "Pendant le repas"
 
 #. module: chantrea_pharmacie
 #: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__zip
@@ -1874,8 +1929,7 @@ msgid "e.g. 500 mg"
 msgstr "par ex. 500 mg"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,help:chantrea_pharmacie.field_product_product__chantrea_dosage
-#: model:ir.model.fields,help:chantrea_pharmacie.field_product_template__chantrea_dosage
+#: model:ir.model.fields,help:chantrea_pharmacie.field_product_product__chantrea_dosage model:ir.model.fields,help:chantrea_pharmacie.field_product_template__chantrea_dosage
 msgid "e.g. 500 mg, 250 mg/5 ml."
 msgstr "par ex. 500 mg, 250 mg/5 ml."
 
@@ -1888,6 +1942,11 @@ msgstr "par ex. Amoxicilline"
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.pharmacie_view_form
 msgid "e.g. Phnom Penh Central Pharmacy"
 msgstr "par ex. Pharmacie centrale de Phnom Penh"
+
+#. module: chantrea_pharmacie
+#: model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_interaction__a_dci
+msgid "e.g. Warfarin. Empty: use the class."
+msgstr "ex. Warfarine. Vide : utiliser la classe."
 
 #. module: chantrea_pharmacie
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.stock_ouverture_view_form
@@ -1916,6 +1975,11 @@ msgstr "le lot %(lot)s existe déjà avec une autre date de péremption (%(date)
 #: code:addons/chantrea_pharmacie/wizard/stock_ouverture.py:0
 msgid "lot number required"
 msgstr "numéro de lot obligatoire"
+
+#. module: chantrea_pharmacie
+#: model:ir.model.fields.selection,name:chantrea_pharmacie.selection__chantrea_posologie_mixin__chantrea_poso_unite__ml model:ir.model.fields.selection,name:chantrea_pharmacie.selection__pos_order_line__chantrea_poso_unite__ml model:ir.model.fields.selection,name:chantrea_pharmacie.selection__product_template__chantrea_poso_unite__ml
+msgid "ml"
+msgstr "ml"
 
 #. module: chantrea_pharmacie
 #. odoo-python

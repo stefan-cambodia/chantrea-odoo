@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 23:35+0000\n"
+"POT-Creation-Date: 2026-12-04 08:34+0000\n"
 "PO-Revision-Date: 2026-11-30 06:07+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -33,6 +33,16 @@ msgstr "%(product)s ជាឱសថ៖ ត្រូវតាមដានក្�
 #: code:addons/chantrea_pharmacie/wizard/stock_ouverture.py:0
 msgid "%s is not a stored product"
 msgstr "%s មិនមែនជាផលិតផលដែលមានស្តុកទេ"
+
+#. module: chantrea_pharmacie
+#: model:ir.model.fields,help:chantrea_pharmacie.field_product_product__chantrea_age_min model:ir.model.fields,help:chantrea_pharmacie.field_product_template__chantrea_age_min
+msgid "0: no limit."
+msgstr "0៖ គ្មានកំណត់។"
+
+#. module: chantrea_pharmacie
+#: model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_posologie_mixin__chantrea_poso_duree model:ir.model.fields,help:chantrea_pharmacie.field_product_product__chantrea_poso_duree model:ir.model.fields,help:chantrea_pharmacie.field_product_template__chantrea_poso_duree
+msgid "0: not given (long-term treatment)."
+msgstr "0៖ មិនបានកំណត់ (ការព្យាបាលរយៈពេលវែង)។"
 
 #. module: chantrea_pharmacie
 #: model:ir.model.fields.selection,name:chantrea_pharmacie.selection__product_template__chantrea_conservation__froid
@@ -76,41 +86,32 @@ msgid "ATC code"
 msgstr "លេខកូដ ATC"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__message_needaction
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__message_needaction
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__message_needaction model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__message_needaction
 msgid "Action Needed"
 msgstr "ត្រូវការសកម្មភាព"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__active
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_classe__active
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_forme__active
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_type_licence__active
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_voie__active
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_interaction__active model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__active model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_classe__active model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_forme__active model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_type_licence__active model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_voie__active
 msgid "Active"
 msgstr "សកម្ម"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__activity_ids
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__activity_ids
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__activity_ids model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__activity_ids
 msgid "Activities"
 msgstr "សកម្មភាព"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__activity_exception_decoration
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__activity_exception_decoration
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__activity_exception_decoration model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__activity_exception_decoration
 msgid "Activity Exception Decoration"
 msgstr "ការតុបតែងករណីលើកលែងនៃសកម្មភាព"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__activity_state
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__activity_state
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__activity_state model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__activity_state
 msgid "Activity State"
 msgstr "ស្ថានភាពសកម្មភាព"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__activity_type_icon
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__activity_type_icon
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__activity_type_icon model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__activity_type_icon
 msgid "Activity Type Icon"
 msgstr "រូបតំណាងប្រភេទសកម្មភាព"
 
@@ -118,6 +119,21 @@ msgstr "រូបតំណាងប្រភេទសកម្មភាព"
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.pharmacie_view_form
 msgid "Address"
 msgstr "អាសយដ្ឋាន"
+
+#. module: chantrea_pharmacie
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_interaction__conseil_en
+msgid "Advice (English)"
+msgstr "ដំបូន្មាន (អង់គ្លេស)"
+
+#. module: chantrea_pharmacie
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_interaction__conseil_km
+msgid "Advice (Khmer)"
+msgstr "ដំបូន្មាន (ខ្មែរ)"
+
+#. module: chantrea_pharmacie
+#: model:ir.model.fields.selection,name:chantrea_pharmacie.selection__chantrea_posologie_mixin__chantrea_poso_repas__apres model:ir.model.fields.selection,name:chantrea_pharmacie.selection__pos_order_line__chantrea_poso_repas__apres model:ir.model.fields.selection,name:chantrea_pharmacie.selection__product_template__chantrea_poso_repas__apres
+msgid "After meals"
+msgstr "ក្រោយបាយ"
 
 #. module: chantrea_pharmacie
 #: model:chantrea.pharmacie.classe,name:chantrea_pharmacie.classe_atc_c09
@@ -145,8 +161,7 @@ msgid "Antibacterials for systemic use"
 msgstr "ថ្នាំប្រឆាំងបាក់តេរីសម្រាប់ប្រើក្នុងខ្លួន"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_product__chantrea_antibiotique
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__chantrea_antibiotique
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_product__chantrea_antibiotique model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__chantrea_antibiotique
 msgid "Antibiotic"
 msgstr "អង់ទីប៊ីយ៉ូទិក"
 
@@ -196,9 +211,12 @@ msgid "Antiprotozoals"
 msgstr "ថ្នាំប្រឆាំងប្រូតូហ្សូអ៊ែរ"
 
 #. module: chantrea_pharmacie
-#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.classe_view_search
-#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.pharmacie_view_form
-#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.pharmacie_view_search
+#: model:ir.model.fields.selection,name:chantrea_pharmacie.selection__chantrea_posologie_mixin__chantrea_poso_unite__application model:ir.model.fields.selection,name:chantrea_pharmacie.selection__pos_order_line__chantrea_poso_unite__application model:ir.model.fields.selection,name:chantrea_pharmacie.selection__product_template__chantrea_poso_unite__application
+msgid "Application"
+msgstr "ការលាប"
+
+#. module: chantrea_pharmacie
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.classe_view_search model_terms:ir.ui.view,arch_db:chantrea_pharmacie.interaction_view_search model_terms:ir.ui.view,arch_db:chantrea_pharmacie.pharmacie_view_form model_terms:ir.ui.view,arch_db:chantrea_pharmacie.pharmacie_view_search
 msgid "Archived"
 msgstr "បានទុកក្នុងបណ្ណសារ"
 
@@ -208,10 +226,24 @@ msgid "Assistant / Cashier"
 msgstr "ជំនួយការ / អ្នកគិតលុយ"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__message_attachment_count
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__message_attachment_count
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__message_attachment_count model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__message_attachment_count
 msgid "Attachment Count"
 msgstr "ចំនួនឯកសារភ្ជាប់"
+
+#. module: chantrea_pharmacie
+#: model:ir.model.fields.selection,name:chantrea_pharmacie.selection__chantrea_interaction__gravite__eviter
+msgid "Avoid"
+msgstr "គួរជៀសវាង"
+
+#. module: chantrea_pharmacie
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_posologie_mixin__chantrea_poso_coucher model:ir.model.fields,field_description:chantrea_pharmacie.field_product_product__chantrea_poso_coucher model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__chantrea_poso_coucher
+msgid "Bedtime"
+msgstr "មុនចូលគេង"
+
+#. module: chantrea_pharmacie
+#: model:ir.model.fields.selection,name:chantrea_pharmacie.selection__chantrea_posologie_mixin__chantrea_poso_repas__avant model:ir.model.fields.selection,name:chantrea_pharmacie.selection__pos_order_line__chantrea_poso_repas__avant model:ir.model.fields.selection,name:chantrea_pharmacie.selection__product_template__chantrea_poso_repas__avant
+msgid "Before meals"
+msgstr "មុនបាយ"
 
 #. module: chantrea_pharmacie
 #: model:ir.model.fields.selection,name:chantrea_pharmacie.selection__product_template__chantrea_conservation__moins_25
@@ -229,20 +261,22 @@ msgid "Blood and blood forming organs"
 msgstr "ឈាម និងសរីរាង្គបង្កើតឈាម"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__company_id
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__company_id
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__company_id model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__company_id
 msgid "Branch"
 msgstr "សាខា"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_pharmacie__company_id
-#: model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_pharmacie_licence__company_id
+#: model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_pharmacie__company_id model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_pharmacie_licence__company_id
 msgid "Branch of the company that runs this pharmacy. Created with the pharmacy."
 msgstr "សាខារបស់ក្រុមហ៊ុនដែលដំណើរការឱសថស្ថាននេះ។ បង្កើតជាមួយឱសថស្ថាន។"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,help:chantrea_pharmacie.field_hr_employee__chantrea_pharmacien
-#: model:ir.model.fields,help:chantrea_pharmacie.field_hr_employee_public__chantrea_pharmacien
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_product__chantrea_allaitement model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__chantrea_allaitement
+msgid "Breastfeeding"
+msgstr "ការបំបៅដោះកូន"
+
+#. module: chantrea_pharmacie
+#: model:ir.model.fields,help:chantrea_pharmacie.field_hr_employee__chantrea_pharmacien model:ir.model.fields,help:chantrea_pharmacie.field_hr_employee_public__chantrea_pharmacien
 msgid "Can approve prescriptions and dispensing exceptions at the till with their PIN."
 msgstr "អាចអនុម័តវេជ្ជបញ្ជា និងការលើកលែងនៅបញ្ជរគិតប្រាក់ដោយប្រើលេខ PIN។"
 
@@ -252,7 +286,7 @@ msgid "Cancel"
 msgstr "បោះបង់"
 
 #. module: chantrea_pharmacie
-#: model:chantrea.pharmacie.forme,name:chantrea_pharmacie.forme_capsule
+#: model:chantrea.pharmacie.forme,name:chantrea_pharmacie.forme_capsule model:ir.model.fields.selection,name:chantrea_pharmacie.selection__chantrea_posologie_mixin__chantrea_poso_unite__capsule model:ir.model.fields.selection,name:chantrea_pharmacie.selection__pos_order_line__chantrea_poso_unite__capsule model:ir.model.fields.selection,name:chantrea_pharmacie.selection__product_template__chantrea_poso_unite__capsule
 msgid "Capsule"
 msgstr "គ្រាប់ថ្នាំកន្សោម"
 
@@ -297,14 +331,22 @@ msgid "City"
 msgstr "ក្រុង"
 
 #. module: chantrea_pharmacie
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_interaction__a_classe_id
+msgid "Class A"
+msgstr "ថ្នាក់ A"
+
+#. module: chantrea_pharmacie
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_interaction__b_classe_id
+msgid "Class B"
+msgstr "ថ្នាក់ B"
+
+#. module: chantrea_pharmacie
 #: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__code
 msgid "Code"
 msgstr "កូដ"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_product__chantrea_chaine_froid
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__chantrea_chaine_froid
-#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.product_template_view_search
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_product__chantrea_chaine_froid model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__chantrea_chaine_froid model_terms:ir.ui.view,arch_db:chantrea_pharmacie.product_template_view_search
 msgid "Cold chain"
 msgstr "ខ្សែសង្វាក់ត្រជាក់"
 
@@ -329,6 +371,16 @@ msgid "Configuration"
 msgstr "កំណត់ផ្លាស់ប្តូរ"
 
 #. module: chantrea_pharmacie
+#: model:ir.model.fields.selection,name:chantrea_pharmacie.selection__chantrea_interaction__gravite__contre_indique model:ir.model.fields.selection,name:chantrea_pharmacie.selection__product_template__chantrea_allaitement__contre_indique model:ir.model.fields.selection,name:chantrea_pharmacie.selection__product_template__chantrea_grossesse__contre_indique model_terms:ir.ui.view,arch_db:chantrea_pharmacie.interaction_view_search
+msgid "Contraindicated"
+msgstr "ហាមប្រើ"
+
+#. module: chantrea_pharmacie
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.product_template_view_form
+msgid "Contraindications"
+msgstr "ករណីហាមប្រើ"
+
+#. module: chantrea_pharmacie
 #. odoo-python
 #: code:addons/chantrea_pharmacie/wizard/stock_ouverture.py:0
 msgid "Correct the %s line(s) in error in the file, then read it again."
@@ -345,8 +397,7 @@ msgid "Country"
 msgstr "ប្រទេស"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_product__chantrea_pays_origine_id
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__chantrea_pays_origine_id
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_product__chantrea_pays_origine_id model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__chantrea_pays_origine_id
 msgid "Country of origin"
 msgstr "ប្រទេសដើម"
 
@@ -372,26 +423,12 @@ msgid "Create your first pharmacy"
 msgstr "បង្កើតឱសថស្ថានដំបូងរបស់អ្នក"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__create_uid
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_classe__create_uid
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_forme__create_uid
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__create_uid
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_type_licence__create_uid
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_voie__create_uid
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture__create_uid
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture_ligne__create_uid
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_interaction__create_uid model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__create_uid model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_classe__create_uid model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_forme__create_uid model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__create_uid model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_type_licence__create_uid model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_voie__create_uid model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture__create_uid model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture_ligne__create_uid
 msgid "Created by"
 msgstr "បង្កើតដោយ"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__create_date
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_classe__create_date
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_forme__create_date
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__create_date
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_type_licence__create_date
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_voie__create_date
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture__create_date
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture_ligne__create_date
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_interaction__create_date model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__create_date model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_classe__create_date model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_forme__create_date model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__create_date model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_type_licence__create_date model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_voie__create_date model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture__create_date model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture_ligne__create_date
 msgid "Created on"
 msgstr "បង្កើតនៅ"
 
@@ -427,49 +464,59 @@ msgid "Dermatologicals"
 msgstr "ឱសថរោគស្បែក"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_product__chantrea_delivrance
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__chantrea_delivrance
-#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.product_template_view_search
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_product__chantrea_delivrance model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__chantrea_delivrance model_terms:ir.ui.view,arch_db:chantrea_pharmacie.product_template_view_search
 msgid "Dispensing"
 msgstr "ការផ្តល់ឱសថ"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__display_name
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_classe__display_name
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_forme__display_name
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__display_name
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_type_licence__display_name
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_voie__display_name
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture__display_name
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture_ligne__display_name
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_hr_employee__display_name
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_hr_employee_public__display_name
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_pos_config__display_name
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__display_name
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_res_company__display_name
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_interaction__display_name model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__display_name model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_classe__display_name model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_forme__display_name model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__display_name model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_type_licence__display_name model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_voie__display_name model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_posologie_mixin__display_name model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture__display_name model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture_ligne__display_name model:ir.model.fields,field_description:chantrea_pharmacie.field_hr_employee__display_name model:ir.model.fields,field_description:chantrea_pharmacie.field_hr_employee_public__display_name model:ir.model.fields,field_description:chantrea_pharmacie.field_pos_config__display_name model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__display_name model:ir.model.fields,field_description:chantrea_pharmacie.field_res_company__display_name model:ir.model.fields,field_description:chantrea_pharmacie.field_res_config_settings__display_name
 msgid "Display Name"
 msgstr "ឈ្មោះសំរាប់បង្ហាញ"
 
 #. module: chantrea_pharmacie
-#: model:ir.model,name:chantrea_pharmacie.model_chantrea_pharmacie_forme
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_forme__name
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_product__chantrea_forme_id
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__chantrea_forme_id
+#: model:ir.model,name:chantrea_pharmacie.model_chantrea_pharmacie_forme model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_forme__name model:ir.model.fields,field_description:chantrea_pharmacie.field_product_product__chantrea_forme_id model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__chantrea_forme_id
 msgid "Dosage form"
 msgstr "ទម្រង់ឱសថ"
 
 #. module: chantrea_pharmacie
-#: model:ir.actions.act_window,name:chantrea_pharmacie.action_formes
-#: model:ir.ui.menu,name:chantrea_pharmacie.menu_formes
-#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.forme_view_list
+#: model:ir.actions.act_window,name:chantrea_pharmacie.action_formes model:ir.ui.menu,name:chantrea_pharmacie.menu_formes model_terms:ir.ui.view,arch_db:chantrea_pharmacie.forme_view_list
 msgid "Dosage forms"
 msgstr "ទម្រង់ឱសថ"
+
+#. module: chantrea_pharmacie
+#: model:ir.model,name:chantrea_pharmacie.model_chantrea_posologie_mixin
+msgid "Dosage instructions"
+msgstr "របៀបប្រើប្រាស់"
+
+#. module: chantrea_pharmacie
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_posologie_mixin__chantrea_poso_note model:ir.model.fields,field_description:chantrea_pharmacie.field_product_product__chantrea_poso_note model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__chantrea_poso_note
+msgid "Dosage note"
+msgstr "កំណត់ចំណាំអំពីការប្រើ"
+
+#. module: chantrea_pharmacie
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_posologie_mixin__chantrea_poso_quantite model:ir.model.fields,field_description:chantrea_pharmacie.field_product_product__chantrea_poso_quantite model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__chantrea_poso_quantite
+msgid "Dose per intake"
+msgstr "កម្រិតក្នុងមួយដង"
 
 #. module: chantrea_pharmacie
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.stock_ouverture_view_form
 msgid "Download the template"
 msgstr "ទាញយកគំរូ"
+
+#. module: chantrea_pharmacie
+#: model:ir.model.fields.selection,name:chantrea_pharmacie.selection__chantrea_posologie_mixin__chantrea_poso_unite__drop model:ir.model.fields.selection,name:chantrea_pharmacie.selection__pos_order_line__chantrea_poso_unite__drop model:ir.model.fields.selection,name:chantrea_pharmacie.selection__product_template__chantrea_poso_unite__drop
+msgid "Drop"
+msgstr "ដំណក់"
+
+#. module: chantrea_pharmacie
+#: model:ir.model,name:chantrea_pharmacie.model_chantrea_interaction
+msgid "Drug interaction"
+msgstr "អន្តរកម្មឱសថ"
+
+#. module: chantrea_pharmacie
+#: model:ir.actions.act_window,name:chantrea_pharmacie.action_interactions model:ir.ui.menu,name:chantrea_pharmacie.menu_interactions model_terms:ir.ui.view,arch_db:chantrea_pharmacie.interaction_view_list model_terms:ir.ui.view,arch_db:chantrea_pharmacie.interaction_view_search
+msgid "Drug interactions"
+msgstr "អន្តរកម្មឱសថ"
 
 #. module: chantrea_pharmacie
 #: model:chantrea.pharmacie.classe,name:chantrea_pharmacie.classe_atc_a02
@@ -482,9 +529,25 @@ msgid "Drugs used in diabetes"
 msgstr "ថ្នាំព្យាបាលជំងឺទឹកនោមផ្អែម"
 
 #. module: chantrea_pharmacie
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_posologie_mixin__chantrea_poso_duree model:ir.model.fields,field_description:chantrea_pharmacie.field_product_product__chantrea_poso_duree model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__chantrea_poso_duree
+msgid "Duration (days)"
+msgstr "រយៈពេល (ថ្ងៃ)"
+
+#. module: chantrea_pharmacie
 #: model_terms:ir.actions.act_window,help:chantrea_pharmacie.action_pharmacies
 msgid "Each pharmacy gets its own branch, warehouse and tills."
 msgstr "ឱសថស្ថាននីមួយៗមានសាខា ឃ្លាំង និងបញ្ជរគិតប្រាក់ផ្ទាល់ខ្លួន។"
+
+#. module: chantrea_pharmacie
+#. odoo-python
+#: code:addons/chantrea_pharmacie/models/interaction.py:0
+msgid "Each side of an interaction needs a generic name or a class."
+msgstr "ផ្នែកនីមួយៗនៃអន្តរកម្ម ត្រូវការឈ្មោះទូទៅ ឬថ្នាក់។"
+
+#. module: chantrea_pharmacie
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.product_template_view_form
+msgid "Each time"
+msgstr "ម្តងៗ"
 
 #. module: chantrea_pharmacie
 #: model:chantrea.pharmacie.forme,name:chantrea_pharmacie.forme_ear_drops
@@ -517,6 +580,11 @@ msgid "Errors"
 msgstr "កំហុស"
 
 #. module: chantrea_pharmacie
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_posologie_mixin__chantrea_poso_soir model:ir.model.fields,field_description:chantrea_pharmacie.field_product_product__chantrea_poso_soir model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__chantrea_poso_soir
+msgid "Evening"
+msgstr "ល្ងាច"
+
+#. module: chantrea_pharmacie
 #: model:res.groups,comment:chantrea_pharmacie.groupe_manager
 msgid "Everything a pharmacist can do, plus pharmacies, licences, medicines and settings, in every pharmacy they have access to."
 msgstr "អ្វីៗទាំងអស់ដែលឱសថការីអាចធ្វើ បូករួមទាំងឱសថស្ថាន អាជ្ញាប័ណ្ណ ឱសថ និងការកំណត់ ក្នុងគ្រប់ឱសថស្ថានដែលខ្លួនមានសិទ្ធិចូល។"
@@ -527,11 +595,7 @@ msgid "Everything an assistant can do, plus prescriptions, dispensing exceptions
 msgstr "អ្វីៗទាំងអស់ដែលជំនួយការអាចធ្វើ បូករួមទាំងវេជ្ជបញ្ជា ការលើកលែង ឡូត៍ ការទទួលទំនិញ និងការផ្ទេរ នៃឱសថស្ថានដែលខ្លួនត្រូវបានចាត់តាំង។"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture_ligne__perime
-#: model:ir.model.fields.selection,name:chantrea_pharmacie.selection__chantrea_pharmacie__etat_licence__expiree
-#: model:ir.model.fields.selection,name:chantrea_pharmacie.selection__chantrea_pharmacie_licence__etat__expiree
-#: model:ir.model.fields.selection,name:chantrea_pharmacie.selection__product_template__chantrea_etat_visa__expire
-#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.licence_view_search
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture_ligne__perime model:ir.model.fields.selection,name:chantrea_pharmacie.selection__chantrea_pharmacie__etat_licence__expiree model:ir.model.fields.selection,name:chantrea_pharmacie.selection__chantrea_pharmacie_licence__etat__expiree model:ir.model.fields.selection,name:chantrea_pharmacie.selection__product_template__chantrea_etat_visa__expire model_terms:ir.ui.view,arch_db:chantrea_pharmacie.licence_view_search
 msgid "Expired"
 msgstr "ផុតកំណត់"
 
@@ -576,8 +640,7 @@ msgid "File (CSV)"
 msgstr "ឯកសារ (CSV)"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__piece_jointe_nom
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture__nom_fichier
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__piece_jointe_nom model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture__nom_fichier
 msgid "File name"
 msgstr "ឈ្មោះឯកសារ"
 
@@ -587,22 +650,24 @@ msgid "Film-coated tablet"
 msgstr "គ្រាប់ថ្នាំស្រោប"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__message_follower_ids
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__message_follower_ids
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__message_follower_ids model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__message_follower_ids
 msgid "Followers"
 msgstr "អ្នកតាមដាន"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__message_partner_ids
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__message_partner_ids
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__message_partner_ids model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__message_partner_ids
 msgid "Followers (Partners)"
 msgstr "អ្នកតាមដាន (ដៃគូ)"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_pharmacie__activity_type_icon
-#: model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_pharmacie_licence__activity_type_icon
+#: model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_pharmacie__activity_type_icon model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_pharmacie_licence__activity_type_icon
 msgid "Font awesome icon e.g. fa-tasks"
 msgstr "រូបតំណាង Font Awesome ឧ. fa-tasks"
+
+#. module: chantrea_pharmacie
+#: model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_posologie_mixin__chantrea_poso_note model:ir.model.fields,help:chantrea_pharmacie.field_product_product__chantrea_poso_note model:ir.model.fields,help:chantrea_pharmacie.field_product_template__chantrea_poso_note
+msgid "Free advice, e.g. shake well, keep in the fridge."
+msgstr "ដំបូន្មានសេរី ឧ. អង្រួនឱ្យល្អ រក្សាក្នុងទូទឹកកក។"
 
 #. module: chantrea_pharmacie
 #: model:ir.model.fields.selection,name:chantrea_pharmacie.selection__product_template__chantrea_conservation__congele
@@ -620,10 +685,29 @@ msgid "Gel"
 msgstr "ជែល"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_product__chantrea_dci
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__chantrea_dci
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_product__chantrea_cle_generique model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__chantrea_cle_generique
+msgid "Generic key"
+msgstr "កូនសោឈ្មោះទូទៅ"
+
+#. module: chantrea_pharmacie
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_product__chantrea_dci model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__chantrea_dci
 msgid "Generic name (INN)"
 msgstr "ឈ្មោះទូទៅ (INN)"
+
+#. module: chantrea_pharmacie
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_interaction__a_dci
+msgid "Generic name A"
+msgstr "ឈ្មោះទូទៅ A"
+
+#. module: chantrea_pharmacie
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_interaction__b_dci
+msgid "Generic name B"
+msgstr "ឈ្មោះទូទៅ B"
+
+#. module: chantrea_pharmacie
+#: model:ir.model.fields,help:chantrea_pharmacie.field_product_product__chantrea_cle_generique model:ir.model.fields,help:chantrea_pharmacie.field_product_template__chantrea_cle_generique
+msgid "Generic name, strength and dosage form, normalised: medicines with the same key are equivalents."
+msgstr "ឈ្មោះទូទៅ កម្រិតថ្នាំ និងទម្រង់ឱសថ៖ ឱសថដែលមានកូនសោដូចគ្នា គឺជាឱសថស្មើគ្នា។"
 
 #. module: chantrea_pharmacie
 #: model:chantrea.pharmacie.classe,name:chantrea_pharmacie.classe_atc_g
@@ -631,38 +715,22 @@ msgid "Genito-urinary system and sex hormones"
 msgstr "ប្រព័ន្ធប្រដាប់បន្តពូជ ផ្លូវទឹកនោម និងអរម៉ូនភេទ"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__has_message
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__has_message
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__has_message model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__has_message
 msgid "Has Message"
 msgstr "មានសារ"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__id
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_classe__id
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_forme__id
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__id
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_type_licence__id
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_voie__id
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture__id
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture_ligne__id
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_hr_employee__id
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_hr_employee_public__id
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_pos_config__id
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__id
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_res_company__id
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_res_config_settings__id
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_interaction__id model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__id model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_classe__id model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_forme__id model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__id model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_type_licence__id model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_voie__id model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_posologie_mixin__id model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture__id model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture_ligne__id model:ir.model.fields,field_description:chantrea_pharmacie.field_hr_employee__id model:ir.model.fields,field_description:chantrea_pharmacie.field_hr_employee_public__id model:ir.model.fields,field_description:chantrea_pharmacie.field_pos_config__id model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__id model:ir.model.fields,field_description:chantrea_pharmacie.field_res_company__id model:ir.model.fields,field_description:chantrea_pharmacie.field_res_config_settings__id
 msgid "ID"
 msgstr "ID"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__activity_exception_icon
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__activity_exception_icon
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__activity_exception_icon model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__activity_exception_icon
 msgid "Icon"
 msgstr "រូបតំណាង"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_pharmacie__activity_exception_icon
-#: model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_pharmacie_licence__activity_exception_icon
+#: model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_pharmacie__activity_exception_icon model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_pharmacie_licence__activity_exception_icon
 msgid "Icon to indicate an exception activity."
 msgstr "រូបតំណាងសម្រាប់បង្ហាញសកម្មភាពលើកលែង។"
 
@@ -672,16 +740,12 @@ msgid "Identification"
 msgstr "អត្តសញ្ញាណ"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_pharmacie__message_needaction
-#: model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_pharmacie_licence__message_needaction
+#: model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_pharmacie__message_needaction model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_pharmacie_licence__message_needaction
 msgid "If checked, new messages require your attention."
 msgstr "បើធីក សារថ្មីត្រូវការការយកចិត្តទុកដាក់ពីអ្នក។"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_pharmacie__message_has_error
-#: model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_pharmacie__message_has_sms_error
-#: model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_pharmacie_licence__message_has_error
-#: model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_pharmacie_licence__message_has_sms_error
+#: model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_pharmacie__message_has_error model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_pharmacie__message_has_sms_error model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_pharmacie_licence__message_has_error model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_pharmacie_licence__message_has_sms_error
 msgid "If checked, some messages have a delivery error."
 msgstr "បើធីក សារខ្លះមានបញ្ហាក្នុងការផ្ញើ។"
 
@@ -723,8 +787,12 @@ msgid "Injection"
 msgstr "ថ្នាំចាក់"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,help:chantrea_pharmacie.field_product_product__chantrea_dci
-#: model:ir.model.fields,help:chantrea_pharmacie.field_product_template__chantrea_dci
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_interaction__name
+msgid "Interaction"
+msgstr "អន្តរកម្ម"
+
+#. module: chantrea_pharmacie
+#: model:ir.model.fields,help:chantrea_pharmacie.field_product_product__chantrea_dci model:ir.model.fields,help:chantrea_pharmacie.field_product_template__chantrea_dci
 msgid "International non-proprietary name, e.g. Amoxicillin."
 msgstr "ឈ្មោះទូទៅអន្តរជាតិ ឧ. Amoxicillin។"
 
@@ -739,8 +807,7 @@ msgid "Intravenous"
 msgstr "ចាក់តាមសរសៃឈាមវ៉ែន"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__message_is_follower
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__message_is_follower
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__message_is_follower model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__message_is_follower
 msgid "Is Follower"
 msgstr "ជាអ្នកតាមដាន"
 
@@ -750,26 +817,12 @@ msgid "Issued on"
 msgstr "ចេញនៅ"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__write_uid
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_classe__write_uid
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_forme__write_uid
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__write_uid
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_type_licence__write_uid
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_voie__write_uid
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture__write_uid
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture_ligne__write_uid
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_interaction__write_uid model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__write_uid model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_classe__write_uid model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_forme__write_uid model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__write_uid model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_type_licence__write_uid model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_voie__write_uid model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture__write_uid model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture_ligne__write_uid
 msgid "Last Updated by"
 msgstr "កែប្រែចុងក្រោយដោយ"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__write_date
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_classe__write_date
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_forme__write_date
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__write_date
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_type_licence__write_date
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_voie__write_date
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture__write_date
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture_ligne__write_date
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_interaction__write_date model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__write_date model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_classe__write_date model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_forme__write_date model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__write_date model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_type_licence__write_date model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_voie__write_date model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture__write_date model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture_ligne__write_date
 msgid "Last Updated on"
 msgstr "កែប្រែចុងក្រោយនៅ"
 
@@ -805,8 +858,7 @@ msgid "Licence in force"
 msgstr "អាជ្ញាប័ណ្ណកំពុងមានសុពលភាព"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_res_company__chantrea_alerte_licence_jours
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_res_config_settings__chantrea_alerte_licence_jours
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_res_company__chantrea_alerte_licence_jours model:ir.model.fields,field_description:chantrea_pharmacie.field_res_config_settings__chantrea_alerte_licence_jours
 msgid "Licence renewal alert (days)"
 msgstr "ការរំលឹកបន្តអាជ្ញាប័ណ្ណ (ថ្ងៃ)"
 
@@ -826,20 +878,12 @@ msgid "Licence type"
 msgstr "ប្រភេទអាជ្ញាប័ណ្ណ"
 
 #. module: chantrea_pharmacie
-#: model:ir.actions.act_window,name:chantrea_pharmacie.action_types_licence
-#: model:ir.ui.menu,name:chantrea_pharmacie.menu_types_licence
-#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.type_licence_view_list
+#: model:ir.actions.act_window,name:chantrea_pharmacie.action_types_licence model:ir.ui.menu,name:chantrea_pharmacie.menu_types_licence model_terms:ir.ui.view,arch_db:chantrea_pharmacie.type_licence_view_list
 msgid "Licence types"
 msgstr "ប្រភេទអាជ្ញាប័ណ្ណ"
 
 #. module: chantrea_pharmacie
-#: model:ir.actions.act_window,name:chantrea_pharmacie.action_licences
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__licence_ids
-#: model:ir.ui.menu,name:chantrea_pharmacie.menu_licences
-#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.licence_view_list
-#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.licence_view_search
-#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.pharmacie_view_form
-#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.res_config_settings_view_form
+#: model:ir.actions.act_window,name:chantrea_pharmacie.action_licences model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__licence_ids model:ir.ui.menu,name:chantrea_pharmacie.menu_licences model_terms:ir.ui.view,arch_db:chantrea_pharmacie.licence_view_list model_terms:ir.ui.view,arch_db:chantrea_pharmacie.licence_view_search model_terms:ir.ui.view,arch_db:chantrea_pharmacie.pharmacie_view_form model_terms:ir.ui.view,arch_db:chantrea_pharmacie.res_config_settings_view_form
 msgid "Licences"
 msgstr "អាជ្ញាប័ណ្ណ"
 
@@ -865,15 +909,17 @@ msgid "Lot"
 msgstr "ឡូត៍"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_product__chantrea_fabricant_id
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__chantrea_fabricant_id
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_product__chantrea_fabricant_id model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__chantrea_fabricant_id
 msgid "Manufacturer"
 msgstr "អ្នកផលិត"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_product__chantrea_medicament
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__chantrea_medicament
-#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.product_template_view_form
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_posologie_mixin__chantrea_poso_repas model:ir.model.fields,field_description:chantrea_pharmacie.field_product_product__chantrea_poso_repas model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__chantrea_poso_repas
+msgid "Meals"
+msgstr "អាហារ"
+
+#. module: chantrea_pharmacie
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_product__chantrea_medicament model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__chantrea_medicament model_terms:ir.ui.view,arch_db:chantrea_pharmacie.product_template_view_form
 msgid "Medicine"
 msgstr "ឱសថ"
 
@@ -883,17 +929,12 @@ msgid "Medicine sold without a valid Ministry of Health registration number. Sha
 msgstr "ឱសថលក់ដោយគ្មានលេខចុះបញ្ជីត្រឹមត្រូវពីក្រសួងសុខាភិបាល។ ការកំណត់រួមសម្រាប់គ្រប់ឱសថស្ថានរបស់ក្រុមហ៊ុន។"
 
 #. module: chantrea_pharmacie
-#: model:ir.actions.act_window,name:chantrea_pharmacie.action_medicaments
-#: model:ir.ui.menu,name:chantrea_pharmacie.menu_medicaments
-#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.medicament_view_list
-#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.product_template_view_search
-#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.res_config_settings_view_form
+#: model:ir.actions.act_window,name:chantrea_pharmacie.action_medicaments model:ir.ui.menu,name:chantrea_pharmacie.menu_medicaments model_terms:ir.ui.view,arch_db:chantrea_pharmacie.medicament_view_list model_terms:ir.ui.view,arch_db:chantrea_pharmacie.product_template_view_search model_terms:ir.ui.view,arch_db:chantrea_pharmacie.res_config_settings_view_form
 msgid "Medicines"
 msgstr "ឱសថ"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,help:chantrea_pharmacie.field_product_product__chantrea_medicament
-#: model:ir.model.fields,help:chantrea_pharmacie.field_product_template__chantrea_medicament
+#: model:ir.model.fields,help:chantrea_pharmacie.field_product_product__chantrea_medicament model:ir.model.fields,help:chantrea_pharmacie.field_product_template__chantrea_medicament
 msgid "Medicines are stored, tracked by lot with an expiry date, and sold first-expiry-first-out."
 msgstr "ឱសថត្រូវបានរក្សាទុកក្នុងស្តុក តាមដានតាមឡូត៍ដែលមានកាលបរិច្ឆេទផុតកំណត់ ហើយលក់តាមលំដាប់ «ផុតកំណត់មុន លក់មុន»។"
 
@@ -903,20 +944,22 @@ msgid "Medicines are tracked by lot with an expiry date and sold first-expiry-fi
 msgstr "ឱសថត្រូវបានតាមដានតាមឡូត៍ដែលមានកាលបរិច្ឆេទផុតកំណត់ ហើយលក់តាមលំដាប់ «ផុតកំណត់មុន លក់មុន»។"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__message_has_error
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__message_has_error
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__message_has_error model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__message_has_error
 msgid "Message Delivery error"
 msgstr "បញ្ហាក្នុងការផ្ញើសារ"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__message_ids
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__message_ids
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__message_ids model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__message_ids
 msgid "Messages"
 msgstr "សារ"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,help:chantrea_pharmacie.field_product_product__chantrea_visa_numero
-#: model:ir.model.fields,help:chantrea_pharmacie.field_product_template__chantrea_visa_numero
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_product__chantrea_age_min model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__chantrea_age_min
+msgid "Minimum age (years)"
+msgstr "អាយុអប្បបរមា (ឆ្នាំ)"
+
+#. module: chantrea_pharmacie
+#: model:ir.model.fields,help:chantrea_pharmacie.field_product_product__chantrea_visa_numero model:ir.model.fields,help:chantrea_pharmacie.field_product_template__chantrea_visa_numero
 msgid "Ministry of Health registration number of the medicine."
 msgstr "លេខចុះបញ្ជីឱសថនៅក្រសួងសុខាភិបាល។"
 
@@ -926,8 +969,7 @@ msgid "Ministry registration (visa)"
 msgstr "ការចុះបញ្ជីនៅក្រសួង (វីសា)"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_res_company__chantrea_controle_visa
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_res_config_settings__chantrea_controle_visa
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_res_company__chantrea_controle_visa model:ir.model.fields,field_description:chantrea_pharmacie.field_res_config_settings__chantrea_controle_visa
 msgid "Ministry registration check"
 msgstr "ការត្រួតពិនិត្យការចុះបញ្ជីនៅក្រសួង"
 
@@ -943,13 +985,17 @@ msgid "Missing columns: %s. Use the template (product, lot, expiration_date, qua
 msgstr "ខ្វះជួរឈរ ៖ %s។ សូមប្រើគំរូ (product, lot, expiration_date, quantity, unit_cost)។"
 
 #. module: chantrea_pharmacie
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_posologie_mixin__chantrea_poso_matin model:ir.model.fields,field_description:chantrea_pharmacie.field_product_product__chantrea_poso_matin model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__chantrea_poso_matin
+msgid "Morning"
+msgstr "ព្រឹក"
+
+#. module: chantrea_pharmacie
 #: model:chantrea.pharmacie.classe,name:chantrea_pharmacie.classe_atc_m
 msgid "Musculo-skeletal system"
 msgstr "ប្រព័ន្ធសាច់ដុំ និងឆ្អឹង"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__my_activity_date_deadline
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__my_activity_date_deadline
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__my_activity_date_deadline model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__my_activity_date_deadline
 msgid "My Activity Deadline"
 msgstr "ថ្ងៃកំណត់សកម្មភាពរបស់ខ្ញុំ"
 
@@ -999,20 +1045,17 @@ msgid "New till"
 msgstr "បញ្ជរគិតប្រាក់ថ្មី"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__activity_date_deadline
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__activity_date_deadline
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__activity_date_deadline model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__activity_date_deadline
 msgid "Next Activity Deadline"
 msgstr "ថ្ងៃកំណត់សកម្មភាពបន្ទាប់"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__activity_summary
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__activity_summary
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__activity_summary model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__activity_summary
 msgid "Next Activity Summary"
 msgstr "សេចក្តីសង្ខេបសកម្មភាពបន្ទាប់"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__activity_type_id
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__activity_type_id
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__activity_type_id model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__activity_type_id
 msgid "Next Activity Type"
 msgstr "ប្រភេទសកម្មភាពបន្ទាប់"
 
@@ -1032,10 +1075,24 @@ msgid "No check"
 msgstr "មិនត្រួតពិនិត្យ"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields.selection,name:chantrea_pharmacie.selection__chantrea_pharmacie__etat_licence__absente
-#: model:ir.model.fields.selection,name:chantrea_pharmacie.selection__chantrea_pharmacie_licence__etat__absente
+#: model_terms:ir.actions.act_window,help:chantrea_pharmacie.action_interactions
+msgid "No drug interaction recorded"
+msgstr "មិនទាន់មានអន្តរកម្មឱសថត្រូវបានកត់ត្រាទេ"
+
+#. module: chantrea_pharmacie
+#: model:ir.model.fields.selection,name:chantrea_pharmacie.selection__chantrea_pharmacie__etat_licence__absente model:ir.model.fields.selection,name:chantrea_pharmacie.selection__chantrea_pharmacie_licence__etat__absente
 msgid "No licence"
 msgstr "គ្មានអាជ្ញាប័ណ្ណ"
+
+#. module: chantrea_pharmacie
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_posologie_mixin__chantrea_poso_midi model:ir.model.fields,field_description:chantrea_pharmacie.field_product_product__chantrea_poso_midi model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__chantrea_poso_midi
+msgid "Noon"
+msgstr "ថ្ងៃត្រង់"
+
+#. module: chantrea_pharmacie
+#: model:ir.model.fields.selection,name:chantrea_pharmacie.selection__product_template__chantrea_allaitement__deconseille model:ir.model.fields.selection,name:chantrea_pharmacie.selection__product_template__chantrea_grossesse__deconseille
+msgid "Not recommended"
+msgstr "មិនណែនាំ"
 
 #. module: chantrea_pharmacie
 #: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__note
@@ -1043,32 +1100,27 @@ msgid "Notes"
 msgstr "កំណត់សម្គាល់"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__message_needaction_counter
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__message_needaction_counter
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__message_needaction_counter model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__message_needaction_counter
 msgid "Number of Actions"
 msgstr "ចំនួនសកម្មភាព"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,help:chantrea_pharmacie.field_res_company__chantrea_alerte_licence_jours
-#: model:ir.model.fields,help:chantrea_pharmacie.field_res_config_settings__chantrea_alerte_licence_jours
+#: model:ir.model.fields,help:chantrea_pharmacie.field_res_company__chantrea_alerte_licence_jours model:ir.model.fields,help:chantrea_pharmacie.field_res_config_settings__chantrea_alerte_licence_jours
 msgid "Number of days before a pharmacy licence expires when the responsible pharmacist receives a reminder."
 msgstr "ចំនួនថ្ងៃមុនអាជ្ញាប័ណ្ណផុតកំណត់ ដែលឱសថការីទទួលខុសត្រូវទទួលបានការរំលឹក។"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__message_has_error_counter
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__message_has_error_counter
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__message_has_error_counter model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__message_has_error_counter
 msgid "Number of errors"
 msgstr "ចំនួនកំហុស"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_pharmacie__message_needaction_counter
-#: model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_pharmacie_licence__message_needaction_counter
+#: model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_pharmacie__message_needaction_counter model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_pharmacie_licence__message_needaction_counter
 msgid "Number of messages requiring action"
 msgstr "ចំនួនសារដែលត្រូវការសកម្មភាព"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_pharmacie__message_has_error_counter
-#: model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_pharmacie_licence__message_has_error_counter
+#: model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_pharmacie__message_has_error_counter model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_pharmacie_licence__message_has_error_counter
 msgid "Number of messages with delivery error"
 msgstr "ចំនួនសារដែលមានបញ្ហាក្នុងការផ្ញើ"
 
@@ -1103,8 +1155,7 @@ msgid "Only if this pharmacy is registered for VAT. Printed on receipts and invo
 msgstr "លុះត្រាតែឱសថស្ថាននេះបានចុះបញ្ជីអាករលើតម្លៃបន្ថែម។ បោះពុម្ពលើបង្កាន់ដៃ និងវិក្កយបត្រ។"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__nb_sessions_ouvertes
-#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.pharmacie_view_form
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__nb_sessions_ouvertes model_terms:ir.ui.view,arch_db:chantrea_pharmacie.pharmacie_view_form
 msgid "Open sessions"
 msgstr "វគ្គកំពុងបើក"
 
@@ -1115,9 +1166,7 @@ msgstr "ម៉ោងបើក"
 
 #. module: chantrea_pharmacie
 #. odoo-python
-#: code:addons/chantrea_pharmacie/wizard/stock_ouverture.py:0
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture_ligne__assistant_id
-#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.stock_ouverture_view_form
+#: code:addons/chantrea_pharmacie/wizard/stock_ouverture.py:0 model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture_ligne__assistant_id model_terms:ir.ui.view,arch_db:chantrea_pharmacie.stock_ouverture_view_form
 msgid "Opening stock"
 msgstr "ស្តុកដំបូង"
 
@@ -1152,6 +1201,11 @@ msgid "Oral suspension"
 msgstr "ថ្នាំរាវព្យួរសម្រាប់លេប"
 
 #. module: chantrea_pharmacie
+#: model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_interaction__rang
+msgid "Order of the list: contraindicated first, then avoid, then precaution."
+msgstr "លំដាប់នៃបញ្ជី៖ ហាមប្រើមុន បន្ទាប់មកគួរជៀសវាង ហើយបន្ទាប់មកប្រុងប្រយ័ត្ន។"
+
+#. module: chantrea_pharmacie
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.pharmacie_view_form
 msgid "Organisation"
 msgstr "ការរៀបចំ"
@@ -1167,8 +1221,7 @@ msgid "Over the counter"
 msgstr "លក់ដោយសេរី"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,help:chantrea_pharmacie.field_product_product__chantrea_delivrance
-#: model:ir.model.fields,help:chantrea_pharmacie.field_product_template__chantrea_delivrance
+#: model:ir.model.fields,help:chantrea_pharmacie.field_product_product__chantrea_delivrance model:ir.model.fields,help:chantrea_pharmacie.field_product_template__chantrea_delivrance
 msgid "Over the counter: free sale. Pharmacist advice: a reminder at the till. Prescription only: prescription or exception approved by a pharmacist. Narcotic / psychotropic: prescription always, no exception, recorded in the register."
 msgstr "លក់ដោយសេរី៖ លក់បានដោយគ្មានលក្ខខណ្ឌ។ តាមដំបូន្មានឱសថការី៖ មានការរំលឹកនៅបញ្ជរគិតប្រាក់។ តាមវេជ្ជបញ្ជា៖ ត្រូវមានវេជ្ជបញ្ជា ឬការលើកលែងដែលឱសថការីអនុម័ត។ សារធាតុញៀន / ចិត្តសាស្ត្រ៖ ត្រូវមានវេជ្ជបញ្ជាជានិច្ច គ្មានការលើកលែង ហើយកត់ត្រាក្នុងបញ្ជី។"
 
@@ -1183,12 +1236,7 @@ msgid "Parent class"
 msgstr "ថ្នាក់មេ"
 
 #. module: chantrea_pharmacie
-#: model:ir.actions.act_window,name:chantrea_pharmacie.action_pharmacies
-#: model:ir.ui.menu,name:chantrea_pharmacie.menu_pharmacies
-#: model:ir.ui.menu,name:chantrea_pharmacie.menu_racine
-#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.pharmacie_view_list
-#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.pharmacie_view_search
-#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.res_config_settings_view_form
+#: model:ir.actions.act_window,name:chantrea_pharmacie.action_pharmacies model:ir.ui.menu,name:chantrea_pharmacie.menu_pharmacies model:ir.ui.menu,name:chantrea_pharmacie.menu_racine model_terms:ir.ui.view,arch_db:chantrea_pharmacie.pharmacie_view_list model_terms:ir.ui.view,arch_db:chantrea_pharmacie.pharmacie_view_search model_terms:ir.ui.view,arch_db:chantrea_pharmacie.res_config_settings_view_form
 msgid "Pharmacies"
 msgstr "ឱសថស្ថាន"
 
@@ -1203,9 +1251,7 @@ msgid "Pharmacies: licence renewal reminders"
 msgstr "ឱសថស្ថាន៖ ការរំលឹកបន្តអាជ្ញាប័ណ្ណ"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_hr_employee__chantrea_pharmacien
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_hr_employee_public__chantrea_pharmacien
-#: model:res.groups,name:chantrea_pharmacie.groupe_pharmacien
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_hr_employee__chantrea_pharmacien model:ir.model.fields,field_description:chantrea_pharmacie.field_hr_employee_public__chantrea_pharmacien model:res.groups,name:chantrea_pharmacie.groupe_pharmacien
 msgid "Pharmacist"
 msgstr "ឱសថការី"
 
@@ -1215,21 +1261,12 @@ msgid "Pharmacist advice"
 msgstr "តាមដំបូន្មានឱសថការី"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_hr_employee__chantrea_numero_ordre
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_hr_employee_public__chantrea_numero_ordre
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_hr_employee__chantrea_numero_ordre model:ir.model.fields,field_description:chantrea_pharmacie.field_hr_employee_public__chantrea_numero_ordre
 msgid "Pharmacist registration No."
 msgstr "លេខចុះឈ្មោះឱសថការី"
 
 #. module: chantrea_pharmacie
-#: model:chantrea.pharmacie.type.licence,name:chantrea_pharmacie.type_licence_pharmacie
-#: model:ir.model,name:chantrea_pharmacie.model_chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__pharmacie_id
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture__pharmacie_id
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_pos_config__chantrea_pharmacie_id
-#: model:res.groups.privilege,name:chantrea_pharmacie.privilege_pharmacie
-#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.licence_view_search
-#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.pharmacie_view_form
-#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.pos_config_view_search
+#: model:chantrea.pharmacie.type.licence,name:chantrea_pharmacie.type_licence_pharmacie model:ir.model,name:chantrea_pharmacie.model_chantrea_pharmacie model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__pharmacie_id model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture__pharmacie_id model:ir.model.fields,field_description:chantrea_pharmacie.field_pos_config__chantrea_pharmacie_id model:res.groups.privilege,name:chantrea_pharmacie.privilege_pharmacie model_terms:ir.ui.view,arch_db:chantrea_pharmacie.licence_view_search model_terms:ir.ui.view,arch_db:chantrea_pharmacie.pharmacie_view_form model_terms:ir.ui.view,arch_db:chantrea_pharmacie.pos_config_view_search
 msgid "Pharmacy"
 msgstr "ឱសថស្ថាន"
 
@@ -1264,8 +1301,17 @@ msgid "Powder for oral suspension"
 msgstr "ម្សៅសម្រាប់ធ្វើថ្នាំរាវព្យួរ"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields.selection,name:chantrea_pharmacie.selection__product_template__chantrea_delivrance__ordonnance
-#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.product_template_view_search
+#: model:ir.model.fields.selection,name:chantrea_pharmacie.selection__chantrea_interaction__gravite__precaution
+msgid "Precaution"
+msgstr "ប្រុងប្រយ័ត្ន"
+
+#. module: chantrea_pharmacie
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_product__chantrea_grossesse model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__chantrea_grossesse
+msgid "Pregnancy"
+msgstr "ការមានផ្ទៃពោះ"
+
+#. module: chantrea_pharmacie
+#: model:ir.model.fields.selection,name:chantrea_pharmacie.selection__product_template__chantrea_delivrance__ordonnance model_terms:ir.ui.view,arch_db:chantrea_pharmacie.product_template_view_search
 msgid "Prescription only"
 msgstr "តាមវេជ្ជបញ្ជា"
 
@@ -1280,14 +1326,12 @@ msgid "Printed on receipts and documents, above the English name."
 msgstr "បោះពុម្ពលើបង្កាន់ដៃ និងឯកសារ ពីលើឈ្មោះជាភាសាអង់គ្លេស។"
 
 #. module: chantrea_pharmacie
-#: model:ir.model,name:chantrea_pharmacie.model_product_template
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture_ligne__product_id
+#: model:ir.model,name:chantrea_pharmacie.model_product_template model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture_ligne__product_id
 msgid "Product"
 msgstr "ផលិតផល"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__state_id
-#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.pharmacie_view_search
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__state_id model_terms:ir.ui.view,arch_db:chantrea_pharmacie.pharmacie_view_search
 msgid "Province"
 msgstr "ខេត្ត"
 
@@ -1307,9 +1351,19 @@ msgid "Public Employee"
 msgstr "ព័ត៌មានសាធារណៈរបស់បុគ្គលិក"
 
 #. module: chantrea_pharmacie
+#: model:ir.model.fields.selection,name:chantrea_pharmacie.selection__chantrea_posologie_mixin__chantrea_poso_unite__puff model:ir.model.fields.selection,name:chantrea_pharmacie.selection__pos_order_line__chantrea_poso_unite__puff model:ir.model.fields.selection,name:chantrea_pharmacie.selection__product_template__chantrea_poso_unite__puff
+msgid "Puff"
+msgstr "ការបាញ់"
+
+#. module: chantrea_pharmacie
 #: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture_ligne__quantite
 msgid "Quantity"
 msgstr "បរិមាណ"
+
+#. module: chantrea_pharmacie
+#: model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_posologie_mixin__chantrea_poso_quantite model:ir.model.fields,help:chantrea_pharmacie.field_product_product__chantrea_poso_quantite model:ir.model.fields,help:chantrea_pharmacie.field_product_template__chantrea_poso_quantite
+msgid "Quantity taken each time, e.g. 1 tablet, 5 ml."
+msgstr "បរិមាណប្រើម្តងៗ ឧ. ១ គ្រាប់ ៥ ml។"
 
 #. module: chantrea_pharmacie
 #. odoo-python
@@ -1321,6 +1375,11 @@ msgstr "ដាក់ដាច់ដោយឡែក"
 #: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__quarantaine_location_id
 msgid "Quarantine location"
 msgstr "ទីតាំងដាក់ដាច់ដោយឡែក"
+
+#. module: chantrea_pharmacie
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_interaction__rang
+msgid "Rank"
+msgstr "លំដាប់"
 
 #. module: chantrea_pharmacie
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.stock_ouverture_view_form
@@ -1360,14 +1419,12 @@ msgid "Rectal"
 msgstr "តាមរន្ធគូថ"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_product__chantrea_etat_visa
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__chantrea_etat_visa
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_product__chantrea_etat_visa model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__chantrea_etat_visa
 msgid "Registration"
 msgstr "ការចុះបញ្ជី"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_product__chantrea_visa_numero
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__chantrea_visa_numero
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_product__chantrea_visa_numero model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__chantrea_visa_numero
 msgid "Registration No. (visa)"
 msgstr "លេខចុះបញ្ជី (វីសា)"
 
@@ -1377,14 +1434,12 @@ msgid "Registration expired or missing"
 msgstr "ការចុះបញ្ជីផុតកំណត់ ឬគ្មាន"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_product__chantrea_visa_expiration
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__chantrea_visa_expiration
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_product__chantrea_visa_expiration model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__chantrea_visa_expiration
 msgid "Registration expires on"
 msgstr "ការចុះបញ្ជីផុតកំណត់នៅ"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,help:chantrea_pharmacie.field_hr_employee__chantrea_numero_ordre
-#: model:ir.model.fields,help:chantrea_pharmacie.field_hr_employee_public__chantrea_numero_ordre
+#: model:ir.model.fields,help:chantrea_pharmacie.field_hr_employee__chantrea_numero_ordre model:ir.model.fields,help:chantrea_pharmacie.field_hr_employee_public__chantrea_numero_ordre
 msgid "Registration number of the pharmacist with the professional body (optional)."
 msgstr "លេខចុះឈ្មោះឱសថការីនៅគណៈវិជ្ជាជីវៈ (ស្រេចចិត្ត)។"
 
@@ -1410,8 +1465,7 @@ msgid "Respiratory system"
 msgstr "ប្រព័ន្ធផ្លូវដង្ហើម"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__activity_user_id
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__activity_user_id
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__activity_user_id model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__activity_user_id
 msgid "Responsible User"
 msgstr "អ្នកប្រើប្រាស់ទទួលខុសត្រូវ"
 
@@ -1426,32 +1480,27 @@ msgid "Room temperature"
 msgstr "សីតុណ្ហភាពបន្ទប់"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_product__chantrea_voie_id
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__chantrea_voie_id
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_product__chantrea_voie_id model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__chantrea_voie_id
 msgid "Route"
 msgstr "ផ្លូវប្រើ"
 
 #. module: chantrea_pharmacie
-#: model:ir.model,name:chantrea_pharmacie.model_chantrea_pharmacie_voie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_voie__name
+#: model:ir.model,name:chantrea_pharmacie.model_chantrea_pharmacie_voie model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_voie__name
 msgid "Route of administration"
 msgstr "ផ្លូវប្រើប្រាស់ឱសថ"
 
 #. module: chantrea_pharmacie
-#: model:ir.actions.act_window,name:chantrea_pharmacie.action_voies
-#: model:ir.ui.menu,name:chantrea_pharmacie.menu_voies
-#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.voie_view_list
+#: model:ir.actions.act_window,name:chantrea_pharmacie.action_voies model:ir.ui.menu,name:chantrea_pharmacie.menu_voies model_terms:ir.ui.view,arch_db:chantrea_pharmacie.voie_view_list
 msgid "Routes of administration"
 msgstr "ផ្លូវប្រើប្រាស់ឱសថ"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__message_has_sms_error
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__message_has_sms_error
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__message_has_sms_error model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__message_has_sms_error
 msgid "SMS Delivery error"
 msgstr "បញ្ហាក្នុងការផ្ញើ SMS"
 
 #. module: chantrea_pharmacie
-#: model:chantrea.pharmacie.forme,name:chantrea_pharmacie.forme_sachet
+#: model:chantrea.pharmacie.forme,name:chantrea_pharmacie.forme_sachet model:ir.model.fields.selection,name:chantrea_pharmacie.selection__chantrea_posologie_mixin__chantrea_poso_unite__sachet model:ir.model.fields.selection,name:chantrea_pharmacie.selection__pos_order_line__chantrea_poso_unite__sachet model:ir.model.fields.selection,name:chantrea_pharmacie.selection__product_template__chantrea_poso_unite__sachet
 msgid "Sachet"
 msgstr "កញ្ចប់"
 
@@ -1491,11 +1540,14 @@ msgid "Sensory organs"
 msgstr "សរីរាង្គញ្ញាណ"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_forme__sequence
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_type_licence__sequence
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_voie__sequence
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_forme__sequence model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_type_licence__sequence model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_voie__sequence
 msgid "Sequence"
 msgstr "លំដាប់"
+
+#. module: chantrea_pharmacie
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_interaction__gravite
+msgid "Seriousness"
+msgstr "ភាពធ្ងន់ធ្ងរ"
 
 #. module: chantrea_pharmacie
 #. odoo-python
@@ -1504,8 +1556,7 @@ msgid "Sessions of %s"
 msgstr "វគ្គរបស់ %s"
 
 #. module: chantrea_pharmacie
-#: model:ir.actions.act_window,name:chantrea_pharmacie.action_reglages
-#: model:ir.ui.menu,name:chantrea_pharmacie.menu_reglages
+#: model:ir.actions.act_window,name:chantrea_pharmacie.action_reglages model:ir.ui.menu,name:chantrea_pharmacie.menu_reglages
 msgid "Settings"
 msgstr "ការកំណត់"
 
@@ -1520,8 +1571,7 @@ msgid "Short code (5 characters at most): code of the warehouse and prefix of it
 msgstr "លេខកូដខ្លី (យ៉ាងច្រើន 5 តួអក្សរ)៖ លេខកូដឃ្លាំង និងបុព្វបទនៃបញ្ជរគិតប្រាក់។"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__employee_ids
-#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.pharmacie_view_form
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__employee_ids model_terms:ir.ui.view,arch_db:chantrea_pharmacie.pharmacie_view_form
 msgid "Staff"
 msgstr "បុគ្គលិក"
 
@@ -1542,8 +1592,7 @@ msgid "Status"
 msgstr "ស្ថានភាព"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_pharmacie__activity_state
-#: model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_pharmacie_licence__activity_state
+#: model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_pharmacie__activity_state model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_pharmacie_licence__activity_state
 msgid ""
 "Status based on activities\n"
 "Overdue: Due date is already passed\n"
@@ -1573,8 +1622,7 @@ msgid "Stock of %s"
 msgstr "ស្តុករបស់ %s"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_product__chantrea_conservation
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__chantrea_conservation
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_product__chantrea_conservation model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__chantrea_conservation
 msgid "Storage"
 msgstr "ការរក្សាទុក"
 
@@ -1599,8 +1647,7 @@ msgid "Street…"
 msgstr "ផ្លូវ…"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_product__chantrea_dosage
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__chantrea_dosage
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_product__chantrea_dosage model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__chantrea_dosage
 msgid "Strength"
 msgstr "កម្រិតឱសថ"
 
@@ -1615,7 +1662,7 @@ msgid "Sublingual"
 msgstr "ក្រោមអណ្តាត"
 
 #. module: chantrea_pharmacie
-#: model:chantrea.pharmacie.forme,name:chantrea_pharmacie.forme_suppository
+#: model:chantrea.pharmacie.forme,name:chantrea_pharmacie.forme_suppository model:ir.model.fields.selection,name:chantrea_pharmacie.selection__chantrea_posologie_mixin__chantrea_poso_unite__suppository model:ir.model.fields.selection,name:chantrea_pharmacie.selection__pos_order_line__chantrea_poso_unite__suppository model:ir.model.fields.selection,name:chantrea_pharmacie.selection__product_template__chantrea_poso_unite__suppository
 msgid "Suppository"
 msgstr "ថ្នាំដាក់រន្ធគូថ"
 
@@ -1630,7 +1677,7 @@ msgid "Systemic hormonal preparations, excluding sex hormones and insulins"
 msgstr "អរម៉ូនសម្រាប់ប្រើក្នុងខ្លួន លើកលែងអរម៉ូនភេទ និងអាំងស៊ុយលីន"
 
 #. module: chantrea_pharmacie
-#: model:chantrea.pharmacie.forme,name:chantrea_pharmacie.forme_tablet
+#: model:chantrea.pharmacie.forme,name:chantrea_pharmacie.forme_tablet model:ir.model.fields.selection,name:chantrea_pharmacie.selection__chantrea_posologie_mixin__chantrea_poso_unite__tablet model:ir.model.fields.selection,name:chantrea_pharmacie.selection__pos_order_line__chantrea_poso_unite__tablet model:ir.model.fields.selection,name:chantrea_pharmacie.selection__product_template__chantrea_poso_unite__tablet
 msgid "Tablet"
 msgstr "គ្រាប់ថ្នាំ"
 
@@ -1672,6 +1719,17 @@ msgid "The responsible pharmacist receives an activity this many days before a l
 msgstr "ឱសថការីទទួលខុសត្រូវទទួលសកម្មភាពមួយ ចំនួនថ្ងៃនេះមុនអាជ្ញាប័ណ្ណផុតកំណត់។"
 
 #. module: chantrea_pharmacie
+#: model_terms:ir.actions.act_window,help:chantrea_pharmacie.action_interactions
+msgid ""
+"The responsible pharmacist records the interactions to check: generic name or therapeutic class on\n"
+"               each side, seriousness and advice in English and Khmer. The till warns when a sale, or the patient's\n"
+"               medicines of the last 30 days, bring both sides together. No clinical list is supplied."
+msgstr ""
+"ឱសថការីទទួលខុសត្រូវ កត់ត្រាអន្តរកម្មដែលត្រូវពិនិត្យ៖ ឈ្មោះទូទៅ ឬថ្នាក់ព្យាបាលនៃ\n"
+"               ផ្នែកនីមួយៗ ភាពធ្ងន់ធ្ងរ និងដំបូន្មានជាភាសាអង់គ្លេស និងខ្មែរ។ ម៉ាស៊ីនគិតលុយជូនដំណឹងនៅពេលការលក់ ឬឱសថរបស់អ្នកជំងឺ\n"
+"               ក្នុងរយៈពេល ៣០ ថ្ងៃចុងក្រោយ ជួបគ្នាទាំងពីរផ្នែក។ មិនមានបញ្ជីវេជ្ជសាស្ត្រផ្តល់ជូនទេ។"
+
+#. module: chantrea_pharmacie
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.stock_ouverture_view_form
 msgid "The stock of these lots will be added to the pharmacy by an inventory adjustment. Continue?"
 msgstr "ស្តុកនៃឡូត៍ទាំងនេះនឹងត្រូវបន្ថែមទៅឱសថស្ថាន តាមរយៈការកែតម្រូវសារពើភ័ណ្ឌ។ បន្តទេ?"
@@ -1689,19 +1747,12 @@ msgid "The warehouse of %(pharmacy)s must belong to its branch."
 msgstr "ឃ្លាំងរបស់ %(pharmacy)s ត្រូវតែជារបស់សាខារបស់វា។"
 
 #. module: chantrea_pharmacie
-#: model:ir.model,name:chantrea_pharmacie.model_chantrea_pharmacie_classe
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_classe__name
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_product__chantrea_classe_id
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__chantrea_classe_id
-#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.product_template_view_search
+#: model:ir.model,name:chantrea_pharmacie.model_chantrea_pharmacie_classe model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_classe__name model:ir.model.fields,field_description:chantrea_pharmacie.field_product_product__chantrea_classe_id model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__chantrea_classe_id model_terms:ir.ui.view,arch_db:chantrea_pharmacie.product_template_view_search
 msgid "Therapeutic class"
 msgstr "ថ្នាក់ព្យាបាល"
 
 #. module: chantrea_pharmacie
-#: model:ir.actions.act_window,name:chantrea_pharmacie.action_classes
-#: model:ir.ui.menu,name:chantrea_pharmacie.menu_classes
-#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.classe_view_list
-#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.classe_view_search
+#: model:ir.actions.act_window,name:chantrea_pharmacie.action_classes model:ir.ui.menu,name:chantrea_pharmacie.menu_classes model_terms:ir.ui.view,arch_db:chantrea_pharmacie.classe_view_list model_terms:ir.ui.view,arch_db:chantrea_pharmacie.classe_view_search
 msgid "Therapeutic classes"
 msgstr "ថ្នាក់ព្យាបាល"
 
@@ -1726,8 +1777,7 @@ msgid "Tick « Pharmacist » on the employee form of each pharmacist."
 msgstr "ធីក « Pharmacist » នៅលើទម្រង់បុគ្គលិករបស់ឱសថការីម្នាក់ៗ។"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,help:chantrea_pharmacie.field_product_product__chantrea_antibiotique
-#: model:ir.model.fields,help:chantrea_pharmacie.field_product_template__chantrea_antibiotique
+#: model:ir.model.fields,help:chantrea_pharmacie.field_product_product__chantrea_antibiotique model:ir.model.fields,help:chantrea_pharmacie.field_product_template__chantrea_antibiotique
 msgid "Ticked for the therapeutic classes J01 (antibacterials); prescription only by default."
 msgstr "ធីកសម្រាប់ថ្នាក់ព្យាបាល J01 (ថ្នាំប្រឆាំងបាក់តេរី)៖ តាមវេជ្ជបញ្ជាជាលំនាំដើម។"
 
@@ -1743,8 +1793,7 @@ msgid "Till count"
 msgstr "ចំនួនបញ្ជរគិតប្រាក់"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__config_ids
-#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.pharmacie_view_form
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__config_ids model_terms:ir.ui.view,arch_db:chantrea_pharmacie.pharmacie_view_form
 msgid "Tills"
 msgstr "បញ្ជរគិតប្រាក់"
 
@@ -1760,9 +1809,7 @@ msgid "To do before opening"
 msgstr "ត្រូវធ្វើមុនពេលបើក"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields.selection,name:chantrea_pharmacie.selection__chantrea_pharmacie__etat_licence__a_renouveler
-#: model:ir.model.fields.selection,name:chantrea_pharmacie.selection__chantrea_pharmacie_licence__etat__a_renouveler
-#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.licence_view_search
+#: model:ir.model.fields.selection,name:chantrea_pharmacie.selection__chantrea_pharmacie__etat_licence__a_renouveler model:ir.model.fields.selection,name:chantrea_pharmacie.selection__chantrea_pharmacie_licence__etat__a_renouveler model_terms:ir.ui.view,arch_db:chantrea_pharmacie.licence_view_search
 msgid "To renew"
 msgstr "ត្រូវបន្ត"
 
@@ -1772,14 +1819,12 @@ msgid "Topical"
 msgstr "លាបលើស្បែក"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__type_id
-#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.licence_view_search
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__type_id model_terms:ir.ui.view,arch_db:chantrea_pharmacie.licence_view_search
 msgid "Type"
 msgstr "ប្រភេទ"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_pharmacie__activity_exception_decoration
-#: model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_pharmacie_licence__activity_exception_decoration
+#: model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_pharmacie__activity_exception_decoration model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_pharmacie_licence__activity_exception_decoration
 msgid "Type of the exception activity on record."
 msgstr "ប្រភេទសកម្មភាពលើកលែងលើកំណត់ត្រា។"
 
@@ -1787,6 +1832,16 @@ msgstr "ប្រភេទសកម្មភាពលើកលែងលើកំ
 #: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_stock_ouverture_ligne__cout
 msgid "Unit cost"
 msgstr "តម្លៃដើមក្នុងមួយឯកតា"
+
+#. module: chantrea_pharmacie
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_posologie_mixin__chantrea_poso_unite model:ir.model.fields,field_description:chantrea_pharmacie.field_product_product__chantrea_poso_unite model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__chantrea_poso_unite
+msgid "Unit of the dose"
+msgstr "ឯកតានៃកម្រិត"
+
+#. module: chantrea_pharmacie
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.product_template_view_form
+msgid "Usual dosage"
+msgstr "របៀបប្រើប្រាស់ធម្មតា"
 
 #. module: chantrea_pharmacie
 #: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__vat
@@ -1799,9 +1854,7 @@ msgid "Vaginal"
 msgstr "តាមទ្វារមាស"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields.selection,name:chantrea_pharmacie.selection__chantrea_pharmacie__etat_licence__valide
-#: model:ir.model.fields.selection,name:chantrea_pharmacie.selection__chantrea_pharmacie_licence__etat__valide
-#: model:ir.model.fields.selection,name:chantrea_pharmacie.selection__product_template__chantrea_etat_visa__valide
+#: model:ir.model.fields.selection,name:chantrea_pharmacie.selection__chantrea_pharmacie__etat_licence__valide model:ir.model.fields.selection,name:chantrea_pharmacie.selection__chantrea_pharmacie_licence__etat__valide model:ir.model.fields.selection,name:chantrea_pharmacie.selection__product_template__chantrea_etat_visa__valide
 msgid "Valid"
 msgstr "មានសុពលភាព"
 
@@ -1836,22 +1889,24 @@ msgid "Warning"
 msgstr "ព្រមាន"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__website_message_ids
-#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__website_message_ids
+#: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__website_message_ids model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__website_message_ids
 msgid "Website Messages"
 msgstr "សារវែបសាយ"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_pharmacie__website_message_ids
-#: model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_pharmacie_licence__website_message_ids
+#: model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_pharmacie__website_message_ids model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_pharmacie_licence__website_message_ids
 msgid "Website communication history"
 msgstr "ប្រវត្តិទំនាក់ទំនងវែបសាយ"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,help:chantrea_pharmacie.field_res_company__chantrea_controle_visa
-#: model:ir.model.fields,help:chantrea_pharmacie.field_res_config_settings__chantrea_controle_visa
+#: model:ir.model.fields,help:chantrea_pharmacie.field_res_company__chantrea_controle_visa model:ir.model.fields,help:chantrea_pharmacie.field_res_config_settings__chantrea_controle_visa
 msgid "What happens when a medicine without a valid Ministry of Health registration (visa) is sold: nothing, a warning, or the sale is refused."
 msgstr "អ្វីដែលកើតឡើងពេលលក់ឱសថដែលគ្មានការចុះបញ្ជីត្រឹមត្រូវនៅក្រសួងសុខាភិបាល (វីសា)៖ គ្មានអ្វីសោះ មានការព្រមាន ឬការលក់ត្រូវបានបដិសេធ។"
+
+#. module: chantrea_pharmacie
+#: model:ir.model.fields.selection,name:chantrea_pharmacie.selection__chantrea_posologie_mixin__chantrea_poso_repas__pendant model:ir.model.fields.selection,name:chantrea_pharmacie.selection__pos_order_line__chantrea_poso_repas__pendant model:ir.model.fields.selection,name:chantrea_pharmacie.selection__product_template__chantrea_poso_repas__pendant
+msgid "With meals"
+msgstr "ពេលបាយ"
 
 #. module: chantrea_pharmacie
 #: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__zip
@@ -1874,8 +1929,7 @@ msgid "e.g. 500 mg"
 msgstr "ឧ. 500 mg"
 
 #. module: chantrea_pharmacie
-#: model:ir.model.fields,help:chantrea_pharmacie.field_product_product__chantrea_dosage
-#: model:ir.model.fields,help:chantrea_pharmacie.field_product_template__chantrea_dosage
+#: model:ir.model.fields,help:chantrea_pharmacie.field_product_product__chantrea_dosage model:ir.model.fields,help:chantrea_pharmacie.field_product_template__chantrea_dosage
 msgid "e.g. 500 mg, 250 mg/5 ml."
 msgstr "ឧ. 500 mg, 250 mg/5 ml។"
 
@@ -1888,6 +1942,11 @@ msgstr "ឧ. Amoxicillin"
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.pharmacie_view_form
 msgid "e.g. Phnom Penh Central Pharmacy"
 msgstr "ឧ. Phnom Penh Central Pharmacy"
+
+#. module: chantrea_pharmacie
+#: model:ir.model.fields,help:chantrea_pharmacie.field_chantrea_interaction__a_dci
+msgid "e.g. Warfarin. Empty: use the class."
+msgstr "ឧ. Warfarin។ ទទេ៖ ប្រើថ្នាក់។"
 
 #. module: chantrea_pharmacie
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.stock_ouverture_view_form
@@ -1916,6 +1975,11 @@ msgstr "ឡូត៍ %(lot)s មានរួចហើយ ដែលមានក�
 #: code:addons/chantrea_pharmacie/wizard/stock_ouverture.py:0
 msgid "lot number required"
 msgstr "តម្រូវឱ្យមានលេខឡូត៍"
+
+#. module: chantrea_pharmacie
+#: model:ir.model.fields.selection,name:chantrea_pharmacie.selection__chantrea_posologie_mixin__chantrea_poso_unite__ml model:ir.model.fields.selection,name:chantrea_pharmacie.selection__pos_order_line__chantrea_poso_unite__ml model:ir.model.fields.selection,name:chantrea_pharmacie.selection__product_template__chantrea_poso_unite__ml
+msgid "ml"
+msgstr "ml"
 
 #. module: chantrea_pharmacie
 #. odoo-python

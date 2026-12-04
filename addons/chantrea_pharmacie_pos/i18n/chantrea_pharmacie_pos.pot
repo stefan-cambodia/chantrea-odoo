@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 06:07+0000\n"
-"PO-Revision-Date: 2026-12-04 06:07+0000\n"
+"POT-Creation-Date: 2026-12-04 08:19+0000\n"
+"PO-Revision-Date: 2026-12-04 08:19+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -39,6 +39,12 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/chantrea_pharmacie_pos/static/src/js/caisse_pharmacie.js:0
 msgid "%(patient)s is allergic to: %(details)s. Validate the sale anyway?"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/js/caisse_pharmacie.js:0
+msgid "%(product)s — %(price)s — %(stock)s in stock"
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
@@ -94,6 +100,12 @@ msgid ""
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/js/caisse_pharmacie.js:0
+msgid "%s is out of stock: equivalent medicines in stock"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
 #. odoo-python
 #: code:addons/chantrea_pharmacie_pos/models/pos_order.py:0
 msgid "%s: dispensing not approved by a pharmacist."
@@ -135,6 +147,17 @@ msgstr ""
 #. odoo-python
 #: code:addons/chantrea_pharmacie_pos/models/pos_order.py:0
 msgid "%s: sold without a valid Ministry registration (visa)."
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/js/caisse_pharmacie.js:0
+msgid "(patient, last 30 days)"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,help:chantrea_pharmacie_pos.field_pos_order_line__chantrea_poso_duree
+msgid "0: not given (long-term treatment)."
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
@@ -188,6 +211,11 @@ msgstr ""
 #: code:addons/chantrea_pharmacie_pos/static/src/xml/delivrance.xml:0
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_delivrance__patient_age
 msgid "Age"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_order_line__chantrea_alertes
+msgid "Alerts confirmed"
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
@@ -293,6 +321,11 @@ msgid ""
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_order_line__chantrea_poso_coucher
+msgid "Bedtime"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_pos.res_config_settings_view_form
 msgid ""
 "Both fonts are embedded in the till, so receipts print the same on every "
@@ -314,6 +347,7 @@ msgstr ""
 
 #. module: chantrea_pharmacie_pos
 #. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/xml/conditionnements.xml:0
 #: code:addons/chantrea_pharmacie_pos/static/src/xml/delivrance.xml:0
 msgid "Cancel"
 msgstr ""
@@ -330,9 +364,21 @@ msgid "Cashiers"
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/js/caisse_pharmacie.js:0
+msgid "Check before selling"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
 #. odoo-python
 #: code:addons/chantrea_pharmacie_pos/models/pos_order.py:0
 msgid "Check the sale %s"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/js/caisse_pharmacie.js:0
+msgid "Checked, sell"
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
@@ -347,6 +393,12 @@ msgstr ""
 #: model:ir.model.fields,help:chantrea_pharmacie_pos.field_res_users__chantrea_notes_sante
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_pos.res_partner_view_form
 msgid "Chronic conditions, pregnancy, current treatments…"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/xml/conditionnements.xml:0
+msgid "Clear"
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
@@ -405,6 +457,13 @@ msgstr ""
 #. module: chantrea_pharmacie_pos
 #: model:ir.model,name:chantrea_pharmacie_pos.model_res_partner
 msgid "Contact"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,help:chantrea_pharmacie_pos.field_pos_order_line__chantrea_alertes
+msgid ""
+"Contraindications and drug interactions shown at the till and confirmed "
+"before the sale."
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
@@ -483,6 +542,13 @@ msgid "Dispensing exception"
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_config__chantrea_etiquettes
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_res_config_settings__pos_chantrea_etiquettes
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_pos.res_config_settings_view_form_pos_etiquettes
+msgid "Dispensing labels"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_res_partner__chantrea_delivrance_ids
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_res_users__chantrea_delivrance_ids
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_pos.res_partner_view_form
@@ -515,8 +581,37 @@ msgstr ""
 
 #. module: chantrea_pharmacie_pos
 #. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/js/caisse_pharmacie.js:0
+msgid "Do not sell"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_order_line__chantrea_poso_note
+msgid "Dosage note"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_order_line__chantrea_poso_quantite
+msgid "Dose per intake"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
 #: code:addons/chantrea_pharmacie_pos/static/src/xml/delivrance.xml:0
 msgid "Dr …"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/xml/conditionnements.xml:0
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_order_line__chantrea_poso_duree
+msgid "Duration (days)"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/xml/conditionnements.xml:0
+msgid "Each time"
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
@@ -589,6 +684,23 @@ msgid "Enter the prescription number."
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/xml/conditionnements.xml:0
+msgid "Equivalents"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/js/conditionnements.js:0
+msgid "Equivalents of %s in stock"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_order_line__chantrea_poso_soir
+msgid "Evening"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
 #: model:ir.model.fields,help:chantrea_pharmacie_pos.field_pos_config__chantrea_retour_accord
 #: model:ir.model.fields,help:chantrea_pharmacie_pos.field_res_company__chantrea_retour_accord
 #: model:ir.model.fields,help:chantrea_pharmacie_pos.field_res_config_settings__chantrea_retour_accord
@@ -631,6 +743,11 @@ msgstr ""
 #: model:ir.model.fields,help:chantrea_pharmacie_pos.field_res_company__chantrea_police_ticket
 #: model:ir.model.fields,help:chantrea_pharmacie_pos.field_res_config_settings__chantrea_police_ticket
 msgid "Font embedded in the till for the Khmer text of receipts (D14)."
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,help:chantrea_pharmacie_pos.field_pos_order_line__chantrea_poso_note
+msgid "Free advice, e.g. shake well, keep in the fridge."
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
@@ -745,6 +862,18 @@ msgid "Khmer font of receipts"
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_config__chantrea_etiquette_hauteur
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_res_config_settings__pos_chantrea_etiquette_hauteur
+msgid "Label height (mm)"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_config__chantrea_etiquette_largeur
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_res_config_settings__pos_chantrea_etiquette_largeur
+msgid "Label width (mm)"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_order__chantrea_remise_max_ligne
 msgid "Largest discount (%)"
 msgstr ""
@@ -774,6 +903,12 @@ msgstr ""
 msgid ""
 "Lines entered then deleted before payment (product, quantity, price, time, "
 "employee)."
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/xml/etiquettes.xml:0
+msgid "Lot"
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
@@ -808,8 +943,27 @@ msgid "Lot/Serial"
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_order_line__chantrea_poso_repas
+msgid "Meals"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_delivrance__produits
 msgid "Medicines"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_res_partner__chantrea_medicaments_recents
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_res_users__chantrea_medicaments_recents
+msgid "Medicines of the last 30 days (till)"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,help:chantrea_pharmacie_pos.field_res_partner__chantrea_medicaments_recents
+#: model:ir.model.fields,help:chantrea_pharmacie_pos.field_res_users__chantrea_medicaments_recents
+msgid ""
+"Medicines sold to this patient in the last 30 days: the till checks drug "
+"interactions with them."
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
@@ -821,6 +975,11 @@ msgstr ""
 #. module: chantrea_pharmacie_pos
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_config__chantrea_controle_visa
 msgid "Ministry registration check"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_order_line__chantrea_poso_matin
+msgid "Morning"
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
@@ -858,10 +1017,21 @@ msgstr ""
 
 #. module: chantrea_pharmacie_pos
 #. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/js/conditionnements.js:0
+msgid "No equivalent of %s in stock."
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
 #: code:addons/chantrea_pharmacie_pos/static/src/js/delivrance_dialog.js:0
 msgid ""
 "No exception is allowed for a narcotic or psychotropic: a prescription is "
 "required."
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_pos.selection__pos_config__chantrea_etiquettes__aucune
+msgid "No labels"
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
@@ -885,6 +1055,11 @@ msgid "No pharmacist"
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_order_line__chantrea_poso_midi
+msgid "Noon"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
 #: model:ir.model.fields.selection,name:chantrea_pharmacie_pos.selection__res_company__chantrea_ordonnance_mode__aucune
 msgid "Not asked"
 msgstr ""
@@ -895,6 +1070,12 @@ msgstr ""
 msgid ""
 "Not enough left in the lot: split over the next lots (first to expire "
 "first). %s"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/xml/conditionnements.xml:0
+msgid "Note (e.g. shake well)"
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
@@ -938,6 +1119,32 @@ msgstr ""
 msgid ""
 "Offline: the server cannot check the validation code. Enter the pharmacist's"
 " till PIN instead; the dispensing will be flagged for review."
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_pos.selection__pos_config__chantrea_etiquettes__etiquette
+msgid "On a label printer"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_pos.selection__pos_config__chantrea_etiquettes__ticket
+msgid "On the receipt printer"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,help:chantrea_pharmacie_pos.field_pos_config__chantrea_etiquettes
+#: model:ir.model.fields,help:chantrea_pharmacie_pos.field_res_config_settings__pos_chantrea_etiquettes
+msgid ""
+"One label per medicine after the receipt. Receipt printer: same roll, one "
+"cut per label. Label printer: printer of the computer, printed by the "
+"browser at the size below."
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_pos.res_config_settings_view_form_pos_etiquettes
+msgid ""
+"One label per medicine after the receipt: posology in Khmer and English with"
+" pictograms."
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
@@ -1117,6 +1324,12 @@ msgstr ""
 
 #. module: chantrea_pharmacie_pos
 #. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/xml/conditionnements.xml:0
+msgid "Posology"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
 #: code:addons/chantrea_pharmacie_pos/static/src/xml/delivrance.xml:0
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_delivrance__prescripteur_nom
 msgid "Prescriber"
@@ -1213,6 +1426,12 @@ msgid ""
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/xml/etiquettes.xml:0
+msgid "Print labels"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
 #: model:ir.model.fields,help:chantrea_pharmacie_pos.field_pos_config__chantrea_pharmacie_nom_km
 msgid "Printed on receipts and documents, above the English name."
 msgstr ""
@@ -1225,6 +1444,11 @@ msgstr ""
 #. module: chantrea_pharmacie_pos
 #: model:ir.model,name:chantrea_pharmacie_pos.model_hr_employee_public
 msgid "Public Employee"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,help:chantrea_pharmacie_pos.field_pos_order_line__chantrea_poso_quantite
+msgid "Quantity taken each time, e.g. 1 tablet, 5 ml."
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
@@ -1351,6 +1575,12 @@ msgstr ""
 
 #. module: chantrea_pharmacie_pos
 #. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/xml/conditionnements.xml:0
+msgid "Save"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
 #: code:addons/chantrea_pharmacie_pos/static/src/js/conditionnements.js:0
 msgid "Sell by"
 msgstr ""
@@ -1385,6 +1615,12 @@ msgstr ""
 #: model:ir.model.fields,help:chantrea_pharmacie_pos.field_chantrea_pharmacie__chantrea_arrondi_khr
 msgid ""
 "Smallest riel note given back: amounts to pay in riels are rounded up to it."
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/js/etiquettes.js:0
+msgid "The dispensing labels could not be printed: %s"
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
@@ -1503,6 +1739,11 @@ msgid "Unit"
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_order_line__chantrea_poso_unite
+msgid "Unit of the dose"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_delivrance__uuid
 msgid "Uuid"
 msgstr ""
@@ -1583,6 +1824,36 @@ msgstr ""
 #. module: chantrea_pharmacie_pos
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_pos.pharmacie_view_form
 msgid "pharmacy@aclb"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/xml/etiquettes.xml:0
+msgid "· Exp."
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/xml/etiquettes.xml:0
+msgid "ក្រោយបាយ"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/xml/etiquettes.xml:0
+msgid "ពេលបាយ"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/xml/etiquettes.xml:0
+msgid "មុនបាយ"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/xml/etiquettes.xml:0
+msgid "អ្នកជំងឺ / Patient:"
 msgstr ""
 
 #. module: chantrea_pharmacie_pos

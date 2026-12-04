@@ -56,7 +56,7 @@ class ResPartner(models.Model):
 
     chantrea_medicaments_recents = fields.Json(
         string="Medicines of the last 30 days (till)", compute="_compute_chantrea_medicaments_recents",
-        help="Medicines sold to this patient in the last 30 days: the till checks drug interactions with them (D66).")
+        help="Medicines sold to this patient in the last 30 days: the till checks drug interactions with them.")
 
     def _compute_chantrea_medicaments_recents(self):
         """[{nom, classes, dci}] des médicaments vendus au patient ces 30 derniers jours (lu sans droits :

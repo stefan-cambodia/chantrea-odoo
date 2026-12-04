@@ -8,6 +8,7 @@
 #         CHANTREA_ENV=.env.pharmacie scripts/donnees_demo_pharmacie.sh --comptages    # lot 9 seul
 #         CHANTREA_ENV=.env.pharmacie scripts/donnees_demo_pharmacie.sh --rappels      # lot 10 seul
 #         CHANTREA_ENV=.env.pharmacie scripts/donnees_demo_pharmacie.sh --caisse       # lot 11 seul
+#         CHANTREA_ENV=.env.pharmacie scripts/donnees_demo_pharmacie.sh --conseil      # lot 12 seul
 #         DEMO_JOURS=60 … (nombre de jours d'historique, 42 par défaut)
 # Ne jamais lancer sur un serveur.
 set -euo pipefail
@@ -41,6 +42,10 @@ if [ "${1:-}" = "--caisse" ]; then
   shell < scripts/lib/donnees_demo_pharmacie_caisse.py
   exit 0
 fi
+if [ "${1:-}" = "--conseil" ]; then
+  shell < scripts/lib/donnees_demo_pharmacie_conseil.py
+  exit 0
+fi
 if [ "${1:-}" != "--ventes" ]; then
   shell < scripts/lib/donnees_demo_pharmacie.py
 fi
@@ -54,3 +59,5 @@ echo "Rappels de lots et effets indésirables (lot 10)…"
 shell < scripts/lib/donnees_demo_pharmacie_rappels.py
 echo "Contrôle de caisse (lot 11)…"
 shell < scripts/lib/donnees_demo_pharmacie_caisse.py
+echo "Conseil au comptoir (lot 12)…"
+shell < scripts/lib/donnees_demo_pharmacie_conseil.py

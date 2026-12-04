@@ -27,6 +27,10 @@ prévu ici.
   D43), police khmère du ticket, seuils
   des rappels de péremption, quarantaine automatique, seuil d'approbation des écarts de comptage
   (20 $), fréquences du comptage tournant (A 30 jours, B 90, C 180) et produits par feuille (30).
+- Conseil au comptoir (lot 12) : posologie habituelle et contre-indications sur la fiche des médicaments
+  courants ; liste des interactions (*Pharmacies › Drug interactions*) établie par le pharmacien
+  responsable (aucune liste fournie) ; sur chaque caisse, le mode des étiquettes de délivrance
+  (imprimante de tickets par défaut, ou imprimante d'étiquettes et son format).
 - Contrôle de caisse (lot 11) : plafond de remise sans accord (10 %), retours approuvés par un
   pharmacien (oui), alerte sur les retours (5 % des ventes), date de départ et seuil du rappel des
   dépôts en banque (500 $) ; sur chaque caisse (*Point of Sale › Configuration › Settings*), l'écart

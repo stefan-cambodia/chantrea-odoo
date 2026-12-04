@@ -256,7 +256,7 @@ class PosOrderLine(models.Model):
         "chantrea.delivrance", string="Prescription / exception", index="btree_not_null", ondelete="set null")
     chantrea_alertes = fields.Text(
         string="Alerts confirmed", readonly=True,
-        help="Contraindications and drug interactions shown at the till and confirmed before the sale (D66).")
+        help="Contraindications and drug interactions shown at the till and confirmed before the sale.")
 
     @api.model
     def _load_pos_data_fields(self, config):
