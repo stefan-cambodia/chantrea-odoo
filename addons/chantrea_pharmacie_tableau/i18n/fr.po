@@ -1,0 +1,467 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* chantrea_pharmacie_tableau
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20261112\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-04 12:35+0000\n"
+"PO-Revision-Date: 2026-12-04 12:35+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+
+#. module: chantrea_pharmacie_tableau
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tableau/models/tableau.py:0
+msgid "%s cash closing(s) with a difference to explain"
+msgstr "%s clôture(s) de caisse avec un écart à expliquer"
+
+#. module: chantrea_pharmacie_tableau
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tableau/models/tableau.py:0
+msgid "%s closing(s) to explain"
+msgstr "%s clôture(s) à expliquer"
+
+#. module: chantrea_pharmacie_tableau
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tableau/models/tableau.py:0
+msgid "%s expired lot(s) still in stock, outside quarantine"
+msgstr "%s lot(s) périmé(s) encore en stock, hors quarantaine"
+
+#. module: chantrea_pharmacie_tableau
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tableau/models/tableau.py:0
+msgid "%s lot recall(s) in progress"
+msgstr "%s rappel(s) de lots en cours"
+
+#. module: chantrea_pharmacie_tableau
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tableau/models/tableau.py:0
+msgid "%s medicine(s) out of stock"
+msgstr "%s médicament(s) en rupture"
+
+#. module: chantrea_pharmacie_tableau
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tableau/models/tableau.py:0
+msgid "%s stock count(s) to approve"
+msgstr "%s comptage(s) à approuver"
+
+#. module: chantrea_pharmacie_tableau
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_tableau/static/src/tableau/tableau.xml:0
+msgid "All pharmacies"
+msgstr "Toutes les pharmacies"
+
+#. module: chantrea_pharmacie_tableau
+#. odoo-javascript
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tableau/models/tableau.py:0
+#: code:addons/chantrea_pharmacie_tableau/static/src/tableau/tableau.xml:0
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_tableau.courriel_resume
+msgid "Average basket"
+msgstr "Panier moyen"
+
+#. module: chantrea_pharmacie_tableau
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_tableau/static/src/tableau/tableau.xml:0
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_tableau.courriel_resume
+msgid "By pharmacy"
+msgstr "Par pharmacie"
+
+#. module: chantrea_pharmacie_tableau
+#. odoo-javascript
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tableau/models/tableau.py:0
+#: code:addons/chantrea_pharmacie_tableau/static/src/tableau/tableau.xml:0
+msgid "Cash differences"
+msgstr "Écarts de caisse"
+
+#. module: chantrea_pharmacie_tableau
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tableau/models/tableau.py:0
+msgid "Cash to deposit"
+msgstr "Espèces à déposer"
+
+#. module: chantrea_pharmacie_tableau
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tableau/models/tableau.py:0
+msgid "Cash to deposit at the bank: %s"
+msgstr "Espèces à déposer à la banque : %s"
+
+#. module: chantrea_pharmacie_tableau
+#: model:ir.model,name:chantrea_pharmacie_tableau.model_res_company
+msgid "Companies"
+msgstr "Sociétés"
+
+#. module: chantrea_pharmacie_tableau
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_tableau/static/src/tableau/tableau.xml:0
+msgid "Compared with:"
+msgstr "Comparé à :"
+
+#. module: chantrea_pharmacie_tableau
+#: model:ir.model,name:chantrea_pharmacie_tableau.model_res_config_settings
+msgid "Config Settings"
+msgstr "Paramètres de configuration"
+
+#. module: chantrea_pharmacie_tableau
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tableau/models/tableau.py:0
+msgid "Counted at closing, net"
+msgstr "Comptés à la clôture, en net"
+
+#. module: chantrea_pharmacie_tableau
+#: model:ir.actions.client,name:chantrea_pharmacie_tableau.action_tableau_de_bord
+#: model:ir.ui.menu,name:chantrea_pharmacie_tableau.menu_tableau_de_bord
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_tableau.res_config_settings_view_form
+msgid "Dashboard"
+msgstr "Tableau de bord"
+
+#. module: chantrea_pharmacie_tableau
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_tableau/static/src/tableau/tableau.js:0
+msgid "Day"
+msgstr "Jour"
+
+#. module: chantrea_pharmacie_tableau
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tableau.field_chantrea_pharmacie__display_name
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tableau.field_res_company__display_name
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tableau.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr "Nom d'affichage"
+
+#. module: chantrea_pharmacie_tableau
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_tableau.res_config_settings_view_form
+msgid ""
+"Every Monday at 7:00 (Cambodia time): the past week compared with the week "
+"before and the same week last year. Managers receive all their pharmacies, "
+"each responsible pharmacist their own pharmacy, in their language."
+msgstr ""
+"Chaque lundi à 7 h (heure du Cambodge) : la semaine passée comparée à la "
+"précédente et à la même semaine l'an dernier. Les managers reçoivent toutes "
+"leurs pharmacies, chaque pharmacien responsable la sienne, dans sa langue."
+
+#. module: chantrea_pharmacie_tableau
+#: model:ir.model.fields,help:chantrea_pharmacie_tableau.field_res_company__chantrea_resume_hebdo
+#: model:ir.model.fields,help:chantrea_pharmacie_tableau.field_res_config_settings__chantrea_resume_hebdo
+msgid ""
+"Every Monday at 7:00, the pharmacy managers receive the summary of the past "
+"week for all their pharmacies, and each responsible pharmacist the one of "
+"their pharmacy."
+msgstr ""
+"Chaque lundi à 7 h, les managers des pharmacies reçoivent le résumé de la "
+"semaine passée pour toutes leurs pharmacies, et chaque pharmacien "
+"responsable celui de sa pharmacie."
+
+#. module: chantrea_pharmacie_tableau
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tableau/models/tableau.py:0
+msgid "Expired lots in stock"
+msgstr "Lots périmés en stock"
+
+#. module: chantrea_pharmacie_tableau
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_tableau/static/src/tableau/tableau.xml:0
+msgid ""
+"Figures cover all your pharmacies. To open the details of every pharmacy, "
+"tick them in the company selector."
+msgstr ""
+"Les chiffres portent sur toutes vos pharmacies. Pour ouvrir le détail de "
+"chacune, cochez-les dans le sélecteur de sociétés."
+
+#. module: chantrea_pharmacie_tableau
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tableau.field_chantrea_pharmacie__id
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tableau.field_res_company__id
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tableau.field_res_config_settings__id
+msgid "ID"
+msgstr "ID"
+
+#. module: chantrea_pharmacie_tableau
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_tableau.courriel_resume
+msgid "Indicator"
+msgstr "Indicateur"
+
+#. module: chantrea_pharmacie_tableau
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_tableau.courriel_resume
+msgid "Last week"
+msgstr "Semaine passée"
+
+#. module: chantrea_pharmacie_tableau
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tableau/models/tableau.py:0
+msgid "Licence: %s"
+msgstr "Licence : %s"
+
+#. module: chantrea_pharmacie_tableau
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tableau/models/tableau.py:0
+msgid "Losses destroyed"
+msgstr "Pertes détruites"
+
+#. module: chantrea_pharmacie_tableau
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tableau/models/tableau.py:0
+msgid "Lots expiring soon"
+msgstr "Lots bientôt périmés"
+
+#. module: chantrea_pharmacie_tableau
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tableau/models/tableau.py:0
+msgid "Lots that will expire before they are sold"
+msgstr "Lots qui périmeront avant d'être vendus"
+
+#. module: chantrea_pharmacie_tableau
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tableau/models/tableau.py:0
+msgid "Margin"
+msgstr "Marge"
+
+#. module: chantrea_pharmacie_tableau
+#. odoo-javascript
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tableau/models/tableau.py:0
+#: code:addons/chantrea_pharmacie_tableau/static/src/tableau/tableau.xml:0
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_tableau.courriel_resume
+msgid "Margin rate"
+msgstr "Taux de marge"
+
+#. module: chantrea_pharmacie_tableau
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tableau/models/tableau.py:0
+msgid "Medicines sold in the last 90 days, no sellable stock"
+msgstr "Médicaments vendus ces 90 derniers jours, sans stock vendable"
+
+#. module: chantrea_pharmacie_tableau
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_tableau/static/src/tableau/tableau.js:0
+msgid "Month"
+msgstr "Mois"
+
+#. module: chantrea_pharmacie_tableau
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tableau/models/tableau.py:0
+msgid "Narcotics not counted for more than a month"
+msgstr "Stupéfiants pas comptés depuis plus d'un mois"
+
+#. module: chantrea_pharmacie_tableau
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_tableau/static/src/tableau/tableau.xml:0
+msgid "Next period"
+msgstr "Période suivante"
+
+#. module: chantrea_pharmacie_tableau
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_tableau/static/src/tableau/tableau.xml:0
+msgid "Nothing to report."
+msgstr "Rien à signaler."
+
+#. module: chantrea_pharmacie_tableau
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_tableau.courriel_resume
+msgid "Open the dashboard"
+msgstr "Ouvrir le tableau de bord"
+
+#. module: chantrea_pharmacie_tableau
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tableau/models/tableau.py:0
+msgid "Out of stock"
+msgstr "Ruptures"
+
+#. module: chantrea_pharmacie_tableau
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tableau/models/tableau.py:0
+msgid "Paid tickets, refunds excluded"
+msgstr "Tickets payés, retours exclus"
+
+#. module: chantrea_pharmacie_tableau
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_tableau/static/src/tableau/tableau.xml:0
+msgid "Period"
+msgstr "Période"
+
+#. module: chantrea_pharmacie_tableau
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_tableau/static/src/tableau/tableau.xml:0
+msgid "Period in progress, compared with the same number of days:"
+msgstr "Période en cours, comparée au même nombre de jours :"
+
+#. module: chantrea_pharmacie_tableau
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tableau/models/tableau.py:0
+msgid "Pharmacies: %s"
+msgstr "Pharmacies : %s"
+
+#. module: chantrea_pharmacie_tableau
+#: model:ir.actions.server,name:chantrea_pharmacie_tableau.cron_resume_hebdomadaire_ir_actions_server
+msgid "Pharmacies: weekly summary by email"
+msgstr "Pharmacies : résumé hebdomadaire par courriel"
+
+#. module: chantrea_pharmacie_tableau
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_tableau/static/src/tableau/tableau.xml:0
+#: model:ir.model,name:chantrea_pharmacie_tableau.model_chantrea_pharmacie
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_tableau.courriel_resume
+msgid "Pharmacy"
+msgstr "Pharmacie"
+
+#. module: chantrea_pharmacie_tableau
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_tableau/static/src/tableau/tableau.xml:0
+msgid "Pharmacy dashboard"
+msgstr "Tableau de bord des pharmacies"
+
+#. module: chantrea_pharmacie_tableau
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_tableau/static/src/tableau/tableau.xml:0
+msgid "Previous period"
+msgstr "Période précédente"
+
+#. module: chantrea_pharmacie_tableau
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tableau/models/tableau.py:0
+msgid "Recalls in progress"
+msgstr "Rappels en cours"
+
+#. module: chantrea_pharmacie_tableau
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_tableau/static/src/tableau/tableau.xml:0
+msgid "Sales"
+msgstr "Ventes"
+
+#. module: chantrea_pharmacie_tableau
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tableau/models/tableau.py:0
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_tableau.courriel_resume
+msgid "Sales (excl. tax)"
+msgstr "Chiffre d'affaires HT"
+
+#. module: chantrea_pharmacie_tableau
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_tableau/static/src/tableau/tableau.xml:0
+msgid "Sales (excl. tax), last 13 months"
+msgstr "Chiffre d'affaires HT, 13 derniers mois"
+
+#. module: chantrea_pharmacie_tableau
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tableau/models/tableau.py:0
+msgid "Sales count"
+msgstr "Nombre de ventes"
+
+#. module: chantrea_pharmacie_tableau
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tableau/models/tableau.py:0
+msgid "Stock and incoming last less than the supplier lead time"
+msgstr ""
+"Stock et commandes en cours tiennent moins que le délai du fournisseur"
+
+#. module: chantrea_pharmacie_tableau
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tableau/models/tableau.py:0
+msgid "Stock value"
+msgstr "Valeur du stock"
+
+#. module: chantrea_pharmacie_tableau
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tableau/models/tableau.py:0
+msgid "Stock variances"
+msgstr "Écarts d'inventaire"
+
+#. module: chantrea_pharmacie_tableau
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tableau/models/tableau.py:0
+msgid "The dashboard is for pharmacy managers and responsible pharmacists."
+msgstr ""
+"Le tableau de bord est réservé aux managers des pharmacies et aux "
+"pharmaciens responsables."
+
+#. module: chantrea_pharmacie_tableau
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_tableau/static/src/tableau/tableau.xml:0
+msgid "Tick my pharmacies"
+msgstr "Cocher mes pharmacies"
+
+#. module: chantrea_pharmacie_tableau
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_tableau/static/src/tableau/tableau.xml:0
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_tableau.courriel_resume
+msgid "Tickets"
+msgstr "Tickets"
+
+#. module: chantrea_pharmacie_tableau
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_tableau/static/src/tableau/tableau.xml:0
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_tableau.courriel_resume
+msgid "To look at"
+msgstr "À regarder"
+
+#. module: chantrea_pharmacie_tableau
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tableau/models/tableau.py:0
+msgid "To order"
+msgstr "À commander"
+
+#. module: chantrea_pharmacie_tableau
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_tableau/static/src/tableau/tableau.xml:0
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_tableau.courriel_resume
+msgid "Today"
+msgstr "Aujourd'hui"
+
+#. module: chantrea_pharmacie_tableau
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tableau/models/tableau.py:0
+msgid "Validated stock counts, at cost"
+msgstr "Comptages validés, au coût"
+
+#. module: chantrea_pharmacie_tableau
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tableau/models/tableau.py:0
+msgid "Value at risk of expiry"
+msgstr "Valeur à risque de péremption"
+
+#. module: chantrea_pharmacie_tableau
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_tableau/static/src/tableau/tableau.js:0
+msgid "Week"
+msgstr "Semaine"
+
+#. module: chantrea_pharmacie_tableau
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tableau.field_res_company__chantrea_resume_hebdo
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tableau.field_res_config_settings__chantrea_resume_hebdo
+msgid "Weekly summary by email"
+msgstr "Résumé hebdomadaire par courriel"
+
+#. module: chantrea_pharmacie_tableau
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_tableau.courriel_resume
+msgid "Weekly summary of the pharmacies"
+msgstr "Résumé hebdomadaire des pharmacies"
+
+#. module: chantrea_pharmacie_tableau
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_tableau/static/src/tableau/tableau.js:0
+msgid "Year"
+msgstr "Année"
+
+#. module: chantrea_pharmacie_tableau
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tableau/models/tableau.py:0
+msgid "You do not have access to this pharmacy's dashboard."
+msgstr "Vous n'avez pas accès au tableau de bord de cette pharmacie."
+
+#. module: chantrea_pharmacie_tableau
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_tableau/static/src/tableau/tableau.xml:0
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_tableau.courriel_resume
+msgid "vs"
+msgstr "contre"
+
+#. module: chantrea_pharmacie_tableau
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_tableau/static/src/tableau/tableau.xml:0
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_tableau.courriel_resume
+msgid "vs last year"
+msgstr "contre l'an dernier"

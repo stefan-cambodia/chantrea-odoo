@@ -32,6 +32,9 @@ prévu ici.
   ventes à crédit (mensuelle par défaut, ou à chaque vente), délai de retard avant accord (60 jours),
   relances (15, 30, 60 jours) ; vérifier que le taux USD/KHR du jour est saisi (facture du 1ᵉʳ du mois).
   Fidélité : *Pharmacies › Configuration › Loyalty programs* (jamais sur les médicaments).
+- Tableau de bord (lot 14) : *Pharmacies › Dashboard*, pour les managers et le pharmacien responsable
+  de chaque pharmacie (à renseigner sur la fiche) ; résumé hebdomadaire par courriel le lundi à 7 h
+  (réglage *Dashboard*), à condition que chacun ait une adresse et que les courriels sortants marchent.
 - Conseil au comptoir (lot 12) : posologie habituelle et contre-indications sur la fiche des médicaments
   courants ; liste des interactions (*Pharmacies › Drug interactions*) établie par le pharmacien
   responsable (aucune liste fournie) ; sur chaque caisse, le mode des étiquettes de délivrance
@@ -106,7 +109,8 @@ par un ajustement d'inventaire : registre des stupéfiants et valeur du stock pa
   employé « manager access » de la caisse), motif obligatoire au-delà de 2 $ d'écart ;
   imprimer le rapport de clôture. Puis déposer les espèces à la banque (*Stock and registers ›
   Bank deposits*, bordereau).
-- Chaque semaine : *Reporting › Cash differences*, *KHQR payments*, *Discounts and refunds*.
+- Chaque semaine : lire le résumé du lundi (ou *Pharmacies › Dashboard*), puis *Reporting › Cash
+  differences*, *KHQR payments*, *Discounts and refunds*.
 - Réception d'une commande fournisseur : **Scan boxes** (codes GS1 des boîtes) ou saisie du lot et de la
   **date imprimée sur la boîte** ; un lot périmé est refusé, un lot qui périme dans moins de 180 jours
   (réglable) demande **Accept short-dated lots** par un pharmacien.

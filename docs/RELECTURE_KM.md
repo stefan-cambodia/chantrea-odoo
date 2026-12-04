@@ -13,7 +13,7 @@ Les noms de pays ne sont pas listés : ils viennent du référentiel Unicode CLD
 Ordre conseillé : parties 1 et 2 d'abord (ce que chaque client voit sur ses documents
 et sur l'accueil), puis la partie 3.
 
-**0 / 2154 textes relus.**
+**0 / 2209 textes relus.**
 
 ## 1. Documents imprimés et pages Chantrea
 
@@ -131,7 +131,7 @@ Libellés des devis, factures, rapports d'intervention, tickets de caisse et pag
 
 Catégories de tickets, courriels, accueil de l'espace client… À corriger dans `addons/<module>/i18n/km.po`.
 
-0 / 1501 textes relus.
+0 / 1557 textes relus.
 
 | Statut | Khmer | Anglais | Module(s) |
 |---|---|---|---|
@@ -1607,6 +1607,62 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | លេខ / No. | លេខ / No. | home |
 | ⏳ à relire | វិសាលភាព / Scope | វិសាលភាព / Scope | home |
 | ⏳ à relire | អ្នករាប់ / Counted by | អ្នករាប់ / Counted by | home |
+| ⏳ à relire | ការបិទម៉ាស៊ីនគិតលុយ %s ដែលមានគម្លាតត្រូវពន្យល់ | %s cash closing(s) with a difference to explain | home |
+| ⏳ à relire | ការបិទម៉ាស៊ីនគិតលុយ %s ត្រូវពន្យល់ | %s closing(s) to explain | home |
+| ⏳ à relire | ឡូត៍ផុតកំណត់ %s នៅក្នុងស្តុក ក្រៅកន្លែងដាក់ដាច់ដោយឡែក | %s expired lot(s) still in stock, outside quarantine | home |
+| ⏳ à relire | ការប្រមូលឡូត៍មកវិញ %s កំពុងដំណើរការ | %s lot recall(s) in progress | home |
+| ⏳ à relire | ឱសថ %s អស់ស្តុក | %s medicine(s) out of stock | home |
+| ⏳ à relire | ការរាប់ស្តុក %s ត្រូវអនុម័ត | %s stock count(s) to approve | home |
+| ⏳ à relire | ឱសថស្ថានទាំងអស់ | All pharmacies | home |
+| ⏳ à relire | មធ្យមក្នុងមួយការលក់ | Average basket | home |
+| ⏳ à relire | តាមឱសថស្ថាន | By pharmacy | home |
+| ⏳ à relire | សាច់ប្រាក់ត្រូវដាក់ធនាគារ៖ %s | Cash to deposit at the bank: %s | home |
+| ⏳ à relire | ធៀបនឹង៖ | Compared with: | home |
+| ⏳ à relire | រាប់ពេលបិទម៉ាស៊ីនគិតលុយ គិតសុទ្ធ | Counted at closing, net | home |
+| ⏳ à relire | ផ្ទាំងគ្រប់គ្រង | Dashboard | home |
+| ⏳ à relire | ថ្ងៃ | Day | home |
+| ⏳ à relire | រៀងរាល់ថ្ងៃច័ន្ទ ម៉ោង 7:00 (ម៉ោងកម្ពុជា)៖ សប្តាហ៍មុន ធៀបនឹងសប្តាហ៍មុននោះ និងសប្តាហ៍ដូចគ្នាកាលពីឆ្នាំមុន។ អ្នកគ្រប់គ្រងទទួលបានឱសថស្ថានទាំងអស់របស់ខ្លួន ឱសថការីទទួលខុសត្រូវម្នាក់ៗទទួលបានឱសថស្ថានរបស់ខ្លួន ជាភាសារបស់ខ្លួន។ | Every Monday at 7:00 (Cambodia time): the past week compared with the week before and the same week last year. Managers receive all their pharmacies, each responsible pharmacist their own pharmacy, in their language. | home |
+| ⏳ à relire | រៀងរាល់ថ្ងៃច័ន្ទ ម៉ោង 7:00 អ្នកគ្រប់គ្រងឱសថស្ថានទទួលបានសេចក្តីសង្ខេបនៃសប្តាហ៍មុនសម្រាប់ឱសថស្ថានទាំងអស់របស់ខ្លួន ហើយឱសថការីទទួលខុសត្រូវម្នាក់ៗទទួលបានសេចក្តីសង្ខេបនៃឱសថស្ថានរបស់ខ្លួន។ | Every Monday at 7:00, the pharmacy managers receive the summary of the past week for all their pharmacies, and each responsible pharmacist the one of their pharmacy. | home |
+| ⏳ à relire | តួលេខគ្របដណ្តប់ឱសថស្ថានទាំងអស់របស់អ្នក។ ដើម្បីបើកព័ត៌មានលម្អិតនៃឱសថស្ថាននីមួយៗ សូមធីកវានៅក្នុងកម្មវិធីជ្រើសរើសក្រុមហ៊ុន។ | Figures cover all your pharmacies. To open the details of every pharmacy, tick them in the company selector. | home |
+| ⏳ à relire | សូចនាករ | Indicator | home |
+| ⏳ à relire | សប្តាហ៍មុន | Last week | home |
+| ⏳ à relire | អាជ្ញាប័ណ្ណ៖ %s | Licence: %s | home |
+| ⏳ à relire | ការខាតបង់ដែលបានបំផ្លាញ | Losses destroyed | home |
+| ⏳ à relire | ឡូត៍ដែលនឹងផុតកំណត់មុនពេលលក់អស់ | Lots that will expire before they are sold | home |
+| ⏳ à relire | ប្រាក់ចំណេញដុល | Margin | home |
+| ⏳ à relire | អត្រាប្រាក់ចំណេញដុល | Margin rate | home |
+| ⏳ à relire | ឱសថដែលបានលក់ក្នុងរយៈពេល 90 ថ្ងៃចុងក្រោយ គ្មានស្តុកអាចលក់បាន | Medicines sold in the last 90 days, no sellable stock | home |
+| ⏳ à relire | សារធាតុញៀនមិនបានរាប់លើសពីមួយខែ | Narcotics not counted for more than a month | home |
+| ⏳ à relire | រយៈពេលបន្ទាប់ | Next period | home |
+| ⏳ à relire | គ្មានអ្វីត្រូវរាយការណ៍ទេ។ | Nothing to report. | home |
+| ⏳ à relire | បើកផ្ទាំងគ្រប់គ្រង | Open the dashboard | home |
+| ⏳ à relire | អស់ស្តុក | Out of stock | home |
+| ⏳ à relire | បង្កាន់ដៃដែលបានបង់ មិនរាប់ការសងប្រាក់វិញ | Paid tickets, refunds excluded | home |
+| ⏳ à relire | រយៈពេល | Period | home |
+| ⏳ à relire | រយៈពេលកំពុងដំណើរការ ធៀបនឹងចំនួនថ្ងៃដូចគ្នា៖ | Period in progress, compared with the same number of days: | home |
+| ⏳ à relire | ឱសថស្ថាន៖ %s | Pharmacies: %s | home |
+| ⏳ à relire | ឱសថស្ថាន៖ សេចក្តីសង្ខេបប្រចាំសប្តាហ៍តាមអ៊ីមែល | Pharmacies: weekly summary by email | home |
+| ⏳ à relire | ផ្ទាំងគ្រប់គ្រងឱសថស្ថាន | Pharmacy dashboard | home |
+| ⏳ à relire | រយៈពេលមុន | Previous period | home |
+| ⏳ à relire | ការប្រមូលមកវិញកំពុងដំណើរការ | Recalls in progress | home |
+| ⏳ à relire | ការលក់ (មិនរួមពន្ធ) | Sales (excl. tax) | home |
+| ⏳ à relire | ការលក់ (មិនរួមពន្ធ) 13 ខែចុងក្រោយ | Sales (excl. tax), last 13 months | home |
+| ⏳ à relire | ចំនួនការលក់ | Sales count | home |
+| ⏳ à relire | ស្តុក និងទំនិញកំពុងមកដល់ មិនគ្រប់គ្រាន់ដល់រយៈពេលដឹកជញ្ជូនរបស់អ្នកផ្គត់ផ្គង់ | Stock and incoming last less than the supplier lead time | home |
+| ⏳ à relire | ផ្ទាំងគ្រប់គ្រងនេះសម្រាប់តែអ្នកគ្រប់គ្រងឱសថស្ថាន និងឱសថការីទទួលខុសត្រូវ។ | The dashboard is for pharmacy managers and responsible pharmacists. | home |
+| ⏳ à relire | ធីកឱសថស្ថានរបស់ខ្ញុំ | Tick my pharmacies | home |
+| ⏳ à relire | បង្កាន់ដៃ | Tickets | home |
+| ⏳ à relire | ត្រូវពិនិត្យ | To look at | home |
+| ⏳ à relire | ថ្ងៃនេះ | Today | home, mail |
+| ⏳ à relire | ការរាប់ស្តុកដែលបានផ្ទៀងផ្ទាត់ គិតតាមតម្លៃដើម | Validated stock counts, at cost | home |
+| ⏳ à relire | តម្លៃមានហានិភ័យផុតកំណត់ | Value at risk of expiry | home |
+| ⏳ à relire | សប្តាហ៍ | Week | home |
+| ⏳ à relire | សេចក្តីសង្ខេបប្រចាំសប្តាហ៍តាមអ៊ីមែល | Weekly summary by email | home |
+| ⏳ à relire | សេចក្តីសង្ខេបប្រចាំសប្តាហ៍នៃឱសថស្ថាន | Weekly summary of the pharmacies | home |
+| ⏳ à relire | ឆ្នាំ | Year | home |
+| ⏳ à relire | អ្នកមិនមានសិទ្ធិមើលផ្ទាំងគ្រប់គ្រងនៃឱសថស្ថាននេះទេ។ | You do not have access to this pharmacy's dashboard. | home |
+| ⏳ à relire | ធៀបនឹង | vs | home |
+| ⏳ à relire | ធៀបនឹងឆ្នាំមុន | vs last year | home |
 | ⏳ à relire | សួស្តី Dara , យើងបានទទួលសំណើរបស់លោកអ្នក Printer out of order ក្រោមលេខ HT00001 ហើយ។ អ្នកបច្ចេកទេសនឹងឆ្លើយតបទៅលោកអ្នកឆាប់ៗនេះ។ លោកអ្នកអាចតាមដានសំណើនេះ និងឆ្លើយតបនៅក្នុងតំបន់អតិថិជនរបស់លោកអ្នក។ មើលសំណើរបស់ខ្ញុំ Chantrea Systems | Hello Dara , We have received your request Printer out of order under number HT00001 . A technician will get back to you as soon as possible. You can follow this request and reply to it in your customer area. View my request Chantrea Systems | home |
 | ⏳ à relire | ការបម្រុងទុក និងទិន្នន័យ | Backup and data | home |
 | ⏳ à relire | ផ្នែកជំនួយ Chantrea Systems | Chantrea Systems support | home |
@@ -1641,7 +1697,7 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 
 Pages standard de l'espace client, fenêtres et courriels d'Odoo et des modules OCA. À corriger dans `addons/chantrea_portail/i18n_clients/km.po` (la colonne indique le module d'origine).
 
-0 / 550 textes relus.
+0 / 549 textes relus.
 
 | Statut | Khmer | Anglais | Module(s) |
 |---|---|---|---|
@@ -2018,7 +2074,6 @@ Pages standard de l'espace client, fenêtres et courriels d'Odoo et des modules 
 | ⏳ à relire | មិនទាន់មានសារនៅឡើយទេ។ | The conversation is empty. | mail |
 | ⏳ à relire | សារខាងក្រោមមិនអាចទទួលបានដោយអាសយដ្ឋាន | The message below could not be accepted by the address | mail |
 | ⏳ à relire | សារនេះត្រូវបានលុបចេញហើយ | This message has been removed | mail |
-| ⏳ à relire | ថ្ងៃនេះ | Today | mail |
 | ⏳ à relire | ឈប់តាមដាន | Unfollow | mail |
 | ⏳ à relire | បានផ្ទុកឡើង | Uploaded | mail |
 | ⏳ à relire | កំពុងផ្ទុកឡើង | Uploading | mail |
