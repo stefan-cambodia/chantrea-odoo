@@ -1,0 +1,476 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* chantrea_pharmacie_clients
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20261112\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-04 09:47+0000\n"
+"PO-Revision-Date: 2026-12-04 09:47+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: chantrea_pharmacie_clients
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_clients/static/src/js/credit.js:0
+msgid "%s is not allowed credit: only professional customers with a credit limit, set by a pharmacies manager."
+msgstr "%s n'a pas droit au crédit : seulement les clients pros avec un plafond, fixé par un manager des pharmacies."
+
+#. module: chantrea_pharmacie_clients
+#: model:ir.actions.report,print_report_name:chantrea_pharmacie_clients.action_rapport_releve
+msgid "'Statement - %s' % object.name"
+msgstr "'Relevé - %s' % object.name"
+
+#. module: chantrea_pharmacie_clients
+#: model:mail.template,body_html:chantrea_pharmacie_clients.mail_releve_relance
+msgid ""
+"<div>\n"
+"    <p>Dear customer,</p>\n"
+"    <p>An invoice of your account with our pharmacies is overdue. Please find your statement of account attached.</p>\n"
+"    <p>Thank you for paying the overdue amount, or for contacting us if anything is unclear.</p>\n"
+"    <p>— <t t-out=\"user.company_id.name or ''\"/></p>\n"
+"</div>\n"
+"        "
+msgstr ""
+"<div>\n"
+"    <p>Madame, Monsieur,</p>\n"
+"    <p>Une facture de votre compte dans nos pharmacies est en retard. Vous trouverez votre relevé de compte en pièce jointe.</p>\n"
+"    <p>Merci de régler le montant en retard, ou de nous contacter si quelque chose n'est pas clair.</p>\n"
+"    <p>— <t t-out=\"user.company_id.name or ''\"/></p>\n"
+"</div>\n"
+"        "
+
+#. module: chantrea_pharmacie_clients
+#: model:ir.model.fields,help:chantrea_pharmacie_clients.field_res_company__chantrea_credit_retard_max model:ir.model.fields,help:chantrea_pharmacie_clients.field_res_config_settings__chantrea_credit_retard_max
+msgid "A credit sale to a customer with an invoice overdue by more than this needs a pharmacist's approval (0: no check)."
+msgstr "Une vente à crédit à un client dont une facture est en retard de plus que cela demande l'accord d'un pharmacien (0 : pas de contrôle)."
+
+#. module: chantrea_pharmacie_clients
+#: model:ir.model.fields,field_description:chantrea_pharmacie_clients.field_res_partner__chantrea_dette model:ir.model.fields,field_description:chantrea_pharmacie_clients.field_res_users__chantrea_dette
+msgid "Amount owed"
+msgstr "Montant dû"
+
+#. module: chantrea_pharmacie_clients
+#: model:ir.model.fields,help:chantrea_pharmacie_clients.field_res_partner__chantrea_tarif_id model:ir.model.fields,help:chantrea_pharmacie_clients.field_res_users__chantrea_tarif_id
+msgid "Applied at the till of every pharmacy when this customer is chosen (the same in all branches)."
+msgstr "Appliqué à la caisse de chaque pharmacie quand ce client est choisi (le même dans toutes les branches)."
+
+#. module: chantrea_pharmacie_clients
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_clients.res_config_settings_view_form
+msgid "Approval after"
+msgstr "Accord après"
+
+#. module: chantrea_pharmacie_clients
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_clients/static/src/js/credit.js:0
+msgid "Choose the professional customer who buys on credit."
+msgstr "Choisissez le client pro qui achète à crédit."
+
+#. module: chantrea_pharmacie_clients
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_clients.selection__res_partner__chantrea_client_pro__clinique
+msgid "Clinic"
+msgstr "Clinique"
+
+#. module: chantrea_pharmacie_clients
+#: model_terms:ir.actions.act_window,help:chantrea_pharmacie_clients.action_clients_pros
+msgid ""
+"Clinics, NGOs, companies and other pharmacies. Give them a professional pricelist, applied at the till\n"
+"               when they are chosen, and a credit limit to let them buy on the customer account."
+msgstr ""
+"Cliniques, ONG, entreprises et autres pharmacies. Donnez-leur un tarif pro, appliqué à la caisse\n"
+"               quand ils sont choisis, et un plafond de crédit pour qu'ils achètent sur le compte client."
+
+#. module: chantrea_pharmacie_clients
+#: model:ir.model.fields,help:chantrea_pharmacie_clients.field_res_partner__chantrea_client_pro model:ir.model.fields,help:chantrea_pharmacie_clients.field_res_users__chantrea_client_pro
+msgid "Clinics, NGOs, companies and other pharmacies: their own pricelist at the till and, with a credit limit, credit sales on the customer account. Set by a pharmacies manager."
+msgstr "Cliniques, ONG, entreprises et autres pharmacies : leur propre tarif à la caisse et, avec un plafond, des ventes à crédit sur le compte client. Fixé par un manager des pharmacies."
+
+#. module: chantrea_pharmacie_clients
+#: model:ir.model,name:chantrea_pharmacie_clients.model_res_company
+msgid "Companies"
+msgstr "Sociétés"
+
+#. module: chantrea_pharmacie_clients
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_clients.selection__res_partner__chantrea_client_pro__entreprise
+msgid "Company"
+msgstr "Entreprise"
+
+#. module: chantrea_pharmacie_clients
+#: model:ir.model,name:chantrea_pharmacie_clients.model_res_config_settings
+msgid "Config Settings"
+msgstr "Paramètres de configuration"
+
+#. module: chantrea_pharmacie_clients
+#: model:ir.model,name:chantrea_pharmacie_clients.model_res_partner
+msgid "Contact"
+msgstr "Contact"
+
+#. module: chantrea_pharmacie_clients
+#: model:ir.model.fields,field_description:chantrea_pharmacie_clients.field_res_partner__chantrea_credit_autorise model:ir.model.fields,field_description:chantrea_pharmacie_clients.field_res_users__chantrea_credit_autorise
+msgid "Credit allowed"
+msgstr "Crédit autorisé"
+
+#. module: chantrea_pharmacie_clients
+#: model:ir.model.fields,field_description:chantrea_pharmacie_clients.field_pos_order__chantrea_credit_verifie
+msgid "Credit approval checked by the server"
+msgstr "Accord du crédit vérifié par le serveur"
+
+#. module: chantrea_pharmacie_clients
+#: model:ir.model.fields,field_description:chantrea_pharmacie_clients.field_pos_order__chantrea_credit_jeton
+msgid "Credit approval token"
+msgstr "Jeton d'accord du crédit"
+
+#. module: chantrea_pharmacie_clients
+#: model:ir.model.fields,field_description:chantrea_pharmacie_clients.field_pos_order__chantrea_credit_employe_id
+msgid "Credit approved by"
+msgstr "Crédit approuvé par"
+
+#. module: chantrea_pharmacie_clients
+#. odoo-python
+#: code:addons/chantrea_pharmacie_clients/models/pos_order.py:0
+msgid "Credit approved by %s without the server checking their validation code (offline, or no code)."
+msgstr "Crédit approuvé par %s sans que le serveur vérifie son code de validation (hors ligne, ou pas de code)."
+
+#. module: chantrea_pharmacie_clients
+#: model:ir.model.fields,field_description:chantrea_pharmacie_clients.field_res_partner__chantrea_plafond_credit model:ir.model.fields,field_description:chantrea_pharmacie_clients.field_res_users__chantrea_plafond_credit
+msgid "Credit limit"
+msgstr "Plafond de crédit"
+
+#. module: chantrea_pharmacie_clients
+#. odoo-javascript
+#. odoo-python
+#: code:addons/chantrea_pharmacie_clients/models/pos_order.py:0 code:addons/chantrea_pharmacie_clients/static/src/js/credit.js:0
+msgid "Credit limit of %(limit)s exceeded: %(owed)s owed plus %(sale)s on this sale."
+msgstr "Plafond de crédit de %(limit)s dépassé : %(owed)s dû plus %(sale)s sur cette vente."
+
+#. module: chantrea_pharmacie_clients
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_clients/static/src/js/credit.js:0
+msgid "Credit sale"
+msgstr "Vente à crédit"
+
+#. module: chantrea_pharmacie_clients
+#. odoo-python
+#: code:addons/chantrea_pharmacie_clients/models/pos_order.py:0
+msgid "Credit sale without a pharmacist's approval: %s"
+msgstr "Vente à crédit sans l'accord d'un pharmacien : %s"
+
+#. module: chantrea_pharmacie_clients
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_clients.res_config_settings_view_form
+msgid "Credit sales"
+msgstr "Ventes à crédit"
+
+#. module: chantrea_pharmacie_clients
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_clients.res_config_settings_view_form
+msgid "Credit sales are for professional customers with a credit limit. Above the limit, or with an invoice overdue for longer than this, a pharmacist approves with their validation code (0: no check on overdue invoices)."
+msgstr "Les ventes à crédit sont réservées aux clients pros avec un plafond. Au-delà du plafond, ou avec une facture en retard depuis plus longtemps que cela, un pharmacien approuve avec son code de validation (0 : pas de contrôle des retards)."
+
+#. module: chantrea_pharmacie_clients
+#. odoo-python
+#: code:addons/chantrea_pharmacie_clients/models/facturation.py:0
+msgid "Credit sales of %s not invoiced"
+msgstr "Ventes à crédit de %s non facturées"
+
+#. module: chantrea_pharmacie_clients
+#. odoo-python
+#: code:addons/chantrea_pharmacie_clients/models/pos_config.py:0
+msgid "Customer Account"
+msgstr "Compte client"
+
+#. module: chantrea_pharmacie_clients
+#: model:ir.model.fields,field_description:chantrea_pharmacie_clients.field_res_partner__chantrea_retard_jours model:ir.model.fields,field_description:chantrea_pharmacie_clients.field_res_users__chantrea_retard_jours
+msgid "Days overdue"
+msgstr "Jours de retard"
+
+#. module: chantrea_pharmacie_clients
+#: model:ir.model.fields,help:chantrea_pharmacie_clients.field_res_partner__chantrea_retard_jours model:ir.model.fields,help:chantrea_pharmacie_clients.field_res_users__chantrea_retard_jours
+msgid "Days since the due date of the oldest unpaid invoice (0: none overdue)."
+msgstr "Jours depuis l'échéance de la plus ancienne facture impayée (0 : aucun retard)."
+
+#. module: chantrea_pharmacie_clients
+#: model:ir.model.fields,field_description:chantrea_pharmacie_clients.field_chantrea_pharmacie__display_name model:ir.model.fields,field_description:chantrea_pharmacie_clients.field_pos_config__display_name model:ir.model.fields,field_description:chantrea_pharmacie_clients.field_pos_order__display_name model:ir.model.fields,field_description:chantrea_pharmacie_clients.field_product_pricelist__display_name model:ir.model.fields,field_description:chantrea_pharmacie_clients.field_res_company__display_name model:ir.model.fields,field_description:chantrea_pharmacie_clients.field_res_config_settings__display_name model:ir.model.fields,field_description:chantrea_pharmacie_clients.field_res_partner__display_name
+msgid "Display Name"
+msgstr "Nom affiché"
+
+#. module: chantrea_pharmacie_clients
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_clients.selection__res_company__chantrea_credit_facturation__vente
+msgid "Each credit sale"
+msgstr "À chaque vente à crédit"
+
+#. module: chantrea_pharmacie_clients
+#: model:ir.model.fields,help:chantrea_pharmacie_clients.field_res_company__chantrea_credit_facturation model:ir.model.fields,help:chantrea_pharmacie_clients.field_res_config_settings__chantrea_credit_facturation
+msgid "Each credit sale: invoiced at once. Monthly: on the 1st, one invoice per customer and till for the credit sales of the past month."
+msgstr "À chaque vente à crédit : facturée tout de suite. Mensuelle : le 1er, une facture par client et par caisse pour les ventes à crédit du mois passé."
+
+#. module: chantrea_pharmacie_clients
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_clients.res_config_settings_view_form
+msgid "Each credit sale: the invoice is made at once, on the customer's payment terms. Monthly: on the 1st, one invoice per customer and till groups the credit sales of the past month."
+msgstr "À chaque vente à crédit : la facture est faite tout de suite, aux conditions de paiement du client. Mensuelle : le 1er, une facture par client et par caisse regroupe les ventes à crédit du mois passé."
+
+#. module: chantrea_pharmacie_clients
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_clients.res_config_settings_view_form
+msgid "Each day, a professional customer with an invoice overdue by these numbers of days receives their statement of account by email (if they have an address) and the responsible pharmacist an activity (0: no reminder at this level)."
+msgstr "Chaque jour, un client pro dont une facture a ce nombre de jours de retard reçoit son relevé de compte par courriel (s'il a une adresse) et le pharmacien responsable une activité (0 : pas de relance à ce niveau)."
+
+#. module: chantrea_pharmacie_clients
+#: model:ir.model.fields,field_description:chantrea_pharmacie_clients.field_res_company__chantrea_relance_1 model:ir.model.fields,field_description:chantrea_pharmacie_clients.field_res_config_settings__chantrea_relance_1
+msgid "First reminder (days overdue)"
+msgstr "Première relance (jours de retard)"
+
+#. module: chantrea_pharmacie_clients
+#: model:ir.model.fields,field_description:chantrea_pharmacie_clients.field_chantrea_pharmacie__id model:ir.model.fields,field_description:chantrea_pharmacie_clients.field_pos_config__id model:ir.model.fields,field_description:chantrea_pharmacie_clients.field_pos_order__id model:ir.model.fields,field_description:chantrea_pharmacie_clients.field_product_pricelist__id model:ir.model.fields,field_description:chantrea_pharmacie_clients.field_res_company__id model:ir.model.fields,field_description:chantrea_pharmacie_clients.field_res_config_settings__id model:ir.model.fields,field_description:chantrea_pharmacie_clients.field_res_partner__id
+msgid "ID"
+msgstr "ID"
+
+#. module: chantrea_pharmacie_clients
+#: model:ir.model.fields,help:chantrea_pharmacie_clients.field_res_partner__chantrea_plafond_credit model:ir.model.fields,help:chantrea_pharmacie_clients.field_res_users__chantrea_plafond_credit
+msgid "In the currency of the pharmacies. 0: no credit sales. Above it, or with an invoice long overdue, a credit sale needs a pharmacist's approval."
+msgstr "Dans la devise des pharmacies. 0 : pas de vente à crédit. Au-delà, ou avec une facture en retard depuis longtemps, une vente à crédit demande l'accord d'un pharmacien."
+
+#. module: chantrea_pharmacie_clients
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_clients.res_partner_view_form
+msgid "Invoice credit sales"
+msgstr "Facturer les ventes à crédit"
+
+#. module: chantrea_pharmacie_clients
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_clients.res_partner_view_form
+msgid "Invoice now all the credit sales of this customer not yet invoiced?"
+msgstr "Facturer maintenant toutes les ventes à crédit de ce client pas encore facturées ?"
+
+#. module: chantrea_pharmacie_clients
+#. odoo-python
+#: code:addons/chantrea_pharmacie_clients/models/facturation.py:0
+msgid "Invoice overdue by %(days)s days. Statement %(sent)s; call the customer."
+msgstr "Facture en retard de %(days)s jours. Relevé %(sent)s ; appeler le client."
+
+#. module: chantrea_pharmacie_clients
+#. odoo-javascript
+#. odoo-python
+#: code:addons/chantrea_pharmacie_clients/models/pos_order.py:0 code:addons/chantrea_pharmacie_clients/static/src/js/credit.js:0
+msgid "Invoice overdue by %s days."
+msgstr "Facture en retard de %s jours."
+
+#. module: chantrea_pharmacie_clients
+#. odoo-python
+#: code:addons/chantrea_pharmacie_clients/models/facturation.py:0
+msgid "Invoices"
+msgstr "Factures"
+
+#. module: chantrea_pharmacie_clients
+#: model:ir.model.fields,field_description:chantrea_pharmacie_clients.field_pos_config__chantrea_credit_facturation model:ir.model.fields,field_description:chantrea_pharmacie_clients.field_res_company__chantrea_credit_facturation model:ir.model.fields,field_description:chantrea_pharmacie_clients.field_res_config_settings__chantrea_credit_facturation model_terms:ir.ui.view,arch_db:chantrea_pharmacie_clients.res_config_settings_view_form
+msgid "Invoicing of credit sales"
+msgstr "Facturation des ventes à crédit"
+
+#. module: chantrea_pharmacie_clients
+#: model:ir.model.fields,field_description:chantrea_pharmacie_clients.field_res_partner__chantrea_relance_date model:ir.model.fields,field_description:chantrea_pharmacie_clients.field_res_users__chantrea_relance_date
+msgid "Last reminder"
+msgstr "Dernière relance"
+
+#. module: chantrea_pharmacie_clients
+#: model:ir.model.fields,field_description:chantrea_pharmacie_clients.field_res_company__chantrea_relance_3 model:ir.model.fields,field_description:chantrea_pharmacie_clients.field_res_config_settings__chantrea_relance_3
+msgid "Last reminder (days overdue)"
+msgstr "Dernière relance (jours de retard)"
+
+#. module: chantrea_pharmacie_clients
+#: model:ir.model.fields,help:chantrea_pharmacie_clients.field_product_pricelist__chantrea_tarif_pro
+msgid "Loaded by the pharmacy tills and applied when a professional customer who has it (Sales & Purchase tab of the customer, Professional pricelist) is chosen. Not offered to other customers."
+msgstr "Chargé par les caisses des pharmacies et appliqué quand un client pro qui l'a (onglet Ventes et achats du client, Tarif pro) est choisi. Pas proposé aux autres clients."
+
+#. module: chantrea_pharmacie_clients
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_clients.selection__res_company__chantrea_credit_facturation__mensuelle
+msgid "Monthly, one invoice per customer"
+msgstr "Mensuelle, une facture par client"
+
+#. module: chantrea_pharmacie_clients
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_clients.selection__res_partner__chantrea_client_pro__ong
+msgid "NGO"
+msgstr "ONG"
+
+#. module: chantrea_pharmacie_clients
+#. odoo-python
+#: code:addons/chantrea_pharmacie_clients/models/facturation.py:0
+msgid "No credit sale to invoice."
+msgstr "Aucune vente à crédit à facturer."
+
+#. module: chantrea_pharmacie_clients
+#: model_terms:ir.actions.act_window,help:chantrea_pharmacie_clients.action_clients_pros
+msgid "No professional customer yet"
+msgstr "Pas encore de client pro"
+
+#. module: chantrea_pharmacie_clients
+#: model:ir.model.fields,field_description:chantrea_pharmacie_clients.field_pos_order__chantrea_credit
+msgid "On credit"
+msgstr "À crédit"
+
+#. module: chantrea_pharmacie_clients
+#. odoo-python
+#: code:addons/chantrea_pharmacie_clients/models/facturation.py:0
+msgid "Only a pharmacies manager can invoice the credit sales."
+msgstr "Seul un manager des pharmacies peut facturer les ventes à crédit."
+
+#. module: chantrea_pharmacie_clients
+#. odoo-python
+#: code:addons/chantrea_pharmacie_clients/models/res_partner.py:0
+msgid "Only a pharmacies manager can set a professional customer or its credit limit."
+msgstr "Seul un manager des pharmacies peut définir un client pro ou son plafond de crédit."
+
+#. module: chantrea_pharmacie_clients
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_clients.selection__res_partner__chantrea_client_pro__autre
+msgid "Other"
+msgstr "Autre"
+
+#. module: chantrea_pharmacie_clients
+#: model:ir.model.fields,field_description:chantrea_pharmacie_clients.field_pos_config__chantrea_credit_retard_max model:ir.model.fields,field_description:chantrea_pharmacie_clients.field_res_company__chantrea_credit_retard_max model:ir.model.fields,field_description:chantrea_pharmacie_clients.field_res_config_settings__chantrea_credit_retard_max
+msgid "Overdue invoices: approval after (days)"
+msgstr "Factures en retard : accord après (jours)"
+
+#. module: chantrea_pharmacie_clients
+#: model:ir.model.fields,help:chantrea_pharmacie_clients.field_pos_order__chantrea_credit
+msgid "Part of the sale paid on the customer account."
+msgstr "Part de la vente payée sur le compte client."
+
+#. module: chantrea_pharmacie_clients
+#. odoo-python
+#: code:addons/chantrea_pharmacie_clients/models/facturation.py:0
+msgid "Payment reminder %(level)s: %(customer)s"
+msgstr "Relance %(level)s : %(customer)s"
+
+#. module: chantrea_pharmacie_clients
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_clients.res_config_settings_view_form
+msgid "Payment reminders"
+msgstr "Relances de paiement"
+
+#. module: chantrea_pharmacie_clients
+#: model:ir.model.fields,help:chantrea_pharmacie_clients.field_res_partner__chantrea_relance_niveau model:ir.model.fields,help:chantrea_pharmacie_clients.field_res_users__chantrea_relance_niveau
+msgid "Payment reminders sent for the current overdue invoices (0: none)."
+msgstr "Relances envoyées pour les factures actuellement en retard (0 : aucune)."
+
+#. module: chantrea_pharmacie_clients
+#: model:ir.actions.server,name:chantrea_pharmacie_clients.cron_facturation_mensuelle_ir_actions_server
+msgid "Pharmacies: monthly invoices of credit sales"
+msgstr "Pharmacies : factures mensuelles des ventes à crédit"
+
+#. module: chantrea_pharmacie_clients
+#: model:ir.actions.server,name:chantrea_pharmacie_clients.cron_relances_ir_actions_server
+msgid "Pharmacies: payment reminders of professional customers"
+msgstr "Pharmacies : relances des clients pros"
+
+#. module: chantrea_pharmacie_clients
+#: model:ir.model.fields,help:chantrea_pharmacie_clients.field_pos_order__chantrea_credit_employe_id
+msgid "Pharmacist who approved a credit sale above the customer's limit or with an invoice long overdue."
+msgstr "Pharmacien qui a approuvé une vente à crédit au-delà du plafond du client ou avec une facture en retard depuis longtemps."
+
+#. module: chantrea_pharmacie_clients
+#: model:ir.model,name:chantrea_pharmacie_clients.model_chantrea_pharmacie model:ir.model.fields.selection,name:chantrea_pharmacie_clients.selection__res_partner__chantrea_client_pro__pharmacie
+msgid "Pharmacy"
+msgstr "Pharmacie"
+
+#. module: chantrea_pharmacie_clients
+#: model:ir.model,name:chantrea_pharmacie_clients.model_pos_config
+msgid "Point of Sale Configuration"
+msgstr "Configuration du point de vente"
+
+#. module: chantrea_pharmacie_clients
+#: model:ir.model,name:chantrea_pharmacie_clients.model_pos_order
+msgid "Point of Sale Orders"
+msgstr "Commandes du point de vente"
+
+#. module: chantrea_pharmacie_clients
+#: model:ir.model,name:chantrea_pharmacie_clients.model_product_pricelist
+msgid "Pricelist"
+msgstr "Liste de prix"
+
+#. module: chantrea_pharmacie_clients
+#: model:ir.model.fields,field_description:chantrea_pharmacie_clients.field_res_partner__chantrea_client_pro model:ir.model.fields,field_description:chantrea_pharmacie_clients.field_res_users__chantrea_client_pro model_terms:ir.ui.view,arch_db:chantrea_pharmacie_clients.res_partner_view_form
+msgid "Professional customer"
+msgstr "Client pro"
+
+#. module: chantrea_pharmacie_clients
+#: model:ir.model.fields,help:chantrea_pharmacie_clients.field_res_partner__chantrea_credit_autorise model:ir.model.fields,help:chantrea_pharmacie_clients.field_res_users__chantrea_credit_autorise
+msgid "Professional customer with a credit limit (on the company of a contact)."
+msgstr "Client pro avec un plafond de crédit (sur la société d'un contact)."
+
+#. module: chantrea_pharmacie_clients
+#: model:mail.template,name:chantrea_pharmacie_clients.mail_releve_relance
+msgid "Professional customer: payment reminder"
+msgstr "Client pro : relance de paiement"
+
+#. module: chantrea_pharmacie_clients
+#: model:ir.actions.act_window,name:chantrea_pharmacie_clients.action_clients_pros model:ir.ui.menu,name:chantrea_pharmacie_clients.menu_clients_pros model_terms:ir.ui.view,arch_db:chantrea_pharmacie_clients.res_config_settings_view_form model_terms:ir.ui.view,arch_db:chantrea_pharmacie_clients.res_partner_view_list_pros
+msgid "Professional customers"
+msgstr "Clients pros"
+
+#. module: chantrea_pharmacie_clients
+#: model:ir.model.fields,field_description:chantrea_pharmacie_clients.field_product_pricelist__chantrea_tarif_pro model:ir.model.fields,field_description:chantrea_pharmacie_clients.field_res_partner__chantrea_tarif_id model:ir.model.fields,field_description:chantrea_pharmacie_clients.field_res_users__chantrea_tarif_id
+msgid "Professional pricelist"
+msgstr "Tarif pro"
+
+#. module: chantrea_pharmacie_clients
+#: model:ir.model.fields,field_description:chantrea_pharmacie_clients.field_pos_order__chantrea_credit_motif
+msgid "Reason for the credit"
+msgstr "Motif du crédit"
+
+#. module: chantrea_pharmacie_clients
+#: model:ir.model.fields,field_description:chantrea_pharmacie_clients.field_res_partner__chantrea_relance_niveau model:ir.model.fields,field_description:chantrea_pharmacie_clients.field_res_users__chantrea_relance_niveau
+msgid "Reminder level"
+msgstr "Niveau de relance"
+
+#. module: chantrea_pharmacie_clients
+#. odoo-python
+#: code:addons/chantrea_pharmacie_clients/models/pos_order.py:0
+msgid "Sale on credit to %s, who is not allowed credit."
+msgstr "Vente à crédit à %s, qui n'a pas droit au crédit."
+
+#. module: chantrea_pharmacie_clients
+#: model:ir.model.fields,field_description:chantrea_pharmacie_clients.field_res_company__chantrea_relance_2 model:ir.model.fields,field_description:chantrea_pharmacie_clients.field_res_config_settings__chantrea_relance_2
+msgid "Second reminder (days overdue)"
+msgstr "Deuxième relance (jours de retard)"
+
+#. module: chantrea_pharmacie_clients
+#: model:ir.actions.report,name:chantrea_pharmacie_clients.action_rapport_releve model_terms:ir.ui.view,arch_db:chantrea_pharmacie_clients.res_partner_view_form
+msgid "Statement of account"
+msgstr "Relevé de compte"
+
+#. module: chantrea_pharmacie_clients
+#: model:mail.template,subject:chantrea_pharmacie_clients.mail_releve_relance
+msgid "Statement of account – {{ object.name }}"
+msgstr "Relevé de compte – {{ object.name }}"
+
+#. module: chantrea_pharmacie_clients
+#: model:ir.model.fields,help:chantrea_pharmacie_clients.field_res_partner__chantrea_dette model:ir.model.fields,help:chantrea_pharmacie_clients.field_res_users__chantrea_dette
+msgid "Unpaid balance of the customer account in every pharmacy, plus the credit sales of sessions not yet closed."
+msgstr "Solde impayé du compte client dans toutes les pharmacies, plus les ventes à crédit des sessions pas encore clôturées."
+
+#. module: chantrea_pharmacie_clients
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_clients.res_config_settings_view_form
+msgid "days"
+msgstr "jours"
+
+#. module: chantrea_pharmacie_clients
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_clients.res_config_settings_view_form
+msgid "days overdue"
+msgstr "jours de retard"
+
+#. module: chantrea_pharmacie_clients
+#. odoo-python
+#: code:addons/chantrea_pharmacie_clients/models/facturation.py:0
+msgid "id"
+msgstr "id"
+
+#. module: chantrea_pharmacie_clients
+#. odoo-python
+#: code:addons/chantrea_pharmacie_clients/models/facturation.py:0
+msgid "not sent (no email)"
+msgstr "non envoyé (pas d'adresse)"
+
+#. module: chantrea_pharmacie_clients
+#. odoo-python
+#: code:addons/chantrea_pharmacie_clients/models/facturation.py:0
+msgid "sent by email"
+msgstr "envoyé par courriel"

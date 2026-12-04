@@ -1,0 +1,62 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* chantrea_pharmacie_fidelite
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20261112\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-04 09:47+0000\n"
+"PO-Revision-Date: 2026-12-04 09:47+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: km\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: chantrea_pharmacie_fidelite
+#. odoo-python
+#: code:addons/chantrea_pharmacie_fidelite/models/loyalty.py:0
+msgid "A medicine cannot be given as a loyalty reward (%s)."
+msgstr "ឱសថមិនអាចផ្តល់ជារង្វាន់ភក្ដីភាពបានទេ (%s)។"
+
+#. module: chantrea_pharmacie_fidelite
+#: model:ir.model.fields,field_description:chantrea_pharmacie_fidelite.field_loyalty_reward__display_name model:ir.model.fields,field_description:chantrea_pharmacie_fidelite.field_loyalty_rule__display_name
+msgid "Display Name"
+msgstr "ឈ្មោះបង្ហាញ"
+
+#. module: chantrea_pharmacie_fidelite
+#: model:ir.model.fields,field_description:chantrea_pharmacie_fidelite.field_loyalty_reward__id model:ir.model.fields,field_description:chantrea_pharmacie_fidelite.field_loyalty_rule__id
+msgid "ID"
+msgstr "ID"
+
+#. module: chantrea_pharmacie_fidelite
+#: model:ir.model,name:chantrea_pharmacie_fidelite.model_loyalty_reward
+msgid "Loyalty Reward"
+msgstr "រង្វាន់ភក្ដីភាព"
+
+#. module: chantrea_pharmacie_fidelite
+#: model:ir.model,name:chantrea_pharmacie_fidelite.model_loyalty_rule
+msgid "Loyalty Rule"
+msgstr "ច្បាប់ភក្ដីភាព"
+
+#. module: chantrea_pharmacie_fidelite
+#: model:ir.actions.act_window,name:chantrea_pharmacie_fidelite.action_programmes_fidelite model:ir.ui.menu,name:chantrea_pharmacie_fidelite.menu_fidelite
+msgid "Loyalty programs"
+msgstr "កម្មវិធីភក្ដីភាព"
+
+#. module: chantrea_pharmacie_fidelite
+#: model_terms:ir.actions.act_window,help:chantrea_pharmacie_fidelite.action_programmes_fidelite
+msgid "No loyalty program yet"
+msgstr "មិនទាន់មានកម្មវិធីភក្ដីភាពនៅឡើយ"
+
+#. module: chantrea_pharmacie_fidelite
+#: model_terms:ir.actions.act_window,help:chantrea_pharmacie_fidelite.action_programmes_fidelite
+msgid ""
+"Points and rewards at the pharmacy tills. Medicines never earn points, are never discounted by a\n"
+"               reward and are never given away; professional customers do not earn points."
+msgstr ""
+"ពិន្ទុ និងរង្វាន់នៅម៉ាស៊ីនគិតលុយនៃឱសថស្ថាន។ ឱសថមិនដែលទទួលបានពិន្ទុ មិនដែលបញ្ចុះតម្លៃដោយ\n"
+"               រង្វាន់ ហើយមិនដែលផ្តល់ឱ្យដោយឥតគិតថ្លៃទេ។ អតិថិជនអាជីពមិនសន្សំពិន្ទុទេ។"

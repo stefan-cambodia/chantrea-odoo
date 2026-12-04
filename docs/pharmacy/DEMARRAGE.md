@@ -27,6 +27,11 @@ prévu ici.
   D43), police khmère du ticket, seuils
   des rappels de péremption, quarantaine automatique, seuil d'approbation des écarts de comptage
   (20 $), fréquences du comptage tournant (A 30 jours, B 90, C 180) et produits par feuille (30).
+- Clients pros (lot 13) : *Pharmacies › Professional customers* — type, tarif pro (liste de prix cochée
+  « Professional pricelist ») et plafond de crédit, par un manager ; dans les réglages, facturation des
+  ventes à crédit (mensuelle par défaut, ou à chaque vente), délai de retard avant accord (60 jours),
+  relances (15, 30, 60 jours) ; vérifier que le taux USD/KHR du jour est saisi (facture du 1ᵉʳ du mois).
+  Fidélité : *Pharmacies › Configuration › Loyalty programs* (jamais sur les médicaments).
 - Conseil au comptoir (lot 12) : posologie habituelle et contre-indications sur la fiche des médicaments
   courants ; liste des interactions (*Pharmacies › Drug interactions*) établie par le pharmacien
   responsable (aucune liste fournie) ; sur chaque caisse, le mode des étiquettes de délivrance

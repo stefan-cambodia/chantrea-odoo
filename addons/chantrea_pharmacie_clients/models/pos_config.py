@@ -7,8 +7,10 @@ class PosConfig(models.Model):
     _inherit = "pos.config"
 
     # Lus par la caisse : délai de retard au-delà duquel le crédit demande un accord (D68), facturation (D69).
-    chantrea_credit_retard_max = fields.Integer(compute="_compute_chantrea_credit_reglages")
-    chantrea_credit_facturation = fields.Char(compute="_compute_chantrea_credit_reglages")
+    chantrea_credit_retard_max = fields.Integer(string="Overdue invoices: approval after (days)",
+                                                compute="_compute_chantrea_credit_reglages")
+    chantrea_credit_facturation = fields.Char(string="Invoicing of credit sales",
+                                              compute="_compute_chantrea_credit_reglages")
 
     def _compute_chantrea_credit_reglages(self):
         for config in self:

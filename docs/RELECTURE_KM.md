@@ -13,7 +13,7 @@ Les noms de pays ne sont pas listés : ils viennent du référentiel Unicode CLD
 Ordre conseillé : parties 1 et 2 d'abord (ce que chaque client voit sur ses documents
 et sur l'accueil), puis la partie 3.
 
-**0 / 2077 textes relus.**
+**0 / 2154 textes relus.**
 
 ## 1. Documents imprimés et pages Chantrea
 
@@ -131,7 +131,7 @@ Libellés des devis, factures, rapports d'intervention, tickets de caisse et pag
 
 Catégories de tickets, courriels, accueil de l'espace client… À corriger dans `addons/<module>/i18n/km.po`.
 
-0 / 1423 textes relus.
+0 / 1501 textes relus.
 
 | Statut | Khmer | Anglais | Module(s) |
 |---|---|---|---|
@@ -671,6 +671,87 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | ផលិតផលមិនស្គាល់ « %s » | unknown product « %s » | home |
 | ⏳ à relire | កាលបរិច្ឆេទផុតកំណត់អានមិនបាន « %s » (2027-06-30, 30/06/2027 ឬ 06/2027) | unreadable expiry date « %s » (2027-06-30, 30/06/2027 or 06/2027) | home |
 | ⏳ à relire | ឱសថស្ថាន… | ឱសថស្ថាន… | home |
+| ⏳ à relire | %s មិនមានសិទ្ធិទិញជាឥណទានទេ៖ មានតែអតិថិជនអាជីព ដែលមានដែនកំណត់ឥណទាន កំណត់ដោយអ្នកគ្រប់គ្រងឱសថស្ថាន។ | %s is not allowed credit: only professional customers with a credit limit, set by a pharmacies manager. | home |
+| ⏳ à relire | ជូនចំពោះអតិថិជន វិក្កយបត្រមួយនៃគណនីរបស់អ្នកនៅឱសថស្ថានរបស់យើងបានហួសកំណត់។ សូមមើលរបាយការណ៍គណនីរបស់អ្នកដែលភ្ជាប់មកជាមួយ។ សូមអរគុណសម្រាប់ការទូទាត់ចំនួនទឹកប្រាក់ដែលហួសកំណត់ ឬទាក់ទងមកយើងខ្ញុំប្រសិនបើមានអ្វីមិនច្បាស់។ — | Dear customer, An invoice of your account with our pharmacies is overdue. Please find your statement of account attached. Thank you for paying the overdue amount, or for contacting us if anything is unclear. — | home |
+| ⏳ à relire | ការលក់ជាឥណទានឱ្យអតិថិជនដែលមានវិក្កយបត្រយឺតលើសពីនេះ ត្រូវការការយល់ព្រមពីឱសថការី (0៖ មិនពិនិត្យ)។ | A credit sale to a customer with an invoice overdue by more than this needs a pharmacist's approval (0: no check). | home |
+| ⏳ à relire | ចំនួនទឹកប្រាក់ជំពាក់ | Amount owed | home |
+| ⏳ à relire | អនុវត្តនៅម៉ាស៊ីនគិតលុយនៃឱសថស្ថាននីមួយៗ នៅពេលជ្រើសរើសអតិថិជននេះ (ដូចគ្នាគ្រប់សាខា)។ | Applied at the till of every pharmacy when this customer is chosen (the same in all branches). | home |
+| ⏳ à relire | យល់ព្រមបន្ទាប់ពី | Approval after | home |
+| ⏳ à relire | ជ្រើសរើសអតិថិជនអាជីពដែលទិញជាឥណទាន។ | Choose the professional customer who buys on credit. | home |
+| ⏳ à relire | គ្លីនិក | Clinic | home |
+| ⏳ à relire | គ្លីនិក អង្គការក្រៅរដ្ឋាភិបាល ក្រុមហ៊ុន និងឱសថស្ថានផ្សេងទៀត។ ផ្តល់ឱ្យពួកគេនូវតារាងតម្លៃអាជីព ដែលអនុវត្តនៅម៉ាស៊ីនគិតលុយ នៅពេលជ្រើសរើស និងដែនកំណត់ឥណទាន ដើម្បីឱ្យពួកគេទិញលើគណនីអតិថិជន។ | Clinics, NGOs, companies and other pharmacies. Give them a professional pricelist, applied at the till when they are chosen, and a credit limit to let them buy on the customer account. | home |
+| ⏳ à relire | គ្លីនិក អង្គការក្រៅរដ្ឋាភិបាល ក្រុមហ៊ុន និងឱសថស្ថានផ្សេងទៀត៖ តារាងតម្លៃផ្ទាល់ខ្លួននៅម៉ាស៊ីនគិតលុយ ហើយបើមានដែនកំណត់ឥណទាន ការលក់ជាឥណទានលើគណនីអតិថិជន។ កំណត់ដោយអ្នកគ្រប់គ្រងឱសថស្ថាន។ | Clinics, NGOs, companies and other pharmacies: their own pricelist at the till and, with a credit limit, credit sales on the customer account. Set by a pharmacies manager. | home |
+| ⏳ à relire | ក្រុមហ៊ុន | Company | home |
+| ⏳ à relire | ទំនាក់ទំនង | Contact | account, contract, home, portal |
+| ⏳ à relire | អនុញ្ញាតឥណទាន | Credit allowed | home |
+| ⏳ à relire | ការយល់ព្រមឥណទានបានពិនិត្យដោយម៉ាស៊ីនមេ | Credit approval checked by the server | home |
+| ⏳ à relire | សញ្ញាសម្គាល់ការយល់ព្រមឥណទាន | Credit approval token | home |
+| ⏳ à relire | ឥណទានយល់ព្រមដោយ | Credit approved by | home |
+| ⏳ à relire | ឥណទានយល់ព្រមដោយ %s ដោយម៉ាស៊ីនមេមិនបានពិនិត្យលេខកូដផ្ទៀងផ្ទាត់ (គ្មានអ៊ីនធឺណិត ឬគ្មានលេខកូដ)។ | Credit approved by %s without the server checking their validation code (offline, or no code). | home |
+| ⏳ à relire | ដែនកំណត់ឥណទាន | Credit limit | home |
+| ⏳ à relire | លើសដែនកំណត់ឥណទាន %(limit)s៖ ជំពាក់ %(owed)s បូក %(sale)s លើការលក់នេះ។ | Credit limit of %(limit)s exceeded: %(owed)s owed plus %(sale)s on this sale. | home |
+| ⏳ à relire | ការលក់ជាឥណទាន | Credit sale | home |
+| ⏳ à relire | ការលក់ជាឥណទាន ដោយគ្មានការយល់ព្រមពីឱសថការី៖ %s | Credit sale without a pharmacist's approval: %s | home |
+| ⏳ à relire | ការលក់ជាឥណទាន | Credit sales | home |
+| ⏳ à relire | ការលក់ជាឥណទានសម្រាប់តែអតិថិជនអាជីពដែលមានដែនកំណត់ឥណទាន។ លើសដែនកំណត់ ឬមានវិក្កយបត្រយឺតលើសពីនេះ ឱសថការីយល់ព្រមដោយលេខកូដផ្ទៀងផ្ទាត់ (0៖ មិនពិនិត្យវិក្កយបត្រយឺត)។ | Credit sales are for professional customers with a credit limit. Above the limit, or with an invoice overdue for longer than this, a pharmacist approves with their validation code (0: no check on overdue invoices). | home |
+| ⏳ à relire | ការលក់ជាឥណទានរបស់ %s មិនទាន់ចេញវិក្កយបត្រ | Credit sales of %s not invoiced | home |
+| ⏳ à relire | ចំនួនថ្ងៃយឺត | Days overdue | home |
+| ⏳ à relire | ចំនួនថ្ងៃចាប់ពីថ្ងៃផុតកំណត់នៃវិក្កយបត្រមិនទាន់បង់ចាស់ជាងគេ (0៖ គ្មានការយឺត)។ | Days since the due date of the oldest unpaid invoice (0: none overdue). | home |
+| ⏳ à relire | រាល់ការលក់ជាឥណទាន | Each credit sale | home |
+| ⏳ à relire | រាល់ការលក់ជាឥណទាន៖ ចេញវិក្កយបត្រភ្លាម។ ប្រចាំខែ៖ នៅថ្ងៃទី១ វិក្កយបត្រមួយសម្រាប់អតិថិជន និងម៉ាស៊ីនគិតលុយនីមួយៗ សម្រាប់ការលក់ជាឥណទាននៃខែមុន។ | Each credit sale: invoiced at once. Monthly: on the 1st, one invoice per customer and till for the credit sales of the past month. | home |
+| ⏳ à relire | រាល់ការលក់ជាឥណទាន៖ វិក្កយបត្រចេញភ្លាម តាមលក្ខខណ្ឌទូទាត់របស់អតិថិជន។ ប្រចាំខែ៖ នៅថ្ងៃទី១ វិក្កយបត្រមួយសម្រាប់អតិថិជន និងម៉ាស៊ីនគិតលុយនីមួយៗ ប្រមូលការលក់ជាឥណទាននៃខែមុន។ | Each credit sale: the invoice is made at once, on the customer's payment terms. Monthly: on the 1st, one invoice per customer and till groups the credit sales of the past month. | home |
+| ⏳ à relire | រៀងរាល់ថ្ងៃ អតិថិជនអាជីពដែលមានវិក្កយបត្រយឺតតាមចំនួនថ្ងៃទាំងនេះ ទទួលបានរបាយការណ៍គណនីតាមអ៊ីមែល (បើមានអាសយដ្ឋាន) ហើយឱសថការីទទួលខុសត្រូវទទួលបានសកម្មភាព (0៖ គ្មានការរំលឹកនៅកម្រិតនេះ)។ | Each day, a professional customer with an invoice overdue by these numbers of days receives their statement of account by email (if they have an address) and the responsible pharmacist an activity (0: no reminder at this level). | home |
+| ⏳ à relire | ការរំលឹកលើកទី១ (ថ្ងៃយឺត) | First reminder (days overdue) | home |
+| ⏳ à relire | ជារូបិយប័ណ្ណរបស់ឱសថស្ថាន។ 0៖ មិនលក់ជាឥណទាន។ លើសពីនេះ ឬមានវិក្កយបត្រយឺតយូរ ការលក់ជាឥណទានត្រូវការការយល់ព្រមពីឱសថការី។ | In the currency of the pharmacies. 0: no credit sales. Above it, or with an invoice long overdue, a credit sale needs a pharmacist's approval. | home |
+| ⏳ à relire | ចេញវិក្កយបត្រការលក់ជាឥណទាន | Invoice credit sales | home |
+| ⏳ à relire | ចេញវិក្កយបត្រឥឡូវនេះ សម្រាប់ការលក់ជាឥណទានទាំងអស់របស់អតិថិជននេះ ដែលមិនទាន់ចេញវិក្កយបត្រ? | Invoice now all the credit sales of this customer not yet invoiced? | home |
+| ⏳ à relire | វិក្កយបត្រយឺត %(days)s ថ្ងៃ។ របាយការណ៍ %(sent)s ។ ទូរស័ព្ទទៅអតិថិជន។ | Invoice overdue by %(days)s days. Statement %(sent)s; call the customer. | home |
+| ⏳ à relire | វិក្កយបត្រយឺត %s ថ្ងៃ។ | Invoice overdue by %s days. | home |
+| ⏳ à relire | វិក្កយបត្រ | Invoices | account, home |
+| ⏳ à relire | ការចេញវិក្កយបត្រការលក់ជាឥណទាន | Invoicing of credit sales | home |
+| ⏳ à relire | ការរំលឹកចុងក្រោយ | Last reminder | home |
+| ⏳ à relire | ការរំលឹកចុងក្រោយ (ថ្ងៃយឺត) | Last reminder (days overdue) | home |
+| ⏳ à relire | ផ្ទុកដោយម៉ាស៊ីនគិតលុយនៃឱសថស្ថាន ហើយអនុវត្តនៅពេលជ្រើសរើសអតិថិជនអាជីពដែលមានវា (ផ្ទាំងលក់ និងទិញ របស់អតិថិជន តារាងតម្លៃអាជីព)។ មិនផ្តល់ជូនអតិថិជនផ្សេងទៀតទេ។ | Loaded by the pharmacy tills and applied when a professional customer who has it (Sales & Purchase tab of the customer, Professional pricelist) is chosen. Not offered to other customers. | home |
+| ⏳ à relire | ប្រចាំខែ វិក្កយបត្រមួយក្នុងមួយអតិថិជន | Monthly, one invoice per customer | home |
+| ⏳ à relire | អង្គការក្រៅរដ្ឋាភិបាល | NGO | home |
+| ⏳ à relire | គ្មានការលក់ជាឥណទានត្រូវចេញវិក្កយបត្រទេ។ | No credit sale to invoice. | home |
+| ⏳ à relire | មិនទាន់មានអតិថិជនអាជីពនៅឡើយ | No professional customer yet | home |
+| ⏳ à relire | ជាឥណទាន | On credit | home |
+| ⏳ à relire | មានតែអ្នកគ្រប់គ្រងឱសថស្ថានទេ ដែលអាចចេញវិក្កយបត្រការលក់ជាឥណទាន។ | Only a pharmacies manager can invoice the credit sales. | home |
+| ⏳ à relire | មានតែអ្នកគ្រប់គ្រងឱសថស្ថានទេ ដែលអាចកំណត់អតិថិជនអាជីព ឬដែនកំណត់ឥណទានរបស់វា។ | Only a pharmacies manager can set a professional customer or its credit limit. | home |
+| ⏳ à relire | ផ្សេងៗ | Other | home |
+| ⏳ à relire | វិក្កយបត្រយឺត៖ យល់ព្រមបន្ទាប់ពី (ថ្ងៃ) | Overdue invoices: approval after (days) | home |
+| ⏳ à relire | ផ្នែកនៃការលក់ដែលបង់លើគណនីអតិថិជន។ | Part of the sale paid on the customer account. | home |
+| ⏳ à relire | ការរំលឹកការទូទាត់ %(level)s៖ %(customer)s | Payment reminder %(level)s: %(customer)s | home |
+| ⏳ à relire | ការរំលឹកការទូទាត់ | Payment reminders | home |
+| ⏳ à relire | ការរំលឹកដែលបានផ្ញើសម្រាប់វិក្កយបត្រយឺតបច្ចុប្បន្ន (0៖ គ្មាន)។ | Payment reminders sent for the current overdue invoices (0: none). | home |
+| ⏳ à relire | ឱសថស្ថាន៖ វិក្កយបត្រប្រចាំខែនៃការលក់ជាឥណទាន | Pharmacies: monthly invoices of credit sales | home |
+| ⏳ à relire | ឱសថស្ថាន៖ ការរំលឹកការទូទាត់របស់អតិថិជនអាជីព | Pharmacies: payment reminders of professional customers | home |
+| ⏳ à relire | ឱសថការីដែលបានយល់ព្រមការលក់ជាឥណទានលើសដែនកំណត់របស់អតិថិជន ឬមានវិក្កយបត្រយឺតយូរ។ | Pharmacist who approved a credit sale above the customer's limit or with an invoice long overdue. | home |
+| ⏳ à relire | ការកំណត់រចនាសម្ព័ន្ធម៉ាស៊ីនគិតលុយ | Point of Sale Configuration | home |
+| ⏳ à relire | ការបញ្ជាទិញនៅម៉ាស៊ីនគិតលុយ | Point of Sale Orders | home |
+| ⏳ à relire | តារាងតម្លៃ | Pricelist | home |
+| ⏳ à relire | អតិថិជនអាជីព | Professional customer | home |
+| ⏳ à relire | អតិថិជនអាជីពដែលមានដែនកំណត់ឥណទាន (លើក្រុមហ៊ុននៃទំនាក់ទំនង)។ | Professional customer with a credit limit (on the company of a contact). | home |
+| ⏳ à relire | អតិថិជនអាជីព៖ ការរំលឹកការទូទាត់ | Professional customer: payment reminder | home |
+| ⏳ à relire | អតិថិជនអាជីព | Professional customers | home |
+| ⏳ à relire | តារាងតម្លៃអាជីព | Professional pricelist | home |
+| ⏳ à relire | មូលហេតុនៃឥណទាន | Reason for the credit | home |
+| ⏳ à relire | កម្រិតការរំលឹក | Reminder level | home |
+| ⏳ à relire | ការលក់ជាឥណទានឱ្យ %s ដែលមិនមានសិទ្ធិទិញជាឥណទាន។ | Sale on credit to %s, who is not allowed credit. | home |
+| ⏳ à relire | ការរំលឹកលើកទី២ (ថ្ងៃយឺត) | Second reminder (days overdue) | home |
+| ⏳ à relire | របាយការណ៍គណនី | Statement of account | home |
+| ⏳ à relire | របាយការណ៍គណនី – {{ object.name }} | Statement of account – {{ object.name }} | home |
+| ⏳ à relire | សមតុល្យមិនទាន់បង់នៃគណនីអតិថិជននៅគ្រប់ឱសថស្ថាន បូកការលក់ជាឥណទាននៃវគ្គដែលមិនទាន់បិទ។ | Unpaid balance of the customer account in every pharmacy, plus the credit sales of sessions not yet closed. | home |
+| ⏳ à relire | ថ្ងៃយឺត | days overdue | home |
+| ⏳ à relire | មិនបានផ្ញើ (គ្មានអ៊ីមែល) | not sent (no email) | home |
+| ⏳ à relire | បានផ្ញើតាមអ៊ីមែល | sent by email | home |
+| ⏳ à relire | ឱសថមិនអាចផ្តល់ជារង្វាន់ភក្ដីភាពបានទេ (%s)។ | A medicine cannot be given as a loyalty reward (%s). | home |
+| ⏳ à relire | រង្វាន់ភក្ដីភាព | Loyalty Reward | home |
+| ⏳ à relire | ច្បាប់ភក្ដីភាព | Loyalty Rule | home |
+| ⏳ à relire | កម្មវិធីភក្ដីភាព | Loyalty programs | home |
+| ⏳ à relire | មិនទាន់មានកម្មវិធីភក្ដីភាពនៅឡើយ | No loyalty program yet | home |
+| ⏳ à relire | ពិន្ទុ និងរង្វាន់នៅម៉ាស៊ីនគិតលុយនៃឱសថស្ថាន។ ឱសថមិនដែលទទួលបានពិន្ទុ មិនដែលបញ្ចុះតម្លៃដោយ រង្វាន់ ហើយមិនដែលផ្តល់ឱ្យដោយឥតគិតថ្លៃទេ។ អតិថិជនអាជីពមិនសន្សំពិន្ទុទេ។ | Points and rewards at the pharmacy tills. Medicines never earn points, are never discounted by a reward and are never given away; professional customers do not earn points. | home |
 | ⏳ à relire | ការសងប្រាក់វិញ %(count)s ដង សរុប %(amount)s ក្នុងរយៈពេល %(days)s ថ្ងៃ ធៀបនឹងការលក់ %(sales)s (ជូនដំណឹងលើសពី %(limit)s %%)។ សូមមើល របាយការណ៍ › ការបញ្ចុះតម្លៃ និងការសងប្រាក់វិញ។ | %(count)s refund(s) for %(amount)s in %(days)s days, against %(sales)s of sales (alert above %(limit)s %%). See Reporting › Discounts and refunds. | home |
 | ⏳ à relire | %(order)s៖ %(amount)s, %(state)s | %(order)s: %(amount)s, %(state)s | home |
 | ⏳ à relire | %(patient)s មានប្រតិកម្មអាឡែស៊ីនឹង %(allergies)s។ នៅតែលក់ %(product)s ឬ? | %(patient)s is allergic to %(allergies)s. Sell %(product)s anyway? | home |
@@ -731,11 +812,9 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | បិទដោយ | Closed by | home |
 | ⏳ à relire | លេខកូដបានពិនិត្យដោយម៉ាស៊ីនមេ | Code checked by the server | home |
 | ⏳ à relire | ឈ្មោះទូទៅបំបែកដោយក្បៀស ឧ. amoxicillin, aspirin។ បញ្ជរគិតប្រាក់ព្រមានមុនពេលលក់។ | Comma-separated generic names, e.g. amoxicillin, aspirin. The till warns before selling them. | home |
-| ⏳ à relire | ក្រុមហ៊ុន | Company | home |
 | ⏳ à relire | បានបញ្ជាក់ដោយអ្នកគិតលុយ ប៉ុន្តែ Bakong មិនបង្ហាញទេ៖ សូមពិនិត្យក្នុងកម្មវិធីធនាគារ។ | Confirmed by the cashier, but Bakong does not show them: check them in the banking app. | home |
 | ⏳ à relire | បានយល់ព្រមនៅ | Consent given on | home |
 | ⏳ à relire | យល់ព្រមឱ្យរក្សាទុកទិន្នន័យសុខភាព | Consent to keep health data | home |
-| ⏳ à relire | ទំនាក់ទំនង | Contact | account, contract, home, portal |
 | ⏳ à relire | ករណីហាមប្រើ និងអន្តរកម្មឱសថ ដែលបង្ហាញនៅម៉ាស៊ីនគិតលុយ ហើយបានបញ្ជាក់មុនពេលលក់។ | Contraindications and drug interactions shown at the till and confirmed before the sale. | home |
 | ⏳ à relire | ជួរដែលបានលុប | Deleted lines | home |
 | ⏳ à relire | ការបញ្ចុះតម្លៃ / ការសងប្រាក់វិញ យល់ព្រមដោយ | Discount / refund approved by | home |
@@ -1249,7 +1328,6 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | អាចបញ្ចូលបានតែបរិមាណដែលរាប់បានប៉ុណ្ណោះ។ | Only the counted quantities can be entered. | home |
 | ⏳ à relire | មានតែអ្នករាប់ ឬឱសថការីប៉ុណ្ណោះដែលអាចបញ្ចប់ការរាប់នេះបាន។ | Only the person counting or a pharmacist can finish this count. | home |
 | ⏳ à relire | លើការលក់ដែលត្រូវប្រមូលមកវិញ អាចកែប្រែបានតែការជូនដំណឹងទៅអ្នកជំងឺប៉ុណ្ណោះ។ | Only whether the patient was told can be changed on a recalled sale. | home |
-| ⏳ à relire | ផ្សេងៗ | Other | home |
 | ⏳ à relire | ឱសថផ្សេងទៀតដែលកំពុងប្រើ | Other medicines taken | home |
 | ⏳ à relire | របាយការណ៍ផ្សេងទៀតលើឡូត៍នេះ | Other reports on this lot | home |
 | ⏳ à relire | ព្រឹត្តិការណ៍វេជ្ជសាស្ត្រធ្ងន់ធ្ងរផ្សេងទៀត | Other serious medical event | home |
@@ -1563,7 +1641,7 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 
 Pages standard de l'espace client, fenêtres et courriels d'Odoo et des modules OCA. À corriger dans `addons/chantrea_portail/i18n_clients/km.po` (la colonne indique le module d'origine).
 
-0 / 551 textes relus.
+0 / 550 textes relus.
 
 | Statut | Khmer | Anglais | Module(s) |
 |---|---|---|---|
@@ -1779,7 +1857,6 @@ Pages standard de l'espace client, fenêtres et courriels d'Odoo et des modules 
 | ⏳ à relire | ព្រាង | Draft | account |
 | ⏳ à relire | កំពុងទូទាត់ | In Payment | account |
 | ⏳ à relire | សញ្ញាសម្គាល់មិនត្រឹមត្រូវ | Invalid token | account |
-| ⏳ à relire | វិក្កយបត្រ | Invoices | account |
 | ⏳ à relire | ប្រតិបត្តិការគណនេយ្យ | Journal Entry | account |
 | ⏳ à relire | នៅសល់ត្រូវបង់៖ | Left to Pay: | account |
 | ⏳ à relire | ការបង់រំលស់បន្ទាប់ | Next Installment | account |
