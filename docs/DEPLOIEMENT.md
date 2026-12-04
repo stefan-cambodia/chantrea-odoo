@@ -505,7 +505,8 @@ scripts/mettre_a_jour.sh
 ```
 
 `mettre_a_jour.sh` récupère les modules OCA à la version épinglée, reconstruit l'image, met la base
-à jour et redémarre. L'application est indisponible quelques minutes. Si la mise à jour se passe
+à jour et redémarre. Un module ajouté à la liste du profil (`scripts/modules.txt` ou
+`scripts/modules_pharmacie.txt`) depuis la dernière mise à jour est installé au passage. L'application est indisponible quelques minutes. Si la mise à jour se passe
 mal : `scripts/restauration.sh --remplacer --dernier`, après être revenu à la version précédente du
 code (`git log` puis `git checkout <commit>`).
 

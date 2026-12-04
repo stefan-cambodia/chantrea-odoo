@@ -55,4 +55,4 @@ pharmacien au-delà du plafond).
 - Pas de règlement des dettes à la caisse (fonction Enterprise d'Odoo) : le paiement se saisit sur la
   facture, dans le back-office.
 - Hors ligne, la dette est celle du chargement de la caisse.
-- Un module ajouté à une base existante s'installe avec `-i` (`scripts/mettre_a_jour.sh` ne fait que `-u`).
+- Dans une base existante, `scripts/mettre_a_jour.sh` (sans argument) installe ces modules s'ils sont dans la liste du profil.
