@@ -27,7 +27,8 @@ class ChantreaRappel(models.Model):
     _inherit = ["mail.thread", "mail.activity.mixin"]
     _order = "date_lancement desc, id desc"
 
-    name = fields.Char(string="Number", readonly=True, copy=False, default=lambda self: self.env._("Draft"))
+    # Vide jusqu'au lancement : « Draft » s'affiche dans la langue de chacun.
+    name = fields.Char(string="Number", readonly=True, copy=False)
     state = fields.Selection(ETATS, string="Status", default="draft", required=True, readonly=True, tracking=True,
                              copy=False)
     product_id = fields.Many2one(
@@ -60,7 +61,7 @@ class ChantreaRappel(models.Model):
     destruction_ids = fields.Many2many("chantrea.destruction", string="Destruction reports", readonly=True, copy=False)
     quantite_restante = fields.Float(
         string="Stock left", digits="Product Unit", compute="_compute_restant", compute_sudo=True,
-        help="Stock of the recalled lots still in the pharmacies (quarantine, shelves, transit), all pharmacies.")
+        help="Stock of the recalled lots still in your pharmacies (quarantine, shelves, transit).")
     date_cloture = fields.Datetime(string="Closed on", readonly=True, copy=False)
     motif_cloture = fields.Text(string="Reason for closing with stock left",
                                 help="Needed only to close a recall while stock of the lots is still in a pharmacy.")
@@ -72,24 +73,34 @@ class ChantreaRappel(models.Model):
     nb_sans_patient = fields.Integer(string="Sales without a patient", compute="_compute_ventes",
                                      help="Nobody to call: put up a notice in the pharmacy.")
 
+    def _est_visible(self, pharmacie):
+        """Pharmacie de l'utilisateur (un manager les a toutes) ; un stock hors pharmacie (transit)
+        compte pour tous. Les totaux d'un pharmacien portent ainsi sur ses pharmacies seulement."""
+        return not pharmacie or pharmacie.company_id in self.env.user.company_ids
+
     @api.depends("stock_ids.quantite", "lot_ids")
+    @api.depends_context("uid")
     def _compute_totaux(self):
         for rappel in self:
-            rappel.pharmacie_ids = rappel.stock_ids.pharmacie_id
-            rappel.quantite_trouvee = sum(rappel.stock_ids.mapped("quantite"))
+            stock = rappel.stock_ids.filtered(lambda l: self._est_visible(l.pharmacie_id))
+            rappel.pharmacie_ids = stock.pharmacie_id
+            rappel.quantite_trouvee = sum(stock.mapped("quantite"))
             rappel.nb_lots = len(rappel.lot_ids)
 
     def _quants_restants(self):
+        """Stock des lots rappelés encore présent, toutes pharmacies (la clôture le vérifie en entier)."""
         self.ensure_one()
         return self.env["stock.quant"].sudo().search([
             ("lot_id", "in", self.lot_ids.ids), ("location_id.usage", "in", ("internal", "transit")),
             ("quantity", ">", 0)])
 
     @api.depends("lot_ids", "state")
+    @api.depends_context("uid")
     def _compute_restant(self):
         for rappel in self:
-            rappel.quantite_restante = (sum(rappel._quants_restants().mapped("quantity"))
-                                        if rappel.state in ("active", "done") else 0.0)
+            quants = (rappel._quants_restants().filtered(lambda q: self._est_visible(q.chantrea_pharmacie_id))
+                      if rappel.state in ("active", "done") else [])
+            rappel.quantite_restante = sum(q.quantity for q in quants)
 
     @api.depends("vente_ids.quantite", "vente_ids.prevenu", "vente_ids.identifie")
     def _compute_ventes(self):
@@ -104,8 +115,8 @@ class ChantreaRappel(models.Model):
     @api.depends("name", "product_id")
     def _compute_display_name(self):
         for rappel in self:
-            rappel.display_name = (f"{rappel.name} – {rappel.product_id.display_name}"
-                                   if rappel.product_id else rappel.name)
+            numero = rappel.name or self.env._("Draft")
+            rappel.display_name = f"{numero} – {rappel.product_id.display_name}" if rappel.product_id else numero
 
     @api.onchange("product_id")
     def _onchange_product_id(self):
@@ -166,7 +177,7 @@ class ChantreaRappel(models.Model):
                 stock = groupe.filtered(lambda q: q.location_id._child_of(pharmacie.warehouse_id.lot_stock_id))
                 if stock:
                     rappel.quarantaine_ids |= pharmacie._chantrea_mettre_en_quarantaine(stock, origine=rappel.name)
-            rappel._prevenir_les_pharmacies(quants)
+            rappel._prevenir_les_pharmacies()
             rappel._mettre_a_jour_ventes()
             rappel.message_post(body=self.env._(
                 "Recall launched by %(user)s: %(nb)s lot(s), %(qty)s found in %(pharmacies)s pharmacy(ies), "
@@ -176,16 +187,17 @@ class ChantreaRappel(models.Model):
                          rappel.product_id.display_name, len(lots), rappel.quantite_trouvee)
         return True
 
-    def _prevenir_les_pharmacies(self, quants):
+    def _prevenir_les_pharmacies(self):
         """Activité pour le pharmacien responsable de chaque pharmacie (une seule par personne, avec
         toutes ses pharmacies) : mettre les boîtes de côté — le stock est en quarantaine dans Odoo,
         pas encore sur l'étagère — et prévenir l'équipe."""
         self.ensure_one()
         lots = ", ".join(self.lot_ids.sorted("name").mapped("name"))
         par_destinataire = {}
-        for pharmacie, trouve in quants.filtered("chantrea_pharmacie_id").grouped("chantrea_pharmacie_id").items():
+        # Stock trouvé au lancement : les quants, eux, sont déjà vides après le transfert en quarantaine.
+        for pharmacie, trouve in self.stock_ids.filtered("pharmacie_id").grouped("pharmacie_id").items():
             par_destinataire.setdefault(pharmacie._destinataire_des_rappels(), []).append(
-                (pharmacie, sum(trouve.mapped("quantity"))))
+                (pharmacie, sum(trouve.mapped("quantite"))))
         for destinataire, pharmacies in par_destinataire.items():
             langue = self.with_context(lang=destinataire.lang or self.env.lang)
             details = Markup("").join(Markup("<li>%s</li>") % langue.env._(

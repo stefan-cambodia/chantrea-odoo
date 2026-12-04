@@ -51,6 +51,7 @@ class TestRappel(RappelCase):
         self.poser(self.pp, lot_b, 50)
         rappel = self.rappel(lot_a)
         self.assertEqual(rappel.state, "draft")
+        self.assertTrue(rappel.display_name.startswith("Draft"))
         # Le pharmacien prépare, seul un manager lance : le rappel touche toutes les pharmacies.
         with self.assertRaisesRegex(AccessError, "pharmacies manager"):
             rappel.action_lancer()
@@ -69,8 +70,9 @@ class TestRappel(RappelCase):
         self.assertEqual(set(rappel.quarantaine_ids.mapped("origin")), {rappel.name})
         self.assertEqual(set(rappel.quarantaine_ids.mapped("state")), {"done"})
         # Stock trouvé au lancement, figé.
-        self.assertEqual(rappel.quantite_trouvee, 135)
-        self.assertEqual(rappel.pharmacie_ids, self.pp | self.sr)
+        vu_manager = rappel.with_env(self.env_manager)
+        self.assertEqual(vu_manager.quantite_trouvee, 135)
+        self.assertEqual(vu_manager.pharmacie_ids, self.pp | self.sr)
         self.assertEqual(rappel.stock_ids.filtered("deja_en_quarantaine").quantite, 5)
         # Une activité par personne à prévenir, avec ses pharmacies (ici la même pour les deux :
         # pas de pharmacien responsable, le premier manager des pharmacies).
@@ -78,7 +80,8 @@ class TestRappel(RappelCase):
         self.assertEqual(len(rappel.activity_ids), 1)
         self.assertEqual(rappel.activity_ids.user_id, self.pp._destinataire_des_rappels())
         self.assertIn("RCL-A", rappel.activity_ids.summary)
-        self.assertIn(self.sr.name, str(rappel.activity_ids.note))
+        self.assertIn(f"{self.sr.name}: 30", str(rappel.activity_ids.note), "quantité trouvée, pas celle d'après")
+        self.assertIn(f"{self.pp.name}: 105", str(rappel.activity_ids.note))
         # Lancé : ni lots changés, ni annulation, ni suppression.
         with self.assertRaisesRegex(UserError, "cannot be changed"):
             rappel.with_env(self.env_manager).lot_ids = [(4, lot_b.id)]
@@ -102,11 +105,13 @@ class TestRappel(RappelCase):
         rappel.with_env(self.env_manager).action_lancer()
         self.assertEqual(rappel.lot_ids, self.env["stock.lot"].search([("product_id", "=", self.medicament.id)]))
         self.assertFalse(autre.chantrea_rappele)
-        self.assertEqual(rappel.quantite_trouvee, 30)
+        self.assertEqual(rappel.with_env(self.env_manager).quantite_trouvee, 30)
         # Le pharmacien de Phnom Penh voit le rappel, mais seulement le stock de sa pharmacie.
         self.env.invalidate_all()
         vu = self.env_pharmacien["chantrea.rappel"].browse(rappel.id)
         self.assertEqual(vu.stock_ids.pharmacie_id, self.pp)
+        self.assertEqual((vu.quantite_trouvee, vu.quantite_restante), (10, 10), "ses pharmacies seulement")
+        self.assertEqual(rappel.with_env(self.env_manager).quantite_restante, 30)
         # Le caissier n'a pas accès aux rappels.
         with self.assertRaises(AccessError):
             self.env_caissier["chantrea.rappel"].browse(rappel.id).name
@@ -118,7 +123,8 @@ class TestRappel(RappelCase):
         self.poser(self.sr, lot, 30)
         rappel = self.rappel(lot, partner_id=self.fournisseur.id)
         rappel.with_env(self.env_manager).action_lancer()
-        self.assertEqual(rappel.quantite_restante, 130)
+        self.assertEqual(rappel.with_env(self.env_manager).quantite_restante, 130)
+        self.assertEqual(rappel.quantite_restante, 100, "le pharmacien PP : sa pharmacie")
         # Le pharmacien de Phnom Penh prépare le retour de sa pharmacie seulement.
         rappel.action_preparer_retours()
         retour = rappel.retour_ids
@@ -142,11 +148,11 @@ class TestRappel(RappelCase):
             rappel.action_clore()
         retour.button_validate()
         self.env.invalidate_all()
-        self.assertEqual(rappel.quantite_restante, 30)
+        self.assertEqual(rappel.with_env(self.env_manager).quantite_restante, 30)
         destruction.write({"temoin": "Witness (test)"})
         destruction.action_valider()
         self.env.invalidate_all()
-        self.assertEqual(rappel.quantite_restante, 0)
+        self.assertEqual(rappel.with_env(self.env_manager).quantite_restante, 0)
         html = str(self.env["ir.actions.report"]._render_qweb_html(
             "chantrea_pharmacie_registres.rappel", rappel.ids)[0])
         self.assertIn(retour.name, html)
