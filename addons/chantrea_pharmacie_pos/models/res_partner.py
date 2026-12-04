@@ -54,9 +54,30 @@ class ResPartner(models.Model):
         if self.chantrea_consentement_sante and not self.chantrea_consentement_date:
             self.chantrea_consentement_date = fields.Date.context_today(self)
 
+    chantrea_medicaments_recents = fields.Json(
+        string="Medicines of the last 30 days (till)", compute="_compute_chantrea_medicaments_recents",
+        help="Medicines sold to this patient in the last 30 days: the till checks drug interactions with them (D66).")
+
+    def _compute_chantrea_medicaments_recents(self):
+        """[{nom, classes, dci}] des médicaments vendus au patient ces 30 derniers jours (lu sans droits :
+        seules les clés d'interaction partent vers la caisse)."""
+        lignes = self.env["pos.order.line"].sudo().search([
+            ("order_id.partner_id", "in", self.ids), ("qty", ">", 0),
+            ("product_id.product_tmpl_id.chantrea_medicament", "=", True),
+            ("order_id.date_order", ">=", fields.Datetime.subtract(fields.Datetime.now(), days=30)),
+            ("order_id.state", "in", ("paid", "done", "invoiced"))])
+        par_patient = {}
+        for ligne in lignes:
+            modele = ligne.product_id.product_tmpl_id
+            cles = modele.chantrea_cles_allergie or {}
+            par_patient.setdefault(ligne.order_id.partner_id.id, {})[modele.id] = {
+                "nom": modele.display_name, "classes": cles.get("classes", []), "dci": cles.get("dci", "")}
+        for patient in self:
+            patient.chantrea_medicaments_recents = list(par_patient.get(patient.id, {}).values()) or False
+
     @api.model
     def _load_pos_data_fields(self, config):
-        return super()._load_pos_data_fields(config) + ["chantrea_allergies_pos"]
+        return super()._load_pos_data_fields(config) + ["chantrea_allergies_pos", "chantrea_medicaments_recents"]
 
     def action_chantrea_voir_delivrances(self):
         self.ensure_one()

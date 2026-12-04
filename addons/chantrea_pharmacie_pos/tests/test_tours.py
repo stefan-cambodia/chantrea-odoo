@@ -152,3 +152,20 @@ class TestToursCaisse(CaissePharmacieCase, HttpCase):
         commandes = self.lancer("ChantreaPharmacieEquivalents")
         self.assertEqual(commandes.lines.product_id, panadol)
         self.assertEqual(commandes.chantrea_nb_lignes_effacees, 0, "un remplacement n'est pas une ligne effacée")
+
+    def test_contre_indications_et_interactions(self):
+        """D66 : contre-indication et interaction confirmées à la caisse, notées sur les lignes."""
+        self.paracetamol.product_tmpl_id.write({"chantrea_dci": "Paracetamol", "chantrea_age_min": 12})
+        ibuprofene = self.env["product.template"].create({
+            "name": "Ibuprofen 400 mg (test)", "chantrea_medicament": True, "chantrea_dci": "Ibuprofen",
+            "list_price": 0.06, "available_in_pos": True, "taxes_id": [(5, 0, 0)], "chantrea_visa_numero": "V-IB",
+        }).product_variant_id
+        lot = self.env["stock.lot"].create({"name": "IBU-1", "product_id": ibuprofene.id,
+                                            "expiration_date": fields.Datetime.now() + timedelta(days=400)})
+        self.env["stock.quant"]._update_available_quantity(ibuprofene, self.pp.warehouse_id.lot_stock_id, 20, lot_id=lot)
+        self.env["chantrea.interaction"].create({"a_dci": "Paracetamol", "b_dci": "Ibuprofen", "gravite": "eviter",
+                                                 "conseil_en": "Test advice: not together"})
+        commandes = self.lancer("ChantreaPharmacieInteractions")
+        lignes = {ligne.product_id: ligne for ligne in commandes.lines}
+        self.assertIn("not for children under 12 years", lignes[self.paracetamol].chantrea_alertes)
+        self.assertIn("Test advice: not together", lignes[ibuprofene].chantrea_alertes)

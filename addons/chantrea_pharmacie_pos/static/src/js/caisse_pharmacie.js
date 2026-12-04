@@ -17,6 +17,8 @@ import { PosOrderline } from "@point_of_sale/app/models/pos_order_line";
 import {
     allergiesConcernees,
     besoinAccord,
+    contreIndications,
+    interactionsTrouvees,
     controleVisa,
     estPerime,
     exigenceOrdonnance,
@@ -261,6 +263,56 @@ patch(PosStore.prototype, {
         });
     },
 
+    /** Contre-indications du médicament et interactions avec la vente et les médicaments récents du
+     *  patient (D66). Rend les alertes confirmées (textes), [] s'il n'y a rien, null si refusé. */
+    async chantreaVerifierInteractions(order, modele) {
+        const alertes = [];
+        const ci = contreIndications(modele);
+        if (ci.length) {
+            alertes.push(`${modele.display_name}: ${ci.join("; ")}`);
+        }
+        // Champs recopiés un par un : ceux d'un enregistrement de la caisse sont des accesseurs.
+        const interactions = (this.models["chantrea.interaction"]?.getAll() || []).map((i) => ({
+            a_dci: i.a_dci,
+            a_classe: i.a_classe_id?.id || false,
+            b_dci: i.b_dci,
+            b_classe: i.b_classe_id?.id || false,
+            gravite: i.gravite,
+            conseil_en: i.conseil_en,
+            conseil_km: i.conseil_km,
+        }));
+        if (interactions.length && modele.chantrea_cles_allergie) {
+            const autres = order
+                .getOrderlines()
+                .filter((l) => l.qty > 0 && l.product_id?.product_tmpl_id?.chantrea_medicament
+                    && l.product_id.product_tmpl_id.id !== modele.id)
+                .map((l) => ({ nom: l.product_id.display_name, cles: l.product_id.product_tmpl_id.chantrea_cles_allergie, source: "vente" }));
+            for (const recent of order.getPartner?.()?.chantrea_medicaments_recents || []) {
+                if (recent.nom !== modele.display_name) {
+                    autres.push({ nom: recent.nom, cles: { dci: recent.dci, classes: recent.classes }, source: "patient" });
+                }
+            }
+            const nouveau = { nom: modele.display_name, cles: modele.chantrea_cles_allergie };
+            for (const { interaction, autre } of interactionsTrouvees(nouveau, autres, interactions)) {
+                const ou = autre.source === "patient" ? _t("(patient, last 30 days)") : "";
+                alertes.push(
+                    `${modele.display_name} + ${autre.nom} ${ou} — ${interaction.conseil_en}` +
+                        (interaction.conseil_km ? ` / ${interaction.conseil_km}` : "")
+                );
+            }
+        }
+        if (!alertes.length) {
+            return [];
+        }
+        const confirme = await ask(this.dialog, {
+            title: _t("Check before selling"),
+            body: alertes.join("\n"),
+            confirmLabel: _t("Checked, sell"),
+            cancelLabel: _t("Do not sell"),
+        });
+        return confirme ? alertes : null;
+    },
+
     async addLineToOrder(vals, order, opts = {}, configure = true) {
         const modele = typeof vals.product_tmpl_id === "number"
             ? this.data.models["product.template"].get(vals.product_tmpl_id)
@@ -321,6 +373,11 @@ patch(PosStore.prototype, {
             }
             order.chantreaAllergiesConfirmees = true;
         }
+        // Contre-indications et interactions (D66) : le pharmacien vérifie et confirme ; c'est noté sur la ligne.
+        const alertes = await this.chantreaVerifierInteractions(order, modele);
+        if (alertes === null) {
+            return;
+        }
         // Lot lu dans un code-barres (GS1) : refusé s'il est périmé ou absent du stock.
         if (opts.code?.type === "lot") {
             const produit = vals.product_id || modele.product_variant_ids[0];
@@ -336,6 +393,9 @@ patch(PosStore.prototype, {
         }
         // Posologie habituelle du médicament (D63), modifiable par « Posology ».
         appliquerPosologieHabituelle(line);
+        if (alertes.length) {
+            line.update({ chantrea_alertes: alertes.join("\n") });
+        }
         if (modele.chantrea_delivrance === "conseil") {
             this.notification.add(_t("%s: give the pharmacist's advice.", modele.display_name), { type: "info" });
         }

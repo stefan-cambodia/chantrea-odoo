@@ -29,6 +29,7 @@
         "views/licence_views.xml",
         "views/referentiels_views.xml",
         "views/product_template_views.xml",
+        "views/interaction_views.xml",
         "views/pos_config_views.xml",
         "views/hr_employee_views.xml",
         "views/menus.xml",

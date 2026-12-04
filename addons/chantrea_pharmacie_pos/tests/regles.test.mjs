@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 
 // Module ES servi par Odoo : chargé par son texte (Node de l'image Odoo).
 const source = readFileSync(new URL("../static/src/js/regles.js", import.meta.url), "utf8");
-const { enMillis, estPerime, lotsDisponibles, repartirSurLots, controleVisa, exigenceOrdonnance, erreursDelivrance, allergiesConcernees, besoinAccord, phrasePosologie, posologieDe, quantiteLisible, enChiffresKhmers, etiquettesDeLignes } = await import(
+const { enMillis, estPerime, lotsDisponibles, repartirSurLots, controleVisa, exigenceOrdonnance, erreursDelivrance, allergiesConcernees, besoinAccord, phrasePosologie, posologieDe, quantiteLisible, enChiffresKhmers, etiquettesDeLignes, contreIndications, interactionsTrouvees } = await import(
     "data:text/javascript," + encodeURIComponent(source)
 );
 
@@ -157,4 +157,24 @@ test("étiquettes de délivrance : une par médicament vendu", () => {
     assert.equal(e.repas, "apres");
     assert.equal(e.en, "1 capsule each time · morning, evening (2 times a day) · after meals · for 7 days");
     assert.equal(e.patient, "Sok Dara");
+});
+
+test("contre-indications du médicament", () => {
+    assert.deepEqual(contreIndications({ chantrea_age_min: 12, chantrea_grossesse: "contre_indique" }),
+        ["not for children under 12 years", "contraindicated in pregnancy"]);
+    assert.deepEqual(contreIndications({}), []);
+});
+
+test("interactions : nom générique ou classe, dans les deux sens", () => {
+    const interactions = [
+        { a_dci: "Warfarin", a_classe: false, b_dci: false, b_classe: 7, gravite: "eviter", conseil_en: "Bleeding risk" },
+    ];
+    const warfarine = { nom: "Warfarin 5 mg", cles: { dci: "warfarin", classes: [3] } };
+    const ibuprofene = { nom: "Ibuprofen 400 mg", cles: { dci: "ibuprofen", classes: [7, 2] }, source: "vente" };
+    const paracetamol = { nom: "Paracetamol", cles: { dci: "paracetamol", classes: [9] }, source: "vente" };
+    assert.equal(interactionsTrouvees(warfarine, [ibuprofene, paracetamol], interactions).length, 1);
+    // Dans l'autre sens : l'ibuprofène ajouté après la warfarine (classe 7 = côté B).
+    const [trouvee] = interactionsTrouvees(ibuprofene, [{ ...warfarine, source: "patient" }], interactions);
+    assert.equal(trouvee.autre.nom, "Warfarin 5 mg");
+    assert.equal(interactionsTrouvees(paracetamol, [warfarine], interactions).length, 0);
 });

@@ -23,5 +23,6 @@ class ProductTemplate(models.Model):
     def _load_pos_data_fields(self, config_id):
         return super()._load_pos_data_fields(config_id) + [
             "chantrea_medicament", "chantrea_delivrance", "chantrea_etat_visa", "chantrea_dci", "chantrea_dosage",
-            "uom_ids", "chantrea_cles_allergie", "chantrea_cle_generique", *CHAMPS_POSOLOGIE,
+            "uom_ids", "chantrea_cles_allergie", "chantrea_cle_generique", "chantrea_age_min", "chantrea_grossesse",
+            "chantrea_allaitement", *CHAMPS_POSOLOGIE,
         ]

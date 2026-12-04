@@ -44,6 +44,15 @@
                             <field name="chantrea_chaine_froid" invisible="1"/>
                         </group>
                     </group>
+                    <group string="Contraindications" name="chantrea_contre_indications">
+                        <group>
+                            <field name="chantrea_age_min"/>
+                        </group>
+                        <group>
+                            <field name="chantrea_grossesse"/>
+                            <field name="chantrea_allaitement"/>
+                        </group>
+                    </group>
                     <group string="Usual dosage" name="chantrea_posologie">
                         <group>
                             <label for="chantrea_poso_quantite" string="Each time"/>

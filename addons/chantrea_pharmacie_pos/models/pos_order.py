@@ -254,10 +254,13 @@ class PosOrderLine(models.Model):
 
     chantrea_delivrance_id = fields.Many2one(
         "chantrea.delivrance", string="Prescription / exception", index="btree_not_null", ondelete="set null")
+    chantrea_alertes = fields.Text(
+        string="Alerts confirmed", readonly=True,
+        help="Contraindications and drug interactions shown at the till and confirmed before the sale (D66).")
 
     @api.model
     def _load_pos_data_fields(self, config):
-        return super()._load_pos_data_fields(config) + ["chantrea_delivrance_id", *CHAMPS_POSOLOGIE]
+        return super()._load_pos_data_fields(config) + ["chantrea_delivrance_id", "chantrea_alertes", *CHAMPS_POSOLOGIE]
 
     @api.model
     def get_existing_lots(self, company_id, config_id, product_id):

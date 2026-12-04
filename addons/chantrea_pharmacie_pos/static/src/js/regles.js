@@ -285,3 +285,58 @@ export function etiquettesDeLignes(lignes, contexte) {
             repas: ligne.poso.repas || "",
         }));
 }
+
+// ---------------------------------------------------------------------------
+// Contre-indications et interactions (D66). Aucune donnée clinique ici : la liste des interactions est
+// tenue par les pharmaciens (chantrea.interaction), chargée par la caisse.
+// ---------------------------------------------------------------------------
+/** Ce qu'il faut vérifier avant de vendre ce médicament : phrases en anglais (vides si rien). */
+export function contreIndications(modele) {
+    const textes = [];
+    if (modele?.chantrea_age_min) {
+        textes.push(`not for children under ${modele.chantrea_age_min} years`);
+    }
+    const niveau = { deconseille: "not recommended", contre_indique: "contraindicated" };
+    if (niveau[modele?.chantrea_grossesse]) {
+        textes.push(`${niveau[modele.chantrea_grossesse]} in pregnancy`);
+    }
+    if (niveau[modele?.chantrea_allaitement]) {
+        textes.push(`${niveau[modele.chantrea_allaitement]} when breastfeeding`);
+    }
+    return textes;
+}
+
+/** Un côté d'interaction ({dci, classe}) correspond-il à ces clés ({dci, classes}) ? */
+function coteCorrespond(dci, classe, cles) {
+    if (!cles) {
+        return false;
+    }
+    if (dci && (cles.dci || "") === dci.trim().toLowerCase()) {
+        return true;
+    }
+    return Boolean(classe && (cles.classes || []).includes(classe));
+}
+
+/**
+ * Interactions entre un médicament et d'autres (vente en cours, médicaments récents du patient).
+ * @param {{nom: string, cles: {dci: string, classes: number[]}}} nouveau
+ * @param {Array<{nom: string, cles: object, source: string}>} autres
+ * @param {Array<{a_dci, a_classe, b_dci, b_classe, gravite, conseil_en, conseil_km}>} interactions
+ * @returns {Array<{interaction: object, autre: object}>}
+ */
+export function interactionsTrouvees(nouveau, autres, interactions) {
+    const trouvees = [];
+    for (const interaction of interactions) {
+        const aNouveau = coteCorrespond(interaction.a_dci, interaction.a_classe, nouveau.cles);
+        const bNouveau = coteCorrespond(interaction.b_dci, interaction.b_classe, nouveau.cles);
+        for (const autre of autres) {
+            const croise =
+                (aNouveau && coteCorrespond(interaction.b_dci, interaction.b_classe, autre.cles)) ||
+                (bNouveau && coteCorrespond(interaction.a_dci, interaction.a_classe, autre.cles));
+            if (croise) {
+                trouvees.push({ interaction, autre });
+            }
+        }
+    }
+    return trouvees;
+}

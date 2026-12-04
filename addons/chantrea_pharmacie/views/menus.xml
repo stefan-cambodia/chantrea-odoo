@@ -9,6 +9,8 @@
               action="action_pharmacies" groups="chantrea_pharmacie.groupe_pharmacien"/>
     <menuitem id="menu_medicaments" name="Medicines" parent="menu_racine" sequence="15"
               action="action_medicaments" groups="chantrea_pharmacie.groupe_pharmacien"/>
+    <menuitem id="menu_interactions" name="Drug interactions" parent="menu_racine" sequence="16"
+              action="action_interactions" groups="chantrea_pharmacie.groupe_pharmacien"/>
     <menuitem id="menu_licences" name="Licences" parent="menu_racine" sequence="20"
               action="action_licences" groups="chantrea_pharmacie.groupe_pharmacien"/>
     <menuitem id="menu_configuration" name="Configuration" parent="menu_racine" sequence="90"

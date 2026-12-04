@@ -32,6 +32,12 @@ class ProductTemplate(models.Model):
     chantrea_dci = fields.Char(string="Generic name (INN)", help="International non-proprietary name, e.g. Amoxicillin.")
     chantrea_forme_id = fields.Many2one("chantrea.pharmacie.forme", string="Dosage form", ondelete="restrict")
     chantrea_dosage = fields.Char(string="Strength", help="e.g. 500 mg, 250 mg/5 ml.")
+    # Contre-indications (lot 12, D66), rappelées à la caisse avant la vente.
+    chantrea_age_min = fields.Integer(string="Minimum age (years)", help="0: no limit.")
+    chantrea_grossesse = fields.Selection(
+        [("deconseille", "Not recommended"), ("contre_indique", "Contraindicated")], string="Pregnancy")
+    chantrea_allaitement = fields.Selection(
+        [("deconseille", "Not recommended"), ("contre_indique", "Contraindicated")], string="Breastfeeding")
     # Équivalents génériques (lot 12, D65) : même nom générique, dosage et forme.
     chantrea_cle_generique = fields.Char(
         string="Generic key", compute="_compute_chantrea_cle_generique", store=True, index=True,

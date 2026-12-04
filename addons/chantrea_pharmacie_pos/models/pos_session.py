@@ -38,7 +38,7 @@ class PosSession(models.Model):
     def _load_pos_data_models(self, config):
         modeles = super()._load_pos_data_models(config)
         if config.chantrea_pharmacie_id:
-            modeles += ["chantrea.delivrance", "stock.lot"]
+            modeles += ["chantrea.delivrance", "stock.lot", "chantrea.interaction"]
         return modeles
 
     def _chantrea_signaler_ecart(self, notes):

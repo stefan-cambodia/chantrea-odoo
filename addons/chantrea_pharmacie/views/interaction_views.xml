@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Interactions entre médicaments (lot 12, D66), tenues par les pharmaciens. -->
+    <record id="interaction_view_list" model="ir.ui.view">
+        <field name="name">chantrea.interaction.list</field>
+        <field name="model">chantrea.interaction</field>
+        <field name="arch" type="xml">
+            <list string="Drug interactions" editable="bottom" decoration-danger="gravite == 'contre_indique'"
+                  decoration-warning="gravite == 'eviter'">
+                <field name="a_dci"/>
+                <field name="a_classe_id" options="{'no_create': True}"/>
+                <field name="b_dci"/>
+                <field name="b_classe_id" options="{'no_create': True}"/>
+                <field name="gravite"/>
+                <field name="conseil_en"/>
+                <field name="conseil_km"/>
+                <field name="active" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="interaction_view_search" model="ir.ui.view">
+        <field name="name">chantrea.interaction.search</field>
+        <field name="model">chantrea.interaction</field>
+        <field name="arch" type="xml">
+            <search string="Drug interactions">
+                <field name="name"/>
+                <field name="a_dci"/>
+                <field name="b_dci"/>
+                <filter string="Contraindicated" name="contre_indiquees" domain="[('gravite', '=', 'contre_indique')]"/>
+                <filter string="Archived" name="archivees" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_interactions" model="ir.actions.act_window">
+        <field name="name">Drug interactions</field>
+        <field name="res_model">chantrea.interaction</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No drug interaction recorded</p>
+            <p>The responsible pharmacist records the interactions to check: generic name or therapeutic class on
+               each side, seriousness and advice in English and Khmer. The till warns when a sale, or the patient's
+               medicines of the last 30 days, bring both sides together. No clinical list is supplied.</p>
+        </field>
+    </record>
+</odoo>

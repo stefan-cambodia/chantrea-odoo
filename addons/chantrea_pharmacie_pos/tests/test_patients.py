@@ -52,3 +52,24 @@ class TestPatients(VenteCaisseCase):
         self.assertEqual(self.patient.chantrea_nb_delivrances, 1)
         action = self.patient.action_chantrea_voir_delivrances()
         self.assertEqual(self.env["chantrea.delivrance"].search(action["domain"]), commande.chantrea_delivrance_ids)
+
+    def test_medicaments_recents_du_patient(self):
+        """D66 : la caisse charge les médicaments du patient des 30 derniers jours (clés d'interaction)."""
+        self.paracetamol.product_tmpl_id.chantrea_dci = "Paracetamol"
+        commande = self.commande([self.ligne(self.paracetamol, self.lots[(self.paracetamol, "LOIN")], 4)])
+        commande.partner_id = self.patient
+        self.patient.invalidate_recordset(["chantrea_medicaments_recents"])
+        recents = self.patient.chantrea_medicaments_recents
+        self.assertEqual([r["dci"] for r in recents], ["paracetamol"])
+        self.assertIn("chantrea_medicaments_recents", self.env["res.partner"]._load_pos_data_fields(self.caisse))
+
+    def test_interaction_a_deux_cotes(self):
+        """D66 : chaque côté d'une interaction a un nom générique ou une classe ; la caisse les charge."""
+        with self.assertRaises(ValidationError):
+            self.env["chantrea.interaction"].create({"a_dci": "Warfarin", "conseil_en": "Bleeding"})
+        interaction = self.env["chantrea.interaction"].create({
+            "a_dci": "Warfarin", "b_classe_id": self.j01.id, "gravite": "contre_indique", "conseil_en": "Bleeding"})
+        self.assertIn("Warfarin", interaction.name)
+        session = self.session
+        donnees = session.with_user(self.caissier_pp).with_company(self.pp.company_id).load_data(["chantrea.interaction"])
+        self.assertEqual([i["a_dci"] for i in donnees["chantrea.interaction"]], ["Warfarin"])

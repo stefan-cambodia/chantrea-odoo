@@ -346,3 +346,19 @@ registry.category("web_tour.tours").add("ChantreaPharmacieEquivalents", {
             payerEnEspeces(),
         ].flat(),
 });
+
+/** D66 : contre-indication rappelée, interaction signalée ; le pharmacien confirme, c'est noté. */
+registry.category("web_tour.tours").add("ChantreaPharmacieInteractions", {
+    steps: () =>
+        [
+            ouvrir(),
+            ProductScreen.clickDisplayedProduct("Paracetamol 500 mg (test)"),
+            { content: "contre-indication", trigger: ".modal:contains(not for children under 12 years)" },
+            Dialog.confirm("Checked, sell"),
+            ProductScreen.clickDisplayedProduct("Ibuprofen 400 mg (test)"),
+            { content: "interaction", trigger: ".modal:contains(Test advice: not together)" },
+            Dialog.confirm("Checked, sell"),
+            ProductScreen.selectedOrderlineHas("Ibuprofen 400 mg (test)", "1"),
+            payerEnEspeces(),
+        ].flat(),
+});

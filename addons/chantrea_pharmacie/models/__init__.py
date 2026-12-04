@@ -7,3 +7,4 @@ from . import referentiels
 from . import posologie
 from . import product_template
 from . import pos_config
+from . import interaction
