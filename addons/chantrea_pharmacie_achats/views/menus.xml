@@ -4,6 +4,8 @@
               groups="chantrea_pharmacie.groupe_pharmacien"/>
     <menuitem id="menu_commandes" name="Purchase orders" parent="menu_achats_racine" sequence="10"
               action="purchase.purchase_rfq"/>
+    <menuitem id="menu_achats_groupes" name="Grouped purchases" parent="menu_achats_racine" sequence="20"
+              action="action_achats_groupes"/>
     <menuitem id="menu_prix_fournisseurs" name="Supplier prices" parent="menu_achats_racine" sequence="30"
               action="action_prix_fournisseurs"/>
     <menuitem id="menu_marges_faibles" name="Low margin medicines" parent="menu_achats_racine" sequence="35"

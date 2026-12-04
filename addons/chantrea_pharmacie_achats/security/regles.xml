@@ -1,3 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <!-- Achats groupés : ceux qui concernent au moins une pharmacie de l'utilisateur. -->
+    <record id="regle_achat_groupe_societes" model="ir.rule">
+        <field name="name">Grouped purchases: own pharmacies</field>
+        <field name="model_id" ref="model_chantrea_achat_groupe"/>
+        <field name="domain_force">[('pharmacie_ids.company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="regle_achat_groupe_ligne_societes" model="ir.rule">
+        <field name="name">Grouped purchase lines: own pharmacies</field>
+        <field name="model_id" ref="model_chantrea_achat_groupe_ligne"/>
+        <field name="domain_force">[('achat_id.pharmacie_ids.company_id', 'in', company_ids)]</field>
+    </record>
 </odoo>

@@ -17,6 +17,7 @@
         "data/ir_cron.xml",
         "views/purchase_order_views.xml",
         "views/prix_fournisseur_views.xml",
+        "views/achat_groupe_views.xml",
         "views/res_config_settings_views.xml",
         "views/menus.xml",
         "wizard/confirmation_prix_views.xml",

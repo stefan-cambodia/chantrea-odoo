@@ -20,6 +20,8 @@ class PurchaseOrder(models.Model):
 
     chantrea_pharmacie_id = fields.Many2one("chantrea.pharmacie", string="Pharmacy",
                                             compute="_compute_chantrea_pharmacie_id")
+    chantrea_achat_groupe_id = fields.Many2one("chantrea.achat.groupe", string="Grouped purchase", readonly=True,
+                                               copy=False, index="btree_not_null")
     chantrea_alerte_marge = fields.Boolean(string="Margin too low", compute="_compute_chantrea_alertes")
     chantrea_alerte_prix = fields.Boolean(string="Cheaper elsewhere", compute="_compute_chantrea_alertes")
     chantrea_prix_acceptes_par = fields.Many2one("res.users", string="Prices accepted by", readonly=True, copy=False)
@@ -80,7 +82,8 @@ class PurchaseOrder(models.Model):
 
     def _chantrea_mettre_a_jour_tarifs(self):
         """D77 : le tarif de base du fournisseur (la plus petite quantité minimale, 1 au plus) prend le
-        prix de la commande ; créé s'il n'existe pas. Les tarifs par quantité ne sont pas touchés."""
+        prix de la commande et devient commun aux pharmacies ; créé s'il n'existe pas. Les tarifs par
+        quantité ne sont pas touchés."""
         Tarif = self.env["product.supplierinfo"].sudo()
         for commande in self:
             fournisseur = commande.partner_id.commercial_partner_id
@@ -93,16 +96,17 @@ class PurchaseOrder(models.Model):
                     and float_compare(s.min_qty, 1.0, precision_digits=3) <= 0
                     and (not s.company_id or s.company_id == commande.company_id.root_id
                          or s.company_id == commande.company_id))
+                # Tarif commun à toutes les pharmacies (Odoo le crée dans la société de la commande).
                 valeurs = {"price": ligne.price_unit, "discount": ligne.discount, "currency_id": commande.currency_id.id,
-                           "product_uom_id": ligne.product_uom_id.id}
+                           "product_uom_id": ligne.product_uom_id.id, "company_id": False}
                 tarif = tarifs.sorted(lambda s: (s.min_qty, not s.product_id, s.sequence, s.id))[:1]
                 if tarif:
-                    if (tarif.price, tarif.discount, tarif.currency_id, tarif.product_uom_id) != (
-                            ligne.price_unit, ligne.discount, commande.currency_id, ligne.product_uom_id):
+                    if (tarif.price, tarif.discount, tarif.currency_id, tarif.product_uom_id, tarif.company_id) != (
+                            ligne.price_unit, ligne.discount, commande.currency_id, ligne.product_uom_id,
+                            self.env["res.company"]):
                         tarif.write(valeurs)
                 else:
-                    Tarif.create({**valeurs, "partner_id": fournisseur.id, "product_tmpl_id": modele.id,
-                                  "min_qty": 0.0, "company_id": False})
+                    Tarif.create({**valeurs, "partner_id": fournisseur.id, "product_tmpl_id": modele.id, "min_qty": 0.0})
         _logger.info("Tarifs fournisseurs mis à jour d'après %s.", ", ".join(self.mapped("name")))
 
     def action_chantrea_prix_fournisseurs(self):

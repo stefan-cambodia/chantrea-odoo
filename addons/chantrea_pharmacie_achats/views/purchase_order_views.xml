@@ -44,6 +44,7 @@
                        column_invisible="not parent.chantrea_pharmacie_id"/>
             </xpath>
             <xpath expr="//div[@name='date_approve']" position="after">
+                <field name="chantrea_achat_groupe_id" invisible="not chantrea_achat_groupe_id"/>
                 <field name="chantrea_prix_acceptes_par" invisible="not chantrea_prix_acceptes_par"/>
                 <field name="chantrea_prix_acceptes_le" invisible="not chantrea_prix_acceptes_par"/>
             </xpath>

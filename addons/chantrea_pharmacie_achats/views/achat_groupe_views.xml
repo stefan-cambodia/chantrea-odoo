@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="achat_groupe_view_list" model="ir.ui.view">
+        <field name="name">chantrea.achat.groupe.list</field>
+        <field name="model">chantrea.achat.groupe</field>
+        <field name="arch" type="xml">
+            <list string="Grouped purchases" decoration-muted="state == 'cancel'" decoration-info="state == 'draft'">
+                <field name="name"/>
+                <field name="date"/>
+                <field name="partner_id"/>
+                <field name="livraison"/>
+                <field name="pharmacie_reception_id" optional="show"/>
+                <field name="pharmacie_ids" widget="many2many_tags" optional="show"/>
+                <field name="user_id" widget="many2one_avatar_user" optional="hide"/>
+                <field name="montant" sum="Total"/>
+                <field name="state" widget="badge" decoration-info="state == 'draft'"
+                       decoration-warning="state == 'ordered'" decoration-success="state == 'done'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="achat_groupe_view_form" model="ir.ui.view">
+        <field name="name">chantrea.achat.groupe.form</field>
+        <field name="model">chantrea.achat.groupe</field>
+        <field name="arch" type="xml">
+            <form string="Grouped purchase">
+                <header>
+                    <button name="action_remplir" type="object" string="Fill from needs" class="btn-primary"
+                            invisible="state != 'draft' or ligne_ids" groups="chantrea_pharmacie.groupe_manager"/>
+                    <button name="action_remplir" type="object" string="Fill from needs"
+                            invisible="state != 'draft' or not ligne_ids" groups="chantrea_pharmacie.groupe_manager"/>
+                    <button name="action_creer_commandes" type="object" string="Create the requests for quotation"
+                            class="btn-primary" invisible="state != 'draft' or not ligne_ids"
+                            groups="chantrea_pharmacie.groupe_manager"/>
+                    <button name="action_confirmer_commandes" type="object" string="Confirm the orders"
+                            class="btn-primary" invisible="state != 'ordered' or not a_confirmer"
+                            groups="chantrea_pharmacie.groupe_manager"/>
+                    <button name="action_annuler" type="object" string="Cancel" invisible="state not in ('draft', 'ordered')"
+                            groups="chantrea_pharmacie.groupe_manager"
+                            confirm="Cancel this grouped purchase and its requests for quotation?"/>
+                    <button name="action_brouillon" type="object" string="Set to draft" invisible="state != 'cancel'"
+                            groups="chantrea_pharmacie.groupe_manager"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,ordered,done"/>
+                </header>
+                <div class="alert alert-danger mb-0" role="alert" invisible="not alerte_marge or state == 'done'">
+                    Some purchase prices leave a margin on the public sale price below the minimum (red lines).
+                    Tick "I accept the prices with a low margin" to confirm the orders, or change the prices with the
+                    supplier.
+                </div>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_voir_lignes" type="object" class="oe_stat_button" icon="fa-list"
+                                invisible="not ligne_ids">
+                            <div class="o_field_statinfo"><span class="o_stat_text">By medicine</span></div>
+                        </button>
+                        <button name="action_voir_commandes" type="object" class="oe_stat_button" icon="fa-shopping-cart"
+                                invisible="not nb_commandes">
+                            <field name="nb_commandes" widget="statinfo" string="Purchase orders"/>
+                        </button>
+                        <button name="action_voir_transferts" type="object" class="oe_stat_button" icon="fa-truck"
+                                invisible="not nb_transferts">
+                            <field name="nb_transferts" widget="statinfo" string="Transfers"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="partner_id" readonly="state != 'draft'"/>
+                            <field name="livraison" widget="radio" readonly="state != 'draft'"/>
+                            <field name="pharmacie_reception_id" invisible="livraison != 'repartie'"
+                                   required="livraison == 'repartie'" readonly="state != 'draft'"
+                                   domain="[('id', 'in', pharmacie_ids)]"/>
+                        </group>
+                        <group>
+                            <field name="date" readonly="state != 'draft'"/>
+                            <field name="user_id" widget="many2one_avatar_user"/>
+                            <field name="pharmacie_ids" widget="many2many_tags" readonly="state != 'draft'"/>
+                            <field name="tous_les_produits" invisible="state != 'draft'"/>
+                            <field name="montant"/>
+                            <field name="alerte_marge" invisible="1"/>
+                            <field name="a_confirmer" invisible="1"/>
+                            <field name="prix_acceptes" invisible="not alerte_marge or state in ('done', 'cancel')"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Lines" name="lignes">
+                            <field name="ligne_ids" readonly="state != 'draft'">
+                                <list editable="bottom" decoration-danger="alerte_marge">
+                                    <field name="product_id"/>
+                                    <field name="pharmacie_id" domain="[('id', 'in', parent.pharmacie_ids)]"/>
+                                    <field name="besoin" optional="show"/>
+                                    <field name="quantite"/>
+                                    <field name="uom_id" optional="show"/>
+                                    <field name="prix_unite" optional="show"/>
+                                    <field name="montant" sum="Total" optional="show"/>
+                                    <field name="marge" optional="hide"/>
+                                    <field name="quantite_recue" column_invisible="parent.state == 'draft'"/>
+                                    <field name="alerte_marge" column_invisible="True"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Notes" name="notes">
+                            <field name="note" placeholder="Agreement with the supplier, delivery…"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="achat_groupe_view_search" model="ir.ui.view">
+        <field name="name">chantrea.achat.groupe.search</field>
+        <field name="model">chantrea.achat.groupe</field>
+        <field name="arch" type="xml">
+            <search string="Grouped purchases">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="pharmacie_ids"/>
+                <filter name="en_cours" string="In progress" domain="[('state', 'in', ('draft', 'ordered'))]"/>
+                <filter name="termines" string="Received" domain="[('state', '=', 'done')]"/>
+                <group>
+                    <filter name="groupe_fournisseur" string="Supplier" context="{'group_by': 'partner_id'}"/>
+                    <filter name="groupe_etat" string="Status" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="achat_groupe_ligne_view_list" model="ir.ui.view">
+        <field name="name">chantrea.achat.groupe.ligne.list</field>
+        <field name="model">chantrea.achat.groupe.ligne</field>
+        <field name="arch" type="xml">
+            <list string="Grouped purchase lines" editable="bottom" create="0" decoration-danger="alerte_marge">
+                <field name="product_id" readonly="1"/>
+                <field name="pharmacie_id" readonly="1"/>
+                <field name="besoin" sum="Total"/>
+                <field name="quantite" sum="Total" readonly="state != 'draft'"/>
+                <field name="uom_id"/>
+                <field name="prix_unite"/>
+                <field name="montant" sum="Total"/>
+                <field name="quantite_recue" sum="Total"/>
+                <field name="state" column_invisible="True"/>
+                <field name="alerte_marge" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_achats_groupes" model="ir.actions.act_window">
+        <field name="name">Grouped purchases</field>
+        <field name="res_model">chantrea.achat.groupe</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_en_cours': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Buy for several pharmacies at once</p>
+            <p>Choose the supplier and the pharmacies, then "Fill from needs": each pharmacy gets what brings its
+               stock back to its maximum. The supplier price is the one of the total quantity. The goods are
+               delivered to one pharmacy that sends their share to the others, or with one order per pharmacy.</p>
+        </field>
+    </record>
+</odoo>
