@@ -216,3 +216,58 @@ class TestRappelVentes(VenteCaisseCase):
         self.assertIn("Lot recall log", html)
         self.assertIn("Sok Dara (test)", html)
         self.assertNotIn("012 345 678", html)
+
+
+@tagged("post_install", "-at_install", "chantrea")
+class TestEffetIndesirable(RappelCase):
+    """D57 : déclarations d'effets indésirables, réservées aux pharmaciens."""
+
+    def declarer(self, env=None, **valeurs):
+        return (env or self.env_pharmacien)["chantrea.effet.indesirable"].create({
+            "pharmacie_id": self.pp.id, "patient_nom": "S. D. (test)", "patient_age": 34, "patient_sexe": "female",
+            "product_id": self.medicament.id, "description": "Skin rash two hours after the first tablet.",
+            **valeurs})
+
+    def test_declaration_envoi_et_rappel(self):
+        lot = self.creer_lot("ADR-1")
+        effet = self.declarer(lot_id=lot.id, gravite="hospital", posologie="1 tablet a day")
+        self.assertTrue(effet.name.startswith(f"ADR/TPP/{fields.Date.today().year}/"))
+        self.assertTrue(effet.grave)
+        self.assertEqual((effet.declarant_id, effet.nb_autres_sur_lot), (self.pharmacien_pp, 0))
+        # Données de santé : ni le caissier, ni le pharmacien d'une autre pharmacie.
+        with self.assertRaises(AccessError):
+            self.env_caissier["chantrea.effet.indesirable"].browse(effet.id).description
+        with self.assertRaises(AccessError):
+            self.declarer(self.env_caissier)
+        autre = self.declarer(self.env_manager, pharmacie_id=self.sr.id, lot_id=lot.id)
+        self.assertFalse(self.env_pharmacien["chantrea.effet.indesirable"].search([("id", "=", autre.id)]))
+        # Deuxième déclaration sur le lot : signalée ; le lot montre le nombre.
+        self.assertEqual(effet.nb_autres_sur_lot, 1)
+        self.assertEqual(lot.chantrea_nb_effets_indesirables, 2)
+        # Envoi au Ministère : la date est obligatoire ; envoyée, la déclaration reste.
+        with self.assertRaisesRegex(UserError, "date the report was sent"):
+            effet.action_envoye()
+        effet.write({"date_envoi": fields.Date.today(), "reference_autorite": "DDF-PV-2026-42"})
+        effet.action_envoye()
+        self.assertEqual(effet.state, "sent")
+        with self.assertRaisesRegex(UserError, "cannot be cancelled"):
+            effet.action_annuler()
+        with self.assertRaisesRegex(UserError, "cannot be deleted"):
+            effet.unlink()
+        # Rappel préparé depuis la déclaration (brouillon, décision interne), une seule fois.
+        action = effet.action_preparer_rappel()
+        rappel = self.env["chantrea.rappel"].browse(action["res_id"])
+        self.assertEqual((rappel.state, rappel.source, rappel.lot_ids, rappel.reference),
+                         ("draft", "internal", lot, effet.name))
+        self.assertEqual(effet.action_preparer_rappel()["res_id"], rappel.id)
+        html = str(self.env["ir.actions.report"]._render_qweb_html(
+            "chantrea_pharmacie_registres.effet_indesirable", effet.ids)[0])
+        self.assertIn("Adverse drug reaction report", html)
+        self.assertIn("DDF-PV-2026-42", html)
+
+    def test_sans_lot_pas_de_rappel(self):
+        effet = self.declarer()
+        with self.assertRaisesRegex(UserError, "lot of the suspected medicine"):
+            effet.action_preparer_rappel()
+        effet.action_annuler()
+        effet.unlink()

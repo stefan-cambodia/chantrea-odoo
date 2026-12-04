@@ -12,3 +12,4 @@ from . import reception
 from . import destruction
 from . import inventaire
 from . import rappel
+from . import effet_indesirable

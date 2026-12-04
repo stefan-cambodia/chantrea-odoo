@@ -66,7 +66,7 @@ class ChantreaRappel(models.Model):
                                 help="Needed only to close a recall while stock of the lots is still in a pharmacy.")
     vente_ids = fields.One2many("chantrea.rappel.vente", "rappel_id", string="Sales")
     quantite_vendue = fields.Float(string="Quantity sold", digits="Product Unit", compute="_compute_ventes")
-    nb_ventes = fields.Integer(string="Sales", compute="_compute_ventes")
+    nb_ventes = fields.Integer(string="Number of sales", compute="_compute_ventes")
     nb_a_prevenir = fields.Integer(string="Patients to tell", compute="_compute_ventes",
                                    help="Sales to a known patient or customer who has not been told yet.")
     nb_sans_patient = fields.Integer(string="Sales without a patient", compute="_compute_ventes",

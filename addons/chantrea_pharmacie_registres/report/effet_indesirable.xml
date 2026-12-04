@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_rapport_effet_indesirable" model="ir.actions.report">
+        <field name="name">Adverse drug reaction report</field>
+        <field name="model">chantrea.effet.indesirable</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">chantrea_pharmacie_registres.effet_indesirable</field>
+        <field name="report_file">chantrea_pharmacie_registres.effet_indesirable</field>
+        <field name="print_report_name">'ADR - %s' % object.name.replace('/', '-')</field>
+        <field name="binding_model_id" ref="model_chantrea_effet_indesirable"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- Déclaration bilingue khmer / anglais (titres fixes), à envoyer au Ministère de la Santé
+         (D57 : destinataire et formulaire officiel à faire valider). -->
+    <template id="effet_indesirable">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-set="company" t-value="o.pharmacie_id.company_id"/>
+                <t t-set="gravites" t-value="{'non_serious': 'មិនធ្ងន់ធ្ងរ', 'hospital': 'ការសម្រាកពេទ្យ ឬបន្តការសម្រាកពេទ្យ', 'life': 'គំរាមកំហែងដល់អាយុជីវិត', 'disability': 'ពិការភាព', 'birth_defect': 'ពិការភាពពីកំណើត', 'death': 'ការស្លាប់', 'other_serious': 'ព្រឹត្តិការណ៍វេជ្ជសាស្ត្រធ្ងន់ធ្ងរផ្សេងទៀត'}"/>
+                <t t-set="evolutions" t-value="{'recovered': 'បានជាសះស្បើយ', 'recovering': 'កំពុងជាសះស្បើយ', 'not_recovered': 'មិនទាន់ជាសះស្បើយ', 'sequelae': 'ជាសះស្បើយ ប៉ុន្តែមានផលវិបាក', 'death': 'ស្លាប់', 'unknown': 'មិនដឹង'}"/>
+                <t t-set="sexes" t-value="{'female': 'ស្រី', 'male': 'ប្រុស'}"/>
+                <t t-call="web.external_layout">
+                    <div class="page" t-translation="off" style="font-size: 10pt;">
+                        <h3 class="text-center">
+                            <div>របាយការណ៍ប្រតិកម្មមិនល្អនៃឱសថ</div>
+                            <div>Adverse drug reaction report</div>
+                        </h3>
+                        <p class="text-center">
+                            លេខ / No. <strong t-out="o.name"/><br/>
+                            <span t-out="o.pharmacie_id.nom_km"/> — <strong t-out="o.pharmacie_id.name"/><br/>
+                            <t t-if="o.pharmacie_id.licence_id">អាជ្ញាប័ណ្ណ / Licence <span t-out="o.pharmacie_id.licence_id.numero"/></t>
+                        </p>
+                        <h5>អ្នកជំងឺ / Patient</h5>
+                        <table class="table table-sm table-borderless w-auto">
+                            <tr><td>ឈ្មោះ / Name</td><td t-out="o.patient_nom"/></tr>
+                            <tr t-if="o.patient_age"><td>អាយុ / Age</td><td t-out="o.patient_age"/></tr>
+                            <tr t-if="o.patient_sexe"><td>ភេទ / Sex</td>
+                                <td><span t-out="sexes.get(o.patient_sexe)"/> / <span t-out="dict(o._fields['patient_sexe'].selection).get(o.patient_sexe)"/></td></tr>
+                            <tr t-if="o.patient_poids"><td>ទម្ងន់ / Weight</td><td><span t-out="o.patient_poids"/> kg</td></tr>
+                        </table>
+                        <h5>ឱសថដែលសង្ស័យ / Suspected medicine</h5>
+                        <table class="table table-sm table-borderless w-auto">
+                            <tr><td>ឱសថ / Medicine</td><td><strong t-out="o.product_id.display_name"/></td></tr>
+                            <tr t-if="o.product_id.product_tmpl_id.chantrea_dci"><td>ឈ្មោះទូទៅ / Generic name</td>
+                                <td t-out="o.product_id.product_tmpl_id.chantrea_dci"/></tr>
+                            <tr t-if="o.lot_id"><td>ឡូត៍ / Lot</td><td><span t-out="o.lot_id.name"/>
+                                <t t-if="o.lot_id.expiration_date"> — ផុតកំណត់ / Expiry <span t-out="o.lot_id.expiration_date.strftime('%d/%m/%Y')"/></t></td></tr>
+                            <tr t-if="o.posologie"><td>កម្រិតប្រើ / Dose and frequency</td><td t-out="o.posologie"/></tr>
+                            <tr t-if="o.date_debut_traitement"><td>ចាប់ផ្តើមព្យាបាល / Treatment started</td>
+                                <td t-out="o.date_debut_traitement.strftime('%d/%m/%Y')"/></tr>
+                        </table>
+                        <h5>ប្រតិកម្ម / Reaction</h5>
+                        <table class="table table-sm table-borderless w-auto">
+                            <tr><td>ចាប់ផ្តើមនៅ / Began on</td><td t-out="o.date_effet.strftime('%d/%m/%Y')"/></tr>
+                            <tr><td>ភាពធ្ងន់ធ្ងរ / Seriousness</td>
+                                <td><strong><span t-out="gravites.get(o.gravite)"/> / <span t-out="dict(o._fields['gravite'].selection).get(o.gravite)"/></strong></td></tr>
+                            <tr><td>លទ្ធផល / Outcome</td>
+                                <td><span t-out="evolutions.get(o.evolution)"/> / <span t-out="dict(o._fields['evolution'].selection).get(o.evolution)"/></td></tr>
+                        </table>
+                        <p><strong>ការពិពណ៌នា / Description</strong><br/><span t-out="o.description"/></p>
+                        <p t-if="o.mesures"><strong>វិធានការដែលបានអនុវត្ត / Actions taken</strong><br/><span t-out="o.mesures"/></p>
+                        <p t-if="o.autres_medicaments"><strong>ឱសថផ្សេងទៀតដែលកំពុងប្រើ / Other medicines taken</strong><br/><span t-out="o.autres_medicaments"/></p>
+                        <div class="row mt-5">
+                            <div class="col-6">អ្នករាយការណ៍ / Reported by<br/>
+                                <span t-out="o.declarant_id.name"/> — <span t-out="o.date_declaration.strftime('%d/%m/%Y')"/><br/><br/>______________________</div>
+                            <div class="col-6">ឱសថការីទទួលបន្ទុក / Responsible pharmacist<br/>
+                                <span t-out="o.pharmacie_id.pharmacien_responsable_id.name or ''"/><br/><br/>______________________</div>
+                        </div>
+                        <p class="mt-4 small" t-if="o.date_envoi">
+                            បានផ្ញើទៅក្រសួងសុខាភិបាលនៅ / Sent to the Ministry of Health on <span t-out="o.date_envoi.strftime('%d/%m/%Y')"/>
+                            <t t-if="o.reference_autorite"> — លេខយោង / Reference <span t-out="o.reference_autorite"/></t>
+                        </p>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

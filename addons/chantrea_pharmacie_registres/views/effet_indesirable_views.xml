@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Déclarations d'effets indésirables (lot 10, D57), réservées aux pharmaciens. -->
+    <record id="effet_indesirable_view_form" model="ir.ui.view">
+        <field name="name">chantrea.effet.indesirable.form</field>
+        <field name="model">chantrea.effet.indesirable</field>
+        <field name="arch" type="xml">
+            <form string="Adverse drug reaction report">
+                <header>
+                    <button name="action_imprimer" type="object" string="Print" class="btn-primary"
+                            invisible="state != 'draft'"/>
+                    <button name="action_envoye" type="object" string="Mark as sent to the Ministry"
+                            invisible="state != 'draft'"/>
+                    <button name="action_imprimer" type="object" string="Print" invisible="state == 'draft'"/>
+                    <button name="action_preparer_rappel" type="object" string="Prepare a recall"
+                            invisible="rappel_id or not lot_id or state == 'cancel'"/>
+                    <button name="action_annuler" type="object" string="Cancel" invisible="state != 'draft'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,sent"/>
+                </header>
+                <sheet>
+                    <div class="alert alert-danger" role="alert" invisible="not nb_autres_sur_lot">
+                        <field name="nb_autres_sur_lot" class="fw-bold"/> other report(s) on this lot: consider a recall.
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group string="Patient">
+                            <field name="partner_id" readonly="state != 'draft'"/>
+                            <field name="patient_nom" readonly="state != 'draft'"/>
+                            <field name="patient_age" readonly="state != 'draft'"/>
+                            <field name="patient_sexe" readonly="state != 'draft'"/>
+                            <field name="patient_poids" readonly="state != 'draft'"/>
+                        </group>
+                        <group string="Suspected medicine">
+                            <field name="product_id" readonly="state != 'draft'" options="{'no_create': True}"/>
+                            <field name="lot_id" readonly="state != 'draft'" options="{'no_create': True}"/>
+                            <field name="posologie" readonly="state != 'draft'"/>
+                            <field name="date_debut_traitement" readonly="state != 'draft'"/>
+                        </group>
+                    </group>
+                    <group string="Reaction">
+                        <group>
+                            <field name="date_effet" readonly="state != 'draft'"/>
+                            <field name="gravite" readonly="state != 'draft'"/>
+                            <field name="evolution"/>
+                        </group>
+                        <group>
+                            <field name="pharmacie_id" readonly="state != 'draft'"/>
+                            <field name="declarant_id" readonly="state != 'draft'"/>
+                            <field name="date_declaration" readonly="state != 'draft'"/>
+                            <field name="rappel_id" invisible="not rappel_id"/>
+                        </group>
+                    </group>
+                    <field name="description" readonly="state != 'draft'"
+                           placeholder="What happened, when, how long it lasted…"/>
+                    <group>
+                        <field name="mesures"/>
+                        <field name="autres_medicaments" readonly="state != 'draft'"/>
+                    </group>
+                    <group string="Sent to the Ministry of Health">
+                        <field name="date_envoi" readonly="state != 'draft'"/>
+                        <field name="reference_autorite"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="effet_indesirable_view_list" model="ir.ui.view">
+        <field name="name">chantrea.effet.indesirable.list</field>
+        <field name="model">chantrea.effet.indesirable</field>
+        <field name="arch" type="xml">
+            <list string="Adverse reactions" decoration-danger="grave and state == 'draft'"
+                  decoration-muted="state == 'cancel'">
+                <field name="name"/>
+                <field name="date_effet"/>
+                <field name="pharmacie_id" optional="show"/>
+                <field name="patient_nom"/>
+                <field name="product_id"/>
+                <field name="lot_id"/>
+                <field name="gravite"/>
+                <field name="grave" column_invisible="1"/>
+                <field name="evolution" optional="show"/>
+                <field name="date_envoi" optional="show"/>
+                <field name="state" widget="badge" decoration-warning="state == 'draft'"
+                       decoration-success="state == 'sent'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="effet_indesirable_view_search" model="ir.ui.view">
+        <field name="name">chantrea.effet.indesirable.search</field>
+        <field name="model">chantrea.effet.indesirable</field>
+        <field name="arch" type="xml">
+            <search string="Adverse reactions">
+                <field name="product_id"/>
+                <field name="lot_id"/>
+                <field name="patient_nom"/>
+                <field name="pharmacie_id"/>
+                <filter string="To send" name="a_envoyer" domain="[('state', '=', 'draft')]"/>
+                <filter string="Serious" name="graves" domain="[('grave', '=', True)]"/>
+                <separator/>
+                <filter string="Reaction date" name="date_effet" date="date_effet"/>
+                <group>
+                    <filter string="Medicine" name="groupby_produit" context="{'group_by': 'product_id'}"/>
+                    <filter string="Lot" name="groupby_lot" context="{'group_by': 'lot_id'}"/>
+                    <filter string="Seriousness" name="groupby_gravite" context="{'group_by': 'gravite'}"/>
+                    <filter string="Pharmacy" name="groupby_pharmacie" context="{'group_by': 'pharmacie_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_effets_indesirables" model="ir.actions.act_window">
+        <field name="name">Adverse reactions</field>
+        <field name="res_model">chantrea.effet.indesirable</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No adverse reaction reported</p>
+            <p>When a patient reports an unexpected effect of a medicine, record it here, print the report
+               and send it to the Ministry of Health.</p>
+        </field>
+    </record>
+
+    <!-- Fiche du lot : déclarations qui le visent (le nombre seulement hors pharmaciens). -->
+    <record id="stock_lot_view_form_effets" model="ir.ui.view">
+        <field name="name">stock.lot.form.chantrea.effets</field>
+        <field name="model">stock.lot</field>
+        <field name="inherit_id" ref="stock.view_production_lot_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_chantrea_voir_effets_indesirables" type="object" class="oe_stat_button"
+                        icon="fa-heartbeat" invisible="not chantrea_nb_effets_indesirables"
+                        groups="chantrea_pharmacie.groupe_pharmacien">
+                    <field name="chantrea_nb_effets_indesirables" widget="statinfo" string="Adverse reactions"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>

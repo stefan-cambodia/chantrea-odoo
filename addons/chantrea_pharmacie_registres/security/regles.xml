@@ -92,4 +92,11 @@
         <field name="model_id" ref="model_chantrea_rappel_vente"/>
         <field name="domain_force">[('company_id', 'in', company_ids)]</field>
     </record>
+
+    <!-- Effets indésirables (lot 10, D57) : données de santé, pharmacies de l'utilisateur. -->
+    <record id="regle_effet_indesirable_societes" model="ir.rule">
+        <field name="name">Adverse reactions: own pharmacies</field>
+        <field name="model_id" ref="model_chantrea_effet_indesirable"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
 </odoo>
