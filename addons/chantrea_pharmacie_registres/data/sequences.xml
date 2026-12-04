@@ -33,4 +33,12 @@
         <field name="padding">4</field>
         <field name="company_id" eval="False"/>
     </record>
+
+    <!-- Numéro des dépôts en banque : DEP/<pharmacie>/<année>/<numéro> (lot 11), pris à la validation. -->
+    <record id="sequence_depot_banque" model="ir.sequence">
+        <field name="name">Bank deposits</field>
+        <field name="code">chantrea.depot.banque</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
 </odoo>

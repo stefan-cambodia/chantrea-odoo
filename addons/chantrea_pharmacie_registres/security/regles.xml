@@ -99,4 +99,11 @@
         <field name="model_id" ref="model_chantrea_effet_indesirable"/>
         <field name="domain_force">[('company_id', 'in', company_ids)]</field>
     </record>
+
+    <!-- Dépôts en banque (lot 11, D62) : ceux des pharmacies de l'utilisateur. -->
+    <record id="regle_depot_banque_societes" model="ir.rule">
+        <field name="name">Bank deposits: own pharmacies</field>
+        <field name="model_id" ref="model_chantrea_depot_banque"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
 </odoo>

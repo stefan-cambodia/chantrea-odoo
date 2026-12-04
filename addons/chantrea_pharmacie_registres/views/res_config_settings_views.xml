@@ -48,6 +48,19 @@
                             <field name="chantrea_inventaire_produits_par_feuille" class="o_light_label" style="width: 4rem;"/> products per sheet
                         </div>
                     </setting>
+                    <setting id="chantrea_depots" string="Bank deposits"
+                             help="Cash counted at each closing, opening float deducted, minus the bank deposits. Each day, a reminder above the threshold.">
+                        <div class="content-group">
+                            <div class="row mt-2">
+                                <label for="chantrea_depots_depuis" class="col-lg-5 o_light_label"/>
+                                <field name="chantrea_depots_depuis"/>
+                            </div>
+                            <div class="row">
+                                <label for="chantrea_depot_seuil" class="col-lg-5 o_light_label"/>
+                                <field name="chantrea_depot_seuil"/>
+                            </div>
+                        </div>
+                    </setting>
                 </block>
             </xpath>
         </field>

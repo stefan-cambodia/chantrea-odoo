@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Dépôts en banque des espèces (lot 11, D62). -->
+    <record id="depot_banque_view_form" model="ir.ui.view">
+        <field name="name">chantrea.depot.banque.form</field>
+        <field name="model">chantrea.depot.banque</field>
+        <field name="arch" type="xml">
+            <form string="Bank deposit">
+                <header>
+                    <button name="action_valider" type="object" string="Validate" class="btn-primary"
+                            invisible="state != 'draft'"/>
+                    <button name="action_annuler" type="object" string="Cancel" invisible="state != 'draft'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Draft"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="pharmacie_id" readonly="state != 'draft'"/>
+                            <field name="date" readonly="state != 'draft'"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="montant_usd" readonly="state != 'draft'"/>
+                            <field name="montant_khr" readonly="state != 'draft'"/>
+                        </group>
+                        <group>
+                            <field name="banque" readonly="state != 'draft'"/>
+                            <field name="reference" readonly="state != 'draft'"/>
+                            <field name="depose_par_id" readonly="state != 'draft'"/>
+                        </group>
+                    </group>
+                    <field name="note" placeholder="Notes…"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="depot_banque_view_list" model="ir.ui.view">
+        <field name="name">chantrea.depot.banque.list</field>
+        <field name="model">chantrea.depot.banque</field>
+        <field name="arch" type="xml">
+            <list string="Bank deposits" decoration-info="state == 'draft'" decoration-muted="state == 'cancel'">
+                <field name="name"/>
+                <field name="date"/>
+                <field name="pharmacie_id"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="montant_usd" sum="Total"/>
+                <field name="montant_khr" sum="Total"/>
+                <field name="banque" optional="show"/>
+                <field name="reference"/>
+                <field name="depose_par_id" optional="show"/>
+                <field name="state" widget="badge" decoration-success="state == 'done'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="depot_banque_view_search" model="ir.ui.view">
+        <field name="name">chantrea.depot.banque.search</field>
+        <field name="model">chantrea.depot.banque</field>
+        <field name="arch" type="xml">
+            <search string="Bank deposits">
+                <field name="reference"/>
+                <field name="pharmacie_id"/>
+                <filter string="Done" name="faits" domain="[('state', '=', 'done')]"/>
+                <filter string="Draft" name="brouillons" domain="[('state', '=', 'draft')]"/>
+                <separator/>
+                <filter string="Date" name="date" date="date"/>
+                <group>
+                    <filter string="Pharmacy" name="groupby_pharmacie" context="{'group_by': 'pharmacie_id'}"/>
+                    <filter string="Month" name="groupby_mois" context="{'group_by': 'date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_depots_banque" model="ir.actions.act_window">
+        <field name="name">Bank deposits</field>
+        <field name="res_model">chantrea.depot.banque</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No bank deposit yet</p>
+            <p>Record each deposit of cash at the bank with its slip: the cash to deposit shown on the pharmacy
+               (counted at closings, opening float deducted) goes down.</p>
+        </field>
+    </record>
+
+    <!-- Fiche pharmacie : espèces à déposer. -->
+    <record id="pharmacie_view_form_depots" model="ir.ui.view">
+        <field name="name">chantrea.pharmacie.form.depots</field>
+        <field name="model">chantrea.pharmacie</field>
+        <field name="inherit_id" ref="chantrea_pharmacie.pharmacie_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='pharmacien_responsable_id']" position="after">
+                <field name="a_deposer_valeur" invisible="not id" groups="chantrea_pharmacie.groupe_pharmacien"/>
+                <label for="a_deposer_usd" string="Of which" invisible="not id" groups="chantrea_pharmacie.groupe_pharmacien"/>
+                <div invisible="not id" groups="chantrea_pharmacie.groupe_pharmacien">
+                    <field name="a_deposer_usd" class="oe_inline"/> and <field name="a_deposer_khr" class="oe_inline"/> ៛
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

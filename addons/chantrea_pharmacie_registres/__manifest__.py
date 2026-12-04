@@ -37,6 +37,7 @@
         "views/effet_indesirable_views.xml",
         "views/ecarts_caisse_views.xml",
         "views/remises_retours_views.xml",
+        "views/depot_banque_views.xml",
         "data/sequences.xml",
         "data/ir_cron.xml",
         "views/menus.xml",

@@ -9,3 +9,4 @@ from . import test_reception
 from . import test_destruction
 from . import test_inventaire
 from . import test_rappel
+from . import test_depot_banque

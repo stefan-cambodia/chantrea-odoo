@@ -46,6 +46,14 @@ class ResCompany(models.Model):
     chantrea_inventaire_frequence_c = fields.Integer(
         string="Stock count: class C every (days)", default=180,
         help="The other products, sold or not. 0: not counted by the rolling count.")
+    # Dépôts en banque (D62).
+    chantrea_depots_depuis = fields.Date(
+        string="Cash to deposit counted from", default=fields.Date.context_today,
+        help="Closings and bank deposits before this date are ignored (start of the follow-up).")
+    chantrea_depot_seuil = fields.Float(
+        string="Remind to deposit above", default=500.0, digits=(12, 2),
+        help="Each day, the responsible pharmacist is reminded to deposit the cash above this value (in dollars). "
+             "0: no reminder.")
     chantrea_inventaire_produits_par_feuille = fields.Integer(
         string="Stock count: products per sheet", default=30,
         help="A count of the products due for counting takes this many products, the most overdue first. "
@@ -61,4 +69,5 @@ class ResCompany(models.Model):
             "chantrea_reappro_delai", "chantrea_reappro_couverture", "chantrea_reception_duree_min",
             "chantrea_inventaire_seuil", "chantrea_inventaire_frequence_a", "chantrea_inventaire_frequence_b",
             "chantrea_inventaire_frequence_c", "chantrea_inventaire_produits_par_feuille",
+            "chantrea_depots_depuis", "chantrea_depot_seuil",
         ]

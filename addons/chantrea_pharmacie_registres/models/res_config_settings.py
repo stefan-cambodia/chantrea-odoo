@@ -24,3 +24,5 @@ class ResConfigSettings(models.TransientModel):
         related="company_id.root_id.chantrea_inventaire_produits_par_feuille", readonly=False)
     chantrea_quarantaine_auto = fields.Boolean(related="company_id.root_id.chantrea_quarantaine_auto",
                                                readonly=False)
+    chantrea_depots_depuis = fields.Date(related="company_id.root_id.chantrea_depots_depuis", readonly=False)
+    chantrea_depot_seuil = fields.Float(related="company_id.root_id.chantrea_depot_seuil", readonly=False)
