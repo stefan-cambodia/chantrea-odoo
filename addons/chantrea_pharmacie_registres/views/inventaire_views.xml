@@ -192,11 +192,12 @@
         <field name="name">chantrea.inventaire.ligne.pivot</field>
         <field name="model">chantrea.inventaire.ligne</field>
         <field name="arch" type="xml">
+            <!-- Valeur seulement : additionner les quantités de produits différents n'a pas de sens
+                 (l'écart en quantité reste dans « Measures » et dans la liste). -->
             <pivot string="Stock variances" sample="1">
                 <field name="pharmacie_id" type="row"/>
                 <field name="date" interval="month" type="col"/>
                 <field name="valeur_ecart" type="measure"/>
-                <field name="ecart" type="measure"/>
             </pivot>
         </field>
     </record>
