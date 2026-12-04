@@ -55,6 +55,15 @@ class ChantreaRappel(models.Model):
     quantite_trouvee = fields.Float(string="Quantity found", digits="Product Unit", compute="_compute_totaux",
                                     compute_sudo=True)
     nb_lots = fields.Integer(string="Lots", compute="_compute_totaux", compute_sudo=True)
+    retour_ids = fields.Many2many("stock.picking", "chantrea_rappel_retour_rel", "rappel_id", "picking_id",
+                                  string="Returns to supplier", readonly=True, copy=False)
+    destruction_ids = fields.Many2many("chantrea.destruction", string="Destruction reports", readonly=True, copy=False)
+    quantite_restante = fields.Float(
+        string="Stock left", digits="Product Unit", compute="_compute_restant", compute_sudo=True,
+        help="Stock of the recalled lots still in the pharmacies (quarantine, shelves, transit), all pharmacies.")
+    date_cloture = fields.Datetime(string="Closed on", readonly=True, copy=False)
+    motif_cloture = fields.Text(string="Reason for closing with stock left",
+                                help="Needed only to close a recall while stock of the lots is still in a pharmacy.")
     vente_ids = fields.One2many("chantrea.rappel.vente", "rappel_id", string="Sales")
     quantite_vendue = fields.Float(string="Quantity sold", digits="Product Unit", compute="_compute_ventes")
     nb_ventes = fields.Integer(string="Sales", compute="_compute_ventes")
@@ -69,6 +78,18 @@ class ChantreaRappel(models.Model):
             rappel.pharmacie_ids = rappel.stock_ids.pharmacie_id
             rappel.quantite_trouvee = sum(rappel.stock_ids.mapped("quantite"))
             rappel.nb_lots = len(rappel.lot_ids)
+
+    def _quants_restants(self):
+        self.ensure_one()
+        return self.env["stock.quant"].sudo().search([
+            ("lot_id", "in", self.lot_ids.ids), ("location_id.usage", "in", ("internal", "transit")),
+            ("quantity", ">", 0)])
+
+    @api.depends("lot_ids", "state")
+    def _compute_restant(self):
+        for rappel in self:
+            rappel.quantite_restante = (sum(rappel._quants_restants().mapped("quantity"))
+                                        if rappel.state in ("active", "done") else 0.0)
 
     @api.depends("vente_ids.quantite", "vente_ids.prevenu", "vente_ids.identifie")
     def _compute_ventes(self):
@@ -202,6 +223,93 @@ class ChantreaRappel(models.Model):
         self._verifier_pharmacien()
         self.check_access("read")
         return self._mettre_a_jour_ventes()
+
+    # ------------------------------------------------------------------
+    # Fin du rappel : retours, destructions, clôture (D56)
+    # ------------------------------------------------------------------
+    def _quarantaine_a_sortir(self):
+        """Stock en quarantaine des lots rappelés, par pharmacie de l'utilisateur, hors pharmacies qui ont
+        déjà un retour ou un procès-verbal de ce rappel en cours."""
+        self.ensure_one()
+        en_cours = (self.retour_ids.filtered(lambda t: t.state not in ("done", "cancel")).picking_type_id.warehouse_id
+                    | self.destruction_ids.filtered(lambda d: d.state == "draft").pharmacie_id.warehouse_id)
+        pharmacies = self.env["chantrea.pharmacie"].search([("company_id", "in", self.env.user.company_ids.ids)])
+        quants = self.env["stock.quant"].sudo().search([
+            ("lot_id", "in", self.lot_ids.ids), ("quantity", ">", 0),
+            ("location_id", "in", pharmacies.filtered(lambda p: p.warehouse_id not in en_cours).quarantaine_location_id.ids)])
+        return quants.grouped("chantrea_pharmacie_id")
+
+    def _verifier_en_cours(self):
+        self._verifier_pharmacien()
+        self.ensure_one()
+        if self.state != "active":
+            raise UserError(self.env._("This recall is not in progress."))
+        self.check_access("write")
+
+    def action_preparer_retours(self):
+        """Un retour au fournisseur par pharmacie, avec le stock en quarantaine (assistant D48)."""
+        self._verifier_en_cours()
+        if not self.partner_id:
+            raise UserError(self.env._("Choose the supplier who takes the recalled stock back (« Return to »)."))
+        groupes = self._quarantaine_a_sortir()
+        if not groupes:
+            raise UserError(self.env._("No recalled stock in quarantine to send out in your pharmacies."))
+        Retour = self.env["chantrea.retour.fournisseur"]
+        for pharmacie, quants in groupes.items():
+            retour = Retour.create({
+                "pharmacie_id": pharmacie.id, "partner_id": self.partner_id.id, "motif": "recall", "note": self.name,
+                "ligne_ids": [(0, 0, {"quant_id": q.id, "quantite": q.quantity}) for q in quants]})
+            transfert = self.env["stock.picking"].browse(retour.action_preparer()["res_id"])
+            self.sudo().retour_ids |= transfert
+        self.message_post(body=self.env._("Returns to %(supplier)s prepared by %(user)s: %(returns)s.",
+                                          supplier=self.partner_id.name, user=self.env.user.name,
+                                          returns=", ".join(self.sudo().retour_ids.mapped("name"))))
+        return self.action_voir_retours()
+
+    def action_preparer_destructions(self):
+        """Un procès-verbal de destruction par pharmacie, en brouillon, avec le stock en quarantaine (D49)."""
+        self._verifier_en_cours()
+        groupes = self._quarantaine_a_sortir()
+        if not groupes:
+            raise UserError(self.env._("No recalled stock in quarantine to send out in your pharmacies."))
+        for pharmacie, quants in groupes.items():
+            destruction = self.env["chantrea.destruction"].create({
+                "pharmacie_id": pharmacie.id,
+                "note": self.env._("Recall %(recall)s (%(reference)s)", recall=self.name, reference=self.reference or "-"),
+                "ligne_ids": [(0, 0, {"product_id": q.product_id.id, "lot_id": q.lot_id.id,
+                                      "location_id": q.location_id.id, "quantite": q.quantity}) for q in quants]})
+            self.sudo().destruction_ids |= destruction
+        return self.action_voir_destructions()
+
+    def action_voir_retours(self):
+        self.ensure_one()
+        return {"type": "ir.actions.act_window", "name": self.env._("Returns of %s", self.name),
+                "res_model": "stock.picking", "view_mode": "list,form", "domain": [("id", "in", self.retour_ids.ids)]}
+
+    def action_voir_destructions(self):
+        self.ensure_one()
+        return {"type": "ir.actions.act_window", "name": self.env._("Destruction reports of %s", self.name),
+                "res_model": "chantrea.destruction", "view_mode": "list,form",
+                "domain": [("id", "in", self.destruction_ids.ids)]}
+
+    def action_clore(self):
+        """Clôture par un manager : plus de stock des lots, ou un motif pour le stock qui reste."""
+        if not (self.env.su or self.env.user.has_group(MANAGERS)):
+            raise AccessError(self.env._("Only a pharmacies manager can close a recall."))
+        for rappel in self:
+            if rappel.state != "active":
+                raise UserError(self.env._("This recall is not in progress."))
+            rappel.check_access("write")
+            restant = sum(rappel._quants_restants().mapped("quantity"))  # jamais la valeur en cache
+            if restant and not rappel.motif_cloture:
+                raise UserError(self.env._(
+                    "%(qty)s of the recalled lots is still in the pharmacies: send it back or destroy it, or give "
+                    "the reason for closing anyway.", qty=restant))
+            rappel.sudo().write({"state": "done", "date_cloture": fields.Datetime.now()})
+            rappel.sudo().activity_feedback(["mail.mail_activity_data_todo"])
+            rappel.message_post(body=self.env._("Recall closed by %(user)s: %(qty)s left in the pharmacies.",
+                                                user=self.env.user.name, qty=restant))
+        return True
 
     def action_imprimer(self):
         return self.env.ref("chantrea_pharmacie_registres.action_rapport_rappel").report_action(self)

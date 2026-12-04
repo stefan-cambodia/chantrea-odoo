@@ -10,6 +10,14 @@
                     <button name="action_lancer" type="object" string="Launch the recall" class="btn-primary"
                             invisible="state != 'draft'" groups="chantrea_pharmacie.groupe_manager"
                             confirm="The lots will be refused by the tills and their stock moved to quarantine in every pharmacy. Launch the recall?"/>
+                    <button name="action_preparer_retours" type="object" string="Return to supplier"
+                            invisible="state != 'active'"
+                            confirm="A return to the supplier is prepared in each of your pharmacies with the recalled stock in quarantine. Continue?"/>
+                    <button name="action_preparer_destructions" type="object" string="Destroy"
+                            invisible="state != 'active'"
+                            confirm="A draft destruction report is prepared in each of your pharmacies with the recalled stock in quarantine. Continue?"/>
+                    <button name="action_clore" type="object" string="Close the recall" invisible="state != 'active'"
+                            groups="chantrea_pharmacie.groupe_manager"/>
                     <button name="action_mettre_a_jour_ventes" type="object" string="Update the sales"
                             invisible="state != 'active'"/>
                     <button name="action_imprimer" type="object" string="Print the recall log" invisible="state == 'draft'"/>
@@ -20,6 +28,16 @@
                     <div class="alert alert-warning" role="alert" invisible="state != 'draft'">
                         Once launched, the lots are refused by the tills and their stock is moved to quarantine in
                         every pharmacy. Only a pharmacies manager can launch a recall.
+                    </div>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_voir_retours" type="object" class="oe_stat_button" icon="fa-truck"
+                                invisible="not retour_ids">
+                            <field name="retour_ids" widget="statinfo" string="Returns"/>
+                        </button>
+                        <button name="action_voir_destructions" type="object" class="oe_stat_button" icon="fa-fire"
+                                invisible="not destruction_ids">
+                            <field name="destruction_ids" widget="statinfo" string="Destructions"/>
+                        </button>
                     </div>
                     <div class="oe_title">
                         <h1><field name="name"/></h1>
@@ -39,6 +57,8 @@
                             <field name="date_lancement" invisible="not date_lancement"/>
                             <field name="lance_par_id" invisible="not lance_par_id"/>
                             <field name="quantite_trouvee" invisible="state == 'draft'"/>
+                            <field name="quantite_restante" invisible="state == 'draft'"
+                                   decoration-warning="quantite_restante"/>
                             <field name="quantite_vendue" invisible="state == 'draft'"/>
                             <field name="nb_a_prevenir" invisible="state == 'draft'"
                                    decoration-danger="nb_a_prevenir" decoration-bf="nb_a_prevenir"/>
@@ -46,6 +66,11 @@
                         </group>
                     </group>
                     <field name="motif" placeholder="Reason given by the notice…"/>
+                    <group invisible="state not in ('active', 'done')">
+                        <field name="motif_cloture" readonly="state == 'done'"
+                               invisible="state == 'done' and not motif_cloture"/>
+                        <field name="date_cloture" invisible="not date_cloture"/>
+                    </group>
                     <notebook>
                         <page string="Stock found" name="stock" invisible="state == 'draft'">
                             <field name="stock_ids">

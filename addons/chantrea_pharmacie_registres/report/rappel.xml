@@ -67,6 +67,33 @@
                             </tbody>
                         </table>
 
+                        <h5>ការចេញពីស្តុក / Moves out</h5>
+                        <table class="table table-sm table-bordered" t-if="o.retour_ids or o.destruction_ids">
+                            <thead>
+                                <tr><th>ឯកសារ<br/>Document</th><th>ឱសថស្ថាន<br/>Pharmacy</th><th>ស្ថានភាព<br/>Status</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="o.retour_ids" t-as="t">
+                                    <td>ប្រគល់ជូនអ្នកផ្គត់ផ្គង់វិញ / Return to supplier <span t-out="t.name"/></td>
+                                    <td t-out="t.picking_type_id.warehouse_id.name"/>
+                                    <td><t t-if="t.state == 'done'">បានចេញ / Sent <span t-out="t.date_done" t-options="{'widget': 'date'}"/></t>
+                                        <t t-else="">មិនទាន់ចេញ / Not sent yet</t></td>
+                                </tr>
+                                <tr t-foreach="o.destruction_ids" t-as="d">
+                                    <td>កំណត់ហេតុនៃការបំផ្លាញ / Destruction report <span t-out="d.name"/></td>
+                                    <td t-out="d.pharmacie_id.name"/>
+                                    <td><t t-if="d.state == 'done'">បានបំផ្លាញ / Destroyed <span t-out="d.date" t-options="{'widget': 'date'}"/></t>
+                                        <t t-else="">មិនទាន់បំផ្លាញ / Not destroyed yet</t></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p>
+                            ស្តុកនៅសល់ / Stock left: <strong t-out="o.quantite_restante" t-options="{'widget': 'float', 'precision': 0}"/>
+                            <t t-if="o.date_cloture"> — បានបិទនៅ / Closed on
+                                <span t-out="o.date_cloture" t-options="{'widget': 'date'}"/></t>
+                        </p>
+                        <p t-if="o.motif_cloture"><strong>មូលហេតុនៃការបិទ / Reason for closing</strong><br/><span t-out="o.motif_cloture"/></p>
+
                         <h5>ការលក់ និងអ្នកជំងឺដែលបានជូនដំណឹង / Sales and patients told</h5>
                         <p>
                             បរិមាណបានលក់ / Quantity sold: <strong t-out="o.quantite_vendue" t-options="{'widget': 'float', 'precision': 0}"/> —

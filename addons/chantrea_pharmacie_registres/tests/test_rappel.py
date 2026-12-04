@@ -111,6 +111,62 @@ class TestRappel(RappelCase):
         with self.assertRaises(AccessError):
             self.env_caissier["chantrea.rappel"].browse(rappel.id).name
 
+    def test_retours_destructions_et_cloture(self):
+        """D56 : le stock en quarantaine sort par un retour ou une destruction, puis le rappel est clos."""
+        lot = self.creer_lot("END-A")
+        self.poser(self.pp, lot, 100)
+        self.poser(self.sr, lot, 30)
+        rappel = self.rappel(lot, partner_id=self.fournisseur.id)
+        rappel.with_env(self.env_manager).action_lancer()
+        self.assertEqual(rappel.quantite_restante, 130)
+        # Le pharmacien de Phnom Penh prépare le retour de sa pharmacie seulement.
+        rappel.action_preparer_retours()
+        retour = rappel.retour_ids
+        self.assertEqual(len(retour), 1)
+        self.assertEqual((retour.partner_id, retour.state), (self.fournisseur, "assigned"))
+        self.assertIn(rappel.name, retour.origin)
+        self.assertEqual(retour.move_line_ids.lot_id, lot)
+        self.assertEqual(retour.move_line_ids.location_id, self.pp.quarantaine_location_id)
+        self.assertEqual(sum(retour.move_line_ids.mapped("quantity")), 100)
+        with self.assertRaisesRegex(UserError, "No recalled stock in quarantine"):
+            rappel.action_preparer_retours()  # retour déjà en cours ; Siem Reap n'est pas sa pharmacie
+        # Le manager fait détruire le stock de Siem Reap (Phnom Penh a déjà son retour).
+        rappel.with_env(self.env_manager).action_preparer_destructions()
+        destruction = rappel.with_env(self.env_manager).destruction_ids  # Siem Reap : pas visible du pharmacien PP
+        self.assertEqual((destruction.pharmacie_id, destruction.state), (self.sr, "draft"))
+        self.assertEqual((destruction.ligne_ids.lot_id, destruction.ligne_ids.quantite), (lot, 30))
+        # Clôture refusée tant que du stock reste, sauf motif.
+        with self.assertRaisesRegex(UserError, "still in the pharmacies"):
+            rappel.with_env(self.env_manager).action_clore()
+        with self.assertRaisesRegex(AccessError, "pharmacies manager"):
+            rappel.action_clore()
+        retour.button_validate()
+        self.env.invalidate_all()
+        self.assertEqual(rappel.quantite_restante, 30)
+        destruction.write({"temoin": "Witness (test)"})
+        destruction.action_valider()
+        self.env.invalidate_all()
+        self.assertEqual(rappel.quantite_restante, 0)
+        html = str(self.env["ir.actions.report"]._render_qweb_html(
+            "chantrea_pharmacie_registres.rappel", rappel.ids)[0])
+        self.assertIn(retour.name, html)
+        self.assertIn(destruction.name, html)
+        rappel.with_env(self.env_manager).action_clore()
+        self.assertEqual(rappel.state, "done")
+        self.assertTrue(rappel.date_cloture)
+        self.assertFalse(rappel.activity_ids, "rappels aux pharmaciens soldés")
+
+    def test_cloture_avec_un_motif(self):
+        lot = self.creer_lot("LEFT-A")
+        self.poser(self.pp, lot, 10)
+        rappel = self.rappel(lot)
+        rappel.with_env(self.env_manager).action_lancer()
+        with self.assertRaisesRegex(UserError, "Return to"):
+            rappel.action_preparer_retours()  # fournisseur à choisir
+        rappel.motif_cloture = "Supplier went out of business; stock kept sealed in quarantine."
+        rappel.with_env(self.env_manager).action_clore()
+        self.assertEqual((rappel.state, rappel.quantite_restante), ("done", 10))
+
     def test_brouillon_annule(self):
         rappel = self.rappel(self.creer_lot("DRAFT-1"))
         rappel.action_annuler()
