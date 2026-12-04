@@ -6,9 +6,10 @@
 #   4. échec provoqué : le courriel d'alerte doit arriver (dans Mailpit).
 # Le serveur SFTP, les clés et les archives de l'essai sont supprimés à la fin.
 # Vos réglages de sauvegarde dans .env ne sont pas utilisés.
+# Base « pharmacie » du poste local : CHANTREA_ENV=.env.pharmacie scripts/essai_sauvegarde.sh
 set -euo pipefail
 cd "$(dirname "$0")/.."
-set -a; . ./.env; set +a
+set -a; . "./${CHANTREA_ENV:-.env}"; set +a   # CHANTREA_ENV=.env.pharmacie : base « pharmacie »
 [ "${DOMAINE:-}" = "localhost" ] || { echo "Refusé : essai réservé au poste local (DOMAINE=localhost)."; exit 1; }
 for outil in docker gpg sftp ssh-keygen ssh-keyscan openssl curl; do
   command -v "$outil" >/dev/null 2>&1 || { echo "Outil manquant : $outil"; exit 1; }
@@ -96,7 +97,7 @@ verifier "aucune base d'essai ne reste" bash -c \
   "! docker compose exec -T db psql -U '${POSTGRES_USER:-odoo}' -d postgres -tAc \"SELECT datname FROM pg_database\" | grep -q essai_restauration"
 
 etape "4. Échec provoqué (serveur SFTP injoignable) : le courriel d'alerte doit arriver"
-total_mailpit() { curl -s "http://localhost:8025/api/v1/search?query=subject:%22sauvegarde%20de%20$DB%22" | grep -o '"messages_count":[0-9]*' | cut -d: -f2; }
+total_mailpit() { curl -s "http://localhost:${MAILPIT_PORT:-8025}/api/v1/search?query=subject:%22sauvegarde%20de%20$DB%22" | grep -o '"messages_count":[0-9]*' | cut -d: -f2; }
 AVANT=$(total_mailpit || echo 0)
 sed -i "s/^SAUVEGARDE_SFTP_PORT=.*/SAUVEGARDE_SFTP_PORT=2229/" "$ESSAI/reglages.env"
 if scripts/sauvegarde.sh > "$ESSAI/echec.txt" 2>&1; then
@@ -106,6 +107,6 @@ tail -n 4 "$ESSAI/echec.txt" | sed 's/^/    | /'
 sleep 2
 APRES=$(total_mailpit || echo 0)
 verifier "code de sortie différent de 0" true
-verifier "courriel d'alerte reçu dans Mailpit (http://localhost:8025)" test "${APRES:-0}" -gt "${AVANT:-0}"
+verifier "courriel d'alerte reçu dans Mailpit (http://localhost:${MAILPIT_PORT:-8025})" test "${APRES:-0}" -gt "${AVANT:-0}"
 
 etape "ESSAI RÉUSSI : sauvegarde, copie SFTP, ménage, restauration vérifiée et alerte fonctionnent."

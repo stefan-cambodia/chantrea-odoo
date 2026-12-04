@@ -9,9 +9,11 @@ journal() { echo "[$(date '+%F %T')] $*"; }
 echouer() { journal "ERREUR : $*"; exit 1; }
 
 charger_env() {
-  [ -f .env ] || echouer "fichier .env absent (cp .env.example .env puis le remplir)."
+  # .env, ou le fichier nommé par CHANTREA_ENV (base « pharmacie » du poste local, voir scripts/lib/env.sh).
+  local fichier="${CHANTREA_ENV:-.env}"
+  [ -f "$fichier" ] || echouer "fichier $fichier absent (cp .env.example .env puis le remplir)."
   set -a
-  . ./.env
+  . "./$fichier"
   # Réglages d'essai : scripts/essai_sauvegarde.sh remplace les réglages de .env.
   if [ -n "${SAUVEGARDE_ENV:-}" ]; then . "$SAUVEGARDE_ENV"; fi
   set +a
