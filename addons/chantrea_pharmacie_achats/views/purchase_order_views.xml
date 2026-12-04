@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="purchase_order_form" model="ir.ui.view">
+        <field name="name">purchase.order.form.inherit.chantrea.pharmacie.achats</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <field name="chantrea_pharmacie_id" invisible="1"/>
+                <div class="alert alert-danger mb-0" role="alert"
+                     invisible="not chantrea_alerte_marge or state not in ('draft', 'sent')">
+                    Some purchase prices leave a margin on the public sale price below the minimum (red lines):
+                    a pharmacies manager accepts them when confirming.
+                </div>
+                <div class="alert alert-warning mb-0" role="alert"
+                     invisible="not chantrea_alerte_prix or state not in ('draft', 'sent')">
+                    Another supplier is cheaper for some medicines (column "Cheaper supplier"): see
+                    <button name="action_chantrea_prix_fournisseurs" type="object" class="btn-link p-0 align-baseline"
+                            string="Supplier prices"/>.
+                </div>
+            </xpath>
+            <xpath expr="//div[hasclass('oe_button_box')]" position="inside">
+                <button name="action_chantrea_prix_fournisseurs" type="object" class="oe_stat_button" icon="fa-balance-scale"
+                        invisible="not chantrea_pharmacie_id or not order_line" groups="purchase.group_purchase_user">
+                    <div class="o_field_statinfo">
+                        <span class="o_stat_text">Supplier prices</span>
+                    </div>
+                </button>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list" position="attributes">
+                <attribute name="decoration-danger">chantrea_alerte_marge</attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list/field[@name='price_unit']" position="after">
+                <field name="chantrea_alerte_marge" column_invisible="True"/>
+                <field name="chantrea_alerte_prix" column_invisible="True"/>
+                <field name="chantrea_prix_unite" optional="hide" column_invisible="not parent.chantrea_pharmacie_id"/>
+                <field name="chantrea_marge" optional="show" column_invisible="not parent.chantrea_pharmacie_id"
+                       invisible="not chantrea_prix_vente"/>
+                <field name="chantrea_prix_vente" column_invisible="True"/>
+                <field name="chantrea_meilleur_fournisseur_id" optional="show" decoration-warning="chantrea_alerte_prix"
+                       invisible="not chantrea_alerte_prix" column_invisible="not parent.chantrea_pharmacie_id"
+                       options="{'no_open': True}"/>
+                <field name="chantrea_meilleur_prix" optional="hide" invisible="not chantrea_alerte_prix"
+                       column_invisible="not parent.chantrea_pharmacie_id"/>
+            </xpath>
+            <xpath expr="//div[@name='date_approve']" position="after">
+                <field name="chantrea_prix_acceptes_par" invisible="not chantrea_prix_acceptes_par"/>
+                <field name="chantrea_prix_acceptes_le" invisible="not chantrea_prix_acceptes_par"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

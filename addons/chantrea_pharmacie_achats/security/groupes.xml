@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- D75 : le pharmacien est acheteur (demandes de prix de ses pharmacies) ; le manager des
+         pharmacies est responsable des achats (il confirme les commandes). -->
+    <record id="chantrea_pharmacie.groupe_pharmacien" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('purchase.group_purchase_user'))]"/>
+    </record>
+    <record id="chantrea_pharmacie.groupe_manager" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('purchase.group_purchase_manager'))]"/>
+    </record>
+</odoo>

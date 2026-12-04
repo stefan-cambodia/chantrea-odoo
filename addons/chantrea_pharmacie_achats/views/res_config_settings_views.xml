@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.chantrea.pharmacie.achats</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="chantrea_pharmacie.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@name='chantrea_licences']" position="before">
+                <block title="Purchases" name="chantrea_achats">
+                    <setting id="chantrea_achat_marge_min"
+                             help="Below this margin on the public sale price, a purchase order line is flagged and a manager accepts the prices when confirming. 0 %: only when the purchase price reaches the sale price.">
+                        <field name="chantrea_achat_marge_min"/>
+                    </setting>
+                    <setting id="chantrea_achat_ecart_prix"
+                             help="A purchase order line is flagged when another supplier is cheaper by at least this percentage (last 12 months or price list).">
+                        <field name="chantrea_achat_ecart_prix"/>
+                    </setting>
+                    <setting id="chantrea_avoir_relance_jours"
+                             help="Reminder when a credit from a supplier is still expected this many days after a return. 0: no reminder.">
+                        <field name="chantrea_avoir_relance_jours"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

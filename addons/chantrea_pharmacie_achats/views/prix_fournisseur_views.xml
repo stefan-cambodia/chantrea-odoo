@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="prix_fournisseur_view_list" model="ir.ui.view">
+        <field name="name">chantrea.prix.fournisseur.list</field>
+        <field name="model">chantrea.prix.fournisseur</field>
+        <field name="arch" type="xml">
+            <list string="Supplier prices" decoration-success="meilleur" decoration-danger="marge_faible"
+                  create="0" edit="0" delete="0">
+                <field name="product_id"/>
+                <field name="partner_id"/>
+                <field name="uom_id" optional="show" string="Per"/>
+                <field name="dernier_prix"/>
+                <field name="dernier_achat" widget="date" optional="show"/>
+                <field name="prix_moyen" optional="show"/>
+                <field name="quantite" optional="show"/>
+                <field name="nb_commandes" optional="hide"/>
+                <field name="tarif" optional="show"/>
+                <field name="prix_reference" optional="hide"/>
+                <field name="meilleur_prix" optional="hide"/>
+                <field name="ecart" optional="show" invisible="meilleur"/>
+                <field name="meilleur" optional="show" widget="boolean"/>
+                <field name="prix_vente" optional="show"/>
+                <field name="marge" optional="show"/>
+                <field name="marge_faible" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="prix_fournisseur_view_search" model="ir.ui.view">
+        <field name="name">chantrea.prix.fournisseur.search</field>
+        <field name="model">chantrea.prix.fournisseur</field>
+        <field name="arch" type="xml">
+            <search string="Supplier prices">
+                <field name="product_id"/>
+                <field name="partner_id"/>
+                <filter name="medicaments" string="Medicines" domain="[('medicament', '=', True)]"/>
+                <filter name="meilleurs" string="Cheapest" domain="[('meilleur', '=', True)]"/>
+                <filter name="pas_meilleurs" string="Not the cheapest" domain="[('meilleur', '=', False)]"/>
+                <filter name="filtre_marge_faible" string="Margin too low" domain="[('marge_faible', '=', True)]"/>
+                <separator/>
+                <filter name="achetes" string="Bought in 12 months" domain="[('nb_commandes', '&gt;', 0)]"/>
+                <group>
+                    <filter name="groupe_produit" string="Medicine" context="{'group_by': 'product_id'}"/>
+                    <filter name="groupe_fournisseur" string="Supplier" context="{'group_by': 'partner_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_prix_fournisseurs" model="ir.actions.act_window">
+        <field name="name">Supplier prices</field>
+        <field name="res_model">chantrea.prix.fournisseur</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'search_default_medicaments': 1, 'search_default_groupe_produit': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No supplier price yet</p>
+            <p>Prices come from the purchase orders confirmed in the last 12 months and from the supplier price
+               lists, per unit of the medicine (tablet, capsule…). The cheapest supplier is in green; red: the
+               margin on the public sale price is below the minimum.</p>
+        </field>
+    </record>
+
+    <record id="action_marges_faibles" model="ir.actions.act_window">
+        <field name="name">Low margin medicines</field>
+        <field name="res_model">chantrea.prix.fournisseur</field>
+        <field name="view_mode">list</field>
+        <field name="domain">[('marge_faible', '=', True)]</field>
+        <field name="context">{'search_default_achetes': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No medicine below the minimum margin</p>
+            <p>Medicines whose last purchase price from a supplier leaves a margin on the public sale price below
+               the minimum of the settings.</p>
+        </field>
+    </record>
+</odoo>

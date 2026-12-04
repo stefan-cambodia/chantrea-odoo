@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_prix_fournisseur_pharmacien,chantrea.prix.fournisseur pharmacien,model_chantrea_prix_fournisseur,chantrea_pharmacie.groupe_pharmacien,1,0,0,0
+access_confirmation_prix_manager,chantrea.confirmation.prix manager,model_chantrea_confirmation_prix,chantrea_pharmacie.groupe_manager,1,1,1,0
