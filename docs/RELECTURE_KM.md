@@ -13,7 +13,7 @@ Les noms de pays ne sont pas listés : ils viennent du référentiel Unicode CLD
 Ordre conseillé : parties 1 et 2 d'abord (ce que chaque client voit sur ses documents
 et sur l'accueil), puis la partie 3.
 
-**0 / 1657 textes relus.**
+**0 / 1805 textes relus.**
 
 ## 1. Documents imprimés et pages Chantrea
 
@@ -131,7 +131,7 @@ Libellés des devis, factures, rapports d'intervention, tickets de caisse et pag
 
 Catégories de tickets, courriels, accueil de l'espace client… À corriger dans `addons/<module>/i18n/km.po`.
 
-0 / 998 textes relus.
+0 / 1147 textes relus.
 
 | Statut | Khmer | Anglais | Module(s) |
 |---|---|---|---|
@@ -504,6 +504,7 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | %(patient)s មានប្រតិកម្មអាឡែស៊ីនឹង %(allergies)s។ នៅតែលក់ %(product)s ឬ? | %(patient)s is allergic to %(allergies)s. Sell %(product)s anyway? | home |
 | ⏳ à relire | %(patient)s មានប្រតិកម្មអាឡែស៊ីនឹង៖ %(details)s។ នៅតែបញ្ជាក់ការលក់ឬ? | %(patient)s is allergic to: %(details)s. Validate the sale anyway? | home |
 | ⏳ à relire | %(product)s ៖ បានអនុម័តដោយ %(pharmacist)s ដោយម៉ាស៊ីនមេមិនបានពិនិត្យលេខកូដផ្ទៀងផ្ទាត់របស់គាត់ (គ្មានអ៊ីនធឺណិត ឬគ្មានលេខកូដ)។ | %(product)s: approved by %(pharmacist)s without the server checking their validation code (offline, or no code). | home |
+| ⏳ à relire | %(product)s៖ ឡូត៍ %(lot)s ត្រូវបានប្រមូលមកវិញ។ សូមប្រាប់អតិថិជនឱ្យយកវាមកវិញ។ | %(product)s: lot %(lot)s is recalled. Tell the customer to bring it back. | home |
 | ⏳ à relire | %(product)s៖ ឡូត៍ %(lot)s បានផុតកំណត់នៅពេលលក់។ | %(product)s: lot %(lot)s was expired when sold. | home |
 | ⏳ à relire | %(product)s៖ មិនស្គាល់ឡូត៍ %(lot)s។ | %(product)s: unknown lot %(lot)s. | home |
 | ⏳ à relire | %s គ្មានការចុះបញ្ជីត្រឹមត្រូវនៅក្រសួងសុខាភិបាល (វីសា)។ | %s has no valid Ministry of Health registration (visa). | home |
@@ -580,6 +581,7 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | ពុម្ពអក្សរខ្មែរលើបង្កាន់ដៃ | Khmer font of receipts | home |
 | ⏳ à relire | ឡូត៍ %(lot)s នៃ %(product)s បានផុតកំណត់៖ មិនអាចលក់បានទេ។ | Lot %(lot)s of %(product)s has expired: it cannot be sold. | home |
 | ⏳ à relire | ឡូត៍ %(lot)s នៃ %(product)s មិនមាននៅក្នុងស្តុករបស់ឱសថស្ថាននេះទេ។ | Lot %(lot)s of %(product)s is not in the stock of this pharmacy. | home |
+| ⏳ à relire | ឡូត៍ %(lot)s នៃ %(product)s ត្រូវបានប្រមូលមកវិញ៖ កុំលក់ ដាក់ប្រអប់ដោយឡែក ហើយប្រាប់ឱសថការី។ | Lot %(lot)s of %(product)s is recalled: do not sell it, put the box aside and tell the pharmacist. | home |
 | ⏳ à relire | ឡូត៍ត្រូវបានបដិសេធ | Lot refused | home |
 | ⏳ à relire | ឡូត៍/លេខស៊េរី | Lot/Serial | home |
 | ⏳ à relire | ការចុះបញ្ជីនៅក្រសួង | Ministry registration | home |
@@ -589,7 +591,7 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | លេខកូដថ្មី (6 ដល់ 12 ខ្ទង់) | New code (6 to 12 digits) | home |
 | ⏳ à relire | មិនអនុញ្ញាតការលើកលែងសម្រាប់សារធាតុញៀន ឬចិត្តសាស្ត្រទេ៖ ត្រូវមានវេជ្ជបញ្ជា។ | No exception is allowed for a narcotic or psychotropic: a prescription is required. | home |
 | ⏳ à relire | គ្មានឡូត៍ | No lot available | home |
-| ⏳ à relire | គ្មានឡូត៍ណាមួយនៃ %s អាចលក់បាននៅឱសថស្ថាននេះទេ (មិនរាប់ឡូត៍ផុតកំណត់)។ | No lot of %s can be sold in this pharmacy (expired lots are excluded). | home |
+| ⏳ à relire | គ្មានឡូត៍ណាមួយនៃ %s អាចលក់បាននៅឱសថស្ថាននេះទេ (មិនរាប់បញ្ចូលឡូត៍ផុតកំណត់ និងឡូត៍ដែលត្រូវប្រមូលមកវិញ)។ | No lot of %s can be sold in this pharmacy (expired and recalled lots are excluded). | home |
 | ⏳ à relire | គ្មានឱសថការី | No pharmacist | home |
 | ⏳ à relire | មិនសួរ | Not asked | home |
 | ⏳ à relire | ឡូត៍មិនគ្រប់គ្រាន់ ៖ បរិមាណត្រូវបានបែងចែកទៅឡូត៍បន្ទាប់ (ផុតកំណត់មុន លក់មុន)។ %s | Not enough left in the lot: split over the next lots (first to expire first). %s | home |
@@ -635,6 +637,8 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | វេជ្ជបញ្ជា និងការអនុញ្ញាតពិសេស ត្រូវបានអនុម័តដោយលេខកូដផ្ទៀងផ្ទាត់របស់ឱសថការី ដែលពិនិត្យដោយម៉ាស៊ីនមេ និងមិនដែលផ្ញើទៅបេឡាទេ (D43)។ ពេលគ្មានអ៊ីនធឺណិត លេខ PIN បេឡាត្រូវបានពិនិត្យនៅនឹងកន្លែង ហើយការចែកចាយត្រូវបានរាយការណ៍ទៅឱសថការីទទួលខុសត្រូវ។ « ជានិច្ច » ៖ មិនអនុម័តពេលគ្មានអ៊ីនធឺណិត។ « តែលេខ PIN បេឡា » ៖ របៀបចាស់ ៖ លេខ PIN បេឡាអាចត្រូវបានរកឃើញពីទិន្នន័យរបស់បេឡា។ | Prescriptions and exceptions are approved with the pharmacist's validation code, checked by the server and never sent to the till (D43). Offline, the till PIN is checked on the spot and the dispensing is flagged to the responsible pharmacist. « Always »: no approval offline. « Till PIN only »: former behaviour; the till PIN can be recovered from the till's data. | home |
 | ⏳ à relire | វេជ្ជបញ្ជា និងការអនុញ្ញាតពិសេស ត្រូវបានកត់ត្រាដោយបេឡាគិតលុយ ៖ មានតែឱសថការីប៉ុណ្ណោះដែលអាចកែតម្រូវបាន។ | Prescriptions and exceptions are recorded by the till; only a pharmacist can correct them. | home |
 | ⏳ à relire | មូលហេតុនៃការលើកលែង | Reason for the exception | home |
+| ⏳ à relire | ត្រូវប្រមូលមកវិញ | Recalled | home |
+| ⏳ à relire | ត្រូវប្រមូលមកវិញដោយអ្នកផលិត ក្រសួង ឬអ្នកផ្គត់ផ្គង់៖ មិនលក់ទេ រក្សាទុកដាច់ដោយឡែក។ | Recalled by the manufacturer, the Ministry or the supplier: never sold, kept in quarantine. | home |
 | ⏳ à relire | សូមកត់ត្រាការយល់ព្រមរបស់ %s មុនរក្សាទុកទិន្នន័យសុខភាព។ | Record the consent of %s before keeping their health data. | home |
 | ⏳ à relire | ចាំបាច់ | Required | home |
 | ⏳ à relire | ចាំបាច់៖ ការលក់ត្រូវការវេជ្ជបញ្ជា ឬការលើកលែងដែលឱសថការីអនុម័ត។ ស្រេចចិត្ត៖ បញ្ជរគិតប្រាក់ស្នើឱ្យកត់ត្រាវេជ្ជបញ្ជា ការលក់អាចបន្តដោយគ្មានវា។ មិនសួរ៖ គ្មានអ្វីនៅបញ្ជរគិតប្រាក់ទេ។ | Required: the sale needs a prescription or an exception approved by a pharmacist. Optional: the till offers to record the prescription, the sale can go on without it. Not asked: nothing at the till. | home |
@@ -685,25 +689,34 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | %(count)s នៃ %(pharmacy)s៖ គម្លាត %(nb)s តម្លៃ %(value).2f។ បញ្ជាក់ដោយ %(user)s។ | %(count)s of %(pharmacy)s: %(nb)s variance(s), value %(value).2f. Validated by %(user)s. | home |
 | ⏳ à relire | %(lot)s មាននៅលើការរាប់ស្តុក %(count)s រួចហើយ៖ សូមបញ្ជាក់ ឬបោះបង់ការរាប់នោះជាមុនសិន។ | %(lot)s is already on the count %(count)s: validate or cancel that count first. | home |
 | ⏳ à relire | %(lot)s៖ មានតែ %(qty)s ប៉ុណ្ណោះនៅទីតាំងនេះ។ | %(lot)s: only %(qty)s in this location. | home |
+| ⏳ à relire | %(pharmacy)s៖ %(qty)s | %(pharmacy)s: %(qty)s | home |
 | ⏳ à relire | %(picking)s៖ សូមបញ្ចូលកាលបរិច្ឆេទផុតកំណត់ដែលបោះពុម្ពលើប្រអប់។ ខ្វះ ឬមិនក្រោយថ្ងៃនេះ សម្រាប់៖ %(lots)s។ ឡូត៍ផុតកំណត់មិនអាចទទួលបានទេ។ | %(picking)s: enter the expiry date printed on the box. Missing, or not after today, for: %(lots)s. An expired lot cannot be received. | home |
 | ⏳ à relire | %(picking)s៖ ឡូត៍ទាំងនេះនឹងផុតកំណត់ក្នុងរយៈពេល %(days)s ថ្ងៃ៖ %(lots)s។ ឱសថការីត្រូវយល់ព្រមទទួល (ប៊ូតុង « យល់ព្រមទទួលឡូត៍ជិតផុតកំណត់ ») ឬដកវាចេញពីការទទួល។ | %(picking)s: these lots expire within %(days)s days: %(lots)s. A pharmacist must accept them (button « Accept short-dated lots »), or remove them from the reception. | home |
 | ⏳ à relire | %(product)s ឡូត៍ %(lot)s៖ មានតែ %(qty)s ប៉ុណ្ណោះនៅ %(location)s។ | %(product)s, lot %(lot)s: only %(qty)s in %(location)s. | home |
 | ⏳ à relire | %(qty)s នៅក្នុងស្តុក ផុតកំណត់នៅ %(date)s។ | %(qty)s in stock, expires on %(date)s. | home |
 | ⏳ à relire | %(qty)s នៅក្នុងស្តុក។ សូមដាក់ដាច់ដោយឡែក៖ មិនអាចលក់បានទៀតទេ។ | %(qty)s in stock. Move it to quarantine; it can no longer be sold. | home |
+| ⏳ à relire | នៅសល់ %(qty)s នៃឡូត៍ដែលត្រូវប្រមូលមកវិញនៅក្នុងឱសថស្ថាន៖ សូមប្រគល់វិញ ឬបំផ្លាញ ឬផ្តល់មូលហេតុដើម្បីបិទទោះយ៉ាងណាក៏ដោយ។ | %(qty)s of the recalled lots is still in the pharmacies: send it back or destroy it, or give the reason for closing anyway. | home |
 | ⏳ à relire | បានបន្ថែមកូដ %s៖ | %s code(s) added: | home |
+| ⏳ à relire | %s ត្រូវបានដាក់ដាច់ដោយឡែកក្នុង Odoo៖ សូមដកប្រអប់ចេញពីធ្នើឥឡូវនេះ ហើយប្រាប់អ្នកគិតលុយ។ ម៉ាស៊ីនគិតលុយបដិសេធឡូត៍ទាំងនេះ។ | %s is in quarantine in Odoo: take the boxes off the shelves now and tell the cashiers; the tills refuse these lots. | home |
 | ⏳ à relire | %s មិនមែនជាទីតាំងរបស់ឱសថស្ថាននេះទេ។ | %s is not a location of this pharmacy. | home |
 | ⏳ à relire | %s មាននៅលើពីរជួរសម្រាប់ទីតាំងតែមួយ៖ សូមរក្សាទុកតែមួយ។ | %s is on two lines for the same location: keep one. | home |
+| ⏳ à relire | បានរកឃើញការលក់ថ្មី %s នៃឡូត៍ដែលត្រូវប្រមូលមកវិញ។ | %s new sale(s) of the recalled lots found. | home |
 | ⏳ à relire | %s៖ សូមបញ្ចូលកាលបរិច្ឆេទផុតកំណត់ដែលបោះពុម្ពលើប្រអប់។ | %s: enter the expiry date printed on the box. | home |
 | ⏳ à relire | %s៖ សូមបញ្ចូលឡូត៍ដែលបោះពុម្ពលើប្រអប់។ | %s: enter the lot printed on the box. | home |
 | ⏳ à relire | %s៖ កូដនេះគ្មានឡូត៍ ឬកាលបរិច្ឆេទផុតកំណត់ទេ (សូមបញ្ចូលដោយដៃ) | %s: no lot or expiry date in this code (enter them by hand) | home |
 | ⏳ à relire | ការរាប់ផលិតផលដល់ពេលត្រូវរាប់ យកផលិតផលចំនួននេះ ដោយចាប់ពីផលិតផលដែលហួសពេលយូរជាងគេ។ 0៖ ផលិតផលទាំងអស់ដែលដល់ពេលរាប់។ | A count of the products due for counting takes this many products, the most overdue first. 0: all the products due. | home |
+| ⏳ à relire | សេចក្តីព្រាងកំណត់ហេតុនៃការបំផ្លាញនឹងត្រូវរៀបចំនៅឱសថស្ថាននីមួយៗរបស់អ្នក ជាមួយស្តុកដែលត្រូវប្រមូលមកវិញ ដែលកំពុងដាក់ដាច់ដោយឡែក។ បន្តឬ? | A draft destruction report is prepared in each of your pharmacies with the recalled stock in quarantine. Continue? | home |
 | ⏳ à relire | A រៀងរាល់ | A every | home |
+| ⏳ à relire | ការប្រមូលមកវិញដែលបានចាប់ផ្តើមហើយ មិនអាចបោះបង់បានទេ៖ សូមបិទវា នៅពេលស្តុកអស់។ | A launched recall cannot be cancelled: close it once the stock is gone. | home |
 | ⏳ à relire | ឡូត៍ដែលទទួលពីអ្នកផ្គត់ផ្គង់ ហើយនឹងផុតកំណត់ក្នុងចំនួនថ្ងៃនេះ ត្រូវការការយល់ព្រមពីឱសថការី។ 0៖ គ្មានការត្រួតពិនិត្យ។ | A lot received from a supplier that expires within this many days needs a pharmacist's approval. 0: no check. | home |
 | ⏳ à relire | សារធាតុញៀនមានគម្លាត ឬគម្លាត (ខ្វះ និងលើសបូកបញ្ចូលគ្នា) មានតម្លៃលើសកម្រិតក្នុងការកំណត់៖ អ្នកគ្រប់គ្រងឱសថស្ថានអនុម័តការរាប់។ | A narcotic has a variance, or the variances (shortages and surpluses added up) are worth more than the threshold of the settings: a pharmacies manager approves the count. | home |
 | ⏳ à relire | សារធាតុញៀនមានគម្លាត ឬគម្លាតមានតម្លៃលើសកម្រិត៖ អ្នកគ្រប់គ្រងឱសថស្ថានអនុម័តការរាប់នេះ មុនពេលកែតម្រូវស្តុក។ | A narcotic has a variance, or the variances are worth more than the threshold: a pharmacies manager approves this count before the stock is adjusted. | home |
 | ⏳ à relire | ឱសថការីបើកការរាប់ស្តុក ហើយជ្រើសអ្នករាប់។ បរិមាណត្រូវបញ្ចូលដោយមិនឃើញ ស្តុក។ គម្លាតបង្ហាញនៅពេលការរាប់បានបញ្ចប់។ | A pharmacist opens a count and chooses who counts. The quantities are entered without seeing the stock; the variances appear when the count is finished. | home |
 | ⏳ à relire | ឱសថការីបញ្ជាក់គម្លាតនៃការរាប់ស្តុក។ លើសពីតម្លៃនេះគិតតាមតម្លៃដើម (ខ្វះ និងលើសបូកបញ្ចូលគ្នា) ឬសម្រាប់សារធាតុញៀន អ្នកគ្រប់គ្រងឱសថស្ថានត្រូវអនុម័តជាមុន (0៖ គ្មានកម្រិត)។ | A pharmacist validates the variances of a stock count. Above this value at cost (shortages and surpluses added up), or for a narcotic, a pharmacies manager approves first (0: no threshold). | home |
 | ⏳ à relire | បរិមាណមិនអាចជាចំនួនអវិជ្ជមានបានទេ។ | A quantity cannot be negative. | home |
+| ⏳ à relire | របាយការណ៍ដែលបានផ្ញើទៅក្រសួងហើយ មិនអាចបោះបង់បានទេ។ | A report sent to the Ministry cannot be cancelled. | home |
+| ⏳ à relire | របាយការណ៍ដែលបានផ្ញើទៅក្រសួងហើយ មិនអាចលុបបានទេ។ | A report sent to the Ministry cannot be deleted. | home |
+| ⏳ à relire | ការប្រគល់ជូនអ្នកផ្គត់ផ្គង់វិញនឹងត្រូវរៀបចំនៅឱសថស្ថាននីមួយៗរបស់អ្នក ជាមួយស្តុកដែលត្រូវប្រមូលមកវិញ ដែលកំពុងដាក់ដាច់ដោយឡែក។ បន្តឬ? | A return to the supplier is prepared in each of your pharmacies with the recalled stock in quarantine. Continue? | home |
 | ⏳ à relire | ការរាប់ស្តុកដែលគម្លាត (ខ្វះ និងលើសបូកបញ្ចូលគ្នា គិតតាមតម្លៃដើម) មានតម្លៃលើសពីនេះ ត្រូវការការអនុម័តពីអ្នកគ្រប់គ្រងឱសថស្ថាន។ គម្លាតលើសារធាតុញៀនតែងតែត្រូវការការអនុម័ត។ 0៖ គ្មានកម្រិត។ | A stock count whose variances (shortages and surpluses added up, at cost) are worth more than this needs the approval of a pharmacies manager. A variance on a narcotic always needs it. 0: no threshold. | home |
 | ⏳ à relire | ការរាប់ដែលបានបញ្ជាក់រួចមិនអាចបោះបង់បានទេ៖ ស្តុកត្រូវបានកែតម្រូវហើយ។ | A validated count cannot be cancelled: the stock has been adjusted. | home |
 | ⏳ à relire | ការបំផ្លាញដែលបានបញ្ជាក់រួចមិនអាចបោះបង់បានទេ៖ ទំនិញលែងមានហើយ។ | A validated destruction cannot be cancelled: the goods are gone. | home |
@@ -711,12 +724,20 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | ថ្នាក់ ABC | ABC class | home |
 | ⏳ à relire | លើសពីអប្បបរមា ការបញ្ជាទិញនាំស្តុកឡើងដល់ចំនួនថ្ងៃនៃការលក់នេះ។ | Above the minimum, an order brings the stock up to this many days of sales. | home |
 | ⏳ à relire | យល់ព្រមទទួលឡូត៍ជិតផុតកំណត់ | Accept short-dated lots | home |
+| ⏳ à relire | វិធានការដែលបានអនុវត្ត | Actions taken | home |
 | ⏳ à relire | សូមបន្ថែមឱសថយ៉ាងតិចមួយ ជាមួយបរិមាណ។ | Add at least one medicine with a quantity. | home |
 | ⏳ à relire | បន្ថែមស្តុកដែលដាក់ដាច់ដោយឡែក | Add quarantine stock | home |
 | ⏳ à relire | សូមបន្ថែមឡូត៍ដែលត្រូវបំផ្លាញ។ | Add the lots to destroy. | home |
 | ⏳ à relire | បន្ថែមទៅក្នុងការទទួល | Add to the reception | home |
 | ⏳ à relire | បន្ថែមដោយដៃ | Added by hand | home |
+| ⏳ à relire | របាយការណ៍ប្រតិកម្មមិនល្អនៃឱសថ | Adverse drug reaction report | home |
+| ⏳ à relire | បានរាយការណ៍ប្រតិកម្មមិនល្អ (%(report)s, %(seriousness)s)។ | Adverse reaction reported (%(report)s, %(seriousness)s). | home |
+| ⏳ à relire | របាយការណ៍ប្រតិកម្មមិនល្អដែលលើកឡើងពីឡូត៍នេះ។ | Adverse reaction reports that name this lot. | home |
+| ⏳ à relire | ប្រតិកម្មមិនល្អ | Adverse reactions | home |
+| ⏳ à relire | ប្រតិកម្មមិនល្អ៖ %s | Adverse reactions: %s | home |
+| ⏳ à relire | ឡូត៍ទាំងអស់ | All lots | home |
 | ⏳ à relire | ស្តុកទាំងអស់ | All stock | home |
+| ⏳ à relire | បានដាក់ដាច់ដោយឡែករួចហើយ | Already in quarantine | home |
 | ⏳ à relire | ឱសថស្ថានផ្សេងដែលលក់ផលិតផលនេះលឿនជាង ៖ ការផ្ទេរអាចសង្គ្រោះឡូត៍បាន។ | Another pharmacy that sells this product faster: a transfer could save the lot. | home |
 | ⏳ à relire | ថ្នាំអង់ទីប៊ីយ៉ូទិក | Antibiotics | home |
 | ⏳ à relire | បានអនុវត្តលើស្តុក | Applied to stock | home |
@@ -727,17 +748,24 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | មាននៅប្រភព | Available at the source | home |
 | ⏳ à relire | មធ្យមភាគនៃ 30 ថ្ងៃចុងក្រោយ ដកការប្រគល់មកវិញ។ | Average of the last 30 days, returns deducted. | home |
 | ⏳ à relire | សមតុល្យ | Balance | home |
+| ⏳ à relire | ពិការភាពពីកំណើត | Birth defect | home |
 | ⏳ à relire | ប្រអប់អាចស្កេនបានតែក្នុងការទទួលរបស់ឱសថស្ថានដែលកំពុងដំណើរការប៉ុណ្ណោះ។ | Boxes can only be scanned into a pharmacy reception in progress. | home |
 | ⏳ à relire | បែកបាក់ | Breakage | home |
 | ⏳ à relire | ម៉ោងមមាញឹក | Busy hours | home |
+| ⏳ à relire | សូមទូរស័ព្ទទៅអ្នកជំងឺម្នាក់ៗដែលបានទិញឡូត៍ទាំងនេះ៖ គូស « បានជូនដំណឹង » ហើយកត់ត្រាអ្វីដែលបានព្រមព្រៀង។ ការលក់ដែលគ្មានអ្នកជំងឺ មិនអាចតាមដានបានទេ៖ សូមបិទសេចក្តីជូនដំណឹងនៅក្នុងឱសថស្ថាន។ | Call each patient who bought these lots: tick « Told » and note what was agreed. A sale without a patient cannot be traced: put up a notice in the pharmacy. | home |
 | ⏳ à relire | អាចផ្ទេរបាន | Can be transferred | home |
 | ⏳ à relire | បានបោះបង់ | Cancelled | home |
 | ⏳ à relire | សូមជ្រើសទីតាំងដែលត្រូវរាប់។ | Choose the location to count. | home |
 | ⏳ à relire | សូមជ្រើសផលិតផលដែលត្រូវរាប់។ | Choose the products to count. | home |
+| ⏳ à relire | សូមជ្រើសឡូត៍ដែលត្រូវប្រមូលមកវិញ ឬគូស « ឡូត៍ទាំងអស់ »។ | Choose the recalled lots, or tick « All lots ». | home |
+| ⏳ à relire | សូមជ្រើសអ្នកផ្គត់ផ្គង់ដែលទទួលយកស្តុកដែលត្រូវប្រមូលមកវិញ (« ប្រគល់ជូន »)។ | Choose the supplier who takes the recalled stock back (« Return to »). | home |
 | ⏳ à relire | សូមជ្រើសរើសអ្នកផ្គត់ផ្គង់។ | Choose the supplier. | home |
 | ⏳ à relire | សូមជ្រើសរើសឱសថស្ថានពីរផ្សេងគ្នា។ | Choose two different pharmacies. | home |
 | ⏳ à relire | ផលិតផលដែលបានជ្រើស | Chosen products | home |
 | ⏳ à relire | បិទ | Close | account, account_payment, home, portal, sale, web |
+| ⏳ à relire | បិទការប្រមូលមកវិញ | Close the recall | home |
+| ⏳ à relire | បានបិទ | Closed | home |
+| ⏳ à relire | បានបិទនៅ | Closed on | home |
 | ⏳ à relire | លេខកូដមិនបានពិនិត្យ | Code not checked | home |
 | ⏳ à relire | មតិយោបល់ | Comment | home |
 | ⏳ à relire | មានសារធាតុញៀន | Contains narcotics | home |
@@ -758,6 +786,7 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | ការរាប់បានបញ្ចប់ដោយ %(user)s៖ រាប់បាន %(counted)s ជួរ មិនទាន់រាប់ %(left)s ជួរ។ | Counting finished by %(user)s: %(counted)s line(s) counted, %(left)s not counted. | home |
 | ⏳ à relire | បង្កើតការដឹកជញ្ជូនពីឱសថស្ថានប្រភព (ឡូត៍ផុតកំណត់មុន យកមុន) និងការទទួលនៅទីនេះ។ | Creates the delivery at the source pharmacy (lots picked first-expiry-first-out) and the receipt here. | home |
 | ⏳ à relire | រូបិយប័ណ្ណ | Currency | home |
+| ⏳ à relire | កំណត់ត្រាអតិថិជនរបស់អ្នកជំងឺ ប្រសិនបើមាន។ | Customer record of the patient, if they have one. | home |
 | ⏳ à relire | ខូចខាត | Damaged | home |
 | ⏳ à relire | កាលបរិច្ឆេទនៃការរាប់ចុងក្រោយដែលបានបញ្ជាក់នៃផលិតផលនេះ មុនការរាប់នេះ។ | Date of the last validated count of this product before this one. | home |
 | ⏳ à relire | កាលបរិច្ឆេទនៃការរាប់ស្តុកចុងក្រោយដែលបានបញ្ជាក់ ដែលបានរាប់សារធាតុញៀន ឬចិត្តសាស្ត្រ។ | Date of the last validated stock count on which narcotics or psychotropics were counted. | home |
@@ -765,10 +794,16 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | ចំនួនថ្ងៃរវាងការបញ្ជាទិញ និងការទទួល ៖ ស្តុកអប្បបរមាគ្របដណ្តប់ការលក់ក្នុងអំឡុងពេលនេះ។ | Days between an order and its reception: the minimum stock covers sales during this time. | home |
 | ⏳ à relire | ថ្ងៃនៅសល់ | Days left | home |
 | ⏳ à relire | ចំនួនថ្ងៃគ្រប់គ្រាន់ | Days of cover | home |
+| ⏳ à relire | ការស្លាប់ | Death | home |
 | ⏳ à relire | ឯកតារង្វាស់លំនាំដើមសម្រាប់ប្រតិបត្តិការស្តុកទាំងអស់។ | Default unit of measure used for all stock operations. | home |
+| ⏳ à relire | ការពិពណ៌នាអំពីប្រតិកម្ម | Description of the reaction | home |
+| ⏳ à relire | បំផ្លាញ | Destroy | home |
 | ⏳ à relire | កំណត់ហេតុនៃការបំផ្លាញ | Destruction report | home |
 | ⏳ à relire | កំណត់ហេតុនៃការបំផ្លាញ៖ ឡូត៍ | Destruction report: lot | home |
 | ⏳ à relire | កំណត់ហេតុនៃការបំផ្លាញ | Destruction reports | home |
+| ⏳ à relire | កំណត់ហេតុនៃការបំផ្លាញរបស់ %s | Destruction reports of %s | home |
+| ⏳ à relire | ការបំផ្លាញ | Destructions | home |
+| ⏳ à relire | ពិការភាព | Disability | home |
 | ⏳ à relire | ការចែកចាយ | Dispensed | home |
 | ⏳ à relire | ប្រភេទនៃការចែកចាយ | Dispensing class | home |
 | ⏳ à relire | កំហុសពេលចេញឱសថ | Dispensing error | home |
@@ -776,11 +811,14 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | មិនមានចលនា | Dormant | home |
 | ⏳ à relire | ស្តុកមិនមានចលនា | Dormant stock | home |
 | ⏳ à relire | របៀបប្រើ | Dosage | home |
+| ⏳ à relire | កម្រិតប្រើ និងចំនួនដង | Dose and frequency | home |
 | ⏳ à relire | សេចក្តីព្រាង | Draft | home |
 | ⏳ à relire | ឱសថនីមួយៗដែលទទួល ត្រូវមានកាលបរិច្ឆេទផុតកំណត់ដែលបោះពុម្ពលើប្រអប់។ ឡូត៍ដែលផុតកំណត់លឿនជាងនេះ ត្រូវការការយល់ព្រមពីឱសថការី (0៖ គ្មានការត្រួតពិនិត្យ)។ | Each medicine received needs the expiry date printed on the box. A lot expiring sooner than this needs a pharmacist's approval (0: no check). | home |
 | ⏳ à relire | កំហុសរាប់លើកមុន | Earlier counting error | home |
 | ⏳ à relire | វេចខ្ចប់ / ធ្វើឱ្យអសកម្ម | Encapsulation / inertization | home |
 | ⏳ à relire | សូមបញ្ចូលបរិមាណដែលត្រូវប្រគល់វិញ។ | Enter a quantity to return. | home |
+| ⏳ à relire | សូមបញ្ចូលកាលបរិច្ឆេទដែលបានផ្ញើរបាយការណ៍ទៅក្រសួង។ | Enter the date the report was sent to the Ministry. | home |
+| ⏳ à relire | សូមបញ្ចូលឡូត៍នៃឱសថដែលសង្ស័យជាមុនសិន។ | Enter the lot of the suspected medicine first. | home |
 | ⏳ à relire | សូមបញ្ចូលបរិមាណដែលរកឃើញលើធ្នើសម្រាប់ឡូត៍នីមួយៗ។ គូស « បានរាប់ » សម្រាប់ឡូត៍ដែល លែងមាន។ បន្ថែមជួរសម្រាប់ឡូត៍ដែលមិនមាននៅក្នុងបញ្ជី។ | Enter the quantity found on the shelf for each lot. Tick « Counted » for a lot that is no longer there. Add a line for a lot that is not in the list. | home |
 | ⏳ à relire | សូមបញ្ចូលឈ្មោះសាក្សីនៃការបំផ្លាញ។ | Enter the witness of the destruction. | home |
 | ⏳ à relire | រៀងរាល់ថ្ងៃ ឡូត៍ផុតកំណត់ត្រូវបានផ្លាស់ពីស្តុករបស់ឱសថស្ថាននីមួយៗ ទៅទីតាំងដាក់ដាច់ដោយឡែក។ | Every day, expired lots are moved from the stock of each pharmacy to its quarantine location. | home |
@@ -808,6 +846,7 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | ការរំលឹកផុតកំណត់បានផ្ញើ | Expiry reminder sent | home |
 | ⏳ à relire | ការរំលឹកផុតកំណត់ | Expiry reminders | home |
 | ⏳ à relire | ហានិភ័យផុតកំណត់ | Expiry risk | home |
+| ⏳ à relire | ស្រី | Female | home |
 | ⏳ à relire | បំពេញកំណត់ហេតុពីកន្លែងដាក់ដាច់ដោយឡែក បញ្ជាក់នៅចំពោះមុខសាក្សី រួចបោះពុម្ពសម្រាប់ចុះហត្ថលេខា។ ឡូត៍ចេញពីស្តុក និងពីតម្លៃស្តុក ៖ សារធាតុញៀនបង្ហាញក្នុងបញ្ជី។ | Fill the report from the quarantine, validate it in front of the witness, print it for signatures. The lots leave the stock and its value; narcotics appear in the register. | home |
 | ⏳ à relire | ការរំលឹកផុតកំណត់លើកទី១ (ថ្ងៃ) | First expiry alert (days) | home |
 | ⏳ à relire | រកឃើញលើធ្នើ មិនមាននៅក្នុងស្តុកនៅពេលចាប់ផ្តើមរាប់។ | Found on the shelf, not in the stock when the count was started. | home |
@@ -819,8 +858,11 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | សូមផ្តល់មូលហេតុនៃគម្លាតរបស់សារធាតុញៀននីមួយៗ៖ %s។ | Give the reason for the variance of each narcotic: %s. | home |
 | ⏳ à relire | ប្រគល់ឱ្យអាជ្ញាធរសុខាភិបាល | Handed to the health authority | home |
 | ⏳ à relire | មានឡូត៍ដែលរកឃើញ | Has lots found | home |
+| ⏳ à relire | ការសម្រាកពេទ្យ ឬបន្តការសម្រាកពេទ្យ | Hospitalisation or longer stay | home |
 | ⏳ à relire | ម៉ោង | Hour | home |
+| ⏳ à relire | របៀបទាក់ទងអ្នកជំងឺ អ្វីដែលបានព្រមព្រៀង (យកប្រអប់មកវិញ…)។ | How the patient was reached, what was agreed (bring the box back…). | home |
 | ⏳ à relire | ចូល | In | home |
+| ⏳ à relire | កំពុងដំណើរការ | In progress | home |
 | ⏳ à relire | ដាក់ដាច់ដោយឡែក | In quarantine | home |
 | ⏳ à relire | ក្នុងស្តុក | In stock | home |
 | ⏳ à relire | ក្នុងស្តុក គ្មានការលក់ក្នុងរយៈពេល 90 ថ្ងៃ។ | In stock, no sale in 90 days. | home |
@@ -828,10 +870,15 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | ជាឯកតារបស់ឱសថ (គ្រាប់ កន្សោម…)។ | In the unit of the medicine (tablets, capsules…). | home |
 | ⏳ à relire | ដុតកម្ទេច | Incineration | home |
 | ⏳ à relire | កំពុងមកដល់ | Incoming | home |
+| ⏳ à relire | ការសម្រេចផ្ទៃក្នុង | Internal decision | home |
 | ⏳ à relire | ការរាប់សារធាតុញៀនចុងក្រោយ | Last narcotics count | home |
 | ⏳ à relire | ការលក់ចុងក្រោយ | Last sale | home |
 | ⏳ à relire | ឆ្នាំមុន ការលក់នៃ 30 ថ្ងៃខាងមុខ ធៀបនឹង 30 ថ្ងៃកន្លងមក ៖ ការប្រែប្រួលនៃឱសថស្ថានទាំងមូល គុណនឹងការប្រែប្រួលនៃផលិតផលនេះនៅគ្រប់ឱសថស្ថាន។ រាប់តិចជាង នៅពេលការលក់ឆ្នាំមុនមានតិច ឬមិនទៀងទាត់ ៖ ចន្លោះ 0.5 និង 3 ៖ 1 ៖ គ្មានការលក់ឆ្នាំមុននៅពេលនោះ។ | Last year, sales of the coming 30 days compared with the past 30 days: change of the whole pharmacy, times the change of this product in all pharmacies. Counts less when last year's sales were few or irregular; between 0.5 and 3; 1: no sale last year at that time. | home |
+| ⏳ à relire | ចាប់ផ្តើមការប្រមូលមកវិញ | Launch the recall | home |
+| ⏳ à relire | ចាប់ផ្តើមដោយ | Launched by | home |
+| ⏳ à relire | ចាប់ផ្តើមនៅ | Launched on | home |
 | ⏳ à relire | រយៈពេលដឹកជញ្ជូន | Lead time | home |
+| ⏳ à relire | គំរាមកំហែងដល់អាយុជីវិត | Life-threatening | home |
 | ⏳ à relire | ជួរ | Lines | home |
 | ⏳ à relire | ម៉ោងក្នុងស្រុករបស់ឱសថស្ថាន។ | Local time of the pharmacy. | home |
 | ⏳ à relire | ទីតាំង | Location | fieldservice, fieldservice_portal, home |
@@ -840,11 +887,18 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | ការខាតបង់ (ការបំផ្លាញ) | Losses (destructions) | home |
 | ⏳ à relire | ឡូត៍ដែលរកឃើញ | Lot found | home |
 | ⏳ à relire | ឡូត៍ដែលបោះពុម្ពលើប្រអប់ នៅពេលវាមិនមាននៅក្នុងបញ្ជី៖ បង្កើតនៅពេលបញ្ជាក់ការរាប់។ | Lot printed on the box when it is not in the list: created when the count is validated. | home |
+| ⏳ à relire | ការប្រមូលឡូត៍មកវិញ | Lot recall | home |
+| ⏳ à relire | ការប្រមូលឡូត៍មកវិញ៖ ការលក់ | Lot recall: sale | home |
+| ⏳ à relire | ការប្រមូលឡូត៍មកវិញ៖ ស្តុកដែលរកឃើញ | Lot recall: stock found | home |
+| ⏳ à relire | ការប្រមូលឡូត៍មកវិញ | Lot recalls | home |
 | ⏳ à relire | ឡូត៍ | Lots | home |
 | ⏳ à relire | ឡូត៍ដែលឱសថការីយល់ព្រមទទួល ទោះជាអាយុកាលនៅសល់ខ្លី (បច្ចេកទេស៖ ផលិតផល ឡូត៍ កាលបរិច្ឆេទ)។ | Lots accepted by a pharmacist despite a short shelf life (technical: product, lot, date). | home |
 | ⏳ à relire | ឡូត៍ជិតផុតកំណត់ | Lots expiring soon | home |
 | ⏳ à relire | ឡូត៍ដែលនឹងផុតកំណត់មុនពេលលក់អស់ តាមល្បឿនលក់បច្ចុប្បន្ន (ផុតកំណត់មុន លក់មុន) ជាមួយតម្លៃតាមតម្លៃដើម។ គណនាឡើងវិញរៀងរាល់ព្រឹក។ « Sells faster » ៖ ឱសថស្ថានផ្សេងដែលអាចលក់ឡូត៍ទាន់ពេល។ | Lots that will expire before being sold at the current pace of sales (first-expiring lots sold first), with their value at cost. Recomputed every morning. « Sells faster »: another pharmacy that could sell the lot in time (Request stock from that pharmacy). | home |
 | ⏳ à relire | ឡូត៍ដែលត្រូវរាប់ | Lots to count | home |
+| ⏳ à relire | ប្រុស | Male | home |
+| ⏳ à relire | សម្គាល់ថាបានផ្ញើទៅក្រសួង | Mark as sent to the Ministry | home |
+| ⏳ à relire | បញ្ឈប់ឱសថ កាត់បន្ថយកម្រិតប្រើ បញ្ជូនទៅវេជ្ជបណ្ឌិត… | Medicine stopped, dose reduced, sent to a doctor… | home |
 | ⏳ à relire | ឱសថដែលបានផ្តល់ | Medicines dispensed | home |
 | ⏳ à relire | សម្រាប់ឱសថតែប៉ុណ្ណោះ ៖ តាមវេជ្ជបញ្ជា តាមការអនុញ្ញាតពិសេសរបស់ឱសថការី ឬគ្មានវេជ្ជបញ្ជា។ | Medicines only: on prescription, on a pharmacist's exception, or without prescription. | home |
 | ⏳ à relire | វិធីសាស្ត្រ | Method | home |
@@ -852,12 +906,16 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | អប្បបរមា និងអតិបរមាគណនាតាមការលក់របស់ឱសថស្ថាន ធ្វើបច្ចុប្បន្នភាពរៀងរាល់សប្តាហ៍។ ច្បាប់ដែលធ្វើដោយដៃមិនដែលត្រូវបានកែប្រែទេ។ | Minimum and maximum computed from the sales of the pharmacy, updated every week. Rules made by hand are never changed. | home |
 | ⏳ à relire | អាយុកាលនៅសល់អប្បបរមា | Minimum shelf life | home |
 | ⏳ à relire | អាយុកាលនៅសល់អប្បបរមាពេលទទួល (ថ្ងៃ) | Minimum shelf life at reception (days) | home |
+| ⏳ à relire | ក្រសួងសុខាភិបាល | Ministry of Health | home |
+| ⏳ à relire | លេខយោងរបស់ក្រសួង | Ministry reference | home |
 | ⏳ à relire | ថ្ងៃច័ន្ទ | Monday | home |
 | ⏳ à relire | ខែ | Month | home |
 | ⏳ à relire | ការរាប់សារធាតុញៀនប្រចាំខែ (%s) | Monthly count of narcotics (%s) | home |
 | ⏳ à relire | ដាក់ដាច់ដោយឡែក | Move to quarantine | home |
+| ⏳ à relire | ការផ្ទេរទៅកន្លែងដាក់ដាច់ដោយឡែក | Moves to quarantine | home |
 | ⏳ à relire | ការរាប់របស់ខ្ញុំ | My counts | home |
 | ⏳ à relire | ឈ្មោះ និងតួនាទីរបស់អ្នកដែលធ្វើជាសាក្សីនៃការបំផ្លាញ។ | Name and role of the person who witnesses the destruction. | home |
+| ⏳ à relire | ឈ្មោះ ឬអក្សរកាត់ តាមការយល់ព្រមរបស់អ្នកជំងឺ។ | Name or initials, as the patient agrees. | home |
 | ⏳ à relire | សារធាតុញៀន | Narcotic | home |
 | ⏳ à relire | សារធាតុញៀន | Narcotics | home |
 | ⏳ à relire | សារធាតុញៀន និងចិត្តសាស្ត្រ | Narcotics and psychotropics | home |
@@ -865,15 +923,23 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | សារធាតុញៀន ឬចិត្តសាស្ត្រ៖ បំផ្លាញនៅចំពោះមុខតំណាងអាជ្ញាធរសុខាភិបាល។ | Narcotics or psychotropics: destroyed in front of a representative of the health authority. | home |
 | ⏳ à relire | បញ្ជីសារធាតុញៀន | Narcotics register | home |
 | ⏳ à relire | បញ្ជីសារធាតុញៀន (PDF) | Narcotics register (PDF) | home |
+| ⏳ à relire | ត្រូវការតែនៅពេលបិទការប្រមូលមកវិញ ខណៈស្តុកនៃឡូត៍នៅសល់ក្នុងឱសថស្ថាន។ | Needed only to close a recall while stock of the lots is still in a pharmacy. | home |
+| ⏳ à relire | ថ្មី | New | account, fieldservice, helpdesk_mgmt, home, mail, sale |
+| ⏳ à relire | មិនទាន់មានការរាយការណ៍ប្រតិកម្មមិនល្អទេ | No adverse reaction reported | home |
 | ⏳ à relire | មិនទាន់មានការបំផ្លាញនៅឡើយ | No destruction yet | home |
 | ⏳ à relire | គ្មានការលើកលែង | No dispensing exception | home |
+| ⏳ à relire | គ្មានការប្រមូលឡូត៍មកវិញទេ | No lot recall | home |
 | ⏳ à relire | គ្មានលេខ | No number | home |
 | ⏳ à relire | មិនទាន់មានវេជ្ជបញ្ជា | No prescription yet | home |
 | ⏳ à relire | គ្មានផលិតផលណាដល់ពេលត្រូវរាប់ទេ។ | No product is due for counting. | home |
+| ⏳ à relire | គ្មានស្តុកដែលត្រូវប្រមូលមកវិញ ដែលកំពុងដាក់ដាច់ដោយឡែក ត្រូវបញ្ចេញនៅឱសថស្ថានរបស់អ្នកទេ។ | No recalled stock in quarantine to send out in your pharmacies. | home |
 | ⏳ à relire | គ្មានការរាប់ស្តុកត្រូវធ្វើទេ | No stock count to do | home |
 | ⏳ à relire | គ្មានគម្លាតក្នុងការរាប់ស្តុកដែលបានបញ្ជាក់ទេ | No variance in the validated stock counts | home |
 | ⏳ à relire | គ្មានគម្លាតត្រូវរាប់ឡើងវិញទេ។ | No variance to recount. | home |
+| ⏳ à relire | គ្មាននរណាត្រូវទូរស័ព្ទទៅទេ៖ សូមបិទសេចក្តីជូនដំណឹងនៅក្នុងឱសថស្ថាន។ | Nobody to call: put up a notice in the pharmacy. | home |
 | ⏳ à relire | មិនបានបន្ថែម (ទុកក្នុងប្រអប់ខាងលើ)៖ | Not added (left in the box above): | home |
+| ⏳ à relire | មិនទាន់ជាសះស្បើយ | Not recovered | home |
+| ⏳ à relire | មិនធ្ងន់ធ្ងរ | Not serious | home |
 | ⏳ à relire | កំណត់ចំណាំ | Note | home, mail |
 | ⏳ à relire | កំណត់ចំណាំ | Notes | home |
 | ⏳ à relire | មិនទាន់បានរាប់អ្វីនៅឡើយទេ។ | Nothing has been counted yet. | home |
@@ -881,38 +947,60 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | មិនឃើញអ្វីទេ? សូមធីកឱសថស្ថាននៅក្នុងកម្មវិធីជ្រើសរើសក្រុមហ៊ុន (ខាងលើស្តាំ)។ | Nothing here? Tick the pharmacies in the company switcher (top right). | home |
 | ⏳ à relire | មិនឃើញអ្វីទេ? សូមធីកឱសថស្ថាននៅក្នុងកម្មវិធីជ្រើសរើសក្រុមហ៊ុន (ខាងលើស្តាំ) ៖ ការលក់របស់ពួកវាត្រូវបានកត់ត្រានៅក្នុងសាខានៃឱសថស្ថាននីមួយៗ។ | Nothing here? Tick the pharmacies in the company switcher (top right): their sales are recorded in each pharmacy's branch. | home |
 | ⏳ à relire | គ្មានស្តុកក្នុងវិសាលភាពនេះទេ។ | Nothing in stock in this scope. | home |
+| ⏳ à relire | កាលបរិច្ឆេទសេចក្តីជូនដំណឹង | Notice date | home |
+| ⏳ à relire | លេខយោងនៃសេចក្តីជូនដំណឹង | Notice reference | home |
 | ⏳ à relire | លេខ | Number | account, helpdesk_mgmt, home |
+| ⏳ à relire | ចំនួនការលក់ | Number of sales | home |
+| ⏳ à relire | លេខ ឬលេខយោងនៃសេចក្តីជូនដំណឹងអំពីការប្រមូលមកវិញដែលបានទទួល។ | Number or reference of the recall notice received. | home |
 | ⏳ à relire | តាមការអនុញ្ញាតពិសេស | On exception | home |
 | ⏳ à relire | តាមវេជ្ជបញ្ជា | On prescription | home |
+| ⏳ à relire | នៅពេលចាប់ផ្តើម ម៉ាស៊ីនគិតលុយបដិសេធឡូត៍ទាំងនោះ ហើយស្តុករបស់វាត្រូវដាក់ដាច់ដោយឡែកនៅ គ្រប់ឱសថស្ថាន។ មានតែអ្នកគ្រប់គ្រងឱសថស្ថានប៉ុណ្ណោះដែលអាចចាប់ផ្តើមការប្រមូលមកវិញ។ | Once launched, the lots are refused by the tills and their stock is moved to quarantine in every pharmacy. Only a pharmacies manager can launch a recall. | home |
 | ⏳ à relire | មួយកូដក្នុងមួយបន្ទាត់៖ ស្កេនប្រអប់នីមួយៗ ឧបករណ៍ស្កេននឹងបន្ថែមបន្ទាត់។ | One code per line: scan each box, the scanner adds the line. | home |
 | ⏳ à relire | ទីតាំងមួយ | One location | home |
 | ⏳ à relire | មានតែការរាប់ដែលកំពុងរង់ចាំការបញ្ជាក់ប៉ុណ្ណោះ ដែលអាចរាប់ឡើងវិញបាន។ | Only a count waiting for validation can be recounted. | home |
 | ⏳ à relire | មានតែការរាប់ដែលកំពុងរង់ចាំការបញ្ជាក់ប៉ុណ្ណោះ ដែលអាចបញ្ជាក់បាន។ | Only a count waiting for validation can be validated. | home |
 | ⏳ à relire | មានតែកំណត់ហេតុនៃការបំផ្លាញដែលជាសេចក្តីព្រាងប៉ុណ្ណោះ ដែលអាចបញ្ជាក់បាន។ | Only a draft destruction report can be validated. | home |
 | ⏳ à relire | មានតែការរាប់ដែលជាសេចក្តីព្រាង ឬបានបោះបង់ប៉ុណ្ណោះ ដែលអាចលុបបាន។ | Only a draft or cancelled count can be deleted. | home |
+| ⏳ à relire | មានតែការប្រមូលមកវិញដែលជាសេចក្តីព្រាង ឬបានបោះបង់ប៉ុណ្ណោះ ដែលអាចលុបបាន។ | Only a draft or cancelled recall can be deleted. | home |
 | ⏳ à relire | មានតែជួរដែលបន្ថែមដោយដៃប៉ុណ្ណោះ ដែលអាចដកចេញបាន ខណៈការរាប់នៅបើក។ | Only a line added by hand can be removed, while the count is open. | home |
 | ⏳ à relire | មានតែអ្នកគ្រប់គ្រងឱសថស្ថានប៉ុណ្ណោះដែលអាចអនុម័តការរាប់ស្តុកបាន។ | Only a pharmacies manager can approve a stock count. | home |
+| ⏳ à relire | មានតែអ្នកគ្រប់គ្រងឱសថស្ថានប៉ុណ្ណោះដែលអាចបិទការប្រមូលមកវិញបាន។ | Only a pharmacies manager can close a recall. | home |
+| ⏳ à relire | មានតែអ្នកគ្រប់គ្រងឱសថស្ថានប៉ុណ្ណោះដែលអាចចាប់ផ្តើមការប្រមូលមកវិញបាន៖ វាពាក់ព័ន្ធនឹងគ្រប់ឱសថស្ថាន។ | Only a pharmacies manager can launch a recall: it concerns every pharmacy. | home |
 | ⏳ à relire | មានតែអ្នកគ្រប់គ្រងឱសថស្ថានប៉ុណ្ណោះដែលអាចបញ្ជូនការរាប់ស្តុកត្រឡប់វិញបាន។ | Only a pharmacies manager can send a stock count back. | home |
 | ⏳ à relire | មានតែអ្នកគ្រប់គ្រងឱសថស្ថានប៉ុណ្ណោះដែលអាចធ្វើបច្ចុប្បន្នភាពច្បាប់បំពេញស្តុកបាន។ | Only a pharmacies manager can update the reordering rules. | home |
 | ⏳ à relire | មានតែឱសថការីប៉ុណ្ណោះដែលអាចយល់ព្រមទទួលឡូត៍ជិតផុតកំណត់បាន។ | Only a pharmacist can accept short-dated lots. | home |
 | ⏳ à relire | មានតែឱសថការីប៉ុណ្ណោះដែលអាចកែប្រែការរាប់ស្តុកបាន។ | Only a pharmacist can change a stock count. | home |
 | ⏳ à relire | មានតែឱសថការីប៉ុណ្ណោះដែលអាចដាក់ឡូត៍ក្នុងកន្លែងដាច់ដោយឡែកបាន។ | Only a pharmacist can move lots to quarantine. | home |
 | ⏳ à relire | មានតែឱសថការីប៉ុណ្ណោះដែលអាចបើក ពិនិត្យ ឬបោះបង់ការរាប់ស្តុកបាន។ | Only a pharmacist can open, review or cancel a stock count. | home |
+| ⏳ à relire | មានតែឱសថការីប៉ុណ្ណោះដែលអាចរៀបចំការប្រមូលមកវិញបាន។ | Only a pharmacist can prepare a recall. | home |
 | ⏳ à relire | មានតែឱសថការីប៉ុណ្ណោះដែលអាចរៀបចំ ឬបញ្ជាក់ការបំផ្លាញបាន។ | Only a pharmacist can prepare or validate a destruction. | home |
 | ⏳ à relire | មានតែឱសថការីប៉ុណ្ណោះដែលអាចគណនាហានិភ័យផុតកំណត់ឡើងវិញបាន។ | Only a pharmacist can recompute the expiry risk. | home |
+| ⏳ à relire | មានតែឱសថការីប៉ុណ្ណោះដែលអាចរាយការណ៍ប្រតិកម្មមិនល្អបាន។ | Only a pharmacist can report an adverse reaction. | home |
 | ⏳ à relire | មានតែឱសថការីប៉ុណ្ណោះដែលអាចប្រគល់ទំនិញជូនអ្នកផ្គត់ផ្គង់វិញបាន។ | Only a pharmacist can return goods to a supplier. | home |
 | ⏳ à relire | អាចបញ្ចូលបានតែបរិមាណដែលរាប់បានប៉ុណ្ណោះ។ | Only the counted quantities can be entered. | home |
 | ⏳ à relire | មានតែអ្នករាប់ ឬឱសថការីប៉ុណ្ណោះដែលអាចបញ្ចប់ការរាប់នេះបាន។ | Only the person counting or a pharmacist can finish this count. | home |
+| ⏳ à relire | លើការលក់ដែលត្រូវប្រមូលមកវិញ អាចកែប្រែបានតែការជូនដំណឹងទៅអ្នកជំងឺប៉ុណ្ណោះ។ | Only whether the patient was told can be changed on a recalled sale. | home |
 | ⏳ à relire | ផ្សេងៗ | Other | home |
+| ⏳ à relire | ឱសថផ្សេងទៀតដែលកំពុងប្រើ | Other medicines taken | home |
+| ⏳ à relire | របាយការណ៍ផ្សេងទៀតលើឡូត៍នេះ | Other reports on this lot | home |
+| ⏳ à relire | ព្រឹត្តិការណ៍វេជ្ជសាស្ត្រធ្ងន់ធ្ងរផ្សេងទៀត | Other serious medical event | home |
 | ⏳ à relire | ចេញ | Out | home |
+| ⏳ à relire | លទ្ធផល | Outcome | home |
 | ⏳ à relire | ក្រៅកន្លែងដាក់ដាច់ដោយឡែក | Outside quarantine | home |
+| ⏳ à relire | ស្គាល់អ្នកជំងឺ | Patient known | home |
+| ⏳ à relire | កំណត់ត្រាអ្នកជំងឺ | Patient record | home |
+| ⏳ à relire | អ្នកជំងឺដែលត្រូវជូនដំណឹង | Patients to tell | home |
+| ⏳ à relire | ឱសថស្ថានដែលពាក់ព័ន្ធ | Pharmacies concerned | home |
 | ⏳ à relire | ឱសថស្ថានដែលអាចផ្ញើស្តុកមកឱសថស្ថាននេះ (ការផ្ទេរ វិធានបំពេញស្តុក)។ | Pharmacies that can send stock to this one (transfers, reordering rules). | home |
 | ⏳ à relire | ឱសថស្ថាន៖ ការរំលឹកផុតកំណត់ និងការដាក់ដាច់ដោយឡែក | Pharmacies: expiry reminders and quarantine | home |
 | ⏳ à relire | ឱសថស្ថាន៖ ការរាប់សារធាតុញៀនប្រចាំខែ | Pharmacies: monthly count of narcotics | home |
 | ⏳ à relire | ឱសថស្ថាន ៖ ច្បាប់បំពេញស្តុកតាមការលក់ | Pharmacies: reordering rules from sales | home |
+| ⏳ à relire | ឱសថស្ថាននៃសាខាដែលម៉ាស៊ីនគិតលុយនេះជាកម្មសិទ្ធិ។ | Pharmacy of the branch this till belongs to. | home |
 | ⏳ à relire | ឱសថស្ថានដែលទទួលទំនិញពីអ្នកផ្គត់ផ្គង់។ | Pharmacy receiving goods from a supplier. | home |
 | ⏳ à relire | ទីកន្លែង | Place | home |
+| ⏳ à relire | ការបញ្ជាទិញនៅចំណុចលក់ | Point of Sale Orders | home |
 | ⏳ à relire | របាយការណ៍ការបញ្ជាទិញនៃផ្ទាំងលក់ | Point of Sale Orders Report | home |
+| ⏳ à relire | រៀបចំការប្រមូលមកវិញ | Prepare a recall | home |
 | ⏳ à relire | រៀបចំការប្រគល់វិញ | Prepare the return | home |
 | ⏳ à relire | ឱសថតាមវេជ្ជបញ្ជាដែលលក់ដោយគ្មានវេជ្ជបញ្ជា ដោយមានការអនុម័តពីឱសថការី បង្ហាញនៅទីនេះជាមួយមូលហេតុ។ | Prescription medicines sold without a prescription, approved by a pharmacist, appear here with their reason. | home |
 | ⏳ à relire | វេជ្ជបញ្ជាដែលកត់ត្រានៅបញ្ជរគិតប្រាក់ បង្ហាញនៅទីនេះ ជាមួយឱសថដែលបានផ្តល់។ | Prescriptions recorded at the till appear here, with the medicines dispensed. | home |
@@ -920,6 +1008,7 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | បោះពុម្ព | Print | home |
 | ⏳ à relire | បោះពុម្ពសន្លឹករាប់ស្តុក | Print the count sheet | home |
 | ⏳ à relire | បោះពុម្ពបញ្ជីសារធាតុញៀន | Print the narcotics register | home |
+| ⏳ à relire | បោះពុម្ពកំណត់ត្រានៃការប្រមូលមកវិញ | Print the recall log | home |
 | ⏳ à relire | បោះពុម្ពរបាយការណ៍គម្លាត | Print the variance report | home |
 | ⏳ à relire | ផលិតផលត្រូវចាត់ថ្នាក់តាមតម្លៃលក់ក្នុងរយៈពេល 90 ថ្ងៃ៖ A = 80 % នៃតម្លៃនោះ, B = 15 % បន្ទាប់, C = ដែលនៅសល់។ ការរាប់ផលិតផលដល់ពេលត្រូវរាប់ យកផលិតផលដែលហួសពេលយូរជាងគេមុន (0 ថ្ងៃ៖ មិនរាប់ថ្នាក់នោះ; 0 ផលិតផល៖ ផលិតផលទាំងអស់ដែលដល់ពេលរាប់)។ | Products are ranked by the value sold in 90 days: A = 80 % of it, B = the next 15 %, C = the rest. A count of the products due for counting takes the most overdue first (0 days: class not counted; 0 products: all the products due). | home |
 | ⏳ à relire | ផលិតផលដល់ពេលត្រូវរាប់ | Products due for counting | home |
@@ -929,11 +1018,26 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | ស្នើ៖ អ្នកផ្គត់ផ្គង់នៃការទទួលចុងក្រោយនៃឡូត៍ទាំងនេះ។ | Proposed: the supplier of the last reception of these lots. | home |
 | ⏳ à relire | បរិមាណ និងការលក់ឱសថ តាមប្រភេទព្យាបាល ដែលលក់តាមវេជ្ជបញ្ជា តាមការអនុញ្ញាតពិសេសរបស់ឱសថការី ឬគ្មានវេជ្ជបញ្ជា។ តម្រង « ថ្នាំអង់ទីប៊ីយ៉ូទិក » អនុញ្ញាតឱ្យតាមដានថ្នាំអង់ទីប៊ីយ៉ូទិកដែលលក់ដោយគ្មានវេជ្ជបញ្ជា។ | Quantities and sales of medicines, by therapeutic class, sold on prescription, on a pharmacist's exception or without prescription. Use the « Antibiotics » filter to follow antibiotics sold without prescription. | home |
 | ⏳ à relire | បរិមាណដែលបានបន្ថែម ឬដកចេញពីស្តុកនៅពេលបញ្ជាក់។ ការខ្វះត្រូវអនុវត្តតែមួយផ្នែក នៅពេលស្តុកត្រូវបានលក់ក្នុងពេលនោះ៖ ស្តុកមិនដែលធ្លាក់ក្រោមសូន្យទេ។ | Quantity added to or removed from the stock at validation. A shortage is applied in part when the stock was sold in the meantime: the stock never goes below zero. | home |
+| ⏳ à relire | បរិមាណដែលរកឃើញ | Quantity found | home |
 | ⏳ à relire | បរិមាណផលិតផលក្នុងស្តុកនេះ គិតជាឯកតារង្វាស់លំនាំដើមរបស់ផលិតផល | Quantity of products in this quant, in the default unit of measure of the product | home |
+| ⏳ à relire | បរិមាណបានលក់ | Quantity sold | home |
 | ⏳ à relire | បរិមាណដែលនៅសល់ក្នុងស្តុកនៅថ្ងៃផុតកំណត់ ប្រសិនបើការលក់បន្តតាមល្បឿនបច្ចុប្បន្ន (ផុតកំណត់មុន លក់មុន)។ | Quantity still in stock at the expiry date if sales go on at the current pace, first-expiring lots sold first. | home |
 | ⏳ à relire | ចំនួនប៉ុន្មាន | Quants | home |
+| ⏳ à relire | ប្រតិកម្ម | Reaction | home |
+| ⏳ à relire | ប្រតិកម្មចាប់ផ្តើមនៅ | Reaction began on | home |
+| ⏳ à relire | កាលបរិច្ឆេទប្រតិកម្ម | Reaction date | home |
 | ⏳ à relire | មូលហេតុ | Reason | home |
+| ⏳ à relire | មូលហេតុនៃការបិទ ខណៈនៅសល់ស្តុក | Reason for closing with stock left | home |
+| ⏳ à relire | មូលហេតុដែលមានក្នុងសេចក្តីជូនដំណឹង… | Reason given by the notice… | home |
+| ⏳ à relire | ការប្រមូលមកវិញ | Recall | home |
+| ⏳ à relire | ការប្រមូលមកវិញ %(recall)s (%(reference)s) | Recall %(recall)s (%(reference)s) | home |
+| ⏳ à relire | ការប្រមូលមកវិញ %(recall)s៖ ដាក់ឡូត៍ %(lots)s ដោយឡែក | Recall %(recall)s: put aside lot(s) %(lots)s | home |
 | ⏳ à relire | ការប្រមូលមកវិញដោយក្រុមហ៊ុនផលិត ឬក្រសួង | Recall by the manufacturer or the Ministry | home |
+| ⏳ à relire | ការប្រមូលមកវិញត្រូវបានបិទដោយ %(user)s៖ នៅសល់ %(qty)s ក្នុងឱសថស្ថាន។ | Recall closed by %(user)s: %(qty)s left in the pharmacies. | home |
+| ⏳ à relire | ការប្រមូលមកវិញត្រូវបានចាប់ផ្តើមដោយ %(user)s៖ ឡូត៍ %(nb)s រកឃើញ %(qty)s នៅឱសថស្ថាន %(pharmacies)s ហើយបានដាក់ដាច់ដោយឡែក។ | Recall launched by %(user)s: %(nb)s lot(s), %(qty)s found in %(pharmacies)s pharmacy(ies), moved to quarantine. | home |
+| ⏳ à relire | កំណត់ត្រានៃការប្រមូលមកវិញ | Recall log | home |
+| ⏳ à relire | ប្រមូលមកវិញដោយ | Recalled by | home |
+| ⏳ à relire | ឡូត៍ដែលត្រូវប្រមូលមកវិញ | Recalled lots | home |
 | ⏳ à relire | ឱសថស្ថានទទួល | Receiving pharmacy | home |
 | ⏳ à relire | ការទទួល | Reception | home |
 | ⏳ à relire | ការត្រួតពិនិត្យការទទួល | Reception check | home |
@@ -943,12 +1047,18 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | គណនាឡើងវិញ | Recompute | home |
 | ⏳ à relire | កត់ត្រាការបំផ្លាញឱសថផុតកំណត់ ឬខូចខាត | Record the destruction of expired or damaged medicines | home |
 | ⏳ à relire | រាប់គម្លាតឡើងវិញ | Recount the variances | home |
+| ⏳ à relire | បានជាសះស្បើយ | Recovered | home |
+| ⏳ à relire | ជាសះស្បើយ ប៉ុន្តែមានផលវិបាក | Recovered with sequelae | home |
+| ⏳ à relire | កំពុងជាសះស្បើយ | Recovering | home |
+| ⏳ à relire | លេខយោងដែលក្រសួងសុខាភិបាលផ្តល់ នៅពេលទទួលបានរបាយការណ៍។ | Reference given by the Ministry of Health when it received the report. | home |
 | ⏳ à relire | ការរំលឹកបានផ្ញើរួចហើយ។ | Reminder already sent. | home |
 | ⏳ à relire | បំពេញស្តុកតាមការលក់ | Reorder from sales | home |
 | ⏳ à relire | ការបំពេញស្តុកតាមការលក់ | Reordering from sales | home |
 | ⏳ à relire | ច្បាប់គណនាតាមការលក់ 30 ថ្ងៃចុងក្រោយ ៖ អប្បបរមា = ការលក់ក្នុងរយៈពេលដឹកជញ្ជូន ៖ ការបញ្ជាទិញនាំស្តុកឡើងដល់អប្បបរមា បូកស្តុកដែលត្រូវរក្សាទុក។ | Reordering rules computed from the sales of the last 30 days: minimum = sales during the supplier lead time; an order brings the stock up to the minimum plus the stock to keep. | home |
 | ⏳ à relire | ការបំពេញស្តុក | Replenishment | home |
 | ⏳ à relire | ការបំពេញស្តុករបស់ %s | Replenishment of %s | home |
+| ⏳ à relire | កាលបរិច្ឆេទរបាយការណ៍ | Report date | home |
+| ⏳ à relire | រាយការណ៍ដោយ | Reported by | home |
 | ⏳ à relire | របាយការណ៍ | Reporting | home |
 | ⏳ à relire | ស្នើសុំ | Request | home |
 | ⏳ à relire | ស្នើសុំស្តុក | Request stock | home |
@@ -958,17 +1068,25 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | បំពេញស្តុកដោយ | Resupplied by | home |
 | ⏳ à relire | ការប្រគល់វិញ | Return | home |
 | ⏳ à relire | ការប្រគល់វិញរៀបចំដោយ %(user)s៖ %(lots)s | Return prepared by %(user)s: %(lots)s | home |
+| ⏳ à relire | ប្រគល់ជូន | Return to | home |
 | ⏳ à relire | ប្រគល់ជូនអ្នកផ្គត់ផ្គង់វិញ | Return to supplier | home |
 | ⏳ à relire | ប្រគល់ជូនអ្នកផ្គត់ផ្គង់វិញ៖ %s | Return to supplier: %s | home |
 | ⏳ à relire | ប្រគល់ជូនអ្នកផ្គត់ផ្គង់វិញ៖ ឡូត៍ | Return to supplier: lot | home |
+| ⏳ à relire | ការប្រគល់វិញ | Returns | home |
+| ⏳ à relire | ការប្រគល់វិញរបស់ %s | Returns of %s | home |
+| ⏳ à relire | ការប្រគល់ជូន %(supplier)s វិញ ត្រូវបានរៀបចំដោយ %(user)s៖ %(returns)s។ | Returns to %(supplier)s prepared by %(user)s: %(returns)s. | home |
+| ⏳ à relire | ការប្រគល់ជូនអ្នកផ្គត់ផ្គង់វិញ | Returns to supplier | home |
 | ⏳ à relire | ការរាប់វិលជុំ | Rolling counts | home |
 | ⏳ à relire | ការរាប់ស្តុកវិលជុំ | Rolling stock count | home |
 | ⏳ à relire | ការលក់ | Sale | home |
 | ⏳ à relire | ចំនួនការលក់ | Sale count | home |
+| ⏳ à relire | ជួរនៃការលក់ | Sale line | home |
 | ⏳ à relire | ការលក់ | Sales | home |
 | ⏳ à relire | ការលក់តាមម៉ោង និងតាមថ្ងៃនៃសប្តាហ៍ តាមម៉ោងក្នុងស្រុករបស់ឱសថស្ថាន ៖ ដើម្បីរៀបចំវត្តមានបុគ្គលិក និងឱសថការី។ | Sales by hour of the day and weekday, in the pharmacy's local time: plan staff and pharmacist presence. | home |
 | ⏳ à relire | ការលក់តាមឱសថស្ថាន | Sales by pharmacy | home |
 | ⏳ à relire | ការលក់របស់បេឡាគិតលុយនៃឱសថស្ថាននីមួយៗ ៖ តាមបេឡា វគ្គ អ្នកលក់ ខែ ៖ ចំណូល ប្រាក់ចំណេញ បរិមាណ។ | Sales of the tills of each pharmacy: by till, session, seller, month; revenue, margin, quantities. | home |
+| ⏳ à relire | ការលក់ទៅអ្នកជំងឺ ឬអតិថិជនដែលស្គាល់ ដែលមិនទាន់ត្រូវបានជូនដំណឹង។ | Sales to a known patient or customer who has not been told yet. | home |
+| ⏳ à relire | ការលក់ដែលគ្មានអ្នកជំងឺ | Sales without a patient | home |
 | ⏳ à relire | ថ្ងៃសៅរ៍ | Saturday | home |
 | ⏳ à relire | ស្កេនប្រអប់ | Scan boxes | home |
 | ⏳ à relire | ស្កេនប្រអប់ចូលក្នុងការទទួល | Scan boxes into a reception | home |
@@ -988,8 +1106,14 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | ស្តុកអាចលក់បានរបស់ឱសថស្ថាននីមួយៗ ធៀបនឹងការលក់ 30 ថ្ងៃចុងក្រោយ ៖ ចំនួនថ្ងៃគ្រប់គ្រាន់ ត្រូវបញ្ជាទិញ (ពណ៌ក្រហម) ស្តុកមិនមានចលនា (ពណ៌ប្រផេះ) ឡូត៍ផុតកំណត់ដែលនៅក្នុងស្តុក។ | Sellable stock of each pharmacy against its sales of the last 30 days: days of cover, what to order (in red), dormant stock (no sale in 90 days, in grey), expired lots still in stock. | home |
 | ⏳ à relire | លក់លឿនជាង | Sells faster | home |
 | ⏳ à relire | បញ្ជូនត្រឡប់វិញ | Send back | home |
+| ⏳ à relire | បានផ្ញើ | Sent | home |
 | ⏳ à relire | បញ្ជូនត្រឡប់វិញដោយ %s៖ ត្រូវរាប់ឡើងវិញ ឬពន្យល់ មុនពេលបញ្ជាក់ម្តងទៀត។ | Sent back by %s: to recount or explain before validating again. | home |
+| ⏳ à relire | បានផ្ញើនៅ | Sent on | home |
+| ⏳ à relire | ផ្ញើទៅក្រសួងសុខាភិបាល | Sent to the Ministry of Health | home |
+| ⏳ à relire | ធ្ងន់ធ្ងរ | Serious | home |
+| ⏳ à relire | ភាពធ្ងន់ធ្ងរ | Seriousness | home |
 | ⏳ à relire | វគ្គ | Session | home |
+| ⏳ à relire | ភេទ | Sex | home |
 | ⏳ à relire | ឡូត៍ជិតផុតកំណត់ដែលបានយល់ព្រមទទួល | Short-dated lots accepted | home |
 | ⏳ à relire | ឡូត៍ជិតផុតកំណត់យល់ព្រមទទួលដោយ | Short-dated lots accepted by | home |
 | ⏳ à relire | ឡូត៍ជិតផុតកំណត់យល់ព្រមទទួលដោយ %(user)s៖ %(lots)s | Short-dated lots accepted by %(user)s: %(lots)s | home |
@@ -1015,8 +1139,11 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | ការរាប់ស្តុក | Stock counts | home |
 | ⏳ à relire | ភាពគ្រប់គ្រាន់នៃស្តុក | Stock cover | home |
 | ⏳ à relire | ភាពគ្រប់គ្រាន់នៃស្តុករបស់ឱសថស្ថាន | Stock cover of a pharmacy | home |
+| ⏳ à relire | ស្តុកដែលរកឃើញ | Stock found | home |
+| ⏳ à relire | ស្តុកនៅសល់ | Stock left | home |
 | ⏳ à relire | ទីតាំងស្តុក | Stock location | home |
 | ⏳ à relire | ចលនាស្តុក | Stock movement | home |
+| ⏳ à relire | ស្តុកនៃឡូត៍ដែលត្រូវប្រមូលមកវិញ ដែលនៅសល់ក្នុងឱសថស្ថានរបស់អ្នក (ដាក់ដាច់ដោយឡែក លើធ្នើ កំពុងដឹកជញ្ជូន)។ | Stock of the recalled lots still in your pharmacies (quarantine, shelves, transit). | home |
 | ⏳ à relire | ស្តុកនៃឡូត៍នេះនៅឱសថស្ថាន បន្ទាប់ពីចលនា។ | Stock of this lot in the pharmacy after the movement. | home |
 | ⏳ à relire | ស្តុកបានលក់ចាប់តាំងពីការរាប់ ការខ្វះបានអនុវត្តតែមួយផ្នែក៖ %s។ | Stock sold since the count, shortage applied in part: %s. | home |
 | ⏳ à relire | ស្តុកត្រូវរក្សាទុក (ចំនួនថ្ងៃនៃការលក់) | Stock to keep (days of sales) | home |
@@ -1027,10 +1154,15 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | ថ្ងៃអាទិត្យ | Sunday | home |
 | ⏳ à relire | អ្នកផ្គត់ផ្គង់ | Supplier | home |
 | ⏳ à relire | រយៈពេលដឹកជញ្ជូនរបស់អ្នកផ្គត់ផ្គង់ (ថ្ងៃ) | Supplier lead time (days) | home |
+| ⏳ à relire | អ្នកផ្គត់ផ្គង់ដែលទទួលយកស្តុកដែលត្រូវប្រមូលមកវិញ។ ស្នើ៖ អ្នកផ្គត់ផ្គង់នៃការទទួលចុងក្រោយនៃឡូត៍ទាំងនេះ។ | Supplier who takes the recalled stock back. Proposed: the supplier of the last reception of these lots. | home |
 | ⏳ à relire | លើស | Surpluses | home |
+| ⏳ à relire | ឱសថដែលសង្ស័យ | Suspected medicine | home |
 | ⏳ à relire | ចុងរយៈពេលនៅមុនដើមរយៈពេល។ | The end of the period is before its start. | home |
 | ⏳ à relire | ជួរនៃ %s មិនអាចកែប្រែបានទៀតទេ។ | The lines of %s can no longer be changed. | home |
 | ⏳ à relire | ឡូត៍នឹងចេញពីស្តុកជាស្ថាពរ (បោះចោល)។ បញ្ជាក់នៅចំពោះមុខសាក្សី? | The lots leave the stock for good (scrap). Validate in front of the witness? | home |
+| ⏳ à relire | ម៉ាស៊ីនគិតលុយនឹងបដិសេធឡូត៍ទាំងនោះ ហើយស្តុករបស់វានឹងត្រូវដាក់ដាច់ដោយឡែកនៅគ្រប់ឱសថស្ថាន។ ចាប់ផ្តើមការប្រមូលមកវិញឬ? | The lots will be refused by the tills and their stock moved to quarantine in every pharmacy. Launch the recall? | home |
+| ⏳ à relire | ឱសថ និងឡូត៍នៃការប្រមូលមកវិញដែលបានចាប់ផ្តើម មិនអាចកែប្រែបានទេ។ | The medicine and lots of a launched recall cannot be changed. | home |
+| ⏳ à relire | សេចក្តីជូនដំណឹងប្រមូលគ្រប់ឡូត៍នៃឱសថនេះមកវិញ មិនថាលេខណាទេ។ | The notice recalls every lot of this medicine, whatever its number. | home |
 | ⏳ à relire | ផលិតផលផ្សេងទៀត ទោះបានលក់ ឬមិនបានលក់។ 0៖ មិនរាប់ដោយការរាប់វិលជុំ។ | The other products, sold or not. 0: not counted by the rolling count. | home |
 | ⏳ à relire | អ្នករាប់៖ ជំនួយការ ឬឱសថការី។ គាត់បញ្ចូលបរិមាណដោយមិនឃើញស្តុក។ | The person who counts: an assistant or a pharmacist. They enter the quantities without seeing the stock. | home |
 | ⏳ à relire | ផលិតផល ឡូត៍ និងទីតាំងនៃជួរមួយក្នុងការរាប់ មិនអាចកែប្រែបានទេ។ | The product, lot and location of a line of the count cannot be changed. | home |
@@ -1050,6 +1182,10 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | ការរាប់នេះមិនកំពុងដំណើរការទេ។ | This count is not in progress. | home |
 | ⏳ à relire | ការរាប់នេះមិនកំពុងរង់ចាំការអនុម័តទេ។ | This count is not waiting for approval. | home |
 | ⏳ à relire | នេះជាកាលបរិច្ឆេទដែលទំនិញមានលេខស៊េរីនេះអាចក្លាយជាគ្រោះថ្នាក់ ហើយមិនត្រូវប្រើប្រាស់ទៀតទេ។ | This is the date on which the goods with this Serial Number may become dangerous and must not be consumed. | home |
+| ⏳ à relire | ការប្រមូលមកវិញនេះបានចាប់ផ្តើមរួចហើយ។ | This recall has already been launched. | home |
+| ⏳ à relire | ការប្រមូលមកវិញនេះមិនកំពុងដំណើរការទេ។ | This recall is not in progress. | home |
+| ⏳ à relire | របាយការណ៍នេះបានផ្ញើ ឬបោះបង់រួចហើយ។ | This report has already been sent or cancelled. | home |
+| ⏳ à relire | ការលក់នេះមាននៅលើការប្រមូលមកវិញរួចហើយ។ | This sale is already on the recall. | home |
 | ⏳ à relire | ថ្ងៃព្រហស្បតិ៍ | Thursday | home |
 | ⏳ à relire | គូសសម្រាប់ឡូត៍ដែលលែងមាននៅលើធ្នើ (បរិមាណ 0)។ | Tick it for a lot that is no longer on the shelf (quantity 0). | home |
 | ⏳ à relire | ទៅ | To | home |
@@ -1058,15 +1194,22 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | ត្រូវបញ្ជាទិញ | To order | home |
 | ⏳ à relire | ទៅឱសថស្ថាន | To pharmacy | home |
 | ⏳ à relire | ត្រូវប្រគល់វិញ | To return | home |
+| ⏳ à relire | ត្រូវផ្ញើ | To send | home |
 | ⏳ à relire | ត្រូវបញ្ជាក់ | To validate | home |
+| ⏳ à relire | បានជូនដំណឹង | Told | home |
+| ⏳ à relire | ជូនដំណឹងដោយ | Told by | home |
+| ⏳ à relire | ជូនដំណឹងនៅ | Told on | home |
 | ⏳ à relire | សរុប | Total | account, home, sale |
 | ⏳ à relire | ការផ្ទេរ | Transfer | home |
 | ⏳ à relire | ការផ្ទេរ %s | Transfer %s | home |
 | ⏳ à relire | ការផ្ទេររវាងឱសថស្ថាន | Transfer between pharmacies | home |
 | ⏳ à relire | ការផ្ទេររវាងឱសថស្ថាន៖ បន្ទាត់ | Transfer between pharmacies: line | home |
+| ⏳ à relire | ចាប់ផ្តើមព្យាបាលនៅ | Treatment started on | home |
 | ⏳ à relire | ថ្ងៃអង្គារ | Tuesday | home |
 | ⏳ à relire | មិនអាចពន្យល់បាន | Unexplained | home |
 | ⏳ à relire | តម្លៃដើមឯកតា | Unit cost | home |
+| ⏳ à relire | មិនដឹង | Unknown | home |
+| ⏳ à relire | ធ្វើបច្ចុប្បន្នភាពការលក់ | Update the sales | home |
 | ⏳ à relire | បញ្ជាក់ | Validate | home |
 | ⏳ à relire | បញ្ជាក់ការបំផ្លាញ | Validate the destruction | home |
 | ⏳ à relire | បញ្ជាក់ដោយ | Validated by | home |
@@ -1082,6 +1225,11 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | ប្រវត្តិទំនាក់ទំនងតាមគេហទំព័រ | Website communication history | home |
 | ⏳ à relire | ថ្ងៃពុធ | Wednesday | home |
 | ⏳ à relire | ថ្ងៃនៃសប្តាហ៍ | Weekday | home |
+| ⏳ à relire | ទម្ងន់ (គីឡូក្រាម) | Weight (kg) | home |
+| ⏳ à relire | អ្វីដែលបានកើតឡើង នៅពេលណា រយៈពេលប៉ុន្មាន… | What happened, when, how long it lasted… | home |
+| ⏳ à relire | នៅពេលអ្នកជំងឺរាយការណ៍ពីផលប៉ះពាល់ដែលមិនរំពឹងទុកនៃឱសថ សូមកត់ត្រានៅទីនេះ បោះពុម្ពរបាយការណ៍ ហើយផ្ញើទៅក្រសួងសុខាភិបាល។ | When a patient reports an unexpected effect of a medicine, record it here, print the report and send it to the Ministry of Health. | home |
+| ⏳ à relire | នៅពេលអ្នកផលិត ក្រសួង ឬអ្នកផ្គត់ផ្គង់ប្រមូលឡូត៍មកវិញ សូមកត់ត្រាសេចក្តីជូនដំណឹងនៅទីនេះ។ នៅពេលចាប់ផ្តើម ម៉ាស៊ីនគិតលុយបដិសេធឡូត៍នោះ ហើយស្តុករបស់វាត្រូវដាក់ដាច់ដោយឡែកនៅគ្រប់ឱសថស្ថាន។ | When the manufacturer, the Ministry or a supplier recalls a lot, record the notice here. Once launched, the lot is refused by the tills and its stock goes to quarantine in every pharmacy. | home |
+| ⏳ à relire | មូលហេតុដែលឡូត៍ត្រូវប្រមូលមកវិញ ដូចមានសរសេរក្នុងសេចក្តីជូនដំណឹង។ | Why the lots are recalled, as written in the notice. | home |
 | ⏳ à relire | មូលហេតុដែលស្តុកខុសពីការរាប់។ ទទេ៖ មិនអាចពន្យល់បាន។ | Why the stock differs from the count. Empty: unexplained. | home |
 | ⏳ à relire | នឹងផុតកំណត់មុនលក់អស់ | Will expire unsold | home |
 | ⏳ à relire | មានគម្លាត | With a variance | home |
@@ -1097,6 +1245,7 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | ឡូត៍ជិតផុតកំណត់ | lot(s) expiring soon | home |
 | ⏳ à relire | កូដនេះគ្មានឡូត៍ ឬកាលបរិច្ឆេទផុតកំណត់ទេ (សូមបញ្ចូលដោយដៃ) | no lot or expiry date in this code (enter them by hand) | home |
 | ⏳ à relire | វគ្គកំពុងបើក | open session(s) | home |
+| ⏳ à relire | របាយការណ៍ផ្សេងទៀតលើឡូត៍នេះ៖ សូមពិចារណាការប្រមូលមកវិញ។ | other report(s) on this lot: consider a recall. | home |
 | ⏳ à relire | ផលិតផលក្នុងមួយសន្លឹក | products per sheet | home |
 | ⏳ à relire | កូដមិនស្គាល់ | unknown code | home |
 | ⏳ à relire | ផលិតផលមិនស្គាល់ %s | unknown product %s | home |
@@ -1138,7 +1287,7 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 
 Pages standard de l'espace client, fenêtres et courriels d'Odoo et des modules OCA. À corriger dans `addons/chantrea_portail/i18n_clients/km.po` (la colonne indique le module d'origine).
 
-0 / 556 textes relus.
+0 / 555 textes relus.
 
 | Statut | Khmer | Anglais | Module(s) |
 |---|---|---|---|
@@ -1150,7 +1299,6 @@ Pages standard de l'espace client, fenêtres et courriels d'Odoo et des modules 
 | ⏳ à relire | បានលុបចោល | Cancelled | account, fieldservice, helpdesk_mgmt, sale, sale_stock |
 | ⏳ à relire | ឬ | or | account, portal |
 | ⏳ à relire | ពន្ធ | Taxes | account, sale |
-| ⏳ à relire | ថ្មី | New | account, fieldservice, helpdesk_mgmt, mail, sale |
 | ⏳ à relire | ចំនួនទឹកប្រាក់ | Amount | account, account_payment, sale |
 | ⏳ à relire | ការពិពណ៌នា | Description | account, contract, fieldservice_portal, helpdesk_mgmt, helpdesk_mgmt_timesheet, portal |
 | ⏳ à relire | កាលបរិច្ឆេទវិក្កយបត្រ | Invoice Date | account |

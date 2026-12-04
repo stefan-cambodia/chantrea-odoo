@@ -101,4 +101,9 @@ par un ajustement d'inventaire : registre des stupéfiants et valeur du stock pa
   confiée à un assistant. Le pharmacien recompte les écarts, donne les motifs et valide ; au-delà du
   seuil, un manager approuve. Suivi de la démarque : *Reporting › Stock variances*.
 - Registre des stupéfiants : PDF mensuel signé (*Stock and registers › Print the narcotics register*).
+- Rappel de lot (avis du fabricant, du Ministère ou du fournisseur) : *Stock and registers › Lot recalls*,
+  lancé par un manager le jour même ; chaque pharmacien retire les boîtes, appelle ses patients (onglet
+  *Sales*, « Told »), puis retour au fournisseur ou destruction ; journal PDF au dossier.
+- Effet indésirable signalé par un patient : *Prescriptions › Adverse reactions*, PDF envoyé au Ministère
+  de la Santé, date et référence notées.
 - Analyses : *Reporting* (cocher les pharmacies dans le sélecteur de sociétés, en haut à droite).

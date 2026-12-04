@@ -80,8 +80,9 @@ class TestRappel(RappelCase):
         self.assertEqual(len(rappel.activity_ids), 1)
         self.assertEqual(rappel.activity_ids.user_id, self.pp._destinataire_des_rappels())
         self.assertIn("RCL-A", rappel.activity_ids.summary)
-        self.assertIn(f"{self.sr.name}: 30", str(rappel.activity_ids.note), "quantité trouvée, pas celle d'après")
-        self.assertIn(f"{self.pp.name}: 105", str(rappel.activity_ids.note))
+        # Note dans la langue du destinataire (« : » ou « : » en français).
+        self.assertRegex(str(rappel.activity_ids.note), r"Siem Reap \(test\)\s?: 30<", "quantité trouvée, pas celle d'après")
+        self.assertRegex(str(rappel.activity_ids.note), r"Phnom Penh \(test\)\s?: 105<")
         # Lancé : ni lots changés, ni annulation, ni suppression.
         with self.assertRaisesRegex(UserError, "cannot be changed"):
             rappel.with_env(self.env_manager).lot_ids = [(4, lot_b.id)]

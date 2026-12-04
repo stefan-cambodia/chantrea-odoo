@@ -103,6 +103,32 @@ pharmaciens et aux managers ; chacun ne voit que ses pharmacies.
   pharmacie, mois, motif, produit, compteur, classe ABC ; filtres manques, excédents, inexpliqués,
   stupéfiants.
 
+## Rappels de lots et pharmacovigilance (lot 10)
+
+- **Lot recalls** (*Stock and registers*) : un pharmacien saisit l'avis du fabricant, du Ministère de la
+  Santé, du fournisseur ou une décision interne — médicament, lots (ou tous les lots), référence, motif,
+  fournisseur à qui rendre le stock. **Launch the recall** (manager des pharmacies seulement, le rappel
+  touche toutes les pharmacies) : numéro `RCL/<année>/<n°>`, lots marqués « Recalled » (bandeau sur la
+  fiche du lot), stock vendable de chaque pharmacie mis en **quarantaine** (transfert validé au numéro du
+  rappel), stock trouvé figé, une activité par pharmacien responsable pour retirer les boîtes des
+  étagères. La caisse ne propose plus ces lots et refuse une boîte scannée ou saisie (D54).
+- **Ventes et patients** : onglet *Sales* — chaque vente de caisse des lots (pharmacie, date, quantité,
+  patient et téléphone de l'ordonnance, sinon client de la vente). Le pharmacien coche **Told** après
+  l'appel (qui, quand, note). Une vente sans patient ne peut être suivie : affichage en pharmacie. Une
+  vente faite hors ligne après le lancement rejoint le rappel à la synchronisation (D55).
+- **Fin du rappel** : **Return to supplier** prépare un retour par pharmacie (assistant D48, motif
+  « rappel »), **Destroy** un procès-verbal de destruction en brouillon (D49), avec le stock en
+  quarantaine. Le stock restant (toutes pharmacies) est suivi ; un manager **clôt** le rappel quand il
+  n'en reste plus, ou avec un motif (D56).
+- **Journal du rappel** (PDF khmer / anglais) : avis, lots, stock trouvé, sorties, stock restant, ventes
+  et patients prévenus, sans les numéros de téléphone.
+- **Adverse reactions** (*Prescriptions*, pharmaciens) : déclaration d'un effet indésirable — patient
+  (nom ou initiales, âge, sexe, poids), médicament et lot, posologie, dates, description, gravité,
+  évolution, mesures. Numéro `ADR/<code>/<année>/<n°>`, **PDF** khmer / anglais pour le Ministère de la
+  Santé, date et référence de l'envoi. Un lot visé par plusieurs déclarations est signalé ; **Prepare a
+  recall** ouvre une fiche de rappel en brouillon (D57, hypothèse : destinataire et formulaire officiel
+  à faire valider).
+
 ## Rapports et tableau de bord (menu *Reporting*)
 
 - Ventes par pharmacie (analyse native des ventes de caisse : pharmacie, caisse, session, vendeur, mois ;
@@ -135,7 +161,9 @@ automatique), transferts (FEFO, réception, registres des deux pharmacies), rapp
 réapprovisionnement, réceptions (date de la boîte, accord du pharmacien, scan GS1), retours au fournisseur,
 destructions (rebuts, valeur, stupéfiants devant les autorités, droits), comptages (aveugle, théorique à
 l'instant du comptage, écarts appliqués en différence, approbation, comptage mensuel des stupéfiants,
-classes ABC et produits dus, droits du compteur).
+classes ABC et produits dus, droits du compteur), rappels (lancement par un manager, quarantaine dans
+toutes les pharmacies, ventes et patients prévenus, retours, destructions, clôture, cloisonnement),
+effets indésirables (droits, signalement d'un lot, envoi, rappel préparé).
 
 ## Limites connues
 
@@ -151,3 +179,6 @@ classes ABC et produits dus, droits du compteur).
 - Retour au fournisseur : l'avoir n'est pas créé, il se demande dans les Achats.
 - Destruction de stupéfiants devant un représentant des autorités : hypothèse à faire valider par le
   pharmacien responsable (comme D16).
+- Rappels : seules les ventes de caisse sont retrouvées (lot saisi à la ligne) ; une caisse ouverte avant
+  le lancement et restée hors ligne peut encore vendre le lot (vente signalée à la synchronisation). Le
+  patient se prévient par téléphone, hors d'Odoo.

@@ -201,7 +201,7 @@ class ChantreaRappel(models.Model):
         for destinataire, pharmacies in par_destinataire.items():
             langue = self.with_context(lang=destinataire.lang or self.env.lang)
             details = Markup("").join(Markup("<li>%s</li>") % langue.env._(
-                "%(pharmacy)s: %(qty)s", pharmacy=pharmacie.name, qty=quantite) for pharmacie, quantite in pharmacies)
+                "%(pharmacy)s: %(qty)s", pharmacy=pharmacie.name, qty=f"{quantite:g}") for pharmacie, quantite in pharmacies)
             langue.activity_schedule(
                 "mail.mail_activity_data_todo", user_id=destinataire.id,
                 summary=langue.env._("Recall %(recall)s: put aside lot(s) %(lots)s", recall=self.name, lots=lots),

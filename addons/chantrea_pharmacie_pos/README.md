@@ -9,8 +9,9 @@ synchronisation. Règles réglementaires : hypothèses réglables (`docs/pharmac
 
 - **Lots (FEFO)** : à l'ajout d'un médicament, le lot qui périme le premier est choisi d'office, sans
   question ; les lots périmés ou épuisés (y compris par les commandes en cours) sont écartés. Un lot
-  changé à la main, saisi ou lu dans un code-barres GS1 DataMatrix est refusé s'il est périmé ou absent
-  du stock de la pharmacie ; une boîte dont la date de péremption (AI 17) est passée est refusée au scan.
+  changé à la main, saisi ou lu dans un code-barres GS1 DataMatrix est refusé s'il est périmé, **rappelé**
+  (message « mettre la boîte de côté, prévenir le pharmacien », D54) ou absent du stock de la pharmacie ;
+  une boîte dont la date de péremption (AI 17) est passée est refusée au scan.
 - **Fin de lot** : au paiement, une ligne dont le lot n'a plus assez de stock est complétée par de
   nouvelles lignes sur les lots suivants (le premier à périmer d'abord), même prix, posologie et
   ordonnance ; le caissier en est prévenu. Au-delà de tout le stock connu, le surplus reste sur le lot
@@ -60,8 +61,8 @@ La vente n'est **jamais refusée** (elle est payée). Les écarts aux règles **
 réglages ci-dessous) sont notés sur la commande (« Pharmacy
 check », filtre « To check »), dans son historique, et une activité est créée pour le pharmacien
 responsable sur la fiche de la pharmacie : médicament sur ordonnance sans délivrance, stupéfiant sur
-dérogation, validation par un non-pharmacien, ordonnance incomplète, dérogation sans motif, lot périmé
-ou inconnu, visa invalide en mode « blocage ».
+dérogation, validation par un non-pharmacien, ordonnance incomplète, dérogation sans motif, lot périmé,
+rappelé ou inconnu, visa invalide en mode « blocage ».
 
 ## Configuration
 

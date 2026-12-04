@@ -6,6 +6,7 @@
 #         CHANTREA_ENV=.env.pharmacie scripts/donnees_demo_pharmacie.sh --ventes   # historique seul
 #         CHANTREA_ENV=.env.pharmacie scripts/donnees_demo_pharmacie.sh --receptions   # lot 8 seul
 #         CHANTREA_ENV=.env.pharmacie scripts/donnees_demo_pharmacie.sh --comptages    # lot 9 seul
+#         CHANTREA_ENV=.env.pharmacie scripts/donnees_demo_pharmacie.sh --rappels      # lot 10 seul
 #         DEMO_JOURS=60 … (nombre de jours d'historique, 42 par défaut)
 # Ne jamais lancer sur un serveur.
 set -euo pipefail
@@ -31,6 +32,10 @@ if [ "${1:-}" = "--comptages" ]; then
   shell < scripts/lib/donnees_demo_pharmacie_comptages.py
   exit 0
 fi
+if [ "${1:-}" = "--rappels" ]; then
+  shell < scripts/lib/donnees_demo_pharmacie_rappels.py
+  exit 0
+fi
 if [ "${1:-}" != "--ventes" ]; then
   shell < scripts/lib/donnees_demo_pharmacie.py
 fi
@@ -40,3 +45,5 @@ echo "Réceptions, retours, destructions (lot 8)…"
 shell < scripts/lib/donnees_demo_pharmacie_receptions.py
 echo "Comptages et démarque (lot 9)…"
 shell < scripts/lib/donnees_demo_pharmacie_comptages.py
+echo "Rappels de lots et effets indésirables (lot 10)…"
+shell < scripts/lib/donnees_demo_pharmacie_rappels.py
