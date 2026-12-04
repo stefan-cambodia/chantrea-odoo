@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_rapport_rappel" model="ir.actions.report">
+        <field name="name">Recall log</field>
+        <field name="model">chantrea.rappel</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">chantrea_pharmacie_registres.rappel</field>
+        <field name="report_file">chantrea_pharmacie_registres.rappel</field>
+        <field name="print_report_name">'Recall - %s' % object.name.replace('/', '-')</field>
+        <field name="binding_model_id" ref="model_chantrea_rappel"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- Journal du rappel (D55), bilingue khmer / anglais (titres fixes) : ce qui a été retiré et qui
+         a été prévenu, pour le dossier du rappel et les autorités. Les numéros de téléphone n'y sont pas. -->
+    <template id="rappel">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-set="company" t-value="o.env.company.root_id"/>
+                <t t-set="sources" t-value="{'manufacturer': 'អ្នកផលិត', 'ministry': 'ក្រសួងសុខាភិបាល', 'supplier': 'អ្នកផ្គត់ផ្គង់', 'internal': 'ការសម្រេចផ្ទៃក្នុង'}"/>
+                <t t-call="web.external_layout">
+                    <div class="page" t-translation="off" style="font-size: 10pt;">
+                        <h3 class="text-center">
+                            <div>កំណត់ត្រានៃការប្រមូលឡូត៍ឱសថមកវិញ</div>
+                            <div>Lot recall log</div>
+                        </h3>
+                        <p class="text-center">
+                            លេខ / No. <strong t-out="o.name"/><br/>
+                            <t t-if="o.state == 'active'">កំពុងដំណើរការ / In progress</t>
+                            <t t-if="o.state == 'done'">បានបិទ / Closed</t>
+                        </p>
+                        <table class="table table-sm table-borderless w-auto">
+                            <tr><td>ឱសថ / Medicine</td><td><strong t-out="o.product_id.display_name"/></td></tr>
+                            <tr><td>ឡូត៍ / Lots</td><td t-out="', '.join(o.lot_ids.sorted('name').mapped('name'))"/></tr>
+                            <tr><td>ប្រមូលមកវិញដោយ / Recalled by</td>
+                                <td><span t-out="sources.get(o.source)"/> / <span t-out="dict(o._fields['source'].selection).get(o.source)"/></td></tr>
+                            <tr t-if="o.reference"><td>លេខយោងនៃសេចក្តីជូនដំណឹង / Notice reference</td><td t-out="o.reference"/></tr>
+                            <tr t-if="o.date_avis"><td>កាលបរិច្ឆេទសេចក្តីជូនដំណឹង / Notice date</td><td t-out="o.date_avis.strftime('%d/%m/%Y')"/></tr>
+                            <tr t-if="o.date_lancement"><td>ចាប់ផ្តើមនៅ / Launched on</td>
+                                <td><span t-out="o.date_lancement" t-options="{'widget': 'datetime', 'format': 'dd/MM/yyyy HH:mm'}"/>
+                                    — <span t-out="o.lance_par_id.name"/></td></tr>
+                        </table>
+                        <p t-if="o.motif"><strong>មូលហេតុ / Reason</strong><br/><span t-out="o.motif"/></p>
+
+                        <h5>ស្តុកដែលរកឃើញ និងដាក់ដាច់ដោយឡែក / Stock found and moved to quarantine</h5>
+                        <table class="table table-sm table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>ឱសថស្ថាន<br/>Pharmacy</th>
+                                    <th>ទីតាំង<br/>Location</th>
+                                    <th>ឡូត៍<br/>Lot</th>
+                                    <th class="text-end">បរិមាណ<br/>Quantity</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="o.stock_ids" t-as="l">
+                                    <td t-out="l.pharmacie_id.name or ''"/>
+                                    <td t-out="l.location_id.display_name"/>
+                                    <td t-out="l.lot_id.name"/>
+                                    <td class="text-end" t-out="l.quantite" t-options="{'widget': 'float', 'precision': 0}"/>
+                                </tr>
+                                <tr t-if="not o.stock_ids"><td colspan="4">គ្មានស្តុក / No stock</td></tr>
+                                <tr class="fw-bold" t-else="">
+                                    <td colspan="3">សរុប / Total</td>
+                                    <td class="text-end" t-out="o.quantite_trouvee" t-options="{'widget': 'float', 'precision': 0}"/>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <h5>ការលក់ និងអ្នកជំងឺដែលបានជូនដំណឹង / Sales and patients told</h5>
+                        <p>
+                            បរិមាណបានលក់ / Quantity sold: <strong t-out="o.quantite_vendue" t-options="{'widget': 'float', 'precision': 0}"/> —
+                            ការលក់ / Sales: <strong t-out="o.nb_ventes"/> —
+                            មិនទាន់ជូនដំណឹង / Not told yet: <strong t-out="o.nb_a_prevenir"/> —
+                            គ្មានឈ្មោះអ្នកជំងឺ / Without a patient: <strong t-out="o.nb_sans_patient"/>
+                        </p>
+                        <table class="table table-sm table-bordered" t-if="o.vente_ids">
+                            <thead>
+                                <tr>
+                                    <th>កាលបរិច្ឆេទ<br/>Date</th>
+                                    <th>ឱសថស្ថាន<br/>Pharmacy</th>
+                                    <th>ឡូត៍<br/>Lot</th>
+                                    <th class="text-end">បរិមាណ<br/>Quantity</th>
+                                    <th>អ្នកជំងឺ<br/>Patient</th>
+                                    <th>បានជូនដំណឹង<br/>Told on</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="o.vente_ids.sorted('date')" t-as="v">
+                                    <td t-out="v.date" t-options="{'widget': 'date'}"/>
+                                    <td t-out="v.pharmacie_id.name"/>
+                                    <td t-out="v.lot_id.name"/>
+                                    <td class="text-end" t-out="v.quantite" t-options="{'widget': 'float', 'precision': 0}"/>
+                                    <td t-out="v.patient or '—'"/>
+                                    <td><t t-if="v.prevenu" t-out="v.date_prevenu" t-options="{'widget': 'date'}"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p t-if="o.note" t-out="o.note"/>
+                        <div class="row mt-5">
+                            <div class="col-6">អ្នកគ្រប់គ្រង / Pharmacies manager<br/>
+                                <span t-out="o.lance_par_id.name"/><br/><br/>______________________</div>
+                            <div class="col-6">កាលបរិច្ឆេទ / Date<br/><br/><br/>______________________</div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

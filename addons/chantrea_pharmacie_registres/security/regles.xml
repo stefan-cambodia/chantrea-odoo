@@ -87,4 +87,9 @@
         <field name="model_id" ref="model_chantrea_rappel_stock"/>
         <field name="domain_force">['|', ('pharmacie_id', '=', False), ('pharmacie_id.company_id', 'in', company_ids)]</field>
     </record>
+    <record id="regle_rappel_vente_societes" model="ir.rule">
+        <field name="name">Lot recall sales: own pharmacies</field>
+        <field name="model_id" ref="model_chantrea_rappel_vente"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
 </odoo>

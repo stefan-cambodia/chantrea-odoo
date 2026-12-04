@@ -55,6 +55,13 @@ class ChantreaRappel(models.Model):
     quantite_trouvee = fields.Float(string="Quantity found", digits="Product Unit", compute="_compute_totaux",
                                     compute_sudo=True)
     nb_lots = fields.Integer(string="Lots", compute="_compute_totaux", compute_sudo=True)
+    vente_ids = fields.One2many("chantrea.rappel.vente", "rappel_id", string="Sales")
+    quantite_vendue = fields.Float(string="Quantity sold", digits="Product Unit", compute="_compute_ventes")
+    nb_ventes = fields.Integer(string="Sales", compute="_compute_ventes")
+    nb_a_prevenir = fields.Integer(string="Patients to tell", compute="_compute_ventes",
+                                   help="Sales to a known patient or customer who has not been told yet.")
+    nb_sans_patient = fields.Integer(string="Sales without a patient", compute="_compute_ventes",
+                                     help="Nobody to call: put up a notice in the pharmacy.")
 
     @api.depends("stock_ids.quantite", "lot_ids")
     def _compute_totaux(self):
@@ -62,6 +69,16 @@ class ChantreaRappel(models.Model):
             rappel.pharmacie_ids = rappel.stock_ids.pharmacie_id
             rappel.quantite_trouvee = sum(rappel.stock_ids.mapped("quantite"))
             rappel.nb_lots = len(rappel.lot_ids)
+
+    @api.depends("vente_ids.quantite", "vente_ids.prevenu", "vente_ids.identifie")
+    def _compute_ventes(self):
+        """Ventes visibles de l'utilisateur (celles de ses pharmacies)."""
+        for rappel in self:
+            ventes = rappel.vente_ids
+            rappel.quantite_vendue = sum(ventes.mapped("quantite"))
+            rappel.nb_ventes = len(ventes)
+            rappel.nb_a_prevenir = len(ventes.filtered(lambda v: v.identifie and not v.prevenu))
+            rappel.nb_sans_patient = len(ventes.filtered(lambda v: not v.identifie))
 
     @api.depends("name", "product_id")
     def _compute_display_name(self):
@@ -129,6 +146,7 @@ class ChantreaRappel(models.Model):
                 if stock:
                     rappel.quarantaine_ids |= pharmacie._chantrea_mettre_en_quarantaine(stock, origine=rappel.name)
             rappel._prevenir_les_pharmacies(quants)
+            rappel._mettre_a_jour_ventes()
             rappel.message_post(body=self.env._(
                 "Recall launched by %(user)s: %(nb)s lot(s), %(qty)s found in %(pharmacies)s pharmacy(ies), "
                 "moved to quarantine.", user=self.env.user.name, nb=len(lots), qty=rappel.quantite_trouvee,
@@ -158,6 +176,36 @@ class ChantreaRappel(models.Model):
                     "%s is in quarantine in Odoo: take the boxes off the shelves now and tell the cashiers; "
                     "the tills refuse these lots.", self.product_id.display_name), details))
 
+    # ------------------------------------------------------------------
+    # Ventes du lot et patients à prévenir (D55)
+    # ------------------------------------------------------------------
+    def _mettre_a_jour_ventes(self):
+        """Ajoute les ventes de caisse des lots rappelés qui ne sont pas encore sur la fiche (une vente
+        faite hors ligne arrive plus tard) ; celles déjà là gardent leur suivi."""
+        for rappel in self.sudo():
+            noms = rappel.lot_ids.mapped("name")
+            lignes = self.env["pos.pack.operation.lot"].sudo().search([
+                ("lot_name", "in", noms), ("pos_order_line_id.product_id", "=", rappel.product_id.id),
+                ("pos_order_line_id.qty", ">", 0),
+                ("pos_order_line_id.order_id.state", "in", ("paid", "done", "invoiced"))])
+            deja = set(rappel.vente_ids.order_line_id.ids)
+            lots = {lot.name: lot for lot in rappel.lot_ids}
+            nouvelles = [{"rappel_id": rappel.id, "order_line_id": ligne.pos_order_line_id.id,
+                          "lot_id": lots[ligne.lot_name].id}
+                         for ligne in lignes if ligne.pos_order_line_id.id not in deja]
+            self.env["chantrea.rappel.vente"].sudo().create(nouvelles)
+            if nouvelles and rappel.state == "active" and deja:
+                rappel.message_post(body=self.env._("%s new sale(s) of the recalled lots found.", len(nouvelles)))
+        return True
+
+    def action_mettre_a_jour_ventes(self):
+        self._verifier_pharmacien()
+        self.check_access("read")
+        return self._mettre_a_jour_ventes()
+
+    def action_imprimer(self):
+        return self.env.ref("chantrea_pharmacie_registres.action_rapport_rappel").report_action(self)
+
     def action_annuler(self):
         """Un rappel préparé par erreur s'annule avant d'être lancé."""
         self._verifier_pharmacien()
@@ -186,3 +234,65 @@ class ChantreaRappelStock(models.Model):
     quantite = fields.Float(string="Quantity", digits="Product Unit", readonly=True)
     deja_en_quarantaine = fields.Boolean(string="Already in quarantine", readonly=True)
 
+
+class ChantreaRappelVente(models.Model):
+    """Vente de caisse d'un lot rappelé : le patient à prévenir, et le suivi de l'appel (D55)."""
+    _name = "chantrea.rappel.vente"
+    _description = "Lot recall: sale"
+    _order = "date desc, id desc"
+
+    rappel_id = fields.Many2one("chantrea.rappel", string="Recall", required=True, ondelete="cascade", index=True)
+    order_line_id = fields.Many2one("pos.order.line", string="Sale line", required=True, readonly=True,
+                                    ondelete="cascade")
+    order_id = fields.Many2one(related="order_line_id.order_id", store=True, string="Sale")
+    date = fields.Datetime(related="order_line_id.order_id.date_order", store=True, string="Date")
+    company_id = fields.Many2one(related="order_line_id.order_id.company_id", store=True, index=True,
+                                 string="Branch")
+    pharmacie_id = fields.Many2one(related="order_line_id.order_id.config_id.chantrea_pharmacie_id", store=True,
+                                   string="Pharmacy")
+    lot_id = fields.Many2one("stock.lot", string="Lot", readonly=True)
+    quantite = fields.Float(related="order_line_id.qty", store=True, string="Quantity")
+    partner_id = fields.Many2one(related="order_line_id.order_id.partner_id", store=True, string="Customer")
+    delivrance_id = fields.Many2one(related="order_line_id.chantrea_delivrance_id", store=True,
+                                    string="Prescription / exception")
+    patient = fields.Char(string="Patient", compute="_compute_patient", store=True)
+    telephone = fields.Char(string="Phone", compute="_compute_patient", store=True)
+    identifie = fields.Boolean(string="Patient known", compute="_compute_patient", store=True)
+    prevenu = fields.Boolean(string="Told")
+    date_prevenu = fields.Datetime(string="Told on", readonly=True)
+    prevenu_par_id = fields.Many2one("res.users", string="Told by", readonly=True)
+    note = fields.Char(string="Note", help="How the patient was reached, what was agreed (bring the box back…).")
+
+    _unique_ligne = models.Constraint("unique(rappel_id, order_line_id)", "This sale is already on the recall.")
+
+    @api.depends("partner_id.name", "partner_id.phone", "delivrance_id.patient_nom", "delivrance_id.patient_telephone")
+    def _compute_patient(self):
+        """Patient de l'ordonnance, sinon client de la vente ; téléphone de l'ordonnance d'abord."""
+        for vente in self.sudo():
+            delivrance, client = vente.delivrance_id, vente.partner_id
+            vente.patient = delivrance.patient_nom or client.name or False
+            vente.telephone = delivrance.patient_telephone or client.phone or False
+            vente.identifie = bool(vente.patient or vente.telephone)
+
+    def write(self, vals):
+        """Seul le suivi de l'appel se modifie ; cocher « Told » note qui et quand."""
+        if not self.env.su and set(vals) - {"prevenu", "note"}:
+            raise AccessError(self.env._("Only whether the patient was told can be changed on a recalled sale."))
+        if "prevenu" in vals:
+            vals = dict(vals, date_prevenu=fields.Datetime.now() if vals["prevenu"] else False,
+                        prevenu_par_id=self.env.uid if vals["prevenu"] else False)
+        return super().write(vals)
+
+
+class PosOrder(models.Model):
+    _inherit = "pos.order"
+
+    def _chantrea_controler(self):
+        """Une vente d'un lot rappelé reçue après le lancement (caisse hors ligne) rejoint son rappel."""
+        resultat = super()._chantrea_controler()
+        noms = self.lines.pack_lot_ids.mapped("lot_name")
+        if noms:
+            self.env["chantrea.rappel"].sudo().search([
+                ("state", "=", "active"), ("product_id", "in", self.lines.product_id.ids),
+                ("lot_ids.name", "in", noms)])._mettre_a_jour_ventes()
+        return resultat

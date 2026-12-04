@@ -31,6 +31,7 @@
         "data/mail_activity_type.xml",
         "report/inventaire.xml",
         "views/inventaire_views.xml",
+        "report/rappel.xml",
         "views/rappel_views.xml",
         "data/sequences.xml",
         "data/ir_cron.xml",

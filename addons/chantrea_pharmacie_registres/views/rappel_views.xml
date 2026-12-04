@@ -10,6 +10,9 @@
                     <button name="action_lancer" type="object" string="Launch the recall" class="btn-primary"
                             invisible="state != 'draft'" groups="chantrea_pharmacie.groupe_manager"
                             confirm="The lots will be refused by the tills and their stock moved to quarantine in every pharmacy. Launch the recall?"/>
+                    <button name="action_mettre_a_jour_ventes" type="object" string="Update the sales"
+                            invisible="state != 'active'"/>
+                    <button name="action_imprimer" type="object" string="Print the recall log" invisible="state == 'draft'"/>
                     <button name="action_annuler" type="object" string="Cancel" invisible="state != 'draft'"/>
                     <field name="state" widget="statusbar" statusbar_visible="draft,active,done"/>
                 </header>
@@ -36,6 +39,10 @@
                             <field name="date_lancement" invisible="not date_lancement"/>
                             <field name="lance_par_id" invisible="not lance_par_id"/>
                             <field name="quantite_trouvee" invisible="state == 'draft'"/>
+                            <field name="quantite_vendue" invisible="state == 'draft'"/>
+                            <field name="nb_a_prevenir" invisible="state == 'draft'"
+                                   decoration-danger="nb_a_prevenir" decoration-bf="nb_a_prevenir"/>
+                            <field name="nb_sans_patient" invisible="state == 'draft'"/>
                         </group>
                     </group>
                     <field name="motif" placeholder="Reason given by the notice…"/>
@@ -51,6 +58,30 @@
                                 </list>
                             </field>
                             <field name="quarantaine_ids" widget="many2many_tags" readonly="1"/>
+                        </page>
+                        <page string="Sales" name="ventes" invisible="state == 'draft'">
+                            <p class="text-muted">
+                                Call each patient who bought these lots: tick « Told » and note what was agreed.
+                                A sale without a patient cannot be traced: put up a notice in the pharmacy.
+                            </p>
+                            <field name="vente_ids">
+                                <list editable="bottom" create="0" delete="0"
+                                      decoration-danger="identifie and not prevenu" decoration-muted="prevenu">
+                                    <field name="date"/>
+                                    <field name="pharmacie_id"/>
+                                    <field name="order_id" optional="show"/>
+                                    <field name="lot_id"/>
+                                    <field name="quantite" sum="Total"/>
+                                    <field name="patient"/>
+                                    <field name="telephone" widget="phone"/>
+                                    <field name="delivrance_id" optional="hide"/>
+                                    <field name="identifie" column_invisible="1"/>
+                                    <field name="prevenu"/>
+                                    <field name="date_prevenu" optional="show"/>
+                                    <field name="prevenu_par_id" optional="hide"/>
+                                    <field name="note"/>
+                                </list>
+                            </field>
                         </page>
                         <page string="Notes" name="notes">
                             <field name="note"/>
@@ -75,6 +106,7 @@
                 <field name="date_avis" optional="hide"/>
                 <field name="date_lancement"/>
                 <field name="quantite_trouvee" optional="show"/>
+                <field name="nb_a_prevenir" optional="show" decoration-danger="nb_a_prevenir"/>
                 <field name="state" widget="badge" decoration-warning="state == 'active'"
                        decoration-success="state == 'done'"/>
             </list>

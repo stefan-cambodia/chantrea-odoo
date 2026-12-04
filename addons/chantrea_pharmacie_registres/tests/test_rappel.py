@@ -5,6 +5,8 @@ from odoo import fields
 from odoo.exceptions import AccessError, UserError
 from odoo.tests import tagged
 
+from odoo.addons.chantrea_pharmacie_pos.tests.common import VenteCaisseCase
+
 from .test_inventaire import InventaireCase
 
 
@@ -114,3 +116,47 @@ class TestRappel(RappelCase):
         rappel.action_annuler()
         self.assertEqual(rappel.state, "cancel")
         rappel.unlink()
+
+
+@tagged("post_install", "-at_install", "chantrea")
+class TestRappelVentes(VenteCaisseCase):
+    """D55 : ventes des lots rappelés, patients à prévenir, journal."""
+
+    def test_ventes_et_patients_a_prevenir(self):
+        loin, proche = self.lots[(self.amoxicilline, "LOIN")], self.lots[(self.amoxicilline, "PROCHE")]
+        ordonnance = self.delivrance(patient_nom="Sok Dara (test)", patient_telephone="012 345 678")
+        avec_ordonnance = self.commande([self.ligne(self.amoxicilline, loin, 3, ordonnance["uuid"])], [ordonnance])
+        client = self.commande([self.ligne(self.amoxicilline, loin, 2)])
+        client.partner_id = self.env["res.partner"].create({"name": "Chan Vanna (test)", "phone": "097 000 111"})
+        self.commande([self.ligne(self.amoxicilline, loin, 1)])  # sans patient
+        self.commande([self.ligne(self.amoxicilline, proche, 1)])  # autre lot : pas concerné
+        rappel = self.en_tant_que(self.pharmacien_pp)["chantrea.rappel"].create({
+            "product_id": self.amoxicilline.id, "lot_ids": [(6, 0, loin.ids)], "source": "manufacturer"})
+        rappel.with_env(self.en_tant_que(self.manager)).action_lancer()
+        self.assertEqual(rappel.nb_ventes, 3)
+        self.assertEqual(rappel.quantite_vendue, 6)
+        self.assertEqual((rappel.nb_a_prevenir, rappel.nb_sans_patient), (2, 1))
+        sok = rappel.vente_ids.filtered(lambda v: v.order_id == avec_ordonnance)
+        self.assertEqual((sok.patient, sok.telephone, sok.pharmacie_id), ("Sok Dara (test)", "012 345 678", self.pp))
+        self.assertEqual(rappel.vente_ids.filtered(lambda v: v.order_id == client).telephone, "097 000 111")
+        # Le pharmacien appelle le patient : qui et quand sont notés ; rien d'autre ne se modifie.
+        vente = sok.with_env(self.en_tant_que(self.pharmacien_pp))
+        vente.write({"prevenu": True, "note": "Will bring the box back"})
+        self.assertEqual((vente.prevenu_par_id, bool(vente.date_prevenu)), (self.pharmacien_pp, True))
+        self.assertEqual(rappel.nb_a_prevenir, 1)
+        with self.assertRaisesRegex(AccessError, "patient was told"):
+            vente.patient = "Someone else"
+        # Une vente hors ligne du lot rappelé arrive après le lancement : elle rejoint le rappel.
+        tardive = self.commande([self.ligne(self.amoxicilline, loin, 4)])
+        self.assertIn("is recalled", tardive.chantrea_anomalie)
+        self.assertEqual(rappel.nb_ventes, 4)
+        self.assertIn(tardive, rappel.vente_ids.order_id)
+        # Mise à jour à la main : pas de doublon.
+        rappel.action_mettre_a_jour_ventes()
+        self.assertEqual(rappel.nb_ventes, 4)
+        # Journal : ventes et patients, sans les numéros de téléphone.
+        html = str(self.env["ir.actions.report"]._render_qweb_html(
+            "chantrea_pharmacie_registres.rappel", rappel.ids)[0])
+        self.assertIn("Lot recall log", html)
+        self.assertIn("Sok Dara (test)", html)
+        self.assertNotIn("012 345 678", html)
