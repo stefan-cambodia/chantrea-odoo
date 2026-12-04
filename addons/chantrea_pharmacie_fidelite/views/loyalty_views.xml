@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_programmes_fidelite" model="ir.actions.act_window">
+        <field name="name">Loyalty programs</field>
+        <field name="res_model">loyalty.program</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[("program_type", "in", ("loyalty", "promotion", "coupons", "gift_card", "ewallet"))]</field>
+        <field name="context">{"default_program_type": "loyalty", "default_pos_ok": True, "default_sale_ok": False}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No loyalty program yet</p>
+            <p>Points and rewards at the pharmacy tills. Medicines never earn points, are never discounted by a
+               reward and are never given away; professional customers do not earn points.</p>
+        </field>
+    </record>
+</odoo>

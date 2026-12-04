@@ -22,7 +22,7 @@ class PosConfig(models.Model):
         listes = super()._get_available_pricelists()
         if self.chantrea_pharmacie_id:
             listes |= self.env["product.pricelist"].search([
-                ("chantrea_tarif_pro", "=", True), ("company_id", "in", [False, *self.company_id.parent_ids.ids]),
+                ("chantrea_tarif_pro", "=", True), ("company_id", "in", [False, *self.company_id.sudo().parent_ids.ids]),
                 ("currency_id", "=", self.currency_id.id)])
         return listes
 
