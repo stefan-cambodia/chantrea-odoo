@@ -1,0 +1,112 @@
+"""Clients pros (D67) : ventes à crédit au compte client, plafond, dette et retards (D68)."""
+import logging
+
+from odoo import api, fields, models
+from odoo.exceptions import AccessError
+
+_logger = logging.getLogger(__name__)
+
+TYPES_PRO = [
+    ("clinique", "Clinic"),
+    ("ong", "NGO"),
+    ("entreprise", "Company"),
+    ("pharmacie", "Pharmacy"),
+    ("autre", "Other"),
+]
+CHAMPS_MANAGER = ("chantrea_client_pro", "chantrea_plafond_credit", "chantrea_tarif_id")
+
+
+class ResPartner(models.Model):
+    _inherit = "res.partner"
+
+    chantrea_client_pro = fields.Selection(
+        TYPES_PRO, string="Professional customer", tracking=True,
+        help="Clinics, NGOs, companies and other pharmacies: their own pricelist at the till and, with a credit "
+             "limit, credit sales on the customer account. Set by a pharmacies manager.")
+    chantrea_plafond_credit = fields.Float(
+        string="Credit limit", digits=(12, 2), tracking=True,
+        help="In the currency of the pharmacies. 0: no credit sales. Above it, or with an invoice long overdue, a "
+             "credit sale needs a pharmacist's approval.")
+    chantrea_tarif_id = fields.Many2one(
+        "product.pricelist", string="Professional pricelist", tracking=True,
+        domain="[('chantrea_tarif_pro', '=', True)]",
+        help="Applied at the till of every pharmacy when this customer is chosen (the same in all branches).")
+    chantrea_credit_autorise = fields.Boolean(
+        string="Credit allowed", compute="_compute_chantrea_credit",
+        help="Professional customer with a credit limit (on the company of a contact).")
+    chantrea_dette = fields.Float(
+        string="Amount owed", compute="_compute_chantrea_credit", digits=(12, 2),
+        help="Unpaid balance of the customer account in every pharmacy, plus the credit sales of sessions not yet "
+             "closed.")
+    chantrea_retard_jours = fields.Integer(
+        string="Days overdue", compute="_compute_chantrea_credit",
+        help="Days since the due date of the oldest unpaid invoice (0: none overdue).")
+
+    def _chantrea_situations(self, sauf_commandes=None):
+        """{partenaire commercial: (dette, jours de retard)} des clients pros autorisés au crédit."""
+        situations = {}
+        aujourdhui = fields.Date.context_today(self)
+        for client in self.commercial_partner_id.filtered(
+                lambda p: p.chantrea_client_pro and p.chantrea_plafond_credit > 0):
+            lignes = self.env["account.move.line"].sudo().search([
+                ("partner_id", "child_of", client.id), ("account_id.account_type", "=", "asset_receivable"),
+                ("parent_state", "=", "posted"), ("reconciled", "=", False)])
+            dette = sum(lignes.mapped("amount_residual"))
+            # Ventes à crédit pas encore comptabilisées : session ouverte, vente non facturée.
+            paiements = self.env["pos.payment"].sudo().search([
+                ("pos_order_id.partner_id", "child_of", client.id),
+                ("payment_method_id.split_transactions", "=", True), ("payment_method_id.journal_id", "=", False),
+                ("session_id.state", "!=", "closed"), ("pos_order_id.account_move", "=", False),
+                ("pos_order_id.state", "in", ("paid", "done"))])
+            if sauf_commandes:
+                paiements = paiements.filtered(lambda p: p.pos_order_id not in sauf_commandes)
+            dette += sum(paiements.mapped("amount"))
+            # Retard : échéance la plus ancienne d'une facture pas entièrement payée.
+            echeances = [l.date_maturity for l in lignes
+                         if l.move_id.move_type == "out_invoice" and l.amount_residual > 0 and l.date_maturity]
+            plus_ancienne = min(echeances, default=None)
+            retard = (aujourdhui - plus_ancienne).days if plus_ancienne and plus_ancienne < aujourdhui else 0
+            situations[client] = (round(dette, 2), retard)
+        return situations
+
+    @api.depends_context("uid")
+    @api.depends("chantrea_client_pro", "chantrea_plafond_credit", "parent_id", "is_company")
+    def _compute_chantrea_credit(self):
+        situations = self._chantrea_situations()
+        for partenaire in self:
+            client = partenaire.commercial_partner_id
+            dette, retard = situations.get(client, (0.0, 0))
+            partenaire.chantrea_credit_autorise = client in situations
+            partenaire.chantrea_dette = dette
+            partenaire.chantrea_retard_jours = retard
+
+    def chantrea_situation_credit(self):
+        """Pour la caisse (D68), au moment de la vente : la dette à jour du client."""
+        self.ensure_one()
+        client = self.commercial_partner_id
+        dette, retard = self._chantrea_situations().get(client, (0.0, 0))
+        return {"autorise": client.chantrea_client_pro and client.chantrea_plafond_credit > 0 or False,
+                "plafond": client.chantrea_plafond_credit, "dette": dette, "retard": retard}
+
+    def _chantrea_verifier_manager(self, vals):
+        if any(champ in vals for champ in CHAMPS_MANAGER) and not (
+                self.env.su or self.env.user.has_group("chantrea_pharmacie.groupe_manager")):
+            raise AccessError(self.env._("Only a pharmacies manager can set a professional customer or its credit "
+                                         "limit."))
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            self._chantrea_verifier_manager(vals)
+        return super().create(vals_list)
+
+    def write(self, vals):
+        self._chantrea_verifier_manager(vals)
+        return super().write(vals)
+
+    @api.model
+    def _load_pos_data_fields(self, config):
+        return super()._load_pos_data_fields(config) + [
+            "chantrea_client_pro", "chantrea_tarif_id", "chantrea_plafond_credit", "chantrea_credit_autorise",
+            "chantrea_dette",
+            "chantrea_retard_jours"]

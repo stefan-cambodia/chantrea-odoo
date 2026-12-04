@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Clients pros (D67) et crédit (D68), onglet « Sales & Purchase » ; modifiables par les managers. -->
+    <record id="res_partner_view_form" model="ir.ui.view">
+        <field name="name">res.partner.form.chantrea.pharmacie.clients</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='sale']" position="after">
+                <group string="Professional customer" name="chantrea_client_pro"
+                       invisible="parent_id and not chantrea_client_pro">
+                    <field name="chantrea_client_pro" groups="chantrea_pharmacie.groupe_manager"/>
+                    <field name="chantrea_client_pro" groups="!chantrea_pharmacie.groupe_manager" readonly="1"/>
+                    <field name="chantrea_tarif_id" invisible="not chantrea_client_pro"
+                           groups="chantrea_pharmacie.groupe_manager" options="{'no_create': True}"/>
+                    <field name="chantrea_tarif_id" invisible="not chantrea_client_pro" readonly="1"
+                           groups="!chantrea_pharmacie.groupe_manager"/>
+                    <field name="chantrea_plafond_credit" invisible="not chantrea_client_pro"
+                           groups="chantrea_pharmacie.groupe_manager"/>
+                    <field name="chantrea_plafond_credit" invisible="not chantrea_client_pro" readonly="1"
+                           groups="!chantrea_pharmacie.groupe_manager"/>
+                    <field name="chantrea_credit_autorise" invisible="1"/>
+                    <field name="chantrea_dette" invisible="not chantrea_credit_autorise"/>
+                    <field name="chantrea_retard_jours" invisible="not chantrea_credit_autorise"
+                           decoration-danger="chantrea_retard_jours &gt; 0"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="res_partner_view_list_pros" model="ir.ui.view">
+        <field name="name">res.partner.list.chantrea.pros</field>
+        <field name="model">res.partner</field>
+        <field name="priority">40</field>
+        <field name="arch" type="xml">
+            <list string="Professional customers">
+                <field name="name"/>
+                <field name="chantrea_client_pro"/>
+                <field name="phone" optional="show"/>
+                <field name="email" optional="hide"/>
+                <field name="chantrea_tarif_id" optional="show"/>
+                <field name="chantrea_plafond_credit"/>
+                <field name="chantrea_credit_autorise" column_invisible="1"/>
+                <field name="chantrea_dette" invisible="not chantrea_credit_autorise"/>
+                <field name="chantrea_retard_jours" invisible="not chantrea_credit_autorise"
+                       decoration-danger="chantrea_retard_jours &gt; 0"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_clients_pros" model="ir.actions.act_window">
+        <field name="name">Professional customers</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[("chantrea_client_pro", "!=", False)]</field>
+        <field name="context">{"default_is_company": True, "default_chantrea_client_pro": "clinique"}</field>
+        <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'list', 'view_id': ref('res_partner_view_list_pros')})]"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No professional customer yet</p>
+            <p>Clinics, NGOs, companies and other pharmacies. Give them a professional pricelist, applied at the till
+               when they are chosen, and a credit limit to let them buy on the customer account.</p>
+        </field>
+    </record>
+</odoo>

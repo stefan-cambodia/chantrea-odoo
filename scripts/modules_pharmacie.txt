@@ -17,3 +17,4 @@ chantrea_caisse
 chantrea_pharmacie
 chantrea_pharmacie_pos
 chantrea_pharmacie_registres
+chantrea_pharmacie_clients

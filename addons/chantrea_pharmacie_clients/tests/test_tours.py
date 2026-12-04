@@ -1,0 +1,43 @@
+"""Tour de caisse des clients pros (D67, D68), dans Chrome (image de test)."""
+from odoo import fields
+from odoo.tests import HttpCase, new_test_user, tagged
+
+from odoo.addons.chantrea_pharmacie_pos.tests.common import CaissePharmacieCase
+
+
+@tagged("post_install", "-at_install", "chantrea")
+class TestToursClients(CaissePharmacieCase, HttpCase):
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.env["ir.config_parameter"].sudo().set_param("auth_totp.policy", "optional")
+        cls.utilisateur_tour = new_test_user(
+            cls.env, login="tour_clients", groups="chantrea_pharmacie.groupe_manager,hr.group_hr_user",
+            company_id=cls.pp.company_id.id, company_ids=[(6, 0, (cls.pp.company_id | cls.mere).ids)],
+            lang="en_US", tz="Asia/Phnom_Penh")
+        cls.caisse.payment_method_ids.filtered(lambda m: m.type == "pay_later").with_context(
+            lang="en_US").name = "Customer Account"
+        tarif = cls.env["product.pricelist"].create({
+            "name": "Clinics (test)", "chantrea_tarif_pro": True, "company_id": False,
+            "currency_id": cls.caisse.currency_id.id,
+            "item_ids": [(0, 0, {"applied_on": "0_product_variant", "product_id": cls.paracetamol.id,
+                                 "compute_price": "fixed", "fixed_price": 0.04})]})
+        cls.clinique = cls.env["res.partner"].create({
+            "name": "Clinique Sokha (test)", "is_company": True, "chantrea_client_pro": "clinique",
+            "chantrea_plafond_credit": 0.5, "chantrea_tarif_id": tarif.id})
+        cls.env["res.partner"].create({"name": "Patient (test)"})
+        khr = cls.env.ref("base.KHR")
+        cls.env["res.currency.rate"].create({"currency_id": khr.id, "name": fields.Date.today(), "rate": 4100,
+                                             "company_id": cls.pp.company_id.root_id.id, "chantrea_source": "gdt"})
+
+    def test_vente_a_credit(self):
+        self.start_tour(f"/pos/ui/{self.caisse.id}", "ChantreaClientsCredit", login="tour_clients")
+        self.env.invalidate_all()  # écrit par le navigateur
+        commande = self.caisse.current_session_id.order_ids.filtered(lambda o: o.state == "paid")
+        self.assertEqual(commande.partner_id, self.clinique)
+        self.assertEqual(commande.chantrea_credit, 0.8)
+        self.assertEqual(commande.chantrea_credit_employe_id.name, "Sokha (pharmacien test)")
+        self.assertTrue(commande.chantrea_credit_verifie)
+        self.assertFalse(commande.chantrea_a_verifier)
+        self.assertFalse(commande.account_move, "facturation mensuelle par défaut : pas de facture à la vente")

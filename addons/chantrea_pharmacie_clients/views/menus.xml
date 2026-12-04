@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_clients_pros" name="Professional customers" parent="chantrea_pharmacie.menu_racine"
+              sequence="35" action="action_clients_pros" groups="chantrea_pharmacie.groupe_pharmacien"/>
+</odoo>
