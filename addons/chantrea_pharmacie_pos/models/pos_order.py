@@ -163,3 +163,25 @@ class PosOrderLine(models.Model):
             disponibles.append(lot)
         disponibles.sort(key=lambda lot: (lot["expiration_date"] or "9999", lot["name"]))
         return disponibles
+
+
+class PosPayment(models.Model):
+    _inherit = "pos.payment"
+
+    def _chantrea_signaler_khqr(self):
+        """Paiements KHQR introuvables ou non conformes (D60) : activité pour le pharmacien responsable."""
+        super()._chantrea_signaler_khqr()
+        for pharmacie, paiements in self.grouped(lambda p: p.pos_order_id.config_id.chantrea_pharmacie_id).items():
+            if not pharmacie:
+                continue
+            pharmacie = pharmacie.sudo()
+            destinataire = pharmacie._destinataire_des_rappels()
+            langue = self.with_context(lang=destinataire.lang or self.env.lang)
+            liste = Markup("<ul>%s</ul>") % Markup().join(
+                Markup("<li>%s</li>") % langue.env._("%(order)s: %(amount)s, %(state)s", order=p.pos_order_id.name,
+                                                     amount=p.amount, state=p.chantrea_khqr_etat) for p in paiements)
+            pharmacie.activity_schedule(
+                "mail.mail_activity_data_todo", user_id=destinataire.id,
+                summary=langue.env._("%s KHQR payment(s) not found at Bakong", len(paiements)),
+                note=Markup("<p>%s</p>%s") % (langue.env._(
+                    "Confirmed by the cashier, but Bakong does not show them: check them in the banking app."), liste))

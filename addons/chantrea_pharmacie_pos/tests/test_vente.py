@@ -101,6 +101,17 @@ class TestVente(VenteCaisseCase):
         self.assertEqual(activite.user_id, self.pharmacien_pp)
         self.assertIn("5 $ note", str(activite.note))
 
+    def test_khqr_introuvable_signale_au_pharmacien(self):
+        """D60 : un paiement KHQR que Bakong ne connaît pas arrive au pharmacien responsable."""
+        commande = self.commande([self.ligne(self.paracetamol, self.lots[(self.paracetamol, "LOIN")])])
+        paiement = commande.payment_ids[:1]
+        paiement.chantrea_khqr_etat = "introuvable"
+        paiement._chantrea_signaler_khqr()
+        activite = self.env["mail.activity"].search([
+            ("res_model", "=", "chantrea.pharmacie"), ("res_id", "=", self.pp.id), ("summary", "ilike", "KHQR")])
+        self.assertEqual(activite.user_id, self.pharmacien_pp)
+        self.assertIn(commande.name, str(activite.note))
+
     def test_visa_en_blocage(self):
         self.env.company.root_id.chantrea_controle_visa = "blocage"
         self.paracetamol.chantrea_visa_numero = False

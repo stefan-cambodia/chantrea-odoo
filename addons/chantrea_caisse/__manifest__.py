@@ -12,6 +12,8 @@
         "views/pos_order_views.xml",
         "views/pos_session_views.xml",
         "report/rapport_cloture.xml",
+        "views/pos_payment_views.xml",
+        "data/ir_cron.xml",
     ],
     "assets": {
         "point_of_sale._assets_pos": [

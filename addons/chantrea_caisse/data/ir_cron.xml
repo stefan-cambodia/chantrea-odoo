@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Chaque nuit : paiements KHQR confirmés à la main revérifiés auprès de Bakong (D60). -->
+    <record id="cron_reverifier_khqr" model="ir.cron">
+        <field name="name">Till: check KHQR payments confirmed by hand</field>
+        <field name="model_id" ref="point_of_sale.model_pos_payment"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_chantrea_reverifier_khqr()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="nextcall" eval="(DateTime.now().replace(hour=19, minute=30, second=0) + timedelta(days=1)).strftime('%Y-%m-%d %H:%M:%S')"/>
+    </record>
+</odoo>

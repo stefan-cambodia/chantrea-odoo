@@ -102,6 +102,8 @@ patch(PosStore.prototype, {
             ]);
             qr = khqr.qr;
             payment.chantreaKhqr = { ...khqr, montant, deviseId };
+            // Empreinte gardée avec le paiement : un paiement confirmé à la main sera revérifié la nuit (D60).
+            payment.chantrea_khqr_md5 = khqr.md5;
         } catch (error) {
             qr = !enRiels && methode.default_qr;
             if (!qr) {
@@ -177,6 +179,7 @@ patch(QRPopup.prototype, {
             Object.assign(this.chantreaVerif, { message: "", ...resultat });
             if (resultat.etat === "paye") {
                 line.transaction_id = resultat.hash;
+                line.chantrea_khqr_payeur = resultat.payeur;
                 this._confirm();
             } else if (resultat.etat === "attente" || resultat.etat === "erreur") {
                 minuterie = setTimeout(

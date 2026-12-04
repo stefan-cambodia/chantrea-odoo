@@ -233,6 +233,65 @@ class TestCaisse(TransactionCase):
         self.assertIn("5303116", texte)
         self.assertIn("540550800", texte)
 
+    def test_khqr_reverifie_la_nuit(self):
+        """D60 : état de vérification de chaque paiement KHQR ; la nuit, ceux confirmés à la main sont
+        redemandés à Bakong (trouvé : vérifié ; absent : signalé)."""
+        compte = self.env["res.partner.bank"].create({
+            "acc_number": "KHQR-NUIT-1", "partner_id": self.company.partner_id.id, "proxy_type": "bakong_id_solo",
+            "proxy_value": "chantrea_test@aclb"})
+        journal = self.env["account.journal"].create({
+            "name": "KHQR nuit", "type": "bank", "code": "KHQN", "bank_account_id": compte.id})
+        khqr = self.env["pos.payment.method"].create({
+            "name": "KHQR", "journal_id": journal.id, "payment_method_type": "qr_code", "qr_code_method": "emv_qr"})
+        self.config.payment_method_ids |= khqr
+        self.config.open_ui()
+        session = self.config.current_session_id
+        session.set_opening_control(0, None)
+
+        def paye_par_khqr(**valeurs):
+            commande = self.commande(session, 12.5, [{"amount": 12.5}], chantrea_taux=4063)
+            commande["payment_ids"][0][2].update({"payment_method_id": khqr.id, **valeurs})
+            return commande
+
+        self.env["pos.order"].sync_from_ui([
+            paye_par_khqr(transaction_id="hash-caisse", chantrea_khqr_md5="a" * 32),
+            paye_par_khqr(chantrea_khqr_md5="b" * 32),
+            paye_par_khqr(chantrea_khqr_md5="c" * 32),
+            self.commande(session, 12.5, [{"amount": 12.5}], chantrea_taux=4063),  # espèces : pas de KHQR
+        ])
+        paiements = session.order_ids.payment_ids
+        etats = {p.chantrea_khqr_md5: p.chantrea_khqr_etat for p in paiements}
+        self.assertEqual(etats, {"a" * 32: "bakong", "b" * 32: "manuel", "c" * 32: "manuel", False: False})
+        # Sans jeton, la nuit ne fait rien ; avec, elle interroge Bakong pour les paiements de plus de 2 h.
+        paiements.flush_recordset()
+        self.env.cr.execute("UPDATE pos_payment SET create_date = now() - interval '5 hours' WHERE id IN %s",
+                            [tuple(paiements.ids)])
+        paiements.invalidate_recordset(["create_date"])
+        self.env["pos.payment"]._cron_chantrea_reverifier_khqr()
+        self.assertEqual(paiements.filtered(lambda p: p.chantrea_khqr_md5 == "b" * 32).chantrea_khqr_etat, "manuel")
+        parametres = self.env["ir.config_parameter"].sudo()
+        parametres.set_param("chantrea_caisse.bakong_token", "jeton-de-test")
+
+        def bakong(url, json=None, **kwargs):
+            reponse = MagicMock(status_code=200)
+            if json["md5"] == "b" * 32:
+                reponse.json.return_value = {"responseCode": 0, "data": {
+                    "hash": "hash-nuit", "fromAccountId": "client@aba", "toAccountId": "chantrea_test@aclb",
+                    "currency": "USD", "amount": 12.5}}
+            else:
+                reponse.json.return_value = {"responseCode": 1, "errorCode": 1, "data": None}
+            return reponse
+
+        with patch("odoo.addons.chantrea_caisse.models.pos_payment_method.requests.post", side_effect=bakong) as post:
+            self.env["pos.payment"]._cron_chantrea_reverifier_khqr()
+        self.assertEqual(post.call_count, 2, "seulement les paiements confirmés à la main")
+        trouve = paiements.filtered(lambda p: p.chantrea_khqr_md5 == "b" * 32)
+        self.assertEqual((trouve.chantrea_khqr_etat, trouve.transaction_id, trouve.chantrea_khqr_payeur),
+                         ("bakong", "hash-nuit", "client@aba"))
+        absent = paiements.filtered(lambda p: p.chantrea_khqr_md5 == "c" * 32)
+        self.assertEqual(absent.chantrea_khqr_etat, "introuvable")
+        self.assertIn("Check it in the banking app", absent.pos_order_id.message_ids[0].body)
+
     def test_khqr_en_riels_reserve_aux_qr_codes(self):
         with self.assertRaises(ValidationError):
             self.especes.chantrea_khqr_riels = True

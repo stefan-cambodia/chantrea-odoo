@@ -1,4 +1,18 @@
-from odoo import fields, models
+import logging
+from datetime import timedelta
+
+from markupsafe import Markup
+
+from odoo import api, fields, models
+
+_logger = logging.getLogger(__name__)
+
+ETATS_KHQR = [
+    ("bakong", "Checked by Bakong"),
+    ("manuel", "Confirmed by the cashier"),
+    ("introuvable", "Not found at Bakong"),
+    ("ecart", "Does not match the QR code"),
+]
 
 MODES_RENDU = [
     ("mixte", "Dollars + riels"),
@@ -29,3 +43,62 @@ class PosPayment(models.Model):
     chantrea_montant_khr = fields.Float(
         string="Riels", digits=(12, 0), readonly=True,
         help="Cash: riel notes handed over by the customer. KHQR in riels: amount of the QR code.")
+    # KHQR vérifié (D60) : vérifié par Bakong à la caisse, ou confirmé par la caissière puis revérifié la nuit.
+    chantrea_khqr_md5 = fields.Char(string="KHQR fingerprint", readonly=True, copy=False,
+                                    help="MD5 fingerprint of the KHQR code shown to the customer, to find the payment at Bakong.")
+    chantrea_khqr_payeur = fields.Char(string="Paid from", readonly=True, copy=False,
+                                       help="Bakong account of the customer, as reported by Bakong.")
+    chantrea_khqr_etat = fields.Selection(ETATS_KHQR, string="KHQR check", readonly=True, copy=False, index=True)
+    chantrea_khqr_verifie_le = fields.Datetime(string="Checked at Bakong on", readonly=True, copy=False)
+
+    def _chantrea_est_khqr(self):
+        self.ensure_one()
+        methode = self.payment_method_id
+        return methode.payment_method_type == "qr_code" and methode.qr_code_method == "emv_qr" and not self.is_change
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        paiements = super().create(vals_list)
+        for paiement in paiements.filtered(lambda p: p._chantrea_est_khqr() and not p.chantrea_khqr_etat):
+            paiement.chantrea_khqr_etat = "bakong" if paiement.transaction_id else "manuel"
+        return paiements
+
+    @api.model
+    def _cron_chantrea_reverifier_khqr(self, heures_min=2, jours_max=3):
+        """Chaque nuit : les paiements KHQR confirmés à la main sont redemandés à Bakong. Trouvés, ils
+        passent « vérifiés » ; absents ou non conformes, ils sont signalés. Sans jeton, rien à faire."""
+        jeton, _url = self.env["pos.payment.method"]._chantrea_bakong()
+        if not jeton:
+            return
+        maintenant = fields.Datetime.now()
+        paiements = self.search([
+            ("chantrea_khqr_etat", "=", "manuel"), ("chantrea_khqr_md5", "!=", False),
+            ("create_date", "<", maintenant - timedelta(hours=heures_min)),
+            ("create_date", ">", maintenant - timedelta(days=jours_max))], limit=500)
+        a_signaler = self.browse()
+        khr = self.env.ref("base.KHR")
+        for paiement in paiements:
+            methode = paiement.payment_method_id
+            en_riels = methode.chantrea_khqr_riels
+            resultat = methode.chantrea_verifier_khqr(
+                paiement.chantrea_khqr_md5, paiement.chantrea_montant_khr if en_riels else paiement.amount,
+                khr.id if en_riels else paiement.currency_id.id)
+            etat = resultat.get("etat")
+            if etat == "paye":
+                paiement.write({"chantrea_khqr_etat": "bakong", "transaction_id": resultat.get("hash"),
+                                "chantrea_khqr_payeur": resultat.get("payeur"), "chantrea_khqr_verifie_le": maintenant})
+            elif etat in ("attente", "ecart"):
+                paiement.write({"chantrea_khqr_etat": "introuvable" if etat == "attente" else "ecart",
+                                "chantrea_khqr_verifie_le": maintenant})
+                a_signaler |= paiement
+        if a_signaler:
+            a_signaler._chantrea_signaler_khqr()
+        _logger.info("KHQR revérifiés : %d, signalés : %d.", len(paiements), len(a_signaler))
+
+    def _chantrea_signaler_khqr(self):
+        """Paiements KHQR introuvables ou non conformes : notés sur leur commande (les pharmacies
+        préviennent aussi le pharmacien responsable)."""
+        for paiement in self:
+            paiement.pos_order_id.message_post(body=Markup("<p>%s</p>") % self.env._(
+                "KHQR payment of %(amount)s confirmed by the cashier: %(state)s. Check it in the banking app.",
+                amount=paiement.amount, state=dict(ETATS_KHQR)[paiement.chantrea_khqr_etat]))
