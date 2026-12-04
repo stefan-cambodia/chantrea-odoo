@@ -581,6 +581,10 @@ patch(ClosePosPopup.prototype, {
         this.state.payments[id].counted = this.env.utils.formatCurrency(valeur, false);
         this.setManualCashInput(this.state.payments[id].counted);
     },
+    /** Rapport de clôture khmer / anglais (D58) ; avant la clôture, il porte « pas encore clôturé ». */
+    async chantreaRapportCloture() {
+        return this.report.doAction("chantrea_caisse.action_rapport_cloture", [this.pos.session.id]);
+    },
     canConfirm() {
         // Le tiroir se compte en dollars et en riels, pas en un total.
         return super.canConfirm(...arguments) && (!this.chantreaRiels || this.chantreaCompte);

@@ -184,6 +184,29 @@ class TestCaisse(TransactionCase):
         session.update_closing_control_state_session("Change given twice to a customer")
         self.assertIn("Change given twice", session.message_ids[0].body)
 
+    def test_rapport_de_cloture(self):
+        """D58 : ventes, remises, retours, paiements par moyen et tiroir en deux devises."""
+        self.config.open_ui()
+        session = self.config.current_session_id
+        session.set_opening_control(session.chantrea_enregistrer_fond(10, 0), None)
+        remise = self.commande(session, 11.25, [{"amount": 11.25, "chantrea_especes_usd": 11.25}], chantrea_taux=4063)
+        remise["lines"][0][2].update({"qty": 1, "discount": 10, "price_subtotal": 11.25, "price_subtotal_incl": 11.25})
+        retour = self.commande(session, -12.5, [{"amount": -12.5, "chantrea_especes_usd": -12.5}], chantrea_taux=4063)
+        retour["lines"][0][2].update({"qty": -1})
+        self.env["pos.order"].sync_from_ui([
+            self.commande(session, 12.5, [{"amount": 12.5, "chantrea_especes_usd": 12.5}], chantrea_taux=4063),
+            remise, retour])
+        session.chantrea_enregistrer_comptage(21.25, 0)
+        d = session._chantrea_donnees_cloture()
+        self.assertEqual((d["nb_ventes"], d["total_ventes"]), (2, 23.75))
+        self.assertEqual((d["nb_retours"], d["total_retours"]), (1, 12.5))
+        self.assertEqual((d["nb_remises"], d["remises"]), (1, 1.25))
+        self.assertEqual([(p["methode"], p["montant"]) for p in d["paiements"]], [(self.especes, 11.25)])
+        html = str(self.env["ir.actions.report"]._render_qweb_html("chantrea_caisse.rapport_cloture", session.ids)[0])
+        self.assertIn("Closing report", html)
+        self.assertIn("Discounts given", html)
+        self.assertIn("NOT CLOSED YET", html)
+
     def test_cloture_sans_riels(self):
         self.config.open_ui()
         session = self.config.current_session_id

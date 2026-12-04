@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_rapport_cloture" model="ir.actions.report">
+        <field name="name">Closing report</field>
+        <field name="model">pos.session</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">chantrea_caisse.rapport_cloture</field>
+        <field name="report_file">chantrea_caisse.rapport_cloture</field>
+        <field name="print_report_name">'Closing - %s' % object.name.replace('/', '-')</field>
+        <field name="binding_model_id" ref="point_of_sale.model_pos_session"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- Rapport de clôture (« ticket Z », D58), khmer / anglais (titres fixes) : ventes, retours,
+         remises, paiements par moyen, tiroir en dollars et en riels, écarts, note de clôture. -->
+    <template id="rapport_cloture">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-set="company" t-value="o.config_id.company_id"/>
+                <t t-set="d" t-value="o._chantrea_donnees_cloture()"/>
+                <t t-set="usd" t-value="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                <t t-set="khr" t-value="{'widget': 'float', 'precision': 0}"/>
+                <t t-call="web.external_layout">
+                    <div class="page" t-translation="off" style="font-size: 10pt;">
+                        <h3 class="text-center">
+                            <div>របាយការណ៍បិទម៉ាស៊ីនគិតលុយ</div>
+                            <div>Closing report</div>
+                        </h3>
+                        <p t-if="o.state != 'closed'" class="text-center fw-bold text-danger">មិនទាន់បិទ / NOT CLOSED YET</p>
+                        <table class="table table-sm table-borderless w-auto">
+                            <tr><td>វគ្គ / Session</td><td><strong t-out="o.name"/></td></tr>
+                            <tr><td>ម៉ាស៊ីនគិតលុយ / Till</td><td t-out="o.config_id.name"/></tr>
+                            <tr><td>បើក / Opened</td><td><span t-out="o.start_at" t-options="{'widget': 'datetime', 'format': 'dd/MM/yyyy HH:mm'}"/>
+                                — <span t-out="o.user_id.name"/></td></tr>
+                            <tr t-if="o.stop_at"><td>បិទ / Closed</td><td t-out="o.stop_at" t-options="{'widget': 'datetime', 'format': 'dd/MM/yyyy HH:mm'}"/></tr>
+                        </table>
+
+                        <h5>ការលក់ / Sales</h5>
+                        <table class="table table-sm table-bordered">
+                            <tr><td>ការលក់ / Sales (<span t-out="d['nb_ventes']"/>)</td>
+                                <td class="text-end" t-out="d['total_ventes']" t-options="usd"/></tr>
+                            <tr><td>ការសងប្រាក់វិញ / Refunds (<span t-out="d['nb_retours']"/>)</td>
+                                <td class="text-end" t-out="d['total_retours']" t-options="usd"/></tr>
+                            <tr><td>ការបញ្ចុះតម្លៃ / Discounts given (<span t-out="d['nb_remises']"/> lines)</td>
+                                <td class="text-end" t-out="d['remises']" t-options="usd"/></tr>
+                        </table>
+
+                        <h5>ការទូទាត់ / Payments</h5>
+                        <table class="table table-sm table-bordered">
+                            <tr t-foreach="d['paiements']" t-as="p">
+                                <td><span t-out="p['methode'].chantrea_nom_en or p['methode'].name"/> (<span t-out="p['nombre']"/>)</td>
+                                <td class="text-end" t-out="p['montant']" t-options="usd"/>
+                            </tr>
+                        </table>
+
+                        <t t-if="o.cash_journal_id">
+                            <h5>សាច់ប្រាក់ក្នុងថត / Cash in the drawer</h5>
+                            <p t-if="d['riels']" class="small">
+                                រៀលបានទទួល / Riels received: <span t-out="d['riels']['recus']" t-options="khr"/> ៛ —
+                                រៀលបានអាប់ / Riels given back: <span t-out="d['riels']['rendus']" t-options="khr"/> ៛
+                            </p>
+                            <table class="table table-sm table-bordered">
+                                <thead>
+                                    <tr><th/><th class="text-end">ដុល្លារ<br/>Dollars</th><th class="text-end">រៀល<br/>Riels</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>ប្រាក់ដើមគ្រា / Opening float</td>
+                                        <td class="text-end" t-out="o.chantrea_fond_usd or o.cash_register_balance_start" t-options="usd"/>
+                                        <td class="text-end"><span t-out="o.chantrea_fond_khr" t-options="khr"/> ៛</td></tr>
+                                    <t t-if="o.chantrea_comptage_fait">
+                                        <tr><td>រំពឹងទុក / Expected</td>
+                                            <td class="text-end" t-out="o.chantrea_attendu_usd" t-options="usd"/>
+                                            <td class="text-end"><span t-out="o.chantrea_attendu_khr" t-options="khr"/> ៛</td></tr>
+                                        <tr><td>រាប់បាន / Counted</td>
+                                            <td class="text-end" t-out="o.chantrea_compte_usd" t-options="usd"/>
+                                            <td class="text-end"><span t-out="o.chantrea_compte_khr" t-options="khr"/> ៛</td></tr>
+                                        <tr class="fw-bold"><td>គម្លាត / Difference</td>
+                                            <td class="text-end" t-out="o.chantrea_ecart_usd" t-options="usd"/>
+                                            <td class="text-end"><span t-out="o.chantrea_ecart_khr" t-options="khr"/> ៛</td></tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                            <p t-if="o.chantrea_comptage_fait" t-att-class="'fw-bold text-danger' if o.chantrea_ecart_signale else ''">
+                                គម្លាតសរុប / Total difference: <span t-out="o.chantrea_ecart_valeur" t-options="usd"/>
+                            </p>
+                        </t>
+                        <p t-if="o.closing_notes"><strong>កំណត់ចំណាំពេលបិទ / Closing note</strong><br/><span t-out="o.closing_notes"/></p>
+                        <div class="row mt-5">
+                            <div class="col-6">អ្នកគិតលុយ / Cashier<br/><br/><br/>______________________</div>
+                            <div class="col-6">អ្នកទទួលខុសត្រូវ / Responsible<br/><br/><br/>______________________</div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

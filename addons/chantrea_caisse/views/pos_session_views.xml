@@ -6,6 +6,10 @@
         <field name="model">pos.session</field>
         <field name="inherit_id" ref="point_of_sale.view_pos_session_form"/>
         <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_chantrea_imprimer_cloture" type="object" string="Print the closing report"
+                        invisible="state == 'opening_control'"/>
+            </xpath>
             <xpath expr="//sheet/group" position="after">
                 <group string="Cash in dollars and riels" name="chantrea_especes" invisible="not cash_control">
                     <group>

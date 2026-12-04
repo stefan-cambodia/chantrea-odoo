@@ -60,6 +60,31 @@ class PosSession(models.Model):
             "dollars_session": self.currency_id.round(dollars_recus - dollars_rendus),
         }
 
+    def _chantrea_donnees_cloture(self):
+        """Chiffres du rapport de clôture (D58) : ventes, retours, remises, paiements par moyen, tiroir."""
+        self.ensure_one()
+        commandes = self._get_closed_orders()
+        retours = commandes.filtered(lambda c: c.is_refund or c.amount_total < 0)
+        ventes = commandes - retours
+        lignes = ventes.lines.filtered(lambda l: l.qty > 0 and l.discount)
+        paiements = []
+        for methode in self.payment_method_ids:
+            lignes_paiement = commandes.payment_ids.filtered(lambda p: p.payment_method_id == methode)
+            if lignes_paiement:
+                paiements.append({"methode": methode, "montant": sum(lignes_paiement.mapped("amount")),
+                                  "nombre": len(lignes_paiement.filtered(lambda p: not p.is_change))})
+        return {
+            "nb_ventes": len(ventes), "total_ventes": sum(ventes.mapped("amount_total")),
+            "nb_retours": len(retours), "total_retours": -sum(retours.mapped("amount_total")),
+            "remises": self.currency_id.round(sum(l.price_unit * l.qty * l.discount / 100 for l in lignes)),
+            "nb_remises": len(lignes),
+            "paiements": paiements,
+            "riels": self._chantrea_riels_du_tiroir() if self.cash_journal_id else {},
+        }
+
+    def action_chantrea_imprimer_cloture(self):
+        return self.env.ref("chantrea_caisse.action_rapport_cloture").report_action(self)
+
     def get_closing_control_data(self):
         donnees = super().get_closing_control_data()
         details = donnees.get("default_cash_details")

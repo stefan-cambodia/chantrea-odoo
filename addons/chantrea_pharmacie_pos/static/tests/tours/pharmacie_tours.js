@@ -244,6 +244,7 @@ registry.category("web_tour.tours").add("ChantreaPharmacieClotureDeuxDevises", {
             Chrome.clickMenuOption("Close Register"),
             { content: "riels attendus : le fond", trigger: ".chantrea-cloture-riels:contains(40,000)" },
             { content: "dollars attendus : fond + vente", trigger: ".chantrea-cloture-dollars:contains(22.50)" },
+            { content: "rapport de clôture disponible", trigger: ".chantrea-rapport-cloture" },
             // Il manque 12 000 riels (3 $) : au-delà du seuil, la note est exigée.
             { content: "dollars comptés", trigger: ".chantrea-compte-usd", run: "edit 22.50" },
             { content: "riels comptés", trigger: ".chantrea-compte-khr", run: "edit 28000" },
