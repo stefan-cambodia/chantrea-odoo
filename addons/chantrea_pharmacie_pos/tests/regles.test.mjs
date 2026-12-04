@@ -30,6 +30,9 @@ test("FEFO : le premier à périmer d'abord, jamais un lot périmé ni épuisé"
     assert.deepEqual(lotsDisponibles(lots, {}, maintenant).map((l) => l.name), ["A", "B", "SANS-DATE"]);
     // Les 5 unités du lot A sont déjà dans une commande en cours : on passe au lot B.
     assert.deepEqual(lotsDisponibles(lots, { A: 5 }, maintenant).map((l) => l.name), ["B", "SANS-DATE"]);
+    // Lot A rappelé (D54) : jamais proposé, même avec du stock.
+    lots[2].chantrea_rappele = true;
+    assert.deepEqual(lotsDisponibles(lots, {}, maintenant).map((l) => l.name), ["B", "SANS-DATE"]);
 });
 
 test("contrôle du visa selon le réglage", () => {

@@ -105,6 +105,9 @@ class PosOrder(models.Model):
                 elif lot.expiration_date and lot.expiration_date < self.date_order:
                     anomalies.append(self.env._("%(product)s: lot %(lot)s was expired when sold.",
                                                 product=nom, lot=nom_lot))
+                if lot.chantrea_rappele:
+                    anomalies.append(self.env._("%(product)s: lot %(lot)s is recalled. Tell the customer to bring "
+                                                "it back.", product=nom, lot=nom_lot))
         return anomalies
 
     def _chantrea_controler(self):
@@ -140,9 +143,12 @@ class PosOrderLine(models.Model):
 
     @api.model
     def get_existing_lots(self, company_id, config_id, product_id):
-        """Lots disponibles : les lots périmés sont écartés, les autres triés par date de
+        """Lots disponibles : les lots rappelés et périmés sont écartés, les autres triés par date de
         péremption (le premier proposé est le premier à périmer, FEFO)."""
         lots = super().get_existing_lots(company_id, config_id, product_id)
+        rappeles = set(self.env["stock.lot"].sudo().search(
+            [("id", "in", [lot["id"] for lot in lots]), ("chantrea_rappele", "=", True)]).ids)
+        lots = [lot for lot in lots if lot["id"] not in rappeles]
         if not self.env["product.product"].browse(product_id).use_expiration_date:
             return lots
         peremptions = {lot.id: lot.expiration_date

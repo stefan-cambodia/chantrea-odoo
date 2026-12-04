@@ -91,7 +91,12 @@ patch(PosStore.prototype, {
         } catch {
             return (this.models["stock.lot"]?.getAll() || [])
                 .filter((lot) => lot.product_id?.id === product.id)
-                .map((lot) => ({ name: lot.name, expiration_date: lot.expiration_date, product_qty: lot._chantrea_quantite }));
+                .map((lot) => ({
+                    name: lot.name,
+                    expiration_date: lot.expiration_date,
+                    product_qty: lot._chantrea_quantite,
+                    chantrea_rappele: lot.chantrea_rappele,
+                }));
         }
     },
 
@@ -149,6 +154,12 @@ patch(PosStore.prototype, {
     /** Message d'erreur si ce lot ne peut pas être vendu, sinon null. */
     async chantreaRefusLot(product, nom) {
         const connu = this.chantreaLotConnu(product, nom);
+        if (connu?.chantrea_rappele) {
+            return _t("Lot %(lot)s of %(product)s is recalled: do not sell it, put the box aside and tell the pharmacist.", {
+                lot: nom,
+                product: product.display_name,
+            });
+        }
         if (connu && estPerime(connu.expiration_date, Date.now())) {
             return _t("Lot %(lot)s of %(product)s has expired: it cannot be sold.", {
                 lot: nom,
@@ -174,7 +185,7 @@ patch(PosStore.prototype, {
             if (!lots.length) {
                 this.dialog.add(AlertDialog, {
                     title: _t("No lot available"),
-                    body: _t("No lot of %s can be sold in this pharmacy (expired lots are excluded).", product.display_name),
+                    body: _t("No lot of %s can be sold in this pharmacy (expired and recalled lots are excluded).", product.display_name),
                 });
                 return null;
             }

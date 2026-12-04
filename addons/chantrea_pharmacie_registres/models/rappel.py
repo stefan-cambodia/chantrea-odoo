@@ -186,10 +186,3 @@ class ChantreaRappelStock(models.Model):
     quantite = fields.Float(string="Quantity", digits="Product Unit", readonly=True)
     deja_en_quarantaine = fields.Boolean(string="Already in quarantine", readonly=True)
 
-
-class StockLot(models.Model):
-    _inherit = "stock.lot"
-
-    chantrea_rappele = fields.Boolean(
-        string="Recalled", readonly=True, copy=False, index=True,
-        help="Recalled by the manufacturer, the Ministry or the supplier: never sold, kept in quarantine.")

@@ -41,6 +41,22 @@ class TestChargement(CaissePharmacieCase):
         self.assertIn(self.lots[(self.paracetamol, "PERIME")].name, lots,
                       "le lot périmé est connu de la caisse, qui le refuse")
 
+    def test_lot_rappele_connu_mais_jamais_propose(self):
+        """D54 : un lot rappelé n'est plus proposé ; la caisse le connaît pour refuser une boîte restée
+        sur l'étagère, même s'il n'a plus de stock (en quarantaine)."""
+        loin, proche = self.lots[(self.amoxicilline, "LOIN")], self.lots[(self.amoxicilline, "PROCHE")]
+        proche.chantrea_rappele = True
+        vide = self.env["stock.lot"].create({"name": "RAPPELE-VIDE", "product_id": self.amoxicilline.id,
+                                             "chantrea_rappele": True})
+        lots = self.env["pos.order.line"].get_existing_lots(self.pp.company_id.id, self.caisse.id, self.amoxicilline.id)
+        self.assertEqual([lot["name"] for lot in lots], [loin.name])
+        session = self.ouvrir_session()
+        donnees = session.with_user(self.caissier_pp).with_company(self.pp.company_id).load_data(["stock.lot"])
+        charges = {lot["name"]: lot for lot in donnees["stock.lot"]}
+        self.assertTrue(charges[proche.name]["chantrea_rappele"])
+        self.assertTrue(charges[vide.name]["chantrea_rappele"])
+        self.assertFalse(charges[loin.name]["chantrea_rappele"])
+
     def test_pharmaciens_reconnus_par_la_caisse(self):
         self.caisse.module_pos_hr = True
         session = self.ouvrir_session()

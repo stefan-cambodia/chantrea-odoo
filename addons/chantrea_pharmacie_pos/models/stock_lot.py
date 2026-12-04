@@ -1,11 +1,16 @@
-from odoo import api, models
+from odoo import api, fields, models
 
 
 class StockLot(models.Model):
     """Lots disponibles dans la pharmacie de la caisse, chargés à l'ouverture : la caisse
-    présélectionne le lot qui périme le premier et refuse un lot périmé, même hors ligne."""
+    présélectionne le lot qui périme le premier et refuse un lot périmé ou rappelé, même hors ligne."""
     _name = "stock.lot"
     _inherit = ["stock.lot", "pos.load.mixin"]
+
+    # Posé par le lancement d'un rappel (chantrea_pharmacie_registres, D54).
+    chantrea_rappele = fields.Boolean(
+        string="Recalled", readonly=True, copy=False, index=True,
+        help="Recalled by the manufacturer, the Ministry or the supplier: never sold, kept in quarantine.")
 
     @api.model
     def _chantrea_quantites_caisse(self, config, produits=None):
@@ -25,8 +30,14 @@ class StockLot(models.Model):
     @api.model
     def _load_pos_data_domain(self, data, config):
         # Lots des produits chargés par la caisse (tous, si seuls les lots sont rechargés).
+        # Les lots rappelés de ces produits aussi (sans stock, en quarantaine) : la caisse reconnaît
+        # une boîte restée sur l'étagère et la refuse en le disant (D54).
         produits = [produit["id"] for produit in data["product.product"]] if "product.product" in data else None
-        return [("id", "in", list(self._chantrea_quantites_caisse(config, produits)))]
+        en_stock = [("id", "in", list(self._chantrea_quantites_caisse(config, produits)))]
+        rappeles = [("chantrea_rappele", "=", True)]
+        if produits is not None:
+            rappeles = ["&", ("product_id", "in", produits), *rappeles]
+        return ["|", *en_stock, *rappeles]
 
     def _server_date_to_domain(self, domain):
         # Les quantités changent sans que le lot soit modifié : toujours tout recharger.
@@ -34,7 +45,7 @@ class StockLot(models.Model):
 
     @api.model
     def _load_pos_data_fields(self, config):
-        return ["id", "name", "product_id", "expiration_date"]
+        return ["id", "name", "product_id", "expiration_date", "chantrea_rappele"]
 
     @api.model
     def _load_pos_data_read(self, records, config):

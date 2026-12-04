@@ -75,6 +75,15 @@ class TestVente(VenteCaisseCase):
         commande = self.commande([self.ligne(self.paracetamol, self.lots[(self.paracetamol, "PERIME")])])
         self.assertIn("was expired when sold", commande.chantrea_anomalie)
 
+    def test_lot_rappele_signale(self):
+        """Vente hors ligne d'un lot rappelé entre-temps : gardée, signalée au pharmacien (D10, D54)."""
+        lot = self.lots[(self.paracetamol, "LOIN")]
+        lot.chantrea_rappele = True
+        commande = self.commande([self.ligne(self.paracetamol, lot)])
+        self.assertEqual(commande.state, "paid")
+        self.assertIn("is recalled", commande.chantrea_anomalie)
+        self.assertTrue(self.activites(commande))
+
     def test_visa_en_blocage(self):
         self.env.company.root_id.chantrea_controle_visa = "blocage"
         self.paracetamol.chantrea_visa_numero = False

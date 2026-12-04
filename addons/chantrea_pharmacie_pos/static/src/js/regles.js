@@ -22,14 +22,14 @@ export function estPerime(peremption, maintenant) {
 }
 
 /**
- * Lots qu'on peut encore vendre, le premier à périmer en tête (FEFO).
- * @param {Array<{name: string, expiration_date: any, product_qty: number}>} lots
+ * Lots qu'on peut encore vendre (ni périmés, ni rappelés, ni épuisés), le premier à périmer en tête (FEFO).
+ * @param {Array<{name: string, expiration_date: any, product_qty: number, chantrea_rappele?: boolean}>} lots
  * @param {Object<string, number>} utilises quantités déjà prises dans des commandes en cours, par lot
  * @param {number} maintenant millisecondes
  */
 export function lotsDisponibles(lots, utilises, maintenant) {
     return lots
-        .filter((lot) => !estPerime(lot.expiration_date, maintenant))
+        .filter((lot) => !lot.chantrea_rappele && !estPerime(lot.expiration_date, maintenant))
         .filter((lot) => (lot.product_qty || 0) > (utilises[lot.name] || 0))
         .sort((a, b) => {
             const da = enMillis(a.expiration_date) ?? Infinity;
