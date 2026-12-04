@@ -11,6 +11,8 @@ class PosConfig(models.Model):
     chantrea_ordonnance_mode = fields.Selection(related="company_id.chantrea_ordonnance_mode")
     chantrea_validation_serveur = fields.Selection(related="company_id.chantrea_validation_serveur")
     chantrea_stupefiant_ordonnance = fields.Boolean(related="company_id.chantrea_stupefiant_ordonnance")
+    chantrea_remise_max = fields.Float(related="company_id.chantrea_remise_max")
+    chantrea_retour_accord = fields.Boolean(related="company_id.chantrea_retour_accord")
     chantrea_pharmacie_nom = fields.Char(related="chantrea_pharmacie_id.name", string="Pharmacy name")
     chantrea_pharmacie_nom_km = fields.Char(related="chantrea_pharmacie_id.nom_km", string="Pharmacy name in Khmer")
     chantrea_licence_numero = fields.Char(

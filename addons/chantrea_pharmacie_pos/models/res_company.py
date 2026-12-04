@@ -43,6 +43,18 @@ class ResCompany(models.Model):
         help="Ask for a pharmacist's PIN to approve a prescription even when the employee logged in "
              "at the till is a pharmacist.")
 
+    # Remises et retours (D61).
+    chantrea_remise_max = fields.Float(
+        string="Discount without approval up to (%)", default=10.0, digits=(5, 2),
+        help="A larger discount on a line needs the approval of a pharmacist at the till. 0: no control.")
+    chantrea_retour_accord = fields.Boolean(
+        string="Refunds approved by a pharmacist", default=True,
+        help="Every refund at the till needs the approval of a pharmacist.")
+    chantrea_retours_alerte = fields.Float(
+        string="Refunds alert above (% of sales)", default=5.0, digits=(5, 2),
+        help="Each week, an employee whose refunds are above this share of their sales is reported to the "
+             "pharmacies managers. 0: no alert.")
+
     def _get_company_root_delegated_field_names(self):
         return super()._get_company_root_delegated_field_names() + [
             "chantrea_police_ticket",
@@ -50,4 +62,7 @@ class ResCompany(models.Model):
             "chantrea_stupefiant_ordonnance",
             "chantrea_pin_pharmacien_connecte",
             "chantrea_validation_serveur",
+            "chantrea_remise_max",
+            "chantrea_retour_accord",
+            "chantrea_retours_alerte",
         ]

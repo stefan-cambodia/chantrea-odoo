@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Remises, retours et lignes effacées par employé (lot 11, D61). -->
+    <record id="remises_retours_view_pivot" model="ir.ui.view">
+        <field name="name">pos.order.pivot.chantrea.remises</field>
+        <field name="model">pos.order</field>
+        <field name="arch" type="xml">
+            <pivot string="Discounts and refunds" sample="1">
+                <field name="employee_id" type="row"/>
+                <field name="chantrea_est_retour" type="col"/>
+                <field name="chantrea_remise_montant" type="measure"/>
+                <field name="amount_total" type="measure"/>
+                <field name="chantrea_nb_lignes_effacees" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="remises_retours_view_list" model="ir.ui.view">
+        <field name="name">pos.order.list.chantrea.remises</field>
+        <field name="model">pos.order</field>
+        <field name="priority">30</field>
+        <field name="arch" type="xml">
+            <list string="Discounts and refunds" create="0" decoration-danger="chantrea_a_verifier">
+                <field name="date_order"/>
+                <field name="name"/>
+                <field name="chantrea_pharmacie_id" optional="show"/>
+                <field name="employee_id"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="amount_total" sum="Total"/>
+                <field name="chantrea_remise_montant" sum="Total"/>
+                <field name="chantrea_remise_max_ligne" optional="show"/>
+                <field name="chantrea_est_retour" optional="show"/>
+                <field name="chantrea_accord_employe_id" optional="show"/>
+                <field name="chantrea_accord_motif" optional="show"/>
+                <field name="chantrea_accord_verifie" optional="hide"/>
+                <field name="chantrea_nb_lignes_effacees" sum="Total" optional="show"/>
+                <field name="chantrea_lignes_effacees" optional="hide"/>
+                <field name="chantrea_a_verifier" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="remises_retours_view_search" model="ir.ui.view">
+        <field name="name">pos.order.search.chantrea.remises</field>
+        <field name="model">pos.order</field>
+        <field name="priority">30</field>
+        <field name="arch" type="xml">
+            <search string="Discounts and refunds">
+                <field name="name"/>
+                <field name="employee_id"/>
+                <field name="chantrea_pharmacie_id"/>
+                <field name="chantrea_accord_employe_id"/>
+                <filter string="Discounts" name="remises" domain="[('chantrea_remise_montant', '>', 0)]"/>
+                <filter string="Refunds" name="retours" domain="[('chantrea_est_retour', '=', True)]"/>
+                <filter string="Deleted lines" name="effacees" domain="[('chantrea_nb_lignes_effacees', '>', 0)]"/>
+                <separator/>
+                <filter string="Without approval" name="sans_accord" domain="[('chantrea_a_verifier', '=', True)]"/>
+                <separator/>
+                <filter string="Date" name="date_order" date="date_order"/>
+                <group>
+                    <filter string="Employee" name="groupby_employe" context="{'group_by': 'employee_id'}"/>
+                    <filter string="Pharmacy" name="groupby_pharmacie" context="{'group_by': 'chantrea_pharmacie_id'}"/>
+                    <filter string="Approved by" name="groupby_accord" context="{'group_by': 'chantrea_accord_employe_id'}"/>
+                    <filter string="Month" name="groupby_mois" context="{'group_by': 'date_order:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_remises_retours" model="ir.actions.act_window">
+        <field name="name">Discounts and refunds</field>
+        <field name="res_model">pos.order</field>
+        <field name="view_mode">list,pivot,form</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('remises_retours_view_list')}),
+            (0, 0, {'view_mode': 'pivot', 'view_id': ref('remises_retours_view_pivot')})]"/>
+        <field name="search_view_id" ref="remises_retours_view_search"/>
+        <field name="domain">[('chantrea_pharmacie_id', '!=', False), ('state', 'in', ('paid', 'done', 'invoiced')),
+            '|', '|', ('chantrea_remise_montant', '>', 0), ('chantrea_est_retour', '=', True), ('chantrea_nb_lignes_effacees', '>', 0)]</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No discount, refund or deleted line</p>
+            <p>Sales with a discount, refunds and lines deleted before payment, by employee. Above the limit of
+               the settings, a pharmacist approves at the till; otherwise the sale is flagged « To check ».</p>
+        </field>
+    </record>
+</odoo>

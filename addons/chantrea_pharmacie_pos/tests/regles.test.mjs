@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 
 // Module ES servi par Odoo : chargé par son texte (Node de l'image Odoo).
 const source = readFileSync(new URL("../static/src/js/regles.js", import.meta.url), "utf8");
-const { enMillis, estPerime, lotsDisponibles, repartirSurLots, controleVisa, exigenceOrdonnance, erreursDelivrance, allergiesConcernees } = await import(
+const { enMillis, estPerime, lotsDisponibles, repartirSurLots, controleVisa, exigenceOrdonnance, erreursDelivrance, allergiesConcernees, besoinAccord } = await import(
     "data:text/javascript," + encodeURIComponent(source)
 );
 
@@ -102,4 +102,17 @@ test("fin de lot : la ligne passe sur les lots suivants (FEFO), jamais bloquée"
         { lot: "C", quantite: 100 },
     ], "au-delà de tout le stock : le surplus reste sur le lot de la ligne");
     assert.deepEqual(repartirSurLots(3, "X", []), [{ lot: "X", quantite: 3 }], "aucun stock connu");
+});
+
+test("accord d'un pharmacien : remise au-delà du plafond, retour", () => {
+    const lignes = [
+        { qty: 2, discount: 10, nom: "Paracetamol" },
+        { qty: 1, discount: 15, nom: "Vitamin C" },
+    ];
+    assert.deepEqual(besoinAccord(lignes, 10, true), { remises: ["Vitamin C"], retour: false, requis: true });
+    assert.equal(besoinAccord(lignes, 20, true).requis, false, "sous le plafond");
+    assert.equal(besoinAccord(lignes, 0, true).requis, false, "0 : pas de contrôle des remises");
+    const retour = [{ qty: -1, discount: 0, nom: "Paracetamol" }];
+    assert.deepEqual(besoinAccord(retour, 10, true), { remises: [], retour: true, requis: true });
+    assert.equal(besoinAccord(retour, 10, false).requis, false, "retours sans accord (réglage)");
 });

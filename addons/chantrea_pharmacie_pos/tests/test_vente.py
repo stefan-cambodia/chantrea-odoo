@@ -1,8 +1,10 @@
 """Ventes reçues de la caisse : délivrances enregistrées, écarts signalés sans refuser la vente (D10)."""
+import json
 import uuid
 
 from odoo.tests import tagged
 
+from ..models.hr_employee import jeton_validation
 from .common import VenteCaisseCase
 
 
@@ -111,6 +113,56 @@ class TestVente(VenteCaisseCase):
             ("res_model", "=", "chantrea.pharmacie"), ("res_id", "=", self.pp.id), ("summary", "ilike", "KHQR")])
         self.assertEqual(activite.user_id, self.pharmacien_pp)
         self.assertIn(commande.name, str(activite.note))
+
+    def test_remise_et_retour_sans_accord_signales(self):
+        """D61 : remise au-delà de 10 % et retour sans accord d'un pharmacien : signalés, jamais refusés."""
+        ligne, _d = self.ligne(self.paracetamol, self.lots[(self.paracetamol, "LOIN")], 10)
+        ligne.update(discount=20, price_subtotal=0.4, price_subtotal_incl=0.4)
+        commande = self.commande([(ligne, None)])
+        self.assertEqual(commande.state, "paid")
+        self.assertIn("Discount of 20", commande.chantrea_anomalie)
+        self.assertEqual((commande.chantrea_remise_max_ligne, round(commande.chantrea_remise_montant, 2)), (20, 0.1))
+        retour, _d = self.ligne(self.paracetamol, self.lots[(self.paracetamol, "LOIN")], -2)
+        commande = self.commande([(retour, None)])
+        self.assertTrue(commande.chantrea_est_retour)
+        self.assertIn("Refund without a pharmacist's approval", commande.chantrea_anomalie)
+
+    def test_remise_approuvee_par_un_pharmacien(self):
+        """D61 : accord du pharmacien vérifié par le serveur (jeton lié à la vente) ; lignes effacées journalisées."""
+        ligne, _d = self.ligne(self.paracetamol, self.lots[(self.paracetamol, "LOIN")], 10)
+        ligne.update(discount=20, price_subtotal=0.4, price_subtotal_incl=0.4)
+        uuid_commande = str(uuid.uuid4())
+        effacees = json.dumps([{"produit": "Paracetamol", "qte": 5, "prix": 0.05, "employe": "Dara"},
+                               {"produit": "Vitamin C", "qte": 1, "prix": 1.5, "employe": "Dara"}])
+        commande = self.commande(
+            [(ligne, None)], uuid_commande=uuid_commande, chantrea_accord_employe_id=self.sokha.id,
+            chantrea_accord_motif="Regular customer", chantrea_lignes_effacees=effacees,
+            chantrea_accord_jeton=jeton_validation(self.env, uuid_commande, self.sokha.id))
+        self.assertTrue(commande.chantrea_accord_verifie)
+        self.assertFalse(commande.chantrea_accord_jeton, "jeton jamais conservé")
+        self.assertFalse(commande.chantrea_a_verifier, commande.chantrea_anomalie)
+        self.assertEqual(commande.chantrea_nb_lignes_effacees, 2)
+        # Jeton d'une autre vente : accord non vérifié, signalé.
+        commande = self.commande(
+            [(dict(ligne, uuid=str(uuid.uuid4())), None)], chantrea_accord_employe_id=self.sokha.id,
+            chantrea_accord_motif="Regular customer", chantrea_accord_jeton=jeton_validation(self.env, uuid_commande, self.sokha.id))
+        self.assertFalse(commande.chantrea_accord_verifie)
+        self.assertIn("without the server checking", commande.chantrea_anomalie)
+
+    def test_alerte_retours_hebdomadaire(self):
+        """D61 : un employé dont les retours dépassent 5 % de ses ventes est signalé aux managers."""
+        lot = self.lots[(self.paracetamol, "LOIN")]
+        for _i in range(2):
+            vente, _d = self.ligne(self.paracetamol, lot, 40)
+            self.commande([(vente, None)], employee_id=self.dara.id)
+        for _i in range(2):
+            retour, _d = self.ligne(self.paracetamol, lot, -4)
+            self.commande([(retour, None)], employee_id=self.dara.id)
+        self.env["pos.order"]._cron_chantrea_alerte_retours()
+        alerte = self.env["mail.activity"].search([
+            ("res_model", "=", "chantrea.pharmacie"), ("res_id", "=", self.pp.id), ("user_id", "=", self.manager.id),
+            ("summary", "ilike", "Dara")])
+        self.assertEqual(len(alerte), 1, "retours : 0,40 $ pour 4 $ de ventes, 10 %")
 
     def test_visa_en_blocage(self):
         self.env.company.root_id.chantrea_controle_visa = "blocage"

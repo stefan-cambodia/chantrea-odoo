@@ -113,3 +113,12 @@ class TestToursCaisse(CaissePharmacieCase, HttpCase):
         self.assertTrue(session.chantrea_ecart_signale)
         self.assertIn("Riels given back twice", session.closing_notes)
         self.assertEqual(session.chantrea_responsable_id.name, "Vibol (manager test)", "l'employé qui a clôturé (D59)")
+
+    def test_remise_approuvee_par_la_pharmacienne(self):
+        """D61 : remise au-delà de 10 % approuvée par le code de validation, ligne effacée journalisée."""
+        commandes = self.lancer("ChantreaPharmacieRemiseAccord")
+        self.assertEqual(len(commandes), 1)
+        self.assertEqual((commandes.chantrea_accord_employe_id, commandes.chantrea_accord_verifie), (self.sokha, True))
+        self.assertEqual(commandes.chantrea_accord_motif, "Regular customer")
+        self.assertEqual(commandes.chantrea_nb_lignes_effacees, 1)
+        self.assertFalse(commandes.chantrea_a_verifier, commandes.chantrea_anomalie)

@@ -82,7 +82,7 @@ class VenteCaisseCase(CaissePharmacieCase):
                 self.env, delivrance["uuid"], delivrance["employe_validateur_id"])
         return delivrance
 
-    def commande(self, lignes, delivrances=(), etat="paid", uuid_commande=None):
+    def commande(self, lignes, delivrances=(), etat="paid", uuid_commande=None, **champs):
         total = sum(l["price_subtotal_incl"] for l, _d in lignes)
         correspondances = {l["uuid"]: {"chantrea_delivrance_id": d} for l, d in lignes if d}
         valeurs = {
@@ -97,6 +97,7 @@ class VenteCaisseCase(CaissePharmacieCase):
                                     "name": fields.Datetime.now()}]] if etat == "paid" else [],
             "chantrea_delivrance_ids": [[0, 0, dict(d)] for d in delivrances],
             "relations_uuid_mapping": {"pos.order.line": correspondances} if correspondances else {},
+            **champs,
         }
         resultat = self.env["pos.order"].with_company(self.pp.company_id).sync_from_ui([valeurs])
         return self.env["pos.order"].browse(resultat["pos.order"][0]["id"])

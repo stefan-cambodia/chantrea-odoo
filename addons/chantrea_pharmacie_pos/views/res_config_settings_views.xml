@@ -29,6 +29,23 @@
                              help="By default, a pharmacist logged in at the till approves prescriptions without typing their PIN again.">
                         <field name="chantrea_pin_pharmacien_connecte"/>
                     </setting>
+                    <setting id="chantrea_remises_retours" string="Discounts and refunds"
+                             help="Approved at the till with a pharmacist's validation code, like prescriptions. Lines deleted from a sale are recorded.">
+                        <div class="content-group">
+                            <div class="row mt-2">
+                                <label for="chantrea_remise_max" class="col-lg-5 o_light_label"/>
+                                <field name="chantrea_remise_max"/>
+                            </div>
+                            <div class="row">
+                                <label for="chantrea_retour_accord" class="col-lg-5 o_light_label"/>
+                                <field name="chantrea_retour_accord"/>
+                            </div>
+                            <div class="row">
+                                <label for="chantrea_retours_alerte" class="col-lg-5 o_light_label"/>
+                                <field name="chantrea_retours_alerte"/>
+                            </div>
+                        </div>
+                    </setting>
                 </block>
             </xpath>
         </field>

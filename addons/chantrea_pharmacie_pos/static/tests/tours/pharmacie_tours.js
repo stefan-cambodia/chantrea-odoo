@@ -262,3 +262,31 @@ registry.category("web_tour.tours").add("ChantreaPharmacieClotureDeuxDevises", {
             },
         ].flat(),
 });
+
+/** D61 : ligne effacée journalisée ; remise de 20 % approuvée par le code de la pharmacienne. */
+registry.category("web_tour.tours").add("ChantreaPharmacieRemiseAccord", {
+    steps: () =>
+        [
+            ouvrir(),
+            ProductScreen.clickDisplayedProduct("Thermometer (test)"),
+            ProductScreen.addDiscount("20"),
+            ProductScreen.selectedOrderlineHas("Thermometer (test)", "1", "2.00"),
+            // Ligne saisie puis effacée : journalisée avec la vente.
+            ProductScreen.clickDisplayedProduct("Paracetamol 500 mg (test)"),
+            ProductScreen.clickNumpad("⌫"),
+            ProductScreen.clickNumpad("⌫"),
+            ProductScreen.selectedOrderlineHas("Thermometer (test)", "1", "2.00"),
+            ProductScreen.clickPayButton(),
+            {
+                content: "espèces en dollars",
+                trigger: ".paymentmethods .button.paymentmethod:not(.chantrea-especes-riels) .payment-name:contains(Cash)",
+                run: "click",
+            },
+            PaymentScreen.clickValidate(),
+            { content: "accord demandé", trigger: ".chantrea-accord-dialog:contains(Discount above 10)" },
+            { content: "motif", trigger: ".chantrea-accord-dialog #chantrea_accord_motif", run: "edit Regular customer" },
+            { content: "code de la pharmacienne", trigger: ".chantrea-accord-dialog #chantrea_pin", run: "edit 135790" },
+            approuver(),
+            ReceiptScreen.isShown(),
+        ].flat(),
+});

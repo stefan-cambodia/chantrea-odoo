@@ -14,3 +14,6 @@ class ResConfigSettings(models.TransientModel):
         related="company_id.root_id.chantrea_validation_serveur", readonly=False)
     chantrea_pin_pharmacien_connecte = fields.Boolean(
         related="company_id.root_id.chantrea_pin_pharmacien_connecte", readonly=False)
+    chantrea_remise_max = fields.Float(related="company_id.root_id.chantrea_remise_max", readonly=False)
+    chantrea_retour_accord = fields.Boolean(related="company_id.root_id.chantrea_retour_accord", readonly=False)
+    chantrea_retours_alerte = fields.Float(related="company_id.root_id.chantrea_retours_alerte", readonly=False)

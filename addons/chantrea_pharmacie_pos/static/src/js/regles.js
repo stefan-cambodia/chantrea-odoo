@@ -146,3 +146,17 @@ export function allergiesConcernees(cles, allergies) {
     }
     return trouvees;
 }
+
+/**
+ * Accord d'un pharmacien nécessaire pour cette vente (D61) : remise au-delà du plafond (en %, 0 = pas
+ * de contrôle) ou retour (réglage).
+ * @param {Array<{qty: number, discount: number, nom: string}>} lignes
+ * @returns {{remises: string[], retour: boolean, requis: boolean}}
+ */
+export function besoinAccord(lignes, remiseMax, retourAccord) {
+    const remises = remiseMax
+        ? lignes.filter((ligne) => ligne.qty > 0 && (ligne.discount || 0) > remiseMax).map((ligne) => ligne.nom)
+        : [];
+    const retour = Boolean(retourAccord) && lignes.some((ligne) => ligne.qty < 0);
+    return { remises, retour, requis: remises.length > 0 || retour };
+}

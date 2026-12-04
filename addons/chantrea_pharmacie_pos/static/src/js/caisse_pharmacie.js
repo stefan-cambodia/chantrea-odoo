@@ -5,12 +5,15 @@ import { _t } from "@web/core/l10n/translation";
 import { patch } from "@web/core/utils/patch";
 import { AlertDialog } from "@web/core/confirmation_dialog/confirmation_dialog";
 import { PosStore } from "@point_of_sale/app/services/pos_store";
+import { PosOrder } from "@point_of_sale/app/models/pos_order";
 import { ProductScreen } from "@point_of_sale/app/screens/product_screen/product_screen";
 import OrderPaymentValidation from "@point_of_sale/app/utils/order_payment_validation";
 import { ask, makeAwaitable } from "@point_of_sale/app/utils/make_awaitable_dialog";
 import { DelivranceDialog } from "@chantrea_pharmacie_pos/js/delivrance_dialog";
+import { AccordDialog } from "@chantrea_pharmacie_pos/js/accord_dialog";
 import {
     allergiesConcernees,
+    besoinAccord,
     controleVisa,
     estPerime,
     exigenceOrdonnance,
@@ -280,9 +283,60 @@ patch(PosStore.prototype, {
 
     /** Ordonnance ou dérogation pour une ligne, validée par un pharmacien. Faux si la vente du
      *  médicament est abandonnée ; vrai aussi pour une vente sans ordonnance quand elle est facultative. */
-    async chantreaDemanderDelivrance(order, line, modele, demande = "obligatoire") {
+    /** Pharmaciens de la caisse, mode de validation et pharmacien connecté (D43). */
+    chantreaContexteValidation() {
         const pharmaciens = this.models["hr.employee"]?.filter((e) => e.chantrea_pharmacien) || [];
-        if (!pharmaciens.length) {
+        const caissier = this.getCashier?.();
+        const modeValidation = this.config.chantrea_validation_serveur || "non";
+        const pharmacienConnecte =
+            modeValidation === "non" && caissier?.chantrea_pharmacien && !this.config.chantrea_pin_pharmacien_connecte
+                ? caissier
+                : null;
+        return {
+            pharmaciens,
+            pharmacienConnecte,
+            modeValidation,
+            verifier: (employe, code, uuid) => this.data.call("hr.employee", "chantrea_verifier_code", [employe, code, uuid]),
+        };
+    },
+
+    /** Accord d'un pharmacien pour une remise au-delà du plafond ou un retour (D61). */
+    async chantreaDemanderAccord(order, besoin) {
+        const contexte = this.chantreaContexteValidation();
+        if (!contexte.pharmaciens.length) {
+            this.dialog.add(AlertDialog, {
+                title: _t("No pharmacist"),
+                body: _t("A pharmacist must approve this discount or refund, but no pharmacist is set up on this till."),
+            });
+            return false;
+        }
+        const details = [];
+        if (besoin.remises.length) {
+            details.push(
+                _t("Discount above %(limit)s %%: %(products)s", {
+                    limit: this.config.chantrea_remise_max,
+                    products: besoin.remises.join(", "),
+                })
+            );
+        }
+        if (besoin.retour) {
+            details.push(_t("Refund"));
+        }
+        const accord = await makeAwaitable(this.dialog, AccordDialog, { ...contexte, details, uuid: order.uuid });
+        if (!accord) {
+            return false;
+        }
+        order.update({
+            chantrea_accord_employe_id: accord.pharmacien,
+            chantrea_accord_jeton: accord.jeton || false,
+            chantrea_accord_motif: accord.motif,
+        });
+        return true;
+    },
+
+    async chantreaDemanderDelivrance(order, line, modele, demande = "obligatoire") {
+        const contexte = this.chantreaContexteValidation();
+        if (!contexte.pharmaciens.length) {
             if (demande === "facultative") {
                 return true;
             }
@@ -295,22 +349,12 @@ patch(PosStore.prototype, {
             });
             return false;
         }
-        const caissier = this.getCashier?.();
-        const modeValidation = this.config.chantrea_validation_serveur || "non";
-        const pharmacienConnecte =
-            modeValidation === "non" && caissier?.chantrea_pharmacien && !this.config.chantrea_pin_pharmacien_connecte
-                ? caissier
-                : null;
         const existantes = (order.chantrea_delivrance_ids || []).filter((d) => d.type === "ordonnance");
         const saisie = await makeAwaitable(this.dialog, DelivranceDialog, {
+            ...contexte,
             produit: modele.display_name,
             delivrance: modele.chantrea_delivrance,
             existantes,
-            pharmaciens,
-            pharmacienConnecte,
-            modeValidation,
-            verifier: (employe, code, uuid) =>
-                this.data.call("hr.employee", "chantrea_verifier_code", [employe, code, uuid]),
             facultative: demande === "facultative",
         });
         if (!saisie) {
@@ -398,6 +442,46 @@ patch(OrderPaymentValidation.prototype, {
             }
             this.order.chantreaAllergiesConfirmees = true;
         }
+        // Remise au-delà du plafond ou retour : accord d'un pharmacien (D61), une fois par vente.
+        if (this.pos.chantreaPharmacie && !this.order.chantrea_accord_employe_id) {
+            const besoin = besoinAccord(
+                this.order.getOrderlines().map((line) => ({
+                    qty: line.qty,
+                    discount: line.discount,
+                    nom: line.product_id.display_name,
+                })),
+                this.pos.config.chantrea_remise_max,
+                this.pos.config.chantrea_retour_accord
+            );
+            if (besoin.requis && !(await this.pos.chantreaDemanderAccord(this.order, besoin))) {
+                return false;
+            }
+        }
         return super.isOrderValid(...arguments);
+    },
+});
+
+// Lignes effacées avant le paiement (D61) : journalisées avec la vente (produit, quantité, prix,
+// heure, employé), envoyées au serveur avec elle.
+patch(PosOrder.prototype, {
+    removeOrderline(line) {
+        // Quantité souvent déjà ramenée à 0 au pavé (⌫ ⌫) : la ligne est journalisée quand même.
+        if (this.config?.chantrea_pharmacie_id && this.state === "draft" && line?.product_id) {
+            let journal = [];
+            try {
+                journal = JSON.parse(this.chantrea_lignes_effacees || "[]");
+            } catch {
+                journal = [];
+            }
+            journal.push({
+                produit: line.product_id.display_name,
+                qte: line.qty || 0,
+                prix: line.price_unit,
+                heure: new Date().toISOString(),
+                employe: this.employee_id?.name || this.user_id?.name || "",
+            });
+            this.chantrea_lignes_effacees = JSON.stringify(journal);
+        }
+        return super.removeOrderline(...arguments);
     },
 });

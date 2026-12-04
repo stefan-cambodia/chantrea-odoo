@@ -1,4 +1,7 @@
+import hmac
+import json
 import logging
+from datetime import timedelta
 
 from markupsafe import Markup
 
@@ -6,6 +9,7 @@ from odoo import api, fields, models
 from odoo.fields import Command
 
 from .chantrea_delivrance import SYNCHRONISATION_CAISSE
+from .hr_employee import jeton_validation
 
 _logger = logging.getLogger(__name__)
 
@@ -22,6 +26,72 @@ class PosOrder(models.Model):
         help="Pharmacy rules not met by this sale, found when it reached the server (for instance a "
              "sale made offline). The sale is kept; the responsible pharmacist is notified.")
     chantrea_a_verifier = fields.Boolean(string="To check", readonly=True, copy=False, index=True)
+    chantrea_pharmacie_id = fields.Many2one(related="config_id.chantrea_pharmacie_id", store=True, index=True,
+                                            string="Pharmacy")
+    # Remises et retours approuvés par un pharmacien, lignes effacées (D61).
+    chantrea_accord_employe_id = fields.Many2one(
+        "hr.employee", string="Discount / refund approved by", readonly=True, copy=False, index="btree_not_null")
+    chantrea_accord_motif = fields.Char(string="Reason for the discount / refund", readonly=True, copy=False)
+    # Jeton signé par le serveur (D43) : reçu de la caisse, contrôlé, jamais conservé.
+    chantrea_accord_jeton = fields.Char(string="Approval token", copy=False)
+    chantrea_accord_verifie = fields.Boolean(
+        string="Approval checked by the server", readonly=True, copy=False,
+        help="The pharmacist's validation code was checked by the server. Not checked: approved offline with the till PIN.")
+    chantrea_remise_montant = fields.Float(
+        string="Discount given", compute="_compute_chantrea_remises", store=True, digits=(12, 2),
+        help="Price of the discounted lines before the discount, minus their price after it (without taxes).")
+    chantrea_remise_max_ligne = fields.Float(string="Largest discount (%)", compute="_compute_chantrea_remises",
+                                             store=True, digits=(5, 2))
+    chantrea_est_retour = fields.Boolean(string="Refund", compute="_compute_chantrea_remises", store=True, index=True)
+    chantrea_lignes_effacees = fields.Text(
+        string="Lines deleted", readonly=True, copy=False,
+        help="Lines entered then deleted before payment (product, quantity, price, time, employee).")
+    chantrea_nb_lignes_effacees = fields.Integer(string="Deleted lines", compute="_compute_chantrea_lignes_effacees",
+                                                 store=True)
+
+    @api.depends("lines.discount", "lines.qty", "lines.price_unit", "amount_total")
+    def _compute_chantrea_remises(self):
+        for commande in self:
+            lignes = commande.lines.filtered(lambda l: l.qty > 0 and l.discount)
+            commande.chantrea_remise_montant = sum(l.price_unit * l.qty * l.discount / 100 for l in lignes)
+            commande.chantrea_remise_max_ligne = max(lignes.mapped("discount"), default=0.0)
+            commande.chantrea_est_retour = bool(commande.lines.filtered(lambda l: l.qty < 0)) or commande.amount_total < 0
+
+    @api.depends("chantrea_lignes_effacees")
+    def _compute_chantrea_lignes_effacees(self):
+        for commande in self:
+            try:
+                lignes = json.loads(commande.chantrea_lignes_effacees or "[]")
+            except ValueError:
+                lignes = []
+            commande.chantrea_nb_lignes_effacees = len(lignes) if isinstance(lignes, list) else 0
+
+    def _chantrea_accord_valide(self, jeton, uuid, employe_id):
+        if not (jeton and uuid and employe_id):
+            return False
+        return hmac.compare_digest(str(jeton), jeton_validation(self.env, uuid, employe_id))
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            jeton = vals.pop("chantrea_accord_jeton", None)
+            # Jamais pris de la saisie : « vérifié » seulement avec un jeton du serveur.
+            vals["chantrea_accord_verifie"] = self._chantrea_accord_valide(
+                jeton, vals.get("uuid"), vals.get("chantrea_accord_employe_id"))
+        return super().create(vals_list)
+
+    def write(self, vals):
+        vals = dict(vals)
+        jeton = vals.pop("chantrea_accord_jeton", None)
+        vals.pop("chantrea_accord_verifie", None)
+        if jeton is None:
+            return super().write(vals)
+        resultat = True
+        for commande in self:
+            employe = vals.get("chantrea_accord_employe_id", commande.chantrea_accord_employe_id.id)
+            resultat &= super(PosOrder, commande).write(
+                {**vals, "chantrea_accord_verifie": commande._chantrea_accord_valide(jeton, commande.uuid, employe)})
+        return resultat
 
     def _process_order(self, order, existing_order):
         # Commande brouillon déjà reçue : ses délivrances sont mises à jour, pas recréées
@@ -108,7 +178,51 @@ class PosOrder(models.Model):
                 if lot.chantrea_rappele:
                     anomalies.append(self.env._("%(product)s: lot %(lot)s is recalled. Tell the customer to bring "
                                                 "it back.", product=nom, lot=nom_lot))
+        remise_max = self.company_id.chantrea_remise_max
+        if remise_max and self.chantrea_remise_max_ligne > remise_max and not self._chantrea_accord_pharmacien():
+            anomalies.append(self.env._("Discount of %(discount)s %% without a pharmacist's approval (limit %(limit)s %%).",
+                                        discount=self.chantrea_remise_max_ligne, limit=remise_max))
+        if self.chantrea_est_retour and self.company_id.chantrea_retour_accord and not self._chantrea_accord_pharmacien():
+            anomalies.append(self.env._("Refund without a pharmacist's approval."))
+        if (self.chantrea_accord_employe_id and self.company_id.chantrea_validation_serveur != "non"
+                and not self.chantrea_accord_verifie):
+            anomalies.append(self.env._("Discount or refund approved by %s without the server checking their "
+                                        "validation code (offline, or no code).", self.chantrea_accord_employe_id.name))
         return anomalies
+
+    def _chantrea_accord_pharmacien(self):
+        """Accord d'un pharmacien (D61), vérifié par le serveur ou, hors ligne, par le PIN de la caisse."""
+        self.ensure_one()
+        return bool(self.chantrea_accord_employe_id.chantrea_pharmacien)
+
+    @api.model
+    def _cron_chantrea_alerte_retours(self, jours=7):
+        """Chaque semaine (D61) : un employé dont les retours dépassent le pourcentage réglé de ses ventes
+        (et au moins deux retours) est signalé aux managers des pharmacies, sur la fiche de la pharmacie."""
+        depuis = fields.Datetime.now() - timedelta(days=jours)
+        commandes = self.search([("chantrea_pharmacie_id", "!=", False), ("employee_id", "!=", False),
+                                 ("date_order", ">=", depuis), ("state", "in", ("paid", "done", "invoiced"))])
+        managers = self.env.ref("chantrea_pharmacie.groupe_manager").sudo().all_user_ids.filtered(
+            lambda u: u.active and not u.share)
+        for (pharmacie, employe), groupe in commandes.grouped(lambda c: (c.chantrea_pharmacie_id, c.employee_id)).items():
+            seuil = pharmacie.company_id.chantrea_retours_alerte
+            retours = groupe.filtered("chantrea_est_retour")
+            ventes = sum((groupe - retours).mapped("amount_total"))
+            montant = -sum(retours.mapped("amount_total"))
+            if not seuil or len(retours) < 2 or not ventes or montant / ventes * 100 <= seuil:
+                continue
+            for manager in managers.filtered(lambda u: pharmacie.company_id in u.company_ids):
+                langue = self.with_context(lang=manager.lang or self.env.lang)
+                pharmacie.sudo().activity_schedule(
+                    "mail.mail_activity_data_todo", user_id=manager.id,
+                    summary=langue.env._("Refunds of %(employee)s: %(share)s %% of their sales", employee=employe.name,
+                                         share=round(montant / ventes * 100, 1)),
+                    note=Markup("<p>%s</p>") % langue.env._(
+                        "%(count)s refund(s) for %(amount)s in %(days)s days, against %(sales)s of sales (alert above "
+                        "%(limit)s %%). See Reporting › Discounts and refunds.", count=len(retours), amount=montant,
+                        days=jours, sales=ventes, limit=seuil))
+            _logger.info("Pharmacie %s : retours de %s au-dessus du seuil (%.2f sur %.2f).", pharmacie.name,
+                         employe.name, montant, ventes)
 
     def _chantrea_controler(self):
         """Signale les écarts sur la commande et au pharmacien responsable."""

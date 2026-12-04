@@ -16,6 +16,7 @@
         "views/chantrea_pharmacie_views.xml",
         "views/res_partner_views.xml",
         "views/hr_employee_views.xml",
+        "data/ir_cron.xml",
     ],
     "assets": {
         "point_of_sale._assets_pos": [
