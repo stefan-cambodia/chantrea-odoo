@@ -13,7 +13,7 @@ Les noms de pays ne sont pas listés : ils viennent du référentiel Unicode CLD
 Ordre conseillé : parties 1 et 2 d'abord (ce que chaque client voit sur ses documents
 et sur l'accueil), puis la partie 3.
 
-**0 / 1890 textes relus.**
+**0 / 2000 textes relus.**
 
 ## 1. Documents imprimés et pages Chantrea
 
@@ -30,7 +30,7 @@ Libellés des devis, factures, rapports d'intervention, tickets de caisse et pag
 | ⏳ à relire | អាករ | (valeur variable : chantreaGroupeTaxe(tax_group)) | chantrea_caisse |
 | ⏳ à relire | សរុបរួម | Total | chantrea_caisse |
 | ⏳ à relire | ការបង្គត់ | Rounding | chantrea_caisse |
-| ⏳ à relire | ត្រូវបង់ | To pay | chantrea_caisse |
+| ⏳ à relire | ត្រូវបង់ | To pay | chantrea_caisse, home |
 | ⏳ à relire | ប្រាក់អាប់ | Change | chantrea_caisse |
 | ⏳ à relire | បញ្ចុះតម្លៃ | Discounts | chantrea_caisse |
 | ⏳ à relire | ត្រូវការវិក្កយបត្រ? | Need an invoice? | chantrea_caisse |
@@ -131,10 +131,133 @@ Libellés des devis, factures, rapports d'intervention, tickets de caisse et pag
 
 Catégories de tickets, courriels, accueil de l'espace client… À corriger dans `addons/<module>/i18n/km.po`.
 
-0 / 1232 textes relus.
+0 / 1345 textes relus.
 
 | Statut | Khmer | Anglais | Module(s) |
 |---|---|---|---|
+| ⏳ à relire | រកឃើញការទូទាត់មួយ ប៉ុន្តែវាមិនត្រូវនឹងកូដ QR នេះទេ (%(amount)s %(currency)s ទៅ %(account)s)។ | A payment was found but does not match this QR code (%(amount)s %(currency)s to %(account)s). | home |
+| ⏳ à relire | គម្លាតដាច់ខាត | Absolute difference | home |
+| ⏳ à relire | ទាំងអស់ជាដុល្លារ | All in dollars | home |
+| ⏳ à relire | ទាំងអស់ជារៀល | All in riels | home |
+| ⏳ à relire | នៅពេលបិទ គម្លាតលើសពីតម្លៃនេះ (ដុល្លារ និងរៀលរួមគ្នា គិតជាដុល្លារ) ត្រូវការមូលហេតុក្នុងកំណត់ចំណាំពេលបិទ ហើយត្រូវរាយការណ៍។ 0៖ មិនដែល។ | At closing, a difference above this value (dollars and riels together, in dollars) needs a reason in the closing note and is reported. 0: never. | home |
+| ⏳ à relire | អាសយដ្ឋាន API របស់ Bakong | Bakong API address | home |
+| ⏳ à relire | Token API របស់ Bakong | Bakong API token | home |
+| ⏳ à relire | គណនី Bakong របស់អតិថិជន តាមការរាយការណ៍របស់ Bakong។ | Bakong account of the customer, as reported by Bakong. | home |
+| ⏳ à relire | Bakong បដិសេធ token (ផុតកំណត់?)៖ សូមបន្តវានៅក្នុងការកំណត់នៃចំណុចលក់។ | Bakong refuses the token (expired?): renew it in the Point of Sale settings. | home |
+| ⏳ à relire | គម្លាតសាច់ប្រាក់ | Cash difference | home |
+| ⏳ à relire | គម្លាតសាច់ប្រាក់ %(value)s៖ %(usd)s ជាដុល្លារ %(khr)s រៀល។ មូលហេតុ៖ %(reason)s | Cash difference of %(value)s: %(usd)s in dollars, %(khr)s riels. Reason: %(reason)s | home |
+| ⏳ à relire | គម្លាតសាច់ប្រាក់ដែលត្រូវពន្យល់ | Cash difference to explain | home |
+| ⏳ à relire | សាច់ប្រាក់ជាដុល្លារ និងរៀល | Cash in dollars and riels | home |
+| ⏳ à relire | សាច់ប្រាក់៖ ក្រដាសប្រាក់ដុល្លារដែលអតិថិជនប្រគល់ឱ្យ។ | Cash: dollar notes handed over by the customer. | home |
+| ⏳ à relire | សាច់ប្រាក់៖ ក្រដាសប្រាក់រៀលដែលអតិថិជនប្រគល់ឱ្យ។ KHQR ជារៀល៖ ចំនួនទឹកប្រាក់នៃកូដ QR។ | Cash: riel notes handed over by the customer. KHQR in riels: amount of the QR code. | home |
+| ⏳ à relire | ប្រាក់អាប់ជា | Change given in | home |
+| ⏳ à relire | ប្រាក់អាប់ជាដុល្លារ | Change in dollars | home |
+| ⏳ à relire | ប្រាក់អាប់ជារៀល | Change in riels | home |
+| ⏳ à relire | បានពិនិត្យជាមួយ Bakong នៅ | Checked at Bakong on | home |
+| ⏳ à relire | បានពិនិត្យដោយ Bakong | Checked by Bakong | home |
+| ⏳ à relire | សម្អាត | Clear | home |
+| ⏳ à relire | កំណត់ចំណាំពេលបិទ | Closing note | home |
+| ⏳ à relire | របាយការណ៍បិទម៉ាស៊ីនគិតលុយ | Closing report | home |
+| ⏳ à relire | របាយការណ៍បិទជាភាសាខ្មែរ និងអង់គ្លេស | Closing report in Khmer and English | home |
+| ⏳ à relire | ការកំណត់ | Config Settings | home |
+| ⏳ à relire | បញ្ជាក់ | Confirm | home, portal |
+| ⏳ à relire | បានបញ្ជាក់ដោយអ្នកគិតលុយ | Confirmed by the cashier | home |
+| ⏳ à relire | ការតភ្ជាប់ទៅម៉ាស៊ីនមេបានដាច់។ សូមពិនិត្យការតភ្ជាប់អ៊ីនធឺណិត។ | Connection to the server has been lost. Please check your internet connection. | home |
+| ⏳ à relire | បានរាប់ជាដុល្លារ និងរៀល | Counted in dollars and riels | home |
+| ⏳ à relire | រូបិយប័ណ្ណ | Currency | home |
+| ⏳ à relire | គម្លាតជាដុល្លារ | Difference in dollars | home |
+| ⏳ à relire | គម្លាតជារៀល | Difference in riels | home |
+| ⏳ à relire | គម្លាតដែលត្រូវពន្យល់ | Difference to explain | home |
+| ⏳ à relire | គម្លាត៖ | Difference: | home |
+| ⏳ à relire | បោះបង់ | Discard | account, auth_passkey_portal, auth_totp, home, portal |
+| ⏳ à relire | ឈ្មោះបង្ហាញ | Display Name | home |
+| ⏳ à relire | មិនត្រូវនឹងកូដ QR | Does not match the QR code | home |
+| ⏳ à relire | ដុល្លារ | Dollars | home |
+| ⏳ à relire | ដុល្លារ + រៀល | Dollars + riels | home |
+| ⏳ à relire | ដុល្លារ + រៀល៖ ដុល្លារគត់ជាក្រដាសប្រាក់ សេនជារៀល (កាក់ដុល្លារមិនចរាចរទេ)។ | Dollars + riels: whole dollars in notes, the cents in riels (US coins do not circulate). | home |
+| ⏳ à relire | ដុល្លារ និងរៀល | Dollars and riels | home |
+| ⏳ à relire | ដុល្លារ និងរៀលដែលរាប់បាន ដក ចំនួនរំពឹងទុក គិតជាដុល្លារ។ អវិជ្ជមាន៖ បាត់ប្រាក់។ | Dollars and riels counted minus expected, valued in dollars. Negative: money is missing. | home |
+| ⏳ à relire | ដុល្លាររាប់បាន | Dollars counted | home |
+| ⏳ à relire | ដុល្លាររំពឹងទុក | Dollars expected | home |
+| ⏳ à relire | ដុល្លាររំពឹងទុក (រួមទាំងប្រាក់ដើមគ្រា) | Dollars expected (with the opening float) | home |
+| ⏳ à relire | ដុល្លារបានទទួល | Dollars received | home |
+| ⏳ à relire | ទទេ៖ https://api-bakong.nbc.gov.kh។ បរិស្ថានសាកល្បង៖ https://sit-api-bakong.nbc.gov.kh។ | Empty: https://api-bakong.nbc.gov.kh. Test environment: https://sit-api-bakong.nbc.gov.kh. | home |
+| ⏳ à relire | ឈ្មោះជាភាសាអង់គ្លេស | English name | home |
+| ⏳ à relire | មិនអាចបង្កើតកូដ QR សម្រាប់ទូទាត់បានទេ | Failure to generate Payment QR Code | home |
+| ⏳ à relire | អត្រាថេររបស់ម៉ាស៊ីនគិតលុយ | Fixed till rate | home |
+| ⏳ à relire | ត្រូវអាប់ | Give back | home |
+| ⏳ à relire | ស្នាមម្រាមដៃនៃកូដ QR មិនត្រឹមត្រូវ។ | Invalid QR code fingerprint. | home |
+| ⏳ à relire | ការពិនិត្យ KHQR | KHQR check | home |
+| ⏳ à relire | ស្នាមម្រាមដៃ KHQR | KHQR fingerprint | home |
+| ⏳ à relire | ការទូទាត់ KHQR ចំនួន %(amount)s បានបញ្ជាក់ដោយអ្នកគិតលុយ៖ %(state)s។ សូមពិនិត្យក្នុងកម្មវិធីធនាគារ។ | KHQR payment of %(amount)s confirmed by the cashier: %(state)s. Check it in the banking app. | home |
+| ⏳ à relire | ការទូទាត់ KHQR | KHQR payments | home |
+| ⏳ à relire | ការទូទាត់ KHQR ដែលបានពិនិត្យជាមួយ Bakong | KHQR payments checked with Bakong | home |
+| ⏳ à relire | ការទូទាត់ KHQR ដែលបានបញ្ជាក់ដោយអ្នកគិតលុយ ត្រូវបានពិនិត្យម្តងទៀតជាមួយ Bakong រៀងរាល់យប់ (ដោយមាន token Bakong)។ ការទូទាត់ដែលរកមិនឃើញ ឬមិនត្រូវនឹងកូដ QR ត្រូវពិនិត្យក្នុងកម្មវិធីធនាគារ។ | KHQR payments confirmed by the cashier are checked again with Bakong every night (with a Bakong token). Those not found, or that do not match the QR code, need checking in the banking app. | home |
+| ⏳ à relire | ស្នាមម្រាមដៃ MD5 នៃកូដ KHQR ដែលបង្ហាញដល់អតិថិជន ដើម្បីរកការទូទាត់នៅ Bakong។ | MD5 fingerprint of the KHQR code shown to the customer, to find the payment at Bakong. | home |
+| ⏳ à relire | មិនអាចបង្កើតកូដ KHQR សម្រាប់គណនីធនាគាររបស់ %s បានទេ។ | No KHQR code can be generated for the bank account of %s. | home |
+| ⏳ à relire | គ្មានការទូទាត់ KHQR ត្រូវពិនិត្យទេ | No KHQR payment to check | home |
+| ⏳ à relire | គ្មានការតភ្ជាប់ទៅម៉ាស៊ីនមេ៖ សូមពិនិត្យការទូទាត់ក្នុងកម្មវិធីធនាគារ។ | No connection to the server: check the payment in the banking app. | home |
+| ⏳ à relire | គ្មានអត្រារៀលទេ៖ ម៉ាស៊ីនគិតលុយមិនអាចទទួលរៀលបានទេ។ | No riel rate available: the till cannot take riels. | home |
+| ⏳ à relire | គ្មានអត្រារៀលសម្រាប់ម៉ាស៊ីនគិតលុយទេ៖ កូដ QR មិនអាចស្នើរៀលបានទេ។ | No riel rate is available for the till: the QR code cannot ask for riels. | home |
+| ⏳ à relire | រកមិនឃើញនៅ Bakong | Not found at Bakong | home |
+| ⏳ à relire | អត្រាផ្លូវការប្រចាំថ្ងៃ | Official rate of the day | home |
+| ⏳ à relire | អត្រាផ្លូវការ៖ អត្រា USD/KHR ចុងក្រោយដែលអគ្គនាយកដ្ឋានពន្ធដារ (ឬធនាគារជាតិ) បានផ្សព្វផ្សាយ ដូចនៅលើវិក្កយបត្រ។ អត្រាថេរ៖ អត្រាដែលបិទនៅក្នុងហាង ឧទាហរណ៍ ៤ ០០០ រៀលក្នុងមួយដុល្លារ។ | Official rate: the last USD/KHR rate published by the GDT (or NBC), as on invoices. Fixed rate: the rate posted in the shop, for example 4,000 riels per dollar. | home |
+| ⏳ à relire | មានតែវិធីទូទាត់ដោយកូដ QR (EMV / KHQR) ប៉ុណ្ណោះ ដែលអាចស្នើរៀលបាន៖ %s។ | Only a QR code payment method (EMV / KHQR) can ask for riels: %s. | home |
+| ⏳ à relire | ប្រាក់ដើមគ្រាជាដុល្លារ | Opening float in dollars | home |
+| ⏳ à relire | ប្រាក់ដើមគ្រាជារៀល | Opening float in riels | home |
+| ⏳ à relire | បានបង់ពី | Paid from | home |
+| ⏳ à relire | វិធីទូទាត់ | Payment method | home |
+| ⏳ à relire | បានទទួលការទូទាត់ | Payment received | home |
+| ⏳ à relire | ការកំណត់ចំណុចលក់ | Point of Sale Configuration | home |
+| ⏳ à relire | ការបញ្ជាទិញនៅចំណុចលក់ | Point of Sale Orders | home |
+| ⏳ à relire | វិធីទូទាត់នៅចំណុចលក់ | Point of Sale Payment Methods | home |
+| ⏳ à relire | ការទូទាត់នៅចំណុចលក់ | Point of Sale Payments | home |
+| ⏳ à relire | វគ្គចំណុចលក់ | Point of Sale Session | home |
+| ⏳ à relire | បោះពុម្ពរបាយការណ៍បិទ | Print the closing report | home |
+| ⏳ à relire | ផលិតផល | Product | home |
+| ⏳ à relire | ឯកតារង្វាស់ផលិតផល | Product Unit of Measure | home |
+| ⏳ à relire | កូដ QR ជារៀល | QR code in riels | home |
+| ⏳ à relire | អត្រានៃប្រាក់ដើមគ្រា | Rate of the opening float | home |
+| ⏳ à relire | អត្រាដែលម៉ាស៊ីនគិតលុយប្រើថ្ងៃនេះ។ អានឡើងវិញរាល់ពេលបើកម៉ាស៊ីនគិតលុយ។ | Rate the till uses today. Read again each time the till is opened. | home |
+| ⏳ à relire | ស្លាកបង្កាន់ដៃ | Receipt labels | home |
+| ⏳ à relire | ឈ្មោះលើបង្កាន់ដៃ | Receipt names | home |
+| ⏳ à relire | បានទទួល | Received | home, sale_stock |
+| ⏳ à relire | នៅសល់ត្រូវបង់ | Remaining | home |
+| ⏳ à relire | នៅសល់ជារៀល | Remaining in riels | home |
+| ⏳ à relire | អត្រារៀល | Riel rate | home |
+| ⏳ à relire | ការបង្គត់រៀល | Riel rounding | home |
+| ⏳ à relire | រៀល | Riels | home |
+| ⏳ à relire | រៀលនៅម៉ាស៊ីនគិតលុយ | Riels at the till | home |
+| ⏳ à relire | រៀលរាប់បាន | Riels counted | home |
+| ⏳ à relire | រៀលរំពឹងទុក | Riels expected | home |
+| ⏳ à relire | រៀលរំពឹងទុក (រួមទាំងប្រាក់ដើមគ្រា) | Riels expected (with the opening float) | home |
+| ⏳ à relire | ចំនួនរៀលក្នុង ១ ដុល្លារ ដែលម៉ាស៊ីនគិតលុយប្រើសម្រាប់ការបញ្ជាទិញនេះ។ | Riels for 1 US dollar, used by the till for this order. | home |
+| ⏳ à relire | ចំនួនរៀលក្នុង ១ ដុល្លារ ប្រើនៅពេលអត្រាម៉ាស៊ីនគិតលុយថេរ។ | Riels for 1 US dollar, used when the till rate is fixed. | home |
+| ⏳ à relire | វគ្គ | Session | home |
+| ⏳ à relire | ទំហំនៃគម្លាត ខ្វះ ឬលើស៖ ពេលបូកបញ្ចូលគ្នា ការខ្វះ និងការលើសមិនទូទាត់គ្នាទេ។ | Size of the difference, missing or extra: added up, shortages and surpluses do not cancel out. | home |
+| ⏳ à relire | ក្រដាសប្រាក់រៀលតូចបំផុតដែលអាប់ឱ្យ។ ចំនួនត្រូវបង់ជារៀលត្រូវបង្គត់ឡើងតាមនេះ ប្រាក់អាប់ជារៀលត្រូវបង្គត់ទៅជិតបំផុត។ | Smallest riel note given back. Amounts to pay in riels are rounded up to it, change in riels to the nearest. | home |
+| ⏳ à relire | ក្រុមពន្ធ | Tax Group | home |
+| ⏳ à relire | មិនអាចទាក់ទងសេវា Bakong បានទេ៖ សូមពិនិត្យការទូទាត់ក្នុងកម្មវិធីធនាគារ។ | The Bakong service cannot be reached: check the payment in the banking app. | home |
+| ⏳ à relire | កូដ KHQR ស្នើចំនួនទឹកប្រាក់ជារៀល ប្តូរតាមអត្រាម៉ាស៊ីនគិតលុយ ហើយបង្គត់ឡើងតាមការបង្គត់រៀល។ បើមិនដូច្នោះទេ វាស្នើជាដុល្លារ។ | The KHQR code asks for the amount in riels, converted at the till rate and rounded up to the riel rounding. Otherwise it asks for dollars. | home |
+| ⏳ à relire | គម្លាតសាច់ប្រាក់គឺ %(value)s (%(usd)s និង %(khr)s)។ សូមសរសេរមូលហេតុក្នុងកំណត់ចំណាំពេលបិទ។ | The cash difference is %(value)s (%(usd)s and %(khr)s). Write the reason in the closing note. | home |
+| ⏳ à relire | គម្លាតសាច់ប្រាក់លើសកម្រិតរបស់ម៉ាស៊ីនគិតលុយ៖ កំណត់ចំណាំពេលបិទពន្យល់វា។ | The cash difference is above the threshold of the till: the closing note explains it. | home |
+| ⏳ à relire | អត្រាថេររបស់ម៉ាស៊ីនគិតលុយត្រូវតែធំជាងសូន្យ។ | The fixed till rate must be greater than zero. | home |
+| ⏳ à relire | ការបង្គត់រៀលត្រូវតែធំជាងសូន្យ។ | The riel rounding must be greater than zero. | home |
+| ⏳ à relire | ម៉ាស៊ីនគិតលុយលក់ជាដុល្លារ ហើយទទួលរៀលផងដែរ។ ប្រាក់អាប់៖ ដុល្លារគត់ជាក្រដាសប្រាក់ សេនជារៀល។ | The till sells in dollars and also accepts riels. Change: whole dollars in notes, the cents in riels. | home |
+| ⏳ à relire | វិធីទូទាត់នេះមិនត្រូវបានកំណត់ឱ្យបង្កើតកូដ QR ទេ។ | This payment method is not configured to generate QR codes. | home |
+| ⏳ à relire | វគ្គនេះបានបិទរួចហើយ។ | This session is already closed. | home |
+| ⏳ à relire | វគ្គនេះបានបើករួចហើយ។ | This session is already open. | home |
+| ⏳ à relire | អត្រាម៉ាស៊ីនគិតលុយ | Till rate | home |
+| ⏳ à relire | អត្រាម៉ាស៊ីនគិតលុយ (រៀលក្នុងមួយដុល្លារ) | Till rate (riels per dollar) | home |
+| ⏳ à relire | ម៉ាស៊ីនគិតលុយ៖ ពិនិត្យការទូទាត់ KHQR ដែលបានបញ្ជាក់ដោយដៃ | Till: check KHQR payments confirmed by hand | home |
+| ⏳ à relire | ត្រូវពិនិត្យ | To check | home |
+| ⏳ à relire | Token នៃ API Bakong របស់ធនាគារជាតិនៃកម្ពុជា (មានសុពលភាព ៩០ ថ្ងៃ)។ ជាមួយវា ម៉ាស៊ីនគិតលុយដឹងដោយខ្លួនឯងថាកូដ KHQR ត្រូវបានបង់។ | Token of the Bakong API of the National Bank of Cambodia (valid 90 days). With it, the till sees by itself that a KHQR code has been paid. | home |
+| ⏳ à relire | សរុប | Total | account, home, sale |
+| ⏳ à relire | ការបកប្រែស្លាកបង្កាន់ដៃ (បារាំង រុស្ស៊ី ចិន) តាមភាសារបស់អតិថិជន។ | Translations of the receipt labels (French, Russian, Chinese), chosen by the customer's language. | home |
+| ⏳ à relire | ចម្លើយមិនរំពឹងទុកពី Bakong៖ សូមពិនិត្យការទូទាត់ក្នុងកម្មវិធីធនាគារ។ | Unexpected answer from Bakong: check the payment in the banking app. | home |
+| ⏳ à relire | កំពុងរង់ចាំការទូទាត់ ពិនិត្យជាមួយ Bakong… | Waiting for the payment, checked with Bakong… | home |
+| ⏳ à relire | ដោយមាន token API Bakong ម៉ាស៊ីនគិតលុយបញ្ជាក់ការទូទាត់ KHQR ភ្លាមៗពេលវាមកដល់។ បើគ្មាន អ្នកគិតលុយជាអ្នកបញ្ជាក់។ | With a Bakong API token, the till confirms a KHQR payment as soon as it arrives. Without it, the cashier confirms it. | home |
+| ⏳ à relire | និង | and | home |
 | ⏳ à relire | ទាញយករបាយការណ៍ (PDF) | Download the report (PDF) | home |
 | ⏳ à relire | ម៉ាក | Brand | home |
 | ⏳ à relire | ប្រភេទ | Category | account, helpdesk_mgmt, home |
@@ -383,7 +506,6 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | តាមវេជ្ជបញ្ជា | Prescription only | home |
 | ⏳ à relire | បញ្ជីតម្លៃ | Pricelist | home |
 | ⏳ à relire | បោះពុម្ពលើបង្កាន់ដៃ និងឯកសារ ពីលើឈ្មោះជាភាសាអង់គ្លេស។ | Printed on receipts and documents, above the English name. | home |
-| ⏳ à relire | ផលិតផល | Product | home |
 | ⏳ à relire | ខេត្ត | Province | home |
 | ⏳ à relire | ថ្នាំជំរុញចិត្ត | Psychoanaleptics | home |
 | ⏳ à relire | ថ្នាំបន្ធូរចិត្ត | Psycholeptics | home |
@@ -625,7 +747,6 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | មិនសួរ | Not asked | home |
 | ⏳ à relire | ឡូត៍មិនគ្រប់គ្រាន់ ៖ បរិមាណត្រូវបានបែងចែកទៅឡូត៍បន្ទាប់ (ផុតកំណត់មុន លក់មុន)។ %s | Not enough left in the lot: split over the next lots (first to expire first). %s | home |
 | ⏳ à relire | លេខអាជ្ញាប័ណ្ណដែលកំពុងមានសុពលភាព បោះពុម្ពលើបង្កាន់ដៃ។ | Number of the licence in force, printed on receipts. | home |
-| ⏳ à relire | អត្រាផ្លូវការប្រចាំថ្ងៃ | Official rate of the day | home |
 | ⏳ à relire | អត្រាផ្លូវការ៖ អត្រា USD/KHR ចុងក្រោយដែលអគ្គនាយកដ្ឋានពន្ធដារ (ឬធនាគារជាតិ) បានប្រកាស ដូចនៅលើវិក្កយបត្រ។ អត្រាថេរ៖ អត្រាដែលបិទនៅហាង ឧ. 4,000 រៀលក្នុង 1 ដុល្លារ។ | Official rate: the last USD/KHR rate published by the GDT (or NBC), as on invoices. Fixed rate: the rate posted in the shop, for example 4,000 riels per dollar. | home |
 | ⏳ à relire | អត្រាផ្លូវការ៖ អត្រា USD/KHR ចុងក្រោយដែលអគ្គនាយកដ្ឋានពន្ធដារ (ឬធនាគារជាតិ) បានប្រកាស។ អត្រាថេរ៖ អត្រាដែលបិទនៅឱសថស្ថាន ឧ. 4,000 រៀលក្នុង 1 ដុល្លារ។ | Official rate: the last USD/KHR rate published by the GDT (or NBC). Fixed rate: the rate posted in the pharmacy, for example 4,000 riels per dollar. | home |
 | ⏳ à relire | គ្មានអ៊ីនធឺណិត ៖ ម៉ាស៊ីនមេមិនអាចពិនិត្យលេខកូដផ្ទៀងផ្ទាត់បានទេ។ សូមវាយលេខ PIN បេឡារបស់ឱសថការីជំនួសវិញ ៖ ការចែកចាយនឹងត្រូវបានរាយការណ៍ដើម្បីត្រួតពិនិត្យ។ | Offline: the server cannot check the validation code. Enter the pharmacist's till PIN instead; the dispensing will be flagged for review. | home |
@@ -654,7 +775,6 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | រូបថតវេជ្ជបញ្ជា (ស្រេចចិត្ត) | Photo of the prescription (optional) | home |
 | ⏳ à relire | បន្ទាត់ការបញ្ជាទិញនៃផ្ទាំងលក់ | Point of Sale Order Lines | home |
 | ⏳ à relire | ការបញ្ជាទិញនៃផ្ទាំងលក់ | Point of Sale Orders | home |
-| ⏳ à relire | ការទូទាត់នៅចំណុចលក់ | Point of Sale Payments | home |
 | ⏳ à relire | វគ្គនៃផ្ទាំងលក់ | Point of Sale Session | home |
 | ⏳ à relire | វេជ្ជបណ្ឌិតចេញវេជ្ជបញ្ជា | Prescriber | home |
 | ⏳ à relire | វេជ្ជបញ្ជា %s | Prescription %s | home |
@@ -709,7 +829,6 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | ឱសថការីនេះគ្មានលេខ PIN ទេ៖ សូមកំណត់នៅលើបុគ្គលិក (ផ្ទាំងការកំណត់ធនធានមនុស្ស)។ | This pharmacist has no PIN: set it on the employee (HR Settings tab). | home |
 | ⏳ à relire | ឱសថការីនេះគ្មានលេខកូដផ្ទៀងផ្ទាត់ទេ ៖ សូមកំណត់វានៅលើទម្រង់បុគ្គលិក។ | This pharmacist has no validation code: set it on the employee form. | home |
 | ⏳ à relire | តែលេខ PIN បេឡាប៉ុណ្ណោះ (មិនណែនាំ) | Till PIN only (not recommended) | home |
-| ⏳ à relire | ត្រូវពិនិត្យ | To check | home |
 | ⏳ à relire | លេខកូដខុសច្រើនពេក ៖ ឱសថការីនេះត្រូវបានបិទ 15 នាទី។ | Too many wrong codes: this pharmacist is blocked for 15 minutes. | home |
 | ⏳ à relire | ឯកតា | Unit | home |
 | ⏳ à relire | ការអនុម័តត្រូវបានបិទរហូតដល់ | Validation blocked until | home |
@@ -840,7 +959,6 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | ការរាប់បានបញ្ចប់ | Counting finished | home |
 | ⏳ à relire | ការរាប់បានបញ្ចប់ដោយ %(user)s៖ រាប់បាន %(counted)s ជួរ មិនទាន់រាប់ %(left)s ជួរ។ | Counting finished by %(user)s: %(counted)s line(s) counted, %(left)s not counted. | home |
 | ⏳ à relire | បង្កើតការដឹកជញ្ជូនពីឱសថស្ថានប្រភព (ឡូត៍ផុតកំណត់មុន យកមុន) និងការទទួលនៅទីនេះ។ | Creates the delivery at the source pharmacy (lots picked first-expiry-first-out) and the receipt here. | home |
-| ⏳ à relire | រូបិយប័ណ្ណ | Currency | home |
 | ⏳ à relire | កំណត់ត្រាអតិថិជនរបស់អ្នកជំងឺ ប្រសិនបើមាន។ | Customer record of the patient, if they have one. | home |
 | ⏳ à relire | ខូចខាត | Damaged | home |
 | ⏳ à relire | កាលបរិច្ឆេទនៃការរាប់ចុងក្រោយដែលបានបញ្ជាក់នៃផលិតផលនេះ មុនការរាប់នេះ។ | Date of the last validated count of this product before this one. | home |
@@ -935,7 +1053,6 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | ដុតកម្ទេច | Incineration | home |
 | ⏳ à relire | កំពុងមកដល់ | Incoming | home |
 | ⏳ à relire | ការសម្រេចផ្ទៃក្នុង | Internal decision | home |
-| ⏳ à relire | ការទូទាត់ KHQR | KHQR payments | home |
 | ⏳ à relire | ការរាប់សារធាតុញៀនចុងក្រោយ | Last narcotics count | home |
 | ⏳ à relire | ការលក់ចុងក្រោយ | Last sale | home |
 | ⏳ à relire | ឆ្នាំមុន ការលក់នៃ 30 ថ្ងៃខាងមុខ ធៀបនឹង 30 ថ្ងៃកន្លងមក ៖ ការប្រែប្រួលនៃឱសថស្ថានទាំងមូល គុណនឹងការប្រែប្រួលនៃផលិតផលនេះនៅគ្រប់ឱសថស្ថាន។ រាប់តិចជាង នៅពេលការលក់ឆ្នាំមុនមានតិច ឬមិនទៀងទាត់ ៖ ចន្លោះ 0.5 និង 3 ៖ 1 ៖ គ្មានការលក់ឆ្នាំមុននៅពេលនោះ។ | Last year, sales of the coming 30 days compared with the past 30 days: change of the whole pharmacy, times the change of this product in all pharmacies. Counts less when last year's sales were few or irregular; between 0.5 and 3; 1: no sale last year at that time. | home |
@@ -1072,7 +1189,6 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | ឱសថស្ថាននៃសាខាដែលម៉ាស៊ីនគិតលុយនេះជាកម្មសិទ្ធិ។ | Pharmacy of the branch this till belongs to. | home |
 | ⏳ à relire | ឱសថស្ថានដែលទទួលទំនិញពីអ្នកផ្គត់ផ្គង់។ | Pharmacy receiving goods from a supplier. | home |
 | ⏳ à relire | ទីកន្លែង | Place | home |
-| ⏳ à relire | ការបញ្ជាទិញនៅចំណុចលក់ | Point of Sale Orders | home |
 | ⏳ à relire | របាយការណ៍ការបញ្ជាទិញនៃផ្ទាំងលក់ | Point of Sale Orders Report | home |
 | ⏳ à relire | រៀបចំការប្រមូលមកវិញ | Prepare a recall | home |
 | ⏳ à relire | រៀបចំការប្រគល់វិញ | Prepare the return | home |
@@ -1192,7 +1308,6 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | ផ្ញើទៅក្រសួងសុខាភិបាល | Sent to the Ministry of Health | home |
 | ⏳ à relire | ធ្ងន់ធ្ងរ | Serious | home |
 | ⏳ à relire | ភាពធ្ងន់ធ្ងរ | Seriousness | home |
-| ⏳ à relire | វគ្គ | Session | home |
 | ⏳ à relire | ភេទ | Sex | home |
 | ⏳ à relire | ឡូត៍ជិតផុតកំណត់ដែលបានយល់ព្រមទទួល | Short-dated lots accepted | home |
 | ⏳ à relire | ឡូត៍ជិតផុតកំណត់យល់ព្រមទទួលដោយ | Short-dated lots accepted by | home |
@@ -1281,7 +1396,6 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | បានជូនដំណឹង | Told | home |
 | ⏳ à relire | ជូនដំណឹងដោយ | Told by | home |
 | ⏳ à relire | ជូនដំណឹងនៅ | Told on | home |
-| ⏳ à relire | សរុប | Total | account, home, sale |
 | ⏳ à relire | ការផ្ទេរ | Transfer | home |
 | ⏳ à relire | ការផ្ទេរ %s | Transfer %s | home |
 | ⏳ à relire | ការផ្ទេររវាងឱសថស្ថាន | Transfer between pharmacies | home |
@@ -1321,7 +1435,6 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | គ្មានវេជ្ជបញ្ជា | Without prescription | home |
 | ⏳ à relire | សាក្សី | Witness | home |
 | ⏳ à relire | អ្នកអាចបញ្ចូលបរិមាណបានតែលើការរាប់ដែលកំពុងដំណើរការ ហើយបានប្រគល់ឱ្យអ្នកប៉ុណ្ណោះ។ | You can only enter quantities on a count in progress that is assigned to you. | home |
-| ⏳ à relire | និង | and | home |
 | ⏳ à relire | ថ្ងៃ, | days, | home |
 | ⏳ à relire | ថ្ងៃ, B រៀងរាល់ | days, B every | home |
 | ⏳ à relire | ថ្ងៃ, C រៀងរាល់ | days, C every | home |
@@ -1372,7 +1485,7 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 
 Pages standard de l'espace client, fenêtres et courriels d'Odoo et des modules OCA. À corriger dans `addons/chantrea_portail/i18n_clients/km.po` (la colonne indique le module d'origine).
 
-0 / 555 textes relus.
+0 / 552 textes relus.
 
 | Statut | Khmer | Anglais | Module(s) |
 |---|---|---|---|
@@ -1399,7 +1512,6 @@ Pages standard de l'espace client, fenêtres et courriels d'Odoo et des modules 
 | ⏳ à relire | ប្រវត្តិទំនាក់ទំនង | Communication history | account, helpdesk_mgmt, sale |
 | ⏳ à relire | កិច្ចសន្យា | Contracts | account, contract |
 | ⏳ à relire | អតិថិជន៖ | Customer: | account, contract |
-| ⏳ à relire | បោះបង់ | Discard | account, auth_passkey_portal, auth_totp, portal |
 | ⏳ à relire | បញ្ចុះតម្លៃ (%) | Discount (%) | account, contract |
 | ⏳ à relire | តាមដាន ទាញយក ឬបង់វិក្កយបត្ររបស់យើង | Follow, download or pay our invoices | account |
 | ⏳ à relire | តាមដាន ទាញយក ឬបង់វិក្កយបត្ររបស់លោកអ្នក | Follow, download or pay your invoices | account |
@@ -1777,7 +1889,6 @@ Pages standard de l'espace client, fenêtres et courriels d'Odoo et des modules 
 | ⏳ à relire | ការផ្ទៀងផ្ទាត់បរាជ័យ | Check failed | portal |
 | ⏳ à relire | ចុចទីនេះដើម្បីមើលឯកសាររបស់លោកអ្នក។ | Click here to see your document. | portal |
 | ⏳ à relire | ឈ្មោះក្រុមហ៊ុន | Company Name | portal |
-| ⏳ à relire | បញ្ជាក់ | Confirm | portal |
 | ⏳ à relire | ព័ត៌មានទំនាក់ទំនង | Contact Details | portal |
 | ⏳ à relire | មិនអាចរក្សាទុកឯកសារ %s បានទេ | Could not save file %s | portal |
 | ⏳ à relire | អាសយដ្ឋានដឹកជញ្ជូន | Delivery Address | portal |
@@ -1873,7 +1984,6 @@ Pages standard de l'espace client, fenêtres et courriels d'Odoo et des modules 
 | ⏳ à relire | ដកមួយ | Remove one | sale_management |
 | ⏳ à relire | កំពុងរង់ចាំមកដល់ | Awaiting arrival | sale_stock |
 | ⏳ à relire | កំពុងរៀបចំ | Preparation | sale_stock |
-| ⏳ à relire | បានទទួល | Received | sale_stock |
 | ⏳ à relire | បានដឹកចេញ | Shipped | sale_stock |
 | ⏳ à relire | បានដឹកជញ្ជូន | Delivered | sale_stock |
 | ⏳ à relire | ការដឹកជញ្ជូនចុងក្រោយ | Last Delivery Orders | sale_stock |
