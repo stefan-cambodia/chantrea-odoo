@@ -129,6 +129,13 @@ pharmaciens et aux managers ; chacun ne voit que ses pharmacies.
   recall** ouvre une fiche de rappel en brouillon (D57, hypothèse : destinataire et formulaire officiel
   à faire valider).
 
+## Dépôts en banque (menu *Stock and registers*, lot 11)
+
+- **Bank deposits** : dépôt des espèces à la banque — date, dollars et riels, banque, bordereau ;
+  validé par un pharmacien (`DEP/<code>/<année>/<n°>`). La fiche de la pharmacie montre les **espèces
+  à déposer** : comptées à chaque clôture, fond déduit, moins les dépôts, depuis la date de départ des
+  réglages ; rappel quotidien au pharmacien responsable au-delà de 500 $ (réglage) (D62).
+
 ## Rapports et tableau de bord (menu *Reporting*)
 
 - Ventes par pharmacie (analyse native des ventes de caisse : pharmacie, caisse, session, vendeur, mois ;
@@ -143,6 +150,9 @@ pharmaciens et aux managers ; chacun ne voit que ses pharmacies.
 - Ordonnances et dérogations par pharmacie et par mois ; périmés.
 - **Losses** : valeur au coût des médicaments détruits (procès-verbaux validés), par pharmacie et par mois.
 - **Stock variances** : démarque constatée aux comptages (voir ci-dessus).
+- **Cash differences** : écarts de caisse des sessions clôturées, par pharmacie, caisse, mois,
+  responsable ; **KHQR payments** : paiements KHQR à vérifier ; **Discounts and refunds** : remises,
+  retours et lignes effacées par employé, accord du pharmacien (lot 11).
 - Tableau de bord : cartes des pharmacies (caisses, ventes du jour, sessions ouvertes, lots bientôt périmés,
   lots périmés en stock, licence).
 

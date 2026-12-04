@@ -235,9 +235,13 @@ Module `chantrea_caisse` (Point de vente d'Odoo). La caisse vend en dollars et a
   khmer + langue du client de la vente (khmer + anglais sans client), quelle que soit la langue
   de la caissière.
 - Comptabilité : un seul tiroir, compté en dollars par Odoo. Les riels reçus et rendus sont
-  enregistrés sur chaque vente. À la clôture : riels reçus − rendus, dollars attendus, et deux
-  cases « $ » et « ៛ » qui remplissent le comptage (compter exactement les billets attendus ne
-  crée aucun écart). Le fond de caisse est compté avec les dollars.
+  enregistrés sur chaque vente. **Ouverture** : fond de caisse saisi en dollars et en riels.
+  **Clôture** : dollars et riels attendus (fond compris), comptage obligatoire des deux (compter
+  exactement les billets attendus ne crée aucun écart) ; la session garde l'attendu, le compté et
+  l'écart de chaque devise, et leur valeur en dollars. Au-delà d'un seuil par caisse (« Cash
+  difference to explain », 2 $ par défaut), la note de clôture est exigée et l'écart est noté.
+  **Rapport de clôture** khmer / anglais (« Closing report » à la clôture et sur la session) :
+  ventes, retours, remises, paiements par moyen, tiroir dans les deux devises, écarts.
 - **KHQR** (Bakong, Banque nationale du Cambodge) : mode de paiement « Application bancaire (code QR) »
   sur un journal de banque dont le compte porte votre identifiant Bakong. Case « QR code en riels » :
   le QR demande des riels au taux de la caisse, sinon des dollars. Le client scanne avec
@@ -248,6 +252,9 @@ Module `chantrea_caisse` (Point de vente d'Odoo). La caisse vend en dollars et a
   référence Bakong est gardée sur le paiement (« ID de transaction »). Sans jeton, ou si Bakong ne
   répond pas, la caissière confirme quand le paiement apparaît. La référence du QR est le numéro
   du ticket. Le même compte sert au QR code des factures (paiement des factures non vérifié).
+  Chaque paiement KHQR garde son état (vérifié par Bakong, ou confirmé à la main) et l'empreinte du
+  QR ; chaque nuit, ceux confirmés à la main sont redemandés à Bakong, et ceux qu'il ne connaît pas
+  sont signalés (Point de vente › Commandes › « KHQR payments »).
   Réglage pas à pas : [docs/DEPLOIEMENT.md](docs/DEPLOIEMENT.md), étape 6 bis.
 - Odoo 19 produit des QR codes KHQR que le SDK de la Banque nationale refuse dans certains cas ;
   corrigé dans `chantrea_kh/models/res_partner_bank.py` (voir

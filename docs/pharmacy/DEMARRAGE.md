@@ -27,6 +27,11 @@ prévu ici.
   D43), police khmère du ticket, seuils
   des rappels de péremption, quarantaine automatique, seuil d'approbation des écarts de comptage
   (20 $), fréquences du comptage tournant (A 30 jours, B 90, C 180) et produits par feuille (30).
+- Contrôle de caisse (lot 11) : plafond de remise sans accord (10 %), retours approuvés par un
+  pharmacien (oui), alerte sur les retours (5 % des ventes), date de départ et seuil du rappel des
+  dépôts en banque (500 $) ; sur chaque caisse (*Point of Sale › Configuration › Settings*), l'écart
+  de caisse à expliquer (2 $). Odoo réserve la clôture aux « Employees with manager access » de la caisse
+  (les managers des pharmacies y sont ajoutés d'office).
 - Taux USD/KHR du jour présent (*Invoicing › Configuration*), récupéré chaque jour sur le site de la
   GDT.
 
@@ -88,7 +93,11 @@ par un ajustement d'inventaire : registre des stupéfiants et valeur du stock pa
 
 ## 8. Au quotidien
 
-- Ouvrir et clôturer les sessions de caisse (comptage des dollars et des riels).
+- Ouvrir la caisse avec le fond en dollars et en riels ; la clôturer en comptant les deux (un
+  employé « manager access » de la caisse), motif obligatoire au-delà de 2 $ d'écart ;
+  imprimer le rapport de clôture. Puis déposer les espèces à la banque (*Stock and registers ›
+  Bank deposits*, bordereau).
+- Chaque semaine : *Reporting › Cash differences*, *KHQR payments*, *Discounts and refunds*.
 - Réception d'une commande fournisseur : **Scan boxes** (codes GS1 des boîtes) ou saisie du lot et de la
   **date imprimée sur la boîte** ; un lot périmé est refusé, un lot qui périme dans moins de 180 jours
   (réglable) demande **Accept short-dated lots** par un pharmacien.

@@ -55,6 +55,20 @@ Consentement (obligatoire avant toute donnée de santé), allergies (classes ATC
 santé (réservées aux pharmaciens), bouton « Dispensings » : ordonnances et dérogations du patient. Les
 allergies sont lues par la caisse pour l'alerte ; rien d'autre n'y est chargé.
 
+## Contrôle de caisse (lot 11)
+
+- **Clôture** en dollars et en riels (`chantrea_caisse`, D58) : au-delà du seuil, le pharmacien
+  responsable reçoit une activité. L'écart est attribué au **responsable de la session**, l'employé
+  connecté au comptage de clôture ; la session liste les employés qui ont encaissé (D59). Odoo réserve
+  la clôture aux « Employees with manager access » de la caisse (les managers y sont ajoutés d'office).
+- **Remises et retours** (D61) : au-delà du plafond de remise (10 % par défaut) et pour tout retour
+  (réglage), la caisse demande avant le paiement le motif et l'accord d'un pharmacien — son code de
+  validation vérifié par le serveur, jeton lié à la vente ; hors ligne, son PIN, signalé. Une ligne
+  saisie puis effacée avant le paiement est journalisée avec la vente. Chaque lundi, un employé dont
+  les retours dépassent 5 % de ses ventes (réglage) est signalé aux managers.
+- **KHQR** (D60) : un paiement confirmé à la main que Bakong ne connaît pas la nuit suivante arrive
+  au pharmacien responsable.
+
 ## Au serveur (réception d'une vente)
 
 La vente n'est **jamais refusée** (elle est payée). Les écarts aux règles **en vigueur** (selon les
@@ -62,7 +76,8 @@ réglages ci-dessous) sont notés sur la commande (« Pharmacy
 check », filtre « To check »), dans son historique, et une activité est créée pour le pharmacien
 responsable sur la fiche de la pharmacie : médicament sur ordonnance sans délivrance, stupéfiant sur
 dérogation, validation par un non-pharmacien, ordonnance incomplète, dérogation sans motif, lot périmé,
-rappelé ou inconnu, visa invalide en mode « blocage ».
+rappelé ou inconnu, visa invalide en mode « blocage », remise au-delà du plafond ou retour sans accord d'un
+pharmacien, accord non vérifié par le serveur.
 
 ## Configuration
 

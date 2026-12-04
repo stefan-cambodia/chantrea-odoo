@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 03:47+0000\n"
-"PO-Revision-Date: 2026-12-04 03:47+0000\n"
+"POT-Creation-Date: 2026-12-04 06:07+0000\n"
+"PO-Revision-Date: 2026-12-04 06:07+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -90,6 +90,14 @@ msgstr ""
 msgid ""
 "%(qty)s of the recalled lots is still in the pharmacies: send it back or "
 "destroy it, or give the reason for closing anyway."
+msgstr ""
+
+#. module: chantrea_pharmacie_registres
+#. odoo-python
+#: code:addons/chantrea_pharmacie_registres/models/depot_banque.py:0
+msgid ""
+"%(usd)s in dollars and %(khr)s riels since the last deposits (alert above "
+"%(limit)s). Record the deposit in Stock and registers › Bank deposits."
 msgstr ""
 
 #. module: chantrea_pharmacie_registres
@@ -285,6 +293,18 @@ msgstr ""
 
 #. module: chantrea_pharmacie_registres
 #. odoo-python
+#: code:addons/chantrea_pharmacie_registres/models/depot_banque.py:0
+msgid "A validated deposit cannot be cancelled: record a correction instead."
+msgstr ""
+
+#. module: chantrea_pharmacie_registres
+#. odoo-python
+#: code:addons/chantrea_pharmacie_registres/models/depot_banque.py:0
+msgid "A validated deposit cannot be deleted."
+msgstr ""
+
+#. module: chantrea_pharmacie_registres
+#. odoo-python
 #: code:addons/chantrea_pharmacie_registres/models/destruction.py:0
 msgid "A validated destruction cannot be cancelled: the goods are gone."
 msgstr ""
@@ -315,6 +335,7 @@ msgid "Accept short-dated lots"
 msgstr ""
 
 #. module: chantrea_pharmacie_registres
+#: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_depot_banque__message_needaction
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_destruction__message_needaction
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_effet_indesirable__message_needaction
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_inventaire__message_needaction
@@ -482,6 +503,7 @@ msgstr ""
 
 #. module: chantrea_pharmacie_registres
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_inventaire__approuve_par_id
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.remises_retours_view_search
 msgid "Approved by"
 msgstr ""
 
@@ -496,6 +518,7 @@ msgid "At the cost of the product in the pharmacy."
 msgstr ""
 
 #. module: chantrea_pharmacie_registres
+#: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_depot_banque__message_attachment_count
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_destruction__message_attachment_count
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_effet_indesirable__message_attachment_count
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_inventaire__message_attachment_count
@@ -530,6 +553,26 @@ msgid "Balance"
 msgstr ""
 
 #. module: chantrea_pharmacie_registres
+#: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_depot_banque__banque
+msgid "Bank"
+msgstr ""
+
+#. module: chantrea_pharmacie_registres
+#: model:ir.model,name:chantrea_pharmacie_registres.model_chantrea_depot_banque
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.depot_banque_view_form
+msgid "Bank deposit"
+msgstr ""
+
+#. module: chantrea_pharmacie_registres
+#: model:ir.actions.act_window,name:chantrea_pharmacie_registres.action_depots_banque
+#: model:ir.ui.menu,name:chantrea_pharmacie_registres.menu_depots_banque
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.depot_banque_view_list
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.depot_banque_view_search
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.res_config_settings_view_form
+msgid "Bank deposits"
+msgstr ""
+
+#. module: chantrea_pharmacie_registres
 #: model:ir.model.fields.selection,name:chantrea_pharmacie_registres.selection__chantrea_effet_indesirable__gravite__birth_defect
 msgid "Birth defect"
 msgstr ""
@@ -542,6 +585,7 @@ msgstr ""
 
 #. module: chantrea_pharmacie_registres
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_couverture_stock__company_id
+#: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_depot_banque__company_id
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_destruction__company_id
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_destruction_ligne__company_id
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_effet_indesirable__company_id
@@ -555,6 +599,7 @@ msgid "Branch"
 msgstr ""
 
 #. module: chantrea_pharmacie_registres
+#: model:ir.model.fields,help:chantrea_pharmacie_registres.field_chantrea_depot_banque__company_id
 #: model:ir.model.fields,help:chantrea_pharmacie_registres.field_chantrea_destruction__company_id
 #: model:ir.model.fields,help:chantrea_pharmacie_registres.field_chantrea_destruction_ligne__company_id
 #: model:ir.model.fields,help:chantrea_pharmacie_registres.field_chantrea_effet_indesirable__company_id
@@ -595,6 +640,7 @@ msgid "Can be transferred"
 msgstr ""
 
 #. module: chantrea_pharmacie_registres
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.depot_banque_view_form
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.destruction_view_form
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.effet_indesirable_view_form
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.inventaire_view_form
@@ -606,11 +652,54 @@ msgid "Cancel"
 msgstr ""
 
 #. module: chantrea_pharmacie_registres
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_registres.selection__chantrea_depot_banque__state__cancel
 #: model:ir.model.fields.selection,name:chantrea_pharmacie_registres.selection__chantrea_destruction__state__cancel
 #: model:ir.model.fields.selection,name:chantrea_pharmacie_registres.selection__chantrea_effet_indesirable__state__cancel
 #: model:ir.model.fields.selection,name:chantrea_pharmacie_registres.selection__chantrea_inventaire__state__cancel
 #: model:ir.model.fields.selection,name:chantrea_pharmacie_registres.selection__chantrea_rappel__state__cancel
 msgid "Cancelled"
+msgstr ""
+
+#. module: chantrea_pharmacie_registres
+#: model:ir.model.fields,help:chantrea_pharmacie_registres.field_chantrea_pharmacie__a_deposer_valeur
+msgid ""
+"Cash counted at each closing since the start date of the settings, opening "
+"float deducted, minus the validated bank deposits; riels at the rate of the "
+"tills."
+msgstr ""
+
+#. module: chantrea_pharmacie_registres
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.res_config_settings_view_form
+msgid ""
+"Cash counted at each closing, opening float deducted, minus the bank "
+"deposits. Each day, a reminder above the threshold."
+msgstr ""
+
+#. module: chantrea_pharmacie_registres
+#: model:ir.actions.act_window,name:chantrea_pharmacie_registres.action_ecarts_caisse
+#: model:ir.ui.menu,name:chantrea_pharmacie_registres.menu_ecarts_caisse
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.ecart_caisse_view_graph
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.ecart_caisse_view_list
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.ecart_caisse_view_pivot
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.ecart_caisse_view_search
+msgid "Cash differences"
+msgstr ""
+
+#. module: chantrea_pharmacie_registres
+#: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_pharmacie__a_deposer_valeur
+msgid "Cash to deposit"
+msgstr ""
+
+#. module: chantrea_pharmacie_registres
+#. odoo-python
+#: code:addons/chantrea_pharmacie_registres/models/depot_banque.py:0
+msgid "Cash to deposit at the bank: %s"
+msgstr ""
+
+#. module: chantrea_pharmacie_registres
+#: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_res_company__chantrea_depots_depuis
+#: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_res_config_settings__chantrea_depots_depuis
+msgid "Cash to deposit counted from"
 msgstr ""
 
 #. module: chantrea_pharmacie_registres
@@ -671,8 +760,22 @@ msgid "Closed"
 msgstr ""
 
 #. module: chantrea_pharmacie_registres
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.ecart_caisse_view_search
+msgid "Closed by"
+msgstr ""
+
+#. module: chantrea_pharmacie_registres
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_rappel__date_cloture
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.ecart_caisse_view_search
 msgid "Closed on"
+msgstr ""
+
+#. module: chantrea_pharmacie_registres
+#: model:ir.model.fields,help:chantrea_pharmacie_registres.field_res_company__chantrea_depots_depuis
+#: model:ir.model.fields,help:chantrea_pharmacie_registres.field_res_config_settings__chantrea_depots_depuis
+msgid ""
+"Closings and bank deposits before this date are ignored (start of the "
+"follow-up)."
 msgstr ""
 
 #. module: chantrea_pharmacie_registres
@@ -797,6 +900,7 @@ msgstr ""
 
 #. module: chantrea_pharmacie_registres
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_alerte_peremption__create_uid
+#: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_depot_banque__create_uid
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_destruction__create_uid
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_destruction_ligne__create_uid
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_effet_indesirable__create_uid
@@ -818,6 +922,7 @@ msgstr ""
 
 #. module: chantrea_pharmacie_registres
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_alerte_peremption__create_date
+#: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_depot_banque__create_date
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_destruction__create_date
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_destruction_ligne__create_date
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_effet_indesirable__create_date
@@ -845,6 +950,7 @@ msgid ""
 msgstr ""
 
 #. module: chantrea_pharmacie_registres
+#: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_depot_banque__currency_id
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_risque_peremption__currency_id
 msgid "Currency"
 msgstr ""
@@ -865,18 +971,21 @@ msgid "Damaged"
 msgstr ""
 
 #. module: chantrea_pharmacie_registres
+#: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_depot_banque__date
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_destruction__date
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_destruction_ligne__date
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_inventaire__date
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_inventaire_ligne__date
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_rappel_vente__date
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_registre_stupefiant__date
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.depot_banque_view_search
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.destruction_ligne_view_search
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.destruction_view_search
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.inventaire_ligne_view_search_analyse
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.inventaire_view_search
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.ordonnance_view_search
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.registre_stupefiant_view_search
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.remises_retours_view_search
 msgid "Date"
 msgstr ""
 
@@ -931,6 +1040,21 @@ msgid "Default unit of measure used for all stock operations."
 msgstr ""
 
 #. module: chantrea_pharmacie_registres
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.remises_retours_view_search
+msgid "Deleted lines"
+msgstr ""
+
+#. module: chantrea_pharmacie_registres
+#: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_depot_banque__reference
+msgid "Deposit slip"
+msgstr ""
+
+#. module: chantrea_pharmacie_registres
+#: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_depot_banque__depose_par_id
+msgid "Deposited by"
+msgstr ""
+
+#. module: chantrea_pharmacie_registres
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_effet_indesirable__description
 msgid "Description of the reaction"
 msgstr ""
@@ -980,6 +1104,20 @@ msgid "Disability"
 msgstr ""
 
 #. module: chantrea_pharmacie_registres
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.remises_retours_view_search
+msgid "Discounts"
+msgstr ""
+
+#. module: chantrea_pharmacie_registres
+#: model:ir.actions.act_window,name:chantrea_pharmacie_registres.action_remises_retours
+#: model:ir.ui.menu,name:chantrea_pharmacie_registres.menu_remises_retours
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.remises_retours_view_list
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.remises_retours_view_pivot
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.remises_retours_view_search
+msgid "Discounts and refunds"
+msgstr ""
+
+#. module: chantrea_pharmacie_registres
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_report_pos_order__chantrea_mode_delivrance
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.report_pos_order_view_search
 msgid "Dispensed"
@@ -1014,6 +1152,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_alerte_peremption__display_name
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_couverture_stock__display_name
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_delivrance__display_name
+#: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_depot_banque__display_name
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_destruction__display_name
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_destruction_ligne__display_name
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_effet_indesirable__display_name
@@ -1046,8 +1185,20 @@ msgid "Display Name"
 msgstr ""
 
 #. module: chantrea_pharmacie_registres
+#: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_depot_banque__montant_usd
+msgid "Dollars deposited"
+msgstr ""
+
+#. module: chantrea_pharmacie_registres
+#: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_pharmacie__a_deposer_usd
+msgid "Dollars to deposit"
+msgstr ""
+
+#. module: chantrea_pharmacie_registres
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_registres.selection__chantrea_depot_banque__state__done
 #: model:ir.model.fields.selection,name:chantrea_pharmacie_registres.selection__chantrea_destruction__state__done
 #: model:ir.model.fields.selection,name:chantrea_pharmacie_registres.selection__chantrea_inventaire__state__done
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.depot_banque_view_search
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.destruction_view_search
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.inventaire_view_search
 msgid "Done"
@@ -1078,13 +1229,31 @@ msgstr ""
 #: code:addons/chantrea_pharmacie_registres/models/destruction.py:0
 #: code:addons/chantrea_pharmacie_registres/models/inventaire.py:0
 #: code:addons/chantrea_pharmacie_registres/models/rappel.py:0
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_registres.selection__chantrea_depot_banque__state__draft
 #: model:ir.model.fields.selection,name:chantrea_pharmacie_registres.selection__chantrea_destruction__state__draft
 #: model:ir.model.fields.selection,name:chantrea_pharmacie_registres.selection__chantrea_inventaire__state__draft
 #: model:ir.model.fields.selection,name:chantrea_pharmacie_registres.selection__chantrea_rappel__state__draft
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.depot_banque_view_form
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.depot_banque_view_search
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.destruction_view_search
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.rappel_view_form
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.rappel_view_search
 msgid "Draft"
+msgstr ""
+
+#. module: chantrea_pharmacie_registres
+#: model_terms:ir.actions.act_window,help:chantrea_pharmacie_registres.action_ecarts_caisse
+msgid ""
+"Each closed till session counted in dollars and riels: difference in each currency and its value,\n"
+"               the employee who closed the till and those who took payments. Negative: money is missing."
+msgstr ""
+
+#. module: chantrea_pharmacie_registres
+#: model:ir.model.fields,help:chantrea_pharmacie_registres.field_res_company__chantrea_depot_seuil
+#: model:ir.model.fields,help:chantrea_pharmacie_registres.field_res_config_settings__chantrea_depot_seuil
+msgid ""
+"Each day, the responsible pharmacist is reminded to deposit the cash above "
+"this value (in dollars). 0: no reminder."
 msgstr ""
 
 #. module: chantrea_pharmacie_registres
@@ -1097,6 +1266,11 @@ msgstr ""
 #. module: chantrea_pharmacie_registres
 #: model:ir.model.fields.selection,name:chantrea_pharmacie_registres.selection__chantrea_inventaire_ligne__motif__count
 msgid "Earlier counting error"
+msgstr ""
+
+#. module: chantrea_pharmacie_registres
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.remises_retours_view_search
+msgid "Employee"
 msgstr ""
 
 #. module: chantrea_pharmacie_registres
@@ -1118,6 +1292,12 @@ msgstr ""
 
 #. module: chantrea_pharmacie_registres
 #. odoo-python
+#: code:addons/chantrea_pharmacie_registres/models/depot_banque.py:0
+msgid "Enter the dollars and riels deposited."
+msgstr ""
+
+#. module: chantrea_pharmacie_registres
+#. odoo-python
 #: code:addons/chantrea_pharmacie_registres/models/effet_indesirable.py:0
 msgid "Enter the lot of the suspected medicine first."
 msgstr ""
@@ -1127,6 +1307,12 @@ msgstr ""
 msgid ""
 "Enter the quantity found on the shelf for each lot. Tick « Counted » for a lot that is no\n"
 "                        longer there. Add a line for a lot that is not in the list."
+msgstr ""
+
+#. module: chantrea_pharmacie_registres
+#. odoo-python
+#: code:addons/chantrea_pharmacie_registres/models/depot_banque.py:0
+msgid "Enter the reference of the deposit slip."
 msgstr ""
 
 #. module: chantrea_pharmacie_registres
@@ -1325,6 +1511,7 @@ msgid "First expiry alert (days)"
 msgstr ""
 
 #. module: chantrea_pharmacie_registres
+#: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_depot_banque__message_follower_ids
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_destruction__message_follower_ids
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_effet_indesirable__message_follower_ids
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_inventaire__message_follower_ids
@@ -1334,6 +1521,7 @@ msgid "Followers"
 msgstr ""
 
 #. module: chantrea_pharmacie_registres
+#: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_depot_banque__message_partner_ids
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_destruction__message_partner_ids
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_effet_indesirable__message_partner_ids
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_inventaire__message_partner_ids
@@ -1403,6 +1591,7 @@ msgid "Handed to the health authority"
 msgstr ""
 
 #. module: chantrea_pharmacie_registres
+#: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_depot_banque__has_message
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_destruction__has_message
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_effet_indesirable__has_message
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_inventaire__has_message
@@ -1441,6 +1630,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_alerte_peremption__id
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_couverture_stock__id
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_delivrance__id
+#: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_depot_banque__id
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_destruction__id
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_destruction_ligne__id
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_effet_indesirable__id
@@ -1489,6 +1679,7 @@ msgid "Icon to indicate an exception activity."
 msgstr ""
 
 #. module: chantrea_pharmacie_registres
+#: model:ir.model.fields,help:chantrea_pharmacie_registres.field_chantrea_depot_banque__message_needaction
 #: model:ir.model.fields,help:chantrea_pharmacie_registres.field_chantrea_destruction__message_needaction
 #: model:ir.model.fields,help:chantrea_pharmacie_registres.field_chantrea_effet_indesirable__message_needaction
 #: model:ir.model.fields,help:chantrea_pharmacie_registres.field_chantrea_inventaire__message_needaction
@@ -1498,6 +1689,8 @@ msgid "If checked, new messages require your attention."
 msgstr ""
 
 #. module: chantrea_pharmacie_registres
+#: model:ir.model.fields,help:chantrea_pharmacie_registres.field_chantrea_depot_banque__message_has_error
+#: model:ir.model.fields,help:chantrea_pharmacie_registres.field_chantrea_depot_banque__message_has_sms_error
 #: model:ir.model.fields,help:chantrea_pharmacie_registres.field_chantrea_destruction__message_has_error
 #: model:ir.model.fields,help:chantrea_pharmacie_registres.field_chantrea_destruction__message_has_sms_error
 #: model:ir.model.fields,help:chantrea_pharmacie_registres.field_chantrea_effet_indesirable__message_has_error
@@ -1565,6 +1758,7 @@ msgid "Internal decision"
 msgstr ""
 
 #. module: chantrea_pharmacie_registres
+#: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_depot_banque__message_is_follower
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_destruction__message_is_follower
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_effet_indesirable__message_is_follower
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_inventaire__message_is_follower
@@ -1574,7 +1768,13 @@ msgid "Is Follower"
 msgstr ""
 
 #. module: chantrea_pharmacie_registres
+#: model:ir.ui.menu,name:chantrea_pharmacie_registres.menu_paiements_khqr
+msgid "KHQR payments"
+msgstr ""
+
+#. module: chantrea_pharmacie_registres
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_alerte_peremption__write_uid
+#: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_depot_banque__write_uid
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_destruction__write_uid
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_destruction_ligne__write_uid
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_effet_indesirable__write_uid
@@ -1596,6 +1796,7 @@ msgstr ""
 
 #. module: chantrea_pharmacie_registres
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_alerte_peremption__write_date
+#: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_depot_banque__write_date
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_destruction__write_date
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_destruction_ligne__write_date
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_effet_indesirable__write_date
@@ -1846,6 +2047,7 @@ msgid ""
 msgstr ""
 
 #. module: chantrea_pharmacie_registres
+#: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_depot_banque__message_has_error
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_destruction__message_has_error
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_effet_indesirable__message_has_error
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_inventaire__message_has_error
@@ -1855,6 +2057,7 @@ msgid "Message Delivery error"
 msgstr ""
 
 #. module: chantrea_pharmacie_registres
+#: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_depot_banque__message_ids
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_destruction__message_ids
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_effet_indesirable__message_ids
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_inventaire__message_ids
@@ -1902,14 +2105,22 @@ msgid "Ministry reference"
 msgstr ""
 
 #. module: chantrea_pharmacie_registres
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.ecart_caisse_view_search
+msgid "Missing"
+msgstr ""
+
+#. module: chantrea_pharmacie_registres
 #: model:ir.model.fields.selection,name:chantrea_pharmacie_registres.selection__report_pos_order__chantrea_jour__1
 msgid "Monday"
 msgstr ""
 
 #. module: chantrea_pharmacie_registres
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.delivrance_view_search
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.depot_banque_view_search
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.ecart_caisse_view_search
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.inventaire_ligne_view_search_analyse
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.ordonnance_view_search
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.remises_retours_view_search
 msgid "Month"
 msgstr ""
 
@@ -2047,8 +2258,23 @@ msgid "No adverse reaction reported"
 msgstr ""
 
 #. module: chantrea_pharmacie_registres
+#: model_terms:ir.actions.act_window,help:chantrea_pharmacie_registres.action_depots_banque
+msgid "No bank deposit yet"
+msgstr ""
+
+#. module: chantrea_pharmacie_registres
+#: model_terms:ir.actions.act_window,help:chantrea_pharmacie_registres.action_ecarts_caisse
+msgid "No cash difference yet"
+msgstr ""
+
+#. module: chantrea_pharmacie_registres
 #: model_terms:ir.actions.act_window,help:chantrea_pharmacie_registres.action_pertes
 msgid "No destruction yet"
+msgstr ""
+
+#. module: chantrea_pharmacie_registres
+#: model_terms:ir.actions.act_window,help:chantrea_pharmacie_registres.action_remises_retours
+msgid "No discount, refund or deleted line"
 msgstr ""
 
 #. module: chantrea_pharmacie_registres
@@ -2128,6 +2354,7 @@ msgid "Note"
 msgstr ""
 
 #. module: chantrea_pharmacie_registres
+#: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_depot_banque__note
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_destruction__note
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_inventaire__note
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_ordonnance__note
@@ -2137,6 +2364,11 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.ordonnance_view_form
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.rappel_view_form
 msgid "Notes"
+msgstr ""
+
+#. module: chantrea_pharmacie_registres
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.depot_banque_view_form
+msgid "Notes…"
 msgstr ""
 
 #. module: chantrea_pharmacie_registres
@@ -2183,6 +2415,7 @@ msgid "Notice reference"
 msgstr ""
 
 #. module: chantrea_pharmacie_registres
+#: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_depot_banque__name
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_destruction__name
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_effet_indesirable__name
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_inventaire__name
@@ -2191,6 +2424,7 @@ msgid "Number"
 msgstr ""
 
 #. module: chantrea_pharmacie_registres
+#: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_depot_banque__message_needaction_counter
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_destruction__message_needaction_counter
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_effet_indesirable__message_needaction_counter
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_inventaire__message_needaction_counter
@@ -2200,6 +2434,7 @@ msgid "Number of Actions"
 msgstr ""
 
 #. module: chantrea_pharmacie_registres
+#: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_depot_banque__message_has_error_counter
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_destruction__message_has_error_counter
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_effet_indesirable__message_has_error_counter
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_inventaire__message_has_error_counter
@@ -2209,6 +2444,7 @@ msgid "Number of errors"
 msgstr ""
 
 #. module: chantrea_pharmacie_registres
+#: model:ir.model.fields,help:chantrea_pharmacie_registres.field_chantrea_depot_banque__message_needaction_counter
 #: model:ir.model.fields,help:chantrea_pharmacie_registres.field_chantrea_destruction__message_needaction_counter
 #: model:ir.model.fields,help:chantrea_pharmacie_registres.field_chantrea_effet_indesirable__message_needaction_counter
 #: model:ir.model.fields,help:chantrea_pharmacie_registres.field_chantrea_inventaire__message_needaction_counter
@@ -2218,6 +2454,7 @@ msgid "Number of messages requiring action"
 msgstr ""
 
 #. module: chantrea_pharmacie_registres
+#: model:ir.model.fields,help:chantrea_pharmacie_registres.field_chantrea_depot_banque__message_has_error_counter
 #: model:ir.model.fields,help:chantrea_pharmacie_registres.field_chantrea_destruction__message_has_error_counter
 #: model:ir.model.fields,help:chantrea_pharmacie_registres.field_chantrea_effet_indesirable__message_has_error_counter
 #: model:ir.model.fields,help:chantrea_pharmacie_registres.field_chantrea_inventaire__message_has_error_counter
@@ -2234,6 +2471,11 @@ msgstr ""
 #. module: chantrea_pharmacie_registres
 #: model:ir.model.fields,help:chantrea_pharmacie_registres.field_chantrea_rappel__reference
 msgid "Number or reference of the recall notice received."
+msgstr ""
+
+#. module: chantrea_pharmacie_registres
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.pharmacie_view_form_depots
+msgid "Of which"
 msgstr ""
 
 #. module: chantrea_pharmacie_registres
@@ -2273,6 +2515,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/chantrea_pharmacie_registres/models/inventaire.py:0
 msgid "Only a count waiting for validation can be validated."
+msgstr ""
+
+#. module: chantrea_pharmacie_registres
+#. odoo-python
+#: code:addons/chantrea_pharmacie_registres/models/depot_banque.py:0
+msgid "Only a draft deposit can be validated."
 msgstr ""
 
 #. module: chantrea_pharmacie_registres
@@ -2370,6 +2618,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/chantrea_pharmacie_registres/models/risque_peremption.py:0
 msgid "Only a pharmacist can recompute the expiry risk."
+msgstr ""
+
+#. module: chantrea_pharmacie_registres
+#. odoo-python
+#: code:addons/chantrea_pharmacie_registres/models/depot_banque.py:0
+msgid "Only a pharmacist can record a bank deposit."
 msgstr ""
 
 #. module: chantrea_pharmacie_registres
@@ -2495,6 +2749,11 @@ msgid "Pharmacies: monthly count of narcotics"
 msgstr ""
 
 #. module: chantrea_pharmacie_registres
+#: model:ir.actions.server,name:chantrea_pharmacie_registres.cron_rappel_depots_ir_actions_server
+msgid "Pharmacies: remind to deposit the cash"
+msgstr ""
+
+#. module: chantrea_pharmacie_registres
 #: model:ir.actions.server,name:chantrea_pharmacie_registres.cron_regles_reappro_ir_actions_server
 msgid "Pharmacies: reordering rules from sales"
 msgstr ""
@@ -2514,6 +2773,7 @@ msgstr ""
 #: model:ir.model,name:chantrea_pharmacie_registres.model_chantrea_pharmacie
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_alerte_peremption__pharmacie_id
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_couverture_stock__pharmacie_id
+#: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_depot_banque__pharmacie_id
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_destruction__pharmacie_id
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_destruction_ligne__pharmacie_id
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_effet_indesirable__pharmacie_id
@@ -2530,14 +2790,17 @@ msgstr ""
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_stock_quant__chantrea_pharmacie_id
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.couverture_view_search
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.delivrance_view_search
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.depot_banque_view_search
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.destruction_ligne_view_search
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.destruction_view_search
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.ecart_caisse_view_search
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.effet_indesirable_view_search
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.inventaire_ligne_view_search_analyse
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.inventaire_view_search
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.ordonnance_view_search
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.quant_peremption_view_search
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.registre_stupefiant_view_search
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.remises_retours_view_search
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.report_pos_order_view_search
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.risque_peremption_view_search
 msgid "Pharmacy"
@@ -2928,6 +3191,13 @@ msgid "Recompute"
 msgstr ""
 
 #. module: chantrea_pharmacie_registres
+#: model_terms:ir.actions.act_window,help:chantrea_pharmacie_registres.action_depots_banque
+msgid ""
+"Record each deposit of cash at the bank with its slip: the cash to deposit shown on the pharmacy\n"
+"               (counted at closings, opening float deducted) goes down."
+msgstr ""
+
+#. module: chantrea_pharmacie_registres
 #: model_terms:ir.actions.act_window,help:chantrea_pharmacie_registres.action_destructions
 msgid "Record the destruction of expired or damaged medicines"
 msgstr ""
@@ -2960,6 +3230,22 @@ msgstr ""
 #. module: chantrea_pharmacie_registres
 #: model:ir.model.fields,help:chantrea_pharmacie_registres.field_chantrea_effet_indesirable__reference_autorite
 msgid "Reference given by the Ministry of Health when it received the report."
+msgstr ""
+
+#. module: chantrea_pharmacie_registres
+#: model:ir.model.fields,help:chantrea_pharmacie_registres.field_chantrea_depot_banque__reference
+msgid "Reference printed on the bank's deposit slip."
+msgstr ""
+
+#. module: chantrea_pharmacie_registres
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.remises_retours_view_search
+msgid "Refunds"
+msgstr ""
+
+#. module: chantrea_pharmacie_registres
+#: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_res_company__chantrea_depot_seuil
+#: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_res_config_settings__chantrea_depot_seuil
+msgid "Remind to deposit above"
 msgstr ""
 
 #. module: chantrea_pharmacie_registres
@@ -3111,6 +3397,16 @@ msgid "Returns to supplier"
 msgstr ""
 
 #. module: chantrea_pharmacie_registres
+#: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_depot_banque__montant_khr
+msgid "Riels deposited"
+msgstr ""
+
+#. module: chantrea_pharmacie_registres
+#: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_pharmacie__a_deposer_khr
+msgid "Riels to deposit"
+msgstr ""
+
+#. module: chantrea_pharmacie_registres
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.inventaire_view_search
 msgid "Rolling counts"
 msgstr ""
@@ -3121,6 +3417,7 @@ msgid "Rolling stock count"
 msgstr ""
 
 #. module: chantrea_pharmacie_registres
+#: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_depot_banque__message_has_sms_error
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_destruction__message_has_sms_error
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_effet_indesirable__message_has_sms_error
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_inventaire__message_has_sms_error
@@ -3178,6 +3475,13 @@ msgstr ""
 #. module: chantrea_pharmacie_registres
 #: model:ir.model.fields,help:chantrea_pharmacie_registres.field_chantrea_rappel__nb_a_prevenir
 msgid "Sales to a known patient or customer who has not been told yet."
+msgstr ""
+
+#. module: chantrea_pharmacie_registres
+#: model_terms:ir.actions.act_window,help:chantrea_pharmacie_registres.action_remises_retours
+msgid ""
+"Sales with a discount, refunds and lines deleted before payment, by employee. Above the limit of\n"
+"               the settings, a pharmacist approves at the till; otherwise the sale is flagged « To check »."
 msgstr ""
 
 #. module: chantrea_pharmacie_registres
@@ -3406,6 +3710,7 @@ msgid ""
 msgstr ""
 
 #. module: chantrea_pharmacie_registres
+#: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_depot_banque__state
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_destruction__state
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_destruction_ligne__state
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_effet_indesirable__state
@@ -3818,6 +4123,11 @@ msgid "Tick it for a lot that is no longer on the shelf (quantity 0)."
 msgstr ""
 
 #. module: chantrea_pharmacie_registres
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.ecart_caisse_view_search
+msgid "Till"
+msgstr ""
+
+#. module: chantrea_pharmacie_registres
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_registre_stupefiant__location_dest_id
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_registre_stupefiant_impression__date_fin
 msgid "To"
@@ -3834,6 +4144,11 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.inventaire_ligne_view_search
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.inventaire_view_form
 msgid "To count"
+msgstr ""
+
+#. module: chantrea_pharmacie_registres
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.ecart_caisse_view_search
+msgid "To explain"
 msgstr ""
 
 #. module: chantrea_pharmacie_registres
@@ -3881,9 +4196,11 @@ msgstr ""
 
 #. module: chantrea_pharmacie_registres
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.couverture_view_list
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.depot_banque_view_list
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.destruction_ligne_view_list
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.destruction_view_form
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.destruction_view_list
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.ecart_caisse_view_list
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.inventaire_ligne_view_list
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.inventaire_ligne_view_list_analyse
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.inventaire_view_form
@@ -3892,6 +4209,7 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.quant_valeur_view_list
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.rappel_view_form
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.registre_stupefiant_view_list
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.remises_retours_view_list
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.risque_peremption_view_list
 msgid "Total"
 msgstr ""
@@ -3967,6 +4285,7 @@ msgid "Update the sales"
 msgstr ""
 
 #. module: chantrea_pharmacie_registres
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.depot_banque_view_form
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.inventaire_view_form
 msgid "Validate"
 msgstr ""
@@ -4024,6 +4343,7 @@ msgid "Variances"
 msgstr ""
 
 #. module: chantrea_pharmacie_registres
+#: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_depot_banque__website_message_ids
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_destruction__website_message_ids
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_effet_indesirable__website_message_ids
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_inventaire__website_message_ids
@@ -4033,6 +4353,7 @@ msgid "Website Messages"
 msgstr ""
 
 #. module: chantrea_pharmacie_registres
+#: model:ir.model.fields,help:chantrea_pharmacie_registres.field_chantrea_depot_banque__website_message_ids
 #: model:ir.model.fields,help:chantrea_pharmacie_registres.field_chantrea_destruction__website_message_ids
 #: model:ir.model.fields,help:chantrea_pharmacie_registres.field_chantrea_effet_indesirable__website_message_ids
 #: model:ir.model.fields,help:chantrea_pharmacie_registres.field_chantrea_inventaire__website_message_ids
@@ -4092,6 +4413,11 @@ msgid "Will expire unsold"
 msgstr ""
 
 #. module: chantrea_pharmacie_registres
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.ecart_caisse_view_search
+msgid "With a difference"
+msgstr ""
+
+#. module: chantrea_pharmacie_registres
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.inventaire_ligne_view_search
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.inventaire_ligne_view_search_analyse
 msgid "With a variance"
@@ -4100,6 +4426,11 @@ msgstr ""
 #. module: chantrea_pharmacie_registres
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.risque_peremption_view_search
 msgid "Within 90 days"
+msgstr ""
+
+#. module: chantrea_pharmacie_registres
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.remises_retours_view_search
+msgid "Without approval"
 msgstr ""
 
 #. module: chantrea_pharmacie_registres
@@ -4119,6 +4450,11 @@ msgstr ""
 msgid ""
 "You can only enter quantities on a count in progress that is assigned to "
 "you."
+msgstr ""
+
+#. module: chantrea_pharmacie_registres
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.pharmacie_view_form_depots
+msgid "and"
 msgstr ""
 
 #. module: chantrea_pharmacie_registres

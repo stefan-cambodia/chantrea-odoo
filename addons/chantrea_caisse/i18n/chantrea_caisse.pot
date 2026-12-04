@@ -1,0 +1,795 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* chantrea_caisse
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20261112\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-04 06:07+0000\n"
+"PO-Revision-Date: 2026-12-04 06:07+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: chantrea_caisse
+#: model:ir.actions.report,print_report_name:chantrea_caisse.action_rapport_cloture
+msgid "'Closing - %s' % object.name.replace('/', '-')"
+msgstr ""
+
+#. module: chantrea_caisse
+#. odoo-python
+#: code:addons/chantrea_caisse/models/pos_payment_method.py:0
+msgid ""
+"A payment was found but does not match this QR code (%(amount)s %(currency)s"
+" to %(account)s)."
+msgstr ""
+
+#. module: chantrea_caisse
+#: model:ir.model.fields,field_description:chantrea_caisse.field_pos_session__chantrea_ecart_absolu
+msgid "Absolute difference"
+msgstr ""
+
+#. module: chantrea_caisse
+#. odoo-javascript
+#: code:addons/chantrea_caisse/static/src/xml/caisse.xml:0
+#: model:ir.model.fields.selection,name:chantrea_caisse.selection__pos_order__chantrea_mode_rendu__dollars
+msgid "All in dollars"
+msgstr ""
+
+#. module: chantrea_caisse
+#. odoo-javascript
+#: code:addons/chantrea_caisse/static/src/xml/caisse.xml:0
+#: model:ir.model.fields.selection,name:chantrea_caisse.selection__pos_order__chantrea_mode_rendu__riels
+msgid "All in riels"
+msgstr ""
+
+#. module: chantrea_caisse
+#: model:ir.model.fields,help:chantrea_caisse.field_pos_config__chantrea_ecart_signale
+#: model:ir.model.fields,help:chantrea_caisse.field_res_config_settings__pos_chantrea_ecart_signale
+msgid ""
+"At closing, a difference above this value (dollars and riels together, in "
+"dollars) needs a reason in the closing note and is reported. 0: never."
+msgstr ""
+
+#. module: chantrea_caisse
+#: model:ir.model.fields,field_description:chantrea_caisse.field_res_config_settings__chantrea_bakong_url
+msgid "Bakong API address"
+msgstr ""
+
+#. module: chantrea_caisse
+#: model:ir.model.fields,field_description:chantrea_caisse.field_res_config_settings__chantrea_bakong_token
+msgid "Bakong API token"
+msgstr ""
+
+#. module: chantrea_caisse
+#: model:ir.model.fields,help:chantrea_caisse.field_pos_payment__chantrea_khqr_payeur
+msgid "Bakong account of the customer, as reported by Bakong."
+msgstr ""
+
+#. module: chantrea_caisse
+#. odoo-python
+#: code:addons/chantrea_caisse/models/pos_payment_method.py:0
+msgid ""
+"Bakong refuses the token (expired?): renew it in the Point of Sale settings."
+msgstr ""
+
+#. module: chantrea_caisse
+#. odoo-javascript
+#: code:addons/chantrea_caisse/static/src/js/caisse.js:0
+#: model:ir.model.fields,field_description:chantrea_caisse.field_pos_session__chantrea_ecart_valeur
+msgid "Cash difference"
+msgstr ""
+
+#. module: chantrea_caisse
+#. odoo-python
+#: code:addons/chantrea_caisse/models/pos_session.py:0
+msgid ""
+"Cash difference of %(value)s: %(usd)s in dollars, %(khr)s riels. Reason: "
+"%(reason)s"
+msgstr ""
+
+#. module: chantrea_caisse
+#: model:ir.model.fields,field_description:chantrea_caisse.field_pos_config__chantrea_ecart_signale
+#: model:ir.model.fields,field_description:chantrea_caisse.field_res_config_settings__pos_chantrea_ecart_signale
+msgid "Cash difference to explain"
+msgstr ""
+
+#. module: chantrea_caisse
+#. odoo-javascript
+#: code:addons/chantrea_caisse/static/src/xml/caisse.xml:0
+#: model_terms:ir.ui.view,arch_db:chantrea_caisse.pos_session_view_form_riels
+msgid "Cash in dollars and riels"
+msgstr ""
+
+#. module: chantrea_caisse
+#: model:ir.model.fields,help:chantrea_caisse.field_pos_payment__chantrea_especes_usd
+msgid "Cash: dollar notes handed over by the customer."
+msgstr ""
+
+#. module: chantrea_caisse
+#: model:ir.model.fields,help:chantrea_caisse.field_pos_payment__chantrea_montant_khr
+msgid ""
+"Cash: riel notes handed over by the customer. KHQR in riels: amount of the "
+"QR code."
+msgstr ""
+
+#. module: chantrea_caisse
+#: model:ir.model.fields,field_description:chantrea_caisse.field_pos_order__chantrea_mode_rendu
+msgid "Change given in"
+msgstr ""
+
+#. module: chantrea_caisse
+#: model:ir.model.fields,field_description:chantrea_caisse.field_pos_order__chantrea_rendu_usd
+msgid "Change in dollars"
+msgstr ""
+
+#. module: chantrea_caisse
+#: model:ir.model.fields,field_description:chantrea_caisse.field_pos_order__chantrea_rendu_khr
+msgid "Change in riels"
+msgstr ""
+
+#. module: chantrea_caisse
+#: model:ir.model.fields,field_description:chantrea_caisse.field_pos_payment__chantrea_khqr_verifie_le
+msgid "Checked at Bakong on"
+msgstr ""
+
+#. module: chantrea_caisse
+#: model:ir.model.fields.selection,name:chantrea_caisse.selection__pos_payment__chantrea_khqr_etat__bakong
+#: model_terms:ir.ui.view,arch_db:chantrea_caisse.pos_payment_view_search_khqr
+msgid "Checked by Bakong"
+msgstr ""
+
+#. module: chantrea_caisse
+#. odoo-javascript
+#: code:addons/chantrea_caisse/static/src/xml/caisse.xml:0
+msgid "Clear"
+msgstr ""
+
+#. module: chantrea_caisse
+#: model_terms:ir.ui.view,arch_db:chantrea_caisse.pos_session_view_form_riels
+msgid "Closing note"
+msgstr ""
+
+#. module: chantrea_caisse
+#. odoo-javascript
+#: code:addons/chantrea_caisse/static/src/xml/caisse.xml:0
+#: model:ir.actions.report,name:chantrea_caisse.action_rapport_cloture
+msgid "Closing report"
+msgstr ""
+
+#. module: chantrea_caisse
+#. odoo-javascript
+#: code:addons/chantrea_caisse/static/src/xml/caisse.xml:0
+msgid "Closing report in Khmer and English"
+msgstr ""
+
+#. module: chantrea_caisse
+#: model:ir.model,name:chantrea_caisse.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: chantrea_caisse
+#. odoo-javascript
+#: code:addons/chantrea_caisse/static/src/xml/caisse.xml:0
+msgid "Confirm"
+msgstr ""
+
+#. module: chantrea_caisse
+#: model:ir.model.fields.selection,name:chantrea_caisse.selection__pos_payment__chantrea_khqr_etat__manuel
+#: model_terms:ir.ui.view,arch_db:chantrea_caisse.pos_payment_view_search_khqr
+msgid "Confirmed by the cashier"
+msgstr ""
+
+#. module: chantrea_caisse
+#. odoo-javascript
+#: code:addons/chantrea_caisse/static/src/js/caisse.js:0
+msgid ""
+"Connection to the server has been lost. Please check your internet "
+"connection."
+msgstr ""
+
+#. module: chantrea_caisse
+#: model:ir.model.fields,field_description:chantrea_caisse.field_pos_session__chantrea_comptage_fait
+msgid "Counted in dollars and riels"
+msgstr ""
+
+#. module: chantrea_caisse
+#: model:ir.model,name:chantrea_caisse.model_res_currency
+msgid "Currency"
+msgstr ""
+
+#. module: chantrea_caisse
+#: model_terms:ir.ui.view,arch_db:chantrea_caisse.pos_payment_view_search_khqr
+msgid "Date"
+msgstr ""
+
+#. module: chantrea_caisse
+#: model:ir.model.fields,field_description:chantrea_caisse.field_pos_session__chantrea_ecart_usd
+msgid "Difference in dollars"
+msgstr ""
+
+#. module: chantrea_caisse
+#: model:ir.model.fields,field_description:chantrea_caisse.field_pos_session__chantrea_ecart_khr
+msgid "Difference in riels"
+msgstr ""
+
+#. module: chantrea_caisse
+#: model:ir.model.fields,field_description:chantrea_caisse.field_pos_session__chantrea_ecart_signale
+msgid "Difference to explain"
+msgstr ""
+
+#. module: chantrea_caisse
+#. odoo-javascript
+#: code:addons/chantrea_caisse/static/src/xml/caisse.xml:0
+msgid "Difference:"
+msgstr ""
+
+#. module: chantrea_caisse
+#. odoo-javascript
+#: code:addons/chantrea_caisse/static/src/xml/caisse.xml:0
+msgid "Discard"
+msgstr ""
+
+#. module: chantrea_caisse
+#: model:ir.model.fields,field_description:chantrea_caisse.field_account_tax_group__display_name
+#: model:ir.model.fields,field_description:chantrea_caisse.field_pos_config__display_name
+#: model:ir.model.fields,field_description:chantrea_caisse.field_pos_order__display_name
+#: model:ir.model.fields,field_description:chantrea_caisse.field_pos_payment__display_name
+#: model:ir.model.fields,field_description:chantrea_caisse.field_pos_payment_method__display_name
+#: model:ir.model.fields,field_description:chantrea_caisse.field_pos_session__display_name
+#: model:ir.model.fields,field_description:chantrea_caisse.field_product_template__display_name
+#: model:ir.model.fields,field_description:chantrea_caisse.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:chantrea_caisse.field_res_currency__display_name
+#: model:ir.model.fields,field_description:chantrea_caisse.field_uom_uom__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: chantrea_caisse
+#: model:ir.model.fields.selection,name:chantrea_caisse.selection__pos_payment__chantrea_khqr_etat__ecart
+msgid "Does not match the QR code"
+msgstr ""
+
+#. module: chantrea_caisse
+#. odoo-javascript
+#: code:addons/chantrea_caisse/static/src/xml/caisse.xml:0
+msgid "Dollars"
+msgstr ""
+
+#. module: chantrea_caisse
+#: model:ir.model.fields.selection,name:chantrea_caisse.selection__pos_order__chantrea_mode_rendu__mixte
+msgid "Dollars + riels"
+msgstr ""
+
+#. module: chantrea_caisse
+#: model:ir.model.fields,help:chantrea_caisse.field_pos_order__chantrea_mode_rendu
+msgid ""
+"Dollars + riels: whole dollars in notes, the cents in riels (US coins do not"
+" circulate)."
+msgstr ""
+
+#. module: chantrea_caisse
+#: model_terms:ir.ui.view,arch_db:chantrea_caisse.view_pos_pos_form
+msgid "Dollars and riels"
+msgstr ""
+
+#. module: chantrea_caisse
+#: model:ir.model.fields,help:chantrea_caisse.field_pos_session__chantrea_ecart_valeur
+msgid ""
+"Dollars and riels counted minus expected, valued in dollars. Negative: money"
+" is missing."
+msgstr ""
+
+#. module: chantrea_caisse
+#. odoo-javascript
+#: code:addons/chantrea_caisse/static/src/xml/caisse.xml:0
+#: model:ir.model.fields,field_description:chantrea_caisse.field_pos_session__chantrea_compte_usd
+msgid "Dollars counted"
+msgstr ""
+
+#. module: chantrea_caisse
+#: model:ir.model.fields,field_description:chantrea_caisse.field_pos_session__chantrea_attendu_usd
+msgid "Dollars expected"
+msgstr ""
+
+#. module: chantrea_caisse
+#. odoo-javascript
+#: code:addons/chantrea_caisse/static/src/xml/caisse.xml:0
+msgid "Dollars expected (with the opening float)"
+msgstr ""
+
+#. module: chantrea_caisse
+#: model:ir.model.fields,field_description:chantrea_caisse.field_pos_payment__chantrea_especes_usd
+msgid "Dollars received"
+msgstr ""
+
+#. module: chantrea_caisse
+#: model:ir.model.fields,help:chantrea_caisse.field_res_config_settings__chantrea_bakong_url
+msgid ""
+"Empty: https://api-bakong.nbc.gov.kh. Test environment: https://sit-api-"
+"bakong.nbc.gov.kh."
+msgstr ""
+
+#. module: chantrea_caisse
+#: model:ir.model.fields,field_description:chantrea_caisse.field_account_tax_group__chantrea_nom_en
+#: model:ir.model.fields,field_description:chantrea_caisse.field_pos_payment_method__chantrea_nom_en
+#: model:ir.model.fields,field_description:chantrea_caisse.field_product_product__chantrea_nom_en
+#: model:ir.model.fields,field_description:chantrea_caisse.field_product_template__chantrea_nom_en
+#: model:ir.model.fields,field_description:chantrea_caisse.field_uom_uom__chantrea_nom_en
+msgid "English name"
+msgstr ""
+
+#. module: chantrea_caisse
+#. odoo-javascript
+#: code:addons/chantrea_caisse/static/src/js/caisse.js:0
+msgid "Failure to generate Payment QR Code"
+msgstr ""
+
+#. module: chantrea_caisse
+#: model:ir.model.fields,field_description:chantrea_caisse.field_pos_config__chantrea_taux_fixe
+#: model:ir.model.fields,field_description:chantrea_caisse.field_res_config_settings__pos_chantrea_taux_fixe
+#: model:ir.model.fields.selection,name:chantrea_caisse.selection__pos_config__chantrea_taux_mode__fixe
+msgid "Fixed till rate"
+msgstr ""
+
+#. module: chantrea_caisse
+#. odoo-javascript
+#: code:addons/chantrea_caisse/static/src/xml/caisse.xml:0
+msgid "Give back"
+msgstr ""
+
+#. module: chantrea_caisse
+#: model:ir.model.fields,field_description:chantrea_caisse.field_account_tax_group__id
+#: model:ir.model.fields,field_description:chantrea_caisse.field_pos_config__id
+#: model:ir.model.fields,field_description:chantrea_caisse.field_pos_order__id
+#: model:ir.model.fields,field_description:chantrea_caisse.field_pos_payment__id
+#: model:ir.model.fields,field_description:chantrea_caisse.field_pos_payment_method__id
+#: model:ir.model.fields,field_description:chantrea_caisse.field_pos_session__id
+#: model:ir.model.fields,field_description:chantrea_caisse.field_product_template__id
+#: model:ir.model.fields,field_description:chantrea_caisse.field_res_config_settings__id
+#: model:ir.model.fields,field_description:chantrea_caisse.field_res_currency__id
+#: model:ir.model.fields,field_description:chantrea_caisse.field_uom_uom__id
+msgid "ID"
+msgstr ""
+
+#. module: chantrea_caisse
+#. odoo-python
+#: code:addons/chantrea_caisse/models/pos_payment_method.py:0
+msgid "Invalid QR code fingerprint."
+msgstr ""
+
+#. module: chantrea_caisse
+#: model:ir.model.fields,field_description:chantrea_caisse.field_pos_payment__chantrea_khqr_etat
+#: model_terms:ir.ui.view,arch_db:chantrea_caisse.pos_payment_view_search_khqr
+msgid "KHQR check"
+msgstr ""
+
+#. module: chantrea_caisse
+#: model:ir.model.fields,field_description:chantrea_caisse.field_pos_payment__chantrea_khqr_md5
+msgid "KHQR fingerprint"
+msgstr ""
+
+#. module: chantrea_caisse
+#. odoo-python
+#: code:addons/chantrea_caisse/models/pos_order.py:0
+msgid ""
+"KHQR payment of %(amount)s confirmed by the cashier: %(state)s. Check it in "
+"the banking app."
+msgstr ""
+
+#. module: chantrea_caisse
+#: model:ir.actions.act_window,name:chantrea_caisse.action_paiements_khqr
+#: model:ir.ui.menu,name:chantrea_caisse.menu_paiements_khqr
+#: model_terms:ir.ui.view,arch_db:chantrea_caisse.pos_payment_view_list_khqr
+#: model_terms:ir.ui.view,arch_db:chantrea_caisse.pos_payment_view_search_khqr
+msgid "KHQR payments"
+msgstr ""
+
+#. module: chantrea_caisse
+#: model_terms:ir.ui.view,arch_db:chantrea_caisse.res_config_settings_view_form
+msgid "KHQR payments checked with Bakong"
+msgstr ""
+
+#. module: chantrea_caisse
+#: model_terms:ir.actions.act_window,help:chantrea_caisse.action_paiements_khqr
+msgid ""
+"KHQR payments confirmed by the cashier are checked again with Bakong every night (with a Bakong\n"
+"               token). Those not found, or that do not match the QR code, need checking in the banking app."
+msgstr ""
+
+#. module: chantrea_caisse
+#: model:ir.model.fields,help:chantrea_caisse.field_pos_payment__chantrea_khqr_md5
+msgid ""
+"MD5 fingerprint of the KHQR code shown to the customer, to find the payment "
+"at Bakong."
+msgstr ""
+
+#. module: chantrea_caisse
+#. odoo-python
+#: code:addons/chantrea_caisse/models/pos_payment_method.py:0
+msgid "No KHQR code can be generated for the bank account of %s."
+msgstr ""
+
+#. module: chantrea_caisse
+#: model_terms:ir.actions.act_window,help:chantrea_caisse.action_paiements_khqr
+msgid "No KHQR payment to check"
+msgstr ""
+
+#. module: chantrea_caisse
+#. odoo-javascript
+#: code:addons/chantrea_caisse/static/src/js/caisse.js:0
+msgid "No connection to the server: check the payment in the banking app."
+msgstr ""
+
+#. module: chantrea_caisse
+#. odoo-javascript
+#: code:addons/chantrea_caisse/static/src/xml/caisse.xml:0
+msgid "No riel rate available: the till cannot take riels."
+msgstr ""
+
+#. module: chantrea_caisse
+#. odoo-javascript
+#: code:addons/chantrea_caisse/static/src/js/caisse.js:0
+msgid ""
+"No riel rate is available for the till: the QR code cannot ask for riels."
+msgstr ""
+
+#. module: chantrea_caisse
+#: model:ir.model.fields.selection,name:chantrea_caisse.selection__pos_payment__chantrea_khqr_etat__introuvable
+msgid "Not found at Bakong"
+msgstr ""
+
+#. module: chantrea_caisse
+#: model:ir.model.fields.selection,name:chantrea_caisse.selection__pos_config__chantrea_taux_mode__officiel
+msgid "Official rate of the day"
+msgstr ""
+
+#. module: chantrea_caisse
+#: model:ir.model.fields,help:chantrea_caisse.field_pos_config__chantrea_taux_mode
+#: model:ir.model.fields,help:chantrea_caisse.field_res_config_settings__pos_chantrea_taux_mode
+msgid ""
+"Official rate: the last USD/KHR rate published by the GDT (or NBC), as on "
+"invoices. Fixed rate: the rate posted in the shop, for example 4,000 riels "
+"per dollar."
+msgstr ""
+
+#. module: chantrea_caisse
+#. odoo-python
+#: code:addons/chantrea_caisse/models/pos_payment_method.py:0
+msgid "Only a QR code payment method (EMV / KHQR) can ask for riels: %s."
+msgstr ""
+
+#. module: chantrea_caisse
+#: model:ir.model.fields,field_description:chantrea_caisse.field_pos_session__chantrea_fond_usd
+msgid "Opening float in dollars"
+msgstr ""
+
+#. module: chantrea_caisse
+#: model:ir.model.fields,field_description:chantrea_caisse.field_pos_session__chantrea_fond_khr
+msgid "Opening float in riels"
+msgstr ""
+
+#. module: chantrea_caisse
+#: model:ir.model.fields,field_description:chantrea_caisse.field_pos_payment__chantrea_khqr_payeur
+msgid "Paid from"
+msgstr ""
+
+#. module: chantrea_caisse
+#: model_terms:ir.ui.view,arch_db:chantrea_caisse.pos_payment_view_search_khqr
+msgid "Payment method"
+msgstr ""
+
+#. module: chantrea_caisse
+#. odoo-javascript
+#: code:addons/chantrea_caisse/static/src/xml/caisse.xml:0
+msgid "Payment received"
+msgstr ""
+
+#. module: chantrea_caisse
+#: model:ir.model,name:chantrea_caisse.model_pos_config
+msgid "Point of Sale Configuration"
+msgstr ""
+
+#. module: chantrea_caisse
+#: model:ir.model,name:chantrea_caisse.model_pos_order
+msgid "Point of Sale Orders"
+msgstr ""
+
+#. module: chantrea_caisse
+#: model:ir.model,name:chantrea_caisse.model_pos_payment_method
+msgid "Point of Sale Payment Methods"
+msgstr ""
+
+#. module: chantrea_caisse
+#: model:ir.model,name:chantrea_caisse.model_pos_payment
+msgid "Point of Sale Payments"
+msgstr ""
+
+#. module: chantrea_caisse
+#: model:ir.model,name:chantrea_caisse.model_pos_session
+msgid "Point of Sale Session"
+msgstr ""
+
+#. module: chantrea_caisse
+#: model_terms:ir.ui.view,arch_db:chantrea_caisse.pos_session_view_form_riels
+msgid "Print the closing report"
+msgstr ""
+
+#. module: chantrea_caisse
+#: model:ir.model,name:chantrea_caisse.model_product_template
+msgid "Product"
+msgstr ""
+
+#. module: chantrea_caisse
+#: model:ir.model,name:chantrea_caisse.model_uom_uom
+msgid "Product Unit of Measure"
+msgstr ""
+
+#. module: chantrea_caisse
+#: model:ir.model.fields,field_description:chantrea_caisse.field_pos_payment_method__chantrea_khqr_riels
+msgid "QR code in riels"
+msgstr ""
+
+#. module: chantrea_caisse
+#: model:ir.model.fields,field_description:chantrea_caisse.field_pos_session__chantrea_fond_taux
+msgid "Rate of the opening float"
+msgstr ""
+
+#. module: chantrea_caisse
+#: model:ir.model.fields,help:chantrea_caisse.field_pos_config__chantrea_taux_caisse
+#: model:ir.model.fields,help:chantrea_caisse.field_res_config_settings__pos_chantrea_taux_caisse
+msgid "Rate the till uses today. Read again each time the till is opened."
+msgstr ""
+
+#. module: chantrea_caisse
+#: model:ir.model.fields,field_description:chantrea_caisse.field_pos_config__chantrea_libelles
+msgid "Receipt labels"
+msgstr ""
+
+#. module: chantrea_caisse
+#: model:ir.model.fields,field_description:chantrea_caisse.field_account_tax_group__chantrea_noms
+#: model:ir.model.fields,field_description:chantrea_caisse.field_pos_payment_method__chantrea_noms
+#: model:ir.model.fields,field_description:chantrea_caisse.field_product_product__chantrea_noms
+#: model:ir.model.fields,field_description:chantrea_caisse.field_product_template__chantrea_noms
+#: model:ir.model.fields,field_description:chantrea_caisse.field_uom_uom__chantrea_noms
+msgid "Receipt names"
+msgstr ""
+
+#. module: chantrea_caisse
+#. odoo-javascript
+#: code:addons/chantrea_caisse/static/src/xml/caisse.xml:0
+msgid "Received"
+msgstr ""
+
+#. module: chantrea_caisse
+#. odoo-javascript
+#: code:addons/chantrea_caisse/static/src/xml/caisse.xml:0
+msgid "Remaining"
+msgstr ""
+
+#. module: chantrea_caisse
+#. odoo-javascript
+#: code:addons/chantrea_caisse/static/src/xml/caisse.xml:0
+msgid "Remaining in riels"
+msgstr ""
+
+#. module: chantrea_caisse
+#: model:ir.model.fields,field_description:chantrea_caisse.field_pos_config__chantrea_taux_mode
+#: model:ir.model.fields,field_description:chantrea_caisse.field_res_config_settings__pos_chantrea_taux_mode
+msgid "Riel rate"
+msgstr ""
+
+#. module: chantrea_caisse
+#: model:ir.model.fields,field_description:chantrea_caisse.field_pos_config__chantrea_arrondi_khr
+#: model:ir.model.fields,field_description:chantrea_caisse.field_res_config_settings__pos_chantrea_arrondi_khr
+msgid "Riel rounding"
+msgstr ""
+
+#. module: chantrea_caisse
+#. odoo-javascript
+#: code:addons/chantrea_caisse/static/src/xml/caisse.xml:0
+#: model:ir.model.fields,field_description:chantrea_caisse.field_pos_payment__chantrea_montant_khr
+msgid "Riels"
+msgstr ""
+
+#. module: chantrea_caisse
+#: model_terms:ir.ui.view,arch_db:chantrea_caisse.res_config_settings_view_form
+msgid "Riels at the till"
+msgstr ""
+
+#. module: chantrea_caisse
+#. odoo-javascript
+#: code:addons/chantrea_caisse/static/src/xml/caisse.xml:0
+#: model:ir.model.fields,field_description:chantrea_caisse.field_pos_session__chantrea_compte_khr
+msgid "Riels counted"
+msgstr ""
+
+#. module: chantrea_caisse
+#: model:ir.model.fields,field_description:chantrea_caisse.field_pos_session__chantrea_attendu_khr
+msgid "Riels expected"
+msgstr ""
+
+#. module: chantrea_caisse
+#. odoo-javascript
+#: code:addons/chantrea_caisse/static/src/xml/caisse.xml:0
+msgid "Riels expected (with the opening float)"
+msgstr ""
+
+#. module: chantrea_caisse
+#: model:ir.model.fields,help:chantrea_caisse.field_pos_order__chantrea_taux
+msgid "Riels for 1 US dollar, used by the till for this order."
+msgstr ""
+
+#. module: chantrea_caisse
+#: model:ir.model.fields,help:chantrea_caisse.field_pos_config__chantrea_taux_fixe
+#: model:ir.model.fields,help:chantrea_caisse.field_res_config_settings__pos_chantrea_taux_fixe
+msgid "Riels for 1 US dollar, used when the till rate is fixed."
+msgstr ""
+
+#. module: chantrea_caisse
+#: model_terms:ir.ui.view,arch_db:chantrea_caisse.pos_payment_view_search_khqr
+msgid "Session"
+msgstr ""
+
+#. module: chantrea_caisse
+#: model:ir.model.fields,help:chantrea_caisse.field_pos_session__chantrea_ecart_absolu
+msgid ""
+"Size of the difference, missing or extra: added up, shortages and surpluses "
+"do not cancel out."
+msgstr ""
+
+#. module: chantrea_caisse
+#: model:ir.model.fields,help:chantrea_caisse.field_pos_config__chantrea_arrondi_khr
+#: model:ir.model.fields,help:chantrea_caisse.field_res_config_settings__pos_chantrea_arrondi_khr
+msgid ""
+"Smallest riel note given back. Amounts to pay in riels are rounded up to it,"
+" change in riels to the nearest."
+msgstr ""
+
+#. module: chantrea_caisse
+#: model:ir.model,name:chantrea_caisse.model_account_tax_group
+msgid "Tax Group"
+msgstr ""
+
+#. module: chantrea_caisse
+#. odoo-python
+#: code:addons/chantrea_caisse/models/pos_payment_method.py:0
+msgid ""
+"The Bakong service cannot be reached: check the payment in the banking app."
+msgstr ""
+
+#. module: chantrea_caisse
+#: model:ir.model.fields,help:chantrea_caisse.field_pos_payment_method__chantrea_khqr_riels
+msgid ""
+"The KHQR code asks for the amount in riels, converted at the till rate and "
+"rounded up to the riel rounding. Otherwise it asks for dollars."
+msgstr ""
+
+#. module: chantrea_caisse
+#. odoo-javascript
+#: code:addons/chantrea_caisse/static/src/js/caisse.js:0
+msgid ""
+"The cash difference is %(value)s (%(usd)s and %(khr)s). Write the reason in "
+"the closing note."
+msgstr ""
+
+#. module: chantrea_caisse
+#: model:ir.model.fields,help:chantrea_caisse.field_pos_session__chantrea_ecart_signale
+msgid ""
+"The cash difference is above the threshold of the till: the closing note "
+"explains it."
+msgstr ""
+
+#. module: chantrea_caisse
+#: model:ir.model.constraint,message:chantrea_caisse.constraint_pos_config_check_taux_fixe
+msgid "The fixed till rate must be greater than zero."
+msgstr ""
+
+#. module: chantrea_caisse
+#: model:ir.model.constraint,message:chantrea_caisse.constraint_pos_config_check_arrondi_khr
+msgid "The riel rounding must be greater than zero."
+msgstr ""
+
+#. module: chantrea_caisse
+#: model_terms:ir.ui.view,arch_db:chantrea_caisse.res_config_settings_view_form
+msgid ""
+"The till sells in dollars and also accepts riels. Change: whole dollars in "
+"notes, the cents in riels."
+msgstr ""
+
+#. module: chantrea_caisse
+#. odoo-python
+#: code:addons/chantrea_caisse/models/pos_payment_method.py:0
+msgid "This payment method is not configured to generate QR codes."
+msgstr ""
+
+#. module: chantrea_caisse
+#. odoo-python
+#: code:addons/chantrea_caisse/models/pos_session.py:0
+msgid "This session is already closed."
+msgstr ""
+
+#. module: chantrea_caisse
+#. odoo-python
+#: code:addons/chantrea_caisse/models/pos_session.py:0
+msgid "This session is already open."
+msgstr ""
+
+#. module: chantrea_caisse
+#: model:ir.model.fields,field_description:chantrea_caisse.field_pos_order__chantrea_taux
+msgid "Till rate"
+msgstr ""
+
+#. module: chantrea_caisse
+#: model:ir.model.fields,field_description:chantrea_caisse.field_pos_config__chantrea_taux_caisse
+#: model:ir.model.fields,field_description:chantrea_caisse.field_res_config_settings__pos_chantrea_taux_caisse
+msgid "Till rate (riels per dollar)"
+msgstr ""
+
+#. module: chantrea_caisse
+#: model:ir.actions.server,name:chantrea_caisse.cron_reverifier_khqr_ir_actions_server
+msgid "Till: check KHQR payments confirmed by hand"
+msgstr ""
+
+#. module: chantrea_caisse
+#: model_terms:ir.ui.view,arch_db:chantrea_caisse.pos_payment_view_search_khqr
+msgid "To check"
+msgstr ""
+
+#. module: chantrea_caisse
+#. odoo-javascript
+#: code:addons/chantrea_caisse/static/src/xml/caisse.xml:0
+msgid "To pay"
+msgstr ""
+
+#. module: chantrea_caisse
+#: model:ir.model.fields,help:chantrea_caisse.field_res_config_settings__chantrea_bakong_token
+msgid ""
+"Token of the Bakong API of the National Bank of Cambodia (valid 90 days). "
+"With it, the till sees by itself that a KHQR code has been paid."
+msgstr ""
+
+#. module: chantrea_caisse
+#: model_terms:ir.ui.view,arch_db:chantrea_caisse.pos_payment_view_list_khqr
+msgid "Total"
+msgstr ""
+
+#. module: chantrea_caisse
+#: model:ir.model.fields,help:chantrea_caisse.field_pos_config__chantrea_libelles
+msgid ""
+"Translations of the receipt labels (French, Russian, Chinese), chosen by the"
+" customer's language."
+msgstr ""
+
+#. module: chantrea_caisse
+#. odoo-python
+#: code:addons/chantrea_caisse/models/pos_payment_method.py:0
+msgid "Unexpected answer from Bakong: check the payment in the banking app."
+msgstr ""
+
+#. module: chantrea_caisse
+#. odoo-javascript
+#: code:addons/chantrea_caisse/static/src/xml/caisse.xml:0
+msgid "Waiting for the payment, checked with Bakong…"
+msgstr ""
+
+#. module: chantrea_caisse
+#: model_terms:ir.ui.view,arch_db:chantrea_caisse.res_config_settings_view_form
+msgid ""
+"With a Bakong API token, the till confirms a KHQR payment as soon as it "
+"arrives. Without it, the cashier confirms it."
+msgstr ""
+
+#. module: chantrea_caisse
+#. odoo-javascript
+#: code:addons/chantrea_caisse/static/src/xml/caisse.xml:0
+msgid "and"
+msgstr ""
+
+#. module: chantrea_caisse
+#: model_terms:ir.ui.view,arch_db:chantrea_caisse.res_config_settings_view_form
+msgid "https://api-bakong.nbc.gov.kh"
+msgstr ""
