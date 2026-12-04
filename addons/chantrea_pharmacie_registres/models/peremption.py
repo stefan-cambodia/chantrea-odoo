@@ -106,15 +106,16 @@ class ChantreaPharmacie(models.Model):
                 ("expiration_date", ">=", maintenant),
                 ("expiration_date", "<", fields.Datetime.add(maintenant, days=jours))]).lot_id)
 
-    def _chantrea_mettre_en_quarantaine(self, quants):
-        """Transfert interne validé, du stock de la pharmacie vers sa quarantaine."""
+    def _chantrea_mettre_en_quarantaine(self, quants, origine=None):
+        """Transfert interne validé, du stock de la pharmacie vers sa quarantaine (origine : lots
+        périmés, ou le numéro d'un rappel)."""
         self.ensure_one()
         entrepot = self.warehouse_id.sudo()
         transfert = self.env["stock.picking"].sudo().with_company(self.company_id).create({
             "picking_type_id": entrepot.int_type_id.id,
             "location_id": entrepot.lot_stock_id.id,
             "location_dest_id": self.quarantaine_location_id.id,
-            "origin": self.env._("Expired lots"),
+            "origin": origine or self.env._("Expired lots"),
             "move_ids": [(0, 0, {
                 "product_id": produit.id,
                 "product_uom_qty": sum(lignes.mapped("quantity")),

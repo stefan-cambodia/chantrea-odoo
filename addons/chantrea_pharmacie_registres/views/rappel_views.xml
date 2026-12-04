@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Rappels de lots (lot 10, D54) : préparés par un pharmacien, lancés par un manager. -->
+    <record id="rappel_view_form" model="ir.ui.view">
+        <field name="name">chantrea.rappel.form</field>
+        <field name="model">chantrea.rappel</field>
+        <field name="arch" type="xml">
+            <form string="Lot recall">
+                <header>
+                    <button name="action_lancer" type="object" string="Launch the recall" class="btn-primary"
+                            invisible="state != 'draft'" groups="chantrea_pharmacie.groupe_manager"
+                            confirm="The lots will be refused by the tills and their stock moved to quarantine in every pharmacy. Launch the recall?"/>
+                    <button name="action_annuler" type="object" string="Cancel" invisible="state != 'draft'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,active,done"/>
+                </header>
+                <sheet>
+                    <div class="alert alert-warning" role="alert" invisible="state != 'draft'">
+                        Once launched, the lots are refused by the tills and their stock is moved to quarantine in
+                        every pharmacy. Only a pharmacies manager can launch a recall.
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="product_id" readonly="state != 'draft'" options="{'no_create': True}"/>
+                            <field name="tous_les_lots" readonly="state != 'draft'"/>
+                            <field name="lot_ids" widget="many2many_tags" readonly="state != 'draft'"
+                                   invisible="tous_les_lots and state == 'draft'" options="{'no_create': True}"/>
+                            <field name="partner_id"/>
+                        </group>
+                        <group>
+                            <field name="source"/>
+                            <field name="reference"/>
+                            <field name="date_avis"/>
+                            <field name="date_lancement" invisible="not date_lancement"/>
+                            <field name="lance_par_id" invisible="not lance_par_id"/>
+                            <field name="quantite_trouvee" invisible="state == 'draft'"/>
+                        </group>
+                    </group>
+                    <field name="motif" placeholder="Reason given by the notice…"/>
+                    <notebook>
+                        <page string="Stock found" name="stock" invisible="state == 'draft'">
+                            <field name="stock_ids">
+                                <list>
+                                    <field name="pharmacie_id"/>
+                                    <field name="location_id"/>
+                                    <field name="lot_id"/>
+                                    <field name="quantite" sum="Total"/>
+                                    <field name="deja_en_quarantaine" optional="show"/>
+                                </list>
+                            </field>
+                            <field name="quarantaine_ids" widget="many2many_tags" readonly="1"/>
+                        </page>
+                        <page string="Notes" name="notes">
+                            <field name="note"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="rappel_view_list" model="ir.ui.view">
+        <field name="name">chantrea.rappel.list</field>
+        <field name="model">chantrea.rappel</field>
+        <field name="arch" type="xml">
+            <list string="Lot recalls" decoration-info="state == 'draft'" decoration-muted="state in ('done', 'cancel')">
+                <field name="name"/>
+                <field name="product_id"/>
+                <field name="lot_ids" widget="many2many_tags"/>
+                <field name="source"/>
+                <field name="reference" optional="show"/>
+                <field name="date_avis" optional="hide"/>
+                <field name="date_lancement"/>
+                <field name="quantite_trouvee" optional="show"/>
+                <field name="state" widget="badge" decoration-warning="state == 'active'"
+                       decoration-success="state == 'done'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="rappel_view_search" model="ir.ui.view">
+        <field name="name">chantrea.rappel.search</field>
+        <field name="model">chantrea.rappel</field>
+        <field name="arch" type="xml">
+            <search string="Lot recalls">
+                <field name="product_id"/>
+                <field name="lot_ids"/>
+                <field name="reference"/>
+                <filter string="In progress" name="en_cours" domain="[('state', '=', 'active')]"/>
+                <filter string="Draft" name="brouillon" domain="[('state', '=', 'draft')]"/>
+                <filter string="Closed" name="clos" domain="[('state', '=', 'done')]"/>
+                <group>
+                    <filter string="Recalled by" name="groupby_source" context="{'group_by': 'source'}"/>
+                    <filter string="Medicine" name="groupby_produit" context="{'group_by': 'product_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_rappels" model="ir.actions.act_window">
+        <field name="name">Lot recalls</field>
+        <field name="res_model">chantrea.rappel</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_en_cours': 1, 'search_default_brouillon': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No lot recall</p>
+            <p>When the manufacturer, the Ministry or a supplier recalls a lot, record the notice here.
+               Once launched, the lot is refused by the tills and its stock goes to quarantine in every pharmacy.</p>
+        </field>
+    </record>
+
+    <!-- Lot rappelé visible sur la fiche du lot. -->
+    <record id="stock_lot_view_form_rappel" model="ir.ui.view">
+        <field name="name">stock.lot.form.chantrea.rappel</field>
+        <field name="model">stock.lot</field>
+        <field name="inherit_id" ref="stock.view_production_lot_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('oe_title')]" position="before">
+                <widget name="web_ribbon" title="Recalled" bg_color="text-bg-danger" invisible="not chantrea_rappele"/>
+            </xpath>
+            <xpath expr="//div[hasclass('oe_title')]" position="inside">
+                <field name="chantrea_rappele" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

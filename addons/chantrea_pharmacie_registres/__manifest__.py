@@ -7,7 +7,7 @@
     "summary": "Pharmacies : ordonnances et délivrances, journal des dérogations, registre des "
                "stupéfiants (PDF), alertes de péremption et quarantaine, transferts entre pharmacies, "
                "couverture du stock et réapprovisionnement, réceptions contrôlées, retours au fournisseur, "
-               "procès-verbaux de destruction, rapports",
+               "procès-verbaux de destruction, comptages, rappels de lots, rapports",
     "version": "19.0.1.0.0",
     "category": "Sales/Point of Sale",
     "author": "Chantrea Systems",
@@ -31,6 +31,7 @@
         "data/mail_activity_type.xml",
         "report/inventaire.xml",
         "views/inventaire_views.xml",
+        "views/rappel_views.xml",
         "data/sequences.xml",
         "data/ir_cron.xml",
         "views/menus.xml",

@@ -21,6 +21,8 @@
               action="action_risque_peremption"/>
     <menuitem id="menu_destructions" name="Destruction reports" parent="menu_registres_racine" sequence="8"
               action="action_destructions"/>
+    <menuitem id="menu_rappels" name="Lot recalls" parent="menu_registres_racine" sequence="7"
+              action="action_rappels"/>
     <menuitem id="menu_registre_stupefiants" name="Narcotics register" parent="menu_registres_racine" sequence="10"
               action="action_registre_stupefiants"/>
     <menuitem id="menu_imprimer_registre_stupefiants" name="Print the narcotics register" parent="menu_registres_racine"

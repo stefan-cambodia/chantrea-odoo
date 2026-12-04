@@ -17,3 +17,6 @@ access_inventaire_assistant,chantrea.inventaire assistant,model_chantrea_inventa
 access_inventaire_pharmacien,chantrea.inventaire pharmacien,model_chantrea_inventaire,chantrea_pharmacie.groupe_pharmacien,1,1,1,1
 access_inventaire_ligne_assistant,chantrea.inventaire.ligne assistant,model_chantrea_inventaire_ligne,chantrea_pharmacie.groupe_assistant,1,1,1,1
 access_inventaire_ligne_pharmacien,chantrea.inventaire.ligne pharmacien,model_chantrea_inventaire_ligne,chantrea_pharmacie.groupe_pharmacien,1,1,1,1
+access_rappel_pharmacien,chantrea.rappel pharmacien,model_chantrea_rappel,chantrea_pharmacie.groupe_pharmacien,1,1,1,1
+access_rappel_manager,chantrea.rappel manager,model_chantrea_rappel,chantrea_pharmacie.groupe_manager,1,1,1,1
+access_rappel_stock_pharmacien,chantrea.rappel.stock pharmacien,model_chantrea_rappel_stock,chantrea_pharmacie.groupe_pharmacien,1,0,0,0

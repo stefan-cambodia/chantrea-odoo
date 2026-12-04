@@ -17,4 +17,12 @@
         <field name="padding">4</field>
         <field name="company_id" eval="False"/>
     </record>
+
+    <!-- Numéro des rappels de lots : RCL/<année>/<numéro> (lot 10), pris au lancement. -->
+    <record id="sequence_rappel" model="ir.sequence">
+        <field name="name">Lot recalls</field>
+        <field name="code">chantrea.rappel</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
 </odoo>

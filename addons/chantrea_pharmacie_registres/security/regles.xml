@@ -79,4 +79,12 @@
         <field name="groups" eval="[(4, ref('chantrea_pharmacie.groupe_pharmacien'))]"/>
         <field name="domain_force">[(1, '=', 1)]</field>
     </record>
+
+    <!-- Rappels (lot 10) : la fiche est commune à toutes les pharmacies ; le stock trouvé, celui des
+         pharmacies de l'utilisateur. -->
+    <record id="regle_rappel_stock_societes" model="ir.rule">
+        <field name="name">Lot recall stock: own pharmacies</field>
+        <field name="model_id" ref="model_chantrea_rappel_stock"/>
+        <field name="domain_force">['|', ('pharmacie_id', '=', False), ('pharmacie_id.company_id', 'in', company_ids)]</field>
+    </record>
 </odoo>
