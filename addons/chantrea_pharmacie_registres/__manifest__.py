@@ -35,6 +35,7 @@
         "views/rappel_views.xml",
         "report/effet_indesirable.xml",
         "views/effet_indesirable_views.xml",
+        "views/ecarts_caisse_views.xml",
         "data/sequences.xml",
         "data/ir_cron.xml",
         "views/menus.xml",

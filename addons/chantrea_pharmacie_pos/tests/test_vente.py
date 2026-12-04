@@ -88,8 +88,12 @@ class TestVente(VenteCaisseCase):
         """D58 : un écart de caisse au-delà du seuil arrive au pharmacien responsable."""
         self.commande([self.ligne(self.paracetamol, self.lots[(self.paracetamol, "LOIN")], 10)])
         attendu = self.session.get_closing_control_data()["default_cash_details"]["chantrea_riels"]["dollars_attendus"]
+        self.session.employee_id = self.sokha  # employé connecté à la caisse (pos_hr)
         self.session.chantrea_enregistrer_comptage(attendu + 5, 0)
         self.assertTrue(self.session.chantrea_ecart_signale)
+        self.assertEqual((self.session.chantrea_responsable_id, self.session.chantrea_ecart_absolu), (self.sokha, 5))
+        self.assertEqual(self.session.chantrea_pharmacie_id, self.pp)
+        self.session.employee_id = False  # la caisse déconnecte l'employé avant de clôturer : responsable gardé
         self.session.update_closing_control_state_session("Found a 5 $ note under the till")
         activite = self.env["mail.activity"].search([
             ("res_model", "=", "chantrea.pharmacie"), ("res_id", "=", self.pp.id),

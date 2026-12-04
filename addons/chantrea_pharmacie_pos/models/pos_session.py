@@ -1,10 +1,38 @@
 from markupsafe import Markup
 
-from odoo import api, models
+from odoo import api, fields, models
 
 
 class PosSession(models.Model):
     _inherit = "pos.session"
+
+    # Écarts de caisse par personne (D59) : le tiroir est partagé, l'écart va au responsable de la
+    # session, l'employé qui l'a clôturée ; ceux qui ont encaissé sont listés.
+    chantrea_pharmacie_id = fields.Many2one(related="config_id.chantrea_pharmacie_id", store=True, index=True,
+                                            string="Pharmacy")
+    chantrea_responsable_id = fields.Many2one(
+        "hr.employee", string="Closed by", readonly=True, copy=False, index=True,
+        help="Employee logged in at the till when it was closed: responsible for the cash difference.")
+    chantrea_caissier_ids = fields.Many2many(
+        "hr.employee", string="Cashiers", compute="_compute_chantrea_caissier_ids", store=True,
+        help="Employees who took payments during the session.")
+
+    @api.depends("order_ids.employee_id")
+    def _compute_chantrea_caissier_ids(self):
+        for session in self:
+            session.chantrea_caissier_ids = session.order_ids.employee_id
+
+    def chantrea_enregistrer_comptage(self, usd, khr):
+        """Le responsable est figé au comptage : la caisse déconnecte ensuite l'employé pour clôturer."""
+        resultat = super().chantrea_enregistrer_comptage(usd, khr)
+        if self.employee_id:
+            self.chantrea_responsable_id = self.employee_id
+        return resultat
+
+    def update_closing_control_state_session(self, notes):
+        if not self.chantrea_responsable_id and self.employee_id:
+            self.chantrea_responsable_id = self.employee_id
+        return super().update_closing_control_state_session(notes)
 
     @api.model
     def _load_pos_data_models(self, config):

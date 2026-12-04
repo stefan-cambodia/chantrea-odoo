@@ -112,3 +112,4 @@ class TestToursCaisse(CaissePharmacieCase, HttpCase):
         self.assertEqual((session.chantrea_ecart_usd, session.chantrea_ecart_khr), (0, -12000))
         self.assertTrue(session.chantrea_ecart_signale)
         self.assertIn("Riels given back twice", session.closing_notes)
+        self.assertEqual(session.chantrea_responsable_id.name, "Vibol (manager test)", "l'employé qui a clôturé (D59)")

@@ -26,6 +26,9 @@ class PosSession(models.Model):
     chantrea_ecart_valeur = fields.Monetary(
         string="Cash difference", readonly=True, copy=False,
         help="Dollars and riels counted minus expected, valued in dollars. Negative: money is missing.")
+    chantrea_ecart_absolu = fields.Monetary(
+        string="Absolute difference", readonly=True, copy=False,
+        help="Size of the difference, missing or extra: added up, shortages and surpluses do not cancel out.")
     chantrea_ecart_signale = fields.Boolean(
         string="Difference to explain", readonly=True, copy=False, index=True,
         help="The cash difference is above the threshold of the till: the closing note explains it.")
@@ -134,6 +137,7 @@ class PosSession(models.Model):
             "chantrea_comptage_fait": True, "chantrea_compte_usd": usd, "chantrea_compte_khr": khr,
             "chantrea_attendu_usd": riels["dollars_attendus"], "chantrea_attendu_khr": int(round(riels["attendus_khr"])),
             "chantrea_ecart_usd": ecart_usd, "chantrea_ecart_khr": ecart_khr, "chantrea_ecart_valeur": valeur,
+            "chantrea_ecart_absolu": abs(valeur),
             "chantrea_ecart_signale": bool(seuil and abs(valeur) > seuil),
         })
         return {"ecart_usd": ecart_usd, "ecart_khr": ecart_khr, "ecart_valeur": valeur,

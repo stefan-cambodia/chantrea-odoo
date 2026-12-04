@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Écarts de caisse (lot 11, D58-D59) : sessions clôturées et comptées en dollars et en riels. -->
+    <record id="pos_session_view_form_responsable" model="ir.ui.view">
+        <field name="name">pos.session.form.chantrea.responsable</field>
+        <field name="model">pos.session</field>
+        <field name="inherit_id" ref="chantrea_caisse.pos_session_view_form_riels"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='chantrea_ecart_signale']" position="after">
+                <field name="chantrea_responsable_id"/>
+                <field name="chantrea_caissier_ids" widget="many2many_tags"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="ecart_caisse_view_pivot" model="ir.ui.view">
+        <field name="name">pos.session.pivot.chantrea.ecarts</field>
+        <field name="model">pos.session</field>
+        <field name="arch" type="xml">
+            <pivot string="Cash differences" sample="1">
+                <field name="chantrea_pharmacie_id" type="row"/>
+                <field name="stop_at" interval="month" type="col"/>
+                <field name="chantrea_ecart_valeur" type="measure"/>
+                <field name="chantrea_ecart_absolu" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="ecart_caisse_view_graph" model="ir.ui.view">
+        <field name="name">pos.session.graph.chantrea.ecarts</field>
+        <field name="model">pos.session</field>
+        <field name="arch" type="xml">
+            <graph string="Cash differences" type="bar" sample="1">
+                <field name="stop_at" interval="month"/>
+                <field name="chantrea_responsable_id"/>
+                <field name="chantrea_ecart_absolu" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="ecart_caisse_view_list" model="ir.ui.view">
+        <field name="name">pos.session.list.chantrea.ecarts</field>
+        <field name="model">pos.session</field>
+        <field name="priority">30</field>
+        <field name="arch" type="xml">
+            <list string="Cash differences" create="0" decoration-danger="chantrea_ecart_signale">
+                <field name="name"/>
+                <field name="chantrea_pharmacie_id" optional="show"/>
+                <field name="config_id" optional="hide"/>
+                <field name="stop_at"/>
+                <field name="chantrea_responsable_id"/>
+                <field name="chantrea_caissier_ids" widget="many2many_tags" optional="show"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="chantrea_ecart_usd"/>
+                <field name="chantrea_ecart_khr"/>
+                <field name="chantrea_ecart_valeur" sum="Total"/>
+                <field name="chantrea_ecart_absolu" sum="Total" optional="hide"/>
+                <field name="chantrea_ecart_signale" column_invisible="1"/>
+                <field name="closing_notes" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="ecart_caisse_view_search" model="ir.ui.view">
+        <field name="name">pos.session.search.chantrea.ecarts</field>
+        <field name="model">pos.session</field>
+        <field name="priority">30</field>
+        <field name="arch" type="xml">
+            <search string="Cash differences">
+                <field name="chantrea_pharmacie_id"/>
+                <field name="config_id"/>
+                <field name="chantrea_responsable_id"/>
+                <filter string="With a difference" name="avec_ecart" domain="[('chantrea_ecart_absolu', '!=', 0)]"/>
+                <filter string="To explain" name="a_expliquer" domain="[('chantrea_ecart_signale', '=', True)]"/>
+                <filter string="Missing" name="manques" domain="[('chantrea_ecart_valeur', '&lt;', 0)]"/>
+                <separator/>
+                <filter string="Closed on" name="stop_at" date="stop_at"/>
+                <group>
+                    <filter string="Pharmacy" name="groupby_pharmacie" context="{'group_by': 'chantrea_pharmacie_id'}"/>
+                    <filter string="Till" name="groupby_caisse" context="{'group_by': 'config_id'}"/>
+                    <filter string="Closed by" name="groupby_responsable" context="{'group_by': 'chantrea_responsable_id'}"/>
+                    <filter string="Month" name="groupby_mois" context="{'group_by': 'stop_at:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_ecarts_caisse" model="ir.actions.act_window">
+        <field name="name">Cash differences</field>
+        <field name="res_model">pos.session</field>
+        <field name="view_mode">pivot,graph,list,form</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'pivot', 'view_id': ref('ecart_caisse_view_pivot')}),
+            (0, 0, {'view_mode': 'graph', 'view_id': ref('ecart_caisse_view_graph')}),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('ecart_caisse_view_list')})]"/>
+        <field name="search_view_id" ref="ecart_caisse_view_search"/>
+        <field name="domain">[('state', '=', 'closed'), ('chantrea_comptage_fait', '=', True), ('chantrea_pharmacie_id', '!=', False)]</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No cash difference yet</p>
+            <p>Each closed till session counted in dollars and riels: difference in each currency and its value,
+               the employee who closed the till and those who took payments. Negative: money is missing.</p>
+        </field>
+    </record>
+</odoo>
