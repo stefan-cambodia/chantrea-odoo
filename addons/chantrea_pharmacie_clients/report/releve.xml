@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_rapport_releve" model="ir.actions.report">
+        <field name="name">Statement of account</field>
+        <field name="model">res.partner</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">chantrea_pharmacie_clients.releve</field>
+        <field name="report_file">chantrea_pharmacie_clients.releve</field>
+        <field name="print_report_name">'Statement - %s' % object.name</field>
+    </record>
+
+    <!-- Relevé de compte d'un client pro (D69), titres fixes en khmer et en anglais. -->
+    <template id="releve">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-set="r" t-value="o._chantrea_releve()"/>
+                <t t-set="devise" t-value="r['devise']"/>
+                <t t-call="web.external_layout">
+                    <div class="page" t-translation="off" style="font-size: 10pt;">
+                        <h3 class="text-center">
+                            <div>របាយការណ៍គណនី</div>
+                            <div>Statement of account</div>
+                        </h3>
+                        <p>
+                            អតិថិជន / Customer : <strong t-out="r['client'].name"/><br/>
+                            <t t-if="r['client'].vat">លេខអត្តសញ្ញាណកម្មសារពើពន្ធ / VAT No. <span t-out="r['client'].vat"/><br/></t>
+                            កាលបរិច្ឆេទ / Date : <span t-out="r['date'].strftime('%d/%m/%Y')"/><br/>
+                            ដែនកំណត់ឥណទាន / Credit limit :
+                            <span t-out="r['client'].chantrea_plafond_credit" t-options="{'widget': 'monetary', 'display_currency': devise}"/>
+                        </p>
+                        <h5>វិក្កយបត្រមិនទាន់បង់ / Unpaid invoices</h5>
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>លេខ / Number</th>
+                                    <th>កាលបរិច្ឆេទ / Date</th>
+                                    <th>ថ្ងៃផុតកំណត់ / Due</th>
+                                    <th class="text-end">ចំនួនទឹកប្រាក់ / Amount</th>
+                                    <th class="text-end">នៅសល់ / Due amount</th>
+                                    <th class="text-end">យឺត (ថ្ងៃ) / Days overdue</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="r['factures']" t-as="f">
+                                    <td t-out="f['numero']"/>
+                                    <td t-out="f['date'] and f['date'].strftime('%d/%m/%Y')"/>
+                                    <td t-out="f['echeance'] and f['echeance'].strftime('%d/%m/%Y')"/>
+                                    <td class="text-end" t-out="f['montant']" t-options="{'widget': 'monetary', 'display_currency': devise}"/>
+                                    <td class="text-end" t-out="f['reste']" t-options="{'widget': 'monetary', 'display_currency': devise}"/>
+                                    <td t-attf-class="text-end #{'text-danger fw-bold' if f['retard'] else ''}" t-out="f['retard'] or ''"/>
+                                </tr>
+                                <tr t-if="not r['factures']"><td colspan="6" class="text-muted">—</td></tr>
+                            </tbody>
+                        </table>
+                        <t t-if="r['ventes']">
+                            <h5>ការលក់ជាឥណទាន មិនទាន់ចេញវិក្កយបត្រ / Credit sales not yet invoiced</h5>
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr>
+                                        <th>លេខ / Number</th>
+                                        <th>កាលបរិច្ឆេទ / Date</th>
+                                        <th>ឱសថស្ថាន / Pharmacy</th>
+                                        <th class="text-end">ចំនួនទឹកប្រាក់ / Amount</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="r['ventes']" t-as="v">
+                                        <td t-out="v['numero']"/>
+                                        <td t-out="v['date'].strftime('%d/%m/%Y')"/>
+                                        <td t-out="v['pharmacie']"/>
+                                        <td class="text-end" t-out="v['montant']" t-options="{'widget': 'monetary', 'display_currency': devise}"/>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </t>
+                        <table class="table table-sm table-borderless w-auto ms-auto">
+                            <tr>
+                                <td>ត្រូវបង់សរុប / Total owed</td>
+                                <td class="text-end"><strong t-out="r['total']" t-options="{'widget': 'monetary', 'display_currency': devise}"/></td>
+                            </tr>
+                            <tr t-if="r['en_retard']">
+                                <td>ក្នុងនោះ យឺតយ៉ាវ / of which overdue</td>
+                                <td class="text-end text-danger"><strong t-out="r['en_retard']" t-options="{'widget': 'monetary', 'display_currency': devise}"/></td>
+                            </tr>
+                        </table>
+                        <p class="mt-4 small">
+                            សូមទូទាត់វិក្កយបត្រដែលហួសកំណត់ ឬទាក់ទងមកយើងខ្ញុំ។<br/>
+                            Please pay the overdue invoices, or contact us.
+                        </p>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

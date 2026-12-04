@@ -14,3 +14,6 @@ class ResCompany(models.Model):
         string="Invoicing of credit sales", default="mensuelle", required=True,
         help="Each credit sale: invoiced at once. Monthly: on the 1st, one invoice per customer and till for the "
              "credit sales of the past month.")
+    chantrea_relance_1 = fields.Integer(string="First reminder (days overdue)", default=15)
+    chantrea_relance_2 = fields.Integer(string="Second reminder (days overdue)", default=30)
+    chantrea_relance_3 = fields.Integer(string="Last reminder (days overdue)", default=60)

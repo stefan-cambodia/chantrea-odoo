@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Relance de paiement d'un client pro (D69) : relevé de compte en pièce jointe. -->
+    <record id="mail_releve_relance" model="mail.template">
+        <field name="name">Professional customer: payment reminder</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="subject">Statement of account – {{ object.name }}</field>
+        <field name="email_from">{{ (user.company_id.email_formatted or user.email_formatted) }}</field>
+        <field name="email_to">{{ object.email_formatted }}</field>
+        <field name="lang">{{ object.lang }}</field>
+        <field name="report_template_ids" eval="[(4, ref('chantrea_pharmacie_clients.action_rapport_releve'))]"/>
+        <field name="auto_delete" eval="False"/>
+        <field name="body_html" type="html">
+<div>
+    <p>Dear customer,</p>
+    <p>An invoice of your account with our pharmacies is overdue. Please find your statement of account attached.</p>
+    <p>Thank you for paying the overdue amount, or for contacting us if anything is unclear.</p>
+    <p>— <t t-out="user.company_id.name or ''"/></p>
+</div>
+        </field>
+    </record>
+</odoo>

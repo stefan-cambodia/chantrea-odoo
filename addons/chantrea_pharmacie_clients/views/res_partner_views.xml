@@ -23,6 +23,15 @@
                     <field name="chantrea_dette" invisible="not chantrea_credit_autorise"/>
                     <field name="chantrea_retard_jours" invisible="not chantrea_credit_autorise"
                            decoration-danger="chantrea_retard_jours &gt; 0"/>
+                    <field name="chantrea_relance_niveau" invisible="not chantrea_relance_niveau"/>
+                    <field name="chantrea_relance_date" invisible="not chantrea_relance_niveau"/>
+                    <div colspan="2" class="d-flex gap-2" invisible="not chantrea_client_pro">
+                        <button name="action_chantrea_imprimer_releve" type="object" string="Statement of account"
+                                class="btn-secondary" icon="fa-print"/>
+                        <button name="action_chantrea_facturer_credits" type="object" string="Invoice credit sales"
+                                class="btn-secondary" groups="chantrea_pharmacie.groupe_manager"
+                                confirm="Invoice now all the credit sales of this customer not yet invoiced?"/>
+                    </div>
                 </group>
             </xpath>
         </field>
@@ -44,6 +53,7 @@
                 <field name="chantrea_dette" invisible="not chantrea_credit_autorise"/>
                 <field name="chantrea_retard_jours" invisible="not chantrea_credit_autorise"
                        decoration-danger="chantrea_retard_jours &gt; 0"/>
+                <field name="chantrea_relance_niveau" optional="show"/>
             </list>
         </field>
     </record>

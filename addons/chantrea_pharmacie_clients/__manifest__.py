@@ -9,8 +9,11 @@
     "category": "Sales/Point of Sale",
     "author": "Chantrea Systems",
     "license": "LGPL-3",
-    "depends": ["chantrea_pharmacie_pos"],
+    "depends": ["chantrea_pharmacie_pos", "mail"],
     "data": [
+        "report/releve.xml",
+        "data/mail_template.xml",
+        "data/ir_cron.xml",
         "views/res_partner_views.xml",
         "views/product_pricelist_views.xml",
         "views/res_config_settings_views.xml",
