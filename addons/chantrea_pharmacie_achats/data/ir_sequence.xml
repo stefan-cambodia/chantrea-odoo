@@ -7,4 +7,11 @@
         <field name="padding">4</field>
         <field name="company_id" eval="False"/>
     </record>
+    <record id="sequence_avoir_fournisseur" model="ir.sequence">
+        <field name="name">Expected supplier credits</field>
+        <field name="code">chantrea.avoir.fournisseur</field>
+        <field name="prefix">SC/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
 </odoo>

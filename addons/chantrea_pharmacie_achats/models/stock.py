@@ -1,4 +1,5 @@
-"""Réceptions des achats groupés (D76) : répartition entre pharmacies, valorisation au prix d'achat."""
+"""Réceptions des achats groupés (D76) : répartition entre pharmacies, valorisation au prix d'achat.
+Retours au fournisseur (D79) : avoir attendu à la validation."""
 from odoo import fields, models
 
 
@@ -33,4 +34,8 @@ class StockPicking(models.Model):
             achat = reception.sudo().purchase_id.chantrea_achat_groupe_id
             if achat:
                 achat._chantrea_apres_reception(reception.sudo())
+        Avoir = self.env["chantrea.avoir.fournisseur"]
+        for retour in self.filtered(lambda p: p.state == "done" and p.picking_type_code == "outgoing"
+                                    and p.location_dest_id.usage == "supplier"):
+            Avoir._creer_depuis_retour(retour.sudo())
         return resultat

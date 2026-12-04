@@ -3,17 +3,18 @@
 Un pharmacien choisit des lots dans la liste des péremptions ; le fournisseur proposé est celui de la
 réception qui a fait entrer le premier lot. Le transfert de sortie est préparé avec les lots exacts,
 puis validé quand la marchandise part (le registre des stupéfiants le montre alors en sortie).
-L'avoir du fournisseur se fait dans les Achats natifs.
+L'avoir du fournisseur se fait dans les Achats natifs (suivi par chantrea_pharmacie_achats, lot 15).
 """
 import logging
 
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError
 
+from ..models.reception import MOTIFS_RETOUR
+
 _logger = logging.getLogger(__name__)
 
-MOTIFS = [("expired", "Expired"), ("short", "Expires soon"), ("damaged", "Damaged"),
-          ("recall", "Recall by the manufacturer or the Ministry"), ("other", "Other")]
+MOTIFS = MOTIFS_RETOUR
 
 
 class StockQuant(models.Model):
@@ -88,21 +89,24 @@ class ChantreaRetourFournisseur(models.TransientModel):
         transfert = Transfert.create({
             "picking_type_id": entrepot.out_type_id.id, "partner_id": self.partner_id.id,
             "location_id": entrepot.view_location_id.id, "location_dest_id": destination.id, "origin": origine,
-            "move_ids": [(0, 0, {
-                "product_id": produit.id, "product_uom": produit.uom_id.id,
-                "product_uom_qty": sum(groupe.mapped("quantite")),
-                "location_id": entrepot.view_location_id.id, "location_dest_id": destination.id,
-            }) for produit, groupe in lignes.grouped("product_id").items()],
+            "chantrea_retour_motif": self.motif,
         })
+        groupes = list(lignes.grouped(self._cle_mouvement).values())
+        mouvements = self.env["stock.move"].sudo().with_company(pharmacie.company_id).create([{
+            **self._valeurs_mouvement(groupe),
+            "picking_id": transfert.id, "product_id": groupe.product_id.id, "product_uom": groupe.product_id.uom_id.id,
+            "product_uom_qty": sum(groupe.mapped("quantite")),
+            "location_id": entrepot.view_location_id.id, "location_dest_id": destination.id,
+        } for groupe in groupes])
         transfert.action_confirm()
-        for mouvement in transfert.move_ids:
+        for mouvement, groupe in zip(mouvements, groupes):
             mouvement.move_line_ids.unlink()
             self.env["stock.move.line"].sudo().create([{
                 "move_id": mouvement.id, "picking_id": transfert.id, "product_id": ligne.product_id.id,
                 "product_uom_id": ligne.product_id.uom_id.id, "lot_id": ligne.lot_id.id,
                 "location_id": ligne.quant_id.location_id.id, "location_dest_id": destination.id,
                 "quantity": ligne.quantite,
-            } for ligne in lignes.filtered(lambda l: l.product_id == mouvement.product_id)])
+            } for ligne in groupe])
             mouvement.picked = True
         transfert.message_post(body=self.env._("Return prepared by %(user)s: %(lots)s", user=self.env.user.name,
                                                lots="; ".join(f"{l.lot_id.name} × {l.quantite:g}" for l in lignes)))
@@ -110,6 +114,15 @@ class ChantreaRetourFournisseur(models.TransientModel):
                      self.partner_id.name, transfert.name)
         return {"type": "ir.actions.act_window", "res_model": "stock.picking", "res_id": transfert.id,
                 "view_mode": "form", "name": transfert.name}
+
+
+    def _cle_mouvement(self, ligne):
+        """Lots réunis dans un même mouvement du retour : par produit (étendu par les achats, lot 15)."""
+        return ligne.product_id
+
+    def _valeurs_mouvement(self, lignes):
+        """Valeurs propres au mouvement de ces lots (lignes d'un même produit)."""
+        return {}
 
 
 class ChantreaRetourFournisseurLigne(models.TransientModel):

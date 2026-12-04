@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="avoir_fournisseur_view_list" model="ir.ui.view">
+        <field name="name">chantrea.avoir.fournisseur.list</field>
+        <field name="model">chantrea.avoir.fournisseur</field>
+        <field name="arch" type="xml">
+            <list string="Supplier credits" create="0" decoration-danger="en_retard" decoration-muted="state == 'abandonne'">
+                <field name="name"/>
+                <field name="date"/>
+                <field name="pharmacie_id"/>
+                <field name="partner_id"/>
+                <field name="picking_id" optional="show"/>
+                <field name="motif" optional="show"/>
+                <field name="user_id" widget="many2one_avatar_user" optional="hide"/>
+                <field name="montant_attendu" sum="Total"/>
+                <field name="montant_recu" sum="Total" optional="show"/>
+                <field name="reste" sum="Total"/>
+                <field name="en_retard" column_invisible="True"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="state" widget="badge" decoration-warning="state in ('attendu', 'partiel')"
+                       decoration-success="state == 'recu'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="avoir_fournisseur_view_form" model="ir.ui.view">
+        <field name="name">chantrea.avoir.fournisseur.form</field>
+        <field name="model">chantrea.avoir.fournisseur</field>
+        <field name="arch" type="xml">
+            <form string="Supplier credit" create="0">
+                <header>
+                    <button name="action_creer_avoir" type="object" string="Create the credit note" class="btn-primary"
+                            invisible="state not in ('attendu', 'partiel')"/>
+                    <button name="action_abandonner" type="object" string="Write off" invisible="state not in ('attendu', 'partiel')"
+                            groups="chantrea_pharmacie.groupe_manager"
+                            confirm="The supplier will not give this credit: it becomes a loss. Continue?"/>
+                    <button name="action_reprendre" type="object" string="Expect again" invisible="state != 'abandonne'"
+                            groups="chantrea_pharmacie.groupe_manager"/>
+                    <field name="state" widget="statusbar" statusbar_visible="attendu,partiel,recu"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_voir_factures" type="object" class="oe_stat_button" icon="fa-file-text-o"
+                                invisible="not facture_ids">
+                            <div class="o_field_statinfo"><span class="o_stat_text">Credit notes</span></div>
+                        </button>
+                    </div>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="pharmacie_id"/>
+                            <field name="partner_id"/>
+                            <field name="picking_id"/>
+                            <field name="date"/>
+                            <field name="motif"/>
+                            <field name="user_id" widget="many2one_avatar_user"/>
+                        </group>
+                        <group>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="company_id" invisible="1"/>
+                            <field name="montant_attendu"/>
+                            <field name="montant_recu"/>
+                            <field name="reste"/>
+                            <field name="relance_le" invisible="not relance_le"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Lots" name="lots">
+                            <field name="ligne_ids">
+                                <list>
+                                    <field name="product_id"/>
+                                    <field name="lot_id"/>
+                                    <field name="quantite"/>
+                                    <field name="quantite_deduite" optional="show"/>
+                                    <field name="uom_id"/>
+                                    <field name="prix_unite"/>
+                                    <field name="au_cout" optional="show"/>
+                                    <field name="montant" sum="Total"/>
+                                    <field name="purchase_line_id" optional="hide"/>
+                                    <field name="currency_id" column_invisible="True"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Credit notes" name="factures">
+                            <field name="facture_ids" readonly="state in ('recu', 'abandonne')"
+                                   context="{'default_move_type': 'in_refund'}">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="ref"/>
+                                    <field name="invoice_date"/>
+                                    <field name="amount_untaxed_signed" string="Amount (excl. tax)"/>
+                                    <field name="state" widget="badge"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Write-off" name="abandon" invisible="state not in ('attendu', 'partiel', 'abandonne')">
+                            <field name="motif_abandon" readonly="state == 'abandonne'"
+                                   placeholder="Why the supplier will not give this credit…"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="avoir_fournisseur_view_pivot" model="ir.ui.view">
+        <field name="name">chantrea.avoir.fournisseur.pivot</field>
+        <field name="model">chantrea.avoir.fournisseur</field>
+        <field name="arch" type="xml">
+            <pivot string="Supplier credits">
+                <field name="partner_id" type="row"/>
+                <field name="pharmacie_id" type="col"/>
+                <field name="reste" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="avoir_fournisseur_view_search" model="ir.ui.view">
+        <field name="name">chantrea.avoir.fournisseur.search</field>
+        <field name="model">chantrea.avoir.fournisseur</field>
+        <field name="arch" type="xml">
+            <search string="Supplier credits">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="pharmacie_id"/>
+                <field name="picking_id"/>
+                <filter name="a_recevoir" string="To receive" domain="[('state', 'in', ('attendu', 'partiel'))]"/>
+                <filter name="en_retard_filtre" string="Late" domain="[('en_retard', '=', True)]"/>
+                <filter name="regles" string="Settled" domain="[('state', '=', 'recu')]"/>
+                <filter name="abandonnes" string="Written off" domain="[('state', '=', 'abandonne')]"/>
+                <separator/>
+                <filter name="rappels" string="Lot recalls" domain="[('motif', '=', 'recall')]"/>
+                <filter name="date" string="Date" date="date"/>
+                <group>
+                    <filter name="groupe_fournisseur" string="Supplier" context="{'group_by': 'partner_id'}"/>
+                    <filter name="groupe_pharmacie" string="Pharmacy" context="{'group_by': 'pharmacie_id'}"/>
+                    <filter name="groupe_etat" string="Status" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_avoirs_fournisseur" model="ir.actions.act_window">
+        <field name="name">Supplier credits</field>
+        <field name="res_model">chantrea.avoir.fournisseur</field>
+        <field name="view_mode">list,form,pivot</field>
+        <field name="context">{'search_default_a_recevoir': 1, 'search_default_groupe_fournisseur': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No supplier credit expected</p>
+            <p>Each return to a supplier (expired, damaged or recalled lots) creates an expected credit, valued at the
+               purchase price of the original order. Create the credit note from it, or attach the supplier's
+               credit note when it arrives.</p>
+        </field>
+    </record>
+</odoo>

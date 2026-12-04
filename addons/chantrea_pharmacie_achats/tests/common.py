@@ -1,4 +1,7 @@
 """Médicaments, fournisseurs et commandes communs aux tests des achats (lot 15)."""
+from datetime import timedelta
+
+from odoo import fields
 from odoo.addons.chantrea_pharmacie.tests.common import PharmacieCase
 
 
@@ -42,3 +45,19 @@ class AchatsCase(PharmacieCase):
             assistant.accepte = True
             assistant.action_confirmer()
         return commande
+
+    def recevoir(self, commande, lots):
+        """Valide la réception en attente de la commande avec des lots (nom, quantité, jours avant péremption)."""
+        reception = commande.picking_ids.filtered(lambda p: p.state not in ("done", "cancel"))
+        mouvement = reception.move_ids
+        mouvement.move_line_ids.unlink()
+        self.env["stock.move.line"].create([{
+            "move_id": mouvement.id, "picking_id": reception.id, "product_id": mouvement.product_id.id,
+            "product_uom_id": mouvement.product_id.uom_id.id, "quantity": quantite, "lot_name": nom,
+            "expiration_date": fields.Datetime.now() + timedelta(days=jours),
+            "location_id": mouvement.location_id.id, "location_dest_id": mouvement.location_dest_id.id,
+        } for nom, quantite, jours in lots])
+        mouvement.picked = True
+        reception.with_context(skip_backorder=True).button_validate()
+        self.assertEqual(reception.state, "done")
+        return reception

@@ -10,4 +10,6 @@
               action="action_prix_fournisseurs"/>
     <menuitem id="menu_marges_faibles" name="Low margin medicines" parent="menu_achats_racine" sequence="35"
               action="action_marges_faibles"/>
+    <menuitem id="menu_avoirs_fournisseur" name="Supplier credits" parent="menu_achats_racine" sequence="40"
+              action="action_avoirs_fournisseur"/>
 </odoo>

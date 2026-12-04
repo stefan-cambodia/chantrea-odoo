@@ -13,6 +13,10 @@ from odoo.exceptions import AccessError, UserError
 
 _logger = logging.getLogger(__name__)
 
+# Motifs d'un retour au fournisseur (D48), choisis dans l'assistant et gardés sur le transfert.
+MOTIFS_RETOUR = [("expired", "Expired"), ("short", "Expires soon"), ("damaged", "Damaged"),
+                 ("recall", "Recall by the manufacturer or the Ministry"), ("other", "Other")]
+
 
 class StockPicking(models.Model):
     _inherit = "stock.picking"
@@ -26,6 +30,8 @@ class StockPicking(models.Model):
         help="Lots accepted by a pharmacist despite a short shelf life (technical: product, lot, date).")
     chantrea_courtes_acceptees_par = fields.Many2one("res.users", string="Short-dated lots accepted by",
                                                      readonly=True, copy=False)
+    # Retour au fournisseur (D48) : motif choisi dans l'assistant.
+    chantrea_retour_motif = fields.Selection(MOTIFS_RETOUR, string="Return reason", readonly=True, copy=False)
 
     def _chantrea_reception_pharmacie(self):
         """Pharmacie qui reçoit d'un fournisseur ce transfert, ou rien."""

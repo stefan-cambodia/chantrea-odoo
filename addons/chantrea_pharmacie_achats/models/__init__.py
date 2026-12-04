@@ -5,3 +5,5 @@ from . import prix_fournisseur
 from . import purchase_order
 from . import achat_groupe
 from . import stock
+from . import avoir
+from . import account_move

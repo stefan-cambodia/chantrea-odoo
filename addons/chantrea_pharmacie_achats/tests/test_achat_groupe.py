@@ -57,22 +57,6 @@ class TestAchatGroupe(AchatsCase):
         achat.action_remplir()
         return achat
 
-    def recevoir(self, commande, lots):
-        """Valide la réception en attente de la commande avec des lots (nom, quantité, jours avant péremption)."""
-        reception = commande.picking_ids.filtered(lambda p: p.state not in ("done", "cancel"))
-        mouvement = reception.move_ids
-        mouvement.move_line_ids.unlink()
-        self.env["stock.move.line"].create([{
-            "move_id": mouvement.id, "picking_id": reception.id, "product_id": self.medicament.id,
-            "product_uom_id": self.medicament.uom_id.id, "quantity": quantite, "lot_name": nom,
-            "expiration_date": fields.Datetime.now() + timedelta(days=jours),
-            "location_id": mouvement.location_id.id, "location_dest_id": mouvement.location_dest_id.id,
-        } for nom, quantite, jours in lots])
-        mouvement.picked = True
-        reception.with_context(skip_backorder=True).button_validate()
-        self.assertEqual(reception.state, "done")
-        return reception
-
     def test_besoins_de_chaque_pharmacie(self):
         achat = self.achat()
         lignes = {l.pharmacie_id: l for l in achat.ligne_ids}

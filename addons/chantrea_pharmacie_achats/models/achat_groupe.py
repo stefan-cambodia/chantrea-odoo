@@ -16,7 +16,6 @@ import math
 
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError
-from odoo.tools import float_compare, float_is_zero
 
 _logger = logging.getLogger(__name__)
 

@@ -66,7 +66,8 @@ pharmaciens et aux managers ; chacun ne voit que ses pharmacies.
   en quarantaine ou en stock ; fournisseur proposé = celui de la dernière réception du lot (à choisir pour
   un lot entré par inventaire), motif, quantités. Le transfert de sortie est préparé avec ces lots exacts
   et validé quand la marchandise part ; le registre des stupéfiants le montre alors en sortie. L'avoir du
-  fournisseur se demande dans les Achats natifs (D48).
+  fournisseur se demande dans les Achats natifs (D48) ; avec `chantrea_pharmacie_achats` (lot 15), le retour
+  garde son motif, est lié à la commande d'origine et crée un avoir attendu (D79).
 - **Destruction reports** : procès-verbal par pharmacie — date, méthode, lieu, témoin (obligatoire),
   représentant des autorités (obligatoire s'il contient un stupéfiant ou un psychotrope : hypothèse à
   faire valider par le pharmacien responsable). **Add quarantine stock** le remplit ; la validation par un
@@ -186,7 +187,7 @@ effets indésirables (droits, signalement d'un lot, envoi, rappel préparé).
   transfert entre pharmacies garde les lots et les dates de la pharmacie source.
 - Scan des boîtes : une fenêtre de saisie pour douchette (un code par ligne), pas d'application mobile
   de codes-barres. Un code sans lot ni péremption (EAN-13 simple) n'ajoute rien : saisie à la main.
-- Retour au fournisseur : l'avoir n'est pas créé, il se demande dans les Achats.
+- Retour au fournisseur : l'avoir n'est pas créé ici ; son suivi est dans `chantrea_pharmacie_achats` (lot 15).
 - Destruction de stupéfiants devant un représentant des autorités : hypothèse à faire valider par le
   pharmacien responsable (comme D16).
 - Rappels : seules les ventes de caisse sont retrouvées (lot saisi à la ligne) ; une caisse ouverte avant
