@@ -20,6 +20,8 @@ class TestChargement(CaissePharmacieCase):
         self.assertEqual(config["chantrea_licence_numero"], "MoH-PP-1", "lu même par un caissier")
         self.assertEqual(config["chantrea_controle_visa"], "avertissement")
         self.assertEqual(config["chantrea_police_ticket"], "sans")
+        self.assertEqual((config["chantrea_etiquettes"], config["chantrea_etiquette_largeur"]), ("ticket", 70),
+                         "étiquettes de délivrance sur l'imprimante de tickets par défaut (D64)")
         self.assertIn("chantrea.delivrance", donnees)
         produits = {p["id"]: p for p in donnees["product.template"]}
         amox = produits[self.amoxicilline.product_tmpl_id.id]

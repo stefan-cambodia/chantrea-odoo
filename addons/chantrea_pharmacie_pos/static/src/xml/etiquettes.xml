@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <!-- Étiquette de délivrance (D64) : pharmacie, médicament, posologie en khmer et en anglais avec
+         pictogrammes (matin, midi, soir, coucher ; repas), patient, lot et péremption. -->
+    <t t-name="chantrea_pharmacie_pos.EtiquetteContenu">
+        <div class="chantrea-etiquette" style="font-family: 'Noto Sans Khmer', sans-serif; font-size: 8pt; line-height: 1.25; padding: 1.5mm; box-sizing: border-box; background: #fff; color: #000;">
+            <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #000;">
+                <span><strong t-esc="e.pharmacieEn"/><t t-if="e.pharmacieKm"> · <t t-esc="e.pharmacieKm"/></t></span>
+                <span t-esc="e.date"/>
+            </div>
+            <div style="font-weight: bold; font-size: 9pt;"><t t-esc="e.produit"/> × <t t-esc="e.quantite"/></div>
+            <div t-if="e.generique" t-esc="e.generique"/>
+            <div t-if="e.patient">អ្នកជំងឺ / Patient: <strong t-esc="e.patient"/></div>
+            <div class="chantrea-etiquette-pictos" style="display: flex; gap: 1mm; margin: 0.5mm 0;">
+                <t t-foreach="[['matin', 'fa-sun-o', 'ព្រឹក'], ['midi', 'fa-sun-o', 'ថ្ងៃត្រង់'], ['soir', 'fa-moon-o', 'ល្ងាច'], ['coucher', 'fa-bed', 'គេង']]"
+                   t-as="moment" t-key="moment[0]">
+                    <div t-att-class="'chantrea-picto chantrea-picto-' + moment[0] + (e.moments[moment[0]] ? ' chantrea-picto-oui' : '')"
+                         t-att-style="'flex: 1; text-align: center; border: 1px solid #000; border-radius: 1mm; ' + (e.moments[moment[0]] ? 'background: #000; color: #fff;' : 'color: #999;')">
+                        <i t-att-class="'fa ' + moment[1]"/> <t t-esc="moment[2]"/>
+                    </div>
+                </t>
+                <div t-if="e.repas" class="chantrea-picto-repas" style="flex: 1.3; text-align: center; border: 1px solid #000; border-radius: 1mm;">
+                    <i class="fa fa-cutlery"/>
+                    <t t-if="e.repas === 'avant'">មុនបាយ</t><t t-elif="e.repas === 'pendant'">ពេលបាយ</t><t t-else="">ក្រោយបាយ</t>
+                </div>
+            </div>
+            <div t-if="e.km" class="chantrea-etiquette-km" t-esc="e.km"/>
+            <div t-if="e.en" class="chantrea-etiquette-en" t-esc="e.en"/>
+            <div style="font-size: 7pt;">
+                <t t-if="e.lot">Lot <t t-esc="e.lot"/></t>
+                <t t-if="e.peremption"> · Exp. <t t-esc="e.peremption"/></t>
+                <t t-if="e.pharmacien"> · <t t-esc="e.pharmacien"/></t>
+            </div>
+        </div>
+    </t>
+
+    <t t-name="chantrea_pharmacie_pos.EtiquetteDelivrance">
+        <div class="pos-receipt chantrea-etiquette-ticket">
+            <t t-call="chantrea_pharmacie_pos.EtiquetteContenu">
+                <t t-set="e" t-value="props.etiquette"/>
+            </t>
+        </div>
+    </t>
+
+    <t t-name="chantrea_pharmacie_pos.ReceiptScreen" t-inherit="point_of_sale.ReceiptScreen" t-inherit-mode="extension">
+        <xpath expr="//button[hasclass('print')]/.." position="after">
+            <button t-if="chantreaAvecEtiquettes" class="button btn btn-lg btn-secondary w-100 py-2 chantrea-imprimer-etiquettes"
+                    t-on-click="() => this.chantreaImprimerEtiquettes()">
+                <i class="fa fa-tags me-1"/>Print labels
+            </button>
+        </xpath>
+    </t>
+</templates>

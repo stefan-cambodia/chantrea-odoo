@@ -309,5 +309,24 @@ registry.category("web_tour.tours").add("ChantreaPharmaciePosologie", {
             },
             payerEnEspeces(),
             { content: "ticket : posologie en khmer", trigger: ".pos-receipt .chantrea-posologie-ligne:contains(ថ្ងៃមួយ ៣ ដង)" },
+            { content: "bouton des étiquettes (D64)", trigger: ".chantrea-imprimer-etiquettes" },
+            {
+                content: "gabarit de l'étiquette : posologie khmère et pictogrammes",
+                trigger: ".receipt-screen",
+                run: () => {
+                    const { renderToElement } = odoo.loader.modules.get("@web/core/utils/render");
+                    const element = renderToElement("chantrea_pharmacie_pos.EtiquetteContenu", {
+                        e: {
+                            pharmacieEn: "Phnom Penh (test)", pharmacieKm: "", date: "04/12/2026", produit: "Paracetamol",
+                            quantite: 6, generique: "Paracetamol 500 mg", patient: "Sok", km: "ម្តង ១ គ្រាប់",
+                            en: "1 tablet each time", lot: "L1", peremption: "31/12/2027", pharmacien: "",
+                            moments: { matin: true, midi: false, soir: true, coucher: false }, repas: "apres",
+                        },
+                    });
+                    if (!element.textContent.includes("ក្រោយបាយ") || element.querySelectorAll(".chantrea-picto-oui").length !== 2) {
+                        throw new Error("Étiquette mal rendue : " + element.textContent);
+                    }
+                },
+            },
         ].flat(),
 });

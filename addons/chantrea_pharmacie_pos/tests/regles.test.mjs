@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 
 // Module ES servi par Odoo : chargé par son texte (Node de l'image Odoo).
 const source = readFileSync(new URL("../static/src/js/regles.js", import.meta.url), "utf8");
-const { enMillis, estPerime, lotsDisponibles, repartirSurLots, controleVisa, exigenceOrdonnance, erreursDelivrance, allergiesConcernees, besoinAccord, phrasePosologie, posologieDe, quantiteLisible, enChiffresKhmers } = await import(
+const { enMillis, estPerime, lotsDisponibles, repartirSurLots, controleVisa, exigenceOrdonnance, erreursDelivrance, allergiesConcernees, besoinAccord, phrasePosologie, posologieDe, quantiteLisible, enChiffresKhmers, etiquettesDeLignes } = await import(
     "data:text/javascript," + encodeURIComponent(source)
 );
 
@@ -137,4 +137,24 @@ test("posologie : phrases fixes en anglais et en khmer", () => {
     assert.equal(enChiffresKhmers("12 ml"), "១២ ml");
     assert.equal(phrasePosologie(posologieDe({ chantrea_poso_quantite: 2, chantrea_poso_unite: "tablet" }), "en"),
         "2 tablets each time");
+});
+
+test("étiquettes de délivrance : une par médicament vendu", () => {
+    const poso = posologieDe({ chantrea_poso_quantite: 1, chantrea_poso_unite: "capsule", chantrea_poso_matin: true,
+        chantrea_poso_soir: true, chantrea_poso_repas: "apres", chantrea_poso_duree: 7 });
+    const etiquettes = etiquettesDeLignes(
+        [
+            { produit: "Amoxicillin 500 mg", dci: "Amoxicillin", dosage: "500 mg", quantite: 14, lot: "A1",
+              peremption: "31/12/2027", poso },
+            { produit: "Amoxicillin 500 mg", quantite: -1, poso },
+        ],
+        { pharmacieEn: "Phnom Penh Pharmacy", patient: "Sok Dara", date: "04/12/2026" }
+    );
+    assert.equal(etiquettes.length, 1, "pas d'étiquette pour un retour");
+    const [e] = etiquettes;
+    assert.equal(e.generique, "Amoxicillin 500 mg");
+    assert.deepEqual(e.moments, { matin: true, midi: false, soir: true, coucher: false });
+    assert.equal(e.repas, "apres");
+    assert.equal(e.en, "1 capsule each time · morning, evening (2 times a day) · after meals · for 7 days");
+    assert.equal(e.patient, "Sok Dara");
 });

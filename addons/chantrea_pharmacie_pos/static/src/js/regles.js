@@ -262,3 +262,26 @@ export function phrasePosologie(poso, langue) {
     }
     return parties.join(" · ");
 }
+
+/**
+ * Étiquettes de délivrance (D64) : une par ligne de médicament.
+ * @param {Array<{produit: string, dci?: string, dosage?: string, quantite: number, lot?: string,
+ *                peremption?: string, poso: object}>} lignes
+ * @param {{pharmacieKm?: string, pharmacieEn: string, patient?: string, date: string, pharmacien?: string}} contexte
+ */
+export function etiquettesDeLignes(lignes, contexte) {
+    return lignes
+        .filter((ligne) => ligne.quantite > 0)
+        .map((ligne) => ({
+            ...contexte,
+            produit: ligne.produit,
+            generique: [ligne.dci, ligne.dosage].filter(Boolean).join(" "),
+            quantite: ligne.quantite,
+            lot: ligne.lot || "",
+            peremption: ligne.peremption || "",
+            km: phrasePosologie(ligne.poso, "km"),
+            en: phrasePosologie(ligne.poso, "en"),
+            moments: Object.fromEntries(MOMENTS.map(([cle]) => [cle, Boolean(ligne.poso[cle])])),
+            repas: ligne.poso.repas || "",
+        }));
+}

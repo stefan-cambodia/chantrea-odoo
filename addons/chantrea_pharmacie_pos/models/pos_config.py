@@ -15,6 +15,14 @@ class PosConfig(models.Model):
     chantrea_retour_accord = fields.Boolean(related="company_id.chantrea_retour_accord")
     chantrea_pharmacie_nom = fields.Char(related="chantrea_pharmacie_id.name", string="Pharmacy name")
     chantrea_pharmacie_nom_km = fields.Char(related="chantrea_pharmacie_id.nom_km", string="Pharmacy name in Khmer")
+    # Étiquettes de délivrance (lot 12, D64), réglées caisse par caisse.
+    chantrea_etiquettes = fields.Selection(
+        [("aucune", "No labels"), ("ticket", "On the receipt printer"), ("etiquette", "On a label printer")],
+        string="Dispensing labels", default="ticket", required=True,
+        help="One label per medicine after the receipt. Receipt printer: same roll, one cut per label. "
+             "Label printer: printer of the computer, printed by the browser at the size below.")
+    chantrea_etiquette_largeur = fields.Integer(string="Label width (mm)", default=70)
+    chantrea_etiquette_hauteur = fields.Integer(string="Label height (mm)", default=40)
     chantrea_licence_numero = fields.Char(
         string="Licence No.", compute="_compute_chantrea_licence_numero", compute_sudo=True,
         help="Number of the licence in force, printed on receipts.")

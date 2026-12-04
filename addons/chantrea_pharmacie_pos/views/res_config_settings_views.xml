@@ -50,4 +50,29 @@
             </xpath>
         </field>
     </record>
+
+    <!-- Réglages de la caisse (Point de vente › Configuration › Paramètres) : étiquettes de délivrance (D64). -->
+    <record id="res_config_settings_view_form_pos_etiquettes" model="ir.ui.view">
+        <field name="name">res.config.settings.form.chantrea.pharmacie.pos.etiquettes</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="point_of_sale.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//setting[@id='payment_methods_new']" position="after">
+                <setting id="chantrea_etiquettes" string="Dispensing labels"
+                         help="One label per medicine after the receipt: posology in Khmer and English with pictograms.">
+                    <div class="content-group">
+                        <div class="row mt-2">
+                            <field name="pos_chantrea_etiquettes" widget="radio"/>
+                        </div>
+                        <div class="row" invisible="pos_chantrea_etiquettes != 'etiquette'">
+                            <label for="pos_chantrea_etiquette_largeur" class="col-lg-4 o_light_label"/>
+                            <field name="pos_chantrea_etiquette_largeur"/>
+                            <label for="pos_chantrea_etiquette_hauteur" class="col-lg-4 o_light_label"/>
+                            <field name="pos_chantrea_etiquette_hauteur"/>
+                        </div>
+                    </div>
+                </setting>
+            </xpath>
+        </field>
+    </record>
 </odoo>
