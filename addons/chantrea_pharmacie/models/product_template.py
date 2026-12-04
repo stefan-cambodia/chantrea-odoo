@@ -22,7 +22,9 @@ ETATS_VISA = [
 
 
 class ProductTemplate(models.Model):
-    _inherit = "product.template"
+    # Posologie habituelle du médicament (lot 12, D63) : préremplit la ligne de vente.
+    _name = "product.template"
+    _inherit = ["product.template", "chantrea.posologie.mixin"]
 
     chantrea_medicament = fields.Boolean(
         string="Medicine", tracking=True,

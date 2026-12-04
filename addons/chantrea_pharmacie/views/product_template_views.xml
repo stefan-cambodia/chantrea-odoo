@@ -44,6 +44,24 @@
                             <field name="chantrea_chaine_froid" invisible="1"/>
                         </group>
                     </group>
+                    <group string="Usual dosage" name="chantrea_posologie">
+                        <group>
+                            <label for="chantrea_poso_quantite" string="Each time"/>
+                            <div class="d-flex gap-2">
+                                <field name="chantrea_poso_quantite" class="oe_inline" style="width: 5rem;"/>
+                                <field name="chantrea_poso_unite" class="oe_inline"/>
+                            </div>
+                            <field name="chantrea_poso_repas"/>
+                            <field name="chantrea_poso_duree"/>
+                        </group>
+                        <group>
+                            <field name="chantrea_poso_matin"/>
+                            <field name="chantrea_poso_midi"/>
+                            <field name="chantrea_poso_soir"/>
+                            <field name="chantrea_poso_coucher"/>
+                            <field name="chantrea_poso_note"/>
+                        </group>
+                    </group>
                     <div class="text-muted">
                         Stock is kept in the smallest unit dispensed (tablet, capsule, ampoule…). Blisters and boxes
                         are packagings of that unit (General Information tab): scanning a box at the till adds the

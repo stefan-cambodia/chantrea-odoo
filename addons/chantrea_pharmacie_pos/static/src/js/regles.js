@@ -160,3 +160,105 @@ export function besoinAccord(lignes, remiseMax, retourAccord) {
     const retour = Boolean(retourAccord) && lignes.some((ligne) => ligne.qty < 0);
     return { remises, retour, requis: remises.length > 0 || retour };
 }
+
+// ---------------------------------------------------------------------------
+// Posologie (D63) : phrases fixes en khmer et en anglais, jamais traduites automatiquement.
+// Le khmer de ces phrases est à faire relire avec docs/RELECTURE_KM.md.
+// ---------------------------------------------------------------------------
+export const UNITES_PRISE = {
+    tablet: { en: ["tablet", "tablets"], km: "គ្រាប់" },
+    capsule: { en: ["capsule", "capsules"], km: "គ្រាប់" },
+    ml: { en: ["ml", "ml"], km: "ml" },
+    sachet: { en: ["sachet", "sachets"], km: "កញ្ចប់" },
+    drop: { en: ["drop", "drops"], km: "ដំណក់" },
+    puff: { en: ["puff", "puffs"], km: "បាញ់" },
+    application: { en: ["application", "applications"], km: "ដងលាប" },
+    suppository: { en: ["suppository", "suppositories"], km: "គ្រាប់រុញ" },
+};
+export const MOMENTS = [
+    ["matin", { en: "morning", km: "ព្រឹក" }],
+    ["midi", { en: "noon", km: "ថ្ងៃត្រង់" }],
+    ["soir", { en: "evening", km: "ល្ងាច" }],
+    ["coucher", { en: "bedtime", km: "មុនចូលគេង" }],
+];
+export const REPAS = {
+    avant: { en: "before meals", km: "មុនបាយ" },
+    pendant: { en: "with meals", km: "ពេលបាយ" },
+    apres: { en: "after meals", km: "ក្រោយបាយ" },
+};
+const CHIFFRES_KHMERS = "០១២៣៤៥៦៧៨៩";
+
+/** Chiffres arabes → khmers (le reste du texte est gardé). */
+export function enChiffresKhmers(texte) {
+    return String(texte).replace(/[0-9]/g, (chiffre) => CHIFFRES_KHMERS[Number(chiffre)]);
+}
+
+/** Quantité lisible : demis en « ½ » (½, 1½), sinon le nombre tel quel. */
+export function quantiteLisible(quantite) {
+    const entier = Math.floor(quantite);
+    const reste = Math.round((quantite - entier) * 100) / 100;
+    if (reste === 0.5) {
+        return entier ? `${entier}½` : "½";
+    }
+    return String(Math.round(quantite * 100) / 100);
+}
+
+/** Posologie d'un enregistrement (fiche produit ou ligne de vente) : champs chantrea_poso_*. */
+export function posologieDe(enregistrement) {
+    const champ = (nom) => enregistrement?.[`chantrea_poso_${nom}`];
+    return {
+        quantite: champ("quantite") || 0,
+        unite: champ("unite") || "",
+        matin: Boolean(champ("matin")),
+        midi: Boolean(champ("midi")),
+        soir: Boolean(champ("soir")),
+        coucher: Boolean(champ("coucher")),
+        repas: champ("repas") || "",
+        duree: champ("duree") || 0,
+        note: champ("note") || "",
+    };
+}
+
+export function posologieVide(poso) {
+    return !(poso.quantite || poso.unite || poso.repas || poso.duree || poso.note || MOMENTS.some(([cle]) => poso[cle]));
+}
+
+/** Phrase de posologie en « en » ou « km », parties séparées par « · » ; vide si rien n'est saisi. */
+export function phrasePosologie(poso, langue) {
+    if (posologieVide(poso)) {
+        return "";
+    }
+    const km = langue === "km";
+    const parties = [];
+    if (poso.quantite) {
+        const quantite = quantiteLisible(poso.quantite);
+        const unite = UNITES_PRISE[poso.unite];
+        if (km) {
+            parties.push(enChiffresKhmers(`ម្តង ${quantite}${unite ? " " + unite.km : ""}`));
+        } else {
+            const mot = unite ? " " + unite.en[poso.quantite > 1 ? 1 : 0] : "";
+            parties.push(`${quantite}${mot} each time`);
+        }
+    }
+    const moments = MOMENTS.filter(([cle]) => poso[cle]).map(([, mots]) => (km ? mots.km : mots.en));
+    if (moments.length) {
+        const fois = moments.length;
+        parties.push(
+            km
+                ? enChiffresKhmers(`${moments.join(" ")} (ថ្ងៃមួយ ${fois} ដង)`)
+                : `${moments.join(", ")} (${fois} time${fois > 1 ? "s" : ""} a day)`
+        );
+    }
+    if (REPAS[poso.repas]) {
+        parties.push(km ? REPAS[poso.repas].km : REPAS[poso.repas].en);
+    }
+    if (poso.duree) {
+        parties.push(
+            km ? enChiffresKhmers(`រយៈពេល ${poso.duree} ថ្ងៃ`) : `for ${poso.duree} day${poso.duree > 1 ? "s" : ""}`
+        );
+    }
+    if (poso.note) {
+        parties.push(poso.note);
+    }
+    return parties.join(" · ");
+}

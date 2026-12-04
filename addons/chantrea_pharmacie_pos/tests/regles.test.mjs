@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 
 // Module ES servi par Odoo : chargé par son texte (Node de l'image Odoo).
 const source = readFileSync(new URL("../static/src/js/regles.js", import.meta.url), "utf8");
-const { enMillis, estPerime, lotsDisponibles, repartirSurLots, controleVisa, exigenceOrdonnance, erreursDelivrance, allergiesConcernees, besoinAccord } = await import(
+const { enMillis, estPerime, lotsDisponibles, repartirSurLots, controleVisa, exigenceOrdonnance, erreursDelivrance, allergiesConcernees, besoinAccord, phrasePosologie, posologieDe, quantiteLisible, enChiffresKhmers } = await import(
     "data:text/javascript," + encodeURIComponent(source)
 );
 
@@ -115,4 +115,26 @@ test("accord d'un pharmacien : remise au-delà du plafond, retour", () => {
     const retour = [{ qty: -1, discount: 0, nom: "Paracetamol" }];
     assert.deepEqual(besoinAccord(retour, 10, true), { remises: [], retour: true, requis: true });
     assert.equal(besoinAccord(retour, 10, false).requis, false, "retours sans accord (réglage)");
+});
+
+test("posologie : phrases fixes en anglais et en khmer", () => {
+    const poso = posologieDe({
+        chantrea_poso_quantite: 1, chantrea_poso_unite: "tablet", chantrea_poso_matin: true,
+        chantrea_poso_soir: true, chantrea_poso_repas: "apres", chantrea_poso_duree: 5,
+    });
+    assert.equal(phrasePosologie(poso, "en"), "1 tablet each time · morning, evening (2 times a day) · after meals · for 5 days");
+    assert.equal(phrasePosologie(poso, "km"), "ម្តង ១ គ្រាប់ · ព្រឹក ល្ងាច (ថ្ងៃមួយ ២ ដង) · ក្រោយបាយ · រយៈពេល ៥ ថ្ងៃ");
+    // Sirop : 5 ml trois fois par jour, note libre gardée telle quelle.
+    const sirop = posologieDe({
+        chantrea_poso_quantite: 5, chantrea_poso_unite: "ml", chantrea_poso_matin: true, chantrea_poso_midi: true,
+        chantrea_poso_soir: true, chantrea_poso_note: "Shake well",
+    });
+    assert.equal(phrasePosologie(sirop, "en"), "5 ml each time · morning, noon, evening (3 times a day) · Shake well");
+    assert.equal(phrasePosologie(posologieDe({}), "en"), "", "rien de saisi : pas de phrase");
+    assert.equal(quantiteLisible(0.5), "½");
+    assert.equal(quantiteLisible(1.5), "1½");
+    assert.equal(quantiteLisible(2), "2");
+    assert.equal(enChiffresKhmers("12 ml"), "១២ ml");
+    assert.equal(phrasePosologie(posologieDe({ chantrea_poso_quantite: 2, chantrea_poso_unite: "tablet" }), "en"),
+        "2 tablets each time");
 });

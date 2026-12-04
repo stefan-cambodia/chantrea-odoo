@@ -4,5 +4,6 @@ from . import hr_employee
 from . import licence
 from . import pharmacie
 from . import referentiels
+from . import posologie
 from . import product_template
 from . import pos_config

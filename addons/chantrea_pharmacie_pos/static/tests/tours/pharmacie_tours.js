@@ -290,3 +290,24 @@ registry.category("web_tour.tours").add("ChantreaPharmacieRemiseAccord", {
             ReceiptScreen.isShown(),
         ].flat(),
 });
+
+/** D63 : posologie habituelle préremplie, modifiée par « Posology », sur l'écran et le ticket. */
+registry.category("web_tour.tours").add("ChantreaPharmaciePosologie", {
+    steps: () =>
+        [
+            ouvrir(),
+            ProductScreen.clickDisplayedProduct("Paracetamol 500 mg (test)"),
+            { content: "posologie habituelle", trigger: ".orderline .chantrea-posologie-ligne:contains(for 3 days)" },
+            { content: "bouton Posology", trigger: ".chantrea-posologie", run: "click" },
+            { content: "durée", trigger: ".chantrea-posologie-dialog #chantrea_poso_duree", run: "edit 5" },
+            { content: "midi en plus", trigger: ".chantrea-posologie-dialog .chantrea-poso-moment[data-moment=midi]", run: "click" },
+            { content: "aperçu khmer", trigger: ".chantrea-poso-apercu .chantrea-poso-km:contains(រយៈពេល ៥ ថ្ងៃ)" },
+            Dialog.confirm("Save"),
+            {
+                content: "posologie modifiée sur la ligne",
+                trigger: ".orderline .chantrea-posologie-ligne:contains(3 times a day):contains(for 5 days)",
+            },
+            payerEnEspeces(),
+            { content: "ticket : posologie en khmer", trigger: ".pos-receipt .chantrea-posologie-ligne:contains(ថ្ងៃមួយ ៣ ដង)" },
+        ].flat(),
+});

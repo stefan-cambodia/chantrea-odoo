@@ -164,6 +164,20 @@ class TestVente(VenteCaisseCase):
             ("summary", "ilike", "Dara")])
         self.assertEqual(len(alerte), 1, "retours : 0,40 $ pour 4 $ de ventes, 10 %")
 
+    def test_posologie_enregistree_sur_la_ligne(self):
+        """D63 : la posologie saisie à la caisse est enregistrée sur la ligne de vente."""
+        ligne, _d = self.ligne(self.paracetamol, self.lots[(self.paracetamol, "LOIN")], 6)
+        ligne.update(chantrea_poso_quantite=1, chantrea_poso_unite="tablet", chantrea_poso_matin=True,
+                     chantrea_poso_soir=True, chantrea_poso_repas="apres", chantrea_poso_duree=3,
+                     chantrea_poso_note="Drink water")
+        commande = self.commande([(ligne, None)])
+        vendue = commande.lines
+        self.assertEqual((vendue.chantrea_poso_quantite, vendue.chantrea_poso_unite, vendue.chantrea_poso_duree),
+                         (1, "tablet", 3))
+        self.assertTrue(vendue.chantrea_poso_matin and vendue.chantrea_poso_soir and not vendue.chantrea_poso_midi)
+        self.assertIn("chantrea_poso_duree", self.env["pos.order.line"]._load_pos_data_fields(self.caisse))
+        self.assertIn("chantrea_poso_unite", self.env["product.template"]._load_pos_data_fields(self.caisse))
+
     def test_visa_en_blocage(self):
         self.env.company.root_id.chantrea_controle_visa = "blocage"
         self.paracetamol.chantrea_visa_numero = False

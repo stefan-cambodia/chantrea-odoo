@@ -11,6 +11,8 @@ import OrderPaymentValidation from "@point_of_sale/app/utils/order_payment_valid
 import { ask, makeAwaitable } from "@point_of_sale/app/utils/make_awaitable_dialog";
 import { DelivranceDialog } from "@chantrea_pharmacie_pos/js/delivrance_dialog";
 import { AccordDialog } from "@chantrea_pharmacie_pos/js/accord_dialog";
+import { appliquerPosologieHabituelle, phrasesLigne } from "@chantrea_pharmacie_pos/js/posologie";
+import { PosOrderline } from "@point_of_sale/app/models/pos_order_line";
 import {
     allergiesConcernees,
     besoinAccord,
@@ -268,6 +270,8 @@ patch(PosStore.prototype, {
         if (!line || line.qty < 0) {
             return line;
         }
+        // Posologie habituelle du médicament (D63), modifiable par « Posology ».
+        appliquerPosologieHabituelle(line);
         if (modele.chantrea_delivrance === "conseil") {
             this.notification.add(_t("%s: give the pharmacist's advice.", modele.display_name), { type: "info" });
         }
@@ -483,5 +487,12 @@ patch(PosOrder.prototype, {
             this.chantrea_lignes_effacees = JSON.stringify(journal);
         }
         return super.removeOrderline(...arguments);
+    },
+});
+
+patch(PosOrderline.prototype, {
+    /** Posologie de la ligne en khmer et en anglais (D63), pour l'écran de vente et le ticket. */
+    get chantreaPhrasesPosologie() {
+        return this.product_id?.product_tmpl_id?.chantrea_medicament ? phrasesLigne(this) : null;
     },
 });

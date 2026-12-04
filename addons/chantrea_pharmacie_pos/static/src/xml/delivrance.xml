@@ -165,6 +165,12 @@
                 <t t-else="">Prescription <t t-esc="delivrance.numero_ordonnance"/></t>
                 · <t t-esc="delivrance.employe_validateur_id?.name"/>
             </li>
+            <!-- Posologie (D63), à l'écran et sur le ticket : khmer puis anglais. -->
+            <t t-set="chantreaPhrases" t-value="line.chantreaPhrasesPosologie"/>
+            <li t-if="chantreaPhrases and chantreaPhrases.en" class="chantrea-posologie-ligne">
+                <div t-esc="chantreaPhrases.km"/>
+                <div class="text-muted" t-esc="chantreaPhrases.en"/>
+            </li>
         </xpath>
     </t>
 </templates>

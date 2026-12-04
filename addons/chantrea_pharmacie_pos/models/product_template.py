@@ -1,5 +1,7 @@
 from odoo import api, fields, models
 
+from odoo.addons.chantrea_pharmacie.models.posologie import CHAMPS_POSOLOGIE
+
 
 class ProductTemplate(models.Model):
     _inherit = "product.template"
@@ -21,5 +23,5 @@ class ProductTemplate(models.Model):
     def _load_pos_data_fields(self, config_id):
         return super()._load_pos_data_fields(config_id) + [
             "chantrea_medicament", "chantrea_delivrance", "chantrea_etat_visa", "chantrea_dci", "chantrea_dosage",
-            "uom_ids", "chantrea_cles_allergie",
+            "uom_ids", "chantrea_cles_allergie", *CHAMPS_POSOLOGIE,
         ]

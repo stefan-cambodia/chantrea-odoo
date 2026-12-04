@@ -8,6 +8,8 @@ from markupsafe import Markup
 from odoo import api, fields, models
 from odoo.fields import Command
 
+from odoo.addons.chantrea_pharmacie.models.posologie import CHAMPS_POSOLOGIE
+
 from .chantrea_delivrance import SYNCHRONISATION_CAISSE
 from .hr_employee import jeton_validation
 
@@ -246,14 +248,16 @@ class PosOrder(models.Model):
 
 
 class PosOrderLine(models.Model):
-    _inherit = "pos.order.line"
+    # Posologie donnée au patient (lot 12, D63), saisie à la caisse.
+    _name = "pos.order.line"
+    _inherit = ["pos.order.line", "chantrea.posologie.mixin"]
 
     chantrea_delivrance_id = fields.Many2one(
         "chantrea.delivrance", string="Prescription / exception", index="btree_not_null", ondelete="set null")
 
     @api.model
     def _load_pos_data_fields(self, config):
-        return super()._load_pos_data_fields(config) + ["chantrea_delivrance_id"]
+        return super()._load_pos_data_fields(config) + ["chantrea_delivrance_id", *CHAMPS_POSOLOGIE]
 
     @api.model
     def get_existing_lots(self, company_id, config_id, product_id):

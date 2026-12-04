@@ -122,3 +122,12 @@ class TestToursCaisse(CaissePharmacieCase, HttpCase):
         self.assertEqual(commandes.chantrea_accord_motif, "Regular customer")
         self.assertEqual(commandes.chantrea_nb_lignes_effacees, 1)
         self.assertFalse(commandes.chantrea_a_verifier, commandes.chantrea_anomalie)
+
+    def test_posologie(self):
+        """D63 : posologie habituelle préremplie, modifiée à la caisse, enregistrée et imprimée."""
+        self.paracetamol.product_tmpl_id.write({
+            "chantrea_poso_quantite": 1, "chantrea_poso_unite": "tablet", "chantrea_poso_matin": True,
+            "chantrea_poso_soir": True, "chantrea_poso_repas": "apres", "chantrea_poso_duree": 3})
+        commandes = self.lancer("ChantreaPharmaciePosologie")
+        ligne = commandes.lines
+        self.assertEqual((ligne.chantrea_poso_duree, ligne.chantrea_poso_midi, ligne.chantrea_poso_repas), (5, True, "apres"))
