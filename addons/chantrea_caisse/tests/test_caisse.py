@@ -7,7 +7,7 @@ from unittest.mock import MagicMock, patch
 import requests
 
 from odoo import fields
-from odoo.exceptions import ValidationError
+from odoo.exceptions import UserError, ValidationError
 from psycopg2 import IntegrityError
 
 from odoo.tests import TransactionCase, tagged
@@ -151,6 +151,38 @@ class TestCaisse(TransactionCase):
         self.assertAlmostEqual(riels["taux"], 4100, places=0)
         # Compter exactement les billets attendus ne crée aucun écart.
         self.assertAlmostEqual(riels["dollars_attendus"] + riels["net"] / riels["taux"], attendu, places=2)
+
+    def test_fond_et_comptage_en_deux_devises(self):
+        """D58 : fond en dollars et en riels, attendu et écart dans chaque devise, écart signalé."""
+        self.config.open_ui()
+        session = self.config.current_session_id
+        valeur = session.chantrea_enregistrer_fond(20, 40630)  # 20 $ + 10 $ en riels au taux de 4 063
+        self.assertAlmostEqual(valeur, 30.0, places=2)
+        session.set_opening_control(valeur, None)
+        self.assertEqual((session.chantrea_fond_usd, session.chantrea_fond_khr), (20, 40630))
+        with self.assertRaisesRegex(UserError, "already open"):
+            session.chantrea_enregistrer_fond(1, 0)
+        self.env["pos.order"].sync_from_ui([
+            self.commande(session, 12.5, [{"amount": 12.51, "chantrea_especes_usd": 10, "chantrea_montant_khr": 10200}],
+                          rendu=-0.01, chantrea_taux=4063, chantrea_rendu_khr=0),
+            self.commande(session, 12.5, [{"amount": 20.0, "chantrea_especes_usd": 20}],
+                          rendu=-7.5, chantrea_taux=4063, chantrea_rendu_usd=7, chantrea_rendu_khr=2000),
+        ])
+        riels = session.get_closing_control_data()["default_cash_details"]["chantrea_riels"]
+        self.assertEqual(riels["attendus_khr"], 40630 + 8200)
+        self.assertAlmostEqual(riels["dollars_attendus"], 20 + 10 + 20 - 7, places=2)
+        # Tiroir exact : aucun écart.
+        ecarts = session.chantrea_enregistrer_comptage(43, 48830)
+        self.assertEqual((ecarts["ecart_usd"], ecarts["ecart_khr"], ecarts["ecart_valeur"]), (0, 0, 0))
+        self.assertFalse(session.chantrea_ecart_signale)
+        # Il manque 2 $ et 4 100 ៛ : au-delà du seuil de 2 $, signalé avec la note de clôture.
+        ecarts = session.chantrea_enregistrer_comptage(41, 44730)
+        self.assertEqual((ecarts["ecart_usd"], ecarts["ecart_khr"]), (-2, -4100))
+        self.assertAlmostEqual(ecarts["ecart_valeur"], -3.0, delta=0.02)
+        self.assertTrue(session.chantrea_ecart_signale)
+        self.assertEqual((session.chantrea_compte_usd, session.chantrea_attendu_khr), (41, 48830))
+        session.update_closing_control_state_session("Change given twice to a customer")
+        self.assertIn("Change given twice", session.message_ids[0].body)
 
     def test_cloture_sans_riels(self):
         self.config.open_ui()

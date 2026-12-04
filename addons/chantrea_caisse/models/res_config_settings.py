@@ -8,6 +8,7 @@ class ResConfigSettings(models.TransientModel):
     pos_chantrea_taux_fixe = fields.Float(related="pos_config_id.chantrea_taux_fixe", readonly=False)
     pos_chantrea_arrondi_khr = fields.Integer(related="pos_config_id.chantrea_arrondi_khr", readonly=False)
     pos_chantrea_taux_caisse = fields.Float(related="pos_config_id.chantrea_taux_caisse")
+    pos_chantrea_ecart_signale = fields.Float(related="pos_config_id.chantrea_ecart_signale", readonly=False)
     chantrea_bakong_token = fields.Char(
         string="Bakong API token", config_parameter="chantrea_caisse.bakong_token",
         groups="base.group_system",

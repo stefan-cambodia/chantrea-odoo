@@ -226,3 +226,38 @@ registry.category("web_tour.tours").add("ChantreaPharmacieSansCodeDeValidation",
         ].flat(),
 });
 
+
+/** D58 : fond de caisse en dollars et en riels, clôture comptée dans les deux devises ; au-delà du seuil
+ *  de 2 $, la note de clôture est exigée. */
+registry.category("web_tour.tours").add("ChantreaPharmacieClotureDeuxDevises", {
+    steps: () =>
+        [
+            Chrome.clickBtn("Open Register"),
+            PosHr.loginScreenIsShown(),
+            PosHr.login("Vibol (manager test)", "9999"),
+            { content: "fond : 20 dollars", trigger: ".chantrea-fond-usd", run: "edit 20" },
+            { content: "fond : 40 000 riels", trigger: ".chantrea-fond-khr", run: "edit 40000" },
+            Dialog.confirm("Open Register"),
+            ProductScreen.isShown(),
+            ProductScreen.clickDisplayedProduct("Thermometer (test)"),
+            payerEnEspeces(),
+            Chrome.clickMenuOption("Close Register"),
+            { content: "riels attendus : le fond", trigger: ".chantrea-cloture-riels:contains(40,000)" },
+            { content: "dollars attendus : fond + vente", trigger: ".chantrea-cloture-dollars:contains(22.50)" },
+            // Il manque 12 000 riels (3 $) : au-delà du seuil, la note est exigée.
+            { content: "dollars comptés", trigger: ".chantrea-compte-usd", run: "edit 22.50" },
+            { content: "riels comptés", trigger: ".chantrea-compte-khr", run: "edit 28000" },
+            { content: "écart affiché", trigger: ".chantrea-ecarts:contains(12,000)" },
+            Dialog.confirm("Close Register"),
+            { content: "motif exigé", trigger: ".modal-body:contains(Write the reason in the closing note)" },
+            Dialog.confirm("Ok"),
+            { content: "motif", trigger: ".closing-notes", run: "edit Riels given back twice" },
+            Dialog.confirm("Close Register"),
+            {
+                content: "écart accepté",
+                trigger: ".modal .btn-primary:contains(Proceed Anyway)",
+                run: "click",
+                expectUnloadPage: true,
+            },
+        ].flat(),
+});

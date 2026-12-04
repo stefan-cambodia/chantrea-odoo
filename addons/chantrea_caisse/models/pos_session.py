@@ -1,8 +1,34 @@
-from odoo import models
+import logging
+
+from markupsafe import Markup
+
+from odoo import fields, models
+from odoo.exceptions import UserError
+
+_logger = logging.getLogger(__name__)
 
 
 class PosSession(models.Model):
     _inherit = "pos.session"
+
+    # Fond de caisse et comptage du tiroir par devise (D58). Odoo garde son total en dollars
+    # (fond, attendu, compté, écart) ; ces champs disent ce qu'il y avait de chaque billet.
+    chantrea_fond_usd = fields.Monetary(string="Opening float in dollars", readonly=True, copy=False)
+    chantrea_fond_khr = fields.Integer(string="Opening float in riels", readonly=True, copy=False)
+    chantrea_fond_taux = fields.Float(string="Rate of the opening float", digits=(12, 2), readonly=True, copy=False)
+    chantrea_comptage_fait = fields.Boolean(string="Counted in dollars and riels", readonly=True, copy=False)
+    chantrea_attendu_usd = fields.Monetary(string="Dollars expected", readonly=True, copy=False)
+    chantrea_attendu_khr = fields.Integer(string="Riels expected", readonly=True, copy=False)
+    chantrea_compte_usd = fields.Monetary(string="Dollars counted", readonly=True, copy=False)
+    chantrea_compte_khr = fields.Integer(string="Riels counted", readonly=True, copy=False)
+    chantrea_ecart_usd = fields.Monetary(string="Difference in dollars", readonly=True, copy=False)
+    chantrea_ecart_khr = fields.Integer(string="Difference in riels", readonly=True, copy=False)
+    chantrea_ecart_valeur = fields.Monetary(
+        string="Cash difference", readonly=True, copy=False,
+        help="Dollars and riels counted minus expected, valued in dollars. Negative: money is missing.")
+    chantrea_ecart_signale = fields.Boolean(
+        string="Difference to explain", readonly=True, copy=False, index=True,
+        help="The cash difference is above the threshold of the till: the closing note explains it.")
 
     def _chantrea_riels_du_tiroir(self):
         """Dollars et riels entrés et sortis du tiroir pendant la session.
@@ -41,8 +67,67 @@ class PosSession(models.Model):
             riels = self._chantrea_riels_du_tiroir()
             valeur = self.currency_id.round(details["payment_amount"] - riels["dollars_session"])
             riels["valeur_usd"] = valeur
-            riels["dollars_attendus"] = self.currency_id.round(details["amount"] - valeur)
+            # Riels du fond de caisse, comptés dans le fond d'Odoo à leur valeur du jour d'ouverture.
+            valeur_fond = (self.chantrea_fond_khr / self.chantrea_fond_taux) if self.chantrea_fond_taux else 0.0
+            riels["fond_khr"] = self.chantrea_fond_khr
+            riels["attendus_khr"] = self.chantrea_fond_khr + riels["net"]
+            riels["dollars_attendus"] = self.currency_id.round(details["amount"] - valeur - valeur_fond)
             # Taux qui ramène les riels attendus à leur valeur ; sans riels, le taux de la caisse.
             riels["taux"] = (riels["net"] / valeur) if riels["net"] and valeur else self.config_id.chantrea_taux_caisse
+            riels["ecart_signale"] = self.config_id.chantrea_ecart_signale
             details["chantrea_riels"] = riels
         return donnees
+
+    # ------------------------------------------------------------------
+    # Fond et comptage en dollars et en riels (D58), appelés par la caisse
+    # ------------------------------------------------------------------
+    def chantrea_enregistrer_fond(self, usd, khr):
+        """Fond de caisse compté à l'ouverture : rend sa valeur en dollars, celle qu'Odoo enregistre."""
+        self.ensure_one()
+        if self.state != "opening_control":
+            raise UserError(self.env._("This session is already open."))
+        taux = self.config_id.chantrea_taux_caisse
+        usd, khr = max(float(usd or 0), 0.0), max(int(khr or 0), 0)
+        self.write({"chantrea_fond_usd": usd, "chantrea_fond_khr": khr, "chantrea_fond_taux": taux})
+        return self.currency_id.round(usd + (khr / taux if taux else 0.0))
+
+    def chantrea_enregistrer_comptage(self, usd, khr):
+        """Comptage du tiroir à la clôture : attendu et écart dans chaque devise, calculés ici."""
+        self.ensure_one()
+        if self.state not in ("opened", "closing_control"):
+            raise UserError(self.env._("This session is already closed."))
+        details = self.get_closing_control_data().get("default_cash_details")
+        if not details:
+            return {}
+        riels = details["chantrea_riels"]
+        usd, khr = float(usd or 0), int(khr or 0)
+        ecart_usd = self.currency_id.round(usd - riels["dollars_attendus"])
+        ecart_khr = khr - int(round(riels["attendus_khr"]))
+        valeur = self.currency_id.round(ecart_usd + (ecart_khr / riels["taux"] if riels["taux"] else 0.0))
+        seuil = self.config_id.chantrea_ecart_signale
+        self.write({
+            "chantrea_comptage_fait": True, "chantrea_compte_usd": usd, "chantrea_compte_khr": khr,
+            "chantrea_attendu_usd": riels["dollars_attendus"], "chantrea_attendu_khr": int(round(riels["attendus_khr"])),
+            "chantrea_ecart_usd": ecart_usd, "chantrea_ecart_khr": ecart_khr, "chantrea_ecart_valeur": valeur,
+            "chantrea_ecart_signale": bool(seuil and abs(valeur) > seuil),
+        })
+        return {"ecart_usd": ecart_usd, "ecart_khr": ecart_khr, "ecart_valeur": valeur,
+                "ecart_signale": self.chantrea_ecart_signale}
+
+    def update_closing_control_state_session(self, notes):
+        resultat = super().update_closing_control_state_session(notes)
+        if self.chantrea_ecart_signale:
+            self._chantrea_signaler_ecart(notes)
+        return resultat
+
+    def _chantrea_signaler_ecart(self, notes):
+        """Écart de caisse au-delà du seuil : noté sur la session (les pharmacies préviennent aussi
+        le pharmacien responsable)."""
+        self.ensure_one()
+        texte = self.env._(
+            "Cash difference of %(value)s: %(usd)s in dollars, %(khr)s riels. Reason: %(reason)s",
+            value=self.chantrea_ecart_valeur, usd=self.chantrea_ecart_usd, khr=self.chantrea_ecart_khr,
+            reason=notes or "-")
+        self.message_post(body=Markup("<p>%s</p>") % texte)
+        _logger.info("Session %s : écart de caisse %.2f (%.2f $, %d ៛).", self.name, self.chantrea_ecart_valeur,
+                     self.chantrea_ecart_usd, self.chantrea_ecart_khr)

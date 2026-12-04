@@ -18,8 +18,9 @@ import { OrderReceipt } from "@point_of_sale/app/screens/receipt_screen/receipt/
 import { ReceiptHeader } from "@point_of_sale/app/screens/receipt_screen/receipt/receipt_header/receipt_header";
 import { Orderline } from "@point_of_sale/app/components/orderline/orderline";
 import { ClosePosPopup } from "@point_of_sale/app/components/popups/closing_popup/closing_popup";
+import { OpeningControlPopup } from "@point_of_sale/app/components/popups/opening_control_popup/opening_control_popup";
 import { ask, makeAwaitable } from "@point_of_sale/app/utils/make_awaitable_dialog";
-import { aPayerEnRiels, montantRecu, renduMonnaie } from "@chantrea_caisse/js/riels";
+import { aPayerEnRiels, ecartsDuTiroir, montantRecu, renduMonnaie } from "@chantrea_caisse/js/riels";
 import {
     chiffresKhmers,
     dateHeureAnglaise,
@@ -501,7 +502,47 @@ patch(Orderline.prototype, {
 });
 
 // ---------------------------------------------------------------------------
-// Clôture : riels attendus dans le tiroir, comptage des dollars et des riels.
+// Ouverture : fond de caisse compté en dollars et en riels (D58).
+// ---------------------------------------------------------------------------
+patch(OpeningControlPopup.prototype, {
+    setup() {
+        super.setup(...arguments);
+        this.chantreaFond = useState({ usd: "", khr: "" });
+    },
+    chantreaLireFond() {
+        return {
+            usd: parseFloat(String(this.chantreaFond.usd).replace(",", ".")) || 0,
+            khr: parseInt(String(this.chantreaFond.khr).replace(/[\s,.]/g, ""), 10) || 0,
+        };
+    },
+    chantreaMajFond() {
+        const { usd, khr } = this.chantreaLireFond();
+        this.state.openingCash = this.env.utils.formatCurrency(montantRecu(usd, khr, this.pos.chantreaTaux), false);
+    },
+    async confirm() {
+        // Fond saisi en dollars et en riels : le serveur l'enregistre et rend sa valeur en dollars,
+        // celle qu'Odoo garde comme fond de caisse.
+        if (this.cashMethodCount && (this.chantreaFond.usd !== "" || this.chantreaFond.khr !== "")) {
+            const { usd, khr } = this.chantreaLireFond();
+            try {
+                const valeur = await this.pos.data.call("pos.session", "chantrea_enregistrer_fond", [
+                    this.pos.session.id,
+                    usd,
+                    khr,
+                ]);
+                this.state.openingCash = this.env.utils.formatCurrency(valeur, false);
+            } catch (error) {
+                if (!(error instanceof ConnectionLostError)) {
+                    throw error;
+                }
+            }
+        }
+        return super.confirm(...arguments);
+    },
+});
+
+// ---------------------------------------------------------------------------
+// Clôture : dollars et riels attendus, comptage des deux, écart par devise (D58).
 // ---------------------------------------------------------------------------
 patch(ClosePosPopup.prototype, {
     setup() {
@@ -514,14 +555,62 @@ patch(ClosePosPopup.prototype, {
     chantreaFormatRiels(montant) {
         return this.pos.chantreaFormatRiels(montant);
     },
+    chantreaLireComptage() {
+        return {
+            usd: parseFloat(String(this.chantreaComptage.usd).replace(",", ".")) || 0,
+            khr: parseInt(String(this.chantreaComptage.khr).replace(/[\s,.]/g, ""), 10) || 0,
+        };
+    },
+    get chantreaCompte() {
+        return this.chantreaComptage.usd !== "" || this.chantreaComptage.khr !== "";
+    },
+    /** Écarts en dollars, en riels et en valeur, dès que le tiroir est compté. */
+    get chantreaEcarts() {
+        const riels = this.chantreaRiels;
+        if (!riels || !this.chantreaCompte) {
+            return null;
+        }
+        const { usd, khr } = this.chantreaLireComptage();
+        return ecartsDuTiroir(usd, khr, riels.dollars_attendus, riels.attendus_khr, riels.taux || this.pos.chantreaTaux);
+    },
     chantreaCompter() {
         const riels = this.chantreaRiels;
-        const usd = parseFloat(String(this.chantreaComptage.usd).replace(",", ".")) || 0;
-        const khr = parseInt(String(this.chantreaComptage.khr).replace(/[\s,.]/g, ""), 10) || 0;
-        const taux = riels?.taux || this.pos.chantreaTaux;
-        const valeur = Math.round((usd + (taux ? khr / taux : 0)) * 100) / 100;
+        const { usd, khr } = this.chantreaLireComptage();
+        const valeur = montantRecu(usd, khr, riels?.taux || this.pos.chantreaTaux);
         const id = this.props.default_cash_details.id;
         this.state.payments[id].counted = this.env.utils.formatCurrency(valeur, false);
         this.setManualCashInput(this.state.payments[id].counted);
+    },
+    canConfirm() {
+        // Le tiroir se compte en dollars et en riels, pas en un total.
+        return super.canConfirm(...arguments) && (!this.chantreaRiels || this.chantreaCompte);
+    },
+    async confirm() {
+        const ecarts = this.chantreaEcarts;
+        const seuil = this.chantreaRiels?.ecart_signale;
+        if (ecarts && seuil && Math.abs(ecarts.valeur) > seuil && !(this.state.notes || "").trim()) {
+            this.dialog.add(AlertDialog, {
+                title: _t("Cash difference"),
+                body: _t("The cash difference is %(value)s (%(usd)s and %(khr)s). Write the reason in the closing note.", {
+                    value: this.env.utils.formatCurrency(ecarts.valeur),
+                    usd: this.env.utils.formatCurrency(ecarts.usd),
+                    khr: this.chantreaFormatRiels(ecarts.khr),
+                }),
+            });
+            return;
+        }
+        return super.confirm(...arguments);
+    },
+    async closeSession() {
+        // Comptage enregistré une fois toutes les ventes de la caisse reçues : le serveur calcule
+        // alors l'attendu et l'écart de chaque devise.
+        if (this.chantreaRiels && this.chantreaCompte) {
+            if (!(await this.pos.pushOrdersWithClosingPopup())) {
+                return;
+            }
+            const { usd, khr } = this.chantreaLireComptage();
+            await this.pos.data.call("pos.session", "chantrea_enregistrer_comptage", [this.pos.session.id, usd, khr]);
+        }
+        return super.closeSession(...arguments);
     },
 });

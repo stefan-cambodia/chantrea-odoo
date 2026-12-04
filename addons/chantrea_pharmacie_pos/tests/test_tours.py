@@ -98,3 +98,17 @@ class TestToursCaisse(CaissePharmacieCase, HttpCase):
         commande = self.lancer("ChantreaPharmacieAllergie")
         self.assertEqual(commande.partner_id.name, "Sok Dara (patient test)")
         self.assertEqual(commande.lines.product_id, self.amoxicilline, "vendu après l'alerte, sur décision")
+
+    def test_cloture_en_deux_devises(self):
+        """D58 : fond et comptage en dollars et en riels, écart par devise, motif exigé au-delà de 2 $."""
+        # Clôturer la caisse est réservé aux managers (pos_hr) : un employé du manager de la pharmacie.
+        self.env["hr.employee"].create({"name": "Vibol (manager test)", "company_id": self.pp.company_id.id,
+                                        "user_id": self.utilisateur_tour.id, "pin": "9999"})
+        self.start_tour(f"/pos/ui/{self.caisse.id}", "ChantreaPharmacieClotureDeuxDevises", login="tour_pharmacie")
+        self.env.invalidate_all()  # écrit par le navigateur, pas par cet environnement
+        session = self.env["pos.session"].search([("config_id", "=", self.caisse.id), ("state", "=", "closed")])
+        self.assertEqual((session.chantrea_fond_usd, session.chantrea_fond_khr), (20, 40000))
+        self.assertEqual((session.chantrea_compte_usd, session.chantrea_compte_khr), (22.5, 28000))
+        self.assertEqual((session.chantrea_ecart_usd, session.chantrea_ecart_khr), (0, -12000))
+        self.assertTrue(session.chantrea_ecart_signale)
+        self.assertIn("Riels given back twice", session.closing_notes)

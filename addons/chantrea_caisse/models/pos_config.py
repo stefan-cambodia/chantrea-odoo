@@ -30,6 +30,10 @@ class PosConfig(models.Model):
         string="Riel rounding", default=100,
         help="Smallest riel note given back. Amounts to pay in riels are rounded up to it, "
              "change in riels to the nearest.")
+    chantrea_ecart_signale = fields.Float(
+        string="Cash difference to explain", default=2.0, digits=(12, 2),
+        help="At closing, a difference above this value (dollars and riels together, in dollars) needs a "
+             "reason in the closing note and is reported. 0: never.")
     chantrea_taux_caisse = fields.Float(
         string="Till rate (riels per dollar)", compute="_compute_chantrea_taux_caisse", digits=(12, 2),
         help="Rate the till uses today. Read again each time the till is opened.")

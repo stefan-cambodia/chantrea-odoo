@@ -34,6 +34,17 @@ export function montantRecu(usd, khr, taux) {
 }
 
 /**
+ * Écarts du tiroir à la clôture (D58) : compté moins attendu, en dollars, en riels, et leur valeur
+ * en dollars (riels au taux de la session). Négatif : il manque de l'argent.
+ */
+export function ecartsDuTiroir(compteUsd, compteKhr, attenduUsd, attenduKhr, taux) {
+    const usd = Math.round(((compteUsd || 0) - (attenduUsd || 0)) * 100) / 100;
+    const khr = Math.round((compteKhr || 0) - (attenduKhr || 0));
+    const valeur = Math.round((usd + (taux ? khr / taux : 0)) * 100) / 100;
+    return { usd, khr, valeur };
+}
+
+/**
  * Monnaie à rendre, en dollars et en riels.
  * - « mixte » : les dollars entiers en billets, les centimes en riels (pas de pièces de dollar au Cambodge) ;
  * - « riels » : tout en riels ;

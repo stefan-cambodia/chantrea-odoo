@@ -290,22 +290,40 @@
         </xpath>
     </t>
 
-    <!-- Clôture : riels attendus, dollars attendus, comptage des deux. -->
-    <t t-name="chantrea_caisse.ClosePosPopup" t-inherit="point_of_sale.ClosePosPopup" t-inherit-mode="extension">
-        <xpath expr="//PaymentMethodBreakdown" position="after">
-            <t t-if="chantreaRiels and chantreaRiels.net">
-                <div class="chantrea-cloture-riels d-flex align-items-center justify-content-between text-muted border-start ps-2">
-                    <span>Riels received − given back</span>
-                    <span t-esc="chantreaFormatRiels(chantreaRiels.net)"/>
+    <!-- Ouverture : fond de caisse en dollars et en riels (D58). -->
+    <t t-name="chantrea_caisse.OpeningControlPopup" t-inherit="point_of_sale.OpeningControlPopup" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('cash-input-sub-section')]" position="before">
+            <div class="chantrea-fond d-flex gap-2 mb-2">
+                <div class="input-group">
+                    <span class="input-group-text">$</span>
+                    <input type="text" inputmode="decimal" class="form-control chantrea-fond-usd" placeholder="Dollars"
+                        t-model="chantreaFond.usd" t-on-input="() => this.chantreaMajFond()"/>
                 </div>
-                <div class="chantrea-cloture-dollars d-flex align-items-center justify-content-between text-muted border-start ps-2">
+                <div class="input-group">
+                    <span class="input-group-text">៛</span>
+                    <input type="text" inputmode="numeric" class="form-control chantrea-fond-khr" placeholder="Riels"
+                        t-model="chantreaFond.khr" t-on-input="() => this.chantreaMajFond()"/>
+                </div>
+            </div>
+        </xpath>
+    </t>
+
+    <!-- Clôture : dollars et riels attendus, comptage des deux, écarts (D58). -->
+    <t t-name="chantrea_caisse.ClosePosPopup" t-inherit="point_of_sale.ClosePosPopup" t-inherit-mode="extension">
+        <!-- Sous la saisie du compté : la vue d'ensemble d'Odoo est remplacée par celle de pos_hr dans les
+             pharmacies, ce bloc s'affiche dans les deux cas. -->
+        <xpath expr="//button[hasclass('fa-clone')]/.." position="after">
+            <div t-if="chantreaRiels" class="chantrea-attendus w-100 mt-2 small text-muted">
+                <div class="chantrea-cloture-dollars d-flex justify-content-between">
                     <span>Dollars expected (with the opening float)</span>
                     <span t-esc="env.utils.formatCurrency(chantreaRiels.dollars_attendus)"/>
                 </div>
-            </t>
-        </xpath>
-        <xpath expr="//button[hasclass('fa-clone')]/.." position="after">
-            <div t-if="chantreaRiels and chantreaRiels.net" class="chantrea-comptage d-flex w-100 gap-2 mt-2 align-items-center">
+                <div class="chantrea-cloture-riels d-flex justify-content-between">
+                    <span>Riels expected (with the opening float)</span>
+                    <span t-esc="chantreaFormatRiels(chantreaRiels.attendus_khr)"/>
+                </div>
+            </div>
+            <div t-if="chantreaRiels" class="chantrea-comptage d-flex w-100 gap-2 mt-2 align-items-center">
                 <div class="input-group">
                     <span class="input-group-text">$</span>
                     <input type="text" inputmode="decimal" class="form-control chantrea-compte-usd" placeholder="Dollars counted"
@@ -316,6 +334,12 @@
                     <input type="text" inputmode="numeric" class="form-control chantrea-compte-khr" placeholder="Riels counted"
                         t-model="chantreaComptage.khr" t-on-change="() => this.chantreaCompter()"/>
                 </div>
+            </div>
+            <div t-if="chantreaEcarts and (chantreaEcarts.usd or chantreaEcarts.khr)"
+                 class="chantrea-ecarts w-100 mt-1 small" t-att-class="chantreaEcarts.valeur &lt; 0 ? 'text-danger' : 'text-muted'">
+                Difference: <t t-esc="env.utils.formatCurrency(chantreaEcarts.usd)"/>
+                and <t t-esc="chantreaFormatRiels(chantreaEcarts.khr)"/>
+                (<t t-esc="env.utils.formatCurrency(chantreaEcarts.valeur)"/>)
             </div>
         </xpath>
     </t>

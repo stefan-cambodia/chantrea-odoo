@@ -25,6 +25,10 @@
                             <label for="pos_chantrea_taux_caisse" class="col-lg-4 o_light_label"/>
                             <field name="pos_chantrea_taux_caisse"/>
                         </div>
+                        <div class="row">
+                            <label for="pos_chantrea_ecart_signale" class="col-lg-4 o_light_label"/>
+                            <field name="pos_chantrea_ecart_signale"/>
+                        </div>
                     </div>
                 </setting>
                 <setting id="chantrea_bakong" string="KHQR payments checked with Bakong" groups="base.group_system"

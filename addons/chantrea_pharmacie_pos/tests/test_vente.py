@@ -84,6 +84,19 @@ class TestVente(VenteCaisseCase):
         self.assertIn("is recalled", commande.chantrea_anomalie)
         self.assertTrue(self.activites(commande))
 
+    def test_ecart_de_caisse_signale_au_pharmacien(self):
+        """D58 : un écart de caisse au-delà du seuil arrive au pharmacien responsable."""
+        self.commande([self.ligne(self.paracetamol, self.lots[(self.paracetamol, "LOIN")], 10)])
+        attendu = self.session.get_closing_control_data()["default_cash_details"]["chantrea_riels"]["dollars_attendus"]
+        self.session.chantrea_enregistrer_comptage(attendu + 5, 0)
+        self.assertTrue(self.session.chantrea_ecart_signale)
+        self.session.update_closing_control_state_session("Found a 5 $ note under the till")
+        activite = self.env["mail.activity"].search([
+            ("res_model", "=", "chantrea.pharmacie"), ("res_id", "=", self.pp.id),
+            ("summary", "ilike", self.session.name)])
+        self.assertEqual(activite.user_id, self.pharmacien_pp)
+        self.assertIn("5 $ note", str(activite.note))
+
     def test_visa_en_blocage(self):
         self.env.company.root_id.chantrea_controle_visa = "blocage"
         self.paracetamol.chantrea_visa_numero = False

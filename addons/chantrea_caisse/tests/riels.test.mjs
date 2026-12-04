@@ -6,7 +6,7 @@ import { readFileSync } from "node:fs";
 // riels.js est un module ES servi par Odoo ; Node 18 (image Odoo) ne le lit pas comme tel
 // depuis un fichier .js : on le charge par son texte.
 const source = readFileSync(new URL("../static/src/js/riels.js", import.meta.url), "utf8");
-const { arrondirRiels, aPayerEnRiels, valeurEnDollars, montantRecu, renduMonnaie } = await import(
+const { arrondirRiels, aPayerEnRiels, valeurEnDollars, montantRecu, renduMonnaie, ecartsDuTiroir } = await import(
     "data:text/javascript," + encodeURIComponent(source)
 );
 
@@ -52,4 +52,15 @@ test("monnaie rendue tout en riels ou tout en dollars", () => {
 test("arrondi de 500 riels si la caisse le demande", () => {
     assert.deepEqual(renduMonnaie(1.75, 4000, 500), { usd: 1, khr: 3000 });
     assert.equal(aPayerEnRiels(1.1, 4000, 500), 4500);
+});
+
+test("écarts du tiroir en dollars, en riels et en valeur", () => {
+    // Tout est là : aucun écart.
+    assert.deepEqual(ecartsDuTiroir(48, 8200, 48, 8200, 4100), { usd: 0, khr: 0, valeur: 0 });
+    // Il manque 1 $ et 4 100 ៛ : 2 $ en tout.
+    assert.deepEqual(ecartsDuTiroir(47, 4100, 48, 8200, 4100), { usd: -1, khr: -4100, valeur: -2 });
+    // Monnaie rendue en dollars au lieu de riels : les écarts se compensent presque.
+    assert.deepEqual(ecartsDuTiroir(47, 12300, 48, 8200, 4100), { usd: -1, khr: 4100, valeur: 0 });
+    // Sans taux, la valeur ne compte que les dollars.
+    assert.deepEqual(ecartsDuTiroir(10, 500, 10, 0, 0), { usd: 0, khr: 500, valeur: 0 });
 });

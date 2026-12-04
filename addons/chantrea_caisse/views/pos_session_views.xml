@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Fond et comptage du tiroir par devise (D58). -->
+    <record id="pos_session_view_form_riels" model="ir.ui.view">
+        <field name="name">pos.session.form.chantrea_caisse</field>
+        <field name="model">pos.session</field>
+        <field name="inherit_id" ref="point_of_sale.view_pos_session_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/group" position="after">
+                <group string="Cash in dollars and riels" name="chantrea_especes" invisible="not cash_control">
+                    <group>
+                        <field name="chantrea_fond_usd"/>
+                        <field name="chantrea_fond_khr"/>
+                        <field name="chantrea_attendu_usd" invisible="not chantrea_comptage_fait"/>
+                        <field name="chantrea_attendu_khr" invisible="not chantrea_comptage_fait"/>
+                    </group>
+                    <group invisible="not chantrea_comptage_fait">
+                        <field name="chantrea_comptage_fait" invisible="1"/>
+                        <field name="chantrea_compte_usd"/>
+                        <field name="chantrea_compte_khr"/>
+                        <field name="chantrea_ecart_usd" decoration-danger="chantrea_ecart_usd &lt; 0"/>
+                        <field name="chantrea_ecart_khr" decoration-danger="chantrea_ecart_khr &lt; 0"/>
+                        <field name="chantrea_ecart_valeur" decoration-danger="chantrea_ecart_valeur &lt; 0"
+                               decoration-bf="chantrea_ecart_signale"/>
+                        <field name="chantrea_ecart_signale"/>
+                        <field name="closing_notes" invisible="not closing_notes" string="Closing note"/>
+                    </group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="pos_session_view_tree_riels" model="ir.ui.view">
+        <field name="name">pos.session.list.chantrea_caisse</field>
+        <field name="model">pos.session</field>
+        <field name="inherit_id" ref="point_of_sale.view_pos_session_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="inside">
+                <field name="chantrea_ecart_valeur" optional="show" decoration-danger="chantrea_ecart_valeur &lt; 0"/>
+                <field name="chantrea_ecart_signale" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
