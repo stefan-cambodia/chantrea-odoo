@@ -330,3 +330,19 @@ registry.category("web_tour.tours").add("ChantreaPharmaciePosologie", {
             },
         ].flat(),
 });
+
+/** D65 : médicament sans stock, équivalent proposé ; puis remplacement par le bouton « Equivalents ». */
+registry.category("web_tour.tours").add("ChantreaPharmacieEquivalents", {
+    steps: () =>
+        [
+            ouvrir(),
+            ProductScreen.clickDisplayedProduct("Paracetamol generic (test)"),
+            { content: "équivalents proposés", trigger: ".modal:contains(out of stock: equivalent medicines in stock)" },
+            { content: "choisir Paracetamol 500 mg", trigger: ".modal .selection-item:contains(Paracetamol 500 mg (test))", run: "click" },
+            ProductScreen.selectedOrderlineHas("Paracetamol 500 mg (test)", "1"),
+            { content: "bouton Equivalents", trigger: ".chantrea-equivalents", run: "click" },
+            { content: "choisir Panadol", trigger: ".modal .selection-item:contains(Panadol 500 mg (test))", run: "click" },
+            ProductScreen.selectedOrderlineHas("Panadol 500 mg (test)", "1"),
+            payerEnEspeces(),
+        ].flat(),
+});

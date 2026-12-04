@@ -1,4 +1,7 @@
 """Tours de la caisse de pharmacie (navigateur : image de test, docker-compose.test.yml)."""
+from datetime import timedelta
+
+from odoo import fields
 from odoo.tests import HttpCase, new_test_user, tagged
 
 from .common import CaissePharmacieCase
@@ -131,3 +134,21 @@ class TestToursCaisse(CaissePharmacieCase, HttpCase):
         commandes = self.lancer("ChantreaPharmaciePosologie")
         ligne = commandes.lines
         self.assertEqual((ligne.chantrea_poso_duree, ligne.chantrea_poso_midi, ligne.chantrea_poso_repas), (5, True, "apres"))
+
+    def test_equivalents_generiques(self):
+        """D65 : équivalents de même nom générique, dosage et forme, proposés par la caisse."""
+        forme = self.env.ref("chantrea_pharmacie.forme_tablet")
+        valeurs = {"chantrea_medicament": True, "chantrea_dci": "Paracetamol", "chantrea_forme_id": forme.id,
+                   "available_in_pos": True, "taxes_id": [(5, 0, 0)], "chantrea_visa_numero": "V-EQ"}
+        self.paracetamol.product_tmpl_id.write({**valeurs, "chantrea_dosage": "500 mg"})
+        Produit = self.env["product.template"]
+        Produit.create({**valeurs, "name": "Paracetamol generic (test)", "chantrea_dosage": "500mg", "list_price": 0.03})
+        panadol = Produit.create({**valeurs, "name": "Panadol 500 mg (test)", "chantrea_dosage": "500 MG",
+                                  "list_price": 0.08}).product_variant_id
+        lot = self.env["stock.lot"].create({"name": "PANADOL-1", "product_id": panadol.id,
+                                            "expiration_date": fields.Datetime.now() + timedelta(days=400)})
+        self.env["stock.quant"]._update_available_quantity(panadol, self.pp.warehouse_id.lot_stock_id, 20, lot_id=lot)
+        self.assertEqual(panadol.chantrea_cle_generique, self.paracetamol.chantrea_cle_generique)
+        commandes = self.lancer("ChantreaPharmacieEquivalents")
+        self.assertEqual(commandes.lines.product_id, panadol)
+        self.assertEqual(commandes.chantrea_nb_lignes_effacees, 0, "un remplacement n'est pas une ligne effacée")

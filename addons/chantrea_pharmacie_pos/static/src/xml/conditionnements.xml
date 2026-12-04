@@ -12,6 +12,11 @@
                     t-on-click="() => this.chantreaSaisirPosologie()">
                 <i class="fa fa-clock-o me-1"/>Posology
             </button>
+            <button t-if="!props.showRemainingButtons and chantreaLigneEquivalents"
+                    class="btn btn-secondary btn-lg chantrea-equivalents text-truncate"
+                    t-on-click="() => this.chantreaRemplacerParEquivalent()">
+                <i class="fa fa-exchange me-1"/>Equivalents
+            </button>
         </xpath>
     </t>
 

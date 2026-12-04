@@ -32,6 +32,10 @@ class ProductTemplate(models.Model):
     chantrea_dci = fields.Char(string="Generic name (INN)", help="International non-proprietary name, e.g. Amoxicillin.")
     chantrea_forme_id = fields.Many2one("chantrea.pharmacie.forme", string="Dosage form", ondelete="restrict")
     chantrea_dosage = fields.Char(string="Strength", help="e.g. 500 mg, 250 mg/5 ml.")
+    # Équivalents génériques (lot 12, D65) : même nom générique, dosage et forme.
+    chantrea_cle_generique = fields.Char(
+        string="Generic key", compute="_compute_chantrea_cle_generique", store=True, index=True,
+        help="Generic name, strength and dosage form, normalised: medicines with the same key are equivalents.")
     chantrea_voie_id = fields.Many2one("chantrea.pharmacie.voie", string="Route", ondelete="restrict")
     chantrea_fabricant_id = fields.Many2one("res.partner", string="Manufacturer")
     chantrea_pays_origine_id = fields.Many2one("res.country", string="Country of origin")
@@ -62,6 +66,16 @@ class ProductTemplate(models.Model):
             "label": self.env._("Import template for medicines"),
             "template": "/chantrea_pharmacie/static/import/medicaments.csv",
         }]
+
+    @api.depends("chantrea_medicament", "chantrea_dci", "chantrea_dosage", "chantrea_forme_id")
+    def _compute_chantrea_cle_generique(self):
+        """« amoxicillin|500mg|<forme> » : casse, espaces et virgule décimale ignorés ; sans nom générique
+        ni dosage, pas de clé (pas d'équivalent proposé)."""
+        for produit in self:
+            dci = " ".join((produit.chantrea_dci or "").casefold().split())
+            dosage = "".join((produit.chantrea_dosage or "").casefold().split()).replace(",", ".")
+            produit.chantrea_cle_generique = (f"{dci}|{dosage}|{produit.chantrea_forme_id.id or 0}"
+                                              if produit.chantrea_medicament and dci and dosage else False)
 
     @api.depends("chantrea_conservation")
     def _compute_chantrea_chaine_froid(self):

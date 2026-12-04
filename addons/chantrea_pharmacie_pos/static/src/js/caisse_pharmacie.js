@@ -9,6 +9,7 @@ import { PosOrder } from "@point_of_sale/app/models/pos_order";
 import { ProductScreen } from "@point_of_sale/app/screens/product_screen/product_screen";
 import OrderPaymentValidation from "@point_of_sale/app/utils/order_payment_validation";
 import { ask, makeAwaitable } from "@point_of_sale/app/utils/make_awaitable_dialog";
+import { SelectionPopup } from "@point_of_sale/app/components/popups/selection_popup/selection_popup";
 import { DelivranceDialog } from "@chantrea_pharmacie_pos/js/delivrance_dialog";
 import { AccordDialog } from "@chantrea_pharmacie_pos/js/accord_dialog";
 import { appliquerPosologieHabituelle, phrasesLigne } from "@chantrea_pharmacie_pos/js/posologie";
@@ -215,12 +216,75 @@ patch(PosStore.prototype, {
         return resultat;
     },
 
+    // --- Équivalents génériques (D65) : même nom générique, dosage et forme ---------------------
+    chantreaEquivalents(modele) {
+        const cle = modele?.chantrea_cle_generique;
+        if (!cle) {
+            return [];
+        }
+        return this.models["product.template"].filter(
+            (autre) => autre.id !== modele.id && autre.chantrea_cle_generique === cle && autre.product_variant_ids?.length
+        );
+    },
+
+    /** Équivalents avec du stock vendable : [{modele, produit, stock}], le plus de stock d'abord. */
+    async chantreaEquivalentsEnStock(modele) {
+        const resultats = [];
+        for (const equivalent of this.chantreaEquivalents(modele)) {
+            const produit = equivalent.product_variant_ids[0];
+            const lots = await this.chantreaLotsVendables(produit);
+            const stock = lots.reduce((total, lot) => total + (lot.product_qty || 0), 0);
+            if (stock > 0) {
+                resultats.push({ modele: equivalent, produit, stock });
+            }
+        }
+        return resultats.sort((a, b) => b.stock - a.stock);
+    },
+
+    /** Choix d'un équivalent par le pharmacien (rien d'automatique) : {modele, produit} ou null. */
+    async chantreaChoisirEquivalent(modele, titre) {
+        const equivalents = await this.chantreaEquivalentsEnStock(modele);
+        if (!equivalents.length) {
+            return null;
+        }
+        return await makeAwaitable(this.dialog, SelectionPopup, {
+            title: titre,
+            list: equivalents.map((e, index) => ({
+                id: index,
+                label: _t("%(product)s — %(price)s — %(stock)s in stock", {
+                    product: e.modele.display_name,
+                    price: this.env.utils.formatCurrency(e.modele.list_price),
+                    stock: e.stock,
+                }),
+                item: e,
+            })),
+        });
+    },
+
     async addLineToOrder(vals, order, opts = {}, configure = true) {
         const modele = typeof vals.product_tmpl_id === "number"
             ? this.data.models["product.template"].get(vals.product_tmpl_id)
             : vals.product_tmpl_id;
         if (!this.chantreaPharmacie || !modele?.chantrea_medicament) {
             return super.addLineToOrder(...arguments);
+        }
+        // Plus de lot vendable : les équivalents en stock sont proposés (D65).
+        if (opts.code?.type !== "lot" && this.chantreaEquivalents(modele).length) {
+            const produit = vals.product_id || modele.product_variant_ids[0];
+            if (!(await this.chantreaLotsVendables(produit)).length) {
+                const choix = await this.chantreaChoisirEquivalent(
+                    modele,
+                    _t("%s is out of stock: equivalent medicines in stock", modele.display_name)
+                );
+                if (choix) {
+                    return this.addLineToOrder(
+                        { ...vals, product_tmpl_id: choix.modele, product_id: choix.produit },
+                        order,
+                        opts,
+                        configure
+                    );
+                }
+            }
         }
         // Visa du Ministère absent ou expiré : avertissement ou refus, selon le réglage.
         const visa = controleVisa(modele.chantrea_etat_visa, this.config.chantrea_controle_visa);
@@ -469,8 +533,9 @@ patch(OrderPaymentValidation.prototype, {
 // heure, employé), envoyées au serveur avec elle.
 patch(PosOrder.prototype, {
     removeOrderline(line) {
-        // Quantité souvent déjà ramenée à 0 au pavé (⌫ ⌫) : la ligne est journalisée quand même.
-        if (this.config?.chantrea_pharmacie_id && this.state === "draft" && line?.product_id) {
+        // Quantité souvent déjà ramenée à 0 au pavé (⌫ ⌫) : la ligne est journalisée quand même ; pas
+        // un remplacement par un équivalent (D65).
+        if (this.config?.chantrea_pharmacie_id && this.state === "draft" && line?.product_id && !this.chantreaSubstitution) {
             let journal = [];
             try {
                 journal = JSON.parse(this.chantrea_lignes_effacees || "[]");

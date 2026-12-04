@@ -5,6 +5,8 @@ import { patch } from "@web/core/utils/patch";
 import { ControlButtons } from "@point_of_sale/app/screens/product_screen/control_buttons/control_buttons";
 import { SelectionPopup } from "@point_of_sale/app/components/popups/selection_popup/selection_popup";
 import { makeAwaitable } from "@point_of_sale/app/utils/make_awaitable_dialog";
+import { posologieDe, phrasePosologie } from "@chantrea_pharmacie_pos/js/regles";
+import { valeursPosologie } from "@chantrea_pharmacie_pos/js/posologie";
 
 patch(ControlButtons.prototype, {
     /** Conditionnements du médicament de la ligne sélectionnée : [{nom, unites}]. */
@@ -35,6 +37,48 @@ patch(ControlButtons.prototype, {
         });
         if (choix && ligne) {
             ligne.setQuantity(choix);
+        }
+    },
+
+    /** Ligne de médicament qui a des équivalents génériques (D65). */
+    get chantreaLigneEquivalents() {
+        const ligne = this.currentOrder?.getSelectedOrderline();
+        return ligne && this.pos.chantreaEquivalents(ligne.product_id?.product_tmpl_id).length ? ligne : null;
+    },
+    /** Remplace le médicament de la ligne par un équivalent en stock : quantité, posologie et ordonnance gardées. */
+    async chantreaRemplacerParEquivalent() {
+        const ligne = this.chantreaLigneEquivalents;
+        const order = this.currentOrder;
+        if (!ligne) {
+            return;
+        }
+        const choix = await this.pos.chantreaChoisirEquivalent(
+            ligne.product_id.product_tmpl_id,
+            _t("Equivalents of %s in stock", ligne.product_id.display_name)
+        );
+        if (!choix) {
+            this.pos.notification.add(_t("No equivalent of %s in stock.", ligne.product_id.display_name), { type: "info" });
+            return;
+        }
+        const poso = posologieDe(ligne);
+        const nouvelle = await this.pos.addLineToOrder(
+            { product_tmpl_id: choix.modele, product_id: choix.produit, qty: ligne.qty },
+            order
+        );
+        if (!nouvelle) {
+            return;
+        }
+        if (phrasePosologie(poso, "en")) {
+            nouvelle.update(valeursPosologie(poso));
+        }
+        if (ligne.chantrea_delivrance_id && !nouvelle.chantrea_delivrance_id) {
+            nouvelle.update({ chantrea_delivrance_id: ligne.chantrea_delivrance_id });
+        }
+        order.chantreaSubstitution = true;
+        try {
+            order.removeOrderline(ligne);
+        } finally {
+            order.chantreaSubstitution = false;
         }
     },
 });
