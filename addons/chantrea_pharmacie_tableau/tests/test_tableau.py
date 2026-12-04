@@ -1,0 +1,134 @@
+"""Tableau de bord du gérant : accès (D72), indicateurs (D73), résumé hebdomadaire (D74), page (D71)."""
+from dateutil.relativedelta import relativedelta
+
+from odoo import fields
+from odoo.exceptions import AccessError
+from odoo.tests import HttpCase, tagged
+
+from odoo.addons.chantrea_pharmacie_pos.tests.common import CaissePharmacieCase, VenteCaisseCase
+
+
+@tagged("post_install", "-at_install", "chantrea")
+class TestTableau(VenteCaisseCase):
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        # Coût de la branche (le coût d'un produit dépend de la société).
+        cls.paracetamol.with_company(cls.pp.company_id).standard_price = 0.02
+        for utilisateur in (cls.manager, cls.pharmacien_pp, cls.caissier_pp):
+            utilisateur.email = f"{utilisateur.login}@example.com"
+
+    def tableau(self, utilisateur, **options):
+        return self.env["chantrea.pharmacie"].with_env(self.en_tant_que(utilisateur)).tableau_de_bord(**options)
+
+    @staticmethod
+    def tuile(donnees, cle, liste="indicateurs"):
+        return next(t for t in donnees[liste] if t["cle"] == cle)
+
+    def test_acces(self):
+        """Manager : toutes ses pharmacies ; pharmacien responsable : la sienne ; les autres : refusé."""
+        self.assertEqual({p["id"] for p in self.tableau(self.manager)["pharmacies"]}, {self.pp.id, self.sr.id})
+        donnees = self.tableau(self.pharmacien_pp)
+        self.assertEqual([p["id"] for p in donnees["pharmacies"]], [self.pp.id])
+        self.assertEqual(donnees["par_pharmacie"], [], "une seule pharmacie : pas de tableau par pharmacie")
+        with self.assertRaises(AccessError):
+            self.tableau(self.pharmacien_pp, pharmacie_id=self.sr.id)
+        with self.assertRaises(AccessError):
+            self.tableau(self.caissier_pp)
+        self.pp.pharmacien_responsable_id = False
+        with self.assertRaises(AccessError):
+            self.tableau(self.pharmacien_pp)
+
+    def test_ventes_marge_et_panier_compares(self):
+        ligne = self.ligne(self.paracetamol, self.lots[(self.paracetamol, "LOIN")], quantite=10)
+        self.commande([ligne])
+        self.commande([self.ligne(self.paracetamol, self.lots[(self.paracetamol, "LOIN")], quantite=10)])
+        retour = self.commande([self.ligne(self.paracetamol, self.lots[(self.paracetamol, "LOIN")], quantite=-2)])
+        self.assertLess(retour.amount_total, 0)
+        mois_dernier = self.commande([self.ligne(self.paracetamol, self.lots[(self.paracetamol, "LOIN")], quantite=4)])
+        mois_dernier.date_order = fields.Datetime.now() - relativedelta(months=1)
+        an_dernier = self.commande([self.ligne(self.paracetamol, self.lots[(self.paracetamol, "LOIN")], quantite=20)])
+        an_dernier.date_order = fields.Datetime.now() - relativedelta(years=1)
+
+        donnees = self.tableau(self.manager, pharmacie_id=self.pp.id)
+        ca = self.tuile(donnees, "ca")
+        self.assertAlmostEqual(ca["valeur"], 0.9, msg="2 × 10 comprimés à 0,05 $, moins le retour de 2")
+        self.assertAlmostEqual(ca["precedente"], 0.2)
+        self.assertAlmostEqual(ca["an_dernier"], 1.0)
+        self.assertAlmostEqual(self.tuile(donnees, "marge")["valeur"], 0.9 - 18 * 0.02)
+        self.assertAlmostEqual(self.tuile(donnees, "taux_marge")["valeur"], 60.0)
+        self.assertEqual(self.tuile(donnees, "ventes")["valeur"], 2, "le retour n'est pas une vente")
+        self.assertAlmostEqual(self.tuile(donnees, "panier")["valeur"], 0.45)
+        action = ca["action"]
+        self.assertEqual(action["res_model"], "report.pos.order")
+        self.assertIn(("chantrea_pharmacie_id", "in", [self.pp.id]), action["domain"])
+        self.assertEqual(self.env["report.pos.order"].search_count(action["domain"]), 3, "les lignes du mois")
+        self.assertEqual(sum(donnees["graphique"]["series"][0]["valeurs"]), 2.1, "13 mois : l'an dernier compris")
+        self.assertEqual(len(donnees["graphique"]["mois"]), 13)
+        self.assertEqual(len(donnees["libelles"]["mois"]), 13)
+        annee = self.tableau(self.manager, periode="year")
+        self.assertFalse(annee["libelles"]["precedente"], "l'année n'a que l'an dernier")
+        self.assertEqual(annee["libelles"]["periode"], str(fields.Date.today().year))
+
+    def test_pertes_ecarts_de_caisse_et_consolide(self):
+        destruction = self.env["chantrea.destruction"].create({
+            "pharmacie_id": self.pp.id, "temoin": "Témoin",
+            "ligne_ids": [(0, 0, {"product_id": self.paracetamol.id, "lot_id": self.lots[(self.paracetamol, "PERIME")].id,
+                                  "location_id": self.pp.warehouse_id.lot_stock_id.id, "quantite": 50})]})
+        destruction.action_valider()
+        self.session.write({"state": "closed", "stop_at": fields.Datetime.now(), "chantrea_comptage_fait": True,
+                            "chantrea_ecart_valeur": -3.0, "chantrea_ecart_signale": True})
+        donnees = self.tableau(self.manager)
+        self.assertAlmostEqual(self.tuile(donnees, "pertes")["valeur"], 50 * 0.02)
+        caisse = self.tuile(donnees, "ecart_caisse")
+        self.assertEqual(caisse["valeur"], -3.0)
+        self.assertIn("1", caisse["detail"])
+        self.assertEqual([ligne["id"] for ligne in donnees["par_pharmacie"]], [self.pp.id, self.sr.id])
+        self.assertTrue(any("cash closing" in point["texte"] for point in donnees["attention"]))
+
+    def test_au_jour_et_points_attention(self):
+        donnees = self.tableau(self.pharmacien_pp)
+        self.assertEqual(self.tuile(donnees, "perimes", "instantanes")["valeur"], 3)
+        self.assertEqual(self.tuile(donnees, "perimes", "instantanes")["alerte"], "danger")
+        self.assertEqual(self.tuile(donnees, "bientot_perimes", "instantanes")["valeur"], 3)
+        self.assertEqual(self.tuile(donnees, "valeur_stock", "instantanes")["action"]["res_model"], "stock.quant")
+        self.assertEqual(donnees["attention"][0]["niveau"], "danger")
+        self.assertIn("expired", donnees["attention"][0]["texte"])
+        self.assertIn("Narcotics", " ".join(p["texte"] for p in donnees["attention"]), "diazépam jamais compté")
+        # Rupture : un médicament vendu ces 90 jours sans stock vendable.
+        self.commande([self.ligne(self.amoxicilline, self.lots[(self.amoxicilline, "LOIN")], quantite=100),
+                       self.ligne(self.amoxicilline, self.lots[(self.amoxicilline, "PROCHE")], quantite=30)])
+        self.env["stock.quant"].search([("product_id", "=", self.amoxicilline.id),
+                                        ("lot_id", "=", self.lots[(self.amoxicilline, "PERIME")].id)]).sudo().unlink()
+        ruptures = self.tuile(self.tableau(self.pharmacien_pp), "ruptures", "instantanes")
+        self.assertEqual(ruptures["valeur"], 1)
+        self.assertEqual(self.env["chantrea.couverture.stock"].search(ruptures["action"]["domain"]).product_id,
+                         self.amoxicilline)
+
+    def test_resume_hebdomadaire(self):
+        Mail = self.env["mail.mail"]
+        avant = Mail.search([])
+        self.env["chantrea.pharmacie"]._cron_resume_hebdomadaire()
+        courriels = Mail.search([]) - avant
+        pour_manager = courriels.filtered(lambda m: self.manager.partner_id in m.recipient_ids)
+        pour_pharmacien = courriels.filtered(lambda m: self.pharmacien_pp.partner_id in m.recipient_ids)
+        self.assertEqual((len(pour_manager), len(pour_pharmacien)), (1, 1))
+        self.assertFalse(courriels.filtered(lambda m: self.caissier_pp.partner_id in m.recipient_ids))
+        self.assertIn("By pharmacy", pour_manager.body_html)
+        self.assertIn(self.sr.name, pour_manager.body_html)
+        self.assertNotIn(self.sr.name, pour_pharmacien.body_html, "le pharmacien ne reçoit que sa pharmacie")
+        self.assertIn("/odoo/pharmacy-dashboard", pour_pharmacien.body_html)
+        self.assertTrue(pour_pharmacien.subject.startswith("Pharmacies: "))
+        # Réglage : plus de résumé.
+        self.env.company.root_id.chantrea_resume_hebdo = False
+        avant = Mail.search([])
+        self.env["chantrea.pharmacie"]._cron_resume_hebdomadaire()
+        self.assertFalse(Mail.search([]) - avant)
+
+
+@tagged("post_install", "-at_install", "chantrea")
+class TestToursTableau(CaissePharmacieCase, HttpCase):
+
+    def test_page_du_tableau_de_bord(self):
+        self.start_tour("/odoo/pharmacy-dashboard", "chantrea_pharmacie_tableau_page", login=self.manager.login)

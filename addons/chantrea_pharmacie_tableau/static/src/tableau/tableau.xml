@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="chantrea_pharmacie_tableau.TableauDeBord">
+        <div class="o_action o_chantrea_tableau h-100 overflow-auto">
+            <div class="container-fluid py-3 px-3 px-lg-4">
+                <div t-if="state.erreur" class="alert alert-info" role="alert" t-out="state.erreur"/>
+                <t t-elif="donnees">
+                    <!-- En-tête : pharmacie, période, navigation -->
+                    <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+                        <h2 class="mb-0 me-auto">Pharmacy dashboard</h2>
+                        <select class="form-select w-auto o_chantrea_choix_pharmacie" t-on-change="choisirPharmacie"
+                                aria-label="Pharmacy">
+                            <option t-if="donnees.pharmacies.length > 1" value="" t-att-selected="!state.pharmacieId">All pharmacies</option>
+                            <option t-foreach="donnees.pharmacies" t-as="pharmacie" t-key="pharmacie.id"
+                                    t-att-value="pharmacie.id" t-att-selected="pharmacie.id === state.pharmacieId"
+                                    t-out="pharmacie.name"/>
+                        </select>
+                        <div class="btn-group" role="group" aria-label="Period">
+                            <button t-foreach="periodes" t-as="periode" t-key="periode[0]" type="button"
+                                    t-attf-class="btn btn-secondary o_chantrea_periode_{{ periode[0] }} {{ state.periode === periode[0] ? 'active' : '' }}"
+                                    t-on-click="() => this.choisirPeriode(periode[0])" t-out="periode[1]"/>
+                        </div>
+                        <div class="d-flex align-items-center gap-1">
+                            <button type="button" class="btn btn-link px-2 o_chantrea_avant" t-on-click="() => this.decaler(-1)"
+                                    aria-label="Previous period" title="Previous period"><i class="fa fa-chevron-left"/></button>
+                            <span class="fw-bold text-nowrap o_chantrea_libelle_periode" t-out="donnees.libelles.periode"/>
+                            <button type="button" class="btn btn-link px-2 o_chantrea_suivant" t-on-click="() => this.decaler(1)"
+                                    t-att-disabled="state.decalage === 0" aria-label="Next period" title="Next period">
+                                <i class="fa fa-chevron-right"/></button>
+                        </div>
+                    </div>
+                    <div t-if="branchesNonCochees.length" class="alert alert-light border d-flex flex-wrap align-items-center gap-2 py-2">
+                        <span>Figures cover all your pharmacies. To open the details of every pharmacy, tick them in the company selector.</span>
+                        <button type="button" class="btn btn-sm btn-secondary" t-on-click="afficherToutes">Tick my pharmacies</button>
+                    </div>
+
+                    <!-- Période choisie -->
+                    <p class="text-muted small mb-2">
+                        <t t-if="donnees.en_cours">Period in progress, compared with the same number of days:</t>
+                        <t t-else="">Compared with:</t>
+                        <t t-foreach="comparaisons" t-as="comparaison" t-key="comparaison.cle">
+                            <t t-if="!comparaison_first"> · </t> <t t-out="comparaison.libelle"/>
+                        </t>
+                    </p>
+                    <div class="o_chantrea_tuiles mb-4">
+                        <button t-foreach="donnees.indicateurs" t-as="tuile" t-key="tuile.cle" type="button"
+                                t-attf-class="o_chantrea_tuile o_chantrea_tuile_{{ tuile.cle }} card text-start p-3"
+                                t-on-click="() => this.ouvrir(tuile)">
+                            <span class="text-muted small" t-out="tuile.libelle"/>
+                            <span class="fs-3 fw-bold o_chantrea_valeur" t-out="valeur(tuile.valeur, tuile.format)"/>
+                            <span t-foreach="evolutions(tuile)" t-as="evo" t-key="evo.cle" class="small"
+                                  t-att-title="evo.reference">
+                                <span t-att-class="evo.classe + ' fw-bold'" t-out="evo.texte"/>
+                                <span class="text-muted"> vs <t t-out="evo.libelle"/></span>
+                            </span>
+                            <span t-if="tuile.detail" class="text-muted small fst-italic" t-out="tuile.detail"/>
+                        </button>
+                    </div>
+
+                    <div class="row g-3 mb-4">
+                        <div t-attf-class="col-12 {{ donnees.par_pharmacie.length ? 'col-xl-6' : '' }}">
+                            <div class="card p-3 h-100">
+                                <h5>Sales (excl. tax), last 13 months</h5>
+                                <div class="o_chantrea_graphique"><canvas t-ref="graphique"/></div>
+                            </div>
+                        </div>
+                        <div t-if="donnees.par_pharmacie.length" class="col-12 col-xl-6">
+                            <div class="card p-3 h-100">
+                                <h5>By pharmacy</h5>
+                                <div class="table-responsive">
+                                    <table class="table table-sm mb-0 o_chantrea_par_pharmacie">
+                                        <thead><tr>
+                                            <th>Pharmacy</th>
+                                            <th class="text-end">Sales</th>
+                                            <th class="text-end">vs last year</th>
+                                            <th class="text-end">Margin rate</th>
+                                            <th class="text-end">Tickets</th>
+                                            <th class="text-end">Average basket</th>
+                                            <th class="text-end">Cash differences</th>
+                                        </tr></thead>
+                                        <tbody>
+                                            <tr t-foreach="donnees.par_pharmacie" t-as="ligne" t-key="ligne.id">
+                                                <td t-out="ligne.name"/>
+                                                <td class="text-end" t-out="valeur(ligne.ca, 'monetaire')"/>
+                                                <td class="text-end" t-out="evolutionLigne(ligne)"/>
+                                                <td class="text-end" t-out="valeur(ligne.taux_marge, 'pourcent')"/>
+                                                <td class="text-end" t-out="valeur(ligne.ventes, 'nombre')"/>
+                                                <td class="text-end" t-out="valeur(ligne.panier, 'monetaire')"/>
+                                                <td class="text-end" t-out="valeur(ligne.ecart_caisse, 'monetaire')"/>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Au jour -->
+                    <div class="row g-3">
+                        <div class="col-12 col-xl-8">
+                            <h4>Today</h4>
+                            <div class="o_chantrea_tuiles o_chantrea_tuiles_jour">
+                                <button t-foreach="donnees.instantanes" t-as="tuile" t-key="tuile.cle" type="button"
+                                        t-attf-class="o_chantrea_tuile o_chantrea_tuile_{{ tuile.cle }} card text-start p-3 {{ tuile.alerte ? 'o_chantrea_alerte_' + tuile.alerte : '' }}"
+                                        t-on-click="() => this.ouvrir(tuile)" t-att-title="tuile.detail">
+                                    <span class="text-muted small" t-out="tuile.libelle"/>
+                                    <span class="fs-4 fw-bold o_chantrea_valeur" t-out="valeur(tuile.valeur, tuile.format)"/>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="col-12 col-xl-4">
+                            <h4>To look at</h4>
+                            <ul t-if="donnees.attention.length" class="list-group o_chantrea_attention">
+                                <li t-foreach="donnees.attention" t-as="point" t-key="point_index"
+                                    class="list-group-item d-flex gap-2 align-items-baseline">
+                                    <i t-attf-class="fa {{ point.niveau === 'danger' ? 'fa-exclamation-circle text-danger' : 'fa-exclamation-triangle text-warning' }}"/>
+                                    <span><strong t-if="point.pharmacie"><t t-out="point.pharmacie"/>: </strong><t t-out="point.texte"/></span>
+                                </li>
+                            </ul>
+                            <p t-else="" class="text-muted">Nothing to report.</p>
+                        </div>
+                    </div>
+                </t>
+            </div>
+        </div>
+    </t>
+</templates>

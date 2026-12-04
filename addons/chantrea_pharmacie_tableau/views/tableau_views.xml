@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Page du tableau de bord (composant OWL « chantrea_pharmacie_tableau.tableau_de_bord », D71). -->
+    <record id="action_tableau_de_bord" model="ir.actions.client">
+        <field name="name">Dashboard</field>
+        <field name="tag">chantrea_pharmacie_tableau.tableau_de_bord</field>
+        <field name="path">pharmacy-dashboard</field>
+    </record>
+
+    <!-- Pharmaciens : la page ne montre que les pharmacies dont ils sont responsables (D72). -->
+    <menuitem id="menu_tableau_de_bord" name="Dashboard" parent="chantrea_pharmacie.menu_racine" sequence="1"
+              action="action_tableau_de_bord" groups="chantrea_pharmacie.groupe_pharmacien"/>
+</odoo>

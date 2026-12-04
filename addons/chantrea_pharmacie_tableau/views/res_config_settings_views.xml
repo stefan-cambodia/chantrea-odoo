@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.chantrea.pharmacie.tableau</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="chantrea_pharmacie.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@name='chantrea_licences']" position="before">
+                <block title="Dashboard" name="chantrea_tableau">
+                    <setting id="chantrea_resume_hebdo"
+                             help="Every Monday at 7:00 (Cambodia time): the past week compared with the week before and the same week last year. Managers receive all their pharmacies, each responsible pharmacist their own pharmacy, in their language.">
+                        <field name="chantrea_resume_hebdo"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

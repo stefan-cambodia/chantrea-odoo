@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Résumé hebdomadaire (D74) : rendu dans la langue du destinataire, styles en ligne pour les messageries. -->
+    <template id="courriel_resume">
+        <div style="font-family: Arial, sans-serif; font-size: 14px; color: #17302b; max-width: 680px;">
+            <p style="margin: 0 0 4px; font-size: 18px; font-weight: bold;">Weekly summary of the pharmacies</p>
+            <p style="margin: 0 0 16px; color: #5a716b;">
+                <t t-out="libelles['courante']"/> · <t t-out="pharmacies"/>
+            </p>
+            <table style="border-collapse: collapse; width: 100%; margin-bottom: 16px;">
+                <tr style="background: #e0f1ec; text-align: left;">
+                    <th style="padding: 6px;">Indicator</th>
+                    <th style="padding: 6px; text-align: right;">Last week</th>
+                    <th style="padding: 6px; text-align: right;">vs <t t-out="libelles['precedente']"/></th>
+                    <th style="padding: 6px; text-align: right;">vs <t t-out="libelles['an_dernier']"/></th>
+                </tr>
+                <tr t-foreach="lignes" t-as="ligne" style="border-bottom: 1px solid #d5e1dd;">
+                    <td style="padding: 6px;"><t t-out="ligne['libelle']"/>
+                        <div t-if="ligne['detail']" style="font-size: 12px; color: #5a716b;" t-out="ligne['detail']"/></td>
+                    <td style="padding: 6px; text-align: right; font-weight: bold;" t-out="ligne['valeur']"/>
+                    <td style="padding: 6px; text-align: right;" t-out="ligne['precedente']"/>
+                    <td style="padding: 6px; text-align: right;" t-out="ligne['an_dernier']"/>
+                </tr>
+            </table>
+            <t t-if="par_pharmacie">
+                <p style="margin: 0 0 6px; font-weight: bold;">By pharmacy</p>
+                <table style="border-collapse: collapse; width: 100%; margin-bottom: 16px;">
+                    <tr style="background: #e0f1ec; text-align: left;">
+                        <th style="padding: 6px;">Pharmacy</th>
+                        <th style="padding: 6px; text-align: right;">Sales (excl. tax)</th>
+                        <th style="padding: 6px; text-align: right;">vs last year</th>
+                        <th style="padding: 6px; text-align: right;">Margin rate</th>
+                        <th style="padding: 6px; text-align: right;">Tickets</th>
+                        <th style="padding: 6px; text-align: right;">Average basket</th>
+                    </tr>
+                    <tr t-foreach="par_pharmacie" t-as="ligne" style="border-bottom: 1px solid #d5e1dd;">
+                        <td style="padding: 6px;" t-out="ligne['name']"/>
+                        <td style="padding: 6px; text-align: right;" t-out="ligne['ca']"/>
+                        <td style="padding: 6px; text-align: right;" t-out="ligne['an_dernier']"/>
+                        <td style="padding: 6px; text-align: right;" t-out="ligne['taux_marge']"/>
+                        <td style="padding: 6px; text-align: right;" t-out="ligne['ventes']"/>
+                        <td style="padding: 6px; text-align: right;" t-out="ligne['panier']"/>
+                    </tr>
+                </table>
+            </t>
+            <p style="margin: 0 0 6px; font-weight: bold;">Today</p>
+            <table style="border-collapse: collapse; width: 100%; margin-bottom: 16px;">
+                <tr t-foreach="du_jour" t-as="ligne" style="border-bottom: 1px solid #d5e1dd;">
+                    <td style="padding: 6px;" t-out="ligne['libelle']"/>
+                    <td t-attf-style="padding: 6px; text-align: right; font-weight: bold; color: {{ ligne['couleur'] }};"
+                        t-out="ligne['valeur']"/>
+                </tr>
+            </table>
+            <t t-if="attention">
+                <p style="margin: 0 0 6px; font-weight: bold;">To look at</p>
+                <ul style="margin: 0 0 16px; padding-left: 18px;">
+                    <li t-foreach="attention" t-as="point"
+                        t-attf-style="color: {{ couleurs[point['niveau']] }};">
+                        <t t-if="point['pharmacie']"><t t-out="point['pharmacie']"/>: </t><t t-out="point['texte']"/>
+                    </li>
+                </ul>
+            </t>
+            <p style="margin: 0;">
+                <a t-att-href="url" style="background: #0f7a66; color: #ffffff; padding: 8px 14px; border-radius: 4px; text-decoration: none;">Open the dashboard</a>
+            </p>
+        </div>
+    </template>
+</odoo>

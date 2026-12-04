@@ -19,3 +19,4 @@ chantrea_pharmacie_pos
 chantrea_pharmacie_registres
 chantrea_pharmacie_clients
 chantrea_pharmacie_fidelite
+chantrea_pharmacie_tableau

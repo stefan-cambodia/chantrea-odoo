@@ -1,0 +1,33 @@
+// Tableau de bord du gérant : grilles de tuiles qui passent à la ligne selon la largeur.
+.o_chantrea_tableau {
+    background-color: $o-view-background-color;
+
+    .o_chantrea_tuiles {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+        gap: map-get($spacers, 3);
+    }
+
+    .o_chantrea_tuile {
+        display: flex;
+        flex-direction: column;
+        gap: map-get($spacers, 1);
+        min-width: 0;
+        cursor: pointer;
+        &:hover {
+            border-color: $o-action;
+        }
+    }
+
+    .o_chantrea_alerte_danger .o_chantrea_valeur {
+        color: $danger;
+    }
+    .o_chantrea_alerte_warning .o_chantrea_valeur {
+        color: $warning;
+    }
+
+    .o_chantrea_graphique {
+        position: relative;
+        height: 18rem;
+    }
+}

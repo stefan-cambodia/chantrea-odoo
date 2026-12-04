@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Chaque lundi à 7 h, heure de Phnom Penh (00:00 UTC) : résumé de la semaine passée (D74). -->
+    <record id="cron_resume_hebdomadaire" model="ir.cron">
+        <field name="name">Pharmacies: weekly summary by email</field>
+        <field name="model_id" ref="chantrea_pharmacie.model_chantrea_pharmacie"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_resume_hebdomadaire()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">weeks</field>
+        <field name="nextcall" eval="(DateTime.now() + relativedelta(days=7 - DateTime.now().weekday())).strftime('%Y-%m-%d 00:00:00')"/>
+        <field name="active" eval="True"/>
+    </record>
+</odoo>
