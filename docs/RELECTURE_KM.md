@@ -13,7 +13,7 @@ Les noms de pays ne sont pas listés : ils viennent du référentiel Unicode CLD
 Ordre conseillé : parties 1 et 2 d'abord (ce que chaque client voit sur ses documents
 et sur l'accueil), puis la partie 3.
 
-**0 / 2209 textes relus.**
+**0 / 2379 textes relus.**
 
 ## 1. Documents imprimés et pages Chantrea
 
@@ -131,7 +131,7 @@ Libellés des devis, factures, rapports d'intervention, tickets de caisse et pag
 
 Catégories de tickets, courriels, accueil de l'espace client… À corriger dans `addons/<module>/i18n/km.po`.
 
-0 / 1557 textes relus.
+0 / 1728 textes relus.
 
 | Statut | Khmer | Anglais | Module(s) |
 |---|---|---|---|
@@ -671,6 +671,193 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | ផលិតផលមិនស្គាល់ « %s » | unknown product « %s » | home |
 | ⏳ à relire | កាលបរិច្ឆេទផុតកំណត់អានមិនបាន « %s » (2027-06-30, 30/06/2027 ឬ 06/2027) | unreadable expiry date « %s » (2027-06-30, 30/06/2027 or 06/2027) | home |
 | ⏳ à relire | ឱសថស្ថាន… | ឱសថស្ថាន… | home |
+| ⏳ à relire | %(orders)s៖ តម្លៃទិញខ្លះទុកប្រាក់ចំណេញដុលទាបជាងអប្បបរមា។ សូមបញ្ជាក់ការបញ្ជាទិញទាំងនេះម្តងមួយៗ ដើម្បីទទួលយកតម្លៃរបស់វា។ | %(orders)s: purchase prices leave a margin below the minimum. Confirm these orders one by one to accept their prices. | home |
+| ⏳ à relire | %(supplier)s៖ នៅរង់ចាំ %(amount)s សម្រាប់ការប្រគល់វិញ %(picking)s ថ្ងៃទី %(date)s។ | %(supplier)s: %(amount)s still expected for the return %(picking)s of %(date)s. | home |
+| ⏳ à relire | %(value)s សម្រាប់ %(quantity)s %(unit)s តាមតម្លៃនៃការទិញរួម | %(value)s for %(quantity)s %(unit)s at the price of the grouped purchase | home |
+| ⏳ à relire | តាមឱសថ | By medicine | home |
+| ⏳ à relire | លិខិតឥណទាន | Credit notes | home |
+| ⏳ à relire | តម្លៃអ្នកផ្គត់ផ្គង់ | Supplier prices | home |
+| ⏳ à relire | ឥណទានដែលនៅរង់ចាំក្នុងចំនួនថ្ងៃនេះ បន្ទាប់ពីទំនិញត្រូវបានប្រគល់ទៅអ្នកផ្គត់ផ្គង់វិញ នឹងត្រូវរំលឹកទៅអ្នកទទួលបន្ទុកទិញនៃការបញ្ជាទិញដើម (ឬឱសថការីទទួលខុសត្រូវ)។ 0៖ គ្មានការរំលឹក។ | A credit still expected this many days after the goods went back to the supplier is reminded to the buyer of the original order (or the responsible pharmacist). 0: no reminder. | home |
+| ⏳ à relire | ឱសថមួយមានតែម្តងគត់ក្នុងមួយឱសថស្ថាន ក្នុងការទិញរួម។ | A medicine appears once per pharmacy in a grouped purchase. | home |
+| ⏳ à relire | ជួរនៃការបញ្ជាទិញត្រូវបានសម្គាល់ នៅពេលអ្នកផ្គត់ផ្គង់ផ្សេងទៀតថោកជាងយ៉ាងហោចណាស់ភាគរយនេះ (12 ខែចុងក្រោយ ឬតារាងតម្លៃ)។ | A purchase order line is flagged when another supplier is cheaper by at least this percentage (last 12 months or price list). | home |
+| ⏳ à relire | ជួរនៃការបញ្ជាទិញត្រូវបានសម្គាល់ នៅពេលអ្នកផ្គត់ផ្គង់ផ្សេងទៀតបានលក់ឱសថនេះថោកជាងក្នុង 12 ខែចុងក្រោយ ឬផ្តល់ជូនថោកជាងតាមតារាងតម្លៃរបស់ខ្លួន យ៉ាងហោចណាស់ភាគរយនេះ។ 0៖ គ្រប់គម្លាត។ | A purchase order line is flagged when another supplier sold this medicine cheaper in the last 12 months, or offers it cheaper in its price list, by at least this percentage. 0: any difference. | home |
+| ⏳ à relire | ជួរនៃការបញ្ជាទិញត្រូវបានសម្គាល់ នៅពេលប្រាក់ចំណេញដុលលើតម្លៃលក់សាធារណៈ (ក្នុងមួយឯកតា មិនរួមពន្ធ) ទាបជាងភាគរយនេះ ហើយអ្នកគ្រប់គ្រងទទួលយកតម្លៃទាំងនេះនៅពេលបញ្ជាក់ការបញ្ជាទិញ។ 0៖ សម្គាល់តែនៅពេលតម្លៃទិញស្មើតម្លៃលក់ប៉ុណ្ណោះ។ | A purchase order line is flagged when the margin on the public sale price (per unit, excluding taxes) is below this percentage; a manager accepts these prices when confirming the order. 0: flagged only when the purchase price reaches the sale price. | home |
+| ⏳ à relire | លើសតម្លៃល្អបំផុត (%) | Above the best (%) | home |
+| ⏳ à relire | ទទួលយកតម្លៃទិញ | Accept the purchase prices | home |
+| ⏳ à relire | សូមបន្ថែមឱសថយ៉ាងតិចមួយ ជាមួយបរិមាណ។ | Add at least one medicine with a quantity. | home |
+| ⏳ à relire | កិច្ចព្រមព្រៀងជាមួយអ្នកផ្គត់ផ្គង់ ការដឹកជញ្ជូន… | Agreement with the supplier, delivery… | home |
+| ⏳ à relire | រួមទាំងឱសថដែលអ្នកផ្គត់ផ្គង់នេះមិនលក់ | Also medicines not sold by this supplier | home |
+| ⏳ à relire | ចំនួនទឹកប្រាក់ | Amount | account, account_payment, home, sale |
+| ⏳ à relire | ចំនួនទឹកប្រាក់ (មិនរួមពន្ធ) | Amount (excl. tax) | home |
+| ⏳ à relire | អ្នកផ្គត់ផ្គង់ផ្សេងទៀតថោកជាងសម្រាប់ឱសថខ្លះ (ជួរឈរ « អ្នកផ្គត់ផ្គង់ថោកជាង »)៖ មើល | Another supplier is cheaper for some medicines (column "Cheaper supplier"): see | home |
+| ⏳ à relire | ការមកដល់ឱសថស្ថាននៃចំណែករបស់វាពីការទិញរួម៖ វាយតម្លៃតាមតម្លៃទិញក្នុងមួយឯកតានេះ (រូបិយប័ណ្ណរបស់ក្រុមហ៊ុន) មិនមែនតាមតម្លៃដើមរបស់ឱសថស្ថានទេ។ | Arrival in a pharmacy of its share of a grouped purchase: valued at this purchase price per unit (currency of the company), not at the cost of the pharmacy. | home |
+| ⏳ à relire | តាមតម្លៃដើម | At cost | home |
+| ⏳ à relire | តម្លៃមធ្យម (12 ខែ) | Average price (12 months) | home |
+| ⏳ à relire | តម្លៃមូលដ្ឋាននៃតារាងតម្លៃរបស់អ្នកផ្គត់ផ្គង់ ក្នុងមួយឯកតា។ | Base price of the supplier's price list, per unit. | home |
+| ⏳ à relire | ក្រោមប្រាក់ចំណេញដុលនេះលើតម្លៃលក់សាធារណៈ ជួរនៃការបញ្ជាទិញត្រូវបានសម្គាល់ ហើយអ្នកគ្រប់គ្រងទទួលយកតម្លៃនៅពេលបញ្ជាក់។ 0 %៖ តែនៅពេលតម្លៃទិញស្មើតម្លៃលក់ប៉ុណ្ណោះ។ | Below this margin on the public sale price, a purchase order line is flagged and a manager accepts the prices when confirming. 0 %: only when the purchase price reaches the sale price. | home |
+| ⏳ à relire | តម្លៃល្អបំផុតផ្សេងទៀត | Best other price | home |
+| ⏳ à relire | តម្លៃល្អបំផុត | Best price | home |
+| ⏳ à relire | តម្លៃល្អបំផុតរបស់អ្នកផ្គត់ផ្គង់នេះ | Best price of this supplier | home |
+| ⏳ à relire | បានទិញ (12 ខែ) | Bought (12 months) | home |
+| ⏳ à relire | បានទិញក្នុង 12 ខែ | Bought in 12 months | home |
+| ⏳ à relire | ទិញសម្រាប់ឱសថស្ថានច្រើនក្នុងពេលតែមួយ | Buy for several pharmacies at once | home |
+| ⏳ à relire | អ្នកទទួលបន្ទុកទិញ | Buyer | home |
+| ⏳ à relire | អ្នកទទួលបន្ទុកទិញនៃការបញ្ជាទិញដើម បើមិនដូច្នេះទេ ឱសថការីទទួលខុសត្រូវ៖ ត្រូវរំលឹកនៅពេលឥណទានយឺត។ | Buyer of the original order, otherwise the responsible pharmacist: reminded when the credit is late. | home |
+| ⏳ à relire | សូមលុបចោលការបញ្ជាទិញដែលបានបញ្ជាក់ជាមុនសិន។ | Cancel the confirmed purchase orders first. | home |
+| ⏳ à relire | លុបចោលការទិញរួមនេះ និងសំណើសុំតម្លៃរបស់វាឬ? | Cancel this grouped purchase and its requests for quotation? | home |
+| ⏳ à relire | បានបោះបង់ | Cancelled | home |
+| ⏳ à relire | ថោកជាងនៅកន្លែងផ្សេង | Cheaper elsewhere | home |
+| ⏳ à relire | អ្នកផ្គត់ផ្គង់ថោកជាង | Cheaper supplier | home |
+| ⏳ à relire | អ្នកផ្គត់ផ្គង់ថោកជាង៖ គម្លាតអប្បបរមា (%) | Cheaper supplier: minimum difference (%) | home |
+| ⏳ à relire | ថោកបំផុត | Cheapest | home |
+| ⏳ à relire | សូមជ្រើសរើសឱសថស្ថាន។ | Choose the pharmacies. | home |
+| ⏳ à relire | សូមជ្រើសរើសឱសថស្ថានដែលទទួលទំនិញ។ | Choose the pharmacy that receives the goods. | home |
+| ⏳ à relire | សូមជ្រើសរើសអ្នកផ្គត់ផ្គង់ និងឱសថស្ថាន បន្ទាប់មក « បំពេញតាមតម្រូវការ »៖ ឱសថស្ថាននីមួយៗទទួលបានបរិមាណដែលនាំស្តុករបស់ខ្លួនទៅកម្រិតអតិបរមាវិញ។ តម្លៃរបស់អ្នកផ្គត់ផ្គង់គឺតម្លៃនៃបរិមាណសរុប។ ទំនិញត្រូវដឹកទៅឱសថស្ថានមួយ ដែលផ្ញើចំណែកទៅឱសថស្ថានផ្សេងទៀត ឬដោយការបញ្ជាទិញមួយក្នុងមួយឱសថស្ថាន។ | Choose the supplier and the pharmacies, then "Fill from needs": each pharmacy gets what brings its stock back to its maximum. The supplier price is the one of the total quantity. The goods are delivered to one pharmacy that sends their share to the others, or with one order per pharmacy. | home |
+| ⏳ à relire | បញ្ជាក់ការបញ្ជាទិញ | Confirm the order | home |
+| ⏳ à relire | បញ្ជាក់ការបញ្ជាទិញ | Confirm the orders | home |
+| ⏳ à relire | បង្កើតលិខិតឥណទាន | Create the credit note | home |
+| ⏳ à relire | បង្កើតសំណើសុំតម្លៃ | Create the requests for quotation | home |
+| ⏳ à relire | ឥណទាន | Credit | home |
+| ⏳ à relire | ឥណទានរំពឹងទុក បន្ទាប់ពីការប្រគល់វិញ %s។ | Credit expected after the return %s. | home |
+| ⏳ à relire | លិខិតឥណទាន | Credit note | home |
+| ⏳ à relire | លិខិតឥណទាន %s ត្រូវបានភ្ជាប់។ | Credit note %s attached. | home |
+| ⏳ à relire | លិខិតឥណទានរបស់អ្នកផ្គត់ផ្គង់សម្រាប់ការប្រគល់វិញនេះ (រាប់តែលិខិតដែលបានកត់ត្រាក្នុងបញ្ជី)។ | Credit notes of the supplier for this return (posted ones count). | home |
+| ⏳ à relire | កាត់ចេញពីវិក្កយបត្រ | Deducted from the bill | home |
+| ⏳ à relire | ឯកតារង្វាស់លំនាំដើមសម្រាប់ប្រតិបត្តិការស្តុកទាំងអស់។ | Default unit of measure used for all stock operations. | home |
+| ⏳ à relire | ការដឹកជញ្ជូន | Delivery | home |
+| ⏳ à relire | សេចក្តីព្រាង | Draft | home |
+| ⏳ à relire | សេចក្តីព្រាងលិខិតឥណទានត្រូវបានបង្កើត៖ សូមកត់ត្រាវាក្នុងបញ្ជី នៅពេលលិខិតឥណទានរបស់អ្នកផ្គត់ផ្គង់មកដល់ (លេខរបស់វាជាឯកសារយោង)។ | Draft credit note created: post it when the supplier's credit note arrives (its number in the reference). | home |
+| ⏳ à relire | រាល់ការប្រគល់ជូនអ្នកផ្គត់ផ្គង់វិញ (ឡូត៍ផុតកំណត់ ខូច ឬត្រូវប្រមូលមកវិញ) បង្កើតឥណទានរំពឹងទុក ដែលវាយតម្លៃតាមតម្លៃទិញនៃការបញ្ជាទិញដើម។ សូមបង្កើតលិខិតឥណទានពីទីនេះ ឬភ្ជាប់លិខិតឥណទានរបស់អ្នកផ្គត់ផ្គង់នៅពេលវាមកដល់។ | Each return to a supplier (expired, damaged or recalled lots) creates an expected credit, valued at the purchase price of the original order. Create the credit note from it, or attach the supplier's credit note when it arrives. | home |
+| ⏳ à relire | សូមបញ្ចូលមូលហេតុនៃការលុបចោលឥណទាននេះ (វាក្លាយជាការខាតបង់)។ | Enter the reason for writing off this credit (it becomes a loss). | home |
+| ⏳ à relire | រង់ចាំម្តងទៀត | Expect again | home |
+| ⏳ à relire | រំពឹងទុក | Expected | home |
+| ⏳ à relire | រំពឹងទុក (មិនរួមពន្ធ) | Expected (excl. tax) | home |
+| ⏳ à relire | ឥណទានរំពឹងទុកពីអ្នកផ្គត់ផ្គង់ | Expected supplier credit | home |
+| ⏳ à relire | ឥណទានរំពឹងទុកពីអ្នកផ្គត់ផ្គង់៖ ឡូត៍ | Expected supplier credit: lot | home |
+| ⏳ à relire | បំពេញតាមតម្រូវការ | Fill from needs | home |
+| ⏳ à relire | បំពេញតាមតម្រូវការជាមួយឱសថទាំងអស់ដែលត្រូវបញ្ជាទិញ មិនមែនតែឱសថក្នុងតារាងតម្លៃរបស់អ្នកផ្គត់ផ្គង់នេះ ឬដែលធ្លាប់ទិញពីគាត់ប៉ុណ្ណោះទេ។ | Fill from needs with every medicine to order, not only those in this supplier's price list or already bought from it. | home |
+| ⏳ à relire | តាមដានដោយ | Follow-up by | home |
+| ⏳ à relire | ការទិញរួម | Grouped purchase | home |
+| ⏳ à relire | ជួរនៃការទិញរួម | Grouped purchase lines | home |
+| ⏳ à relire | តម្លៃនៃការទិញរួម | Grouped purchase price | home |
+| ⏳ à relire | ការទិញរួម៖ ជួរ | Grouped purchase: line | home |
+| ⏳ à relire | ការទិញរួម | Grouped purchases | home |
+| ⏳ à relire | ខ្ញុំទទួលយកតម្លៃដែលមានប្រាក់ចំណេញដុលទាប | I accept the prices with a low margin | home |
+| ⏳ à relire | ខ្ញុំទទួលយកតម្លៃទិញទាំងនេះ | I accept these purchase prices | home |
+| ⏳ à relire | កំពុងដំណើរការ | In progress | home |
+| ⏳ à relire | គិតជាឯកតារបស់ឱសថ។ | In the unit of the medicine. | home |
+| ⏳ à relire | ជាឱសថ | Is a medicine | home |
+| ⏳ à relire | ការចុះទិន្នានុប្បរត្ត | Journal Entry | home |
+| ⏳ à relire | តម្លៃចុងក្រោយ | Last price | home |
+| ⏳ à relire | ការទិញចុងក្រោយ | Last purchase | home |
+| ⏳ à relire | យឺត | Late | home |
+| ⏳ à relire | ជួរនៃ %s | Lines of %s | home |
+| ⏳ à relire | ជួរដែលមានប្រាក់ចំណេញដុលទាប | Lines with a low margin | home |
+| ⏳ à relire | ការប្រមូលឡូត៍មកវិញ | Lot recalls | home |
+| ⏳ à relire | ឡូត៍/លេខស៊េរី | Lot/Serial | home |
+| ⏳ à relire | ឡូត៍ | Lots | home |
+| ⏳ à relire | ឱសថដែលមានប្រាក់ចំណេញដុលទាប | Low margin medicines | home |
+| ⏳ à relire | តម្លៃទាបបំផុតក្នុងមួយឯកតា ក្នុងចំណោមអ្នកផ្គត់ផ្គង់ទាំងអស់នៃឱសថនេះ។ | Lowest price per unit among all the suppliers of this medicine. | home |
+| ⏳ à relire | តម្លៃទាបបំផុតក្នុងមួយឯកតារបស់អ្នកផ្គត់ផ្គង់ផ្សេងទៀត៖ ការទិញចុងក្រោយក្នុង 12 ខែចុងក្រោយ ឬតារាងតម្លៃ។ | Lowest price per unit of another supplier: last purchase in the last 12 months or price list. | home |
+| ⏳ à relire | ប្រាក់ចំណេញដុល (%) | Margin (%) | home |
+| ⏳ à relire | ប្រាក់ចំណេញដុលនៃតម្លៃលក់ធៀបនឹងតម្លៃចុងក្រោយរបស់អ្នកផ្គត់ផ្គង់នេះ (តារាងតម្លៃ បើមិនទាន់មានការទិញ)។ | Margin of the sale price over the last price of this supplier (price list without purchase). | home |
+| ⏳ à relire | ប្រាក់ចំណេញដុលលើតម្លៃលក់សាធារណៈ មិនរួមពន្ធ។ | Margin on the public sale price, excluding taxes. | home |
+| ⏳ à relire | ប្រាក់ចំណេញដុលទាបពេក | Margin too low | home |
+| ⏳ à relire | ឱសថដែលតម្លៃទិញចុងក្រោយពីអ្នកផ្គត់ផ្គង់ ទុកប្រាក់ចំណេញដុលលើតម្លៃលក់សាធារណៈទាបជាងអប្បបរមាក្នុងការកំណត់។ | Medicines whose last purchase price from a supplier leaves a margin on the public sale price below the minimum of the settings. | home |
+| ⏳ à relire | ប្រាក់ចំណេញដុលអប្បបរមាលើការទិញ (%) | Minimum margin on purchases (%) | home |
+| ⏳ à relire | តម្រូវការ | Need | home |
+| ⏳ à relire | ថ្មី | New | account, fieldservice, helpdesk_mgmt, home, mail, sale |
+| ⏳ à relire | គ្មានឱសថណាទាបជាងប្រាក់ចំណេញដុលអប្បបរមាទេ | No medicine below the minimum margin | home |
+| ⏳ à relire | រកមិនឃើញការបញ្ជាទិញសម្រាប់ឡូត៍នេះ៖ វាយតម្លៃតាមតម្លៃដើម។ | No purchase order found for this lot: valued at cost. | home |
+| ⏳ à relire | គ្មានសំណើសុំតម្លៃត្រូវបញ្ជាក់ទេ។ | No request for quotation to confirm. | home |
+| ⏳ à relire | គ្មានឥណទានរំពឹងទុកពីអ្នកផ្គត់ផ្គង់ទេ | No supplier credit expected | home |
+| ⏳ à relire | មិនទាន់មានតម្លៃអ្នកផ្គត់ផ្គង់នៅឡើយ | No supplier price yet | home |
+| ⏳ à relire | មិនមែនថោកបំផុត | Not the cheapest | home |
+| ⏳ à relire | លេខ | Number | account, helpdesk_mgmt, home |
+| ⏳ à relire | ការបញ្ជាទិញមួយក្នុងមួយឱសថស្ថាន | One order per pharmacy | home |
+| ⏳ à relire | ឱសថស្ថានមួយទទួល ហើយចែកចាយ | One pharmacy receives and distributes | home |
+| ⏳ à relire | មានតែអ្នកគ្រប់គ្រងឱសថស្ថានទេ ដែលអាចបញ្ជាក់ការបញ្ជាទិញរបស់ឱសថស្ថាន។ សូមផ្ញើសំណើសុំតម្លៃទៅអ្នកគ្រប់គ្រង។ | Only a pharmacies manager can confirm a purchase order of a pharmacy. Send the request for quotation to a manager. | home |
+| ⏳ à relire | មានតែអ្នកគ្រប់គ្រងឱសថស្ថានទេ ដែលអាចរៀបចំ ឬបញ្ជាក់ការទិញរួម។ | Only a pharmacies manager can prepare or confirm a grouped purchase. | home |
+| ⏳ à relire | មានតែអ្នកគ្រប់គ្រងឱសថស្ថានទេ ដែលអាចលុបចោលឥណទានពីអ្នកផ្គត់ផ្គង់។ | Only a pharmacies manager can write off a supplier credit. | home |
+| ⏳ à relire | មានតែឱសថការីទេ ដែលអាចតាមដានឥណទានពីអ្នកផ្គត់ផ្គង់។ | Only a pharmacist can follow supplier credits. | home |
+| ⏳ à relire | បានបញ្ជាទិញ | Ordered | home |
+| ⏳ à relire | ការបញ្ជាទិញ | Orders | home |
+| ⏳ à relire | ការបញ្ជាទិញ (12 ខែ) | Orders (12 months) | home |
+| ⏳ à relire | ការបញ្ជាទិញបានបញ្ជាក់៖ %s | Orders confirmed: %s | home |
+| ⏳ à relire | ការបញ្ជាទិញត្រូវបញ្ជាក់ | Orders to confirm | home |
+| ⏳ à relire | បានទទួលមួយផ្នែក | Partly received | home |
+| ⏳ à relire | ក្នុងមួយ | Per | home |
+| ⏳ à relire | ឱសថស្ថាន៖ រំលឹកឥណទានពីអ្នកផ្គត់ផ្គង់ដែលយឺត | Pharmacies: remind of late supplier credits | home |
+| ⏳ à relire | តារាងតម្លៃ | Price list | home |
+| ⏳ à relire | តម្លៃក្នុងមួយឯកតា | Price per unit | home |
+| ⏳ à relire | តម្លៃក្នុងមួយឯកតានៃការបញ្ជាទិញចុងក្រោយដែលបានបញ្ជាក់ (12 ខែ)។ | Price per unit of the last confirmed order (12 months). | home |
+| ⏳ à relire | តម្លៃត្រូវបានទទួលយកដោយ | Prices accepted by | home |
+| ⏳ à relire | តម្លៃត្រូវបានទទួលយកនៅថ្ងៃ | Prices accepted on | home |
+| ⏳ à relire | តម្លៃបានមកពីការបញ្ជាទិញដែលបានបញ្ជាក់ក្នុង 12 ខែចុងក្រោយ និងពីតារាងតម្លៃរបស់អ្នកផ្គត់ផ្គង់ ក្នុងមួយឯកតានៃឱសថ (គ្រាប់ គ្រាប់ក្បាលកាប់…)។ អ្នកផ្គត់ផ្គង់ថោកបំផុតមានពណ៌បៃតង ពណ៌ក្រហម៖ ប្រាក់ចំណេញដុលលើតម្លៃលក់សាធារណៈទាបជាងអប្បបរមា។ | Prices come from the purchase orders confirmed in the last 12 months and from the supplier price lists, per unit of the medicine (tablet, capsule…). The cheapest supplier is in green; red: the margin on the public sale price is below the minimum. | home |
+| ⏳ à relire | វ៉ារ្យ៉ង់ផលិតផល | Product Variant | home |
+| ⏳ à relire | តម្លៃលក់សាធារណៈនៃឱសថក្នុងមួយឯកតា មិនរួមពន្ធ។ | Public sale price of the medicine per unit, excluding taxes. | home |
+| ⏳ à relire | តម្លៃលក់សាធារណៈ មិនរួមពន្ធ។ | Public sale price, excluding taxes. | home |
+| ⏳ à relire | ការបញ្ជាទិញ | Purchase Order | home |
+| ⏳ à relire | ជួរនៃការបញ្ជាទិញ | Purchase Order Line | home |
+| ⏳ à relire | ការបញ្ជាទិញ | Purchase order | home |
+| ⏳ à relire | ជួរនៃការបញ្ជាទិញ | Purchase order line | home |
+| ⏳ à relire | ការបញ្ជាទិញ | Purchase orders | home |
+| ⏳ à relire | តម្លៃទិញនៃការបញ្ជាទិញដើម ក្នុងមួយឯកតា (តម្លៃដើម បើគ្មាន)។ | Purchase price of the original order, per unit (cost if none). | home |
+| ⏳ à relire | តម្លៃទិញក្នុងមួយឯកតានៃឱសថ (គ្រាប់ គ្រាប់ក្បាលកាប់…) បន្ទាប់ពីដកការបញ្ចុះតម្លៃ គិតជារូបិយប័ណ្ណរបស់ក្រុមហ៊ុន។ | Purchase price per unit of the medicine (tablet, capsule…), discount deducted, in the currency of the company. | home |
+| ⏳ à relire | តម្លៃទិញត្រូវបានទទួលយកដោយ %(user)s ទោះបីប្រាក់ចំណេញដុលទាប៖ %(lines)s | Purchase prices accepted by %(user)s despite a low margin: %(lines)s | home |
+| ⏳ à relire | ការកំណត់ការទិញមិនអាចអវិជ្ជមានបានទេ។ | Purchase settings cannot be negative. | home |
+| ⏳ à relire | ការទិញ | Purchases | home |
+| ⏳ à relire | មូលហេតុ | Reason | home |
+| ⏳ à relire | មូលហេតុនៃការលុបចោល | Reason for writing off | home |
+| ⏳ à relire | បានទទួល (មិនរួមពន្ធ) | Received (excl. tax) | home |
+| ⏳ à relire | ទទួលដោយ | Received by | home |
+| ⏳ à relire | បានទទួលសម្រាប់ឱសថស្ថាននេះ | Received for this pharmacy | home |
+| ⏳ à relire | រំលឹកឥណទានពីអ្នកផ្គត់ផ្គង់បន្ទាប់ពី (ថ្ងៃ) | Remind of a supplier credit after (days) | home |
+| ⏳ à relire | បានរំលឹកនៅថ្ងៃ | Reminded on | home |
+| ⏳ à relire | ការរំលឹក នៅពេលឥណទានពីអ្នកផ្គត់ផ្គង់នៅរង់ចាំក្នុងចំនួនថ្ងៃនេះ បន្ទាប់ពីការប្រគល់វិញ។ 0៖ គ្មានការរំលឹក។ | Reminder when a credit from a supplier is still expected this many days after a return. 0: no reminder. | home |
+| ⏳ à relire | សំណើសុំតម្លៃត្រូវបានបង្កើត៖ %s | Requests for quotation created: %s | home |
+| ⏳ à relire | ការប្រគល់វិញ | Return | home |
+| ⏳ à relire | ការប្រគល់វិញ %s | Return %s | home |
+| ⏳ à relire | ប្រគល់ជូនអ្នកផ្គត់ផ្គង់វិញ | Return to supplier | home |
+| ⏳ à relire | ប្រគល់វិញមុនវិក្កយបត្ររបស់អ្នកផ្គត់ផ្គង់៖ វិក្កយបត្រនៃការបញ្ជាទិញតិចជាងមុន មិនត្រូវការលិខិតឥណទានទេ។ | Returned before the supplier's bill: the bill of the order is for less, no credit note is needed. | home |
+| ⏳ à relire | បានប្រគល់វិញនៅថ្ងៃ | Returned on | home |
+| ⏳ à relire | តម្លៃលក់ក្នុងមួយឯកតា | Sale price per unit | home |
+| ⏳ à relire | ដាក់ជាសេចក្តីព្រាងវិញ | Set to draft | home |
+| ⏳ à relire | បានទូទាត់ | Settled | home |
+| ⏳ à relire | ចំណែករបស់ %(pharmacy)s ក្នុងការទិញរួម %(purchase)s ដែលបានទទួលជាមួយ %(reception)s។ | Share of %(pharmacy)s in the grouped purchase %(purchase)s, received with %(reception)s. | home |
+| ⏳ à relire | ចំណែករបស់ឱសថស្ថាននេះក្នុងការទទួលរហូតមកដល់ពេលនេះ (ផ្ញើដោយការផ្ទេរ ឬរក្សាទុកដោយឱសថស្ថានដែលទទួល)។ | Share of this pharmacy in the receptions so far (sent by transfer, or kept by the pharmacy that receives). | home |
+| ⏳ à relire | តម្លៃទិញខ្លះទុកប្រាក់ចំណេញដុលទាបជាងអប្បបរមា៖ សូមធីក « ខ្ញុំទទួលយកតម្លៃដែលមានប្រាក់ចំណេញដុលទាប » ឬកែប្រែវា។ | Some purchase prices leave a margin below the minimum: tick "I accept the prices with a low margin" or change them. | home |
+| ⏳ à relire | តម្លៃទិញខ្លះទុកប្រាក់ចំណេញដុលលើតម្លៃលក់សាធារណៈទាបជាងអប្បបរមា (ជួរពណ៌ក្រហម)។ សូមធីក « ខ្ញុំទទួលយកតម្លៃដែលមានប្រាក់ចំណេញដុលទាប » ដើម្បីបញ្ជាក់ការបញ្ជាទិញ ឬកែប្រែតម្លៃជាមួយអ្នកផ្គត់ផ្គង់។ | Some purchase prices leave a margin on the public sale price below the minimum (red lines). Tick "I accept the prices with a low margin" to confirm the orders, or change the prices with the supplier. | home |
+| ⏳ à relire | តម្លៃទិញខ្លះទុកប្រាក់ចំណេញដុលលើតម្លៃលក់សាធារណៈទាបជាងអប្បបរមា (ជួរពណ៌ក្រហម)៖ អ្នកគ្រប់គ្រងឱសថស្ថានទទួលយកវានៅពេលបញ្ជាក់។ | Some purchase prices leave a margin on the public sale price below the minimum (red lines): a pharmacies manager accepts them when confirming. | home |
+| ⏳ à relire | តម្លៃទិញខ្លះទុកប្រាក់ចំណេញដុលលើតម្លៃលក់សាធារណៈទាបជាងអប្បបរមា។ | Some purchase prices leave a margin on the public sale price below the minimum. | home |
+| ⏳ à relire | នៅរង់ចាំ | Still expected | home |
+| ⏳ à relire | ចលនាស្តុក | Stock Move | home |
+| ⏳ à relire | អ្នកផ្គត់ផ្គង់ | Supplier | home |
+| ⏳ à relire | តារាងតម្លៃអ្នកផ្គត់ផ្គង់ | Supplier Pricelist | home |
+| ⏳ à relire | ឥណទានពីអ្នកផ្គត់ផ្គង់ | Supplier credit | home |
+| ⏳ à relire | ឥណទានពីអ្នកផ្គត់ផ្គង់នៅរង់ចាំ | Supplier credit still expected | home |
+| ⏳ à relire | ឥណទានពីអ្នកផ្គត់ផ្គង់ | Supplier credits | home |
+| ⏳ à relire | តម្លៃរបស់អ្នកផ្គត់ផ្គង់សម្រាប់បរិមាណសរុបនៃការទិញរួម ក្នុងមួយឯកតា។ | Supplier price for the total quantity of the grouped purchase, per unit. | home |
+| ⏳ à relire | តម្លៃអ្នកផ្គត់ផ្គង់សម្រាប់ %s | Supplier prices for %s | home |
+| ⏳ à relire | តម្លៃអ្នកផ្គត់ផ្គង់នៃឱសថ | Supplier prices of a medicine | home |
+| ⏳ à relire | តម្លៃទាបជាងរវាងតម្លៃចុងក្រោយ និងតារាងតម្លៃ។ | The lower of the last price and the price list. | home |
+| ⏳ à relire | ការបញ្ជាទិញនៃ %s ត្រូវបានបង្កើតរួចហើយ។ | The orders of %s are already created. | home |
+| ⏳ à relire | ឱសថស្ថានដែលទទួល ត្រូវតែជាឱសថស្ថានមួយនៃការទិញនេះ។ | The pharmacy that receives must be one of the pharmacies of the purchase. | home |
+| ⏳ à relire | ឱសថស្ថានដែលអ្នកផ្គត់ផ្គង់ដឹកជញ្ជូនទំនិញទាំងអស់ ហើយវាផ្ញើចំណែកទៅឱសថស្ថានផ្សេងទៀត។ | The pharmacy where the supplier delivers everything; it sends their share to the other pharmacies. | home |
+| ⏳ à relire | អ្នកផ្គត់ផ្គង់នឹងមិនផ្តល់ឥណទាននេះទេ៖ វាក្លាយជាការខាតបង់។ បន្តឬ? | The supplier will not give this credit: it becomes a loss. Continue? | home |
+| ⏳ à relire | តម្លៃទិញទាំងនេះទុកប្រាក់ចំណេញដុលលើតម្លៃលក់សាធារណៈទាបជាងអប្បបរមាក្នុងការកំណត់។ សូមពិនិត្យជាមួយអ្នកផ្គត់ផ្គង់ ឬប្តូរតម្លៃលក់ មុនពេលបញ្ជាក់។ | These purchase prices leave a margin on the public sale price below the minimum set in the settings. Check them with the supplier, or change the sale price, before confirming. | home |
+| ⏳ à relire | ឥណទាននេះលែងរំពឹងទុកទៀតហើយ។ | This credit is not expected any more. | home |
+| ⏳ à relire | សូមធីកប្រអប់ដើម្បីទទួលយកតម្លៃទិញទាំងនេះ ឬកែប្រែវា។ | Tick the box to accept these purchase prices, or change them. | home |
+| ⏳ à relire | ដើម្បីនាំស្តុកទៅកម្រិតអតិបរមាវិញ (រយៈពេលដឹកជញ្ជូនរបស់អ្នកផ្គត់ផ្គង់ + ស្តុកត្រូវរក្សាទុក) បង្គត់ឡើងតាមឯកតារបស់អ្នកផ្គត់ផ្គង់។ | To bring the stock back to its maximum (supplier lead time + stock to keep), rounded up to the supplier's unit. | home |
+| ⏳ à relire | ត្រូវទទួល | To receive | home |
+| ⏳ à relire | ការផ្ទេរ | Transfer | home |
+| ⏳ à relire | ការផ្ទេរ | Transfers | home |
+| ⏳ à relire | ការផ្ទេរទៅឱសថស្ថាន | Transfers to pharmacies | home |
+| ⏳ à relire | ឯកតា | Unit | home |
+| ⏳ à relire | ហេតុអ្វីបានជាអ្នកផ្គត់ផ្គង់មិនផ្តល់ឥណទាននេះ… | Why the supplier will not give this credit… | home |
+| ⏳ à relire | លុបចោល | Write off | home |
+| ⏳ à relire | ការលុបចោល | Write-off | home |
+| ⏳ à relire | បានលុបចោល | Written off | home |
 | ⏳ à relire | %s មិនមានសិទ្ធិទិញជាឥណទានទេ៖ មានតែអតិថិជនអាជីព ដែលមានដែនកំណត់ឥណទាន កំណត់ដោយអ្នកគ្រប់គ្រងឱសថស្ថាន។ | %s is not allowed credit: only professional customers with a credit limit, set by a pharmacies manager. | home |
 | ⏳ à relire | ជូនចំពោះអតិថិជន វិក្កយបត្រមួយនៃគណនីរបស់អ្នកនៅឱសថស្ថានរបស់យើងបានហួសកំណត់។ សូមមើលរបាយការណ៍គណនីរបស់អ្នកដែលភ្ជាប់មកជាមួយ។ សូមអរគុណសម្រាប់ការទូទាត់ចំនួនទឹកប្រាក់ដែលហួសកំណត់ ឬទាក់ទងមកយើងខ្ញុំប្រសិនបើមានអ្វីមិនច្បាស់។ — | Dear customer, An invoice of your account with our pharmacies is overdue. Please find your statement of account attached. Thank you for paying the overdue amount, or for contacting us if anything is unclear. — | home |
 | ⏳ à relire | ការលក់ជាឥណទានឱ្យអតិថិជនដែលមានវិក្កយបត្រយឺតលើសពីនេះ ត្រូវការការយល់ព្រមពីឱសថការី (0៖ មិនពិនិត្យ)។ | A credit sale to a customer with an invoice overdue by more than this needs a pharmacist's approval (0: no check). | home |
@@ -874,7 +1061,6 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | ឡូត៍ %(lot)s នៃ %(product)s មិនមាននៅក្នុងស្តុករបស់ឱសថស្ថាននេះទេ។ | Lot %(lot)s of %(product)s is not in the stock of this pharmacy. | home |
 | ⏳ à relire | ឡូត៍ %(lot)s នៃ %(product)s ត្រូវបានប្រមូលមកវិញ៖ កុំលក់ ដាក់ប្រអប់ដោយឡែក ហើយប្រាប់ឱសថការី។ | Lot %(lot)s of %(product)s is recalled: do not sell it, put the box aside and tell the pharmacist. | home |
 | ⏳ à relire | ឡូត៍ត្រូវបានបដិសេធ | Lot refused | home |
-| ⏳ à relire | ឡូត៍/លេខស៊េរី | Lot/Serial | home |
 | ⏳ à relire | ឱសថក្នុង ៣០ ថ្ងៃចុងក្រោយ (ម៉ាស៊ីនគិតលុយ) | Medicines of the last 30 days (till) | home |
 | ⏳ à relire | ឱសថដែលបានលក់ឱ្យអ្នកជំងឺនេះក្នុងរយៈពេល ៣០ ថ្ងៃចុងក្រោយ៖ ម៉ាស៊ីនគិតលុយពិនិត្យអន្តរកម្មជាមួយពួកវា។ | Medicines sold to this patient in the last 30 days: the till checks drug interactions with them. | home |
 | ⏳ à relire | ការចុះបញ្ជីនៅក្រសួង | Ministry registration | home |
@@ -940,7 +1126,6 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | វេជ្ជបញ្ជា និងការអនុញ្ញាតពិសេស ត្រូវបានកត់ត្រាដោយបេឡាគិតលុយ ៖ មានតែឱសថការីប៉ុណ្ណោះដែលអាចកែតម្រូវបាន។ | Prescriptions and exceptions are recorded by the till; only a pharmacist can correct them. | home |
 | ⏳ à relire | តម្លៃនៃជួរដែលបានបញ្ចុះមុនការបញ្ចុះ ដក តម្លៃក្រោយការបញ្ចុះ (មិនរួមពន្ធ)។ | Price of the discounted lines before the discount, minus their price after it (without taxes). | home |
 | ⏳ à relire | បោះពុម្ពស្លាក | Print labels | home |
-| ⏳ à relire | មូលហេតុ | Reason | home |
 | ⏳ à relire | មូលហេតុនៃការបញ្ចុះតម្លៃ / ការសងប្រាក់វិញ | Reason for the discount / refund | home |
 | ⏳ à relire | មូលហេតុនៃការលើកលែង | Reason for the exception | home |
 | ⏳ à relire | ត្រូវប្រមូលមកវិញ | Recalled | home |
@@ -983,7 +1168,6 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | ឱសថការីនេះគ្មានលេខកូដផ្ទៀងផ្ទាត់ទេ ៖ សូមកំណត់វានៅលើទម្រង់បុគ្គលិក។ | This pharmacist has no validation code: set it on the employee form. | home |
 | ⏳ à relire | តែលេខ PIN បេឡាប៉ុណ្ណោះ (មិនណែនាំ) | Till PIN only (not recommended) | home |
 | ⏳ à relire | លេខកូដខុសច្រើនពេក ៖ ឱសថការីនេះត្រូវបានបិទ 15 នាទី។ | Too many wrong codes: this pharmacist is blocked for 15 minutes. | home |
-| ⏳ à relire | ឯកតា | Unit | home |
 | ⏳ à relire | ការអនុម័តត្រូវបានបិទរហូតដល់ | Validation blocked until | home |
 | ⏳ à relire | លេខកូដផ្ទៀងផ្ទាត់ | Validation code | home |
 | ⏳ à relire | លេខកូដផ្ទៀងផ្ទាត់ (hash) | Validation code (hash) | home |
@@ -1047,7 +1231,6 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | លើសពីអប្បបរមា ការបញ្ជាទិញនាំស្តុកឡើងដល់ចំនួនថ្ងៃនៃការលក់នេះ។ | Above the minimum, an order brings the stock up to this many days of sales. | home |
 | ⏳ à relire | យល់ព្រមទទួលឡូត៍ជិតផុតកំណត់ | Accept short-dated lots | home |
 | ⏳ à relire | វិធានការដែលបានអនុវត្ត | Actions taken | home |
-| ⏳ à relire | សូមបន្ថែមឱសថយ៉ាងតិចមួយ ជាមួយបរិមាណ។ | Add at least one medicine with a quantity. | home |
 | ⏳ à relire | បន្ថែមស្តុកដែលដាក់ដាច់ដោយឡែក | Add quarantine stock | home |
 | ⏳ à relire | សូមបន្ថែមឡូត៍ដែលត្រូវបំផ្លាញ។ | Add the lots to destroy. | home |
 | ⏳ à relire | បន្ថែមទៅក្នុងការទទួល | Add to the reception | home |
@@ -1079,7 +1262,6 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | ម៉ោងមមាញឹក | Busy hours | home |
 | ⏳ à relire | សូមទូរស័ព្ទទៅអ្នកជំងឺម្នាក់ៗដែលបានទិញឡូត៍ទាំងនេះ៖ គូស « បានជូនដំណឹង » ហើយកត់ត្រាអ្វីដែលបានព្រមព្រៀង។ ការលក់ដែលគ្មានអ្នកជំងឺ មិនអាចតាមដានបានទេ៖ សូមបិទសេចក្តីជូនដំណឹងនៅក្នុងឱសថស្ថាន។ | Call each patient who bought these lots: tick « Told » and note what was agreed. A sale without a patient cannot be traced: put up a notice in the pharmacy. | home |
 | ⏳ à relire | អាចផ្ទេរបាន | Can be transferred | home |
-| ⏳ à relire | បានបោះបង់ | Cancelled | home |
 | ⏳ à relire | សាច់ប្រាក់ដែលរាប់បាននៅពេលបិទនីមួយៗ ចាប់ពីកាលបរិច្ឆេទចាប់ផ្តើមក្នុងការកំណត់ ដកប្រាក់ដើមគ្រា ដកការដាក់ប្រាក់ដែលបានបញ្ជាក់។ រៀលតាមអត្រានៃម៉ាស៊ីនគិតលុយ។ | Cash counted at each closing since the start date of the settings, opening float deducted, minus the validated bank deposits; riels at the rate of the tills. | home |
 | ⏳ à relire | សាច់ប្រាក់ដែលរាប់បាននៅពេលបិទនីមួយៗ ដកប្រាក់ដើមគ្រា ដកការដាក់ប្រាក់នៅធនាគារ។ រៀងរាល់ថ្ងៃ មានការរំលឹកនៅពេលលើសកម្រិត។ | Cash counted at each closing, opening float deducted, minus the bank deposits. Each day, a reminder above the threshold. | home |
 | ⏳ à relire | គម្លាតសាច់ប្រាក់ | Cash differences | home |
@@ -1126,7 +1308,6 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | ថ្ងៃនៅសល់ | Days left | home |
 | ⏳ à relire | ចំនួនថ្ងៃគ្រប់គ្រាន់ | Days of cover | home |
 | ⏳ à relire | ការស្លាប់ | Death | home |
-| ⏳ à relire | ឯកតារង្វាស់លំនាំដើមសម្រាប់ប្រតិបត្តិការស្តុកទាំងអស់។ | Default unit of measure used for all stock operations. | home |
 | ⏳ à relire | បណ្ណដាក់ប្រាក់ | Deposit slip | home |
 | ⏳ à relire | ដាក់ប្រាក់ដោយ | Deposited by | home |
 | ⏳ à relire | ការពិពណ៌នាអំពីប្រតិកម្ម | Description of the reaction | home |
@@ -1148,7 +1329,6 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | ស្តុកមិនមានចលនា | Dormant stock | home |
 | ⏳ à relire | របៀបប្រើ | Dosage | home |
 | ⏳ à relire | កម្រិតប្រើ និងចំនួនដង | Dose and frequency | home |
-| ⏳ à relire | សេចក្តីព្រាង | Draft | home |
 | ⏳ à relire | វគ្គម៉ាស៊ីនគិតលុយនីមួយៗដែលបានបិទ និងរាប់ជាដុល្លារ និងរៀល៖ គម្លាតក្នុងរូបិយប័ណ្ណនីមួយៗ និងតម្លៃរបស់វា បុគ្គលិកដែលបានបិទ និងអ្នកដែលបានទទួលប្រាក់។ អវិជ្ជមាន៖ បាត់ប្រាក់។ | Each closed till session counted in dollars and riels: difference in each currency and its value, the employee who closed the till and those who took payments. Negative: money is missing. | home |
 | ⏳ à relire | រៀងរាល់ថ្ងៃ ឱសថការីទទួលខុសត្រូវត្រូវបានរំលឹកឱ្យដាក់សាច់ប្រាក់ដែលលើសពីតម្លៃនេះ (ជាដុល្លារ)។ 0៖ គ្មានការរំលឹក។ | Each day, the responsible pharmacist is reminded to deposit the cash above this value (in dollars). 0: no reminder. | home |
 | ⏳ à relire | ឱសថនីមួយៗដែលទទួល ត្រូវមានកាលបរិច្ឆេទផុតកំណត់ដែលបោះពុម្ពលើប្រអប់។ ឡូត៍ដែលផុតកំណត់លឿនជាងនេះ ត្រូវការការយល់ព្រមពីឱសថការី (0៖ គ្មានការត្រួតពិនិត្យ)។ | Each medicine received needs the expiry date printed on the box. A lot expiring sooner than this needs a pharmacist's approval (0: no check). | home |
@@ -1202,7 +1382,6 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | ម៉ោង | Hour | home |
 | ⏳ à relire | របៀបទាក់ទងអ្នកជំងឺ អ្វីដែលបានព្រមព្រៀង (យកប្រអប់មកវិញ…)។ | How the patient was reached, what was agreed (bring the box back…). | home |
 | ⏳ à relire | ចូល | In | home |
-| ⏳ à relire | កំពុងដំណើរការ | In progress | home |
 | ⏳ à relire | ដាក់ដាច់ដោយឡែក | In quarantine | home |
 | ⏳ à relire | ក្នុងស្តុក | In stock | home |
 | ⏳ à relire | ក្នុងស្តុក គ្មានការលក់ក្នុងរយៈពេល 90 ថ្ងៃ។ | In stock, no sale in 90 days. | home |
@@ -1230,8 +1409,6 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | ការប្រមូលឡូត៍មកវិញ | Lot recall | home |
 | ⏳ à relire | ការប្រមូលឡូត៍មកវិញ៖ ការលក់ | Lot recall: sale | home |
 | ⏳ à relire | ការប្រមូលឡូត៍មកវិញ៖ ស្តុកដែលរកឃើញ | Lot recall: stock found | home |
-| ⏳ à relire | ការប្រមូលឡូត៍មកវិញ | Lot recalls | home |
-| ⏳ à relire | ឡូត៍ | Lots | home |
 | ⏳ à relire | ឡូត៍ដែលឱសថការីយល់ព្រមទទួល ទោះជាអាយុកាលនៅសល់ខ្លី (បច្ចេកទេស៖ ផលិតផល ឡូត៍ កាលបរិច្ឆេទ)។ | Lots accepted by a pharmacist despite a short shelf life (technical: product, lot, date). | home |
 | ⏳ à relire | ឡូត៍ជិតផុតកំណត់ | Lots expiring soon | home |
 | ⏳ à relire | ឡូត៍ដែលនឹងផុតកំណត់មុនពេលលក់អស់ តាមល្បឿនលក់បច្ចុប្បន្ន (ផុតកំណត់មុន លក់មុន) ជាមួយតម្លៃតាមតម្លៃដើម។ គណនាឡើងវិញរៀងរាល់ព្រឹក។ « Sells faster » ៖ ឱសថស្ថានផ្សេងដែលអាចលក់ឡូត៍ទាន់ពេល។ | Lots that will expire before being sold at the current pace of sales (first-expiring lots sold first), with their value at cost. Recomputed every morning. « Sells faster »: another pharmacy that could sell the lot in time (Request stock from that pharmacy). | home |
@@ -1265,7 +1442,6 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | បញ្ជីសារធាតុញៀន | Narcotics register | home |
 | ⏳ à relire | បញ្ជីសារធាតុញៀន (PDF) | Narcotics register (PDF) | home |
 | ⏳ à relire | ត្រូវការតែនៅពេលបិទការប្រមូលមកវិញ ខណៈស្តុកនៃឡូត៍នៅសល់ក្នុងឱសថស្ថាន។ | Needed only to close a recall while stock of the lots is still in a pharmacy. | home |
-| ⏳ à relire | ថ្មី | New | account, fieldservice, helpdesk_mgmt, home, mail, sale |
 | ⏳ à relire | មិនទាន់មានការរាយការណ៍ប្រតិកម្មមិនល្អទេ | No adverse reaction reported | home |
 | ⏳ à relire | មិនទាន់មានការដាក់ប្រាក់នៅធនាគារទេ | No bank deposit yet | home |
 | ⏳ à relire | មិនទាន់មានគម្លាតសាច់ប្រាក់ទេ | No cash difference yet | home |
@@ -1294,7 +1470,6 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | គ្មានស្តុកក្នុងវិសាលភាពនេះទេ។ | Nothing in stock in this scope. | home |
 | ⏳ à relire | កាលបរិច្ឆេទសេចក្តីជូនដំណឹង | Notice date | home |
 | ⏳ à relire | លេខយោងនៃសេចក្តីជូនដំណឹង | Notice reference | home |
-| ⏳ à relire | លេខ | Number | account, helpdesk_mgmt, home |
 | ⏳ à relire | ចំនួនការលក់ | Number of sales | home |
 | ⏳ à relire | លេខ ឬលេខយោងនៃសេចក្តីជូនដំណឹងអំពីការប្រមូលមកវិញដែលបានទទួល។ | Number or reference of the recall notice received. | home |
 | ⏳ à relire | ក្នុងនោះ | Of which | home |
@@ -1416,10 +1591,9 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | ចាំបាច់ នៅពេលបំផ្លាញសារធាតុញៀន ឬចិត្តសាស្ត្រ។ | Required when narcotics or psychotropics are destroyed. | home |
 | ⏳ à relire | លទ្ធផល | Result | home |
 | ⏳ à relire | បំពេញស្តុកដោយ | Resupplied by | home |
-| ⏳ à relire | ការប្រគល់វិញ | Return | home |
 | ⏳ à relire | ការប្រគល់វិញរៀបចំដោយ %(user)s៖ %(lots)s | Return prepared by %(user)s: %(lots)s | home |
+| ⏳ à relire | មូលហេតុនៃការប្រគល់ត្រឡប់ | Return reason | home |
 | ⏳ à relire | ប្រគល់ជូន | Return to | home |
-| ⏳ à relire | ប្រគល់ជូនអ្នកផ្គត់ផ្គង់វិញ | Return to supplier | home |
 | ⏳ à relire | ប្រគល់ជូនអ្នកផ្គត់ផ្គង់វិញ៖ %s | Return to supplier: %s | home |
 | ⏳ à relire | ប្រគល់ជូនអ្នកផ្គត់ផ្គង់វិញ៖ ឡូត៍ | Return to supplier: lot | home |
 | ⏳ à relire | ការប្រគល់វិញ | Returns | home |
@@ -1503,7 +1677,6 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | របាយការណ៍គម្លាតស្តុក | Stock variance report | home |
 | ⏳ à relire | គម្លាតស្តុក | Stock variances | home |
 | ⏳ à relire | ថ្ងៃអាទិត្យ | Sunday | home |
-| ⏳ à relire | អ្នកផ្គត់ផ្គង់ | Supplier | home |
 | ⏳ à relire | រយៈពេលដឹកជញ្ជូនរបស់អ្នកផ្គត់ផ្គង់ (ថ្ងៃ) | Supplier lead time (days) | home |
 | ⏳ à relire | អ្នកផ្គត់ផ្គង់ដែលទទួលយកស្តុកដែលត្រូវប្រមូលមកវិញ។ ស្នើ៖ អ្នកផ្គត់ផ្គង់នៃការទទួលចុងក្រោយនៃឡូត៍ទាំងនេះ។ | Supplier who takes the recalled stock back. Proposed: the supplier of the last reception of these lots. | home |
 | ⏳ à relire | លើស | Surpluses | home |
@@ -1552,7 +1725,6 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | បានជូនដំណឹង | Told | home |
 | ⏳ à relire | ជូនដំណឹងដោយ | Told by | home |
 | ⏳ à relire | ជូនដំណឹងនៅ | Told on | home |
-| ⏳ à relire | ការផ្ទេរ | Transfer | home |
 | ⏳ à relire | ការផ្ទេរ %s | Transfer %s | home |
 | ⏳ à relire | ការផ្ទេររវាងឱសថស្ថាន | Transfer between pharmacies | home |
 | ⏳ à relire | ការផ្ទេររវាងឱសថស្ថាន៖ បន្ទាត់ | Transfer between pharmacies: line | home |
@@ -1668,7 +1840,6 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | ផ្នែកជំនួយ Chantrea Systems | Chantrea Systems support | home |
 | ⏳ à relire | អ៊ីមែល និងគណនីអ្នកប្រើប្រាស់ | Email and user accounts | home |
 | ⏳ à relire | ផ្នែករឹង និងឧបករណ៍ | Hardware and devices | home |
-| ⏳ à relire | ការចុះទិន្នានុប្បរត្ត | Journal Entry | home |
 | ⏳ à relire | កញ្ចប់ថែទាំព័ត៌មានវិទ្យាប្រចាំខែ | Monthly IT maintenance plan | home |
 | ⏳ à relire | បណ្ដាញ អ៊ីនធឺណិត និង Wi-Fi | Network, Internet and Wi-Fi | home |
 | ⏳ à relire | សំណើផ្សេងទៀត | Other request | home |
@@ -1697,7 +1868,7 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 
 Pages standard de l'espace client, fenêtres et courriels d'Odoo et des modules OCA. À corriger dans `addons/chantrea_portail/i18n_clients/km.po` (la colonne indique le module d'origine).
 
-0 / 549 textes relus.
+0 / 548 textes relus.
 
 | Statut | Khmer | Anglais | Module(s) |
 |---|---|---|---|
@@ -1709,7 +1880,6 @@ Pages standard de l'espace client, fenêtres et courriels d'Odoo et des modules 
 | ⏳ à relire | បានលុបចោល | Cancelled | account, fieldservice, helpdesk_mgmt, sale, sale_stock |
 | ⏳ à relire | ឬ | or | account, portal |
 | ⏳ à relire | ពន្ធ | Taxes | account, sale |
-| ⏳ à relire | ចំនួនទឹកប្រាក់ | Amount | account, account_payment, sale |
 | ⏳ à relire | ការពិពណ៌នា | Description | account, contract, fieldservice_portal, helpdesk_mgmt, helpdesk_mgmt_timesheet, portal |
 | ⏳ à relire | កាលបរិច្ឆេទវិក្កយបត្រ | Invoice Date | account |
 | ⏳ à relire | តម្លៃឯកតា | Unit Price | account, contract, sale |

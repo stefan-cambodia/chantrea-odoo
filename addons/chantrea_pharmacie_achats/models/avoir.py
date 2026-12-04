@@ -12,6 +12,7 @@ from datetime import timedelta
 
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError
+from odoo.tools import format_date
 
 _logger = logging.getLogger(__name__)
 
@@ -225,12 +226,14 @@ class ChantreaAvoirFournisseur(models.Model):
         for avoir in self.search([("state", "in", ("attendu", "partiel")), ("relance_le", "=", False)]):
             if not avoir.en_retard:
                 continue
+            destinataire = avoir.user_id or self.env.ref("base.user_admin")
+            env = self.with_context(lang=destinataire.lang or "en_US").env  # dans la langue du destinataire
             avoir.activity_schedule(
-                "mail.mail_activity_data_todo", user_id=avoir.user_id.id or self.env.ref("base.user_admin").id,
-                summary=self.env._("Supplier credit still expected"),
-                note=self.env._("%(supplier)s: %(amount)s still expected for the return %(picking)s of %(date)s.",
-                                supplier=avoir.partner_id.name, amount=avoir.currency_id.format(avoir.reste),
-                                picking=avoir.picking_id.name, date=avoir.date))
+                "mail.mail_activity_data_todo", user_id=destinataire.id,
+                summary=env._("Supplier credit still expected"),
+                note=env._("%(supplier)s: %(amount)s still expected for the return %(picking)s of %(date)s.",
+                           supplier=avoir.partner_id.name, amount=avoir.currency_id.format(avoir.reste),
+                           picking=avoir.picking_id.name, date=format_date(env, avoir.date)))
             avoir.relance_le = aujourd_hui
             _logger.info("Avoir %s : relance envoyée à %s.", avoir.name, avoir.user_id.login)
 

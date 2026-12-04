@@ -1,0 +1,1308 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* chantrea_pharmacie_achats
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20261112\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-04 14:55+0000\n"
+"PO-Revision-Date: 2026-12-04 14:55+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+
+#. module: chantrea_pharmacie_achats
+#. odoo-python
+#: code:addons/chantrea_pharmacie_achats/models/purchase_order.py:0
+msgid "%(orders)s: purchase prices leave a margin below the minimum. Confirm these orders one by one to accept their prices."
+msgstr "%(orders)s : des prix d'achat laissent une marge sous le minimum. Confirmez ces commandes une par une pour accepter leurs prix."
+
+#. module: chantrea_pharmacie_achats
+#. odoo-python
+#: code:addons/chantrea_pharmacie_achats/models/avoir.py:0
+msgid "%(supplier)s: %(amount)s still expected for the return %(picking)s of %(date)s."
+msgstr "%(supplier)s : %(amount)s toujours attendus pour le retour %(picking)s du %(date)s."
+
+#. module: chantrea_pharmacie_achats
+#. odoo-python
+#: code:addons/chantrea_pharmacie_achats/models/stock.py:0
+msgid "%(value)s for %(quantity)s %(unit)s at the price of the grouped purchase"
+msgstr "%(value)s pour %(quantity)s %(unit)s au prix de l'achat groupé"
+
+#. module: chantrea_pharmacie_achats
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_achats.achat_groupe_view_form
+msgid "<span class=\"o_stat_text\">By medicine</span>"
+msgstr "<span class=\"o_stat_text\">Par médicament</span>"
+
+#. module: chantrea_pharmacie_achats
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_achats.avoir_fournisseur_view_form
+msgid "<span class=\"o_stat_text\">Credit notes</span>"
+msgstr "<span class=\"o_stat_text\">Avoirs</span>"
+
+#. module: chantrea_pharmacie_achats
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_achats.purchase_order_form
+msgid "<span class=\"o_stat_text\">Supplier prices</span>"
+msgstr "<span class=\"o_stat_text\">Prix fournisseurs</span>"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,help:chantrea_pharmacie_achats.field_res_company__chantrea_avoir_relance_jours model:ir.model.fields,help:chantrea_pharmacie_achats.field_res_config_settings__chantrea_avoir_relance_jours
+msgid "A credit still expected this many days after the goods went back to the supplier is reminded to the buyer of the original order (or the responsible pharmacist). 0: no reminder."
+msgstr "Un avoir toujours attendu ce nombre de jours après le départ de la marchandise chez le fournisseur est rappelé à l'acheteur de la commande d'origine (ou au pharmacien responsable). 0 : pas de relance."
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.constraint,message:chantrea_pharmacie_achats.constraint_chantrea_achat_groupe_ligne_unique_produit_pharmacie
+msgid "A medicine appears once per pharmacy in a grouped purchase."
+msgstr "Un médicament n'apparaît qu'une fois par pharmacie dans un achat groupé."
+
+#. module: chantrea_pharmacie_achats
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_achats.res_config_settings_view_form
+msgid "A purchase order line is flagged when another supplier is cheaper by at least this percentage (last 12 months or price list)."
+msgstr "Une ligne de commande est signalée quand un autre fournisseur est moins cher d'au moins ce pourcentage (12 derniers mois ou tarif)."
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,help:chantrea_pharmacie_achats.field_res_company__chantrea_achat_ecart_prix model:ir.model.fields,help:chantrea_pharmacie_achats.field_res_config_settings__chantrea_achat_ecart_prix
+msgid "A purchase order line is flagged when another supplier sold this medicine cheaper in the last 12 months, or offers it cheaper in its price list, by at least this percentage. 0: any difference."
+msgstr "Une ligne de commande est signalée quand un autre fournisseur a vendu ce médicament moins cher dans les 12 derniers mois, ou le propose moins cher à son tarif, d'au moins ce pourcentage. 0 : toute différence."
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,help:chantrea_pharmacie_achats.field_res_company__chantrea_achat_marge_min model:ir.model.fields,help:chantrea_pharmacie_achats.field_res_config_settings__chantrea_achat_marge_min
+msgid "A purchase order line is flagged when the margin on the public sale price (per unit, excluding taxes) is below this percentage; a manager accepts these prices when confirming the order. 0: flagged only when the purchase price reaches the sale price."
+msgstr "Une ligne de commande est signalée quand la marge sur le prix de vente public (à l'unité, hors taxes) est sous ce pourcentage ; un manager accepte ces prix en confirmant la commande. 0 : signalée seulement quand le prix d'achat atteint le prix de vente."
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_prix_fournisseur__ecart
+msgid "Above the best (%)"
+msgstr "Au-dessus du meilleur (%)"
+
+#. module: chantrea_pharmacie_achats
+#. odoo-python
+#: code:addons/chantrea_pharmacie_achats/models/purchase_order.py:0 model:ir.model,name:chantrea_pharmacie_achats.model_chantrea_confirmation_prix model_terms:ir.ui.view,arch_db:chantrea_pharmacie_achats.confirmation_prix_view_form
+msgid "Accept the purchase prices"
+msgstr "Accepter les prix d'achat"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_achat_groupe__message_needaction model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur__message_needaction
+msgid "Action Needed"
+msgstr "Nécessite une action"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_achat_groupe__activity_ids model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur__activity_ids
+msgid "Activities"
+msgstr "Activités"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_achat_groupe__activity_exception_decoration model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Indicateur d’exception d’activité"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_achat_groupe__activity_state model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur__activity_state
+msgid "Activity State"
+msgstr "Statut de l'activité"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_achat_groupe__activity_type_icon model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Icône de type d'activité"
+
+#. module: chantrea_pharmacie_achats
+#. odoo-python
+#: code:addons/chantrea_pharmacie_achats/models/achat_groupe.py:0
+msgid "Add at least one medicine with a quantity."
+msgstr "Ajoutez au moins un médicament avec une quantité."
+
+#. module: chantrea_pharmacie_achats
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_achats.achat_groupe_view_form
+msgid "Agreement with the supplier, delivery…"
+msgstr "Accord avec le fournisseur, livraison…"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_achat_groupe__tous_les_produits
+msgid "Also medicines not sold by this supplier"
+msgstr "Aussi les médicaments que ce fournisseur ne vend pas"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_achat_groupe_ligne__montant model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur_ligne__montant
+msgid "Amount"
+msgstr "Montant"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_achat_groupe__montant model_terms:ir.ui.view,arch_db:chantrea_pharmacie_achats.avoir_fournisseur_view_form
+msgid "Amount (excl. tax)"
+msgstr "Montant (HT)"
+
+#. module: chantrea_pharmacie_achats
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_achats.purchase_order_form
+msgid "Another supplier is cheaper for some medicines (column \"Cheaper supplier\"): see"
+msgstr "Un autre fournisseur est moins cher pour certains médicaments (colonne « Fournisseur moins cher ») : voir"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,help:chantrea_pharmacie_achats.field_stock_move__chantrea_prix_achat
+msgid "Arrival in a pharmacy of its share of a grouped purchase: valued at this purchase price per unit (currency of the company), not at the cost of the pharmacy."
+msgstr "Arrivée dans une pharmacie de sa part d'un achat groupé : valorisée à ce prix d'achat à l'unité (devise de la société), et non au coût de la pharmacie."
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur_ligne__au_cout
+msgid "At cost"
+msgstr "Au coût"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_achat_groupe__message_attachment_count model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur__message_attachment_count
+msgid "Attachment Count"
+msgstr "Nombre de pièces jointes"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_prix_fournisseur__prix_moyen
+msgid "Average price (12 months)"
+msgstr "Prix moyen (12 mois)"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,help:chantrea_pharmacie_achats.field_chantrea_prix_fournisseur__tarif
+msgid "Base price of the supplier's price list, per unit."
+msgstr "Prix de base du tarif du fournisseur, à l'unité."
+
+#. module: chantrea_pharmacie_achats
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_achats.res_config_settings_view_form
+msgid "Below this margin on the public sale price, a purchase order line is flagged and a manager accepts the prices when confirming. 0 %: only when the purchase price reaches the sale price."
+msgstr "Sous cette marge sur le prix de vente public, une ligne de commande est signalée et un manager accepte les prix en confirmant. 0 % : seulement quand le prix d'achat atteint le prix de vente."
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_purchase_order_line__chantrea_meilleur_prix
+msgid "Best other price"
+msgstr "Meilleur autre prix"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_prix_fournisseur__meilleur_prix
+msgid "Best price"
+msgstr "Meilleur prix"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_prix_fournisseur__prix_reference
+msgid "Best price of this supplier"
+msgstr "Meilleur prix de ce fournisseur"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_prix_fournisseur__quantite
+msgid "Bought (12 months)"
+msgstr "Acheté (12 mois)"
+
+#. module: chantrea_pharmacie_achats
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_achats.prix_fournisseur_view_search
+msgid "Bought in 12 months"
+msgstr "Acheté en 12 mois"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur__company_id
+msgid "Branch"
+msgstr "Branche"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,help:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur__company_id
+msgid "Branch of the company that runs this pharmacy. Created with the pharmacy."
+msgstr "Branche de la société qui exploite cette pharmacie. Créée avec la pharmacie."
+
+#. module: chantrea_pharmacie_achats
+#: model_terms:ir.actions.act_window,help:chantrea_pharmacie_achats.action_achats_groupes
+msgid "Buy for several pharmacies at once"
+msgstr "Acheter pour plusieurs pharmacies à la fois"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_achat_groupe__user_id
+msgid "Buyer"
+msgstr "Acheteur"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,help:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur__user_id
+msgid "Buyer of the original order, otherwise the responsible pharmacist: reminded when the credit is late."
+msgstr "Acheteur de la commande d'origine, sinon le pharmacien responsable : relancé quand l'avoir est en retard."
+
+#. module: chantrea_pharmacie_achats
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_achats.achat_groupe_view_form model_terms:ir.ui.view,arch_db:chantrea_pharmacie_achats.confirmation_prix_view_form
+msgid "Cancel"
+msgstr "Annuler"
+
+#. module: chantrea_pharmacie_achats
+#. odoo-python
+#: code:addons/chantrea_pharmacie_achats/models/achat_groupe.py:0
+msgid "Cancel the confirmed purchase orders first."
+msgstr "Annulez d'abord les commandes confirmées."
+
+#. module: chantrea_pharmacie_achats
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_achats.achat_groupe_view_form
+msgid "Cancel this grouped purchase and its requests for quotation?"
+msgstr "Annuler cet achat groupé et ses demandes de prix ?"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_achats.selection__chantrea_achat_groupe__state__cancel
+msgid "Cancelled"
+msgstr "Annulé"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_purchase_order__chantrea_alerte_prix model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_purchase_order_line__chantrea_alerte_prix
+msgid "Cheaper elsewhere"
+msgstr "Moins cher ailleurs"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_purchase_order_line__chantrea_meilleur_fournisseur_id
+msgid "Cheaper supplier"
+msgstr "Fournisseur moins cher"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_res_company__chantrea_achat_ecart_prix model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_res_config_settings__chantrea_achat_ecart_prix
+msgid "Cheaper supplier: minimum difference (%)"
+msgstr "Fournisseur moins cher : écart minimal (%)"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_prix_fournisseur__meilleur model_terms:ir.ui.view,arch_db:chantrea_pharmacie_achats.prix_fournisseur_view_search
+msgid "Cheapest"
+msgstr "Le moins cher"
+
+#. module: chantrea_pharmacie_achats
+#. odoo-python
+#: code:addons/chantrea_pharmacie_achats/models/achat_groupe.py:0
+msgid "Choose the pharmacies."
+msgstr "Choisissez les pharmacies."
+
+#. module: chantrea_pharmacie_achats
+#. odoo-python
+#: code:addons/chantrea_pharmacie_achats/models/achat_groupe.py:0
+msgid "Choose the pharmacy that receives the goods."
+msgstr "Choisissez la pharmacie qui reçoit la marchandise."
+
+#. module: chantrea_pharmacie_achats
+#: model_terms:ir.actions.act_window,help:chantrea_pharmacie_achats.action_achats_groupes
+msgid ""
+"Choose the supplier and the pharmacies, then \"Fill from needs\": each pharmacy gets what brings its\n"
+"               stock back to its maximum. The supplier price is the one of the total quantity. The goods are\n"
+"               delivered to one pharmacy that sends their share to the others, or with one order per pharmacy."
+msgstr "Choisissez le fournisseur et les pharmacies, puis « Remplir d'après les besoins » : chaque pharmacie reçoit ce qui ramène son stock à son maximum. Le prix du fournisseur est celui de la quantité totale. La marchandise est livrée à une pharmacie qui envoie leur part aux autres, ou avec une commande par pharmacie."
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model,name:chantrea_pharmacie_achats.model_res_company
+msgid "Companies"
+msgstr "Sociétés"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model,name:chantrea_pharmacie_achats.model_res_config_settings
+msgid "Config Settings"
+msgstr "Paramètres de configuration"
+
+#. module: chantrea_pharmacie_achats
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_achats.confirmation_prix_view_form
+msgid "Confirm the order"
+msgstr "Confirmer la commande"
+
+#. module: chantrea_pharmacie_achats
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_achats.achat_groupe_view_form
+msgid "Confirm the orders"
+msgstr "Confirmer les commandes"
+
+#. module: chantrea_pharmacie_achats
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_achats.avoir_fournisseur_view_form
+msgid "Create the credit note"
+msgstr "Créer l'avoir"
+
+#. module: chantrea_pharmacie_achats
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_achats.achat_groupe_view_form
+msgid "Create the requests for quotation"
+msgstr "Créer les demandes de prix"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_achat_groupe__create_uid model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_achat_groupe_ligne__create_uid model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur__create_uid model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur_ligne__create_uid model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_confirmation_prix__create_uid
+msgid "Created by"
+msgstr "Créé par"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_achat_groupe__create_date model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_achat_groupe_ligne__create_date model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur__create_date model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur_ligne__create_date model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_confirmation_prix__create_date
+msgid "Created on"
+msgstr "Créé le"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur_ligne__avoir_id
+msgid "Credit"
+msgstr "Avoir"
+
+#. module: chantrea_pharmacie_achats
+#. odoo-python
+#: code:addons/chantrea_pharmacie_achats/models/avoir.py:0
+msgid "Credit expected after the return %s."
+msgstr "Avoir attendu après le retour %s."
+
+#. module: chantrea_pharmacie_achats
+#. odoo-python
+#: code:addons/chantrea_pharmacie_achats/models/avoir.py:0
+msgid "Credit note"
+msgstr "Avoir"
+
+#. module: chantrea_pharmacie_achats
+#. odoo-python
+#: code:addons/chantrea_pharmacie_achats/models/avoir.py:0
+msgid "Credit note %s attached."
+msgstr "Avoir %s rattaché."
+
+#. module: chantrea_pharmacie_achats
+#. odoo-python
+#: code:addons/chantrea_pharmacie_achats/models/avoir.py:0 model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur__facture_ids model_terms:ir.ui.view,arch_db:chantrea_pharmacie_achats.avoir_fournisseur_view_form
+msgid "Credit notes"
+msgstr "Avoirs"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,help:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur__facture_ids
+msgid "Credit notes of the supplier for this return (posted ones count)."
+msgstr "Avoirs du fournisseur pour ce retour (seuls les comptabilisés comptent)."
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_achat_groupe__currency_id model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur__currency_id model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur_ligne__currency_id
+msgid "Currency"
+msgstr "Devise"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_achat_groupe__date model_terms:ir.ui.view,arch_db:chantrea_pharmacie_achats.avoir_fournisseur_view_search
+msgid "Date"
+msgstr "Date"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur_ligne__quantite_deduite
+msgid "Deducted from the bill"
+msgstr "Déduit de la facture"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,help:chantrea_pharmacie_achats.field_chantrea_achat_groupe_ligne__uom_id model:ir.model.fields,help:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur_ligne__uom_id model:ir.model.fields,help:chantrea_pharmacie_achats.field_chantrea_prix_fournisseur__uom_id
+msgid "Default unit of measure used for all stock operations."
+msgstr "Unité de mesure par défaut utilisée pour toutes les opérations de stock."
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_achat_groupe__livraison
+msgid "Delivery"
+msgstr "Livraison"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_account_move__display_name model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_achat_groupe__display_name model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_achat_groupe_ligne__display_name model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur__display_name model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur_ligne__display_name model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_confirmation_prix__display_name model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_prix_fournisseur__display_name model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_retour_fournisseur__display_name model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_product_product__display_name model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_product_supplierinfo__display_name model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_purchase_order__display_name model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_purchase_order_line__display_name model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_res_company__display_name model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_res_config_settings__display_name model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_stock_lot__display_name model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_stock_move__display_name model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_stock_picking__display_name
+msgid "Display Name"
+msgstr "Nom d'affichage"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_achats.selection__chantrea_achat_groupe__state__draft
+msgid "Draft"
+msgstr "Brouillon"
+
+#. module: chantrea_pharmacie_achats
+#. odoo-python
+#: code:addons/chantrea_pharmacie_achats/models/avoir.py:0
+msgid "Draft credit note created: post it when the supplier's credit note arrives (its number in the reference)."
+msgstr "Brouillon d'avoir créé : comptabilisez-le à l'arrivée de l'avoir du fournisseur (son numéro en référence)."
+
+#. module: chantrea_pharmacie_achats
+#: model_terms:ir.actions.act_window,help:chantrea_pharmacie_achats.action_avoirs_fournisseur
+msgid ""
+"Each return to a supplier (expired, damaged or recalled lots) creates an expected credit, valued at the\n"
+"               purchase price of the original order. Create the credit note from it, or attach the supplier's\n"
+"               credit note when it arrives."
+msgstr "Chaque retour au fournisseur (lots périmés, abîmés ou rappelés) crée un avoir attendu, valorisé au prix d'achat de la commande d'origine. Créez l'avoir depuis la fiche, ou rattachez l'avoir du fournisseur à son arrivée."
+
+#. module: chantrea_pharmacie_achats
+#. odoo-python
+#: code:addons/chantrea_pharmacie_achats/models/avoir.py:0
+msgid "Enter the reason for writing off this credit (it becomes a loss)."
+msgstr "Indiquez pourquoi cet avoir est abandonné (il devient une perte)."
+
+#. module: chantrea_pharmacie_achats
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_achats.avoir_fournisseur_view_form
+msgid "Expect again"
+msgstr "Attendre à nouveau"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_achats.selection__chantrea_avoir_fournisseur__state__attendu
+msgid "Expected"
+msgstr "Attendu"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur__montant_attendu
+msgid "Expected (excl. tax)"
+msgstr "Attendu (HT)"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model,name:chantrea_pharmacie_achats.model_chantrea_avoir_fournisseur
+msgid "Expected supplier credit"
+msgstr "Avoir fournisseur attendu"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model,name:chantrea_pharmacie_achats.model_chantrea_avoir_fournisseur_ligne
+msgid "Expected supplier credit: lot"
+msgstr "Avoir fournisseur attendu : lot"
+
+#. module: chantrea_pharmacie_achats
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_achats.achat_groupe_view_form
+msgid "Fill from needs"
+msgstr "Remplir d'après les besoins"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,help:chantrea_pharmacie_achats.field_chantrea_achat_groupe__tous_les_produits
+msgid "Fill from needs with every medicine to order, not only those in this supplier's price list or already bought from it."
+msgstr "Remplir d'après les besoins avec tous les médicaments à commander, pas seulement ceux du tarif de ce fournisseur ou déjà achetés chez lui."
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur__user_id
+msgid "Follow-up by"
+msgstr "Suivi par"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_achat_groupe__message_follower_ids model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur__message_follower_ids
+msgid "Followers"
+msgstr "Abonnés"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_achat_groupe__message_partner_ids model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Abonnés (Partenaires)"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,help:chantrea_pharmacie_achats.field_chantrea_achat_groupe__activity_type_icon model:ir.model.fields,help:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "Icône Font Awesome par ex. fa-tasks"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model,name:chantrea_pharmacie_achats.model_chantrea_achat_groupe model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_achat_groupe_ligne__achat_id model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_purchase_order__chantrea_achat_groupe_id model_terms:ir.ui.view,arch_db:chantrea_pharmacie_achats.achat_groupe_view_form
+msgid "Grouped purchase"
+msgstr "Achat groupé"
+
+#. module: chantrea_pharmacie_achats
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_achats.achat_groupe_ligne_view_list
+msgid "Grouped purchase lines"
+msgstr "Lignes d'achat groupé"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_stock_move__chantrea_prix_achat
+msgid "Grouped purchase price"
+msgstr "Prix de l'achat groupé"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model,name:chantrea_pharmacie_achats.model_chantrea_achat_groupe_ligne
+msgid "Grouped purchase: line"
+msgstr "Achat groupé : ligne"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.actions.act_window,name:chantrea_pharmacie_achats.action_achats_groupes model:ir.ui.menu,name:chantrea_pharmacie_achats.menu_achats_groupes model_terms:ir.ui.view,arch_db:chantrea_pharmacie_achats.achat_groupe_view_list model_terms:ir.ui.view,arch_db:chantrea_pharmacie_achats.achat_groupe_view_search
+msgid "Grouped purchases"
+msgstr "Achats groupés"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_achat_groupe__has_message model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur__has_message
+msgid "Has Message"
+msgstr "A un message"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_achat_groupe__prix_acceptes
+msgid "I accept the prices with a low margin"
+msgstr "J'accepte les prix à marge faible"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_confirmation_prix__accepte
+msgid "I accept these purchase prices"
+msgstr "J'accepte ces prix d'achat"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_account_move__id model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_achat_groupe__id model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_achat_groupe_ligne__id model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur__id model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur_ligne__id model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_confirmation_prix__id model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_prix_fournisseur__id model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_retour_fournisseur__id model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_product_product__id model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_product_supplierinfo__id model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_purchase_order__id model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_purchase_order_line__id model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_res_company__id model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_res_config_settings__id model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_stock_lot__id model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_stock_move__id model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_stock_picking__id
+msgid "ID"
+msgstr "ID"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_achat_groupe__activity_exception_icon model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur__activity_exception_icon
+msgid "Icon"
+msgstr "Icône"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,help:chantrea_pharmacie_achats.field_chantrea_achat_groupe__activity_exception_icon model:ir.model.fields,help:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Icône pour indiquer une activité d'exception."
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,help:chantrea_pharmacie_achats.field_chantrea_achat_groupe__message_needaction model:ir.model.fields,help:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Si coché, de nouveaux messages demandent votre attention."
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,help:chantrea_pharmacie_achats.field_chantrea_achat_groupe__message_has_error model:ir.model.fields,help:chantrea_pharmacie_achats.field_chantrea_achat_groupe__message_has_sms_error model:ir.model.fields,help:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur__message_has_error model:ir.model.fields,help:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Si coché, certains messages ont une erreur de livraison."
+
+#. module: chantrea_pharmacie_achats
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_achats.achat_groupe_view_search
+msgid "In progress"
+msgstr "En cours"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,help:chantrea_pharmacie_achats.field_chantrea_achat_groupe_ligne__quantite
+msgid "In the unit of the medicine."
+msgstr "Dans l'unité du médicament."
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_achat_groupe__message_is_follower model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur__message_is_follower
+msgid "Is Follower"
+msgstr "Est un abonné"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_prix_fournisseur__medicament
+msgid "Is a medicine"
+msgstr "Est un médicament"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model,name:chantrea_pharmacie_achats.model_account_move
+msgid "Journal Entry"
+msgstr "Pièce comptable"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_achat_groupe__write_uid model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_achat_groupe_ligne__write_uid model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur__write_uid model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur_ligne__write_uid model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_confirmation_prix__write_uid
+msgid "Last Updated by"
+msgstr "Mis à jour par"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_achat_groupe__write_date model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_achat_groupe_ligne__write_date model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur__write_date model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur_ligne__write_date model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_confirmation_prix__write_date
+msgid "Last Updated on"
+msgstr "Mis à jour le"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_prix_fournisseur__dernier_prix
+msgid "Last price"
+msgstr "Dernier prix"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_prix_fournisseur__dernier_achat
+msgid "Last purchase"
+msgstr "Dernier achat"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur__en_retard model_terms:ir.ui.view,arch_db:chantrea_pharmacie_achats.avoir_fournisseur_view_search
+msgid "Late"
+msgstr "En retard"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_achat_groupe__ligne_ids model_terms:ir.ui.view,arch_db:chantrea_pharmacie_achats.achat_groupe_view_form
+msgid "Lines"
+msgstr "Lignes"
+
+#. module: chantrea_pharmacie_achats
+#. odoo-python
+#: code:addons/chantrea_pharmacie_achats/models/achat_groupe.py:0
+msgid "Lines of %s"
+msgstr "Lignes de %s"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_confirmation_prix__ligne_ids
+msgid "Lines with a low margin"
+msgstr "Lignes à marge faible"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur_ligne__lot_id
+msgid "Lot"
+msgstr "Lot"
+
+#. module: chantrea_pharmacie_achats
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_achats.avoir_fournisseur_view_search
+msgid "Lot recalls"
+msgstr "Rappels de lots"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model,name:chantrea_pharmacie_achats.model_stock_lot
+msgid "Lot/Serial"
+msgstr "Lot/série"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur__ligne_ids model_terms:ir.ui.view,arch_db:chantrea_pharmacie_achats.avoir_fournisseur_view_form
+msgid "Lots"
+msgstr "Lots"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.actions.act_window,name:chantrea_pharmacie_achats.action_marges_faibles model:ir.ui.menu,name:chantrea_pharmacie_achats.menu_marges_faibles
+msgid "Low margin medicines"
+msgstr "Médicaments à marge faible"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,help:chantrea_pharmacie_achats.field_chantrea_prix_fournisseur__meilleur_prix
+msgid "Lowest price per unit among all the suppliers of this medicine."
+msgstr "Prix à l'unité le plus bas parmi tous les fournisseurs de ce médicament."
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,help:chantrea_pharmacie_achats.field_purchase_order_line__chantrea_meilleur_prix
+msgid "Lowest price per unit of another supplier: last purchase in the last 12 months or price list."
+msgstr "Prix à l'unité le plus bas d'un autre fournisseur : dernier achat des 12 derniers mois ou tarif."
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_achat_groupe_ligne__marge model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_prix_fournisseur__marge model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_purchase_order_line__chantrea_marge
+msgid "Margin (%)"
+msgstr "Marge (%)"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,help:chantrea_pharmacie_achats.field_chantrea_prix_fournisseur__marge
+msgid "Margin of the sale price over the last price of this supplier (price list without purchase)."
+msgstr "Marge du prix de vente sur le dernier prix de ce fournisseur (le tarif s'il n'y a pas eu d'achat)."
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,help:chantrea_pharmacie_achats.field_purchase_order_line__chantrea_marge
+msgid "Margin on the public sale price, excluding taxes."
+msgstr "Marge sur le prix de vente public, hors taxes."
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_achat_groupe__alerte_marge model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_achat_groupe_ligne__alerte_marge model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_prix_fournisseur__marge_faible model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_purchase_order__chantrea_alerte_marge model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_purchase_order_line__chantrea_alerte_marge model_terms:ir.ui.view,arch_db:chantrea_pharmacie_achats.prix_fournisseur_view_search
+msgid "Margin too low"
+msgstr "Marge trop faible"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_achat_groupe_ligne__product_id model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_prix_fournisseur__product_id model_terms:ir.ui.view,arch_db:chantrea_pharmacie_achats.prix_fournisseur_view_search
+msgid "Medicine"
+msgstr "Médicament"
+
+#. module: chantrea_pharmacie_achats
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_achats.prix_fournisseur_view_search
+msgid "Medicines"
+msgstr "Médicaments"
+
+#. module: chantrea_pharmacie_achats
+#: model_terms:ir.actions.act_window,help:chantrea_pharmacie_achats.action_marges_faibles
+msgid ""
+"Medicines whose last purchase price from a supplier leaves a margin on the public sale price below\n"
+"               the minimum of the settings."
+msgstr "Médicaments dont le dernier prix d'achat chez un fournisseur laisse une marge sur le prix de vente public sous le minimum des réglages."
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_achat_groupe__message_has_error model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur__message_has_error
+msgid "Message Delivery error"
+msgstr "Erreur d'envoi du message"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_achat_groupe__message_ids model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur__message_ids
+msgid "Messages"
+msgstr "Messages"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_res_company__chantrea_achat_marge_min model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_res_config_settings__chantrea_achat_marge_min
+msgid "Minimum margin on purchases (%)"
+msgstr "Marge minimale sur les achats (%)"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_achat_groupe__my_activity_date_deadline model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Échéance de mon activité"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_achat_groupe_ligne__besoin
+msgid "Need"
+msgstr "Besoin"
+
+#. module: chantrea_pharmacie_achats
+#. odoo-python
+#: code:addons/chantrea_pharmacie_achats/models/achat_groupe.py:0
+msgid "New"
+msgstr "Nouveau"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_achat_groupe__activity_date_deadline model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Date limite de l'activité à venir"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_achat_groupe__activity_summary model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur__activity_summary
+msgid "Next Activity Summary"
+msgstr "Résumé de l'activité suivante"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_achat_groupe__activity_type_id model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur__activity_type_id
+msgid "Next Activity Type"
+msgstr "Type d'activités à venir"
+
+#. module: chantrea_pharmacie_achats
+#: model_terms:ir.actions.act_window,help:chantrea_pharmacie_achats.action_marges_faibles
+msgid "No medicine below the minimum margin"
+msgstr "Aucun médicament sous la marge minimale"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,help:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur_ligne__au_cout
+msgid "No purchase order found for this lot: valued at cost."
+msgstr "Aucune commande trouvée pour ce lot : valorisé au coût."
+
+#. module: chantrea_pharmacie_achats
+#. odoo-python
+#: code:addons/chantrea_pharmacie_achats/models/achat_groupe.py:0
+msgid "No request for quotation to confirm."
+msgstr "Aucune demande de prix à confirmer."
+
+#. module: chantrea_pharmacie_achats
+#: model_terms:ir.actions.act_window,help:chantrea_pharmacie_achats.action_avoirs_fournisseur
+msgid "No supplier credit expected"
+msgstr "Aucun avoir fournisseur attendu"
+
+#. module: chantrea_pharmacie_achats
+#: model_terms:ir.actions.act_window,help:chantrea_pharmacie_achats.action_prix_fournisseurs
+msgid "No supplier price yet"
+msgstr "Pas encore de prix fournisseur"
+
+#. module: chantrea_pharmacie_achats
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_achats.prix_fournisseur_view_search
+msgid "Not the cheapest"
+msgstr "Pas le moins cher"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_achat_groupe__note model_terms:ir.ui.view,arch_db:chantrea_pharmacie_achats.achat_groupe_view_form
+msgid "Notes"
+msgstr "Notes"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_achat_groupe__name model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur__name
+msgid "Number"
+msgstr "Numéro"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_achat_groupe__message_needaction_counter model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Nombre d'actions"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_achat_groupe__message_has_error_counter model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur__message_has_error_counter
+msgid "Number of errors"
+msgstr "Nombre d'erreurs"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,help:chantrea_pharmacie_achats.field_chantrea_achat_groupe__message_needaction_counter model:ir.model.fields,help:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Nombre de messages nécessitant une action"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,help:chantrea_pharmacie_achats.field_chantrea_achat_groupe__message_has_error_counter model:ir.model.fields,help:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Nombre de messages avec des erreurs d'envoi"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_achats.selection__chantrea_achat_groupe__livraison__par_pharmacie
+msgid "One order per pharmacy"
+msgstr "Une commande par pharmacie"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_achats.selection__chantrea_achat_groupe__livraison__repartie
+msgid "One pharmacy receives and distributes"
+msgstr "Une pharmacie reçoit et répartit"
+
+#. module: chantrea_pharmacie_achats
+#. odoo-python
+#: code:addons/chantrea_pharmacie_achats/models/purchase_order.py:0
+msgid "Only a pharmacies manager can confirm a purchase order of a pharmacy. Send the request for quotation to a manager."
+msgstr "Seul un manager des pharmacies peut confirmer une commande d'une pharmacie. Transmettez la demande de prix à un manager."
+
+#. module: chantrea_pharmacie_achats
+#. odoo-python
+#: code:addons/chantrea_pharmacie_achats/models/achat_groupe.py:0
+msgid "Only a pharmacies manager can prepare or confirm a grouped purchase."
+msgstr "Seul un manager des pharmacies peut préparer ou confirmer un achat groupé."
+
+#. module: chantrea_pharmacie_achats
+#. odoo-python
+#: code:addons/chantrea_pharmacie_achats/models/avoir.py:0
+msgid "Only a pharmacies manager can write off a supplier credit."
+msgstr "Seul un manager des pharmacies peut abandonner un avoir fournisseur."
+
+#. module: chantrea_pharmacie_achats
+#. odoo-python
+#: code:addons/chantrea_pharmacie_achats/models/avoir.py:0
+msgid "Only a pharmacist can follow supplier credits."
+msgstr "Seul un pharmacien peut suivre les avoirs fournisseur."
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_achats.selection__chantrea_achat_groupe__state__ordered
+msgid "Ordered"
+msgstr "Commandé"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_achat_groupe__nb_commandes
+msgid "Orders"
+msgstr "Commandes"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_prix_fournisseur__nb_commandes
+msgid "Orders (12 months)"
+msgstr "Commandes (12 mois)"
+
+#. module: chantrea_pharmacie_achats
+#. odoo-python
+#: code:addons/chantrea_pharmacie_achats/models/achat_groupe.py:0
+msgid "Orders confirmed: %s"
+msgstr "Commandes confirmées : %s"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_achat_groupe__a_confirmer
+msgid "Orders to confirm"
+msgstr "Commandes à confirmer"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_achats.selection__chantrea_avoir_fournisseur__state__partiel
+msgid "Partly received"
+msgstr "Reçu en partie"
+
+#. module: chantrea_pharmacie_achats
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_achats.prix_fournisseur_view_list
+msgid "Per"
+msgstr "Par"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_achat_groupe__pharmacie_ids
+msgid "Pharmacies"
+msgstr "Pharmacies"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.actions.server,name:chantrea_pharmacie_achats.cron_relances_avoirs_ir_actions_server
+msgid "Pharmacies: remind of late supplier credits"
+msgstr "Pharmacies : relance des avoirs fournisseur en retard"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_achat_groupe_ligne__pharmacie_id model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur__pharmacie_id model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_purchase_order__chantrea_pharmacie_id model_terms:ir.ui.view,arch_db:chantrea_pharmacie_achats.avoir_fournisseur_view_search
+msgid "Pharmacy"
+msgstr "Pharmacie"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_prix_fournisseur__tarif
+msgid "Price list"
+msgstr "Tarif"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_achat_groupe_ligne__prix_unite model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur_ligne__prix_unite model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_purchase_order_line__chantrea_prix_unite
+msgid "Price per unit"
+msgstr "Prix à l'unité"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,help:chantrea_pharmacie_achats.field_chantrea_prix_fournisseur__dernier_prix
+msgid "Price per unit of the last confirmed order (12 months)."
+msgstr "Prix à l'unité de la dernière commande confirmée (12 mois)."
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_purchase_order__chantrea_prix_acceptes_par
+msgid "Prices accepted by"
+msgstr "Prix acceptés par"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_purchase_order__chantrea_prix_acceptes_le
+msgid "Prices accepted on"
+msgstr "Prix acceptés le"
+
+#. module: chantrea_pharmacie_achats
+#: model_terms:ir.actions.act_window,help:chantrea_pharmacie_achats.action_prix_fournisseurs
+msgid ""
+"Prices come from the purchase orders confirmed in the last 12 months and from the supplier price\n"
+"               lists, per unit of the medicine (tablet, capsule…). The cheapest supplier is in green; red: the\n"
+"               margin on the public sale price is below the minimum."
+msgstr "Les prix viennent des commandes confirmées des 12 derniers mois et des tarifs des fournisseurs, à l'unité du médicament (comprimé, gélule…). Le fournisseur le moins cher est en vert ; en rouge : la marge sur le prix de vente public est sous le minimum."
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur_ligne__product_id model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_prix_fournisseur__product_tmpl_id
+msgid "Product"
+msgstr "Produit"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model,name:chantrea_pharmacie_achats.model_product_product
+msgid "Product Variant"
+msgstr "Variante de produit"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,help:chantrea_pharmacie_achats.field_purchase_order_line__chantrea_prix_vente
+msgid "Public sale price of the medicine per unit, excluding taxes."
+msgstr "Prix de vente public du médicament à l'unité, hors taxes."
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,help:chantrea_pharmacie_achats.field_chantrea_prix_fournisseur__prix_vente
+msgid "Public sale price, excluding taxes."
+msgstr "Prix de vente public, hors taxes."
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model,name:chantrea_pharmacie_achats.model_purchase_order
+msgid "Purchase Order"
+msgstr "Commande fournisseur"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model,name:chantrea_pharmacie_achats.model_purchase_order_line
+msgid "Purchase Order Line"
+msgstr "Ligne de commande fournisseur"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_confirmation_prix__order_id
+msgid "Purchase order"
+msgstr "Commande fournisseur"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur_ligne__purchase_line_id
+msgid "Purchase order line"
+msgstr "Ligne de commande fournisseur"
+
+#. module: chantrea_pharmacie_achats
+#. odoo-python
+#: code:addons/chantrea_pharmacie_achats/models/achat_groupe.py:0 model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_achat_groupe__commande_ids model:ir.ui.menu,name:chantrea_pharmacie_achats.menu_commandes model_terms:ir.ui.view,arch_db:chantrea_pharmacie_achats.achat_groupe_view_form
+msgid "Purchase orders"
+msgstr "Commandes fournisseur"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,help:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur_ligne__prix_unite
+msgid "Purchase price of the original order, per unit (cost if none)."
+msgstr "Prix d'achat de la commande d'origine, à l'unité (coût à défaut)."
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,help:chantrea_pharmacie_achats.field_purchase_order_line__chantrea_prix_unite
+msgid "Purchase price per unit of the medicine (tablet, capsule…), discount deducted, in the currency of the company."
+msgstr "Prix d'achat à l'unité du médicament (comprimé, gélule…), remise déduite, dans la devise de la société."
+
+#. module: chantrea_pharmacie_achats
+#. odoo-python
+#: code:addons/chantrea_pharmacie_achats/wizard/confirmation_prix.py:0
+msgid "Purchase prices accepted by %(user)s despite a low margin: %(lines)s"
+msgstr "Prix d'achat acceptés par %(user)s malgré une marge faible : %(lines)s"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.constraint,message:chantrea_pharmacie_achats.constraint_res_company_check_chantrea_achats
+msgid "Purchase settings cannot be negative."
+msgstr "Les réglages d'achat ne peuvent pas être négatifs."
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.ui.menu,name:chantrea_pharmacie_achats.menu_achats_racine model_terms:ir.ui.view,arch_db:chantrea_pharmacie_achats.res_config_settings_view_form
+msgid "Purchases"
+msgstr "Achats"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_achat_groupe_ligne__quantite model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur_ligne__quantite
+msgid "Quantity"
+msgstr "Quantité"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur__motif
+msgid "Reason"
+msgstr "Motif"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur__motif_abandon
+msgid "Reason for writing off"
+msgstr "Motif de l'abandon"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_achat_groupe_ligne__quantite_recue model:ir.model.fields.selection,name:chantrea_pharmacie_achats.selection__chantrea_achat_groupe__state__done model_terms:ir.ui.view,arch_db:chantrea_pharmacie_achats.achat_groupe_view_search
+msgid "Received"
+msgstr "Reçu"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur__montant_recu
+msgid "Received (excl. tax)"
+msgstr "Reçu (HT)"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_achat_groupe__pharmacie_reception_id
+msgid "Received by"
+msgstr "Reçu par"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_achat_groupe_ligne__quantite_repartie
+msgid "Received for this pharmacy"
+msgstr "Reçu pour cette pharmacie"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_res_company__chantrea_avoir_relance_jours model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_res_config_settings__chantrea_avoir_relance_jours
+msgid "Remind of a supplier credit after (days)"
+msgstr "Relancer un avoir fournisseur après (jours)"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur__relance_le
+msgid "Reminded on"
+msgstr "Relancé le"
+
+#. module: chantrea_pharmacie_achats
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_achats.res_config_settings_view_form
+msgid "Reminder when a credit from a supplier is still expected this many days after a return. 0: no reminder."
+msgstr "Relance quand un avoir d'un fournisseur est toujours attendu ce nombre de jours après un retour. 0 : pas de relance."
+
+#. module: chantrea_pharmacie_achats
+#. odoo-python
+#: code:addons/chantrea_pharmacie_achats/models/achat_groupe.py:0
+msgid "Requests for quotation created: %s"
+msgstr "Demandes de prix créées : %s"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_achat_groupe__activity_user_id model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur__activity_user_id
+msgid "Responsible User"
+msgstr "Utilisateur responsable"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur__picking_id
+msgid "Return"
+msgstr "Retour"
+
+#. module: chantrea_pharmacie_achats
+#. odoo-python
+#: code:addons/chantrea_pharmacie_achats/models/avoir.py:0
+msgid "Return %s"
+msgstr "Retour %s"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model,name:chantrea_pharmacie_achats.model_chantrea_retour_fournisseur
+msgid "Return to supplier"
+msgstr "Retour au fournisseur"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,help:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur_ligne__quantite_deduite
+msgid "Returned before the supplier's bill: the bill of the order is for less, no credit note is needed."
+msgstr "Rendu avant la facture du fournisseur : la facture de la commande est moins élevée, aucun avoir n'est nécessaire."
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur__date
+msgid "Returned on"
+msgstr "Rendu le"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_achat_groupe__message_has_sms_error model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Erreur d'envoi SMS"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_prix_fournisseur__prix_vente model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_purchase_order_line__chantrea_prix_vente
+msgid "Sale price per unit"
+msgstr "Prix de vente à l'unité"
+
+#. module: chantrea_pharmacie_achats
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_achats.achat_groupe_view_form
+msgid "Set to draft"
+msgstr "Remettre en brouillon"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_achats.selection__chantrea_avoir_fournisseur__state__recu model_terms:ir.ui.view,arch_db:chantrea_pharmacie_achats.avoir_fournisseur_view_search
+msgid "Settled"
+msgstr "Réglé"
+
+#. module: chantrea_pharmacie_achats
+#. odoo-python
+#: code:addons/chantrea_pharmacie_achats/models/achat_groupe.py:0
+msgid "Share of %(pharmacy)s in the grouped purchase %(purchase)s, received with %(reception)s."
+msgstr "Part de %(pharmacy)s dans l'achat groupé %(purchase)s, reçue avec %(reception)s."
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,help:chantrea_pharmacie_achats.field_chantrea_achat_groupe_ligne__quantite_repartie
+msgid "Share of this pharmacy in the receptions so far (sent by transfer, or kept by the pharmacy that receives)."
+msgstr "Part de cette pharmacie dans les réceptions jusqu'ici (envoyée par transfert, ou gardée par la pharmacie qui reçoit)."
+
+#. module: chantrea_pharmacie_achats
+#. odoo-python
+#: code:addons/chantrea_pharmacie_achats/models/achat_groupe.py:0
+msgid "Some purchase prices leave a margin below the minimum: tick \"I accept the prices with a low margin\" or change them."
+msgstr "Des prix d'achat laissent une marge sous le minimum : cochez « J'accepte les prix à marge faible » ou modifiez-les."
+
+#. module: chantrea_pharmacie_achats
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_achats.achat_groupe_view_form
+msgid ""
+"Some purchase prices leave a margin on the public sale price below the minimum (red lines).\n"
+"                    Tick \"I accept the prices with a low margin\" to confirm the orders, or change the prices with the\n"
+"                    supplier."
+msgstr "Des prix d'achat laissent une marge sur le prix de vente public sous le minimum (lignes en rouge). Cochez « J'accepte les prix à marge faible » pour confirmer les commandes, ou modifiez les prix avec le fournisseur."
+
+#. module: chantrea_pharmacie_achats
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_achats.purchase_order_form
+msgid ""
+"Some purchase prices leave a margin on the public sale price below the minimum (red lines):\n"
+"                    a pharmacies manager accepts them when confirming."
+msgstr "Des prix d'achat laissent une marge sur le prix de vente public sous le minimum (lignes en rouge) : un manager des pharmacies les accepte en confirmant."
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,help:chantrea_pharmacie_achats.field_chantrea_achat_groupe__prix_acceptes
+msgid "Some purchase prices leave a margin on the public sale price below the minimum."
+msgstr "Des prix d'achat laissent une marge sur le prix de vente public sous le minimum."
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_achat_groupe__state model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_achat_groupe_ligne__state model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur__state model_terms:ir.ui.view,arch_db:chantrea_pharmacie_achats.achat_groupe_view_search model_terms:ir.ui.view,arch_db:chantrea_pharmacie_achats.avoir_fournisseur_view_search
+msgid "Status"
+msgstr "Statut"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,help:chantrea_pharmacie_achats.field_chantrea_achat_groupe__activity_state model:ir.model.fields,help:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Statut basé sur les activités\n"
+"En retard : la date d'échéance est déjà dépassée\n"
+"Aujourd'hui : la date d'activité est aujourd'hui\n"
+"Planifiée : activités futures"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur__reste
+msgid "Still expected"
+msgstr "Encore attendu"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model,name:chantrea_pharmacie_achats.model_stock_move
+msgid "Stock Move"
+msgstr "Mouvement de stock"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_achat_groupe__partner_id model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur__partner_id model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_prix_fournisseur__partner_id model_terms:ir.ui.view,arch_db:chantrea_pharmacie_achats.achat_groupe_view_search model_terms:ir.ui.view,arch_db:chantrea_pharmacie_achats.avoir_fournisseur_view_search model_terms:ir.ui.view,arch_db:chantrea_pharmacie_achats.prix_fournisseur_view_search
+msgid "Supplier"
+msgstr "Fournisseur"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model,name:chantrea_pharmacie_achats.model_product_supplierinfo
+msgid "Supplier Pricelist"
+msgstr "Tarif fournisseur"
+
+#. module: chantrea_pharmacie_achats
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_achats.avoir_fournisseur_view_form
+msgid "Supplier credit"
+msgstr "Avoir fournisseur"
+
+#. module: chantrea_pharmacie_achats
+#. odoo-python
+#: code:addons/chantrea_pharmacie_achats/models/avoir.py:0
+msgid "Supplier credit still expected"
+msgstr "Avoir fournisseur toujours attendu"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.actions.act_window,name:chantrea_pharmacie_achats.action_avoirs_fournisseur model:ir.ui.menu,name:chantrea_pharmacie_achats.menu_avoirs_fournisseur model_terms:ir.ui.view,arch_db:chantrea_pharmacie_achats.avoir_fournisseur_view_list model_terms:ir.ui.view,arch_db:chantrea_pharmacie_achats.avoir_fournisseur_view_pivot model_terms:ir.ui.view,arch_db:chantrea_pharmacie_achats.avoir_fournisseur_view_search
+msgid "Supplier credits"
+msgstr "Avoirs fournisseur"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,help:chantrea_pharmacie_achats.field_chantrea_achat_groupe_ligne__prix_unite
+msgid "Supplier price for the total quantity of the grouped purchase, per unit."
+msgstr "Prix du fournisseur pour la quantité totale de l'achat groupé, à l'unité."
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.actions.act_window,name:chantrea_pharmacie_achats.action_prix_fournisseurs model:ir.ui.menu,name:chantrea_pharmacie_achats.menu_prix_fournisseurs model_terms:ir.ui.view,arch_db:chantrea_pharmacie_achats.prix_fournisseur_view_list model_terms:ir.ui.view,arch_db:chantrea_pharmacie_achats.prix_fournisseur_view_search model_terms:ir.ui.view,arch_db:chantrea_pharmacie_achats.purchase_order_form
+msgid "Supplier prices"
+msgstr "Prix fournisseurs"
+
+#. module: chantrea_pharmacie_achats
+#. odoo-python
+#: code:addons/chantrea_pharmacie_achats/models/purchase_order.py:0
+msgid "Supplier prices for %s"
+msgstr "Prix fournisseurs pour %s"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model,name:chantrea_pharmacie_achats.model_chantrea_prix_fournisseur
+msgid "Supplier prices of a medicine"
+msgstr "Prix fournisseurs d'un médicament"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,help:chantrea_pharmacie_achats.field_chantrea_prix_fournisseur__prix_reference
+msgid "The lower of the last price and the price list."
+msgstr "Le plus bas du dernier prix et du tarif."
+
+#. module: chantrea_pharmacie_achats
+#. odoo-python
+#: code:addons/chantrea_pharmacie_achats/models/achat_groupe.py:0
+msgid "The orders of %s are already created."
+msgstr "Les commandes de %s sont déjà créées."
+
+#. module: chantrea_pharmacie_achats
+#. odoo-python
+#: code:addons/chantrea_pharmacie_achats/models/achat_groupe.py:0
+msgid "The pharmacy that receives must be one of the pharmacies of the purchase."
+msgstr "La pharmacie qui reçoit doit être l'une des pharmacies de l'achat."
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,help:chantrea_pharmacie_achats.field_chantrea_achat_groupe__pharmacie_reception_id
+msgid "The pharmacy where the supplier delivers everything; it sends their share to the other pharmacies."
+msgstr "La pharmacie où le fournisseur livre tout ; elle envoie leur part aux autres pharmacies."
+
+#. module: chantrea_pharmacie_achats
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_achats.avoir_fournisseur_view_form
+msgid "The supplier will not give this credit: it becomes a loss. Continue?"
+msgstr "Le fournisseur ne fera pas cet avoir : il devient une perte. Continuer ?"
+
+#. module: chantrea_pharmacie_achats
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_achats.confirmation_prix_view_form
+msgid ""
+"These purchase prices leave a margin on the public sale price below the minimum set in the\n"
+"                    settings. Check them with the supplier, or change the sale price, before confirming."
+msgstr "Ces prix d'achat laissent une marge sur le prix de vente public sous le minimum des réglages. Vérifiez-les avec le fournisseur, ou changez le prix de vente, avant de confirmer."
+
+#. module: chantrea_pharmacie_achats
+#. odoo-python
+#: code:addons/chantrea_pharmacie_achats/models/avoir.py:0
+msgid "This credit is not expected any more."
+msgstr "Cet avoir n'est plus attendu."
+
+#. module: chantrea_pharmacie_achats
+#. odoo-python
+#: code:addons/chantrea_pharmacie_achats/wizard/confirmation_prix.py:0
+msgid "Tick the box to accept these purchase prices, or change them."
+msgstr "Cochez la case pour accepter ces prix d'achat, ou modifiez-les."
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,help:chantrea_pharmacie_achats.field_chantrea_achat_groupe_ligne__besoin
+msgid "To bring the stock back to its maximum (supplier lead time + stock to keep), rounded up to the supplier's unit."
+msgstr "Pour ramener le stock à son maximum (délai fournisseur + stock à garder), arrondi à l'unité du fournisseur."
+
+#. module: chantrea_pharmacie_achats
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_achats.avoir_fournisseur_view_search
+msgid "To receive"
+msgstr "À recevoir"
+
+#. module: chantrea_pharmacie_achats
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_achats.achat_groupe_ligne_view_list model_terms:ir.ui.view,arch_db:chantrea_pharmacie_achats.achat_groupe_view_form model_terms:ir.ui.view,arch_db:chantrea_pharmacie_achats.achat_groupe_view_list model_terms:ir.ui.view,arch_db:chantrea_pharmacie_achats.avoir_fournisseur_view_form model_terms:ir.ui.view,arch_db:chantrea_pharmacie_achats.avoir_fournisseur_view_list
+msgid "Total"
+msgstr "Total"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model,name:chantrea_pharmacie_achats.model_stock_picking
+msgid "Transfer"
+msgstr "Transfert"
+
+#. module: chantrea_pharmacie_achats
+#. odoo-python
+#: code:addons/chantrea_pharmacie_achats/models/achat_groupe.py:0 model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_achat_groupe__transfert_ids model_terms:ir.ui.view,arch_db:chantrea_pharmacie_achats.achat_groupe_view_form
+msgid "Transfers"
+msgstr "Transferts"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_achat_groupe__nb_transferts
+msgid "Transfers to pharmacies"
+msgstr "Transferts vers les pharmacies"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,help:chantrea_pharmacie_achats.field_chantrea_achat_groupe__activity_exception_decoration model:ir.model.fields,help:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Type d'activité d'exception enregistrée."
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_achat_groupe_ligne__uom_id model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur_ligne__uom_id model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_prix_fournisseur__uom_id
+msgid "Unit"
+msgstr "Unité"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_achat_groupe__website_message_ids model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur__website_message_ids
+msgid "Website Messages"
+msgstr "Messages du site web"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,help:chantrea_pharmacie_achats.field_chantrea_achat_groupe__website_message_ids model:ir.model.fields,help:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur__website_message_ids
+msgid "Website communication history"
+msgstr "Historique de communication du site web"
+
+#. module: chantrea_pharmacie_achats
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_achats.avoir_fournisseur_view_form
+msgid "Why the supplier will not give this credit…"
+msgstr "Pourquoi le fournisseur ne fera pas cet avoir…"
+
+#. module: chantrea_pharmacie_achats
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_achats.avoir_fournisseur_view_form
+msgid "Write off"
+msgstr "Abandonner"
+
+#. module: chantrea_pharmacie_achats
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_achats.avoir_fournisseur_view_form
+msgid "Write-off"
+msgstr "Abandon"
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur__abandonne model:ir.model.fields.selection,name:chantrea_pharmacie_achats.selection__chantrea_avoir_fournisseur__state__abandonne model_terms:ir.ui.view,arch_db:chantrea_pharmacie_achats.avoir_fournisseur_view_search
+msgid "Written off"
+msgstr "Abandonné"
+
+#. module: chantrea_pharmacie_achats
+#. odoo-python
+#: code:addons/chantrea_pharmacie_achats/models/achat_groupe.py:0 code:addons/chantrea_pharmacie_achats/models/avoir.py:0
+msgid "id"
+msgstr "id"

@@ -114,7 +114,7 @@ class PurchaseOrder(models.Model):
         self.ensure_one()
         action = self.env["ir.actions.actions"]._for_xml_id("chantrea_pharmacie_achats.action_prix_fournisseurs")
         action["domain"] = [("product_id", "in", self.order_line.product_id.ids)]
-        action["context"] = {"search_default_groupe_produit": 1}
+        action["context"] = {}
         action["display_name"] = self.env._("Supplier prices for %s", self.name)
         return action
 

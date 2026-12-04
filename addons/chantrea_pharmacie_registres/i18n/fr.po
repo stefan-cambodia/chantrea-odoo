@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 06:07+0000\n"
+"POT-Creation-Date: 2026-12-04 14:55+0000\n"
 "PO-Revision-Date: 2026-11-30 10:56+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -796,7 +796,7 @@ msgid "Customer record of the patient, if they have one."
 msgstr "Fiche client du patient, s'il en a une."
 
 #. module: chantrea_pharmacie_registres
-#: model:ir.model.fields.selection,name:chantrea_pharmacie_registres.selection__chantrea_retour_fournisseur__motif__damaged
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_registres.selection__chantrea_retour_fournisseur__motif__damaged model:ir.model.fields.selection,name:chantrea_pharmacie_registres.selection__stock_picking__chantrea_retour_motif__damaged
 msgid "Damaged"
 msgstr "Abîmé"
 
@@ -1093,7 +1093,7 @@ msgstr "Prévu par jour"
 
 #. module: chantrea_pharmacie_registres
 #. odoo-python
-#: code:addons/chantrea_pharmacie_registres/models/peremption.py:0 model:ir.actions.server,name:chantrea_pharmacie_registres.action_perimes model:ir.model.fields.selection,name:chantrea_pharmacie_registres.selection__chantrea_retour_fournisseur__motif__expired model:ir.ui.menu,name:chantrea_pharmacie_registres.menu_perimes model:ir.ui.menu,name:chantrea_pharmacie_registres.menu_rapport_perimes
+#: code:addons/chantrea_pharmacie_registres/models/peremption.py:0 model:ir.actions.server,name:chantrea_pharmacie_registres.action_perimes model:ir.model.fields.selection,name:chantrea_pharmacie_registres.selection__chantrea_retour_fournisseur__motif__expired model:ir.model.fields.selection,name:chantrea_pharmacie_registres.selection__stock_picking__chantrea_retour_motif__expired model:ir.ui.menu,name:chantrea_pharmacie_registres.menu_perimes model:ir.ui.menu,name:chantrea_pharmacie_registres.menu_rapport_perimes
 msgid "Expired"
 msgstr "Expirée"
 
@@ -1136,7 +1136,7 @@ msgid "Expires in %(days)s days: %(product)s, lot %(lot)s (%(pharmacy)s)"
 msgstr "Périme dans %(days)s jours : %(product)s, lot %(lot)s (%(pharmacy)s)"
 
 #. module: chantrea_pharmacie_registres
-#: model:ir.model.fields.selection,name:chantrea_pharmacie_registres.selection__chantrea_retour_fournisseur__motif__short
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_registres.selection__chantrea_retour_fournisseur__motif__short model:ir.model.fields.selection,name:chantrea_pharmacie_registres.selection__stock_picking__chantrea_retour_motif__short
 msgid "Expires soon"
 msgstr "Périme bientôt"
 
@@ -2121,7 +2121,7 @@ msgid "Only whether the patient was told can be changed on a recalled sale."
 msgstr "Sur une vente rappelée, seul le suivi du patient (prévenu ou non) peut être modifié."
 
 #. module: chantrea_pharmacie_registres
-#: model:ir.model.fields.selection,name:chantrea_pharmacie_registres.selection__chantrea_destruction__methode__other model:ir.model.fields.selection,name:chantrea_pharmacie_registres.selection__chantrea_inventaire_ligne__motif__other model:ir.model.fields.selection,name:chantrea_pharmacie_registres.selection__chantrea_retour_fournisseur__motif__other
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_registres.selection__chantrea_destruction__methode__other model:ir.model.fields.selection,name:chantrea_pharmacie_registres.selection__chantrea_inventaire_ligne__motif__other model:ir.model.fields.selection,name:chantrea_pharmacie_registres.selection__chantrea_retour_fournisseur__motif__other model:ir.model.fields.selection,name:chantrea_pharmacie_registres.selection__stock_picking__chantrea_retour_motif__other
 msgid "Other"
 msgstr "Autre"
 
@@ -2486,7 +2486,7 @@ msgid "Recall %(recall)s: put aside lot(s) %(lots)s"
 msgstr "Rappel %(recall)s : mettre de côté le(s) lot(s) %(lots)s"
 
 #. module: chantrea_pharmacie_registres
-#: model:ir.model.fields.selection,name:chantrea_pharmacie_registres.selection__chantrea_retour_fournisseur__motif__recall
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_registres.selection__chantrea_retour_fournisseur__motif__recall model:ir.model.fields.selection,name:chantrea_pharmacie_registres.selection__stock_picking__chantrea_retour_motif__recall
 msgid "Recall by the manufacturer or the Ministry"
 msgstr "Rappel par le fabricant ou le ministère"
 
@@ -2708,6 +2708,11 @@ msgstr "Retour"
 #: code:addons/chantrea_pharmacie_registres/wizard/retour_fournisseur.py:0
 msgid "Return prepared by %(user)s: %(lots)s"
 msgstr "Retour préparé par %(user)s : %(lots)s"
+
+#. module: chantrea_pharmacie_registres
+#: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_stock_picking__chantrea_retour_motif
+msgid "Return reason"
+msgstr "Motif du retour"
 
 #. module: chantrea_pharmacie_registres
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_rappel__partner_id

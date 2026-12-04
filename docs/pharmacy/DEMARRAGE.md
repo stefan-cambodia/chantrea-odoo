@@ -32,6 +32,10 @@ prévu ici.
   ventes à crédit (mensuelle par défaut, ou à chaque vente), délai de retard avant accord (60 jours),
   relances (15, 30, 60 jours) ; vérifier que le taux USD/KHR du jour est saisi (facture du 1ᵉʳ du mois).
   Fidélité : *Pharmacies › Configuration › Loyalty programs* (jamais sur les médicaments).
+- Achats (lot 15) : réglages *Purchases* — marge minimale sur les achats (0 % : alerte quand le prix
+  d'achat atteint le prix de vente), écart « fournisseur moins cher » (5 %), relance des avoirs (30 jours).
+  Le pharmacien prépare les demandes de prix, seul un manager confirme ; les tarifs des fournisseurs
+  saisis dans la société mère valent pour toutes les pharmacies.
 - Tableau de bord (lot 14) : *Pharmacies › Dashboard*, pour les managers et le pharmacien responsable
   de chaque pharmacie (à renseigner sur la fiche) ; résumé hebdomadaire par courriel le lundi à 7 h
   (réglage *Dashboard*), à condition que chacun ait une adresse et que les courriels sortants marchent.
@@ -115,6 +119,12 @@ par un ajustement d'inventaire : registre des stupéfiants et valeur du stock pa
   **date imprimée sur la boîte** ; un lot périmé est refusé, un lot qui périme dans moins de 180 jours
   (réglable) demande **Accept short-dated lots** par un pharmacien.
 - Rappels de péremption chaque matin (90 et 30 jours, puis périmé) : mettre en quarantaine.
+- Achats (*Pharmacies › Purchases*) : une fois par mois, un **achat groupé** par grossiste (*Fill from needs*,
+  livré à une pharmacie qui répartit ou une commande par pharmacie) ; à la réception, la pharmacie qui
+  reçoit valide les transferts préparés vers les autres. Avant de confirmer, regarder la colonne *Cheaper
+  supplier* et les lignes rouges (marge) ; *Supplier prices* et *Low margin medicines* pour négocier.
+- Après chaque retour au fournisseur : *Purchases › Supplier credits* — créer l'avoir, le comptabiliser
+  à l'arrivée de celui du fournisseur ; relance au bout de 30 jours.
 - Lots en quarantaine : **Return to supplier** (listes *Expiring soon* et *Expired*) si le fournisseur
   les reprend, sinon *Stock and registers › Destruction reports* — procès-verbal validé devant un
   témoin (et un représentant des autorités pour les stupéfiants), PDF à faire signer.
