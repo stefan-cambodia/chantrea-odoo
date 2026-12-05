@@ -11,6 +11,7 @@
 #         CHANTREA_ENV=.env.pharmacie scripts/donnees_demo_pharmacie.sh --conseil      # lot 12 seul
 #         CHANTREA_ENV=.env.pharmacie scripts/donnees_demo_pharmacie.sh --clients      # lot 13 seul
 #         CHANTREA_ENV=.env.pharmacie scripts/donnees_demo_pharmacie.sh --achats       # lot 15 seul
+#         CHANTREA_ENV=.env.pharmacie scripts/donnees_demo_pharmacie.sh --tiers        # lot 17 seul
 #         DEMO_JOURS=60 … (nombre de jours d'historique, 42 par défaut)
 # Ne jamais lancer sur un serveur.
 set -euo pipefail
@@ -56,6 +57,10 @@ if [ "${1:-}" = "--achats" ]; then
   shell < scripts/lib/donnees_demo_pharmacie_achats.py
   exit 0
 fi
+if [ "${1:-}" = "--tiers" ]; then
+  shell < scripts/lib/donnees_demo_pharmacie_tiers.py
+  exit 0
+fi
 if [ "${1:-}" != "--ventes" ]; then
   shell < scripts/lib/donnees_demo_pharmacie.py
 fi
@@ -75,3 +80,5 @@ echo "Clients pros et fidélité (lot 13)…"
 shell < scripts/lib/donnees_demo_pharmacie_clients.py
 echo "Achats groupés, prix fournisseurs et avoirs (lot 15)…"
 shell < scripts/lib/donnees_demo_pharmacie_achats.py
+echo "Tiers payant (lot 17)…"
+shell < scripts/lib/donnees_demo_pharmacie_tiers.py
