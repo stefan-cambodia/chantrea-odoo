@@ -6,8 +6,8 @@ class ChantreaDistanceMessage(models.TransientModel):
     _name = "chantrea.distance.message"
     _description = "Message to the patient"
 
-    commande_id = fields.Many2one("chantrea.commande.distance", required=True, ondelete="cascade")
-    annulation = fields.Boolean()
+    commande_id = fields.Many2one("chantrea.commande.distance", string="Order", required=True, ondelete="cascade")
+    annulation = fields.Boolean(string="Cancellation")
     texte = fields.Text(string="Message", required=True)
 
     def action_envoyer(self):

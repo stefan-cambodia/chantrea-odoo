@@ -107,7 +107,7 @@ class ChantreaCommandeDistance(models.Model):
     pos_order_id = fields.Many2one("pos.order", string="Sale", readonly=True, copy=False)
     remise_le = fields.Datetime(string="Handed over on", readonly=True, copy=False)
     relance_le = fields.Datetime(string="Reminder sent on", readonly=True, copy=False)
-    annulation_proposee = fields.Boolean(readonly=True, copy=False)
+    annulation_proposee = fields.Boolean(string="Cancellation proposed", readonly=True, copy=False)
     motif_annulation = fields.Char(string="Cancellation reason", readonly=True, copy=False)
 
     @api.depends("piece_ids")
@@ -208,7 +208,9 @@ class ChantreaCommandeDistance(models.Model):
         for commande in self:
             if commande.state not in etats:
                 raise UserError(self.env._("Remote order %(name)s is %(state)s: this step is not possible.",
-                                           name=commande.name, state=dict(ETATS)[commande.state]))
+                                           name=commande.name,
+                                           state=dict(commande._fields["state"]._description_selection(
+                                               self.env))[commande.state]))
 
     def action_preparer(self):
         self._verifier_etat("nouvelle", "preparation", "prete")
@@ -520,7 +522,8 @@ class ChantreaCommandeDistanceLigne(models.Model):
     _name = "chantrea.commande.distance.ligne"
     _description = "Remote order line"
 
-    commande_id = fields.Many2one("chantrea.commande.distance", required=True, ondelete="cascade", index=True)
+    commande_id = fields.Many2one("chantrea.commande.distance", string="Order", required=True, ondelete="cascade",
+                                  index=True)
     currency_id = fields.Many2one(related="commande_id.currency_id")
     product_id = fields.Many2one("product.product", string="Product", required=True)
     quantite = fields.Float(string="Quantity", digits="Product Unit")

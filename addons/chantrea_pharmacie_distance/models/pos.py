@@ -8,7 +8,7 @@ class PosConfig(models.Model):
     # Lus par la caisse (pos.config est chargé en entier).
     chantrea_distance_regle = fields.Selection(related="company_id.root_id.chantrea_distance_regle")
     chantrea_frais_livraison_id = fields.Many2one(
-        "product.product", compute="_compute_chantrea_frais_livraison_id")
+        "product.product", string="Delivery fee product", compute="_compute_chantrea_frais_livraison_id")
 
     def _compute_chantrea_frais_livraison_id(self):
         produit = self.env.ref("chantrea_pharmacie_distance.produit_frais_livraison", raise_if_not_found=False)

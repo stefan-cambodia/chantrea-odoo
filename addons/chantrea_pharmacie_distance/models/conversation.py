@@ -88,7 +88,7 @@ class ChantreaTelegramConversation(models.Model):
     zone_id = fields.Many2one("chantrea.distance.zone", string="Delivery zone", readonly=True)
     adresse = fields.Text(string="Address", readonly=True)
     commande_ids = fields.One2many("chantrea.commande.distance", "conversation_id", string="Orders")
-    fenetre_debut = fields.Datetime(readonly=True)
+    fenetre_debut = fields.Datetime(string="Hour started on", readonly=True)
     nb_messages = fields.Integer(string="Messages this hour", readonly=True)
     bloquee = fields.Boolean(string="Blocked", help="Messages of a blocked conversation are ignored.")
 
