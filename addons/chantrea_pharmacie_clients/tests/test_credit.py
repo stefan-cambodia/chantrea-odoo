@@ -43,10 +43,17 @@ class TestCredit(ClientsCase):
         self.assertIn("Credit limit", sans_accord.chantrea_anomalie)
         uuid = "a1b2c3d4-0000-4000-8000-000000000013"
         avec_accord = self.vente_a_credit(self.clinique, 60, uuid_commande=uuid, chantrea_credit_employe_id=self.sokha.id,
-                                          chantrea_credit_motif="Regular clinic",
-                                          chantrea_credit_jeton=jeton_validation(self.env, uuid, self.sokha.id))
+                                          chantrea_credit_motif="Regular clinic", chantrea_credit_plafond="3.00",
+                                          chantrea_credit_jeton=jeton_validation(self.env, uuid, self.sokha.id,
+                                                                                 "credit", "3.00"))
         self.assertTrue(avec_accord.chantrea_credit_verifie)
         self.assertFalse(avec_accord.chantrea_a_verifier)
+        # S21 (audit du lot 16) : un accord de 3 $ ne couvre pas 10 $ de crédit.
+        uuid = "a1b2c3d4-0000-4000-8000-000000000014"
+        trop = self.vente_a_credit(self.clinique, 200, uuid_commande=uuid, chantrea_credit_employe_id=self.sokha.id,
+                                   chantrea_credit_motif="Regular clinic", chantrea_credit_plafond="3.00",
+                                   chantrea_credit_jeton=jeton_validation(self.env, uuid, self.sokha.id, "credit", "3.00"))
+        self.assertIn("more than what", trop.chantrea_anomalie)
 
     def test_facture_en_retard(self):
         self.clinique.chantrea_plafond_credit = 1000

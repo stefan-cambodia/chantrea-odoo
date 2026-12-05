@@ -10,11 +10,19 @@ _logger = logging.getLogger(__name__)
 ESSAIS_MAX = 5
 BLOCAGE = timedelta(minutes=15)
 PORTEE_JETON = "chantrea_pharmacie_pos.validation_delivrance"
+# Une portée par objet d'accord : un jeton de délivrance ne vaut pas accord de remise ou de crédit, et
+# inversement. Remise, retour et crédit signent aussi ce que le pharmacien a approuvé (« plafond ») : le
+# serveur vérifie que la vente ne va pas au-delà (audit du lot 16).
+PORTEES = {"delivrance": PORTEE_JETON, "accord": "chantrea_pharmacie_pos.accord_remise_retour",
+           "credit": "chantrea_pharmacie_pos.accord_credit"}
+PLAFOND = re.compile(r"[0-9.|]{0,40}")
 
 
-def jeton_validation(env, delivrance_uuid, employe_id):
-    """Jeton signé (HMAC, clé de la base) : ce pharmacien a validé cette délivrance (D43)."""
-    return tools.hmac(env(su=True), PORTEE_JETON, f"{delivrance_uuid}:{employe_id}")
+def jeton_validation(env, delivrance_uuid, employe_id, objet="delivrance", plafond=""):
+    """Jeton signé (HMAC, clé de la base) : ce pharmacien a validé cette délivrance (D43), ou approuvé
+    cette remise / ce retour / ce crédit jusqu'à ce plafond (D61, D68)."""
+    message = f"{delivrance_uuid}:{employe_id}" if objet == "delivrance" else f"{delivrance_uuid}:{employe_id}:{plafond}"
+    return tools.hmac(env(su=True), PORTEES[objet], message)
 
 
 class HrEmployee(models.Model):
@@ -58,8 +66,9 @@ class HrEmployee(models.Model):
         return super()._load_pos_data_fields(config) + ["chantrea_pharmacien", "chantrea_code_validation_defini"]
 
     @api.model
-    def chantrea_verifier_code(self, employe_id, code, delivrance_uuid):
-        """Appelé par la caisse : vérifie le code de validation d'un pharmacien pour une délivrance.
+    def chantrea_verifier_code(self, employe_id, code, delivrance_uuid, objet="delivrance", plafond=""):
+        """Appelé par la caisse : vérifie le code de validation d'un pharmacien pour une délivrance, ou pour
+        une remise / un retour (« accord ») ou un crédit jusqu'à un plafond.
 
         Renvoie {"ok": True, "jeton": …} ou {"ok": False, "erreur": "code" | "bloque" | "sans_code"}.
         Après 5 codes faux, le pharmacien est bloqué 15 minutes (pas de recherche du code par essais)."""
@@ -69,6 +78,8 @@ class HrEmployee(models.Model):
         if not (employe and employe.chantrea_pharmacien and employe.company_id in self.env.user.company_ids
                 and isinstance(delivrance_uuid, str) and delivrance_uuid):
             raise AccessError(self.env._("This employee cannot approve dispensings here."))
+        if objet not in PORTEES or not isinstance(plafond, str) or not PLAFOND.fullmatch(plafond):
+            raise AccessError(self.env._("Unknown approval."))
         if not employe.chantrea_code_validation_hash:
             return {"ok": False, "erreur": "sans_code"}
         maintenant = fields.Datetime.now()
@@ -76,7 +87,7 @@ class HrEmployee(models.Model):
             return {"ok": False, "erreur": "bloque"}
         if self.env["res.users"]._crypt_context().verify(str(code or ""), employe.chantrea_code_validation_hash):
             employe.write({"chantrea_validation_echecs": 0, "chantrea_validation_bloquee_jusqu": False})
-            return {"ok": True, "jeton": jeton_validation(self.env, delivrance_uuid, employe.id)}
+            return {"ok": True, "jeton": jeton_validation(self.env, delivrance_uuid, employe.id, objet, plafond)}
         echecs = employe.chantrea_validation_echecs + 1
         if echecs >= ESSAIS_MAX:
             employe.write({"chantrea_validation_echecs": 0, "chantrea_validation_bloquee_jusqu": maintenant + BLOCAGE})

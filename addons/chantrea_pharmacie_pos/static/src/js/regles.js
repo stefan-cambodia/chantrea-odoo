@@ -161,6 +161,29 @@ export function besoinAccord(lignes, remiseMax, retourAccord) {
     return { remises, retour, requis: remises.length > 0 || retour };
 }
 
+/**
+ * Ce que le pharmacien approuve (signé par le jeton du serveur) : « plus grande remise|montant rendu hors
+ * taxes », même calcul que le serveur (pos_order.py, _chantrea_au_dela_de_l_accord).
+ * @param {Array<{qty: number, discount: number, price_unit: number}>} lignes
+ */
+export function plafondAccord(lignes) {
+    const remise = Math.max(0, ...lignes.filter((l) => l.qty > 0).map((l) => l.discount || 0));
+    const retour = lignes
+        .filter((l) => l.qty < 0)
+        .reduce((total, l) => total + Math.abs(l.qty) * (l.price_unit || 0) * (1 - (l.discount || 0) / 100), 0);
+    return `${remise.toFixed(2)}|${retour.toFixed(2)}`;
+}
+
+/** L'accord donné (plafond) couvre-t-il encore la vente ? Sinon, la caisse le redemande. */
+export function accordCouvre(plafond, lignes) {
+    const [remise, retour] = (plafond || "").split("|").map(Number);
+    if (!plafond || Number.isNaN(remise) || Number.isNaN(retour)) {
+        return false;
+    }
+    const [remiseVente, retourVente] = plafondAccord(lignes).split("|").map(Number);
+    return remiseVente <= remise + 0.001 && retourVente <= retour + 0.01;
+}
+
 // ---------------------------------------------------------------------------
 // Posologie (D63) : phrases fixes en khmer et en anglais, jamais traduites automatiquement.
 // Le khmer de ces phrases est à faire relire avec docs/RELECTURE_KM.md.

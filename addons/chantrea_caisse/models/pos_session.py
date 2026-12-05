@@ -3,7 +3,7 @@ import logging
 from markupsafe import Markup
 
 from odoo import fields, models
-from odoo.exceptions import UserError
+from odoo.exceptions import AccessError, UserError
 
 _logger = logging.getLogger(__name__)
 
@@ -32,6 +32,12 @@ class PosSession(models.Model):
     chantrea_ecart_signale = fields.Boolean(
         string="Difference to explain", readonly=True, copy=False, index=True,
         help="The cash difference is above the threshold of the till: the closing note explains it.")
+
+    def write(self, vals):
+        """Fond, comptage et écart : écrits par les méthodes de la caisse, qui les calculent (audit du lot 16)."""
+        if not self.env.su and any(champ.startswith("chantrea_") for champ in vals):
+            raise AccessError(self.env._("The cash count of a session is recorded by the till."))
+        return super().write(vals)
 
     def _chantrea_riels_du_tiroir(self):
         """Dollars et riels entrés et sortis du tiroir pendant la session.
@@ -114,9 +120,10 @@ class PosSession(models.Model):
         self.ensure_one()
         if self.state != "opening_control":
             raise UserError(self.env._("This session is already open."))
+        self.check_access("write")
         taux = self.config_id.chantrea_taux_caisse
         usd, khr = max(float(usd or 0), 0.0), max(int(khr or 0), 0)
-        self.write({"chantrea_fond_usd": usd, "chantrea_fond_khr": khr, "chantrea_fond_taux": taux})
+        self.sudo().write({"chantrea_fond_usd": usd, "chantrea_fond_khr": khr, "chantrea_fond_taux": taux})
         return self.currency_id.round(usd + (khr / taux if taux else 0.0))
 
     def chantrea_enregistrer_comptage(self, usd, khr):
@@ -124,6 +131,7 @@ class PosSession(models.Model):
         self.ensure_one()
         if self.state not in ("opened", "closing_control"):
             raise UserError(self.env._("This session is already closed."))
+        self.check_access("write")
         details = self.get_closing_control_data().get("default_cash_details")
         if not details:
             return {}
@@ -133,7 +141,7 @@ class PosSession(models.Model):
         ecart_khr = khr - int(round(riels["attendus_khr"]))
         valeur = self.currency_id.round(ecart_usd + (ecart_khr / riels["taux"] if riels["taux"] else 0.0))
         seuil = self.config_id.chantrea_ecart_signale
-        self.write({
+        self.sudo().write({
             "chantrea_comptage_fait": True, "chantrea_compte_usd": usd, "chantrea_compte_khr": khr,
             "chantrea_attendu_usd": riels["dollars_attendus"], "chantrea_attendu_khr": int(round(riels["attendus_khr"])),
             "chantrea_ecart_usd": ecart_usd, "chantrea_ecart_khr": ecart_khr, "chantrea_ecart_valeur": valeur,
@@ -145,9 +153,33 @@ class PosSession(models.Model):
 
     def update_closing_control_state_session(self, notes):
         resultat = super().update_closing_control_state_session(notes)
+        self._chantrea_controler_comptage()
         if self.chantrea_ecart_signale:
             self._chantrea_signaler_ecart(notes)
         return resultat
+
+    def close_session_from_ui(self, bank_payment_method_diff_pairs=None):
+        signale = self.chantrea_ecart_signale
+        self._chantrea_controler_comptage()
+        if self.chantrea_ecart_signale and not signale:
+            self._chantrea_signaler_ecart(self.closing_notes)
+        return super().close_session_from_ui(bank_payment_method_diff_pairs)
+
+    def _chantrea_controler_comptage(self):
+        """Le comptage en dollars et en riels doit donner le total compté qu'Odoo enregistre (et comptabilise) :
+        sans comptage par devise, ou avec un comptage qui ne correspond pas, l'écart d'Odoo fait foi et un
+        comptage différent est toujours signalé (audit du lot 16)."""
+        for session in self.sudo().filtered(lambda s: s.cash_journal_id and s.config_id.cash_control):
+            natif = session.cash_register_difference
+            if session.chantrea_comptage_fait and abs(session.chantrea_ecart_valeur - natif) <= 0.10:
+                continue
+            seuil = session.config_id.chantrea_ecart_signale
+            session.write({
+                "chantrea_ecart_valeur": natif, "chantrea_ecart_absolu": abs(natif),
+                "chantrea_ecart_signale": session.chantrea_comptage_fait or bool(seuil and abs(natif) > seuil)})
+            if session.chantrea_comptage_fait:
+                session.message_post(body=Markup("<p>%s</p>") % self.env._(
+                    "The count in dollars and riels does not match the total counted (difference %s).", natif))
 
     def _chantrea_signaler_ecart(self, notes):
         """Écart de caisse au-delà du seuil : noté sur la session (les pharmacies préviennent aussi

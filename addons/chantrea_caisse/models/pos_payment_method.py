@@ -106,7 +106,10 @@ class PosPaymentMethod(models.Model):
         if donnees.get("responseCode") != 0 or not isinstance(transaction, dict):
             # responseCode 1, errorCode 1 : pas (encore) de transaction pour ce QR code.
             return {"etat": "attente"}
-        return self._chantrea_controler_transaction(transaction, amount, currency_id)
+        resultat = self._chantrea_controler_transaction(transaction, amount, currency_id)
+        if resultat.get("etat") == "paye":
+            self.env["chantrea.khqr.verification"]._noter(self, md5, resultat, amount, currency_id)
+        return resultat
 
     def _chantrea_controler_transaction(self, transaction, amount, currency_id):
         """Le paiement trouvé doit aller au compte de la caisse, dans la devise et pour le montant du QR code."""

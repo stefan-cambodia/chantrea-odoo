@@ -137,7 +137,8 @@ class TestVente(VenteCaisseCase):
         commande = self.commande(
             [(ligne, None)], uuid_commande=uuid_commande, chantrea_accord_employe_id=self.sokha.id,
             chantrea_accord_motif="Regular customer", chantrea_lignes_effacees=effacees,
-            chantrea_accord_jeton=jeton_validation(self.env, uuid_commande, self.sokha.id))
+            chantrea_accord_plafond="20.00|0.00",
+            chantrea_accord_jeton=jeton_validation(self.env, uuid_commande, self.sokha.id, "accord", "20.00|0.00"))
         self.assertTrue(commande.chantrea_accord_verifie)
         self.assertFalse(commande.chantrea_accord_jeton, "jeton jamais conservé")
         self.assertFalse(commande.chantrea_a_verifier, commande.chantrea_anomalie)
@@ -148,6 +149,32 @@ class TestVente(VenteCaisseCase):
             chantrea_accord_motif="Regular customer", chantrea_accord_jeton=jeton_validation(self.env, uuid_commande, self.sokha.id))
         self.assertFalse(commande.chantrea_accord_verifie)
         self.assertIn("without the server checking", commande.chantrea_anomalie)
+
+    def test_accord_lie_a_ce_qui_est_approuve(self):
+        """S21 (audit du lot 16) : le jeton d'une délivrance ne vaut pas accord de remise ; un accord donné pour
+        20 % ne couvre pas 100 % ; changer l'approbateur sans jeton fait tomber la vérification."""
+        lot = self.lots[(self.paracetamol, "LOIN")]
+        ligne, _d = self.ligne(self.paracetamol, lot, 10)
+        ligne.update(discount=20, price_subtotal=0.4, price_subtotal_incl=0.4)
+        uuid_commande = str(uuid.uuid4())
+        commande = self.commande(
+            [(ligne, None)], uuid_commande=uuid_commande, chantrea_accord_employe_id=self.sokha.id,
+            chantrea_accord_motif="x", chantrea_accord_plafond="20.00|0.00",
+            chantrea_accord_jeton=jeton_validation(self.env, uuid_commande, self.sokha.id))
+        self.assertFalse(commande.chantrea_accord_verifie, "jeton de délivrance")
+        ligne, _d = self.ligne(self.paracetamol, lot, 10)
+        ligne.update(discount=100, price_subtotal=0, price_subtotal_incl=0)
+        uuid_commande = str(uuid.uuid4())
+        commande = self.commande(
+            [(ligne, None)], uuid_commande=uuid_commande, chantrea_accord_employe_id=self.sokha.id,
+            chantrea_accord_motif="x", chantrea_accord_plafond="20.00|0.00",
+            chantrea_accord_jeton=jeton_validation(self.env, uuid_commande, self.sokha.id, "accord", "20.00|0.00"))
+        self.assertTrue(commande.chantrea_accord_verifie)
+        self.assertIn("larger than what", commande.chantrea_anomalie)
+        commande.write({"chantrea_accord_employe_id": self.dara.id})
+        self.assertFalse(commande.chantrea_accord_verifie)
+        commande.with_user(self.caissier_pp).write({"chantrea_a_verifier": False, "chantrea_anomalie": False})
+        self.assertTrue(commande.chantrea_a_verifier and commande.chantrea_anomalie, "valeurs du caissier ignorées")
 
     def test_alerte_retours_hebdomadaire(self):
         """D61 : un employé dont les retours dépassent 5 % de ses ventes est signalé aux managers."""

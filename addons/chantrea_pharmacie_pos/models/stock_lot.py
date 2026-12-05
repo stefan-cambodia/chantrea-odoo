@@ -34,7 +34,8 @@ class StockLot(models.Model):
         # une boîte restée sur l'étagère et la refuse en le disant (D54).
         produits = [produit["id"] for produit in data["product.product"]] if "product.product" in data else None
         en_stock = [("id", "in", list(self._chantrea_quantites_caisse(config, produits)))]
-        rappeles = [("chantrea_rappele", "=", True)]
+        # Lots communs ou de la pharmacie de la caisse : pas les lots propres aux autres pharmacies (audit du lot 16).
+        rappeles = ["&", ("chantrea_rappele", "=", True), ("company_id", "in", [False, config.company_id.id])]
         if produits is not None:
             rappeles = ["&", ("product_id", "in", produits), *rappeles]
         return ["|", *en_stock, *rappeles]

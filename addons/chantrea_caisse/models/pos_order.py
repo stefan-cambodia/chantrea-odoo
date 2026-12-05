@@ -56,12 +56,50 @@ class PosPayment(models.Model):
         methode = self.payment_method_id
         return methode.payment_method_type == "qr_code" and methode.qr_code_method == "emv_qr" and not self.is_change
 
+    # Écrits par le serveur seulement (vérification Bakong) : jamais crus de la caisse (audit du lot 16).
+    _CHANTREA_CHAMPS_KHQR = ("chantrea_khqr_etat", "chantrea_khqr_payeur", "chantrea_khqr_verifie_le")
+
     @api.model_create_multi
     def create(self, vals_list):
+        if not self.env.su:
+            for vals in vals_list:
+                for champ in self._CHANTREA_CHAMPS_KHQR:
+                    vals.pop(champ, None)
         paiements = super().create(vals_list)
         for paiement in paiements.filtered(lambda p: p._chantrea_est_khqr() and not p.chantrea_khqr_etat):
-            paiement.chantrea_khqr_etat = "bakong" if paiement.transaction_id else "manuel"
+            paiement._chantrea_rattacher_verification()
         return paiements
+
+    def write(self, vals):
+        # La caisse renvoie tous les champs d'un paiement : l'état de la vérification venu d'elle est ignoré, et
+        # l'empreinte d'un paiement KHQR déjà enregistré ne change plus (il resterait sans revérification).
+        if not self.env.su:
+            vals = {champ: valeur for champ, valeur in vals.items() if champ not in self._CHANTREA_CHAMPS_KHQR}
+            if "chantrea_khqr_md5" in vals and self.filtered("chantrea_khqr_etat"):
+                vals.pop("chantrea_khqr_md5")
+        return super().write(vals)
+
+    def _chantrea_montant_couvert(self, montant, devise):
+        """Le montant payé à Bakong couvre-t-il ce paiement ? En riels : au taux de la caisse, 2 % de marge."""
+        self.ensure_one()
+        if devise == self.currency_id:
+            return self.currency_id.compare_amounts(montant, self.amount) >= 0
+        taux = self.pos_order_id.config_id.chantrea_taux_caisse or self.pos_order_id.chantrea_taux
+        return bool(taux) and montant >= self.amount * taux * 0.98
+
+    def _chantrea_rattacher_verification(self):
+        """« Vérifié par Bakong » seulement avec une vérification du serveur pour ce QR code, qui couvre le
+        montant et n'a servi à aucun autre paiement ; sinon « confirmé par la caissière », revérifié la nuit."""
+        self.ensure_one()
+        verification = self.env["chantrea.khqr.verification"].sudo().search(
+            [("md5", "=", self.chantrea_khqr_md5 or "-"), ("paiement_id", "=", False)], limit=1)
+        if verification and self._chantrea_montant_couvert(verification.montant, verification.devise_id):
+            verification.paiement_id = self
+            self.sudo().write({"chantrea_khqr_etat": "bakong", "transaction_id": verification.hash,
+                               "chantrea_khqr_payeur": verification.payeur,
+                               "chantrea_khqr_verifie_le": verification.create_date})
+        else:
+            self.sudo().chantrea_khqr_etat = "manuel"
 
     @api.model
     def _cron_chantrea_reverifier_khqr(self, heures_min=2, jours_max=3):
@@ -84,6 +122,14 @@ class PosPayment(models.Model):
                 paiement.chantrea_khqr_md5, paiement.chantrea_montant_khr if en_riels else paiement.amount,
                 khr.id if en_riels else paiement.currency_id.id)
             etat = resultat.get("etat")
+            if etat == "paye" and (
+                    self.search_count([("id", "!=", paiement.id), ("chantrea_khqr_etat", "=", "bakong"), "|",
+                                       ("chantrea_khqr_md5", "=", paiement.chantrea_khqr_md5),
+                                       ("transaction_id", "=", resultat.get("hash") or "-")])
+                    or (en_riels and not paiement._chantrea_montant_couvert(
+                        paiement.chantrea_montant_khr, khr))):
+                # Paiement Bakong déjà compté pour une autre vente, ou QR code en riels trop petit pour la vente.
+                etat = "ecart"
             if etat == "paye":
                 paiement.write({"chantrea_khqr_etat": "bakong", "transaction_id": resultat.get("hash"),
                                 "chantrea_khqr_payeur": resultat.get("payeur"), "chantrea_khqr_verifie_le": maintenant})

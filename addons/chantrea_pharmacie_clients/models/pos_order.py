@@ -1,6 +1,8 @@
 """Ventes à crédit au compte client (D67), plafond et accord du pharmacien (D68)."""
 from odoo import api, fields, models
 
+from odoo.addons.chantrea_pharmacie_pos.models.pos_order import PosOrder as PosOrderPharmacie
+
 
 class PosOrder(models.Model):
     _inherit = "pos.order"
@@ -14,6 +16,8 @@ class PosOrder(models.Model):
     chantrea_credit_motif = fields.Char(string="Reason for the credit", readonly=True, copy=False)
     # Jeton signé par le serveur (D43) : reçu de la caisse, contrôlé, jamais conservé.
     chantrea_credit_jeton = fields.Char(string="Credit approval token", copy=False)
+    chantrea_credit_plafond = fields.Char(string="Credit approved up to", readonly=True, copy=False,
+                                          help="Amount on credit approved by the pharmacist (signed by the token).")
     chantrea_credit_verifie = fields.Boolean(
         string="Credit approval checked by the server", readonly=True, copy=False)
 
@@ -23,26 +27,10 @@ class PosOrder(models.Model):
             commande.chantrea_credit = sum(commande.payment_ids.filtered(
                 lambda p: p.payment_method_id.type == "pay_later").mapped("amount"))
 
-    @api.model_create_multi
-    def create(self, vals_list):
-        for vals in vals_list:
-            jeton = vals.pop("chantrea_credit_jeton", None)
-            vals["chantrea_credit_verifie"] = self._chantrea_accord_valide(
-                jeton, vals.get("uuid"), vals.get("chantrea_credit_employe_id"))
-        return super().create(vals_list)
-
-    def write(self, vals):
-        vals = dict(vals)
-        jeton = vals.pop("chantrea_credit_jeton", None)
-        vals.pop("chantrea_credit_verifie", None)
-        if jeton is None:
-            return super().write(vals)
-        resultat = True
-        for commande in self:
-            employe = vals.get("chantrea_credit_employe_id", commande.chantrea_credit_employe_id.id)
-            resultat &= super(PosOrder, commande).write(
-                {**vals, "chantrea_credit_verifie": commande._chantrea_accord_valide(jeton, commande.uuid, employe)})
-        return resultat
+    # Accord de crédit : jeton propre (portée « credit »), lié au montant approuvé (audit du lot 16).
+    _CHANTREA_ACCORDS = PosOrderPharmacie._CHANTREA_ACCORDS + [(
+        "chantrea_credit_employe_id", "chantrea_credit_plafond", "chantrea_credit_jeton", "chantrea_credit_verifie",
+        "credit")]
 
     @api.model
     def _process_order(self, order, existing_order):
@@ -72,6 +60,12 @@ class PosOrder(models.Model):
 
     def _chantrea_anomalies(self):
         anomalies = super()._chantrea_anomalies()
+        # Tarif pro appliqué à un autre client que celui qui l'a (D67, audit du lot 16).
+        if self.pricelist_id.chantrea_tarif_pro and \
+                self.pricelist_id != self.partner_id.commercial_partner_id.sudo().chantrea_tarif_id:
+            anomalies.append(self.env._("Professional pricelist %(pricelist)s used for %(customer)s, who does not have it.",
+                                        pricelist=self.pricelist_id.name,
+                                        customer=self.partner_id.display_name or self.env._("a walk-in customer")))
         if self.chantrea_credit <= 0:
             return anomalies
         client = self.partner_id.commercial_partner_id
@@ -86,4 +80,13 @@ class PosOrder(models.Model):
                 and not self.chantrea_credit_verifie):
             anomalies.append(self.env._("Credit approved by %s without the server checking their validation code "
                                         "(offline, or no code).", self.chantrea_credit_employe_id.name))
+        if self.chantrea_credit_employe_id:
+            try:
+                approuve = float(self.chantrea_credit_plafond or "")
+            except ValueError:
+                approuve = -1.0
+            if self.chantrea_credit > approuve + 0.01:
+                anomalies.append(self.env._("%(amount)s on credit, more than what %(name)s approved (%(approved)s).",
+                                            amount=self.chantrea_credit, name=self.chantrea_credit_employe_id.name,
+                                            approved=self.chantrea_credit_plafond or "?"))
         return anomalies

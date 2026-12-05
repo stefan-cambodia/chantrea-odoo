@@ -3,6 +3,7 @@ from odoo import fields
 from odoo.exceptions import ValidationError
 from odoo.tests import HttpCase, new_test_user, tagged
 
+from odoo.addons.chantrea_pharmacie_clients.tests.common import ClientsCase
 from odoo.addons.chantrea_pharmacie_pos.tests.common import CaissePharmacieCase
 
 
@@ -57,3 +58,23 @@ class TestFidelite(CaissePharmacieCase, HttpCase):
         self.assertFalse(self.env["loyalty.card"].search([("partner_id", "=", clinique.id)]), "client pro exclu")
 
 
+
+
+@tagged("post_install", "-at_install", "chantrea")
+class TestAuditFidelite(ClientsCase):
+    """S25 (audit du lot 16) : une remise de fidélité plus grande que la part hors médicaments est signalée."""
+
+    def test_remise_de_fidelite_sur_des_medicaments(self):
+        programme = self.env["loyalty.program"].create({
+            "name": "Points (audit)", "program_type": "loyalty", "trigger": "auto", "applies_on": "both",
+            "pos_ok": True, "sale_ok": False,
+            "rule_ids": [(5, 0, 0), (0, 0, {"reward_point_mode": "money", "reward_point_amount": 10})],
+            "reward_ids": [(5, 0, 0), (0, 0, {"reward_type": "discount", "discount": 50, "discount_mode": "percent",
+                                              "discount_applicability": "order", "required_points": 1})]})
+        recompense = programme.reward_ids
+        remise, _d = self.ligne(recompense.discount_line_product_id, self.lots[(self.paracetamol, "LOIN")], 1)
+        remise.update(price_unit=-2.0, price_subtotal=-2.0, price_subtotal_incl=-2.0, is_reward_line=True,
+                      reward_id=recompense.id, pack_lot_ids=[])
+        commande = self.commande([self.ligne(self.paracetamol, self.lots[(self.paracetamol, "LOIN")], 100),
+                                  (remise, None)])
+        self.assertIn("medicines were discounted", commande.chantrea_anomalie or "")

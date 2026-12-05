@@ -17,6 +17,8 @@ import { PosOrderline } from "@point_of_sale/app/models/pos_order_line";
 import {
     allergiesConcernees,
     besoinAccord,
+    accordCouvre,
+    plafondAccord,
     contreIndications,
     interactionsTrouvees,
     controleVisa,
@@ -424,12 +426,13 @@ patch(PosStore.prototype, {
             pharmaciens,
             pharmacienConnecte,
             modeValidation,
-            verifier: (employe, code, uuid) => this.data.call("hr.employee", "chantrea_verifier_code", [employe, code, uuid]),
+            verifier: (employe, code, uuid, ...objet) =>
+                this.data.call("hr.employee", "chantrea_verifier_code", [employe, code, uuid, ...objet]),
         };
     },
 
     /** Accord d'un pharmacien pour une remise au-delà du plafond ou un retour (D61). */
-    async chantreaDemanderAccord(order, besoin) {
+    async chantreaDemanderAccord(order, besoin, lignes) {
         const contexte = this.chantreaContexteValidation();
         if (!contexte.pharmaciens.length) {
             this.dialog.add(AlertDialog, {
@@ -450,7 +453,14 @@ patch(PosStore.prototype, {
         if (besoin.retour) {
             details.push(_t("Refund"));
         }
-        const accord = await makeAwaitable(this.dialog, AccordDialog, { ...contexte, details, uuid: order.uuid });
+        const plafond = plafondAccord(lignes);
+        const accord = await makeAwaitable(this.dialog, AccordDialog, {
+            ...contexte,
+            details,
+            uuid: order.uuid,
+            objet: "accord",
+            plafond,
+        });
         if (!accord) {
             return false;
         }
@@ -458,6 +468,7 @@ patch(PosStore.prototype, {
             chantrea_accord_employe_id: accord.pharmacien,
             chantrea_accord_jeton: accord.jeton || false,
             chantrea_accord_motif: accord.motif,
+            chantrea_accord_plafond: plafond,
         });
         return true;
     },
@@ -570,18 +581,19 @@ patch(OrderPaymentValidation.prototype, {
             }
             this.order.chantreaAllergiesConfirmees = true;
         }
-        // Remise au-delà du plafond ou retour : accord d'un pharmacien (D61), une fois par vente.
-        if (this.pos.chantreaPharmacie && !this.order.chantrea_accord_employe_id) {
-            const besoin = besoinAccord(
-                this.order.getOrderlines().map((line) => ({
-                    qty: line.qty,
-                    discount: line.discount,
-                    nom: line.product_id.display_name,
-                })),
-                this.pos.config.chantrea_remise_max,
-                this.pos.config.chantrea_retour_accord
-            );
-            if (besoin.requis && !(await this.pos.chantreaDemanderAccord(this.order, besoin))) {
+        // Remise au-delà du plafond ou retour : accord d'un pharmacien (D61), redemandé si la vente va au-delà
+        // de ce qu'il a approuvé (remise plus forte, retour plus gros).
+        if (this.pos.chantreaPharmacie) {
+            const lignes = this.order.getOrderlines().map((line) => ({
+                qty: line.qty,
+                discount: line.discount,
+                price_unit: line.price_unit,
+                nom: line.product_id.display_name,
+            }));
+            const besoin = besoinAccord(lignes, this.pos.config.chantrea_remise_max, this.pos.config.chantrea_retour_accord);
+            const couvert =
+                this.order.chantrea_accord_employe_id && accordCouvre(this.order.chantrea_accord_plafond, lignes);
+            if (besoin.requis && !couvert && !(await this.pos.chantreaDemanderAccord(this.order, besoin, lignes))) {
                 return false;
             }
         }

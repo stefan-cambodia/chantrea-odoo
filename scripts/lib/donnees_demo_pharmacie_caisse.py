@@ -107,10 +107,12 @@ else:
             if numero < 37:
                 pharmacien = pharmaciens.filtered(lambda e: e.company_id == commande.company_id)[:1]
                 # Jeton signé par le serveur, comme quand la caisse a vérifié le code du pharmacien (D43).
+                plafond = f"{remise:.2f}|0.00"
                 commande.write({
                     "chantrea_accord_employe_id": pharmacien.id,
                     "chantrea_accord_motif": hasard.choice(("Regular customer", "Damaged box", "Staff purchase")),
-                    "chantrea_accord_jeton": jeton_validation(env, commande.uuid, pharmacien.id)})
+                    "chantrea_accord_plafond": plafond,
+                    "chantrea_accord_jeton": jeton_validation(env, commande.uuid, pharmacien.id, "accord", plafond)})
             else:
                 sans_accord |= commande
     for commande in sans_accord:

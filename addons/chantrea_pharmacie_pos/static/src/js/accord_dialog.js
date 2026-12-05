@@ -10,6 +10,8 @@ export class AccordDialog extends DelivranceDialog {
     static props = {
         details: Array, // ce qui demande l'accord (remises, retour), en phrases
         uuid: String, // vente : le jeton du serveur lui est lié
+        objet: String, // « accord » (remise, retour) ou « credit » : portée du jeton
+        plafond: String, // ce qui est approuvé, signé par le jeton (le serveur vérifie que la vente n'en sort pas)
         pharmaciens: Array,
         pharmacienConnecte: { optional: true },
         modeValidation: { type: String, optional: true },
@@ -29,6 +31,10 @@ export class AccordDialog extends DelivranceDialog {
             erreurs: [],
         });
         this.uuid = this.props.uuid;
+    }
+
+    get objetDuJeton() {
+        return [this.props.objet, this.props.plafond];
     }
 
     get titre() {

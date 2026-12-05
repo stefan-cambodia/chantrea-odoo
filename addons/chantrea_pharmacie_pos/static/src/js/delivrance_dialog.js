@@ -137,6 +137,11 @@ export class DelivranceDialog extends Component {
         return {};
     }
 
+    /** Objet du jeton demandé au serveur, et ce qui est approuvé (audit du lot 16) : une délivrance ici. */
+    get objetDuJeton() {
+        return [];
+    }
+
     /** {jeton} si le serveur a vérifié le code, {} si le PIN de la caisse suffit, {erreur} sinon. */
     async verifierPharmacien(pharmacien) {
         if (this.sansPin) {
@@ -150,7 +155,7 @@ export class DelivranceDialog extends Component {
         }
         this.state.verification = true;
         try {
-            const resultat = await this.props.verifier(pharmacien.id, this.state.pin, this.uuid);
+            const resultat = await this.props.verifier(pharmacien.id, this.state.pin, this.uuid, ...this.objetDuJeton);
             if (resultat.ok) {
                 return { jeton: resultat.jeton };
             }

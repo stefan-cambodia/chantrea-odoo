@@ -4,6 +4,8 @@ import logging
 from odoo import api, fields, models
 from odoo.exceptions import AccessError
 
+from odoo.addons.chantrea_pharmacie.models.outils import refuser_champs_serveur
+
 _logger = logging.getLogger(__name__)
 
 TYPES_PRO = [
@@ -102,6 +104,8 @@ class ResPartner(models.Model):
 
     def write(self, vals):
         self._chantrea_verifier_manager(vals)
+        # Niveau de relance : tenu par la tâche planifiée (3 : plus de relance, 0 : tout renvoyer) (audit du lot 16).
+        refuser_champs_serveur(self, vals, ("chantrea_relance_niveau", "chantrea_relance_date"))
         return super().write(vals)
 
     @api.model

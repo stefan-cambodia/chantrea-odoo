@@ -56,13 +56,16 @@ class ResPartner(models.Model):
 
     chantrea_medicaments_recents = fields.Json(
         string="Medicines of the last 30 days (till)", compute="_compute_chantrea_medicaments_recents",
+        groups="point_of_sale.group_pos_user",
         help="Medicines sold to this patient in the last 30 days: the till checks drug interactions with them.")
 
     def _compute_chantrea_medicaments_recents(self):
         """[{nom, classes, dci}] des médicaments vendus au patient ces 30 derniers jours (lu sans droits :
-        seules les clés d'interaction partent vers la caisse)."""
+        seules les clés d'interaction partent vers la caisse), dans les pharmacies de l'utilisateur seulement :
+        l'historique d'une autre pharmacie est une donnée de santé qu'il n'a pas à lire (audit du lot 16)."""
         lignes = self.env["pos.order.line"].sudo().search([
             ("order_id.partner_id", "in", self.ids), ("qty", ">", 0),
+            ("order_id.company_id", "in", self.env.user.company_ids.ids),
             ("product_id.product_tmpl_id.chantrea_medicament", "=", True),
             ("order_id.date_order", ">=", fields.Datetime.subtract(fields.Datetime.now(), days=30)),
             ("order_id.state", "in", ("paid", "done", "invoiced"))])

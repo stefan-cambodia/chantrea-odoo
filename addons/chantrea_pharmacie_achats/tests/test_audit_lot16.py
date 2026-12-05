@@ -26,7 +26,7 @@ class TestAuditAchats(AchatsCase):
         self.assertEqual(commande.state, "draft")
 
     def test_commande_confirmee_figee_pour_le_pharmacien(self):
-        """S16 : une commande confirmée par le manager ne grossit pas et ne change pas de prix sous la main du
+        """S15 : une commande confirmée par le manager ne grossit pas et ne change pas de prix sous la main du
         pharmacien ; le manager peut la corriger."""
         commande = self.confirmer(self.commande(self.grossiste_a, [(self.medicament, 100, 0.5, None)],
                                                 utilisateur=self.pharmacien_pp))
@@ -42,7 +42,7 @@ class TestAuditAchats(AchatsCase):
         self.assertEqual(ligne.product_qty, 120)
 
     def test_champs_d_acceptation_et_d_achat_groupe(self):
-        """S17 : acceptation des prix et rattachement à un achat groupé ne s'écrivent pas à la main."""
+        """S16, S18 : acceptation des prix et rattachement à un achat groupé ne s'écrivent pas à la main."""
         commande = self.commande(self.grossiste_a, [(self.medicament, 100, 0.5, None)], utilisateur=self.pharmacien_pp)
         groupe = self.en_tant_que(self.manager)["chantrea.achat.groupe"].create({
             "partner_id": self.grossiste_a.id, "livraison": "par_pharmacie", "pharmacie_ids": [(6, 0, self.pp.ids)]})
@@ -88,7 +88,7 @@ class TestAuditAchats(AchatsCase):
             achat.ligne_ids = [(0, 0, {"product_id": self.medicament.id, "pharmacie_id": self.sr.id, "quantite": 30})]
 
     def test_avoir_attendu_reste_aux_actions(self):
-        """S21 : le pharmacien n'abandonne, ne solde ni ne déplace un avoir attendu ; un avoir rattaché est un
+        """S17 : le pharmacien n'abandonne, ne solde ni ne déplace un avoir attendu ; un avoir rattaché est un
         avoir de ce fournisseur."""
         commande = self.confirmer(self.commande(self.grossiste_a, [(self.medicament, 300, 0.5, None)],
                                                 utilisateur=self.pharmacien_pp)).with_env(self.env)

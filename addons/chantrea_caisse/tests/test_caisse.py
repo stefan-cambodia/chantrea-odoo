@@ -10,7 +10,7 @@ from odoo import fields
 from odoo.exceptions import UserError, ValidationError
 from psycopg2 import IntegrityError
 
-from odoo.tests import TransactionCase, tagged
+from odoo.tests import TransactionCase, new_test_user, tagged
 from odoo.tools import mute_logger
 
 from odoo.addons.chantrea_caisse.models.pos_config import arrondir_riels
@@ -253,15 +253,35 @@ class TestCaisse(TransactionCase):
             commande["payment_ids"][0][2].update({"payment_method_id": khqr.id, **valeurs})
             return commande
 
+        # « a » : payé et vérifié par Bakong à la caisse (le serveur l'a noté) ; « d » : la caisse prétend qu'il est
+        # vérifié, sans vérification du serveur (audit du lot 16) ; « e » : un paiement réel réutilisé.
+        Verification = self.env["chantrea.khqr.verification"]
+        Verification._noter(khqr, "a" * 32, {"hash": "hash-caisse", "payeur": "client@aba"}, 12.5, khqr.journal_id.currency_id.id or self.company.currency_id.id)
+        Verification._noter(khqr, "e" * 32, {"hash": "hash-e"}, 12.5, self.company.currency_id.id)
         self.env["pos.order"].sync_from_ui([
             paye_par_khqr(transaction_id="hash-caisse", chantrea_khqr_md5="a" * 32),
             paye_par_khqr(chantrea_khqr_md5="b" * 32),
             paye_par_khqr(chantrea_khqr_md5="c" * 32),
             self.commande(session, 12.5, [{"amount": 12.5}], chantrea_taux=4063),  # espèces : pas de KHQR
         ])
+        caissier = new_test_user(self.env, login="caissier_khqr", groups="base.group_user,point_of_sale.group_pos_user",
+                                 company_id=self.company.id)
+        self.env["pos.order"].with_user(caissier).sync_from_ui([
+            paye_par_khqr(transaction_id="faux", chantrea_khqr_md5="d" * 32, chantrea_khqr_etat="bakong"),
+            paye_par_khqr(chantrea_khqr_md5="e" * 32),
+            paye_par_khqr(chantrea_khqr_md5="e" * 32),
+        ])
         paiements = session.order_ids.payment_ids
-        etats = {p.chantrea_khqr_md5: p.chantrea_khqr_etat for p in paiements}
-        self.assertEqual(etats, {"a" * 32: "bakong", "b" * 32: "manuel", "c" * 32: "manuel", False: False})
+        etats = {p.chantrea_khqr_md5: p.chantrea_khqr_etat for p in paiements if p.chantrea_khqr_md5 != "e" * 32}
+        self.assertEqual(etats, {"a" * 32: "bakong", "b" * 32: "manuel", "c" * 32: "manuel", "d" * 32: "manuel",
+                                 False: False}, "état « bakong » envoyé par la caisse : ignoré")
+        faux = paiements.filtered(lambda p: p.chantrea_khqr_md5 == "d" * 32)
+        faux.with_user(caissier).write({"chantrea_khqr_etat": "bakong", "chantrea_khqr_md5": False})
+        self.assertEqual((faux.chantrea_khqr_etat, faux.chantrea_khqr_md5), ("manuel", "d" * 32),
+                         "état et empreinte : écrits par le serveur seulement")
+        self.assertEqual(sorted(paiements.filtered(lambda p: p.chantrea_khqr_md5 == "e" * 32).mapped("chantrea_khqr_etat")),
+                         ["bakong", "manuel"], "un paiement réel ne couvre qu'une vente")
+        paiements = paiements.filtered(lambda p: p.chantrea_khqr_md5 not in ("d" * 32, "e" * 32))
         # Sans jeton, la nuit ne fait rien ; avec, elle interroge Bakong pour les paiements de plus de 2 h.
         paiements.flush_recordset()
         self.env.cr.execute("UPDATE pos_payment SET create_date = now() - interval '5 hours' WHERE id IN %s",

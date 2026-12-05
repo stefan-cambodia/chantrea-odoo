@@ -18,6 +18,7 @@ _logger = logging.getLogger(__name__)
 DELIVRANCES_CONTROLEES = ("ordonnance", "stupefiant")
 
 
+
 class PosOrder(models.Model):
     _inherit = "pos.order"
 
@@ -36,6 +37,9 @@ class PosOrder(models.Model):
     chantrea_accord_motif = fields.Char(string="Reason for the discount / refund", readonly=True, copy=False)
     # Jeton signé par le serveur (D43) : reçu de la caisse, contrôlé, jamais conservé.
     chantrea_accord_jeton = fields.Char(string="Approval token", copy=False)
+    chantrea_accord_plafond = fields.Char(
+        string="Approved up to", readonly=True, copy=False,
+        help="What the pharmacist approved: largest discount (%) and refunded amount (excl. tax), « discount|refund ».")
     chantrea_accord_verifie = fields.Boolean(
         string="Approval checked by the server", readonly=True, copy=False,
         help="The pharmacist's validation code was checked by the server. Not checked: approved offline with the till PIN.")
@@ -68,31 +72,54 @@ class PosOrder(models.Model):
                 lignes = []
             commande.chantrea_nb_lignes_effacees = len(lignes) if isinstance(lignes, list) else 0
 
-    def _chantrea_accord_valide(self, jeton, uuid, employe_id):
+    def _chantrea_accord_valide(self, jeton, uuid, employe_id, objet, plafond):
         if not (jeton and uuid and employe_id):
             return False
-        return hmac.compare_digest(str(jeton), jeton_validation(self.env, uuid, employe_id))
+        return hmac.compare_digest(str(jeton), jeton_validation(self.env, uuid, employe_id, objet, plafond or ""))
+
+    # Accords d'un pharmacien : (champ employé, champ plafond, champ jeton, champ « vérifié », objet du jeton).
+    _CHANTREA_ACCORDS = [("chantrea_accord_employe_id", "chantrea_accord_plafond", "chantrea_accord_jeton",
+                          "chantrea_accord_verifie", "accord")]
+    # Écrits seulement par le contrôle du serveur (audit du lot 16). La caisse renvoie tous les champs de la
+    # vente, ceux-ci compris : leur valeur venue d'ailleurs que du serveur est ignorée.
+    _CHANTREA_CHAMPS_SERVEUR = ("chantrea_anomalie", "chantrea_a_verifier")
+
+    def _chantrea_ignorer_champs_serveur(self, vals):
+        if not self.env.su:
+            for champ in self._CHANTREA_CHAMPS_SERVEUR:
+                vals.pop(champ, None)
 
     @api.model_create_multi
     def create(self, vals_list):
         for vals in vals_list:
-            jeton = vals.pop("chantrea_accord_jeton", None)
-            # Jamais pris de la saisie : « vérifié » seulement avec un jeton du serveur.
-            vals["chantrea_accord_verifie"] = self._chantrea_accord_valide(
-                jeton, vals.get("uuid"), vals.get("chantrea_accord_employe_id"))
+            self._chantrea_ignorer_champs_serveur(vals)
+            for employe, plafond, champ_jeton, verifie, objet in self._CHANTREA_ACCORDS:
+                jeton = vals.pop(champ_jeton, None)
+                # Jamais pris de la saisie : « vérifié » seulement avec un jeton du serveur.
+                vals[verifie] = self._chantrea_accord_valide(jeton, vals.get("uuid"), vals.get(employe), objet,
+                                                             vals.get(plafond))
         return super().create(vals_list)
 
     def write(self, vals):
         vals = dict(vals)
-        jeton = vals.pop("chantrea_accord_jeton", None)
-        vals.pop("chantrea_accord_verifie", None)
-        if jeton is None:
+        self._chantrea_ignorer_champs_serveur(vals)
+        jetons = {}
+        for employe, plafond, champ_jeton, verifie, objet in self._CHANTREA_ACCORDS:
+            vals.pop(verifie, None)
+            jetons[verifie] = vals.pop(champ_jeton, None)
+        a_verifier = [accord for accord in self._CHANTREA_ACCORDS
+                      if jetons[accord[3]] is not None or {accord[0], accord[1]} & set(vals)]
+        if not a_verifier:
             return super().write(vals)
         resultat = True
         for commande in self:
-            employe = vals.get("chantrea_accord_employe_id", commande.chantrea_accord_employe_id.id)
-            resultat &= super(PosOrder, commande).write(
-                {**vals, "chantrea_accord_verifie": commande._chantrea_accord_valide(jeton, commande.uuid, employe)})
+            # Approbateur ou plafond changé : le jeton doit correspondre de nouveau, sinon l'accord n'est plus vérifié.
+            valeurs = dict(vals)
+            for employe, plafond, _champ, verifie, objet in a_verifier:
+                valeurs[verifie] = commande._chantrea_accord_valide(
+                    jetons[verifie], commande.uuid, vals.get(employe, commande[employe].id), objet,
+                    vals.get(plafond, commande[plafond]))
+            resultat &= super(PosOrder, commande).write(valeurs)
         return resultat
 
     def _process_order(self, order, existing_order):
@@ -190,7 +217,25 @@ class PosOrder(models.Model):
                 and not self.chantrea_accord_verifie):
             anomalies.append(self.env._("Discount or refund approved by %s without the server checking their "
                                         "validation code (offline, or no code).", self.chantrea_accord_employe_id.name))
+        if self.chantrea_accord_employe_id and self._chantrea_au_dela_de_l_accord():
+            anomalies.append(self.env._("Discount or refund larger than what %(name)s approved (%(approved)s).",
+                                        name=self.chantrea_accord_employe_id.name,
+                                        approved=self.chantrea_accord_plafond or "?"))
         return anomalies
+
+    def _chantrea_montant_retour(self):
+        """Montant rendu, hors taxes : même calcul que la caisse (regles.js, plafondAccord)."""
+        return sum(abs(l.qty) * l.price_unit * (1 - (l.discount or 0) / 100) for l in self.lines if l.qty < 0)
+
+    def _chantrea_au_dela_de_l_accord(self):
+        """Remise ou retour au-delà de ce que le pharmacien a approuvé (plafond signé par le jeton)."""
+        self.ensure_one()
+        try:
+            remise, retour = (float(x) for x in (self.chantrea_accord_plafond or "").split("|"))
+        except ValueError:
+            return True  # caisse ancienne ou plafond illisible : à vérifier
+        return (self.chantrea_remise_max_ligne > remise + 0.001
+                or self._chantrea_montant_retour() > retour + 0.01)
 
     def _chantrea_accord_pharmacien(self):
         """Accord d'un pharmacien (D61), vérifié par le serveur ou, hors ligne, par le PIN de la caisse."""

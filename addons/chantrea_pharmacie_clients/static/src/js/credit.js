@@ -38,7 +38,9 @@ patch(OrderPaymentValidation.prototype, {
                 });
                 return false;
             }
-            if (!order.chantrea_credit_employe_id) {
+            // Accord du pharmacien redemandé si le crédit dépasse le montant qu'il a approuvé (audit du lot 16).
+            const approuve = parseFloat(order.chantrea_credit_plafond || "-1");
+            if (!order.chantrea_credit_employe_id || credit > approuve + 0.005) {
                 // Dette à jour si la caisse est en ligne ; sinon celle chargée avec le client.
                 let situation = {
                     plafond: client.chantrea_plafond_credit,
@@ -69,10 +71,13 @@ patch(OrderPaymentValidation.prototype, {
                         pos.dialog.add(AlertDialog, { title: _t("Credit sale"), body: motifs.join("\n") });
                         return false;
                     }
+                    const plafond = credit.toFixed(2);
                     const accord = await makeAwaitable(pos.dialog, AccordDialog, {
                         ...contexte,
                         details: motifs,
                         uuid: order.uuid,
+                        objet: "credit",
+                        plafond,
                     });
                     if (!accord) {
                         return false;
@@ -81,6 +86,7 @@ patch(OrderPaymentValidation.prototype, {
                         chantrea_credit_employe_id: accord.pharmacien,
                         chantrea_credit_jeton: accord.jeton || false,
                         chantrea_credit_motif: accord.motif,
+                        chantrea_credit_plafond: plafond,
                     });
                 }
             }

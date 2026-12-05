@@ -26,12 +26,12 @@ class PosSession(models.Model):
         """Le responsable est figé au comptage : la caisse déconnecte ensuite l'employé pour clôturer."""
         resultat = super().chantrea_enregistrer_comptage(usd, khr)
         if self.employee_id:
-            self.chantrea_responsable_id = self.employee_id
+            self.sudo().chantrea_responsable_id = self.employee_id
         return resultat
 
     def update_closing_control_state_session(self, notes):
         if not self.chantrea_responsable_id and self.employee_id:
-            self.chantrea_responsable_id = self.employee_id
+            self.sudo().chantrea_responsable_id = self.employee_id
         return super().update_closing_control_state_session(notes)
 
     @api.model

@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 
 // Module ES servi par Odoo : chargé par son texte (Node de l'image Odoo).
 const source = readFileSync(new URL("../static/src/js/regles.js", import.meta.url), "utf8");
-const { enMillis, estPerime, lotsDisponibles, repartirSurLots, controleVisa, exigenceOrdonnance, erreursDelivrance, allergiesConcernees, besoinAccord, phrasePosologie, posologieDe, quantiteLisible, enChiffresKhmers, etiquettesDeLignes, contreIndications, interactionsTrouvees } = await import(
+const { enMillis, estPerime, lotsDisponibles, repartirSurLots, controleVisa, exigenceOrdonnance, erreursDelivrance, allergiesConcernees, besoinAccord, plafondAccord, accordCouvre, phrasePosologie, posologieDe, quantiteLisible, enChiffresKhmers, etiquettesDeLignes, contreIndications, interactionsTrouvees } = await import(
     "data:text/javascript," + encodeURIComponent(source)
 );
 
@@ -115,6 +115,19 @@ test("accord d'un pharmacien : remise au-delà du plafond, retour", () => {
     const retour = [{ qty: -1, discount: 0, nom: "Paracetamol" }];
     assert.deepEqual(besoinAccord(retour, 10, true), { remises: [], retour: true, requis: true });
     assert.equal(besoinAccord(retour, 10, false).requis, false, "retours sans accord (réglage)");
+});
+
+test("accord d'un pharmacien : plafond approuvé, redemandé au-delà (audit du lot 16)", () => {
+    const vente = [
+        { qty: 2, discount: 15, price_unit: 1 },
+        { qty: -3, discount: 10, price_unit: 2 },
+    ];
+    assert.equal(plafondAccord(vente), "15.00|5.40", "remise de 15 %, 3 × 2 × 0,9 rendus");
+    assert.equal(accordCouvre("15.00|5.40", vente), true);
+    assert.equal(accordCouvre("15.00|5.40", [...vente, { qty: 1, discount: 50, price_unit: 1 }]), false, "remise plus forte");
+    assert.equal(accordCouvre("15.00|5.40", [...vente, { qty: -1, discount: 0, price_unit: 1 }]), false, "retour plus gros");
+    assert.equal(accordCouvre("", vente), false, "pas d'accord");
+    assert.equal(plafondAccord([{ qty: 1, discount: 0, price_unit: 1 }]), "0.00|0.00");
 });
 
 test("posologie : phrases fixes en anglais et en khmer", () => {
