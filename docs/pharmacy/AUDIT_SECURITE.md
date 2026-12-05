@@ -44,3 +44,79 @@ opening » (échappé).
 
 Hors périmètre, à vérifier au déploiement (`docs/DEPLOIEMENT.md`) : HTTPS, double authentification,
 gestionnaire de bases fermé, sauvegardes chiffrées, mots de passe.
+
+---
+
+# Second audit — 05/12/2026 (lot 16, D80)
+
+Périmètre : ce qui a été ajouté depuis le premier audit (lots 7 à 15) : `chantrea_pharmacie_registres`
+(couverture, réceptions, retours, destructions, comptages, rappels, effets indésirables, dépôts en banque),
+`chantrea_caisse` et `chantrea_pharmacie_pos` (contrôle de caisse, conseil au comptoir),
+`chantrea_pharmacie_clients`, `chantrea_pharmacie_fidelite`, `chantrea_pharmacie_tableau`,
+`chantrea_pharmacie_achats`.
+
+## Méthode
+
+Même modèle d'attaque qu'au premier audit : un utilisateur connecté (caissier, pharmacien d'une pharmacie,
+manager limité à certaines pharmacies) appelle directement n'importe quelle méthode publique (RPC), avec
+n'importe quels arguments, identifiants et contexte, ou envoie une vente fabriquée à `sync_from_ui`.
+
+1. **Lecture du code**, en quatre relectures indépendantes (registres des lots 7-8, registres des lots 9-11,
+   caisse et clients, achats et tableau de bord), vérifiée contre le source d'Odoo 19.
+2. **Un test par attaque** (`tests/test_audit_lot16.py` de chaque module concerné, et les tests de la caisse) :
+   chaque test rejoue l'appel de l'attaquant et vérifie qu'il est refusé ou signalé.
+
+**Cause la plus fréquente** : dans Odoo, `readonly=True` ne protège que l'écran. Un appel direct écrit tout
+champ que les droits du modèle laissent modifier : état, numéro, validateur, accord, montant calculé. Les
+champs que seule l'application doit écrire sont désormais refusés hors du serveur
+(`chantrea_pharmacie/models/outils.py`, `refuser_champs_serveur`), et les actions les écrivent en sudo après
+leurs propres contrôles. Odoo ne revérifie pas non plus les règles d'accès après une écriture : un
+enregistrement ne peut plus être « déplacé » vers une pharmacie que l'utilisateur n'a pas.
+
+## Constats
+
+Numérotés à la suite du premier audit.
+
+| # | Gravité | Constat | État |
+|---|---|---|---|
+| S6 | Moyenne | Le contrôle de réception (D46 : lot périmé, péremption courte) se sautait avec le contexte `skip_sanity_check` : lots périmés entrés en stock vendable sans trace. | Corrigé : contrôle refait à la validation, où il ne peut pas être évité. |
+| S7 | Moyenne | L'accord de péremption courte s'écrivait à la main (au nom d'un autre pharmacien, sans message) ; un accord pour 2 boîtes valait pour 200. | Corrigé : écrit seulement par le bouton, lié à la quantité. |
+| S8 | Moyenne | Procès-verbal de destruction créé « validé » sans rebut, ou modifié (témoin, quantités, coût) après validation, ou remis en brouillon puis supprimé. | Corrigé : état, numéro et validateur écrits par l'action ; procès-verbal figé une fois validé. |
+| S9 | Faible | L'assistant de retour au fournisseur, créé par appel direct, ne vérifiait pas la pharmacie (bloqué en pratique par Odoo). | Corrigé : pharmacie accessible, lots de cette pharmacie. |
+| S10 | **Élevée** | Une ligne de comptage posée sur l'emplacement d'une **autre pharmacie** en lisait le stock et, à la validation, le modifiait (en sudo). | Corrigé : emplacement et lot de la pharmacie de la feuille seulement. |
+| S11 | Moyenne | Un pharmacien écrivait l'écart, le coût ou la case « stupéfiant » d'une ligne : approbation du manager évitée, comptage absent du registre des stupéfiants ; validateur et approbateur falsifiables ; le compteur choisissait l'heure de référence (un vol caché par une réception). | Corrigé : ces champs ne s'écrivent que par les actions ; l'heure d'un comptage sur papier est fixée par un pharmacien. |
+| S12 | Moyenne | Un pharmacien de n'importe quelle pharmacie clôturait, annulait ou supprimait un rappel lancé par un manager. | Corrigé : état et dates par les actions ; suppression d'un brouillon par son auteur ou un manager. |
+| S13 | Moyenne | Un dépôt en banque validé se réécrivait (espèces manquantes cachées), ou se créait « validé » avec un montant négatif ; un caissier lisait les espèces du coffre. | Corrigé : dépôt figé ; espèces à déposer réservées aux pharmaciens. |
+| S14 | Faible | Une déclaration d'effet indésirable envoyée au Ministère se rouvrait et se réécrivait ; le déclarant se choisissait. | Corrigé : figée une fois envoyée ; déclarant = celui qui déclare. |
+| S15 | **Élevée** | D75 contourné : un pharmacien confirmait seul une commande (écriture de l'état, ou création « confirmée ») ; une commande confirmée grossissait ou changeait de prix sous sa main. | Corrigé : confirmation reconnue par une variable du serveur pendant `button_approve` (pas le contexte) ; lignes d'une commande confirmée modifiées par un manager seulement. |
+| S16 | Moyenne | Rattacher sa commande à un achat groupé déclenchait, à la réception, une répartition en sudo vers d'autres pharmacies. | Corrigé : rattachement écrit par l'achat groupé seulement. |
+| S17 | Moyenne | Avoir attendu (D79) abandonné, soldé, déplacé ou rattaché à l'avoir d'un autre fournisseur par un pharmacien. | Corrigé : créé seulement par un retour ; abandon et montants par les actions ; avoir rattaché du bon fournisseur et de la bonne pharmacie. |
+| S18 | Faible | D78 : `button_approve` appelé directement ou une clé de contexte confirmaient une marge trop faible sans accord noté ; accord resté après un retour en brouillon ou un prix changé ; acceptation falsifiable. | Corrigé : accord obligatoire, écrit par l'assistant, effacé quand un prix change. |
+| S19 | Faible | Prix de valorisation d'un achat groupé écrit à la main sur un mouvement de stock. | Corrigé. |
+| S20 | Faible | Un manager limité à certaines pharmacies faisait un achat groupé (commandes et transferts en sudo) pour les autres. | Corrigé : toutes les pharmacies de l'achat dans les siennes. |
+| S21 | **Élevée** | **Jeton d'accord du pharmacien** (D43) : un seul jeton par vente, non lié à ce qui était approuvé. Un accord pour 12 % couvrait 100 % de remise, un retour plus gros ou un crédit sans limite ; le jeton d'une délivrance valait accord de remise et de crédit. | Corrigé : une portée par objet (délivrance, remise ou retour, crédit) ; le jeton signe le plafond approuvé (remise maximale et montant rendu, montant à crédit) ; la caisse redemande l'accord au-delà, le serveur signale une vente qui en sort ; changer l'approbateur sans jeton fait tomber la vérification. |
+| S22 | **Élevée** | **KHQR** : l'état « vérifié par Bakong » venait de la caisse (champ envoyé, ou tout `transaction_id`) ; un vrai paiement Bakong pouvait couvrir plusieurs ventes ; un QR en riels se comparait à un montant donné par la caisse. Un caissier encaissait en espèces et déclarait un KHQR. | Corrigé : le serveur note chaque paiement que Bakong lui confirme (`chantrea.khqr.verification`) ; un paiement n'est vérifié qu'avec sa vérification, qui couvre le montant et ne sert qu'une fois ; état écrit par le serveur seulement ; la vérification de nuit refuse un paiement Bakong déjà compté et un QR en riels trop petit. |
+| S23 | Moyenne | **Écart de caisse** : le comptage en dollars et riels était indépendant du total compté qu'Odoo comptabilise (on déclarait l'attendu, puis on clôturait avec le vrai comptage) ; écart, responsable et fond réécrits après coup. | Corrigé : champs du comptage écrits par la caisse seulement ; à la clôture, un comptage qui ne correspond pas au total d'Odoo est toujours signalé, et l'écart d'Odoo fait foi. |
+| S24 | Moyenne | **Données de santé** : l'historique des médicaments des 30 derniers jours d'un patient, toutes pharmacies, lisible par tout utilisateur interne. | Corrigé : utilisateurs de la caisse seulement, ventes de leurs pharmacies seulement. |
+| S25 | Moyenne | Fidélité : une remise de récompense pouvait couvrir des médicaments (contrôle seulement dans la caisse). | Signalé : une remise plus grande que la part hors médicaments de la vente, ou un médicament offert, est une anomalie (D10 : pas de refus). |
+| S26 | Faible | Tarif pro appliqué à un patient ou à un autre client, sans signalement. | Signalé comme anomalie. |
+| S27 | Faible | Niveau de relance d'un client écrit à la main (relances arrêtées ou renvoyées) ; relevé de compte (toutes pharmacies) imprimable par un caissier. | Corrigé : niveau tenu par la tâche planifiée ; relevé réservé aux pharmaciens. |
+| S28 | Faible | Anomalie et « à vérifier » d'une vente effaçables par le caissier. | Corrigé : écrits par le contrôle du serveur seulement. |
+| S29 | Faible | Lots rappelés des autres pharmacies envoyés à chaque caisse ; recalcul du risque de péremption de toutes les pharmacies par n'importe quel pharmacien. | Corrigé : lots communs ou de la pharmacie ; recalcul limité aux pharmacies de l'utilisateur. |
+
+Vérifié sans faille : tableau de bord (pharmacie demandée contrôlée, période et décalage bornés, SQL
+paramétré, résumé hebdomadaire calculé avec les droits de chaque destinataire) ; vue SQL des prix fournisseurs
+(aucune donnée de l'utilisateur dans la requête) ; champs réservés des comptages pour un caissier (lecture,
+recherche, regroupement, export, rapport) ; code de validation (vérifié par le serveur, blocage après 5 essais) ;
+réglages (administrateur seulement) ; tâches planifiées (non appelables) ; aucun `t-raw`, messages échappés.
+
+## Risques résiduels (décisions à prendre)
+
+| # | Gravité | Risque | Recommandation |
+|---|---|---|---|
+| R5 | Moyenne | **Comptage à l'aveugle** : un caissier lit le stock par les écrans et l'API natifs d'Odoo (quantités en stock, lots), pas seulement par la feuille. Le comptage reste à l'aveugle dans l'application, pas face à un caissier qui va chercher le chiffre. | Option : retirer aux caissiers la lecture du stock natif (à essayer avec la caisse, qui en a besoin pour les lots) ; sinon accepter et faire compter les écarts importants par un second compteur (recomptage). |
+| R6 | Faible | **Informations d'autres pharmacies visibles par choix** : rythme de vente d'une autre pharmacie (transfert suggéré, D44), prix d'achat et quantités de toutes les pharmacies (D77), lignes des autres pharmacies d'un achat groupé (D76). | Accepté (une même société, des achats communs). |
+| R7 | Faible | **Points de fidélité** calculés par la caisse et carte de points modifiable par un caissier (fonctionnement natif de `pos_loyalty`). Les remises sur médicaments sont signalées (S25), pas les points. | Accepter, ou vérifier les points au serveur (à développer). |
+| R8 | Faible | Dette et retard des clients pros lisibles par les caissiers (nécessaires au contrôle du crédit à la caisse). | Accepté. |
+| R9 | Faible | Le responsable d'un écart de caisse est l'employé connecté à la caisse (PIN de `pos_hr`) : un caissier connecté sous le nom d'un collègue lui attribue l'écart. | Limité par le code de validation (D43), qui n'est pas le PIN ; accepter. |
+| R10 | Faible | Un prix baissé ligne par ligne (au lieu d'une remise) n'est pas signalé (R2 du premier audit : la caisse fixe les prix). | Option : signaler un prix sous le prix de vente du tarif. |
