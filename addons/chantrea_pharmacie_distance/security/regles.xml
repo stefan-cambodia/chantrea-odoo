@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Chaque pharmacie ne voit que ses commandes à distance et ses zones (D95). -->
+    <record id="regle_commande_societes" model="ir.rule">
+        <field name="name">Remote orders: allowed companies</field>
+        <field name="model_id" ref="model_chantrea_commande_distance"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="regle_ligne_societes" model="ir.rule">
+        <field name="name">Remote order lines: allowed companies</field>
+        <field name="model_id" ref="model_chantrea_commande_distance_ligne"/>
+        <field name="domain_force">[('commande_id.company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="regle_zone_societes" model="ir.rule">
+        <field name="name">Delivery zones: allowed companies</field>
+        <field name="model_id" ref="model_chantrea_distance_zone"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

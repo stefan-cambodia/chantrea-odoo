@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.chantrea.distance</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="chantrea_pharmacie.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='chantrea_pharmacie']" position="inside">
+                <block title="Remote orders" name="chantrea_distance">
+                    <setting string="Handover offered to the patient" help="Choices offered by the Telegram bot and on the orders entered by the staff.">
+                        <div class="content-group">
+                            <div><field name="chantrea_distance_retrait"/> <label for="chantrea_distance_retrait" class="o_light_label"/></div>
+                            <div><field name="chantrea_distance_livraison"/> <label for="chantrea_distance_livraison" class="o_light_label"/></div>
+                            <div><field name="chantrea_distance_coursier"/> <label for="chantrea_distance_coursier" class="o_light_label"/></div>
+                        </div>
+                    </setting>
+                    <setting string="Prescription-only medicines" help="Checked photo: a pharmacist checks the prescription photo before the order is ready, the original is shown at handover, narcotics are never sold remotely.">
+                        <field name="chantrea_distance_regle" widget="radio"/>
+                    </setting>
+                    <setting string="Reminders" help="Ready orders not collected: the patient is reminded, then cancellation is proposed to the responsible pharmacist.">
+                        <div class="content-group">
+                            <div class="row mt8"><label for="chantrea_distance_relance_jours" class="col-lg-6 o_light_label"/><field name="chantrea_distance_relance_jours"/></div>
+                            <div class="row"><label for="chantrea_distance_annulation_jours" class="col-lg-6 o_light_label"/><field name="chantrea_distance_annulation_jours"/></div>
+                        </div>
+                    </setting>
+                    <setting string="Telegram bot" groups="base.group_system" help="Create the bot with @BotFather in Telegram and paste its token here. Messages are read every minute.">
+                        <field name="chantrea_telegram_jeton" password="True"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Frais de livraison : une ligne du ticket (D100), commune aux pharmacies, sans taxe par défaut. -->
+    <record id="produit_frais_livraison" model="product.product">
+        <field name="name">Delivery fee</field>
+        <field name="type">service</field>
+        <field name="list_price">0</field>
+        <field name="available_in_pos" eval="True"/>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="False"/>
+        <field name="taxes_id" eval="[(5, 0, 0)]"/>
+        <field name="company_id" eval="False"/>
+        <field name="default_code">DELIVERY</field>
+    </record>
+</odoo>

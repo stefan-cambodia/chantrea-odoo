@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="cron_distance_minute" model="ir.cron">
+        <field name="name">Remote orders: Telegram messages and KHQR payments</field>
+        <field name="model_id" ref="model_chantrea_commande_distance"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_chantrea_minute()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">minutes</field>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="cron_distance_relances" model="ir.cron">
+        <field name="name">Remote orders: reminders</field>
+        <field name="model_id" ref="model_chantrea_commande_distance"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_chantrea_relances()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="nextcall" eval="(DateTime.now().replace(hour=2, minute=0, second=0)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="active" eval="True"/>
+    </record>
+</odoo>

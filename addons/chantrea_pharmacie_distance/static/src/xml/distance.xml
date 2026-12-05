@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="chantrea_pharmacie_distance.CommandesDistanceDialog">
+        <Dialog title.translate="Remote orders" size="'lg'">
+            <div t-if="etat.chargement" class="text-muted">Loading…</div>
+            <div t-elif="!etat.commandes.length" class="text-muted">No remote order under way.</div>
+            <div t-else="" class="list-group chantrea-distance">
+                <div t-foreach="etat.commandes" t-as="commande" t-key="commande.id" class="list-group-item">
+                    <div class="d-flex justify-content-between align-items-center gap-2" t-on-click="() => this.basculer(commande)" role="button">
+                        <div>
+                            <strong t-esc="commande.name"/>
+                            <span class="badge ms-2" t-att-class="commande.state === 'nouvelle' ? 'text-bg-info' : 'text-bg-warning'" t-esc="commande.etat"/>
+                            <span t-if="commande.paye" class="badge text-bg-success ms-1">KHQR</span>
+                            <div class="small"><t t-esc="commande.patient"/> · <t t-esc="commande.mode_libelle"/><t t-if="commande.zone"> (<t t-esc="commande.zone"/>)</t></div>
+                        </div>
+                        <div class="text-end">
+                            <div t-if="commande.montant" t-esc="format(commande.montant)"/>
+                            <div class="small text-muted"><i class="fa fa-paperclip"/> <t t-esc="commande.pieces.length"/></div>
+                        </div>
+                    </div>
+                    <div t-if="etat.ouverte === commande.id" class="mt-2">
+                        <div t-if="commande.telephone" class="small"><i class="fa fa-phone me-1"/><t t-esc="commande.telephone"/></div>
+                        <div t-if="commande.adresse" class="small"><i class="fa fa-map-marker me-1"/><t t-esc="commande.adresse"/></div>
+                        <div t-if="commande.demande" class="border rounded p-2 my-1" style="white-space: pre-wrap" t-esc="commande.demande"/>
+                        <div t-if="commande.pieces.length" class="d-flex flex-wrap gap-2 my-1">
+                            <a t-foreach="commande.pieces" t-as="piece" t-key="piece.id" target="_blank"
+                               t-att-href="'/web/content/' + piece.id" class="btn btn-sm btn-light">
+                                <i t-att-class="piece.mimetype === 'application/pdf' ? 'fa fa-file-pdf-o' : 'fa fa-picture-o'"/> <t t-esc="piece.name"/>
+                            </a>
+                        </div>
+                        <div t-if="commande.pieces.length" class="small">
+                            <t t-if="commande.ordonnance_verifiee"><i class="fa fa-check text-success"/> Prescription checked</t>
+                            <t t-else=""><i class="fa fa-exclamation-triangle text-warning"/> Prescription not checked yet (back office, pharmacist)</t>
+                        </div>
+                        <ul t-if="commande.lignes.length" class="small my-1">
+                            <li t-foreach="commande.lignes" t-as="ligne" t-key="ligne_index"><t t-esc="ligne.qty"/> × <t t-esc="pos.models['product.product'].get(ligne.product_id)?.display_name or ligne.product_id"/></li>
+                        </ul>
+                        <div class="d-flex flex-wrap gap-2 mt-2">
+                            <button t-foreach="actions(commande)" t-as="action" t-key="action.cle" class="btn btn-primary"
+                                    t-on-click="() => this.agir(commande, action.cle)" t-esc="action.libelle"/>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <t t-set-slot="footer">
+                <button class="btn btn-secondary" t-on-click="() => this.charger()"><i class="fa fa-refresh"/> Refresh</button>
+                <button class="btn btn-primary" t-on-click="props.close">Close</button>
+            </t>
+        </Dialog>
+    </t>
+
+    <t t-name="chantrea_pharmacie_distance.ControlButtons" t-inherit="point_of_sale.ControlButtons" t-inherit-mode="extension">
+        <xpath expr="//SelectPartnerButton" position="after">
+            <button t-if="!props.showRemainingButtons and chantreaDistanceActive"
+                    class="btn btn-secondary btn-lg chantrea-distance-bouton text-truncate"
+                    t-on-click="() => this.chantreaOuvrirCommandes()">
+                <i class="fa fa-paper-plane me-1"/>Remote orders
+                <span t-if="chantreaDistance.nouvelles" class="badge text-bg-danger ms-1" t-esc="chantreaDistance.nouvelles"/>
+            </button>
+            <button t-if="!props.showRemainingButtons and chantreaPreparationEnCours"
+                    class="btn btn-primary btn-lg chantrea-distance-prete text-truncate"
+                    t-on-click="() => this.chantreaCommandePrete()">
+                <i class="fa fa-check me-1"/>Order ready
+            </button>
+        </xpath>
+    </t>
+</templates>

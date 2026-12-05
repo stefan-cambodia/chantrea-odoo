@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_distance" name="Remote orders" parent="chantrea_pharmacie.menu_racine" sequence="12"
+              action="action_commandes" groups="chantrea_pharmacie.groupe_assistant"/>
+    <menuitem id="menu_zones" name="Delivery zones" parent="chantrea_pharmacie.menu_configuration" sequence="70"
+              action="action_zones" groups="chantrea_pharmacie.groupe_manager"/>
+    <menuitem id="menu_conversations" name="Telegram conversations" parent="chantrea_pharmacie.menu_configuration"
+              sequence="71" action="action_conversations" groups="chantrea_pharmacie.groupe_manager"/>
+</odoo>

@@ -1,0 +1,8 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_commande_assistant,chantrea.commande.distance assistant,model_chantrea_commande_distance,chantrea_pharmacie.groupe_assistant,1,1,1,0
+access_commande_manager,chantrea.commande.distance manager,model_chantrea_commande_distance,chantrea_pharmacie.groupe_manager,1,1,1,1
+access_ligne_assistant,chantrea.commande.distance.ligne assistant,model_chantrea_commande_distance_ligne,chantrea_pharmacie.groupe_assistant,1,1,1,1
+access_zone_assistant,chantrea.distance.zone assistant,model_chantrea_distance_zone,chantrea_pharmacie.groupe_assistant,1,0,0,0
+access_zone_manager,chantrea.distance.zone manager,model_chantrea_distance_zone,chantrea_pharmacie.groupe_manager,1,1,1,1
+access_conversation_manager,chantrea.telegram.conversation manager,model_chantrea_telegram_conversation,chantrea_pharmacie.groupe_manager,1,1,0,0
+access_message_assistant,chantrea.distance.message assistant,model_chantrea_distance_message,chantrea_pharmacie.groupe_assistant,1,1,1,0

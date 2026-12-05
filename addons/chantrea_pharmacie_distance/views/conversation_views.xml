@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="vue_conversation_liste" model="ir.ui.view">
+        <field name="name">chantrea.telegram.conversation.list</field>
+        <field name="model">chantrea.telegram.conversation</field>
+        <field name="arch" type="xml">
+            <list create="false" editable="bottom">
+                <field name="nom_telegram"/>
+                <field name="partner_id"/>
+                <field name="langue"/>
+                <field name="etape"/>
+                <field name="pharmacie_id"/>
+                <field name="write_date" string="Last message"/>
+                <field name="bloquee" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_conversations" model="ir.actions.act_window">
+        <field name="name">Telegram conversations</field>
+        <field name="res_model">chantrea.telegram.conversation</field>
+        <field name="view_mode">list</field>
+    </record>
+</odoo>

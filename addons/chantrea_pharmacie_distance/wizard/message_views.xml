@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="vue_message_form" model="ir.ui.view">
+        <field name="name">chantrea.distance.message.form</field>
+        <field name="model">chantrea.distance.message</field>
+        <field name="arch" type="xml">
+            <form>
+                <field name="annulation" invisible="1"/>
+                <field name="commande_id" invisible="1"/>
+                <p invisible="annulation">Sent to the patient by Telegram, or noted on the order to tell them yourself.</p>
+                <p invisible="not annulation">The patient is told the reason of the cancellation.</p>
+                <field name="texte" placeholder="Message in the language of the patient…"/>
+                <footer>
+                    <button name="action_envoyer" type="object" string="Send" class="btn-primary" invisible="annulation"/>
+                    <button name="action_envoyer" type="object" string="Cancel the order" class="btn-danger" invisible="not annulation"/>
+                    <button special="cancel" string="Discard"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

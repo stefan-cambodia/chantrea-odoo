@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="vue_zone_liste" model="ir.ui.view">
+        <field name="name">chantrea.distance.zone.list</field>
+        <field name="model">chantrea.distance.zone</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="pharmacie_id" options="{'no_create': True}"/>
+                <field name="name"/>
+                <field name="frais"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_zones" model="ir.actions.act_window">
+        <field name="name">Delivery zones</field>
+        <field name="res_model">chantrea.distance.zone</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'active_test': False}</field>
+    </record>
+</odoo>

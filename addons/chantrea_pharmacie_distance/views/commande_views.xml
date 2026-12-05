@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="vue_commande_liste" model="ir.ui.view">
+        <field name="name">chantrea.commande.distance.list</field>
+        <field name="model">chantrea.commande.distance</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state in ('remise', 'annulee')" decoration-info="state == 'nouvelle'">
+                <field name="name"/>
+                <field name="create_date" string="Received"/>
+                <field name="pharmacie_id"/>
+                <field name="partner_id"/>
+                <field name="telephone" optional="show"/>
+                <field name="canal" optional="show"/>
+                <field name="mode_remise"/>
+                <field name="nb_pieces" optional="show"/>
+                <field name="montant" sum="Total"/>
+                <field name="paye" optional="show"/>
+                <field name="state" widget="badge" decoration-info="state == 'nouvelle'" decoration-warning="state in ('preparation', 'prete', 'en_route')"
+                       decoration-success="state == 'remise'"/>
+                <field name="currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="vue_commande_kanban" model="ir.ui.view">
+        <field name="name">chantrea.commande.distance.kanban</field>
+        <field name="model">chantrea.commande.distance</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" group_create="false" group_delete="false" group_edit="false" records_draggable="false">
+                <field name="currency_id"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between">
+                            <field name="name" class="fw-bold"/>
+                            <field name="montant" widget="monetary"/>
+                        </div>
+                        <field name="partner_id"/>
+                        <div class="text-muted small"><field name="mode_remise"/> · <field name="pharmacie_id"/></div>
+                        <div class="d-flex justify-content-between small">
+                            <field name="create_date" widget="remaining_days" invisible="1"/>
+                            <span><i class="fa fa-paperclip"/> <field name="nb_pieces"/></span>
+                            <span invisible="not paye" class="text-success"><i class="fa fa-check"/> KHQR</span>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="vue_commande_form" model="ir.ui.view">
+        <field name="name">chantrea.commande.distance.form</field>
+        <field name="model">chantrea.commande.distance</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_preparer" type="object" string="Prepare at the till" class="btn-primary" invisible="state != 'nouvelle'"
+                            help="Marks the order as being prepared and tells the patient; the medicines are added at the till."/>
+                    <button name="action_verifier_ordonnance" type="object" string="Prescription checked" groups="chantrea_pharmacie.groupe_pharmacien"
+                            invisible="ordonnance_verifiee or nb_pieces == 0 or state not in ('nouvelle', 'preparation')"/>
+                    <button name="action_confirmer_paiement" type="object" string="Payment received" groups="chantrea_pharmacie.groupe_pharmacien"
+                            invisible="paye or not khqr_md5 or state not in ('prete', 'en_route')"
+                            confirm="Did you see this KHQR payment in the banking app of the pharmacy?"/>
+                    <button name="action_en_route" type="object" string="Out for delivery" invisible="state != 'prete' or mode_remise == 'retrait' or paye"/>
+                    <button name="action_livree" type="object" string="Delivered" invisible="state != 'en_route' or not pos_order_id"/>
+                    <button name="action_ouvrir_message" type="object" string="Message to the patient" invisible="state in ('remise', 'annulee')"/>
+                    <button name="action_ouvrir_annulation" type="object" string="Cancel" invisible="state not in ('nouvelle', 'preparation', 'prete', 'en_route') or pos_order_id"/>
+                    <field name="state" widget="statusbar" statusbar_visible="nouvelle,preparation,prete,remise"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name" readonly="1"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="pharmacie_id" readonly="state != 'nouvelle'" options="{'no_create': True}"/>
+                            <field name="partner_id" readonly="state != 'nouvelle'"/>
+                            <field name="telephone"/>
+                            <field name="canal"/>
+                        </group>
+                        <group>
+                            <field name="mode_remise" readonly="state not in ('nouvelle', 'preparation')"/>
+                            <field name="zone_id" invisible="mode_remise != 'livraison'" readonly="state not in ('nouvelle', 'preparation')"
+                                   options="{'no_create': True}"/>
+                            <field name="adresse" invisible="mode_remise == 'retrait'"/>
+                            <field name="frais" invisible="mode_remise == 'retrait'" readonly="mode_remise == 'livraison' or state not in ('nouvelle', 'preparation')"/>
+                            <field name="coursier_reference" invisible="mode_remise != 'coursier'"/>
+                            <field name="livreur_id" invisible="mode_remise != 'livraison'" options="{'no_create': True}"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="demande" readonly="state != 'nouvelle'"/>
+                        <field name="piece_ids" widget="many2many_binary" string="Photos and documents"/>
+                        <field name="nb_pieces" invisible="1"/>
+                        <field name="ordonnance_verifiee" invisible="not ordonnance_verifiee"/>
+                        <field name="ordonnance_verifiee_par" invisible="not ordonnance_verifiee"/>
+                    </group>
+                    <notebook>
+                        <page string="Preparation" name="preparation">
+                            <field name="ligne_ids">
+                                <list>
+                                    <field name="product_id"/>
+                                    <field name="lot_nom"/>
+                                    <field name="quantite"/>
+                                    <field name="prix_unitaire"/>
+                                    <field name="remise" optional="hide"/>
+                                    <field name="alertes" optional="hide"/>
+                                    <field name="sous_total"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                </list>
+                            </field>
+                            <group class="oe_subtotal_footer">
+                                <field name="montant_lignes"/>
+                                <field name="frais" string="Delivery fee" invisible="mode_remise == 'retrait'"/>
+                                <field name="montant" class="oe_subtotal_footer_separator"/>
+                            </group>
+                            <group>
+                                <group>
+                                    <field name="prepare_par"/>
+                                    <field name="prete_le"/>
+                                    <field name="remise_le"/>
+                                    <field name="pos_order_id"/>
+                                </group>
+                                <group>
+                                    <field name="khqr_md5" invisible="1"/>
+                                    <field name="paye"/>
+                                    <field name="paye_le" invisible="not paye"/>
+                                    <field name="paiement_verifie" invisible="not paye"/>
+                                    <field name="khqr_montant" invisible="not khqr_md5"/>
+                                    <field name="khqr_image" widget="image" options="{'size': [160, 160]}" invisible="not khqr_md5 or paye"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Other" name="autre">
+                            <group>
+                                <field name="conversation_id" groups="chantrea_pharmacie.groupe_manager"/>
+                                <field name="relance_le"/>
+                                <field name="motif_annulation" invisible="state != 'annulee'"/>
+                                <field name="company_id" invisible="1"/>
+                                <field name="currency_id" invisible="1"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="vue_commande_recherche" model="ir.ui.view">
+        <field name="name">chantrea.commande.distance.search</field>
+        <field name="model">chantrea.commande.distance</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="telephone"/>
+                <field name="pharmacie_id"/>
+                <filter string="Under way" name="en_cours" domain="[('state', 'in', ('nouvelle', 'preparation', 'prete', 'en_route'))]"/>
+                <filter string="New" name="nouvelles" domain="[('state', '=', 'nouvelle')]"/>
+                <filter string="Waiting for payment" name="a_payer" domain="[('state', 'in', ('prete', 'en_route')), ('paye', '=', False)]"/>
+                <separator/>
+                <filter string="Telegram" name="telegram" domain="[('canal', '=', 'telegram')]"/>
+                <filter string="Deliveries" name="livraisons" domain="[('mode_remise', '!=', 'retrait')]"/>
+                <group>
+                    <filter string="Status" name="par_etat" context="{'group_by': 'state'}"/>
+                    <filter string="Pharmacy" name="par_pharmacie" context="{'group_by': 'pharmacie_id'}"/>
+                    <filter string="Handover" name="par_mode" context="{'group_by': 'mode_remise'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_commandes" model="ir.actions.act_window">
+        <field name="name">Remote orders</field>
+        <field name="res_model">chantrea.commande.distance</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="context">{'search_default_en_cours': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No remote order under way</p>
+            <p>Orders sent by patients to the Telegram bot of the pharmacies, or entered here for orders received by
+                phone, Facebook or WhatsApp. They are prepared at the till.</p>
+        </field>
+    </record>
+</odoo>
