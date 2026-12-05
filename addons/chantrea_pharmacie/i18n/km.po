@@ -1,16 +1,13 @@
-# Translation of Odoo Server.
-# This file contains the translation of the following modules:
-# 	* chantrea_pharmacie
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 00:47+0000\n"
-"PO-Revision-Date: 2026-11-30 06:07+0000\n"
+"POT-Creation-Date: 2026-12-05 10:57+0000\n"
+"PO-Revision-Date: 2026-12-05 10:57+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
-"Language: \n"
+"Language: km\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
@@ -950,6 +947,16 @@ msgid "Medicines are tracked by lot with an expiry date and sold first-expiry-fi
 msgstr "ឱសថត្រូវបានតាមដានតាមឡូត៍ដែលមានកាលបរិច្ឆេទផុតកំណត់ ហើយលក់តាមលំដាប់ «ផុតកំណត់មុន លក់មុន»។"
 
 #. module: chantrea_pharmacie
+#: model_terms:ir.actions.act_window,help:chantrea_pharmacie.action_medicaments_taxes
+msgid "Medicines grouped by sales tax: check with your accountant that each group has the right tax."
+msgstr "ឱសថដែលដាក់ជាក្រុមតាមពន្ធលក់៖ សូមពិនិត្យជាមួយគណនេយ្យកររបស់អ្នក ថាក្រុមនីមួយៗមានពន្ធត្រឹមត្រូវ។"
+
+#. module: chantrea_pharmacie
+#: model:ir.actions.act_window,name:chantrea_pharmacie.action_medicaments_taxes model:ir.ui.menu,name:chantrea_pharmacie.menu_medicaments_taxes
+msgid "Medicines tax check"
+msgstr "ការពិនិត្យពន្ធលើឱសថ"
+
+#. module: chantrea_pharmacie
 #: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__message_has_error model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__message_has_error
 msgid "Message Delivery error"
 msgstr "បញ្ហាក្នុងការផ្ញើសារ"
@@ -1089,6 +1096,16 @@ msgstr "មិនទាន់មានអន្តរកម្មឱសថត្
 #: model:ir.model.fields.selection,name:chantrea_pharmacie.selection__chantrea_pharmacie__etat_licence__absente model:ir.model.fields.selection,name:chantrea_pharmacie.selection__chantrea_pharmacie_licence__etat__absente
 msgid "No licence"
 msgstr "គ្មានអាជ្ញាប័ណ្ណ"
+
+#. module: chantrea_pharmacie
+#: model_terms:ir.actions.act_window,help:chantrea_pharmacie.action_medicaments_taxes
+msgid "No medicine yet"
+msgstr "មិនទាន់មានឱសថនៅឡើយទេ"
+
+#. module: chantrea_pharmacie
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.product_template_view_search
+msgid "No sales tax"
+msgstr "គ្មានពន្ធលក់"
 
 #. module: chantrea_pharmacie
 #: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_posologie_mixin__chantrea_poso_midi model:ir.model.fields,field_description:chantrea_pharmacie.field_product_product__chantrea_poso_midi model:ir.model.fields,field_description:chantrea_pharmacie.field_product_template__chantrea_poso_midi
@@ -1515,6 +1532,11 @@ msgstr "កញ្ចប់"
 #: code:addons/chantrea_pharmacie/models/pharmacie.py:0
 msgid "Sales of %s"
 msgstr "ការលក់របស់ %s"
+
+#. module: chantrea_pharmacie
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.product_template_view_search
+msgid "Sales taxes"
+msgstr "ពន្ធលក់"
 
 #. module: chantrea_pharmacie
 #: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__ventes_du_jour

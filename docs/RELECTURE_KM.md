@@ -13,7 +13,7 @@ Les noms de pays ne sont pas listés : ils viennent du référentiel Unicode CLD
 Ordre conseillé : parties 1 et 2 d'abord (ce que chaque client voit sur ses documents
 et sur l'accueil), puis la partie 3.
 
-**0 / 2435 textes relus.**
+**0 / 2638 textes relus.**
 
 ## 1. Documents imprimés et pages Chantrea
 
@@ -49,7 +49,7 @@ Libellés des devis, factures, rapports d'intervention, tickets de caisse et pag
 | ⏳ à relire | លេខប័ណ្ណបញ្ជាទិញ | Order No. | chantrea_kh_facture |
 | ⏳ à relire | លេខសម្រង់តម្លៃ | Quotation No. | chantrea_kh_facture |
 | ⏳ à relire | កាលបរិច្ឆេទ | Date | account, chantrea_kh_facture, contract, helpdesk_mgmt_timesheet, home |
-| ⏳ à relire | មានសុពលភាពរហូតដល់ | Valid until | chantrea_kh_facture |
+| ⏳ à relire | មានសុពលភាពរហូតដល់ | Valid until | chantrea_kh_facture, home |
 | ⏳ à relire | ឯកសារយោង | Reference | account, account_payment, chantrea_kh_facture, contract, home |
 | ⏳ à relire | ល.រ | No. | chantrea_kh_facture |
 | ⏳ à relire | បរិយាយមុខទំនិញ | Description | chantrea_kh_facture |
@@ -131,7 +131,7 @@ Libellés des devis, factures, rapports d'intervention, tickets de caisse et pag
 
 Catégories de tickets, courriels, accueil de l'espace client… À corriger dans `addons/<module>/i18n/km.po`.
 
-0 / 1784 textes relus.
+0 / 1989 textes relus.
 
 | Statut | Khmer | Anglais | Module(s) |
 |---|---|---|---|
@@ -269,13 +269,107 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | កំពុងរង់ចាំការទូទាត់ ពិនិត្យជាមួយ Bakong… | Waiting for the payment, checked with Bakong… | home |
 | ⏳ à relire | ដោយមាន token API Bakong ម៉ាស៊ីនគិតលុយបញ្ជាក់ការទូទាត់ KHQR ភ្លាមៗពេលវាមកដល់។ បើគ្មាន អ្នកគិតលុយជាអ្នកបញ្ជាក់។ | With a Bakong API token, the till confirms a KHQR payment as soon as it arrives. Without it, the cashier confirms it. | home |
 | ⏳ à relire | និង | and | home |
+| ⏳ à relire | លិខិតប្រកាសដែលបានបញ្ជាក់ មិនអាចកែប្រែបានទេ។ សូមដាក់វាជាសេចក្ដីព្រាងវិញជាមុនសិន។ | A validated return cannot be changed. Reset it to draft first. | home |
+| ⏳ à relire | លិខិតប្រកាសដែលបានបញ្ជាក់ មិនអាចគណនាម្តងទៀតបានទេ។ | A validated return cannot be computed again. | home |
+| ⏳ à relire | លិខិតប្រកាសដែលបានបញ្ជាក់ មិនអាចលុបបានទេ។ | A validated return cannot be deleted. | home |
+| ⏳ à relire | ត្រូវការសកម្មភាព | Action Needed | home |
+| ⏳ à relire | បន្ទាប់ពីកែប្រអប់ទាំងនេះ សូមចុច «គណនាម្តងទៀត»។ | After changing these boxes, click « Compute again ». | home |
+| ⏳ à relire | ចំនួនទឹកប្រាក់ (រៀល) | Amount (KHR) | home |
+| ⏳ à relire | ចំនួនទឹកប្រាក់ (ដុល្លារ) | Amount (USD) | home |
+| ⏳ à relire | ថ្ងៃណាមួយនៃខែដែលប្រកាស។ | Any day of the month declared. | home |
+| ⏳ à relire | ចំនួនឯកសារភ្ជាប់ | Attachment Count | home |
+| ⏳ à relire | ប្រអប់ | Box | home |
+| ⏳ à relire | ប្រអប់ | Boxes | home |
+| ⏳ à relire | សាខា | Branch | home |
+| ⏳ à relire | សាខា | Branches | home |
+| ⏳ à relire | លិខិតប្រកាសពន្ធកម្ពុជា | Cambodian tax return | home |
+| ⏳ à relire | លិខិតប្រកាសពន្ធកម្ពុជា | Cambodian tax returns | home |
+| ⏳ à relire | កូដ | Code | home |
+| ⏳ à relire | ក្រុមហ៊ុន | Companies | home |
+| ⏳ à relire | ក្រុមហ៊ុន | Company | home |
+| ⏳ à relire | គណនា | Compute | home |
+| ⏳ à relire | គណនាម្តងទៀត | Compute again | home |
+| ⏳ à relire | គណនានៅ | Computed on | home |
+| ⏳ à relire | ឈ្មោះសំរាប់បង្ហាញ | Display Name | home |
+| ⏳ à relire | សេចក្តីព្រាង | Draft | home |
+| ⏳ à relire | ទទេ៖ ក្រុមហ៊ុនទាំងមូល។ | Empty: the whole company. | home |
+| ⏳ à relire | ប្រអប់ដែលបញ្ចូល (រៀល) | Entered boxes (KHR) | home |
+| ⏳ à relire | ការកត់ត្រា | Entries | home |
+| ⏳ à relire | លេខយោងការដាក់ ការបង់ប្រាក់ កំណត់សម្គាល់… | Filing reference, payment, remarks… | home |
+| ⏳ à relire | អ្នកតាមដាន | Followers | home |
+| ⏳ à relire | អ្នកតាមដាន (ដៃគូ) | Followers (Partners) | home |
+| ⏳ à relire | ទម្រង់ | Form | home |
+| ⏳ à relire | ជួរនៃទម្រង់ | Form line | home |
+| ⏳ à relire | ពី | From | home |
+| ⏳ à relire | មានសារ | Has Message | home |
+| ⏳ à relire | មានពន្ធ | Has a tax | home |
+| ⏳ à relire | មានចំនួនទឹកប្រាក់ | Has an amount | home |
+| ⏳ à relire | បើធីក សារថ្មីត្រូវការការយកចិត្តទុកដាក់ពីអ្នក។ | If checked, new messages require your attention. | home |
+| ⏳ à relire | បើធីក សារខ្លះមានបញ្ហាក្នុងការផ្ញើ។ | If checked, some messages have a delivery error. | home |
+| ⏳ à relire | ជាអ្នកតាមដាន | Is Follower | home |
+| ⏳ à relire | កម្រិត | Level | home |
+| ⏳ à relire | បញ្ហាក្នុងការផ្ញើសារ | Message Delivery error | home |
+| ⏳ à relire | សារ | Messages | home |
+| ⏳ à relire | ខែ | Month | home |
+| ⏳ à relire | ឈ្មោះ | Name | account, auth_passkey_portal, auth_signup, base, contract, fieldservice_portal, home |
+| ⏳ à relire | គ្មានអត្រា USD/KHR នៅ ឬមុនថ្ងៃ %s ទេ៖ សូមបញ្ចូលវាមុនលិខិតប្រកាសពន្ធ។ | No USD/KHR rate on or before %s: enter it before the tax return. | home |
+| ⏳ à relire | កំណត់សម្គាល់ | Notes | home |
+| ⏳ à relire | ចំនួនសកម្មភាព | Number of Actions | home |
+| ⏳ à relire | ចំនួនកំហុស | Number of errors | home |
+| ⏳ à relire | ចំនួនសារដែលត្រូវការសកម្មភាព | Number of messages requiring action | home |
+| ⏳ à relire | ចំនួនសារដែលមានបញ្ហាក្នុងការផ្ញើ | Number of messages with delivery error | home |
+| ⏳ à relire | មានតែអ្នកគ្រប់គ្រងគណនេយ្យប៉ុណ្ណោះ ដែលអាចរៀបចំលិខិតប្រកាសពន្ធ។ | Only an accounting administrator can prepare a tax return. | home |
+| ⏳ à relire | ពន្ធ-អាករផ្សេងទៀត (រៀល) | Other taxes (KHR) | home |
+| ⏳ à relire | រៀបចំលិខិតប្រកាសពន្ធប្រចាំខែ | Prepare the tax return of a month | home |
+| ⏳ à relire | ឥណទានប្រាក់រំដោះដែលយោងមកពីលិខិតប្រកាសខែមុន។ | Prepayment credit carried forward by the return of the previous month. | home |
+| ⏳ à relire | ឥណទានប្រាក់រំដោះខែមុន (រៀល) | Prepayment credit of last month (KHR) | home |
+| ⏳ à relire | ប្រាក់រំដោះពន្ធលើប្រាក់ចំណូល (%) | Prepayment of tax on income (%) | home |
+| ⏳ à relire | ប្រាក់រំដោះពន្ធលើប្រាក់ចំណូលដែលស្នើលើ T7001៖ ភាគនេះនៃផលរបរប្រចាំខែ (សូមបញ្ជាក់ជាមួយគណនេយ្យកររបស់អ្នក)។ | Prepayment of tax on income proposed on the T7001: this share of the turnover of the month (confirm it with your accountant). | home |
+| ⏳ à relire | ប្រាក់រំដោះពន្ធលើប្រាក់ចំណូល៖ ភាគនៃផលរបរប្រចាំខែ (ការកំណត់)។ | Prepayment of tax on income: share of the turnover of the month (settings). | home |
+| ⏳ à relire | ប្រាក់រំដោះប្រចាំខែ (រៀល) | Prepayment of the month (KHR) | home |
+| ⏳ à relire | អត្រាប្រាក់រំដោះ (%) | Prepayment rate (%) | home |
+| ⏳ à relire | បោះពុម្ព | Print | home |
+| ⏳ à relire | ស្នើ៖ អត្រា × ផលរបរ។ អាចកែបានមុនការបញ្ជាក់។ | Proposed: rate × turnover. Can be changed before validation. | home |
+| ⏳ à relire | សៀវភៅទិញ និងលក់ | Purchase and sales books | home |
+| ⏳ à relire | អត្រាចុងខែ | Rate at month end | home |
+| ⏳ à relire | ដាក់លិខិតប្រកាសនេះជាសេចក្ដីព្រាងវិញ? កាលបរិច្ឆេទចាក់សោពន្ធនៅដដែល៖ សូមថយវាក្នុងការកំណត់ ប្រសិនបើត្រូវកែការកត់ត្រា។ | Reset this return to draft? The tax lock date stays: move it back in the settings if entries must be corrected. | home |
+| ⏳ à relire | ដាក់ជាសេចក្ដីព្រាងវិញ | Reset to draft | home |
+| ⏳ à relire | លិខិតប្រកាស | Return | home |
+| ⏳ à relire | លិខិតប្រកាសត្រូវបានដាក់ជាសេចក្ដីព្រាងវិញ។ | Return reset to draft. | home |
+| ⏳ à relire | លិខិតប្រកាសត្រូវបានបញ្ជាក់ ពន្ធត្រូវបានចាក់សោរហូតដល់ %s។ | Return validated; taxes locked until %s. | home |
+| ⏳ à relire | បញ្ហាក្នុងការផ្ញើ SMS | SMS Delivery error | home |
+| ⏳ à relire | ការលក់ប្រចាំខែមិនរួមអាករ (គណនីចំណូល) គ្រប់សាខា។ | Sales of the month without VAT (income accounts), all branches. | home |
+| ⏳ à relire | លំដាប់ | Sequence | home |
+| ⏳ à relire | ភាគនៃផលរបរប្រចាំខែ ដែលស្នើជាប្រាក់រំដោះពន្ធលើប្រាក់ចំណូលលើ T7001។ ត្រូវបញ្ជាក់ជាមួយគណនេយ្យកររបស់ក្រុមហ៊ុន។ | Share of the monthly turnover proposed as prepayment of tax on income on the T7001 return. To confirm with the company's accountant. | home |
+| ⏳ à relire | ស្ថានភាព | Status | account, home |
+| ⏳ à relire | T7001 (អាករលើតម្លៃបន្ថែម ប្រាក់រំដោះពន្ធលើប្រាក់ចំណូល) និង WT003 (ពន្ធកាត់ទុក) របស់ក្រុមហ៊ុន និងសាខាទាំងអស់ គណនាតាមការកត់ត្រាដែលបានប្រកាសក្នុងខែ ជារៀលតាមអត្រាអគ្គនាយកដ្ឋានពន្ធដារនៃការកត់ត្រានីមួយៗ។ នៅពេលបញ្ជាក់ លិខិតប្រកាសត្រូវបានបង្កក ហើយខែនោះត្រូវបានចាក់សោសម្រាប់ពន្ធ។ | T7001 (VAT, prepayment of tax on income) and WT003 (withholding tax) of the company and all its branches, computed from the posted entries of the month, in riels at the GDT rate of each entry. Validated, the return is frozen and the month is locked for taxes. | home |
+| ⏳ à relire | T7001 – លិខិតប្រកាសពន្ធប្រចាំខែ | T7001 – Monthly tax return | home |
+| ⏳ à relire | ពន្ធ (រៀល) | Tax (KHR) | home |
+| ⏳ à relire | ពន្ធ (ដុល្លារ) | Tax (USD) | home |
+| ⏳ à relire | លិខិតប្រកាសពន្ធ | Tax return | home |
+| ⏳ à relire | ប្រអប់លិខិតប្រកាសពន្ធ | Tax return box | home |
+| ⏳ à relire | លិខិតប្រកាសពន្ធ (កម្ពុជា) | Tax returns (Cambodia) | home |
+| ⏳ à relire | ក្រុមហ៊ុនដែលដាក់លិខិតប្រកាស សម្រាប់ខ្លួនឯង និងសាខាទាំងអស់។ | The company that files the return, for itself and all its branches. | home |
+| ⏳ à relire | លិខិតប្រកាសត្រូវបានគណនាម្តងទៀតតាមការកត់ត្រាថ្ងៃនេះ រួចបង្កក ពន្ធត្រូវបានចាក់សោរហូតដល់ចុងខែ។ | The return is computed again on the entries of today, then frozen; taxes are locked until the end of the month. | home |
+| ⏳ à relire | មានលិខិតប្រកាស %(form)s សម្រាប់ %(month)s រួចហើយ។ | There is already a %(form)s return for %(month)s. | home |
+| ⏳ à relire | ប្រអប់នេះគណនាពីប្រអប់ផ្សេង ឬបញ្ចូលដោយដៃ៖ វាគ្មានការកត់ត្រាទេ។ | This box is computed from other boxes or entered: it has no entries. | home |
+| ⏳ à relire | ទៅ | To | home |
+| ⏳ à relire | ផលរបរ (រៀល) | Turnover (KHR) | home |
+| ⏳ à relire | ផលរបរ (ដុល្លារ) | Turnover (USD) | home |
+| ⏳ à relire | អត្រា USD/KHR នៃថ្ងៃចុងក្រោយនៃខែ៖ សមមូលជាដុល្លារនៃប្រអប់ដែលបញ្ចូលជារៀល។ | USD/KHR rate on the last day of the month: dollar equivalent of the boxes entered in riels. | home |
+| ⏳ à relire | បញ្ជាក់ | Validate | home |
+| ⏳ à relire | បានបញ្ជាក់ | Validated | home |
+| ⏳ à relire | បញ្ជាក់ដោយ | Validated by | home |
+| ⏳ à relire | បញ្ជាក់នៅ | Validated on | home |
+| ⏳ à relire | WT003 – ពន្ធកាត់ទុក | WT003 – Withholding tax | home |
+| ⏳ à relire | សារវែបសាយ | Website Messages | home |
+| ⏳ à relire | ប្រវត្តិទំនាក់ទំនងវែបសាយ | Website communication history | home |
 | ⏳ à relire | ទាញយករបាយការណ៍ (PDF) | Download the report (PDF) | home |
 | ⏳ à relire | ម៉ាក | Brand | home |
 | ⏳ à relire | ប្រភេទ | Category | account, helpdesk_mgmt, home |
 | ⏳ à relire | កិច្ចសន្យា | Contract | contract, home |
 | ⏳ à relire | អតិថិជន | Customer | account, helpdesk_mgmt, home |
 | ⏳ à relire | ហត្ថលេខាអតិថិជន | Customer signature | home |
-| ⏳ à relire | ឈ្មោះសំរាប់បង្ហាញ | Display Name | home |
 | ⏳ à relire | ផុតកំណត់ក្នុងរយៈពេល ៦០ ថ្ងៃ | Ends within 60 days | home |
 | ⏳ à relire | ផុតកំណត់ | Expired | home, sale |
 | ⏳ à relire | ជញ្ជាំងភ្លើង (Firewall) | Firewall | home |
@@ -319,7 +413,6 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | ត្រូវធ្វើមុនពេលបើក ៖ | To do before opening: | home |
 | ⏳ à relire | អាជ្ញាប័ណ្ណមិនអាចផុតកំណត់មុនថ្ងៃចេញបានទេ។ | A licence cannot expire before it is issued. | home |
 | ⏳ à relire | លេខកូដ ATC | ATC code | home |
-| ⏳ à relire | ត្រូវការសកម្មភាព | Action Needed | home |
 | ⏳ à relire | សកម្ម | Active | home |
 | ⏳ à relire | សកម្មភាព | Activities | home |
 | ⏳ à relire | ការតុបតែងករណីលើកលែងនៃសកម្មភាព | Activity Exception Decoration | home |
@@ -346,14 +439,12 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | ការលាប | Application | home |
 | ⏳ à relire | បានទុកក្នុងបណ្ណសារ | Archived | home |
 | ⏳ à relire | ជំនួយការ / អ្នកគិតលុយ | Assistant / Cashier | home |
-| ⏳ à relire | ចំនួនឯកសារភ្ជាប់ | Attachment Count | home |
 | ⏳ à relire | គួរជៀសវាង | Avoid | home |
 | ⏳ à relire | មុនចូលគេង | Bedtime | home |
 | ⏳ à relire | មុនបាយ | Before meals | home |
 | ⏳ à relire | ក្រោម 25 °C | Below 25 °C | home |
 | ⏳ à relire | រារាំង | Blocking | home |
 | ⏳ à relire | ឈាម និងសរីរាង្គបង្កើតឈាម | Blood and blood forming organs | home |
-| ⏳ à relire | សាខា | Branch | home |
 | ⏳ à relire | សាខារបស់ក្រុមហ៊ុនដែលដំណើរការឱសថស្ថាននេះ។ បង្កើតជាមួយឱសថស្ថាន។ | Branch of the company that runs this pharmacy. Created with the pharmacy. | home |
 | ⏳ à relire | ការបំបៅដោះកូន | Breastfeeding | home |
 | ⏳ à relire | អាចអនុម័តវេជ្ជបញ្ជា និងការលើកលែងនៅបញ្ជរគិតប្រាក់ដោយប្រើលេខ PIN។ | Can approve prescriptions and dispensing exceptions at the till with their PIN. | home |
@@ -368,9 +459,7 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | ក្រុង | City | home |
 | ⏳ à relire | ថ្នាក់ A | Class A | home |
 | ⏳ à relire | ថ្នាក់ B | Class B | home |
-| ⏳ à relire | កូដ | Code | home |
 | ⏳ à relire | ខ្សែសង្វាក់ត្រជាក់ | Cold chain | home |
-| ⏳ à relire | ក្រុមហ៊ុន | Companies | home |
 | ⏳ à relire | លក្ខខណ្ឌ ការត្រួតពិនិត្យ… | Conditions, inspections… | home |
 | ⏳ à relire | កំណត់រចនាសម្ព័ន្ធ | Config Settings | home |
 | ⏳ à relire | កំណត់ផ្លាស់ប្តូរ | Configuration | home |
@@ -425,8 +514,6 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | ឯកសារ (CSV) | File (CSV) | home |
 | ⏳ à relire | ឈ្មោះឯកសារ | File name | home |
 | ⏳ à relire | គ្រាប់ថ្នាំស្រោប | Film-coated tablet | home |
-| ⏳ à relire | អ្នកតាមដាន | Followers | home |
-| ⏳ à relire | អ្នកតាមដាន (ដៃគូ) | Followers (Partners) | home |
 | ⏳ à relire | រូបតំណាង Font Awesome ឧ. fa-tasks | Font awesome icon e.g. fa-tasks | home |
 | ⏳ à relire | ដំបូន្មានសេរី ឧ. អង្រួនឱ្យល្អ រក្សាក្នុងទូទឹកកក។ | Free advice, e.g. shake well, keep in the fridge. | home |
 | ⏳ à relire | កក | Frozen | home |
@@ -438,12 +525,9 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | ឈ្មោះទូទៅ B | Generic name B | home |
 | ⏳ à relire | ឈ្មោះទូទៅ កម្រិតថ្នាំ និងទម្រង់ឱសថ៖ ឱសថដែលមានកូនសោដូចគ្នា គឺជាឱសថស្មើគ្នា។ | Generic name, strength and dosage form, normalised: medicines with the same key are equivalents. | home |
 | ⏳ à relire | ប្រព័ន្ធប្រដាប់បន្តពូជ ផ្លូវទឹកនោម និងអរម៉ូនភេទ | Genito-urinary system and sex hormones | home |
-| ⏳ à relire | មានសារ | Has Message | home |
 | ⏳ à relire | រូបតំណាង | Icon | home |
 | ⏳ à relire | រូបតំណាងសម្រាប់បង្ហាញសកម្មភាពលើកលែង។ | Icon to indicate an exception activity. | home |
 | ⏳ à relire | អត្តសញ្ញាណ | Identification | home |
-| ⏳ à relire | បើធីក សារថ្មីត្រូវការការយកចិត្តទុកដាក់ពីអ្នក។ | If checked, new messages require your attention. | home |
-| ⏳ à relire | បើធីក សារខ្លះមានបញ្ហាក្នុងការផ្ញើ។ | If checked, some messages have a delivery error. | home |
 | ⏳ à relire | នាំចូលស្តុកដំបូង | Import opening stock | home |
 | ⏳ à relire | គំរូសម្រាប់នាំចូលឱសថ | Import template for medicines | home |
 | ⏳ à relire | នាំចូលស្តុកដំបូង (Import opening stock)។ | Import the opening stock (Import opening stock). | home |
@@ -455,7 +539,6 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | ឈ្មោះទូទៅអន្តរជាតិ ឧ. Amoxicillin។ | International non-proprietary name, e.g. Amoxicillin. | home |
 | ⏳ à relire | ចាក់តាមសាច់ដុំ | Intramuscular | home |
 | ⏳ à relire | ចាក់តាមសរសៃឈាមវ៉ែន | Intravenous | home |
-| ⏳ à relire | ជាអ្នកតាមដាន | Is Follower | home |
 | ⏳ à relire | ចេញនៅ | Issued on | home |
 | ⏳ à relire | អាជ្ញាប័ណ្ណ | Licence | home |
 | ⏳ à relire | អាជ្ញាប័ណ្ណលេខ %(number)s ផុតកំណត់នៅ %(date)s។ | Licence No. %(number)s expires on %(date)s. | home |
@@ -479,8 +562,8 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | ឱសថ | Medicines | home |
 | ⏳ à relire | ឱសថត្រូវបានរក្សាទុកក្នុងស្តុក តាមដានតាមឡូត៍ដែលមានកាលបរិច្ឆេទផុតកំណត់ ហើយលក់តាមលំដាប់ «ផុតកំណត់មុន លក់មុន»។ | Medicines are stored, tracked by lot with an expiry date, and sold first-expiry-first-out. | home |
 | ⏳ à relire | ឱសថត្រូវបានតាមដានតាមឡូត៍ដែលមានកាលបរិច្ឆេទផុតកំណត់ ហើយលក់តាមលំដាប់ «ផុតកំណត់មុន លក់មុន»។ | Medicines are tracked by lot with an expiry date and sold first-expiry-first-out. | home |
-| ⏳ à relire | បញ្ហាក្នុងការផ្ញើសារ | Message Delivery error | home |
-| ⏳ à relire | សារ | Messages | home |
+| ⏳ à relire | ឱសថដែលដាក់ជាក្រុមតាមពន្ធលក់៖ សូមពិនិត្យជាមួយគណនេយ្យកររបស់អ្នក ថាក្រុមនីមួយៗមានពន្ធត្រឹមត្រូវ។ | Medicines grouped by sales tax: check with your accountant that each group has the right tax. | home |
+| ⏳ à relire | ការពិនិត្យពន្ធលើឱសថ | Medicines tax check | home |
 | ⏳ à relire | អាយុអប្បបរមា (ឆ្នាំ) | Minimum age (years) | home |
 | ⏳ à relire | លេខចុះបញ្ជីឱសថនៅក្រសួងសុខាភិបាល។ | Ministry of Health registration number of the medicine. | home |
 | ⏳ à relire | ការចុះបញ្ជីនៅក្រសួង (វីសា) | Ministry registration (visa) | home |
@@ -490,7 +573,6 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | ព្រឹក | Morning | home |
 | ⏳ à relire | ប្រព័ន្ធសាច់ដុំ និងឆ្អឹង | Musculo-skeletal system | home |
 | ⏳ à relire | ថ្ងៃកំណត់សកម្មភាពរបស់ខ្ញុំ | My Activity Deadline | home |
-| ⏳ à relire | ឈ្មោះ | Name | account, auth_passkey_portal, auth_signup, base, contract, fieldservice_portal, home |
 | ⏳ à relire | ឈ្មោះជាភាសាខ្មែរ | Name in Khmer | home |
 | ⏳ à relire | ឈ្មោះឱសថស្ថានជាភាសាអង់គ្លេស ដូចនៅលើអាជ្ញាប័ណ្ណ។ | Name of the pharmacy in English, as on the licence. | home |
 | ⏳ à relire | សារធាតុញៀន / ចិត្តសាស្ត្រ | Narcotic / psychotropic | home |
@@ -507,14 +589,11 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | មិនត្រួតពិនិត្យ | No check | home |
 | ⏳ à relire | មិនទាន់មានអន្តរកម្មឱសថត្រូវបានកត់ត្រាទេ | No drug interaction recorded | home |
 | ⏳ à relire | គ្មានអាជ្ញាប័ណ្ណ | No licence | home |
+| ⏳ à relire | មិនទាន់មានឱសថនៅឡើយទេ | No medicine yet | home |
+| ⏳ à relire | គ្មានពន្ធលក់ | No sales tax | home |
 | ⏳ à relire | ថ្ងៃត្រង់ | Noon | home |
 | ⏳ à relire | មិនណែនាំ | Not recommended | home |
-| ⏳ à relire | កំណត់សម្គាល់ | Notes | home |
-| ⏳ à relire | ចំនួនសកម្មភាព | Number of Actions | home |
 | ⏳ à relire | ចំនួនថ្ងៃមុនអាជ្ញាប័ណ្ណផុតកំណត់ ដែលឱសថការីទទួលខុសត្រូវទទួលបានការរំលឹក។ | Number of days before a pharmacy licence expires when the responsible pharmacist receives a reminder. | home |
-| ⏳ à relire | ចំនួនកំហុស | Number of errors | home |
-| ⏳ à relire | ចំនួនសារដែលត្រូវការសកម្មភាព | Number of messages requiring action | home |
-| ⏳ à relire | ចំនួនសារដែលមានបញ្ហាក្នុងការផ្ញើ | Number of messages with delivery error | home |
 | ⏳ à relire | ថ្នាំខាប់សម្រាប់លាប | Ointment | home |
 | ⏳ à relire | មានក្នុងស្តុក | On hand | home |
 | ⏳ à relire | មួយបន្ទាត់សម្រាប់មួយឡូត៍ ៖ ផលិតផល (លេខយោងផ្ទៃក្នុង បាកូដ ឬឈ្មោះ) ឡូត៍ កាលបរិច្ឆេទផុតកំណត់ (2027-06-30, 30/06/2027 ឬ 06/2027) បរិមាណតាមឯកតានៃផលិតផល (គ្រាប់ ដប…) តម្លៃដើមក្នុងមួយឯកតា (ស្រេចចិត្ត)។ ស្តុកចូលតាមរយៈការកែតម្រូវសារពើភ័ណ្ឌ ដូច្នេះបញ្ជីចាប់ផ្តើមពីសមតុល្យត្រឹមត្រូវ ៖ ឡូត៍ផុតកំណត់ត្រូវដាក់ក្នុងកន្លែងដាច់ដោយឡែកភ្លាម។ | One line per lot: product (internal reference, barcode or name), lot, expiry date (2027-06-30, 30/06/2027 or 06/2027), quantity in the product's unit (tablet, bottle…), unit cost (optional). The stock enters by an inventory adjustment, so the registers start from the right balance; expired lots go straight to quarantine. | home |
@@ -584,14 +663,13 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | ផ្លូវប្រើ | Route | home |
 | ⏳ à relire | ផ្លូវប្រើប្រាស់ឱសថ | Route of administration | home |
 | ⏳ à relire | ផ្លូវប្រើប្រាស់ឱសថ | Routes of administration | home |
-| ⏳ à relire | បញ្ហាក្នុងការផ្ញើ SMS | SMS Delivery error | home |
 | ⏳ à relire | កញ្ចប់ | Sachet | home |
 | ⏳ à relire | ការលក់របស់ %s | Sales of %s | home |
+| ⏳ à relire | ពន្ធលក់ | Sales taxes | home |
 | ⏳ à relire | ការរក្សាទុកនឹងបង្កើតសាខារបស់ឱសថស្ថាននេះ ឃ្លាំងរបស់វា (ផុតកំណត់មុន លក់មុន) និងទីតាំងដាក់ដាច់ដោយឡែក។ | Saving creates the branch of this pharmacy, its warehouse (first-expiry-first-out) and its quarantine location. | home |
 | ⏳ à relire | ច្បាប់ស្កេននៃអាជ្ញាប័ណ្ណ | Scan of the licence | home |
 | ⏳ à relire | លក់នៅបញ្ជរគិតប្រាក់។ ឱសថតាមវេជ្ជបញ្ជាលុះត្រាតែមានលេខ PIN របស់ឱសថការី។ | Sells at the till. Prescription medicines only with the PIN of a pharmacist. | home |
 | ⏳ à relire | សរីរាង្គញ្ញាណ | Sensory organs | home |
-| ⏳ à relire | លំដាប់ | Sequence | home |
 | ⏳ à relire | ភាពធ្ងន់ធ្ងរ | Seriousness | home |
 | ⏳ à relire | វគ្គរបស់ %s | Sessions of %s | home |
 | ⏳ à relire | ការកំណត់ | Settings | home |
@@ -600,7 +678,6 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | បុគ្គលិក | Staff | home |
 | ⏳ à relire | ចំនួនបុគ្គលិក | Staff count | home |
 | ⏳ à relire | បុគ្គលិករបស់ %s | Staff of %s | home |
-| ⏳ à relire | ស្ថានភាព | Status | account, home |
 | ⏳ à relire | ស្ថានភាពផ្អែកលើសកម្មភាព ហួសកំណត់៖ ថ្ងៃកំណត់បានកន្លងផុតហើយ ថ្ងៃនេះ៖ សកម្មភាពនៅថ្ងៃនេះ គ្រោងទុក៖ សកម្មភាពនាពេលអនាគត។ | Status based on activities Overdue: Due date is already passed Today: Activity date is today Planned: Future activities. | home |
 | ⏳ à relire | ស្តុកត្រូវបានរក្សាជាឯកតាតូចបំផុតដែលផ្តល់ (គ្រាប់ កន្សោម អំពូល…)។ បន្ទះ និងប្រអប់ ជាកញ្ចប់នៃឯកតានោះ (ផ្ទាំងព័ត៌មានទូទៅ)៖ ការស្កេនប្រអប់នៅបញ្ជរគិតប្រាក់នឹងបន្ថែម ចំនួនឯកតាដែលត្រូវគ្នា។ | Stock is kept in the smallest unit dispensed (tablet, capsule, ampoule…). Blisters and boxes are packagings of that unit (General Information tab): scanning a box at the till adds the corresponding number of units. | home |
 | ⏳ à relire | ស្តុករបស់ %s | Stock of %s | home |
@@ -654,8 +731,6 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | លេខកូដ ATC (កាយវិភាគសាស្ត្រ ការព្យាបាល និងគីមី) របស់អង្គការសុខភាពពិភពលោក ឧ. J01។ | WHO Anatomical Therapeutic Chemical code, e.g. J01. | home |
 | ⏳ à relire | ឃ្លាំង | Warehouse | home |
 | ⏳ à relire | ព្រមាន | Warning | home |
-| ⏳ à relire | សារវែបសាយ | Website Messages | home |
-| ⏳ à relire | ប្រវត្តិទំនាក់ទំនងវែបសាយ | Website communication history | home |
 | ⏳ à relire | អ្វីដែលកើតឡើងពេលលក់ឱសថដែលគ្មានការចុះបញ្ជីត្រឹមត្រូវនៅក្រសួងសុខាភិបាល (វីសា)៖ គ្មានអ្វីសោះ មានការព្រមាន ឬការលក់ត្រូវបានបដិសេធ។ | What happens when a medicine without a valid Ministry of Health registration (visa) is sold: nothing, a warning, or the sale is refused. | home |
 | ⏳ à relire | ពេលបាយ | With meals | home |
 | ⏳ à relire | លេខកូដប្រៃសណីយ៍ | Zip | home |
@@ -738,7 +813,6 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | កាត់ចេញពីវិក្កយបត្រ | Deducted from the bill | home |
 | ⏳ à relire | ឯកតារង្វាស់លំនាំដើមសម្រាប់ប្រតិបត្តិការស្តុកទាំងអស់។ | Default unit of measure used for all stock operations. | home |
 | ⏳ à relire | ការដឹកជញ្ជូន | Delivery | home |
-| ⏳ à relire | សេចក្តីព្រាង | Draft | home |
 | ⏳ à relire | សេចក្តីព្រាងលិខិតឥណទានត្រូវបានបង្កើត៖ សូមកត់ត្រាវាក្នុងបញ្ជី នៅពេលលិខិតឥណទានរបស់អ្នកផ្គត់ផ្គង់មកដល់ (លេខរបស់វាជាឯកសារយោង)។ | Draft credit note created: post it when the supplier's credit note arrives (its number in the reference). | home |
 | ⏳ à relire | រាល់ការប្រគល់ជូនអ្នកផ្គត់ផ្គង់វិញ (ឡូត៍ផុតកំណត់ ខូច ឬត្រូវប្រមូលមកវិញ) បង្កើតឥណទានរំពឹងទុក ដែលវាយតម្លៃតាមតម្លៃទិញនៃការបញ្ជាទិញដើម។ សូមបង្កើតលិខិតឥណទានពីទីនេះ ឬភ្ជាប់លិខិតឥណទានរបស់អ្នកផ្គត់ផ្គង់នៅពេលវាមកដល់។ | Each return to a supplier (expired, damaged or recalled lots) creates an expected credit, valued at the purchase price of the original order. Create the credit note from it, or attach the supplier's credit note when it arrives. | home |
 | ⏳ à relire | សូមបញ្ចូលមូលហេតុនៃការលុបចោលឥណទាននេះ (វាក្លាយជាការខាតបង់)។ | Enter the reason for writing off this credit (it becomes a loss). | home |
@@ -886,7 +960,6 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | គ្លីនិក | Clinic | home |
 | ⏳ à relire | គ្លីនិក អង្គការក្រៅរដ្ឋាភិបាល ក្រុមហ៊ុន និងឱសថស្ថានផ្សេងទៀត។ ផ្តល់ឱ្យពួកគេនូវតារាងតម្លៃអាជីព ដែលអនុវត្តនៅម៉ាស៊ីនគិតលុយ នៅពេលជ្រើសរើស និងដែនកំណត់ឥណទាន ដើម្បីឱ្យពួកគេទិញលើគណនីអតិថិជន។ | Clinics, NGOs, companies and other pharmacies. Give them a professional pricelist, applied at the till when they are chosen, and a credit limit to let them buy on the customer account. | home |
 | ⏳ à relire | គ្លីនិក អង្គការក្រៅរដ្ឋាភិបាល ក្រុមហ៊ុន និងឱសថស្ថានផ្សេងទៀត៖ តារាងតម្លៃផ្ទាល់ខ្លួននៅម៉ាស៊ីនគិតលុយ ហើយបើមានដែនកំណត់ឥណទាន ការលក់ជាឥណទានលើគណនីអតិថិជន។ កំណត់ដោយអ្នកគ្រប់គ្រងឱសថស្ថាន។ | Clinics, NGOs, companies and other pharmacies: their own pricelist at the till and, with a credit limit, credit sales on the customer account. Set by a pharmacies manager. | home |
-| ⏳ à relire | ក្រុមហ៊ុន | Company | home |
 | ⏳ à relire | ទំនាក់ទំនង | Contact | account, contract, home, portal |
 | ⏳ à relire | អនុញ្ញាតឥណទាន | Credit allowed | home |
 | ⏳ à relire | ការយល់ព្រមឥណទានបានពិនិត្យដោយម៉ាស៊ីនមេ | Credit approval checked by the server | home |
@@ -1421,7 +1494,6 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | ការរំលឹកផុតកំណត់លើកទី១ (ថ្ងៃ) | First expiry alert (days) | home |
 | ⏳ à relire | រកឃើញលើធ្នើ មិនមាននៅក្នុងស្តុកនៅពេលចាប់ផ្តើមរាប់។ | Found on the shelf, not in the stock when the count was started. | home |
 | ⏳ à relire | ថ្ងៃសុក្រ | Friday | home |
-| ⏳ à relire | ពី | From | home |
 | ⏳ à relire | ពីឱសថស្ថាន | From pharmacy | home |
 | ⏳ à relire | តាមការលក់ | From sales | home |
 | ⏳ à relire | តាមតម្លៃលក់គិតតាមតម្លៃដើមក្នុងរយៈពេល 90 ថ្ងៃ នៅពេលចាប់ផ្តើមរាប់៖ A = ផលិតផលដែលបង្កើតបាន 80 % នៃតម្លៃនោះ, B = 15 % បន្ទាប់, C = ផលិតផលដែលនៅសល់ និងផលិតផលដែលមិនបានលក់។ | From the value sold at cost in 90 days when the count was started: A = the products that make 80 % of it, B = the next 15 %, C = the rest and the products not sold. | home |
@@ -1478,7 +1550,6 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | លេខយោងរបស់ក្រសួង | Ministry reference | home |
 | ⏳ à relire | ខ្វះ | Missing | home |
 | ⏳ à relire | ថ្ងៃច័ន្ទ | Monday | home |
-| ⏳ à relire | ខែ | Month | home |
 | ⏳ à relire | ការរាប់សារធាតុញៀនប្រចាំខែ (%s) | Monthly count of narcotics (%s) | home |
 | ⏳ à relire | ដាក់ដាច់ដោយឡែក | Move to quarantine | home |
 | ⏳ à relire | ការផ្ទេរទៅកន្លែងដាក់ដាច់ដោយឡែក | Moves to quarantine | home |
@@ -1580,7 +1651,6 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | ឱសថតាមវេជ្ជបញ្ជាដែលលក់ដោយគ្មានវេជ្ជបញ្ជា ដោយមានការអនុម័តពីឱសថការី បង្ហាញនៅទីនេះជាមួយមូលហេតុ។ | Prescription medicines sold without a prescription, approved by a pharmacist, appear here with their reason. | home |
 | ⏳ à relire | វេជ្ជបញ្ជាដែលកត់ត្រានៅបញ្ជរគិតប្រាក់ បង្ហាញនៅទីនេះ ជាមួយឱសថដែលបានផ្តល់។ | Prescriptions recorded at the till appear here, with the medicines dispensed. | home |
 | ⏳ à relire | ការរាប់លើកមុន | Previous count | home |
-| ⏳ à relire | បោះពុម្ព | Print | home |
 | ⏳ à relire | បោះពុម្ពសន្លឹករាប់ស្តុក | Print the count sheet | home |
 | ⏳ à relire | បោះពុម្ពបញ្ជីសារធាតុញៀន | Print the narcotics register | home |
 | ⏳ à relire | បោះពុម្ពកំណត់ត្រានៃការប្រមូលមកវិញ | Print the recall log | home |
@@ -1769,7 +1839,6 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | ថ្ងៃព្រហស្បតិ៍ | Thursday | home |
 | ⏳ à relire | គូសសម្រាប់ឡូត៍ដែលលែងមាននៅលើធ្នើ (បរិមាណ 0)។ | Tick it for a lot that is no longer on the shelf (quantity 0). | home |
 | ⏳ à relire | ម៉ាស៊ីនគិតលុយ | Till | home |
-| ⏳ à relire | ទៅ | To | home |
 | ⏳ à relire | ត្រូវអនុម័ត | To approve | home |
 | ⏳ à relire | ត្រូវរាប់ | To count | home |
 | ⏳ à relire | ត្រូវពន្យល់ | To explain | home |
@@ -1790,10 +1859,7 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | តម្លៃដើមឯកតា | Unit cost | home |
 | ⏳ à relire | មិនដឹង | Unknown | home |
 | ⏳ à relire | ធ្វើបច្ចុប្បន្នភាពការលក់ | Update the sales | home |
-| ⏳ à relire | បញ្ជាក់ | Validate | home |
 | ⏳ à relire | បញ្ជាក់ការបំផ្លាញ | Validate the destruction | home |
-| ⏳ à relire | បញ្ជាក់ដោយ | Validated by | home |
-| ⏳ à relire | បញ្ជាក់នៅ | Validated on | home |
 | ⏳ à relire | តម្លៃ | Value | home |
 | ⏳ à relire | តម្លៃគិតតាមតម្លៃដើម | Value at cost | home |
 | ⏳ à relire | តម្លៃគិតតាមតម្លៃដើមនៃឱសថដែលបានបំផ្លាញ តាមឱសថស្ថាន និងតាមខែ។ | Value at cost of the medicines destroyed, by pharmacy and month. | home |
@@ -1891,6 +1957,145 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | អ្នកមិនមានសិទ្ធិមើលផ្ទាំងគ្រប់គ្រងនៃឱសថស្ថាននេះទេ។ | You do not have access to this pharmacy's dashboard. | home |
 | ⏳ à relire | ធៀបនឹង | vs | home |
 | ⏳ à relire | ធៀបនឹងឆ្នាំមុន | vs last year | home |
+| ⏳ à relire | %(sale)s ត្រូវបានបដិសេធដោយ %(payer)s | %(sale)s refused by %(payer)s | home |
+| ⏳ à relire | %s មិនអាចបដិសេធបានទេ៖ វគ្គរបស់វាមិនទាន់បិទ ឬវាត្រូវបានបង់ ឬបដិសេធរួចហើយ។ | %s cannot be refused: its session is not closed, or it is already paid or refused. | home |
+| ⏳ à relire | %s គ្មានអ្នកជំងឺដើម្បីទទួលបន្ទុកទេ។ | %s has no patient to charge. | home |
+| ⏳ à relire | %s គ្មានកាតភាគីទីបីដែលបង់ថ្លៃដែលមានសុពលភាពទេ។ សូមកត់ត្រាវានៅលើប័ណ្ណអ្នកជំងឺ។ | %s has no valid third-party payer card. Record it on the patient's form. | home |
+| ⏳ à relire | %s មានការលក់ដែលបានបង់ ឬបានបដិសេធ៖ មិនអាចលុបចោលបានទេ។ | %s has paid or refused sales: it cannot be cancelled. | home |
+| ⏳ à relire | តារាងទូទាត់ដែលបានលុបចោល មិនអាចផ្ញើបានទេ។ | A cancelled statement cannot be sent. | home |
+| ⏳ à relire | ការលក់មួយមានការទូទាត់ដោយភាគីទីបីតែមួយ។ | A sale has one third-party claim. | home |
+| ⏳ à relire | បន្ថែមក្រុមហ៊ុនធានារ៉ាប់រង និយោជក ឬអង្គការក្រៅរដ្ឋាភិបាល ដែលបង់ថ្លៃឱសថមួយផ្នែក | Add an insurer, employer or NGO that pays part of the medicines | home |
+| ⏳ à relire | នៅម៉ាស៊ីនគិតលុយ សូមជ្រើសរើសអ្នកជំងឺដែលមានកាត បន្ទាប់មកវិធីទូទាត់ «ភាគីទីបីដែលបង់ថ្លៃ»៖ ចំណែកភាគីទីបី ត្រូវបានគណនា និងកត់ត្រានៅទីនេះ។ | At the till, choose a patient with a card, then the payment method « Third-party payer »: the part of the third party is computed and recorded here. | home |
+| ⏳ à relire | កាត %(card)s មិនមែនជាកាតរបស់ %(patient)s ទេ។ | Card %(card)s is not the card of %(patient)s. | home |
+| ⏳ à relire | កាត %(card)s របស់ %(payer)s មិនមានសុពលភាពនៅថ្ងៃ %(date)s ទេ។ | Card %(card)s of %(payer)s is not valid on %(date)s. | home |
+| ⏳ à relire | កាតដែលបានជ្រើសនៅម៉ាស៊ីនគិតលុយ | Card chosen at the till | home |
+| ⏳ à relire | លេខកាត | Card number | home |
+| ⏳ à relire | កាត | Cards | home |
+| ⏳ à relire | កាត (ម៉ាស៊ីនគិតលុយ) | Cards (till) | home |
+| ⏳ à relire | ឱ្យអ្នកជំងឺទទួលបន្ទុក | Charge it to the patient | home |
+| ⏳ à relire | អ្នកជំងឺទទួលបន្ទុក | Charged to the patient | home |
+| ⏳ à relire | សូមជ្រើសរើសគណនីសម្រាប់ការបដិសេធដែលកត់ជាការខាតបង់ ក្នុងការកំណត់ (ឱសថស្ថាន › ការកំណត់រចនាសម្ព័ន្ធ › ការកំណត់)។ | Choose the account for third-party refusals written off in the settings (Pharmacies › Configuration › Settings). | home |
+| ⏳ à relire | សូមជ្រើសរើសអ្នកជំងឺជាមុនសិន៖ កាតភាគីទីបីដែលបង់ថ្លៃរបស់គាត់មាននៅលើប័ណ្ណរបស់គាត់។ | Choose the patient first: their third-party payer card is on their form. | home |
+| ⏳ à relire | សូមជ្រើសរើសការលក់ដែលត្រូវបានបដិសេធ។ | Choose the refused sales. | home |
+| ⏳ à relire | លេខយោងកិច្ចសន្យា ទំនាក់ទំនង រូបរាងកាត។ | Contract reference, contact, what the cards look like. | home |
+| ⏳ à relire | លេខយោងកិច្ចសន្យា ទំនាក់ទំនង រូបរាងកាត… | Contract reference, contact, what the cards look like… | home |
+| ⏳ à relire | ការធានា | Coverage | home |
+| ⏳ à relire | ការធានា (%) | Coverage (%) | home |
+| ⏳ à relire | ជួរដែលត្រូវបានធានា | Covered lines | home |
+| ⏳ à relire | ថ្ងៃផុតកំណត់ | Due date | home |
+| ⏳ à relire | ថ្ងៃផុតកំណត់នៃតារាងទូទាត់ប្រចាំខែ បន្ទាប់ពីកាលបរិច្ឆេទរបស់វា។ | Due date of the monthly statement, after its date. | home |
+| ⏳ à relire | អាសយដ្ឋានអ៊ីមែលសម្រាប់តារាងទូទាត់ប្រចាំខែ។ ទទេ៖ អ៊ីមែលរបស់ដៃគូដែលចេញវិក្កយបត្រ។ | E-mail address for the monthly statements. Empty: the e-mail of the invoiced partner. | home |
+| ⏳ à relire | និយោជក | Employer | home |
+| ⏳ à relire | ទទេ៖ គ្មានថ្ងៃបញ្ចប់។ | Empty: no end date. | home |
+| ⏳ à relire | ទទេ៖ គ្មានដែនកំណត់ប្រចាំឆ្នាំ។ | Empty: no yearly limit. | home |
+| ⏳ à relire | សូមបញ្ចូលអាសយដ្ឋានអ៊ីមែលរបស់ %s សម្រាប់តារាងទូទាត់។ | Enter the e-mail address of %s for the statements. | home |
+| ⏳ à relire | ថ្នាក់ដែលមិនរាប់បញ្ចូល | Excluded classes | home |
+| ⏳ à relire | គណនីចំណាយនៃការលក់ដែលភាគីទីបីបដិសេធ ហើយកត់ជាការខាតបង់ (មិនឱ្យអ្នកជំងឺទទួលបន្ទុក)។ | Expense account of the third-party sales refused by the payer and written off (not charged to the patient). | home |
+| ⏳ à relire | គណនីចំណាយនៃការលក់ដែលភាគីទីបីបដិសេធ ហើយកត់ជាការខាតបង់។ ការបដិសេធដែលអ្នកជំងឺទទួលបន្ទុក ទៅគណនីអតិថិជនរបស់អ្នកជំងឺ។ | Expense account of the third-party sales refused by the payer and written off. Refusals charged to the patient go to the patient's customer account. | home |
+| ⏳ à relire | សម្រាប់អ្នកពឹងផ្អែក (ប្តីប្រពន្ធ កូន)៖ ឈ្មោះសមាជិកដែលកាត ឬកិច្ចសន្យារបស់គាត់ធានាពួកគេ។ | For a dependant (spouse, child): name of the member whose card or contract covers them. | home |
+| ⏳ à relire | បានបង់គ្រប់ | Fully paid | home |
+| ⏳ à relire | ក្រុមហ៊ុនធានារ៉ាប់រង | Insurer | home |
+| ⏳ à relire | ដៃគូដែលចេញវិក្កយបត្រ | Invoiced partner | home |
+| ⏳ à relire | ច្បាប់ធានារបស់វាអនុវត្តនៅម៉ាស៊ីនគិតលុយ នៅពេលអ្នកជំងឺបង្ហាញកាត។ ចំណែករបស់វានៃការលក់នីមួយៗ ជាបំណុលលើវា ចេញវិក្កយបត្រម្តងក្នុងមួយខែ ជាមួយតារាងទូទាត់។ | Its coverage rules apply at the till when the patient shows their card; its part of each sale is a receivable on it, billed once a month with a statement. | home |
+| ⏳ à relire | នៅសល់ឆ្នាំនេះ | Left this year | home |
+| ⏳ à relire | ដែនកំណត់ក្នុងមួយការលក់ | Limit per sale | home |
+| ⏳ à relire | ដែនកំណត់ក្នុងមួយការលក់៖ %s។ | Limit per sale: %s. | home |
+| ⏳ à relire | ដែនកំណត់ និងរយៈពេលទូទាត់ មិនអាចអវិជ្ជមានបានទេ។ | Limits and payment term cannot be negative. | home |
+| ⏳ à relire | ជួរនៃការកត់ត្រាបិទវគ្គ នៅលើគណនីអតិថិជនរបស់ភាគីទីបី។ | Line of the closing entry of the session, on the customer account of the payer. | home |
+| ⏳ à relire | សមាជិកចម្បង | Main member | home |
+| ⏳ à relire | ឱសថនៃថ្នាក់ព្យាបាលទាំងនេះ (ឬថ្នាក់រងរបស់វា) មិនត្រូវបានធានាទេ។ | Medicines of these therapeutic classes (or their sub-classes) are not covered. | home |
+| ⏳ à relire | តែឱសថប៉ុណ្ណោះ | Medicines only | home |
+| ⏳ à relire | ចំនួនអតិបរមាដែលភាគីទីបីបង់សម្រាប់កាតមួយក្នុងឆ្នាំប្រតិទិន។ 0៖ គ្មានដែនកំណត់។ កាតមួយអាចមានដែនកំណត់ផ្ទាល់ខ្លួន។ | Most the third party pays for one card in a calendar year. 0: no limit. A card can have its own limit. | home |
+| ⏳ à relire | ចំនួនអតិបរមាដែលភាគីទីបីបង់សម្រាប់ការលក់មួយ។ 0៖ គ្មានដែនកំណត់។ | Most the third party pays for one sale. 0: no limit. | home |
+| ⏳ à relire | គ្មានសៀវភៅទិន្នានុប្បវត្តិផ្សេងៗសម្រាប់ %s ទេ។ | No miscellaneous journal for %s. | home |
+| ⏳ à relire | មិនទាន់មានការលក់ដែលភាគីទីបីបង់មួយផ្នែកនៅឡើយទេ | No sale paid in part by a third party yet | home |
+| ⏳ à relire | មិនទាន់មានតារាងទូទាត់ភាគីទីបីនៅឡើយទេ | No third-party statement yet | home |
+| ⏳ à relire | គ្មានអ្វីក្នុងការលក់នេះត្រូវបានធានាដោយ %s ទេ។ | Nothing of this sale is covered by %s. | home |
+| ⏳ à relire | គ្មានអ្វីត្រូវចេញវិក្កយបត្រទេ៖ គ្មានការលក់ដែលភាគីទីបីបង់ ពីវគ្គដែលបានបិទ ដែលរង់ចាំតារាងទូទាត់ទេ។ | Nothing to bill: no third-party sale of a closed session waiting for a statement. | home |
+| ⏳ à relire | ចំនួនកាត | Number of cards | home |
+| ⏳ à relire | គ្មានអ៊ីនធឺណិត៖ ដែនកំណត់ប្រចាំឆ្នាំត្រូវបានពិនិត្យនៅពេលការលក់ទៅដល់ម៉ាស៊ីនមេ។ | Offline: the yearly limit is checked when the sale reaches the server. | home |
+| ⏳ à relire | នៅលើតារាងទូទាត់ | On a statement | home |
+| ⏳ à relire | នៅថ្ងៃទី 1 នៃខែនីមួយៗ តារាងទូទាត់មួយក្នុងមួយភាគីទីបី និងឱសថស្ថាន ប្រមូលការលក់ដែលភាគីទីបីបង់ នៃខែមុន (វគ្គដែលបានបិទ)។ សូមផ្ញើទៅភាគីទីបី វាត្រូវបានបង់នៅពេលបំណុលរបស់វាត្រូវបានផ្ទៀងផ្ទាត់ ជាមួយការទូទាត់របស់ភាគីទីបី។ | On the 1st of each month, one statement per third-party payer and pharmacy groups the third-party sales of the past month (closed sessions). Send it to the payer; it is paid when its receivables are reconciled with the payer's payment. | home |
+| ⏳ à relire | មានតែអ្នកគ្រប់គ្រងឱសថស្ថានប៉ុណ្ណោះ ដែលអាចរៀបចំ ឬផ្ញើតារាងទូទាត់ភាគីទីបី។ | Only a pharmacies manager can prepare or send a third-party statement. | home |
+| ⏳ à relire | មានតែអ្នកគ្រប់គ្រងឱសថស្ថានប៉ុណ្ណោះ ដែលអាចកត់ត្រាការបដិសេធរបស់ភាគីទីបី។ | Only a pharmacies manager can record a refusal of a third-party payer. | home |
+| ⏳ à relire | មានតែអ្នកគ្រប់គ្រងឱសថស្ថានប៉ុណ្ណោះ ដែលអាចកំណត់ភាគីទីបីដែលបង់ថ្លៃ។ | Only a pharmacies manager can set up a third-party payer. | home |
+| ⏳ à relire | មានតែឱសថការីប៉ុណ្ណោះ ដែលអាចកត់ត្រាកាតភាគីទីបីដែលបង់ថ្លៃ។ | Only a pharmacist can record a third-party payer card. | home |
+| ⏳ à relire | មានតែជួរដែលផ្តល់តាមវេជ្ជបញ្ជាប៉ុណ្ណោះ ដែលត្រូវបានធានា (មិនមែនការលើកលែងដោយគ្មានវេជ្ជបញ្ជាទេ)។ | Only the lines dispensed on a prescription are covered (not the exceptions without prescription). | home |
+| ⏳ à relire | មានតែអ្នកប្រើម៉ាស៊ីនគិតលុយប៉ុណ្ណោះ ដែលអាចគណនាចំណែកភាគីទីបី។ | Only till users can compute a third-party part. | home |
+| ⏳ à relire | ដែនកំណត់ផ្ទាល់របស់កាតនេះសម្រាប់ឆ្នាំប្រតិទិន។ 0៖ ដែនកំណត់របស់ភាគីទីបី។ | Own limit of this card for the calendar year. 0: the limit of the third party. | home |
+| ⏳ à relire | បានបង់ | Paid | account, account_payment, home, sale |
+| ⏳ à relire | ចំណែកដែលត្រូវបានធានា | Part covered | home |
+| ⏳ à relire | ចំណែកនៃការលក់ដែលក្រុមហ៊ុនធានារ៉ាប់រង និយោជក ឬអង្គការនៃកាតអ្នកជំងឺបង់៖ ជាបំណុលលើភាគីទីបី មិនមែនលើអ្នកជំងឺទេ។ | Part of the sale paid by the insurer, employer or NGO of the patient's card: a receivable on the third party, not on the patient. | home |
+| ⏳ à relire | អ្នកទូទាត់ | Payer | home |
+| ⏳ à relire | រយៈពេលទូទាត់ (ថ្ងៃ) | Payment term (days) | home |
+| ⏳ à relire | ឱសថស្ថាន៖ តារាងទូទាត់ភាគីទីបីប្រចាំខែ | Pharmacies: monthly third-party statements | home |
+| ⏳ à relire | ឱសថស្ថាន៖ តារាងទូទាត់ភាគីទីបី | Pharmacies: third-party statement | home |
+| ⏳ à relire | រូបថតកាត | Photo of the card | home |
+| ⏳ à relire | រៀបចំតារាងទូទាត់ឥឡូវនេះ | Prepare the statements now | home |
+| ⏳ à relire | ផលិតផលដែលមិនមែនជាឱសថ មិនដែលត្រូវបានធានាទេ។ | Products that are not medicines are never covered. | home |
+| ⏳ à relire | ស្ថាប័នសាធារណៈ | Public body | home |
+| ⏳ à relire | មូលហេតុនៃការបដិសេធ | Reason for the refusal | home |
+| ⏳ à relire | មូលហេតុដែលភាគីទីបីផ្តល់ | Reason given by the payer | home |
+| ⏳ à relire | បំណុលត្រូវទារ | Receivable | home |
+| ⏳ à relire | ត្រូវបានគណនាឡើងវិញដោយម៉ាស៊ីនមេ នៅពេលការលក់មកដល់។ | Recomputed by the server when the sale arrived. | home |
+| ⏳ à relire | កត់ត្រាការបដិសេធ | Record the refusal | home |
+| ⏳ à relire | ការបដិសេធ | Refusal | home |
+| ⏳ à relire | ការកត់ត្រាការបដិសេធ | Refusal entry | home |
+| ⏳ à relire | ការបដិសេធកត់ត្រាដោយ | Refusal recorded by | home |
+| ⏳ à relire | ការបដិសេធដែលកត់ជាការខាតបង់ | Refusals written off | home |
+| ⏳ à relire | បានបដិសេធ | Refused | home |
+| ⏳ à relire | ត្រូវបានបដិសេធដោយ %(payer)s អ្នកជំងឺទទួលបន្ទុក៖ %(reason)s | Refused by %(payer)s, charged to the patient: %(reason)s | home |
+| ⏳ à relire | ត្រូវបានបដិសេធដោយ %(payer)s កត់ជាការខាតបង់៖ %(reason)s | Refused by %(payer)s, written off: %(reason)s | home |
+| ⏳ à relire | ត្រូវបានបដិសេធដោយភាគីទីបីដែលបង់ថ្លៃ | Refused by the third-party payer | home |
+| ⏳ à relire | ការលក់ដែលត្រូវបានបដិសេធ | Refused sales | home |
+| ⏳ à relire | បានបដិសេធ អ្នកជំងឺទទួលបន្ទុក | Refused, charged to the patient | home |
+| ⏳ à relire | បានបដិសេធ កត់ជាការខាតបង់ | Refused, written off | home |
+| ⏳ à relire | សរុបការលក់ | Sale total | home |
+| ⏳ à relire | ផ្ញើ | Send | account, home, mail, portal, sale |
+| ⏳ à relire | ផ្ញើម្តងទៀត | Send again | home |
+| ⏳ à relire | ចំណែកនៃជួរដែលត្រូវបានធានា ដែលភាគីទីបីបង់។ | Share of the covered lines paid by the third party. | home |
+| ⏳ à relire | តារាងទូទាត់ | Statement | home |
+| ⏳ à relire | តារាងទូទាត់ត្រូវបានផ្ញើទៅ %s។ | Statement sent to %s. | home |
+| ⏳ à relire | តារាងទូទាត់ | Statements | home |
+| ⏳ à relire | តារាងទូទាត់ផ្ញើទៅ | Statements sent to | home |
+| ⏳ à relire | នៅជំពាក់ | Still due | home |
+| ⏳ à relire | កាតផុតកំណត់មុនពេលចាប់ផ្តើម។ | The card ends before it starts. | home |
+| ⏳ à relire | ក្រុមហ៊ុនដែលបង់៖ គណនីអតិថិជនរបស់វាទទួលចំណែកភាគីទីបីនៃការលក់នីមួយៗ។ | The company that pays: its customer account receives the third-party part of each sale. | home |
+| ⏳ à relire | ការធានាគឺនៅចន្លោះ 0 និង 100 %។ | The coverage is between 0 and 100 %. | home |
+| ⏳ à relire | ភាគីទីបីនឹងមិនបង់ការលក់ទាំងនេះទេ។ អ្នកជំងឺទទួលបន្ទុក៖ គាត់ជំពាក់ចំនួននេះ (គណនីអតិថិជន)។ កត់ជាការខាតបង់៖ ចំនួននេះក្លាយជាការខាតបង់ (គណនីក្នុងការកំណត់)។ | The payer will not pay these sales. Charged to the patient: they owe the amount (customer account). Written off: the amount becomes a loss (account of the settings). | home |
+| ⏳ à relire | ការលក់នៃតារាងទូទាត់នេះ នឹងត្រូវចេញវិក្កយបត្រម្តងទៀត។ | The sales of this statement will be to bill again. | home |
+| ⏳ à relire | ចំណែកភាគីទីបីមានរួចហើយក្នុងការទូទាត់។ | The third-party part is already in the payments. | home |
+| ⏳ à relire | ម៉ាស៊ីនគិតលុយបានគិតលើសពីអ្វីដែលកាតធានា ឬកាតមិនមានសុពលភាព។ | The till charged more than the card covers, or the card was not valid. | home |
+| ⏳ à relire | ដែនកំណត់ប្រចាំឆ្នាំមិនអាចអវិជ្ជមានបានទេ។ | The yearly limit cannot be negative. | home |
+| ⏳ à relire | ការទូទាត់ដោយភាគីទីបី | Third-party claim | home |
+| ⏳ à relire | ការទូទាត់ដោយភាគីទីបី | Third-party claims | home |
+| ⏳ à relire | ចំណែកភាគីទីបី | Third-party part | home |
+| ⏳ à relire | ចំណែកភាគីទីបី %(paid)s ច្រើនជាង %(covered)s ដែល %(payer)s ធានា។ %(reasons)s | Third-party part of %(paid)s, more than the %(covered)s covered by %(payer)s. %(reasons)s | home |
+| ⏳ à relire | ចំណែកភាគីទីបីនៃការលក់ក្នុងឆ្នាំប្រតិទិននេះ មិនរាប់ការបដិសេធ។ | Third-party part of the sales of this calendar year, refusals excluded. | home |
+| ⏳ à relire | ភាគីទីបីដែលបង់ថ្លៃ | Third-party payer | home |
+| ⏳ à relire | កាតភាគីទីបីដែលបង់ថ្លៃ | Third-party payer card | home |
+| ⏳ à relire | កាតភាគីទីបីដែលបង់ថ្លៃ | Third-party payer cards | home |
+| ⏳ à relire | តារាងទូទាត់ភាគីទីបី | Third-party payer statement | home |
+| ⏳ à relire | ភាគីទីបីដែលបង់ថ្លៃ | Third-party payers | home |
+| ⏳ à relire | ការបង់ដោយភាគីទីបី %s ដោយគ្មានកាត។ | Third-party payment of %s without a card. | home |
+| ⏳ à relire | ការបដិសេធរបស់ភាគីទីបី | Third-party refusal | home |
+| ⏳ à relire | ការបដិសេធរបស់ភាគីទីបី កត់ជាការខាតបង់ទៅ | Third-party refusals written off to | home |
+| ⏳ à relire | ការលក់ដែលភាគីទីបីបង់ | Third-party sales | home |
+| ⏳ à relire | តារាងទូទាត់ភាគីទីបី | Third-party statement | home |
+| ⏳ à relire | កាតនេះត្រូវបានកត់ត្រារួចហើយសម្រាប់អ្នកជំងឺនេះ។ | This card is already recorded for this patient. | home |
+| ⏳ à relire | ត្រូវចេញវិក្កយបត្រ | To bill | home |
+| ⏳ à relire | មិនទាន់បង់ | Unpaid | home |
+| ⏳ à relire | បានប្រើឆ្នាំនេះ | Used this year | home |
+| ⏳ à relire | កាតដែលមានសុពលភាពរបស់អ្នកជំងឺ សម្រាប់ម៉ាស៊ីនគិតលុយ។ | Valid cards of the patient, for the till. | home |
+| ⏳ à relire | មានសុពលភាពពី | Valid from | home |
+| ⏳ à relire | ត្រូវធ្វើអ្វី | What to do | home |
+| ⏳ à relire | កាតណា? | Which card? | home |
+| ⏳ à relire | កត់ជាការខាតបង់ | Write it off | home |
+| ⏳ à relire | ដែនកំណត់ប្រចាំឆ្នាំ | Yearly limit | home |
+| ⏳ à relire | ដែនកំណត់ប្រចាំឆ្នាំក្នុងមួយសមាជិក | Yearly limit per member | home |
+| ⏳ à relire | ដល់ដែនកំណត់ប្រចាំឆ្នាំ៖ នៅសល់ %s។ | Yearly limit reached: %s left. | home |
+| ⏳ à relire | ឧ. Angkor Health Insurance | e.g. Angkor Health Insurance | home |
+| ⏳ à relire | ឧ. កាតផុតកំណត់ ឱសថមិនត្រូវបានធានាដោយកិច្ចសន្យា | e.g. card expired, medicine not covered by the contract | home |
 | ⏳ à relire | សួស្តី Dara , យើងបានទទួលសំណើរបស់លោកអ្នក Printer out of order ក្រោមលេខ HT00001 ហើយ។ អ្នកបច្ចេកទេសនឹងឆ្លើយតបទៅលោកអ្នកឆាប់ៗនេះ។ លោកអ្នកអាចតាមដានសំណើនេះ និងឆ្លើយតបនៅក្នុងតំបន់អតិថិជនរបស់លោកអ្នក។ មើលសំណើរបស់ខ្ញុំ Chantrea Systems | Hello Dara , We have received your request Printer out of order under number HT00001 . A technician will get back to you as soon as possible. You can follow this request and reply to it in your customer area. View my request Chantrea Systems | home |
 | ⏳ à relire | ការបម្រុងទុក និងទិន្នន័យ | Backup and data | home |
 | ⏳ à relire | ផ្នែកជំនួយ Chantrea Systems | Chantrea Systems support | home |
@@ -1924,7 +2129,7 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 
 Pages standard de l'espace client, fenêtres et courriels d'Odoo et des modules OCA. À corriger dans `addons/chantrea_portail/i18n_clients/km.po` (la colonne indique le module d'origine).
 
-0 / 548 textes relus.
+0 / 546 textes relus.
 
 | Statut | Khmer | Anglais | Module(s) |
 |---|---|---|---|
@@ -2129,7 +2334,6 @@ Pages standard de l'espace client, fenêtres et courriels d'Odoo et des modules 
 | ⏳ à relire | បញ្ចូលអ៊ីមែលរបស់លោកអ្នក | Enter your email | web |
 | ⏳ à relire | ចូលគណនី | Log in | auth_totp, web |
 | ⏳ à relire | វិក្កយបត្រព្រាង | Draft Invoice | account |
-| ⏳ à relire | បានបង់ | Paid | account, account_payment, sale |
 | ⏳ à relire | បានកែបញ្ច្រាស | Reversed | account, sale |
 | ⏳ à relire | កំពុងដំណើរការការទូទាត់ | Processing Payment | account, account_payment |
 | ⏳ à relire | បានបង់រួច៖ | Already Paid: | account |
@@ -2294,7 +2498,6 @@ Pages standard de l'espace client, fenêtres et courriels d'Odoo et des modules 
 | ⏳ à relire | ដកចេញ | Remove | mail |
 | ⏳ à relire | ឆ្លើយតប | Reply | mail |
 | ⏳ à relire | កំពុងឆ្លើយតបទៅ | Replying to | mail |
-| ⏳ à relire | ផ្ញើ | Send | account, mail, portal, sale |
 | ⏳ à relire | កំហុសម៉ាស៊ីនមេ | Server error | mail |
 | ⏳ à relire | ប្រធានបទ៖ | Subject: | mail |
 | ⏳ à relire | មិនទាន់មានសារនៅឡើយទេ។ | The conversation is empty. | mail |

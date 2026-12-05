@@ -1,0 +1,554 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20261112\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-05 10:57+0000\n"
+"PO-Revision-Date: 2026-12-05 10:57+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: km\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: chantrea_kh_declarations
+#: model:ir.actions.report,print_report_name:chantrea_kh_declarations.action_rapport_declaration
+msgid "'%s - %s' % (object.name, object.company_id.name)"
+msgstr "'%s - %s' % (object.name, object.company_id.name)"
+
+#. module: chantrea_kh_declarations
+#. odoo-python
+#: code:addons/chantrea_kh_declarations/models/declaration.py:0
+msgid "A validated return cannot be changed. Reset it to draft first."
+msgstr "លិខិតប្រកាសដែលបានបញ្ជាក់ មិនអាចកែប្រែបានទេ។ សូមដាក់វាជាសេចក្ដីព្រាងវិញជាមុនសិន។"
+
+#. module: chantrea_kh_declarations
+#. odoo-python
+#: code:addons/chantrea_kh_declarations/models/declaration.py:0
+msgid "A validated return cannot be computed again."
+msgstr "លិខិតប្រកាសដែលបានបញ្ជាក់ មិនអាចគណនាម្តងទៀតបានទេ។"
+
+#. module: chantrea_kh_declarations
+#. odoo-python
+#: code:addons/chantrea_kh_declarations/models/declaration.py:0
+msgid "A validated return cannot be deleted."
+msgstr "លិខិតប្រកាសដែលបានបញ្ជាក់ មិនអាចលុបបានទេ។"
+
+#. module: chantrea_kh_declarations
+#: model:ir.model.fields,field_description:chantrea_kh_declarations.field_chantrea_declaration_fiscale__message_needaction
+msgid "Action Needed"
+msgstr "ត្រូវការសកម្មភាព"
+
+#. module: chantrea_kh_declarations
+#: model_terms:ir.ui.view,arch_db:chantrea_kh_declarations.vue_declaration_formulaire
+msgid "After changing these boxes, click « Compute again »."
+msgstr "បន្ទាប់ពីកែប្រអប់ទាំងនេះ សូមចុច «គណនាម្តងទៀត»។"
+
+#. module: chantrea_kh_declarations
+#: model:ir.model.fields,field_description:chantrea_kh_declarations.field_chantrea_declaration_ligne__montant_khr model_terms:ir.ui.view,arch_db:chantrea_kh_declarations.vue_declaration_formulaire
+msgid "Amount (KHR)"
+msgstr "ចំនួនទឹកប្រាក់ (រៀល)"
+
+#. module: chantrea_kh_declarations
+#: model:ir.model.fields,field_description:chantrea_kh_declarations.field_chantrea_declaration_ligne__montant_usd
+msgid "Amount (USD)"
+msgstr "ចំនួនទឹកប្រាក់ (ដុល្លារ)"
+
+#. module: chantrea_kh_declarations
+#: model:ir.model.fields,help:chantrea_kh_declarations.field_chantrea_declaration_fiscale__mois
+msgid "Any day of the month declared."
+msgstr "ថ្ងៃណាមួយនៃខែដែលប្រកាស។"
+
+#. module: chantrea_kh_declarations
+#: model:ir.model.fields,field_description:chantrea_kh_declarations.field_chantrea_declaration_fiscale__message_attachment_count
+msgid "Attachment Count"
+msgstr "ចំនួនឯកសារភ្ជាប់"
+
+#. module: chantrea_kh_declarations
+#: model:ir.model.fields,field_description:chantrea_kh_declarations.field_chantrea_declaration_ligne__name
+msgid "Box"
+msgstr "ប្រអប់"
+
+#. module: chantrea_kh_declarations
+#: model:ir.model.fields,field_description:chantrea_kh_declarations.field_chantrea_declaration_fiscale__ligne_ids model_terms:ir.ui.view,arch_db:chantrea_kh_declarations.vue_declaration_formulaire
+msgid "Boxes"
+msgstr "ប្រអប់"
+
+#. module: chantrea_kh_declarations
+#: model:ir.model.fields,field_description:chantrea_kh_declarations.field_chantrea_declaration_ligne__branche_id
+msgid "Branch"
+msgstr "សាខា"
+
+#. module: chantrea_kh_declarations
+#: model:ir.model.fields,field_description:chantrea_kh_declarations.field_chantrea_declaration_fiscale__annexe_ids model_terms:ir.ui.view,arch_db:chantrea_kh_declarations.vue_declaration_formulaire
+msgid "Branches"
+msgstr "សាខា"
+
+#. module: chantrea_kh_declarations
+#: model:ir.model,name:chantrea_kh_declarations.model_chantrea_declaration_fiscale
+msgid "Cambodian tax return"
+msgstr "លិខិតប្រកាសពន្ធកម្ពុជា"
+
+#. module: chantrea_kh_declarations
+#: model_terms:ir.ui.view,arch_db:chantrea_kh_declarations.res_config_settings_view_form
+msgid "Cambodian tax returns"
+msgstr "លិខិតប្រកាសពន្ធកម្ពុជា"
+
+#. module: chantrea_kh_declarations
+#: model:ir.model.fields,field_description:chantrea_kh_declarations.field_chantrea_declaration_ligne__code
+msgid "Code"
+msgstr "កូដ"
+
+#. module: chantrea_kh_declarations
+#: model:ir.model,name:chantrea_kh_declarations.model_res_company
+msgid "Companies"
+msgstr "ក្រុមហ៊ុន"
+
+#. module: chantrea_kh_declarations
+#: model:ir.model.fields,field_description:chantrea_kh_declarations.field_chantrea_declaration_fiscale__company_id
+msgid "Company"
+msgstr "ក្រុមហ៊ុន"
+
+#. module: chantrea_kh_declarations
+#: model_terms:ir.ui.view,arch_db:chantrea_kh_declarations.vue_declaration_formulaire
+msgid "Compute"
+msgstr "គណនា"
+
+#. module: chantrea_kh_declarations
+#: model_terms:ir.ui.view,arch_db:chantrea_kh_declarations.vue_declaration_formulaire
+msgid "Compute again"
+msgstr "គណនាម្តងទៀត"
+
+#. module: chantrea_kh_declarations
+#: model:ir.model.fields,field_description:chantrea_kh_declarations.field_chantrea_declaration_fiscale__calcule_le
+msgid "Computed on"
+msgstr "គណនានៅ"
+
+#. module: chantrea_kh_declarations
+#: model:ir.model,name:chantrea_kh_declarations.model_res_config_settings
+msgid "Config Settings"
+msgstr "ការកំណត់"
+
+#. module: chantrea_kh_declarations
+#: model:ir.model.fields,field_description:chantrea_kh_declarations.field_chantrea_declaration_fiscale__create_uid model:ir.model.fields,field_description:chantrea_kh_declarations.field_chantrea_declaration_ligne__create_uid
+msgid "Created by"
+msgstr "បង្កើតដោយ"
+
+#. module: chantrea_kh_declarations
+#: model:ir.model.fields,field_description:chantrea_kh_declarations.field_chantrea_declaration_fiscale__create_date model:ir.model.fields,field_description:chantrea_kh_declarations.field_chantrea_declaration_ligne__create_date
+msgid "Created on"
+msgstr "បង្កើតនៅ"
+
+#. module: chantrea_kh_declarations
+#: model:ir.model.fields,field_description:chantrea_kh_declarations.field_chantrea_declaration_ligne__currency_id
+msgid "Currency"
+msgstr "រូបិយប័ណ្ណ"
+
+#. module: chantrea_kh_declarations
+#: model:ir.model.fields,field_description:chantrea_kh_declarations.field_chantrea_declaration_fiscale__display_name model:ir.model.fields,field_description:chantrea_kh_declarations.field_chantrea_declaration_ligne__display_name model:ir.model.fields,field_description:chantrea_kh_declarations.field_res_company__display_name model:ir.model.fields,field_description:chantrea_kh_declarations.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr "ឈ្មោះសំរាប់បង្ហាញ"
+
+#. module: chantrea_kh_declarations
+#: model:ir.model.fields.selection,name:chantrea_kh_declarations.selection__chantrea_declaration_fiscale__state__draft model_terms:ir.ui.view,arch_db:chantrea_kh_declarations.vue_declaration_recherche
+msgid "Draft"
+msgstr "សេចក្តីព្រាង"
+
+#. module: chantrea_kh_declarations
+#: model:ir.model.fields,help:chantrea_kh_declarations.field_chantrea_declaration_ligne__branche_id
+msgid "Empty: the whole company."
+msgstr "ទទេ៖ ក្រុមហ៊ុនទាំងមូល។"
+
+#. module: chantrea_kh_declarations
+#: model_terms:ir.ui.view,arch_db:chantrea_kh_declarations.vue_declaration_formulaire
+msgid "Entered boxes (KHR)"
+msgstr "ប្រអប់ដែលបញ្ចូល (រៀល)"
+
+#. module: chantrea_kh_declarations
+#: model_terms:ir.ui.view,arch_db:chantrea_kh_declarations.vue_declaration_formulaire
+msgid "Entries"
+msgstr "ការកត់ត្រា"
+
+#. module: chantrea_kh_declarations
+#: model_terms:ir.ui.view,arch_db:chantrea_kh_declarations.vue_declaration_formulaire
+msgid "Filing reference, payment, remarks…"
+msgstr "លេខយោងការដាក់ ការបង់ប្រាក់ កំណត់សម្គាល់…"
+
+#. module: chantrea_kh_declarations
+#: model:ir.model.fields,field_description:chantrea_kh_declarations.field_chantrea_declaration_fiscale__message_follower_ids
+msgid "Followers"
+msgstr "អ្នកតាមដាន"
+
+#. module: chantrea_kh_declarations
+#: model:ir.model.fields,field_description:chantrea_kh_declarations.field_chantrea_declaration_fiscale__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "អ្នកតាមដាន (ដៃគូ)"
+
+#. module: chantrea_kh_declarations
+#: model:ir.model.fields,field_description:chantrea_kh_declarations.field_chantrea_declaration_fiscale__type model_terms:ir.ui.view,arch_db:chantrea_kh_declarations.vue_declaration_recherche
+msgid "Form"
+msgstr "ទម្រង់"
+
+#. module: chantrea_kh_declarations
+#: model:ir.model.fields,field_description:chantrea_kh_declarations.field_chantrea_declaration_ligne__report_line_id
+msgid "Form line"
+msgstr "ជួរនៃទម្រង់"
+
+#. module: chantrea_kh_declarations
+#: model:ir.model.fields,field_description:chantrea_kh_declarations.field_chantrea_declaration_fiscale__date_debut
+msgid "From"
+msgstr "ពី"
+
+#. module: chantrea_kh_declarations
+#: model:ir.model.fields,field_description:chantrea_kh_declarations.field_chantrea_declaration_fiscale__has_message
+msgid "Has Message"
+msgstr "មានសារ"
+
+#. module: chantrea_kh_declarations
+#: model:ir.model.fields,field_description:chantrea_kh_declarations.field_chantrea_declaration_ligne__a_taxe
+msgid "Has a tax"
+msgstr "មានពន្ធ"
+
+#. module: chantrea_kh_declarations
+#: model:ir.model.fields,field_description:chantrea_kh_declarations.field_chantrea_declaration_ligne__a_montant
+msgid "Has an amount"
+msgstr "មានចំនួនទឹកប្រាក់"
+
+#. module: chantrea_kh_declarations
+#: model:ir.model.fields,field_description:chantrea_kh_declarations.field_chantrea_declaration_fiscale__id model:ir.model.fields,field_description:chantrea_kh_declarations.field_chantrea_declaration_ligne__id model:ir.model.fields,field_description:chantrea_kh_declarations.field_res_company__id model:ir.model.fields,field_description:chantrea_kh_declarations.field_res_config_settings__id
+msgid "ID"
+msgstr "ID"
+
+#. module: chantrea_kh_declarations
+#: model:ir.model.fields,help:chantrea_kh_declarations.field_chantrea_declaration_fiscale__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "បើធីក សារថ្មីត្រូវការការយកចិត្តទុកដាក់ពីអ្នក។"
+
+#. module: chantrea_kh_declarations
+#: model:ir.model.fields,help:chantrea_kh_declarations.field_chantrea_declaration_fiscale__message_has_error model:ir.model.fields,help:chantrea_kh_declarations.field_chantrea_declaration_fiscale__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "បើធីក សារខ្លះមានបញ្ហាក្នុងការផ្ញើ។"
+
+#. module: chantrea_kh_declarations
+#: model:ir.model.fields,field_description:chantrea_kh_declarations.field_chantrea_declaration_fiscale__message_is_follower
+msgid "Is Follower"
+msgstr "ជាអ្នកតាមដាន"
+
+#. module: chantrea_kh_declarations
+#: model:ir.model.fields,field_description:chantrea_kh_declarations.field_chantrea_declaration_fiscale__write_uid model:ir.model.fields,field_description:chantrea_kh_declarations.field_chantrea_declaration_ligne__write_uid
+msgid "Last Updated by"
+msgstr "កែប្រែចុងក្រោយដោយ"
+
+#. module: chantrea_kh_declarations
+#: model:ir.model.fields,field_description:chantrea_kh_declarations.field_chantrea_declaration_fiscale__write_date model:ir.model.fields,field_description:chantrea_kh_declarations.field_chantrea_declaration_ligne__write_date
+msgid "Last Updated on"
+msgstr "កែប្រែចុងក្រោយនៅ"
+
+#. module: chantrea_kh_declarations
+#: model:ir.model.fields,field_description:chantrea_kh_declarations.field_chantrea_declaration_ligne__niveau
+msgid "Level"
+msgstr "កម្រិត"
+
+#. module: chantrea_kh_declarations
+#: model:ir.model.fields,field_description:chantrea_kh_declarations.field_chantrea_declaration_fiscale__message_has_error
+msgid "Message Delivery error"
+msgstr "បញ្ហាក្នុងការផ្ញើសារ"
+
+#. module: chantrea_kh_declarations
+#: model:ir.model.fields,field_description:chantrea_kh_declarations.field_chantrea_declaration_fiscale__message_ids
+msgid "Messages"
+msgstr "សារ"
+
+#. module: chantrea_kh_declarations
+#: model:ir.model.fields,field_description:chantrea_kh_declarations.field_chantrea_declaration_fiscale__mois model_terms:ir.ui.view,arch_db:chantrea_kh_declarations.vue_declaration_liste
+msgid "Month"
+msgstr "ខែ"
+
+#. module: chantrea_kh_declarations
+#: model:ir.model.fields,field_description:chantrea_kh_declarations.field_chantrea_declaration_fiscale__name
+msgid "Name"
+msgstr "ឈ្មោះ"
+
+#. module: chantrea_kh_declarations
+#. odoo-python
+#: code:addons/chantrea_kh_declarations/models/formulaire.py:0
+msgid "No USD/KHR rate on or before %s: enter it before the tax return."
+msgstr "គ្មានអត្រា USD/KHR នៅ ឬមុនថ្ងៃ %s ទេ៖ សូមបញ្ចូលវាមុនលិខិតប្រកាសពន្ធ។"
+
+#. module: chantrea_kh_declarations
+#: model:ir.model.fields,field_description:chantrea_kh_declarations.field_chantrea_declaration_fiscale__note model_terms:ir.ui.view,arch_db:chantrea_kh_declarations.vue_declaration_formulaire
+msgid "Notes"
+msgstr "កំណត់សម្គាល់"
+
+#. module: chantrea_kh_declarations
+#: model:ir.model.fields,field_description:chantrea_kh_declarations.field_chantrea_declaration_fiscale__message_needaction_counter
+msgid "Number of Actions"
+msgstr "ចំនួនសកម្មភាព"
+
+#. module: chantrea_kh_declarations
+#: model:ir.model.fields,field_description:chantrea_kh_declarations.field_chantrea_declaration_fiscale__message_has_error_counter
+msgid "Number of errors"
+msgstr "ចំនួនកំហុស"
+
+#. module: chantrea_kh_declarations
+#: model:ir.model.fields,help:chantrea_kh_declarations.field_chantrea_declaration_fiscale__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "ចំនួនសារដែលត្រូវការសកម្មភាព"
+
+#. module: chantrea_kh_declarations
+#: model:ir.model.fields,help:chantrea_kh_declarations.field_chantrea_declaration_fiscale__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "ចំនួនសារដែលមានបញ្ហាក្នុងការផ្ញើ"
+
+#. module: chantrea_kh_declarations
+#. odoo-python
+#: code:addons/chantrea_kh_declarations/models/declaration.py:0
+msgid "Only an accounting administrator can prepare a tax return."
+msgstr "មានតែអ្នកគ្រប់គ្រងគណនេយ្យប៉ុណ្ណោះ ដែលអាចរៀបចំលិខិតប្រកាសពន្ធ។"
+
+#. module: chantrea_kh_declarations
+#: model:ir.model.fields,field_description:chantrea_kh_declarations.field_chantrea_declaration_fiscale__autres_taxes_khr
+msgid "Other taxes (KHR)"
+msgstr "ពន្ធ-អាករផ្សេងទៀត (រៀល)"
+
+#. module: chantrea_kh_declarations
+#: model_terms:ir.actions.act_window,help:chantrea_kh_declarations.action_declarations
+msgid "Prepare the tax return of a month"
+msgstr "រៀបចំលិខិតប្រកាសពន្ធប្រចាំខែ"
+
+#. module: chantrea_kh_declarations
+#: model:ir.model.fields,help:chantrea_kh_declarations.field_chantrea_declaration_fiscale__credit_precedent_khr
+msgid "Prepayment credit carried forward by the return of the previous month."
+msgstr "ឥណទានប្រាក់រំដោះដែលយោងមកពីលិខិតប្រកាសខែមុន។"
+
+#. module: chantrea_kh_declarations
+#: model:ir.model.fields,field_description:chantrea_kh_declarations.field_chantrea_declaration_fiscale__credit_precedent_khr
+msgid "Prepayment credit of last month (KHR)"
+msgstr "ឥណទានប្រាក់រំដោះខែមុន (រៀល)"
+
+#. module: chantrea_kh_declarations
+#: model:ir.model.fields,field_description:chantrea_kh_declarations.field_res_company__chantrea_acompte_taux model:ir.model.fields,field_description:chantrea_kh_declarations.field_res_config_settings__chantrea_acompte_taux
+msgid "Prepayment of tax on income (%)"
+msgstr "ប្រាក់រំដោះពន្ធលើប្រាក់ចំណូល (%)"
+
+#. module: chantrea_kh_declarations
+#: model_terms:ir.ui.view,arch_db:chantrea_kh_declarations.res_config_settings_view_form
+msgid "Prepayment of tax on income proposed on the T7001: this share of the turnover of the month (confirm it with your accountant)."
+msgstr "ប្រាក់រំដោះពន្ធលើប្រាក់ចំណូលដែលស្នើលើ T7001៖ ភាគនេះនៃផលរបរប្រចាំខែ (សូមបញ្ជាក់ជាមួយគណនេយ្យកររបស់អ្នក)។"
+
+#. module: chantrea_kh_declarations
+#: model:ir.model.fields,help:chantrea_kh_declarations.field_chantrea_declaration_fiscale__acompte_taux
+msgid "Prepayment of tax on income: share of the turnover of the month (settings)."
+msgstr "ប្រាក់រំដោះពន្ធលើប្រាក់ចំណូល៖ ភាគនៃផលរបរប្រចាំខែ (ការកំណត់)។"
+
+#. module: chantrea_kh_declarations
+#: model:ir.model.fields,field_description:chantrea_kh_declarations.field_chantrea_declaration_fiscale__acompte_khr
+msgid "Prepayment of the month (KHR)"
+msgstr "ប្រាក់រំដោះប្រចាំខែ (រៀល)"
+
+#. module: chantrea_kh_declarations
+#: model:ir.model.fields,field_description:chantrea_kh_declarations.field_chantrea_declaration_fiscale__acompte_taux
+msgid "Prepayment rate (%)"
+msgstr "អត្រាប្រាក់រំដោះ (%)"
+
+#. module: chantrea_kh_declarations
+#: model_terms:ir.ui.view,arch_db:chantrea_kh_declarations.vue_declaration_formulaire
+msgid "Print"
+msgstr "បោះពុម្ព"
+
+#. module: chantrea_kh_declarations
+#: model:ir.model.fields,help:chantrea_kh_declarations.field_chantrea_declaration_fiscale__acompte_khr
+msgid "Proposed: rate × turnover. Can be changed before validation."
+msgstr "ស្នើ៖ អត្រា × ផលរបរ។ អាចកែបានមុនការបញ្ជាក់។"
+
+#. module: chantrea_kh_declarations
+#: model_terms:ir.ui.view,arch_db:chantrea_kh_declarations.vue_declaration_formulaire
+msgid "Purchase and sales books"
+msgstr "សៀវភៅទិញ និងលក់"
+
+#. module: chantrea_kh_declarations
+#: model:ir.model.fields,field_description:chantrea_kh_declarations.field_chantrea_declaration_fiscale__taux_fin
+msgid "Rate at month end"
+msgstr "អត្រាចុងខែ"
+
+#. module: chantrea_kh_declarations
+#: model_terms:ir.ui.view,arch_db:chantrea_kh_declarations.vue_declaration_formulaire
+msgid "Reset this return to draft? The tax lock date stays: move it back in the settings if entries must be corrected."
+msgstr "ដាក់លិខិតប្រកាសនេះជាសេចក្ដីព្រាងវិញ? កាលបរិច្ឆេទចាក់សោពន្ធនៅដដែល៖ សូមថយវាក្នុងការកំណត់ ប្រសិនបើត្រូវកែការកត់ត្រា។"
+
+#. module: chantrea_kh_declarations
+#: model_terms:ir.ui.view,arch_db:chantrea_kh_declarations.vue_declaration_formulaire
+msgid "Reset to draft"
+msgstr "ដាក់ជាសេចក្ដីព្រាងវិញ"
+
+#. module: chantrea_kh_declarations
+#: model:ir.model.fields,field_description:chantrea_kh_declarations.field_chantrea_declaration_ligne__declaration_id
+msgid "Return"
+msgstr "លិខិតប្រកាស"
+
+#. module: chantrea_kh_declarations
+#. odoo-python
+#: code:addons/chantrea_kh_declarations/models/declaration.py:0
+msgid "Return reset to draft."
+msgstr "លិខិតប្រកាសត្រូវបានដាក់ជាសេចក្ដីព្រាងវិញ។"
+
+#. module: chantrea_kh_declarations
+#. odoo-python
+#: code:addons/chantrea_kh_declarations/models/declaration.py:0
+msgid "Return validated; taxes locked until %s."
+msgstr "លិខិតប្រកាសត្រូវបានបញ្ជាក់ ពន្ធត្រូវបានចាក់សោរហូតដល់ %s។"
+
+#. module: chantrea_kh_declarations
+#: model:ir.model.fields,field_description:chantrea_kh_declarations.field_chantrea_declaration_fiscale__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "បញ្ហាក្នុងការផ្ញើ SMS"
+
+#. module: chantrea_kh_declarations
+#: model:ir.model.fields,help:chantrea_kh_declarations.field_chantrea_declaration_fiscale__chiffre_affaires_usd
+msgid "Sales of the month without VAT (income accounts), all branches."
+msgstr "ការលក់ប្រចាំខែមិនរួមអាករ (គណនីចំណូល) គ្រប់សាខា។"
+
+#. module: chantrea_kh_declarations
+#: model:ir.model.fields,field_description:chantrea_kh_declarations.field_chantrea_declaration_ligne__sequence
+msgid "Sequence"
+msgstr "លំដាប់"
+
+#. module: chantrea_kh_declarations
+#: model:ir.model.fields,help:chantrea_kh_declarations.field_res_company__chantrea_acompte_taux model:ir.model.fields,help:chantrea_kh_declarations.field_res_config_settings__chantrea_acompte_taux
+msgid "Share of the monthly turnover proposed as prepayment of tax on income on the T7001 return. To confirm with the company's accountant."
+msgstr "ភាគនៃផលរបរប្រចាំខែ ដែលស្នើជាប្រាក់រំដោះពន្ធលើប្រាក់ចំណូលលើ T7001។ ត្រូវបញ្ជាក់ជាមួយគណនេយ្យកររបស់ក្រុមហ៊ុន។"
+
+#. module: chantrea_kh_declarations
+#: model:ir.model.fields,field_description:chantrea_kh_declarations.field_chantrea_declaration_fiscale__state
+msgid "Status"
+msgstr "ស្ថានភាព"
+
+#. module: chantrea_kh_declarations
+#: model_terms:ir.ui.view,arch_db:chantrea_kh_declarations.vue_declaration_recherche
+msgid "T7001"
+msgstr "T7001"
+
+#. module: chantrea_kh_declarations
+#: model_terms:ir.actions.act_window,help:chantrea_kh_declarations.action_declarations
+msgid ""
+"T7001 (VAT, prepayment of tax on income) and WT003 (withholding tax) of the company and all its\n"
+"               branches, computed from the posted entries of the month, in riels at the GDT rate of each entry.\n"
+"               Validated, the return is frozen and the month is locked for taxes."
+msgstr ""
+"T7001 (អាករលើតម្លៃបន្ថែម ប្រាក់រំដោះពន្ធលើប្រាក់ចំណូល) និង WT003 (ពន្ធកាត់ទុក) របស់ក្រុមហ៊ុន និងសាខាទាំងអស់\n"
+"               គណនាតាមការកត់ត្រាដែលបានប្រកាសក្នុងខែ ជារៀលតាមអត្រាអគ្គនាយកដ្ឋានពន្ធដារនៃការកត់ត្រានីមួយៗ។\n"
+"               នៅពេលបញ្ជាក់ លិខិតប្រកាសត្រូវបានបង្កក ហើយខែនោះត្រូវបានចាក់សោសម្រាប់ពន្ធ។"
+
+#. module: chantrea_kh_declarations
+#: model:ir.model.fields.selection,name:chantrea_kh_declarations.selection__chantrea_declaration_fiscale__type__t7001
+msgid "T7001 – Monthly tax return"
+msgstr "T7001 – លិខិតប្រកាសពន្ធប្រចាំខែ"
+
+#. module: chantrea_kh_declarations
+#: model:ir.model.fields,field_description:chantrea_kh_declarations.field_chantrea_declaration_ligne__taxe_khr model_terms:ir.ui.view,arch_db:chantrea_kh_declarations.vue_declaration_formulaire
+msgid "Tax (KHR)"
+msgstr "ពន្ធ (រៀល)"
+
+#. module: chantrea_kh_declarations
+#: model:ir.model.fields,field_description:chantrea_kh_declarations.field_chantrea_declaration_ligne__taxe_usd
+msgid "Tax (USD)"
+msgstr "ពន្ធ (ដុល្លារ)"
+
+#. module: chantrea_kh_declarations
+#: model:ir.actions.report,name:chantrea_kh_declarations.action_rapport_declaration
+msgid "Tax return"
+msgstr "លិខិតប្រកាសពន្ធ"
+
+#. module: chantrea_kh_declarations
+#: model:ir.model,name:chantrea_kh_declarations.model_chantrea_declaration_ligne
+msgid "Tax return box"
+msgstr "ប្រអប់លិខិតប្រកាសពន្ធ"
+
+#. module: chantrea_kh_declarations
+#: model:ir.actions.act_window,name:chantrea_kh_declarations.action_declarations model:ir.ui.menu,name:chantrea_kh_declarations.menu_declarations
+msgid "Tax returns (Cambodia)"
+msgstr "លិខិតប្រកាសពន្ធ (កម្ពុជា)"
+
+#. module: chantrea_kh_declarations
+#: model:ir.model.fields,help:chantrea_kh_declarations.field_chantrea_declaration_fiscale__company_id
+msgid "The company that files the return, for itself and all its branches."
+msgstr "ក្រុមហ៊ុនដែលដាក់លិខិតប្រកាស សម្រាប់ខ្លួនឯង និងសាខាទាំងអស់។"
+
+#. module: chantrea_kh_declarations
+#: model_terms:ir.ui.view,arch_db:chantrea_kh_declarations.vue_declaration_formulaire
+msgid "The return is computed again on the entries of today, then frozen; taxes are locked until the end of the month."
+msgstr "លិខិតប្រកាសត្រូវបានគណនាម្តងទៀតតាមការកត់ត្រាថ្ងៃនេះ រួចបង្កក ពន្ធត្រូវបានចាក់សោរហូតដល់ចុងខែ។"
+
+#. module: chantrea_kh_declarations
+#. odoo-python
+#: code:addons/chantrea_kh_declarations/models/declaration.py:0
+msgid "There is already a %(form)s return for %(month)s."
+msgstr "មានលិខិតប្រកាស %(form)s សម្រាប់ %(month)s រួចហើយ។"
+
+#. module: chantrea_kh_declarations
+#. odoo-python
+#: code:addons/chantrea_kh_declarations/models/declaration.py:0
+msgid "This box is computed from other boxes or entered: it has no entries."
+msgstr "ប្រអប់នេះគណនាពីប្រអប់ផ្សេង ឬបញ្ចូលដោយដៃ៖ វាគ្មានការកត់ត្រាទេ។"
+
+#. module: chantrea_kh_declarations
+#: model:ir.model.fields,field_description:chantrea_kh_declarations.field_chantrea_declaration_fiscale__date_fin
+msgid "To"
+msgstr "ទៅ"
+
+#. module: chantrea_kh_declarations
+#: model:ir.model.fields,field_description:chantrea_kh_declarations.field_chantrea_declaration_fiscale__chiffre_affaires_khr
+msgid "Turnover (KHR)"
+msgstr "ផលរបរ (រៀល)"
+
+#. module: chantrea_kh_declarations
+#: model:ir.model.fields,field_description:chantrea_kh_declarations.field_chantrea_declaration_fiscale__chiffre_affaires_usd
+msgid "Turnover (USD)"
+msgstr "ផលរបរ (ដុល្លារ)"
+
+#. module: chantrea_kh_declarations
+#: model:ir.model.fields,help:chantrea_kh_declarations.field_chantrea_declaration_fiscale__taux_fin
+msgid "USD/KHR rate on the last day of the month: dollar equivalent of the boxes entered in riels."
+msgstr "អត្រា USD/KHR នៃថ្ងៃចុងក្រោយនៃខែ៖ សមមូលជាដុល្លារនៃប្រអប់ដែលបញ្ចូលជារៀល។"
+
+#. module: chantrea_kh_declarations
+#: model_terms:ir.ui.view,arch_db:chantrea_kh_declarations.vue_declaration_formulaire
+msgid "Validate"
+msgstr "បញ្ជាក់"
+
+#. module: chantrea_kh_declarations
+#: model:ir.model.fields.selection,name:chantrea_kh_declarations.selection__chantrea_declaration_fiscale__state__done model_terms:ir.ui.view,arch_db:chantrea_kh_declarations.vue_declaration_recherche
+msgid "Validated"
+msgstr "បានបញ្ជាក់"
+
+#. module: chantrea_kh_declarations
+#: model:ir.model.fields,field_description:chantrea_kh_declarations.field_chantrea_declaration_fiscale__valide_par_id
+msgid "Validated by"
+msgstr "បញ្ជាក់ដោយ"
+
+#. module: chantrea_kh_declarations
+#: model:ir.model.fields,field_description:chantrea_kh_declarations.field_chantrea_declaration_fiscale__valide_le
+msgid "Validated on"
+msgstr "បញ្ជាក់នៅ"
+
+#. module: chantrea_kh_declarations
+#: model_terms:ir.ui.view,arch_db:chantrea_kh_declarations.vue_declaration_recherche
+msgid "WT003"
+msgstr "WT003"
+
+#. module: chantrea_kh_declarations
+#: model:ir.model.fields.selection,name:chantrea_kh_declarations.selection__chantrea_declaration_fiscale__type__wt003
+msgid "WT003 – Withholding tax"
+msgstr "WT003 – ពន្ធកាត់ទុក"
+
+#. module: chantrea_kh_declarations
+#: model:ir.model.fields,field_description:chantrea_kh_declarations.field_chantrea_declaration_fiscale__website_message_ids
+msgid "Website Messages"
+msgstr "សារវែបសាយ"
+
+#. module: chantrea_kh_declarations
+#: model:ir.model.fields,help:chantrea_kh_declarations.field_chantrea_declaration_fiscale__website_message_ids
+msgid "Website communication history"
+msgstr "ប្រវត្តិទំនាក់ទំនងវែបសាយ"

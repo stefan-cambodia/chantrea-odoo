@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 00:47+0000\n"
-"PO-Revision-Date: 2026-12-05 00:47+0000\n"
+"POT-Creation-Date: 2026-12-05 10:57+0000\n"
+"PO-Revision-Date: 2026-12-05 10:57+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -1135,6 +1135,19 @@ msgid ""
 msgstr ""
 
 #. module: chantrea_pharmacie
+#: model_terms:ir.actions.act_window,help:chantrea_pharmacie.action_medicaments_taxes
+msgid ""
+"Medicines grouped by sales tax: check with your accountant that each group "
+"has the right tax."
+msgstr ""
+
+#. module: chantrea_pharmacie
+#: model:ir.actions.act_window,name:chantrea_pharmacie.action_medicaments_taxes
+#: model:ir.ui.menu,name:chantrea_pharmacie.menu_medicaments_taxes
+msgid "Medicines tax check"
+msgstr ""
+
+#. module: chantrea_pharmacie
 #: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__message_has_error
 #: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie_licence__message_has_error
 msgid "Message Delivery error"
@@ -1287,6 +1300,16 @@ msgstr ""
 #: model:ir.model.fields.selection,name:chantrea_pharmacie.selection__chantrea_pharmacie__etat_licence__absente
 #: model:ir.model.fields.selection,name:chantrea_pharmacie.selection__chantrea_pharmacie_licence__etat__absente
 msgid "No licence"
+msgstr ""
+
+#. module: chantrea_pharmacie
+#: model_terms:ir.actions.act_window,help:chantrea_pharmacie.action_medicaments_taxes
+msgid "No medicine yet"
+msgstr ""
+
+#. module: chantrea_pharmacie
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.product_template_view_search
+msgid "No sales tax"
 msgstr ""
 
 #. module: chantrea_pharmacie
@@ -1771,6 +1794,11 @@ msgstr ""
 #. odoo-python
 #: code:addons/chantrea_pharmacie/models/pharmacie.py:0
 msgid "Sales of %s"
+msgstr ""
+
+#. module: chantrea_pharmacie
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie.product_template_view_search
+msgid "Sales taxes"
 msgstr ""
 
 #. module: chantrea_pharmacie
