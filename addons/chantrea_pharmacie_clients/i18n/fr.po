@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 00:48+0000\n"
+"POT-Creation-Date: 2026-12-05 07:08+0000\n"
 "PO-Revision-Date: 2026-12-04 09:47+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -66,6 +66,12 @@ msgstr "Montant à crédit approuvé par le pharmacien (signé par le jeton)."
 #: model:ir.model.fields,field_description:chantrea_pharmacie_clients.field_res_partner__chantrea_dette model:ir.model.fields,field_description:chantrea_pharmacie_clients.field_res_users__chantrea_dette
 msgid "Amount owed"
 msgstr "Montant dû"
+
+#. module: chantrea_pharmacie_clients
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_clients/static/src/js/credit.js:0
+msgid "An invoice of this customer is overdue."
+msgstr "Une facture de ce client est en retard."
 
 #. module: chantrea_pharmacie_clients
 #: model:ir.model.fields,help:chantrea_pharmacie_clients.field_res_partner__chantrea_tarif_id model:ir.model.fields,help:chantrea_pharmacie_clients.field_res_users__chantrea_tarif_id
@@ -463,6 +469,18 @@ msgstr "Relevé de compte"
 #: model:mail.template,subject:chantrea_pharmacie_clients.mail_releve_relance
 msgid "Statement of account – {{ object.name }}"
 msgstr "Relevé de compte – {{ object.name }}"
+
+#. module: chantrea_pharmacie_clients
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_clients/static/src/js/credit.js:0
+msgid "The till is offline: the customer's debt cannot be checked."
+msgstr "La caisse est hors ligne : la dette du client ne peut pas être vérifiée."
+
+#. module: chantrea_pharmacie_clients
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_clients/static/src/js/credit.js:0
+msgid "This sale goes over the customer's credit limit."
+msgstr "Cette vente dépasse le plafond de crédit du client."
 
 #. module: chantrea_pharmacie_clients
 #: model:ir.model.fields,help:chantrea_pharmacie_clients.field_res_partner__chantrea_dette model:ir.model.fields,help:chantrea_pharmacie_clients.field_res_users__chantrea_dette

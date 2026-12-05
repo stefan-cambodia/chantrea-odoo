@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 00:48+0000\n"
-"PO-Revision-Date: 2026-12-05 00:48+0000\n"
+"POT-Creation-Date: 2026-12-05 07:08+0000\n"
+"PO-Revision-Date: 2026-12-05 07:08+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -63,6 +63,12 @@ msgstr ""
 #: model:ir.model.fields,field_description:chantrea_pharmacie_clients.field_res_partner__chantrea_dette
 #: model:ir.model.fields,field_description:chantrea_pharmacie_clients.field_res_users__chantrea_dette
 msgid "Amount owed"
+msgstr ""
+
+#. module: chantrea_pharmacie_clients
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_clients/static/src/js/credit.js:0
+msgid "An invoice of this customer is overdue."
 msgstr ""
 
 #. module: chantrea_pharmacie_clients
@@ -536,6 +542,18 @@ msgstr ""
 #. module: chantrea_pharmacie_clients
 #: model:mail.template,subject:chantrea_pharmacie_clients.mail_releve_relance
 msgid "Statement of account – {{ object.name }}"
+msgstr ""
+
+#. module: chantrea_pharmacie_clients
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_clients/static/src/js/credit.js:0
+msgid "The till is offline: the customer's debt cannot be checked."
+msgstr ""
+
+#. module: chantrea_pharmacie_clients
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_clients/static/src/js/credit.js:0
+msgid "This sale goes over the customer's credit limit."
 msgstr ""
 
 #. module: chantrea_pharmacie_clients

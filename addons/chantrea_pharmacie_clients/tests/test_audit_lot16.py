@@ -43,3 +43,22 @@ class TestAuditCaisse(ClientsCase):
             self.clinique.with_user(self.pharmacien_pp).write({"chantrea_relance_niveau": 3})
         rapport = self.env.ref("chantrea_pharmacie_clients.action_rapport_releve")
         self.assertIn(self.env.ref("chantrea_pharmacie.groupe_pharmacien"), rapport.group_ids)
+
+    def test_r9_responsable_confirme_par_son_code(self):
+        """R9 : le responsable d'un écart se confirme par son code, vérifié par le serveur ; le caissier ne l'écrit pas."""
+        session = self.session.with_user(self.caissier_pp)
+        self.dara.sudo().chantrea_code_validation = "424242"
+        self.assertEqual(session.chantrea_confirmer_cloture(self.dara.id, "000000"), {"ok": False, "erreur": "code"})
+        self.assertFalse(self.session.chantrea_responsable_verifie)
+        employe_sr = self.env["hr.employee"].create({"name": "Employé SR", "company_id": self.sr.company_id.id,
+                                                     "chantrea_code_validation": "555555"})
+        with self.assertRaises(AccessError):
+            session.chantrea_confirmer_cloture(employe_sr.id, "555555")
+        self.assertEqual(session.chantrea_confirmer_cloture(self.dara.id, "424242"), {"ok": True})
+        self.assertEqual((self.session.chantrea_responsable_id, self.session.chantrea_responsable_verifie),
+                         (self.dara, True))
+        self.session.employee_id = self.sokha
+        session.chantrea_enregistrer_comptage(0, 0)
+        self.assertEqual(self.session.chantrea_responsable_id, self.dara, "le responsable confirmé n'est pas remplacé")
+        with self.assertRaises(AccessError):
+            session.write({"chantrea_responsable_verifie": False})

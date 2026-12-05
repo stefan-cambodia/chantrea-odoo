@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <!-- Code de validation du pharmacien (D43) : saisi ici, haché, jamais envoyé à la caisse. -->
+    <!-- Code de validation (D43 ; clôture d'une caisse, R9) : saisi ici, haché, jamais envoyé à la caisse. -->
     <record id="hr_employee_view_form" model="ir.ui.view">
         <field name="name">hr.employee.form.inherit.chantrea.pharmacie.pos</field>
         <field name="model">hr.employee</field>
@@ -8,12 +8,12 @@
         <field name="arch" type="xml">
             <field name="chantrea_numero_ordre" position="after">
                 <field name="chantrea_code_validation_defini" invisible="1"/>
-                <field name="chantrea_code_validation" password="True" invisible="not chantrea_pharmacien"
+                <field name="chantrea_code_validation" password="True"
                        placeholder="New code (6 to 12 digits)" groups="hr.group_hr_user,chantrea_pharmacie.groupe_manager"/>
-                <div class="o_row text-muted small" colspan="2" invisible="not chantrea_pharmacien"
+                <div class="o_row text-muted small" colspan="2"
                      groups="hr.group_hr_user,chantrea_pharmacie.groupe_manager">
                     <span invisible="not chantrea_code_validation_defini"><i class="fa fa-lock me-1"/>A validation code is set.</span>
-                    <span invisible="chantrea_code_validation_defini" class="text-warning"><i class="fa fa-warning me-1"/>No validation code: approvals at the till are not checked by the server.</span>
+                    <span invisible="chantrea_code_validation_defini" class="text-warning"><i class="fa fa-warning me-1"/>No validation code: approvals and closings at the till are not checked by the server.</span>
                 </div>
             </field>
         </field>

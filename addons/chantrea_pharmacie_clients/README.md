@@ -48,12 +48,15 @@ crédit au compte client, facturation par vente ou mensuelle, relevé de compte 
 - L'accord de crédit a son propre jeton, qui signe le montant approuvé (`chantrea_credit_plafond`) : la caisse
   le redemande au-delà, le serveur signale un crédit plus grand.
 - Un tarif pro utilisé pour un client qui ne l'a pas est signalé.
+- La dette et le retard d'un client pro ne sont plus chargés dans la caisse : elle demande au serveur si le crédit
+  de la vente passe (`chantrea_situation_credit`), qui ne donne les montants qu'à un pharmacien ; hors ligne,
+  l'accord d'un pharmacien est demandé (R8).
 - Le relevé de compte est réservé aux pharmaciens ; le niveau de relance n'est écrit que par la tâche planifiée.
 
 ## Tests
 
 `scripts/tests.sh --profil pharmacie` : droits, compte client sur chaque caisse, dette, plafond, retard,
-tarif (Python) ; règles du crédit (Node, `tests/regles_credit.test.mjs`) ; facture mensuelle, à chaque
+tarif (Python) ; facture mensuelle, à chaque
 vente, relevé, relances ; tour dans Chrome (crédit refusé à un patient, tarif de la clinique, accord du
 pharmacien au-delà du plafond).
 

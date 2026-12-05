@@ -34,7 +34,16 @@ class TestCredit(ClientsCase):
         self.assertFalse(commande.chantrea_a_verifier)
         situation = self.clinique.chantrea_situation_credit()
         self.assertEqual((situation["dette"], situation["retard"]), (5.0, 0), "vente de la session ouverte")
-        self.assertIn("chantrea_dette", self.env["res.partner"]._load_pos_data_fields(self.caisse))
+        # R8 (audit du lot 16) : la caisse demande si le crédit passe ; un caissier n'a pas les montants.
+        self.assertNotIn("chantrea_dette", self.env["res.partner"]._load_pos_data_fields(self.caisse))
+        caissier = self.clinique.with_user(self.caissier_pp)
+        situation = caissier.chantrea_situation_credit(6.0)
+        self.assertEqual(situation, {"autorise": True, "motifs": [{"type": "plafond"}]}, "5 + 6 > 10, sans montant")
+        self.assertEqual(caissier.chantrea_situation_credit(4.0)["motifs"], [])
+        with self.assertRaises(AccessError):
+            caissier.read(["chantrea_dette"])
+        self.assertEqual(self.clinique.with_user(self.pharmacien_pp).chantrea_situation_credit(6.0)["motifs"][0]["dette"],
+                         5.0)
 
     def test_plafond_depasse_accord_du_pharmacien(self):
         self.vente_a_credit(self.clinique, 160)  # 8 $

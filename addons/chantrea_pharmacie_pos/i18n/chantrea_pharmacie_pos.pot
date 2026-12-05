@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 01:07+0000\n"
-"PO-Revision-Date: 2026-12-05 01:07+0000\n"
+"POT-Creation-Date: 2026-12-05 07:08+0000\n"
+"PO-Revision-Date: 2026-12-05 07:08+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -164,15 +164,24 @@ msgstr ""
 #: model:ir.model.fields,help:chantrea_pharmacie_pos.field_hr_employee__chantrea_code_validation
 msgid ""
 "6 to 12 digits, typed by the pharmacist to approve a prescription or an "
-"exception at the till. Checked by the server, never sent to the till: "
-"different from the till PIN."
+"exception at the till, and by any employee who closes a till with a cash "
+"difference. Checked by the server, never sent to the till: different from "
+"the till PIN."
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/xml/cloture.xml:0
+msgid ""
+": the employee who closes the till is responsible for it.\n"
+"                    They confirm with their validation code."
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_pos.hr_employee_view_form
 msgid ""
 "<span invisible=\"not chantrea_code_validation_defini\"><i class=\"fa fa-lock me-1\"/>A validation code is set.</span>\n"
-"                    <span invisible=\"chantrea_code_validation_defini\" class=\"text-warning\"><i class=\"fa fa-warning me-1\"/>No validation code: approvals at the till are not checked by the server.</span>"
+"                    <span invisible=\"chantrea_code_validation_defini\" class=\"text-warning\"><i class=\"fa fa-warning me-1\"/>No validation code: approvals and closings at the till are not checked by the server.</span>"
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
@@ -352,9 +361,16 @@ msgstr ""
 
 #. module: chantrea_pharmacie_pos
 #. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/xml/cloture.xml:0
 #: code:addons/chantrea_pharmacie_pos/static/src/xml/conditionnements.xml:0
 #: code:addons/chantrea_pharmacie_pos/static/src/xml/delivrance.xml:0
 msgid "Cancel"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/xml/cloture.xml:0
+msgid "Cash difference of"
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
@@ -394,6 +410,12 @@ msgid "Choose the pharmacist who approves."
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/js/cloture_dialog.js:0
+msgid "Choose who closes the till and type their validation code."
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
 #: model:ir.model.fields,help:chantrea_pharmacie_pos.field_res_partner__chantrea_notes_sante
 #: model:ir.model.fields,help:chantrea_pharmacie_pos.field_res_users__chantrea_notes_sante
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_pos.res_partner_view_form
@@ -407,6 +429,14 @@ msgid "Clear"
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/xml/cloture.xml:0
+msgid "Close without a code"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/xml/cloture.xml:0
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_session__chantrea_responsable_id
 msgid "Closed by"
 msgstr ""
@@ -437,6 +467,17 @@ msgstr ""
 #. module: chantrea_pharmacie_pos
 #: model:ir.model,name:chantrea_pharmacie_pos.model_res_config_settings
 msgid "Config Settings"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/xml/cloture.xml:0
+msgid "Confirm and close"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_session__chantrea_responsable_verifie
+msgid "Confirmed by code"
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
@@ -1028,6 +1069,14 @@ msgstr ""
 
 #. module: chantrea_pharmacie_pos
 #. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/xml/cloture.xml:0
+msgid ""
+"No employee of this till has a validation code: the difference will be "
+"reported as not confirmed."
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
 #: code:addons/chantrea_pharmacie_pos/static/src/js/conditionnements.js:0
 msgid "No equivalent of %s in stock."
 msgstr ""
@@ -1552,6 +1601,12 @@ msgid ""
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
+#. odoo-python
+#: code:addons/chantrea_pharmacie_pos/models/pos_session.py:0
+msgid "Responsible: %s, not confirmed by a validation code."
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_pharmacie__chantrea_taux_mode
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_config__chantrea_taux_mode
 msgid "Riel rate"
@@ -1641,6 +1696,14 @@ msgid "The dispensing labels could not be printed: %s"
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,help:chantrea_pharmacie_pos.field_pos_session__chantrea_responsable_verifie
+msgid ""
+"The employee who closed the till confirmed with their validation code "
+"(checked by the server). Otherwise: the employee logged in at the till, with"
+" the till PIN only."
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
 #: model:ir.model.constraint,message:chantrea_pharmacie_pos.constraint_chantrea_pharmacie_check_chantrea_taux_fixe
 msgid "The fixed till rate must be greater than zero."
 msgstr ""
@@ -1712,6 +1775,18 @@ msgid "This employee cannot approve dispensings here."
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
+#. odoo-python
+#: code:addons/chantrea_pharmacie_pos/models/pos_session.py:0
+msgid "This employee does not work in this pharmacy."
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/js/cloture_dialog.js:0
+msgid "This employee has no validation code."
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
 #. odoo-javascript
 #: code:addons/chantrea_pharmacie_pos/static/src/js/delivrance_dialog.js:0
 msgid "This pharmacist has no PIN: set it on the employee (HR Settings tab)."
@@ -1721,6 +1796,12 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/chantrea_pharmacie_pos/static/src/js/delivrance_dialog.js:0
 msgid "This pharmacist has no validation code: set it on the employee form."
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#. odoo-python
+#: code:addons/chantrea_pharmacie_pos/models/pos_session.py:0
+msgid "This session is already closed."
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
@@ -1736,6 +1817,12 @@ msgstr ""
 #. module: chantrea_pharmacie_pos
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_order__chantrea_a_verifier
 msgid "To check"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/js/cloture_dialog.js:0
+msgid "Too many wrong codes: this employee is blocked for 15 minutes."
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
@@ -1777,6 +1864,8 @@ msgid "Validation blocked until"
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/xml/cloture.xml:0
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_hr_employee__chantrea_code_validation
 msgid "Validation code"
 msgstr ""
@@ -1819,12 +1908,19 @@ msgstr ""
 
 #. module: chantrea_pharmacie_pos
 #. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/js/cloture_dialog.js:0
+msgid "Who closes the till?"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
 #: code:addons/chantrea_pharmacie_pos/static/src/js/delivrance_dialog.js:0
 msgid "Wrong PIN."
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
 #. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/js/cloture_dialog.js:0
 #: code:addons/chantrea_pharmacie_pos/static/src/js/delivrance_dialog.js:0
 msgid "Wrong validation code."
 msgstr ""

@@ -1,6 +1,7 @@
 from markupsafe import Markup
 
 from odoo import api, fields, models
+from odoo.exceptions import AccessError, UserError
 
 
 class PosSession(models.Model):
@@ -13,6 +14,10 @@ class PosSession(models.Model):
     chantrea_responsable_id = fields.Many2one(
         "hr.employee", string="Closed by", readonly=True, copy=False, index=True,
         help="Employee logged in at the till when it was closed: responsible for the cash difference.")
+    chantrea_responsable_verifie = fields.Boolean(
+        string="Confirmed by code", readonly=True, copy=False,
+        help="The employee who closed the till confirmed with their validation code (checked by the server). "
+             "Otherwise: the employee logged in at the till, with the till PIN only.")
     chantrea_caissier_ids = fields.Many2many(
         "hr.employee", string="Cashiers", compute="_compute_chantrea_caissier_ids", store=True,
         help="Employees who took payments during the session.")
@@ -23,9 +28,10 @@ class PosSession(models.Model):
             session.chantrea_caissier_ids = session.order_ids.employee_id
 
     def chantrea_enregistrer_comptage(self, usd, khr):
-        """Le responsable est figé au comptage : la caisse déconnecte ensuite l'employé pour clôturer."""
+        """Le responsable est figé au comptage : la caisse déconnecte ensuite l'employé pour clôturer. Un responsable
+        confirmé par son code (chantrea_confirmer_cloture) n'est pas remplacé."""
         resultat = super().chantrea_enregistrer_comptage(usd, khr)
-        if self.employee_id:
+        if self.employee_id and not self.chantrea_responsable_verifie:
             self.sudo().chantrea_responsable_id = self.employee_id
         return resultat
 
@@ -33,6 +39,23 @@ class PosSession(models.Model):
         if not self.chantrea_responsable_id and self.employee_id:
             self.sudo().chantrea_responsable_id = self.employee_id
         return super().update_closing_control_state_session(notes)
+
+    def chantrea_confirmer_cloture(self, employe_id, code):
+        """Appelé par la caisse avant de clôturer avec un écart au-delà du seuil : l'employé qui clôture se nomme et
+        tape son code de validation, vérifié ici (le PIN de la caisse se partage ou se devine) ; il devient le
+        responsable confirmé de l'écart (R9, audit du lot 16). {"ok": True} ou {"ok": False, "erreur": …}."""
+        self.ensure_one()
+        self.check_access("write")
+        if self.state not in ("opened", "closing_control"):
+            raise UserError(self.env._("This session is already closed."))
+        employe = self.env["hr.employee"].sudo().browse(int(employe_id)).exists()
+        if not employe or employe.company_id != self.company_id:
+            raise AccessError(self.env._("This employee does not work in this pharmacy."))
+        resultat = employe._chantrea_controler_code(code)
+        if resultat != "ok":
+            return {"ok": False, "erreur": resultat}
+        self.sudo().write({"chantrea_responsable_id": employe.id, "chantrea_responsable_verifie": True})
+        return {"ok": True}
 
     @api.model
     def _load_pos_data_models(self, config):
@@ -56,4 +79,7 @@ class PosSession(models.Model):
                                  session=self.name),
             note=Markup("%s<p>%s</p>") % (self._get_html_link(), langue.env._(
                 "%(usd)s in dollars, %(khr)s riels. Closing note: %(note)s", usd=self.chantrea_ecart_usd,
-                khr=self.chantrea_ecart_khr, note=notes or "-")))
+                khr=self.chantrea_ecart_khr, note=notes or "-")
+                + (" " + langue.env._("Responsible: %s, not confirmed by a validation code.",
+                                      self.chantrea_responsable_id.name or self.employee_id.name or "?")
+                   if not self.chantrea_responsable_verifie else "")))

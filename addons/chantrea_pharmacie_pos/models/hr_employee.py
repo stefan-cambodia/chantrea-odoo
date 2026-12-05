@@ -33,8 +33,9 @@ class HrEmployee(models.Model):
     chantrea_code_validation = fields.Char(
         string="Validation code", compute="_compute_chantrea_code_validation",
         inverse="_inverse_chantrea_code_validation", groups="hr.group_hr_user,chantrea_pharmacie.groupe_manager",
-        help="6 to 12 digits, typed by the pharmacist to approve a prescription or an exception at the till. "
-             "Checked by the server, never sent to the till: different from the till PIN.")
+        help="6 to 12 digits, typed by the pharmacist to approve a prescription or an exception at the till, and by "
+             "any employee who closes a till with a cash difference. Checked by the server, never sent to the till: "
+             "different from the till PIN.")
     chantrea_code_validation_hash = fields.Char(string="Validation code (hash)", groups="base.group_system", copy=False)
     chantrea_code_validation_defini = fields.Boolean(
         string="Has a validation code", compute="_compute_chantrea_code_validation_defini", compute_sudo=True)
@@ -80,22 +81,32 @@ class HrEmployee(models.Model):
             raise AccessError(self.env._("This employee cannot approve dispensings here."))
         if objet not in PORTEES or not isinstance(plafond, str) or not PLAFOND.fullmatch(plafond):
             raise AccessError(self.env._("Unknown approval."))
+        resultat = employe._chantrea_controler_code(code)
+        if resultat != "ok":
+            return {"ok": False, "erreur": resultat}
+        return {"ok": True, "jeton": jeton_validation(self.env, delivrance_uuid, employe.id, objet, plafond)}
+
+    def _chantrea_controler_code(self, code):
+        """« ok », « code » (faux), « bloque » ou « sans_code ». Après 5 codes faux, l'employé est bloqué 15 minutes
+        (pas de recherche du code par essais). Sert aux accords des pharmaciens et à la clôture d'une caisse (R9)."""
+        self.ensure_one()
+        employe = self.sudo()
         if not employe.chantrea_code_validation_hash:
-            return {"ok": False, "erreur": "sans_code"}
+            return "sans_code"
         maintenant = fields.Datetime.now()
         if employe.chantrea_validation_bloquee_jusqu and employe.chantrea_validation_bloquee_jusqu > maintenant:
-            return {"ok": False, "erreur": "bloque"}
+            return "bloque"
         if self.env["res.users"]._crypt_context().verify(str(code or ""), employe.chantrea_code_validation_hash):
             employe.write({"chantrea_validation_echecs": 0, "chantrea_validation_bloquee_jusqu": False})
-            return {"ok": True, "jeton": jeton_validation(self.env, delivrance_uuid, employe.id, objet, plafond)}
+            return "ok"
         echecs = employe.chantrea_validation_echecs + 1
         if echecs >= ESSAIS_MAX:
             employe.write({"chantrea_validation_echecs": 0, "chantrea_validation_bloquee_jusqu": maintenant + BLOCAGE})
             _logger.warning("Code de validation de %s : %d essais faux (utilisateur %s), bloqué 15 minutes.",
                             employe.name, ESSAIS_MAX, self.env.user.login)
-            return {"ok": False, "erreur": "bloque"}
+            return "bloque"
         employe.chantrea_validation_echecs = echecs
-        return {"ok": False, "erreur": "code"}
+        return "code"
 
 
 class HrEmployeePublic(models.Model):

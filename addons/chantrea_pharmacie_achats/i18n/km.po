@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 00:48+0000\n"
+"POT-Creation-Date: 2026-12-05 07:08+0000\n"
 "PO-Revision-Date: 2026-12-04 14:55+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -232,7 +232,7 @@ msgid "Bought in 12 months"
 msgstr "បានទិញក្នុង 12 ខែ"
 
 #. module: chantrea_pharmacie_achats
-#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur__company_id
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur__company_id model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_prix_fournisseur__company_id
 msgid "Branch"
 msgstr "សាខា"
 
@@ -659,8 +659,8 @@ msgstr "ឱសថដែលមានប្រាក់ចំណេញដុលទ
 
 #. module: chantrea_pharmacie_achats
 #: model:ir.model.fields,help:chantrea_pharmacie_achats.field_chantrea_prix_fournisseur__meilleur_prix
-msgid "Lowest price per unit among all the suppliers of this medicine."
-msgstr "តម្លៃទាបបំផុតក្នុងមួយឯកតា ក្នុងចំណោមអ្នកផ្គត់ផ្គង់ទាំងអស់នៃឱសថនេះ។"
+msgid "Lowest price per unit among all the suppliers of this medicine, for this pharmacy."
+msgstr "តម្លៃទាបបំផុតក្នុងមួយឯកតា ក្នុងចំណោមអ្នកផ្គត់ផ្គង់ទាំងអស់នៃឱសថនេះ សម្រាប់ឱសថស្ថាននេះ។"
 
 #. module: chantrea_pharmacie_achats
 #: model:ir.model.fields,help:chantrea_pharmacie_achats.field_purchase_order_line__chantrea_meilleur_prix
@@ -892,7 +892,7 @@ msgid "Pharmacies: remind of late supplier credits"
 msgstr "ឱសថស្ថាន៖ រំលឹកឥណទានពីអ្នកផ្គត់ផ្គង់ដែលយឺត"
 
 #. module: chantrea_pharmacie_achats
-#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_achat_groupe_ligne__pharmacie_id model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur__pharmacie_id model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_purchase_order__chantrea_pharmacie_id model_terms:ir.ui.view,arch_db:chantrea_pharmacie_achats.avoir_fournisseur_view_search
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_achat_groupe_ligne__pharmacie_id model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur__pharmacie_id model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_prix_fournisseur__pharmacie_id model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_purchase_order__chantrea_pharmacie_id model_terms:ir.ui.view,arch_db:chantrea_pharmacie_achats.avoir_fournisseur_view_search model_terms:ir.ui.view,arch_db:chantrea_pharmacie_achats.prix_fournisseur_view_search
 msgid "Pharmacy"
 msgstr "ឱសថស្ថាន"
 

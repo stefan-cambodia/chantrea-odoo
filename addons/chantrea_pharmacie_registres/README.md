@@ -179,6 +179,12 @@ toutes les pharmacies, ventes et patients prévenus, retours, destructions, clô
 effets indésirables (droits, signalement d'un lot, envoi, rappel préparé). `tests/test_audit_lot16.py` : une
 attaque par appel direct par test (second audit de sécurité, `docs/pharmacy/AUDIT_SECURITE.md`).
 
+## Données des autres pharmacies (lot 16, R6)
+
+Le risque de péremption suggère une pharmacie qui vend le produit plus vite seulement parmi celles de
+l'utilisateur (la liste complète est gardée en base, illisible). Le rapport *Cash differences* montre si le
+responsable d'un écart l'a confirmé par son code (R9, `chantrea_pharmacie_pos`).
+
 ## Limites connues
 
 - Valeur du stock par pharmacie : suppose le coût standard ou moyen (réglage des pharmacies) ; un produit au

@@ -43,10 +43,36 @@ class ChantreaRisquePeremption(models.Model):
                                           "current pace, first-expiring lots sold first.")
     currency_id = fields.Many2one(related="company_id.currency_id")
     valeur_a_risque = fields.Monetary(string="Value at risk", help="At the cost of the product in the pharmacy.")
+    # Pharmacies qui vendent ce produit plus vite : {id : ventes par jour}. Jamais lisible directement : chacun ne
+    # voit la suggestion que parmi ses propres pharmacies (R6, audit du lot 16).
+    chantrea_candidats = fields.Json(string="Faster pharmacies (technical)", groups="base.group_system")
     pharmacie_suggeree_id = fields.Many2one(
-        "chantrea.pharmacie", string="Sells faster",
-        help="Another pharmacy that sells this product faster: a transfer could save the lot.")
-    moyenne_suggeree = fields.Float(string="Sold per day there", digits=(16, 2), aggregator=None)
+        "chantrea.pharmacie", string="Sells faster", compute="_compute_suggestion", search="_search_suggestion",
+        help="Another of your pharmacies that sells this product faster: a transfer could save the lot.")
+    moyenne_suggeree = fields.Float(string="Sold per day there", digits=(16, 2), aggregator=None,
+                                    compute="_compute_suggestion")
+
+    def _suggestion(self):
+        """(pharmacie, ventes par jour) la plus rapide parmi celles de l'utilisateur, ou (vide, 0)."""
+        self.ensure_one()
+        candidats = self.sudo().chantrea_candidats or {}
+        pharmacies = self.env["chantrea.pharmacie"].sudo().browse([int(i) for i in candidats]).exists()
+        siennes = pharmacies.filtered(lambda p: p.company_id in self.env.user.company_ids)
+        if not siennes:
+            return self.env["chantrea.pharmacie"], 0.0
+        meilleure = max(siennes, key=lambda p: candidats[str(p.id)])
+        return meilleure, candidats[str(meilleure.id)]
+
+    @api.depends_context("uid")
+    def _compute_suggestion(self):
+        for ligne in self:
+            ligne.pharmacie_suggeree_id, ligne.moyenne_suggeree = ligne._suggestion()
+
+    def _search_suggestion(self, operator, value):
+        if operator not in ("=", "!=") or value is not False:
+            return NotImplemented
+        avec = self.search([]).filtered(lambda l: l._suggestion()[0]).ids
+        return [("id", "in" if operator == "!=" else "not in", avec)]
 
     @api.model
     def _chantrea_recalculer(self, pharmacies=None):
@@ -83,8 +109,7 @@ class ChantreaRisquePeremption(models.Model):
                         "pharmacie_id": pharmacie.id, "product_id": produit.id, "lot_id": lot.id,
                         "expiration_date": lot.expiration_date, "jours_restants": jours, "quantite": lots[lot],
                         "moyenne_jour": moyenne, "quantite_a_risque": risque, "valeur_a_risque": risque * cout,
-                        "pharmacie_suggeree_id": autres[-1][1].id if autres else False,
-                        "moyenne_suggeree": autres[-1][0] if autres else 0.0,
+                        "chantrea_candidats": {str(p.id): m for m, p in autres} or False,
                     })
         self.sudo().search([("pharmacie_id", "in", pharmacies.ids)]).unlink()
         self.sudo().create(lignes)

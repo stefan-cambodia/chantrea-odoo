@@ -121,3 +121,36 @@ class TestAuditAchats(AchatsCase):
                 "date": fields.Date.today()})
         avoir.invalidate_recordset()
         self.assertEqual((avoir.state, avoir.facture_ids), ("attendu", self.env["account.move"]))
+
+    def test_r6_lignes_d_achat_groupe_de_sa_pharmacie(self):
+        """R6 : un pharmacien ne voit que les lignes de sa pharmacie dans un achat groupé."""
+        achat = self.en_tant_que(self.manager)["chantrea.achat.groupe"].create({
+            "partner_id": self.grossiste_a.id, "livraison": "par_pharmacie",
+            "pharmacie_ids": [(6, 0, (self.pp | self.sr).ids)],
+            "ligne_ids": [(0, 0, {"product_id": self.medicament.id, "pharmacie_id": ph.id, "quantite": q})
+                          for ph, q in ((self.pp, 30), (self.sr, 60))]})
+        self.env.flush_all()
+        self.env.invalidate_all()  # comme une requête du pharmacien : les règles s'appliquent à la lecture
+        vu = self.env_pharmacien["chantrea.achat.groupe"].browse(achat.id)
+        self.assertEqual(vu.ligne_ids.pharmacie_id, self.pp)
+        self.env.invalidate_all()
+        self.assertEqual(len(achat.ligne_ids), 2, "le manager voit tout")
+
+    def test_r6_avoir_sans_le_prix_d_une_autre_pharmacie(self):
+        """R6 : un lot acheté par une autre pharmacie (hors achat groupé) est rendu au coût de la pharmacie."""
+        commande = self.confirmer(self.commande(self.grossiste_a, [(self.medicament, 50, 0.9, None)], pharmacie=self.sr))
+        self.recevoir(commande.with_env(self.env), [("AUD-SR", 50, 400)])
+        lot = self.env["stock.lot"].search([("name", "=", "AUD-SR")])
+        self.medicament.with_company(self.pp.company_id).standard_price = 0.3
+        self.env["stock.quant"]._update_available_quantity(self.medicament, self.pp.warehouse_id.lot_stock_id, 10,
+                                                           lot_id=lot)
+        quant = self.env["stock.quant"].search([("lot_id", "=", lot.id), ("location_id", "=",
+                                                                          self.pp.warehouse_id.lot_stock_id.id)])
+        retour = self.env_pharmacien["chantrea.retour.fournisseur"].browse(
+            quant.with_env(self.env_pharmacien).action_chantrea_retour_fournisseur()["res_id"])
+        retour.ligne_ids.quantite = 10
+        transfert = self.env_pharmacien["stock.picking"].browse(retour.action_preparer()["res_id"])
+        transfert.button_validate()
+        avoir = self.env["chantrea.avoir.fournisseur"].search([("picking_id", "=", transfert.id)])
+        self.assertTrue(avoir.ligne_ids.au_cout)
+        self.assertAlmostEqual(avoir.montant_attendu, 3.0, msg="10 × 0,30, pas le prix d'Angkor (0,90)")

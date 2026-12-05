@@ -75,11 +75,12 @@ sokha = Employe.create({"name": "Sokha Chan (DEMO)", "company_id": pp.company_id
                         "job_title": "Responsible pharmacist", "chantrea_pharmacien": True,
                         "chantrea_numero_ordre": "DEMO-PH-001", "pin": "1111", "chantrea_code_validation": "111111"})
 Employe.create({"name": "Dara Kim (DEMO)", "company_id": pp.company_id.id, "user_id": caissier.id,
-                "job_title": "Cashier", "pin": "2222"})
+                "job_title": "Cashier", "pin": "2222", "chantrea_code_validation": "222222"})
 vanna = Employe.create({"name": "Vanna Sok (DEMO)", "company_id": sr.company_id.id, "job_title": "Pharmacist",
                         "chantrea_pharmacien": True, "chantrea_numero_ordre": "DEMO-PH-002", "pin": "3333",
                         "chantrea_code_validation": "333333"})
-Employe.create({"name": "Sreymom Ouk (DEMO)", "company_id": sr.company_id.id, "job_title": "Cashier", "pin": "4444"})
+Employe.create({"name": "Sreymom Ouk (DEMO)", "company_id": sr.company_id.id, "job_title": "Cashier", "pin": "4444",
+                "chantrea_code_validation": "444444"})  # code de validation : confirmer une clôture avec écart (R9)
 pp.pharmacien_responsable_id = sokha
 sr.pharmacien_responsable_id = vanna
 
@@ -194,6 +195,7 @@ env.cr.commit()
 print(f"Pharmacies : {pp.name} ({len(pp.config_ids)} caisses), {sr.name} ({len(sr.config_ids)} caisse)")
 print(f"Utilisateurs : {manager.login}, {pharmacien.login}, {caissier.login} (mot de passe : DEMO_CLIENT_PASSWORD)")
 print("PIN à la caisse : Sokha 1111 (pharmacien PNH), Dara 2222, Vanna 3333 (pharmacien REP), Sreymom 4444")
+print("Codes de validation (serveur) : Sokha 111111, Vanna 333333 ; caissiers Dara 222222, Sreymom 444444 (clôture)")
 print(f"Patiente allergique aux antibactériens (J01) : {patiente.name} ; KHQR fictif sur les 3 caisses")
 print(f"Médicaments : {len(produits)} ; lots : {env['stock.lot'].search_count([])}, dont PNH-EXPIRED-01 (périmé) "
       "et PNH-SOON-01 (20 jours)")

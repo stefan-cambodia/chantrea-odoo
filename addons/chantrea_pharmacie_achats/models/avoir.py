@@ -148,8 +148,13 @@ class ChantreaAvoirFournisseur(models.Model):
             produit = ml.product_id.with_company(societe)
             achat = ml.move_id.purchase_line_id
             if not achat and ml.lot_id:
-                achat = ml.lot_id._chantrea_reception_achat(societe).move_id.purchase_line_id \
-                    or ml.lot_id._chantrea_reception_achat().move_id.purchase_line_id
+                achat = ml.lot_id._chantrea_reception_achat(societe).move_id.purchase_line_id
+                if not achat:
+                    # Réception dans une autre pharmacie : son prix d'achat n'est repris que pour un achat groupé qui
+                    # concernait aussi celle-ci (c'est alors son prix, D76) ; sinon, le coût de la pharmacie (R6).
+                    autre = ml.lot_id._chantrea_reception_achat().move_id.purchase_line_id
+                    if pharmacie in autre.order_id.chantrea_achat_groupe_id.pharmacie_ids:
+                        achat = autre
             if achat and achat.product_uom_qty:
                 prix = achat.price_subtotal / achat.product_uom_qty / (achat.order_id.currency_rate or 1.0)
                 acheteurs |= achat.order_id.user_id

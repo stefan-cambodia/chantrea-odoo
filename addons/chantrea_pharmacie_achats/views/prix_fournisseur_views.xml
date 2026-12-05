@@ -7,6 +7,7 @@
             <list string="Supplier prices" decoration-success="meilleur" decoration-danger="marge_faible"
                   create="0" edit="0" delete="0">
                 <field name="product_id"/>
+                <field name="pharmacie_id" optional="show"/>
                 <field name="partner_id"/>
                 <field name="uom_id" optional="show" string="Per"/>
                 <field name="dernier_prix"/>
@@ -33,6 +34,7 @@
             <search string="Supplier prices">
                 <field name="product_id"/>
                 <field name="partner_id"/>
+                <field name="pharmacie_id"/>
                 <filter name="medicaments" string="Medicines" domain="[('medicament', '=', True)]"/>
                 <filter name="meilleurs" string="Cheapest" domain="[('meilleur', '=', True)]"/>
                 <filter name="pas_meilleurs" string="Not the cheapest" domain="[('meilleur', '=', False)]"/>
@@ -42,6 +44,7 @@
                 <group>
                     <filter name="groupe_produit" string="Medicine" context="{'group_by': 'product_id'}"/>
                     <filter name="groupe_fournisseur" string="Supplier" context="{'group_by': 'partner_id'}"/>
+                    <filter name="groupe_pharmacie" string="Pharmacy" context="{'group_by': 'pharmacie_id'}"/>
                 </group>
             </search>
         </field>

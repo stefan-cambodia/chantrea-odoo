@@ -1,9 +1,11 @@
 """Comparaison des prix fournisseurs (lot 15, D77).
 
-Une ligne par médicament et fournisseur : prix ramenés à l'unité du médicament (comprimé, gélule…) et
-à la devise de la société, remises déduites, hors taxes. Achats = commandes confirmées des 12 derniers
-mois de toutes les pharmacies ; tarif = prix de base du fournisseur (quantité minimale de 1 au plus,
-en cours de validité). Prix de référence = le plus bas du dernier achat et du tarif.
+Une ligne par pharmacie, médicament et fournisseur : prix ramenés à l'unité du médicament (comprimé, gélule…)
+et à la devise de la société, remises déduites, hors taxes. Achats = commandes confirmées des 12 derniers
+mois de la pharmacie ; tarif = prix de base du fournisseur qui vaut pour elle (commun, de la société du
+client ou de la pharmacie ; quantité minimale de 1 au plus, en cours de validité). Prix de référence = le
+plus bas du dernier achat et du tarif. Chacun ne voit que ses pharmacies : les prix et quantités achetés par
+une autre pharmacie ne sont pas montrés (R6, audit du lot 16).
 """
 from odoo import api, fields, models, tools
 from odoo.fields import Domain
@@ -13,14 +15,18 @@ class ChantreaPrixFournisseur(models.Model):
     _name = "chantrea.prix.fournisseur"
     _description = "Supplier prices of a medicine"
     _auto = False
-    _order = "product_id, prix_reference, partner_id"
+    _order = "product_id, company_id, prix_reference, partner_id"
     _rec_name = "product_id"
     _depends = {
-        "purchase.order": ["state", "date_approve", "currency_rate", "partner_id"],
+        "purchase.order": ["state", "date_approve", "currency_rate", "partner_id", "company_id"],
         "purchase.order.line": ["price_subtotal", "product_uom_qty", "product_id", "display_type"],
         "product.supplierinfo": ["price", "discount", "min_qty", "product_uom_id", "currency_id", "date_start",
-                                 "date_end", "partner_id", "product_id", "product_tmpl_id"],
+                                 "date_end", "partner_id", "product_id", "product_tmpl_id", "company_id"],
+        "chantrea.pharmacie": ["company_id", "active"],
     }
+
+    pharmacie_id = fields.Many2one("chantrea.pharmacie", string="Pharmacy", readonly=True)
+    company_id = fields.Many2one("res.company", string="Branch", readonly=True)
 
     product_id = fields.Many2one("product.product", string="Medicine", readonly=True)
     product_tmpl_id = fields.Many2one("product.template", string="Product", readonly=True)
@@ -39,7 +45,7 @@ class ChantreaPrixFournisseur(models.Model):
     prix_reference = fields.Float(string="Best price of this supplier", digits="Product Price", readonly=True,
                                   aggregator=None, help="The lower of the last price and the price list.")
     meilleur_prix = fields.Float(string="Best price", digits="Product Price", readonly=True, aggregator=None,
-                                 help="Lowest price per unit among all the suppliers of this medicine.")
+                                 help="Lowest price per unit among all the suppliers of this medicine, for this pharmacy.")
     meilleur = fields.Boolean(string="Cheapest", readonly=True)
     ecart = fields.Float(string="Above the best (%)", digits=(16, 1), readonly=True, aggregator=None)
     prix_vente = fields.Float(string="Sale price per unit", compute="_compute_marge", digits="Product Price",
@@ -55,31 +61,38 @@ class ChantreaPrixFournisseur(models.Model):
             CREATE OR REPLACE VIEW {self._table} AS (
             WITH devise AS (
                 SELECT currency_id FROM res_company WHERE parent_id IS NULL ORDER BY id LIMIT 1
+            ), societes AS (
+                SELECT ph.id AS pharmacie_id, ph.company_id, co.parent_id
+                  FROM chantrea_pharmacie ph JOIN res_company co ON co.id = ph.company_id
+                 WHERE ph.active
             ), achats AS (
-                SELECT l.id AS ligne_id, l.product_id, COALESCE(p.commercial_partner_id, p.id) AS partner_id,
+                SELECT l.id AS ligne_id, o.company_id, l.product_id, COALESCE(p.commercial_partner_id, p.id) AS partner_id,
                        o.date_approve AS date, l.product_uom_qty AS quantite,
                        l.price_subtotal / NULLIF(o.currency_rate, 0) / l.product_uom_qty AS prix
                   FROM purchase_order_line l
                   JOIN purchase_order o ON o.id = l.order_id
+                  JOIN societes s ON s.company_id = o.company_id
                   JOIN res_partner p ON p.id = o.partner_id
                  WHERE o.state = 'purchase' AND l.display_type IS NULL AND l.product_uom_qty > 0
                    AND o.date_approve >= (now() AT TIME ZONE 'UTC') - interval '365 days'
             ), derniers AS (
-                SELECT DISTINCT ON (product_id, partner_id) product_id, partner_id, date, prix
-                  FROM achats ORDER BY product_id, partner_id, date DESC, ligne_id DESC
+                SELECT DISTINCT ON (company_id, product_id, partner_id) company_id, product_id, partner_id, date, prix
+                  FROM achats ORDER BY company_id, product_id, partner_id, date DESC, ligne_id DESC
             ), cumuls AS (
-                SELECT product_id, partner_id, SUM(quantite) AS quantite, COUNT(*) AS nb,
+                SELECT company_id, product_id, partner_id, SUM(quantite) AS quantite, COUNT(*) AS nb,
                        SUM(quantite * prix) / NULLIF(SUM(quantite), 0) AS prix_moyen
-                  FROM achats GROUP BY product_id, partner_id
+                  FROM achats GROUP BY company_id, product_id, partner_id
             ), tarifs AS (
-                SELECT DISTINCT ON (pp.id, COALESCE(p.commercial_partner_id, p.id))
-                       pp.id AS product_id, COALESCE(p.commercial_partner_id, p.id) AS partner_id,
+                -- tarifs qui valent pour la pharmacie : communs, de la société du client ou de la pharmacie
+                SELECT DISTINCT ON (s.company_id, pp.id, COALESCE(p.commercial_partner_id, p.id))
+                       s.company_id, pp.id AS product_id, COALESCE(p.commercial_partner_id, p.id) AS partner_id,
                        si.price * (1 - COALESCE(si.discount, 0) / 100.0) * u_produit.factor / NULLIF(u_tarif.factor, 0)
                          / CASE WHEN si.currency_id = (SELECT currency_id FROM devise) THEN 1 ELSE COALESCE((
                                SELECT r.rate FROM res_currency_rate r
                                 WHERE r.currency_id = si.currency_id AND r.name <= CURRENT_DATE AND r.rate > 0
                                 ORDER BY r.name DESC, r.company_id NULLS LAST LIMIT 1), 1) END AS prix
                   FROM product_supplierinfo si
+                  JOIN societes s ON si.company_id IS NULL OR si.company_id IN (s.company_id, s.parent_id)
                   JOIN res_partner p ON p.id = si.partner_id
                   JOIN product_product pp ON pp.product_tmpl_id = si.product_tmpl_id
                                          AND (si.product_id IS NULL OR si.product_id = pp.id)
@@ -89,44 +102,48 @@ class ChantreaPrixFournisseur(models.Model):
                  WHERE si.min_qty <= 1 AND si.price > 0
                    AND (si.date_start IS NULL OR si.date_start <= CURRENT_DATE)
                    AND (si.date_end IS NULL OR si.date_end >= CURRENT_DATE)
-                 ORDER BY pp.id, COALESCE(p.commercial_partner_id, p.id), si.min_qty, si.product_id IS NULL,
-                          si.sequence, si.id
+                 ORDER BY s.company_id, pp.id, COALESCE(p.commercial_partner_id, p.id), si.min_qty,
+                          si.product_id IS NULL, si.sequence, si.id
             ), paires AS (
-                SELECT product_id, partner_id FROM derniers
+                SELECT company_id, product_id, partner_id FROM derniers
                  UNION
-                SELECT product_id, partner_id FROM tarifs
+                SELECT company_id, product_id, partner_id FROM tarifs
             ), lignes AS (
-                SELECT k.product_id, pp.product_tmpl_id, k.partner_id,
+                SELECT s.pharmacie_id, k.company_id, k.product_id, pp.product_tmpl_id, k.partner_id,
                        COALESCE(pt.chantrea_medicament, FALSE) AS medicament,
                        d.date AS dernier_achat, d.prix AS dernier_prix, c.prix_moyen, COALESCE(c.quantite, 0) AS quantite,
                        COALESCE(c.nb, 0) AS nb_commandes, t.prix AS tarif, LEAST(d.prix, t.prix) AS prix_reference
                   FROM paires k
+                  JOIN societes s ON s.company_id = k.company_id
                   JOIN product_product pp ON pp.id = k.product_id AND pp.active
                   JOIN product_template pt ON pt.id = pp.product_tmpl_id AND pt.active
-                  LEFT JOIN derniers d ON d.product_id = k.product_id AND d.partner_id = k.partner_id
-                  LEFT JOIN cumuls c ON c.product_id = k.product_id AND c.partner_id = k.partner_id
-                  LEFT JOIN tarifs t ON t.product_id = k.product_id AND t.partner_id = k.partner_id
+                  LEFT JOIN derniers d ON d.company_id = k.company_id AND d.product_id = k.product_id
+                                      AND d.partner_id = k.partner_id
+                  LEFT JOIN cumuls c ON c.company_id = k.company_id AND c.product_id = k.product_id
+                                    AND c.partner_id = k.partner_id
+                  LEFT JOIN tarifs t ON t.company_id = k.company_id AND t.product_id = k.product_id
+                                    AND t.partner_id = k.partner_id
             )
-            SELECT ROW_NUMBER() OVER (ORDER BY product_id, partner_id) AS id, lignes.*,
+            SELECT ROW_NUMBER() OVER (ORDER BY company_id, product_id, partner_id) AS id, lignes.*,
                    MIN(prix_reference) OVER w AS meilleur_prix,
                    prix_reference <= MIN(prix_reference) OVER w + 0.000001 AS meilleur,
                    CASE WHEN MIN(prix_reference) OVER w > 0
                         THEN (prix_reference / MIN(prix_reference) OVER w - 1) * 100 ELSE 0 END AS ecart
               FROM lignes
-            WINDOW w AS (PARTITION BY product_id)
+            WINDOW w AS (PARTITION BY company_id, product_id)
             )""")
 
-    @api.depends("prix_reference", "dernier_prix", "tarif")
+    @api.depends("prix_reference", "dernier_prix", "tarif", "company_id")
     def _compute_marge(self):
-        societe = self.env.company
-        seuil = societe.chantrea_achat_marge_min
-        ventes = {}  # prix de vente hors taxes, une fois par médicament (plusieurs fournisseurs par médicament)
+        ventes = {}  # prix de vente hors taxes, une fois par médicament et société (plusieurs fournisseurs)
         for ligne in self:
             produit = ligne.product_id
+            societe = ligne.company_id or self.env.company
+            seuil = societe.chantrea_achat_marge_min
             prix = ligne.dernier_prix or ligne.tarif
-            if produit not in ventes:
-                ventes[produit] = produit._chantrea_prix_vente_ht(societe) if produit else 0.0
-            vente = ventes[produit]
+            if (produit, societe) not in ventes:
+                ventes[produit, societe] = produit._chantrea_prix_vente_ht(societe) if produit else 0.0
+            vente = ventes[produit, societe]
             if vente <= 0 or prix <= 0:
                 ligne.prix_vente, ligne.marge, ligne.marge_faible = vente, 0.0, False
                 continue

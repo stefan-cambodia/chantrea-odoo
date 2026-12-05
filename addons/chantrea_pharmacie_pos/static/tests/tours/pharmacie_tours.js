@@ -254,9 +254,16 @@ registry.category("web_tour.tours").add("ChantreaPharmacieClotureDeuxDevises", {
             Dialog.confirm("Ok"),
             { content: "motif", trigger: ".closing-notes", run: "edit Riels given back twice" },
             Dialog.confirm("Close Register"),
+            { content: "écart accepté", trigger: ".modal .btn-primary:contains(Proceed Anyway)", run: "click" },
+            // R9 : l'employé qui clôture confirme avec son code de validation, vérifié par le serveur.
+            { content: "qui clôture", trigger: ".chantrea-cloture-dialog select:has(option:contains(Vibol))" },
+            { content: "code faux", trigger: "#chantrea_cloture_code", run: "edit 111111" },
+            { content: "confirmer", trigger: ".modal .btn-primary:contains(Confirm and close)", run: "click" },
+            { content: "code refusé", trigger: ".chantrea-cloture-dialog .alert-danger:contains(Wrong validation code)" },
+            { content: "bon code", trigger: "#chantrea_cloture_code", run: "edit 246810" },
             {
-                content: "écart accepté",
-                trigger: ".modal .btn-primary:contains(Proceed Anyway)",
+                content: "clôture confirmée",
+                trigger: ".modal .btn-primary:contains(Confirm and close)",
                 run: "click",
                 expectUnloadPage: true,
             },

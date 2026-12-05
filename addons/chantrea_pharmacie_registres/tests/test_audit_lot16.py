@@ -154,3 +154,18 @@ class TestAuditComptagesRappels(RappelCase):
             effet.write({"description": "Rien"})
         with self.assertRaises(AccessError):
             effet.write({"state": "draft"})
+
+    def test_r6_suggestion_parmi_ses_pharmacies(self):
+        """R6 : la pharmacie qui vend plus vite n'est suggérée qu'à qui y a accès."""
+        lot = self.creer_lot("AUD-RISQUE")
+        ligne = self.env["chantrea.risque.peremption"].sudo().create({
+            "pharmacie_id": self.pp.id, "product_id": self.medicament.id, "lot_id": lot.id, "quantite": 10,
+            "chantrea_candidats": {str(self.sr.id): 5.0}})
+        vue = self.env_pharmacien["chantrea.risque.peremption"].browse(ligne.id)
+        self.assertFalse(vue.pharmacie_suggeree_id)
+        self.assertNotIn(ligne, self.env_pharmacien["chantrea.risque.peremption"].search(
+            [("pharmacie_suggeree_id", "!=", False)]))
+        with self.assertRaises(AccessError):
+            vue.read(["chantrea_candidats"])
+        manager = self.env_manager["chantrea.risque.peremption"].browse(ligne.id)
+        self.assertEqual((manager.pharmacie_suggeree_id, manager.moyenne_suggeree), (self.sr, 5.0))

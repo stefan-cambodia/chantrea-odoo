@@ -89,18 +89,28 @@ class TestCommandes(AchatsCase):
             "min_qty": 1, "price": 1600, "currency_id": riel.id})
         self.env.flush_all()
         self.env.invalidate_all()  # vue SQL : les lignes déjà lues sont en cache
+        # Une ligne par pharmacie : achats de la pharmacie, tarifs communs (R6, audit du lot 16).
         prix = self.env["chantrea.prix.fournisseur"].search([("product_id", "=", self.medicament.id)])
-        a = prix.filtered(lambda p: p.partner_id == self.grossiste_a)
-        b = prix.filtered(lambda p: p.partner_id == self.grossiste_b)
-        self.assertAlmostEqual(a.dernier_prix, 0.6)
-        self.assertAlmostEqual(a.prix_moyen, (300 * 0.5 + 300 * 0.6) / 600)
-        self.assertEqual((a.quantite, a.nb_commandes), (600, 2))
-        self.assertAlmostEqual(a.tarif, 0.6)  # mis à jour par la dernière commande
+        a = prix.filtered(lambda p: p.partner_id == self.grossiste_a and p.pharmacie_id == self.pp)
+        b = prix.filtered(lambda p: p.partner_id == self.grossiste_b and p.pharmacie_id == self.pp)
+        a_sr = prix.filtered(lambda p: p.partner_id == self.grossiste_a and p.pharmacie_id == self.sr)
+        self.assertAlmostEqual(a.dernier_prix, 0.5)
+        self.assertEqual((a.quantite, a.nb_commandes), (300, 1))
+        self.assertAlmostEqual(a_sr.dernier_prix, 0.6)
+        self.assertEqual((a_sr.quantite, a_sr.nb_commandes), (300, 1))
+        self.assertAlmostEqual(a.tarif, 0.6)  # tarif commun, mis à jour par la dernière commande
         self.assertAlmostEqual(b.tarif, 0.4)
         self.assertTrue(b.meilleur)
         self.assertFalse(a.meilleur)
-        self.assertAlmostEqual(a.ecart, 50.0)
-        self.assertAlmostEqual(a.marge, 40.0)
+        self.assertAlmostEqual(a.ecart, 25.0)  # 0,50 contre 0,40
+        self.assertAlmostEqual(a.marge, 50.0)
+        self.assertAlmostEqual(a_sr.marge, 40.0)
         self.mere.chantrea_achat_marge_min = 45.0
-        self.assertIn(a, prix.search([("marge_faible", "=", True)]))
-        self.assertNotIn(b, prix.search([("marge_faible", "=", True)]))
+        faibles = prix.search([("marge_faible", "=", True)])
+        self.assertIn(a_sr, faibles)
+        self.assertNotIn(a, faibles)
+        self.assertNotIn(b, faibles)
+        # Le pharmacien de Phnom Penh ne voit pas les achats d'Angkor.
+        vus = self.en_tant_que(self.pharmacien_pp)["chantrea.prix.fournisseur"].search(
+            [("product_id", "=", self.medicament.id)])
+        self.assertEqual(vus.pharmacie_id, self.pp)

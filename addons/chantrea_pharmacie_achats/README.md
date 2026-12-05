@@ -43,11 +43,11 @@ comptabilité).
 
 ## Prix fournisseurs (D77)
 
-*Purchases › Supplier prices* : une ligne par médicament et fournisseur, prix **à l'unité du médicament**
+*Purchases › Supplier prices* : une ligne par pharmacie, médicament et fournisseur, prix **à l'unité du médicament**
 (comprimé, gélule…), dans la devise de la société, remise déduite, hors taxes :
 
-- dernier prix d'achat et sa date, prix moyen et quantité achetée sur 12 mois (commandes confirmées de
-  toutes les pharmacies) ;
+- dernier prix d'achat et sa date, prix moyen et quantité achetée sur 12 mois (commandes confirmées de la
+  pharmacie : chacun ne voit que ses pharmacies, R6 du second audit) ;
 - tarif du fournisseur (prix de base, quantité minimale ≤ 1, en cours de validité ; riels convertis au
   dernier taux) ;
 - meilleur prix (vert) et écart au meilleur.
@@ -113,7 +113,10 @@ Second audit (`docs/pharmacy/AUDIT_SECURITE.md`, S15 à S20, `tests/test_audit_l
 - l'achat groupé d'une commande, le prix de valorisation d'un mouvement et les montants d'un avoir attendu ne
   s'écrivent pas à la main ; un avoir attendu naît seulement d'un retour ; un avoir rattaché est du bon
   fournisseur et de la bonne pharmacie ;
-- un achat groupé ne porte que sur des pharmacies de l'utilisateur.
+- un achat groupé ne porte que sur des pharmacies de l'utilisateur ; un pharmacien n'en voit que les lignes de sa
+  pharmacie (R6) ;
+- un avoir n'est valorisé au prix d'achat d'une autre pharmacie que pour un lot venu d'un achat groupé qui la
+  concernait ; sinon, au coût de la pharmacie (R6).
 
 ## Tests
 

@@ -9,7 +9,8 @@
     <record id="regle_achat_groupe_ligne_societes" model="ir.rule">
         <field name="name">Grouped purchase lines: own pharmacies</field>
         <field name="model_id" ref="model_chantrea_achat_groupe_ligne"/>
-        <field name="domain_force">[('achat_id.pharmacie_ids.company_id', 'in', company_ids)]</field>
+        <!-- Les lignes de sa pharmacie seulement : besoins, quantités et prix des autres ne se voient pas (R6). -->
+        <field name="domain_force">[('pharmacie_id.company_id', 'in', company_ids)]</field>
     </record>
 
     <record id="regle_avoir_fournisseur_societes" model="ir.rule">
@@ -21,5 +22,11 @@
         <field name="name">Expected supplier credit lines: own pharmacies</field>
         <field name="model_id" ref="model_chantrea_avoir_fournisseur_ligne"/>
         <field name="domain_force">[('avoir_id.company_id', 'in', company_ids)]</field>
+    </record>
+    <!-- Prix fournisseurs : les achats de ses pharmacies seulement (R6, audit du lot 16). -->
+    <record id="regle_prix_fournisseur_societes" model="ir.rule">
+        <field name="name">Supplier prices: own pharmacies</field>
+        <field name="model_id" ref="model_chantrea_prix_fournisseur"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
     </record>
 </odoo>

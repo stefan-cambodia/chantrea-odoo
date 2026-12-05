@@ -49,6 +49,7 @@
                 <field name="config_id" optional="hide"/>
                 <field name="stop_at"/>
                 <field name="chantrea_responsable_id"/>
+                <field name="chantrea_responsable_verifie" optional="show" widget="boolean"/>
                 <field name="chantrea_caissier_ids" widget="many2many_tags" optional="show"/>
                 <field name="currency_id" column_invisible="1"/>
                 <field name="chantrea_ecart_usd"/>
@@ -68,6 +69,8 @@
         <field name="arch" type="xml">
             <search string="Cash differences">
                 <field name="chantrea_pharmacie_id"/>
+                <filter string="Responsible not confirmed" name="non_confirme"
+                        domain="[('chantrea_ecart_signale', '=', True), ('chantrea_responsable_verifie', '=', False)]"/>
                 <field name="config_id"/>
                 <field name="chantrea_responsable_id"/>
                 <filter string="With a difference" name="avec_ecart" domain="[('chantrea_ecart_absolu', '!=', 0)]"/>

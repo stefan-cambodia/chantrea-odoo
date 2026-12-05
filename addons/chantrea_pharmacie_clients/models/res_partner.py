@@ -15,6 +15,7 @@ TYPES_PRO = [
     ("pharmacie", "Pharmacy"),
     ("autre", "Other"),
 ]
+PHARMACIENS = "chantrea_pharmacie.groupe_pharmacien"
 CHAMPS_MANAGER = ("chantrea_client_pro", "chantrea_plafond_credit", "chantrea_tarif_id")
 
 
@@ -36,12 +37,13 @@ class ResPartner(models.Model):
     chantrea_credit_autorise = fields.Boolean(
         string="Credit allowed", compute="_compute_chantrea_credit",
         help="Professional customer with a credit limit (on the company of a contact).")
+    # Dette et retard : réservés aux pharmaciens ; la caisse demande seulement si un crédit passe (R8, lot 16).
     chantrea_dette = fields.Float(
-        string="Amount owed", compute="_compute_chantrea_credit", digits=(12, 2),
+        string="Amount owed", compute="_compute_chantrea_credit", digits=(12, 2), groups=PHARMACIENS,
         help="Unpaid balance of the customer account in every pharmacy, plus the credit sales of sessions not yet "
              "closed.")
     chantrea_retard_jours = fields.Integer(
-        string="Days overdue", compute="_compute_chantrea_credit",
+        string="Days overdue", compute="_compute_chantrea_credit", groups=PHARMACIENS,
         help="Days since the due date of the oldest unpaid invoice (0: none overdue).")
 
     def _chantrea_situations(self, sauf_commandes=None):
@@ -82,13 +84,27 @@ class ResPartner(models.Model):
             partenaire.chantrea_dette = dette
             partenaire.chantrea_retard_jours = retard
 
-    def chantrea_situation_credit(self):
-        """Pour la caisse (D68), au moment de la vente : la dette à jour du client."""
+    def chantrea_situation_credit(self, credit=0.0):
+        """Pour la caisse (D68), au moment de la vente : le crédit « credit » passe-t-il ? Motifs de l'accord
+        d'un pharmacien (« plafond », « retard »). Les montants (plafond, dette, retard) ne sont rendus qu'à un
+        pharmacien : la dette d'un client pro n'est pas l'affaire du caissier (R8, audit du lot 16)."""
         self.ensure_one()
-        client = self.commercial_partner_id
-        dette, retard = self._chantrea_situations().get(client, (0.0, 0))
-        return {"autorise": client.chantrea_client_pro and client.chantrea_plafond_credit > 0 or False,
-                "plafond": client.chantrea_plafond_credit, "dette": dette, "retard": retard}
+        client = self.commercial_partner_id.sudo()
+        dette, retard = client._chantrea_situations().get(client, (0.0, 0))
+        credit = float(credit or 0.0)
+        retard_max = self.env.company.sudo().root_id.chantrea_credit_retard_max
+        motifs = []
+        if dette + credit > client.chantrea_plafond_credit + 0.005:
+            motifs.append({"type": "plafond"})
+        if retard_max and retard > retard_max:
+            motifs.append({"type": "retard"})
+        resultat = {"autorise": bool(client.chantrea_client_pro and client.chantrea_plafond_credit > 0),
+                    "motifs": motifs}
+        if self.env.su or self.env.user.has_group(PHARMACIENS):
+            resultat.update(plafond=client.chantrea_plafond_credit, dette=dette, retard=retard)
+            for motif in motifs:
+                motif.update(plafond=client.chantrea_plafond_credit, dette=dette, credit=credit, retard=retard)
+        return resultat
 
     def _chantrea_verifier_manager(self, vals):
         if any(champ in vals for champ in CHAMPS_MANAGER) and not (
@@ -111,6 +127,4 @@ class ResPartner(models.Model):
     @api.model
     def _load_pos_data_fields(self, config):
         return super()._load_pos_data_fields(config) + [
-            "chantrea_client_pro", "chantrea_tarif_id", "chantrea_plafond_credit", "chantrea_credit_autorise",
-            "chantrea_dette",
-            "chantrea_retard_jours"]
+            "chantrea_client_pro", "chantrea_tarif_id", "chantrea_plafond_credit", "chantrea_credit_autorise"]

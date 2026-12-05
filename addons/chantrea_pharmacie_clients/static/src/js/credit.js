@@ -7,7 +7,6 @@ import { makeAwaitable } from "@point_of_sale/app/utils/make_awaitable_dialog";
 import { PosOrder } from "@point_of_sale/app/models/pos_order";
 import OrderPaymentValidation from "@point_of_sale/app/utils/order_payment_validation";
 import { AccordDialog } from "@chantrea_pharmacie_pos/js/accord_dialog";
-import { motifsCredit } from "@chantrea_pharmacie_clients/js/regles_credit";
 
 // Tarif du client pro (D67) : chargé par la caisse, hors des tarifs au choix, appliqué à son choix.
 patch(PosOrder.prototype, {
@@ -41,30 +40,32 @@ patch(OrderPaymentValidation.prototype, {
             // Accord du pharmacien redemandé si le crédit dépasse le montant qu'il a approuvé (audit du lot 16).
             const approuve = parseFloat(order.chantrea_credit_plafond || "-1");
             if (!order.chantrea_credit_employe_id || credit > approuve + 0.005) {
-                // Dette à jour si la caisse est en ligne ; sinon celle chargée avec le client.
-                let situation = {
-                    plafond: client.chantrea_plafond_credit,
-                    dette: client.chantrea_dette,
-                    retard: client.chantrea_retard_jours,
-                };
+                // Le serveur dit si le crédit passe ; la dette du client n'est pas chargée dans la caisse, et ses
+                // montants ne sont montrés qu'à un pharmacien (R8, audit du lot 16). Hors ligne : accord demandé.
+                let situation;
                 try {
-                    situation = await pos.data.call("res.partner", "chantrea_situation_credit", [[client.id]]);
+                    situation = await pos.data.call("res.partner", "chantrea_situation_credit", [[client.id], credit]);
                 } catch {
-                    // hors ligne
+                    situation = { motifs: [{ type: "hors_ligne" }] };
                 }
-                const motifs = motifsCredit({
-                    ...situation,
-                    credit,
-                    retardMax: pos.config.chantrea_credit_retard_max,
-                }).map((m) =>
-                    m.type === "plafond"
+                const montant = (valeur) => pos.env.utils.formatCurrency(valeur);
+                const motifs = situation.motifs.map((m) => {
+                    if (m.type === "hors_ligne") {
+                        return _t("The till is offline: the customer's debt cannot be checked.");
+                    }
+                    if (m.type === "retard") {
+                        return m.retard !== undefined
+                            ? _t("Invoice overdue by %s days.", m.retard)
+                            : _t("An invoice of this customer is overdue.");
+                    }
+                    return m.dette !== undefined
                         ? _t("Credit limit of %(limit)s exceeded: %(owed)s owed plus %(sale)s on this sale.", {
-                              limit: pos.env.utils.formatCurrency(m.plafond),
-                              owed: pos.env.utils.formatCurrency(m.dette),
-                              sale: pos.env.utils.formatCurrency(m.credit),
+                              limit: montant(m.plafond),
+                              owed: montant(m.dette),
+                              sale: montant(m.credit),
                           })
-                        : _t("Invoice overdue by %s days.", m.retard)
-                );
+                        : _t("This sale goes over the customer's credit limit.");
+                });
                 if (motifs.length) {
                     const contexte = pos.chantreaContexteValidation();
                     if (!contexte.pharmaciens.length) {

@@ -162,7 +162,7 @@ class PurchaseOrder(models.Model):
         """Comparaison des prix fournisseurs des médicaments de la commande (D77)."""
         self.ensure_one()
         action = self.env["ir.actions.actions"]._for_xml_id("chantrea_pharmacie_achats.action_prix_fournisseurs")
-        action["domain"] = [("product_id", "in", self.order_line.product_id.ids)]
+        action["domain"] = [("product_id", "in", self.order_line.product_id.ids), ("company_id", "=", self.company_id.id)]
         action["context"] = {}
         action["display_name"] = self.env._("Supplier prices for %s", self.name)
         return action
@@ -236,7 +236,8 @@ class PurchaseOrderLine(models.Model):
                                                      round=False) if commande.currency_id else prix
                 vente, marge, faible = produit._chantrea_marge(prix, societe)
                 fournisseur = commande.partner_id.commercial_partner_id
-                concurrents = autres.filtered(lambda p: p.product_id == produit and p.partner_id != fournisseur)
+                concurrents = autres.filtered(lambda p: p.product_id == produit and p.partner_id != fournisseur
+                                              and p.company_id == societe)
                 meilleur = concurrents.sorted("prix_reference")[:1]
                 ecart = societe.chantrea_achat_ecart_prix / 100.0
                 valeurs.update({

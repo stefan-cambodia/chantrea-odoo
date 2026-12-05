@@ -117,7 +117,11 @@ Second audit (`docs/pharmacy/AUDIT_SECURITE.md`) :
 - anomalie et « à vérifier » : écrits par le contrôle du serveur, jamais crus de la caisse ;
 - une ligne vendue sous le prix du tarif (prix baissé au lieu d'une remise) est signalée (R10) ;
 - historique des médicaments du patient : utilisateurs de la caisse, ventes de leurs pharmacies seulement ;
-- lots rappelés envoyés aux caisses : communs ou de la pharmacie de la caisse.
+- lots rappelés envoyés aux caisses : communs ou de la pharmacie de la caisse ;
+- clôture avec un écart au-delà du seuil (R9) : l'employé qui clôture se nomme et tape son code de validation
+  (tout employé peut en avoir un, sur sa fiche), vérifié par le serveur (`pos.session.chantrea_confirmer_cloture`,
+  5 essais puis 15 minutes de blocage) ; il devient le responsable « confirmé par code » de l'écart. Sans code, la
+  clôture reste possible et l'écart est signalé « non confirmé ».
 
 ## Tests
 
