@@ -170,3 +170,27 @@ class TestAuditLot20TiersPayant(TiersCase):
         seconde = self.vente_tiers(0.5)
         self.assertIn("Several third-party sales", seconde.chantrea_anomalie)
         self.assertTrue(seconde.chantrea_prise_ids.a_verifier)
+
+    def test_r11_carte_changee_par_une_autre_pharmacie(self):
+        """R11 : la carte, commune aux pharmacies, changée par un pharmacien d'une autre pharmacie que celle qui s'en
+        sert : managers prévenus, vente suivante à vérifier, puis plus rien."""
+        self.vente_tiers(0.8)  # la carte sert à Phnom Penh
+        pharmacien_sr = new_test_user(self.env, login="pharmacien_sr_r11", groups="chantrea_pharmacie.groupe_pharmacien",
+                                      company_id=self.sr.company_id.id, company_ids=self.sr.company_id.ids)
+        self.carte.with_user(self.pharmacien_pp).write({"note": "Seen"})
+        self.assertFalse(self.carte.signalement, "une note ne change pas la carte")
+        self.carte.with_user(pharmacien_sr).write({"date_fin": self.carte.date_fin})
+        self.assertFalse(self.carte.signalement, "même valeur : rien")
+        self.carte.with_user(pharmacien_sr).write({"date_fin": fields.Date.today() + timedelta(days=400)})
+        self.assertIn(self.pp.name, self.carte.signalement)
+        activite = self.env["mail.activity"].search([("res_model", "=", "chantrea.pharmacie"), ("res_id", "=", self.pp.id),
+                                                     ("summary", "=", "Third-party card changed by another pharmacy")])
+        self.assertTrue(activite)
+        with self.assertRaises(AccessError):
+            self.carte.with_user(pharmacien_sr).write({"signalement": False})
+        suivante = self.vente_tiers(0.8)
+        self.assertIn("changed", suivante.chantrea_anomalie)
+        self.assertTrue(suivante.chantrea_prise_ids.a_verifier)
+        self.assertFalse(self.carte.signalement)
+        troisieme = self.vente_tiers(0.8)
+        self.assertFalse(troisieme.chantrea_prise_ids.a_verifier, troisieme.chantrea_anomalie)

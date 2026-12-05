@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 17:21+0000\n"
-"PO-Revision-Date: 2026-12-05 17:21+0000\n"
+"POT-Creation-Date: 2026-12-05 19:47+0000\n"
+"PO-Revision-Date: 2026-12-05 19:47+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -165,6 +165,14 @@ msgstr ""
 
 #. module: chantrea_pharmacie_tiers_payant
 #. odoo-python
+#: code:addons/chantrea_pharmacie_tiers_payant/models/adhesion.py:0
+msgid ""
+"Card %(card)s changed (%(fields)s) by %(user)s on %(date)s, while "
+"%(pharmacies)s use it."
+msgstr ""
+
+#. module: chantrea_pharmacie_tiers_payant
+#. odoo-python
 #: code:addons/chantrea_pharmacie_tiers_payant/models/pos.py:0
 msgid "Card %(card)s is not the card of %(patient)s."
 msgstr ""
@@ -202,6 +210,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_res_partner__chantrea_adhesions_pos
 #: model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_res_users__chantrea_adhesions_pos
 msgid "Cards (till)"
+msgstr ""
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_adhesion__signalement
+msgid "Changed elsewhere"
 msgstr ""
 
 #. module: chantrea_pharmacie_tiers_payant
@@ -1036,6 +1049,13 @@ msgid "Session"
 msgstr ""
 
 #. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,help:chantrea_pharmacie_tiers_payant.field_chantrea_adhesion__signalement
+msgid ""
+"Set when a pharmacy changes the card while another pharmacy uses it: the "
+"next sale with the card is flagged for checking, then this is cleared."
+msgstr ""
+
+#. module: chantrea_pharmacie_tiers_payant
 #. odoo-python
 #: code:addons/chantrea_pharmacie_tiers_payant/models/pos.py:0
 msgid ""
@@ -1158,6 +1178,12 @@ msgstr ""
 msgid ""
 "The yearly limit of a card cannot be above the limit of %(payer)s "
 "(%(limit)s)."
+msgstr ""
+
+#. module: chantrea_pharmacie_tiers_payant
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tiers_payant/models/adhesion.py:0
+msgid "Third-party card changed by another pharmacy"
 msgstr ""
 
 #. module: chantrea_pharmacie_tiers_payant

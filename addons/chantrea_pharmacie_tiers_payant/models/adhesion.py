@@ -1,13 +1,22 @@
 """Adhésions des patients à un organisme de tiers payant (lot 17, D84) et calcul de la part du tiers (D85)."""
+import logging
 from datetime import date
+
+from markupsafe import Markup
 
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError, ValidationError
+
+from odoo.addons.chantrea_pharmacie.models.outils import refuser_champs_serveur
+
+_logger = logging.getLogger(__name__)
 
 PHARMACIENS = "chantrea_pharmacie.groupe_pharmacien"
 MANAGERS = "chantrea_pharmacie.groupe_manager"
 # Prises en charge qui comptent dans le plafond annuel : toutes, sauf celles refusées par l'organisme.
 ETATS_CONSOMMES = ("a_facturer", "facture", "paye")
+# Ce qui identifie la carte et sa validité : changé par une pharmacie quand une autre s'en sert, c'est signalé (R11).
+CHAMPS_IDENTITE = ("partner_id", "tiers_id", "numero", "assure_principal", "date_debut", "date_fin")
 
 
 class ChantreaAdhesion(models.Model):
@@ -39,6 +48,10 @@ class ChantreaAdhesion(models.Model):
                                   help="Third-party part of the sales of this calendar year, refusals excluded.")
     reste_annee = fields.Float(string="Left this year", digits=(12, 2), compute="_compute_consomme",
                                groups=PHARMACIENS, help="Empty: no yearly limit.")
+    signalement = fields.Char(
+        string="Changed elsewhere", readonly=True,
+        help="Set when a pharmacy changes the card while another pharmacy uses it: the next sale with the card is "
+             "flagged for checking, then this is cleared.")
 
     _numero_unique = models.Constraint("UNIQUE(tiers_id, numero, partner_id)",
                                        "This card is already recorded for this patient.")
@@ -118,7 +131,50 @@ class ChantreaAdhesion(models.Model):
     def write(self, vals):
         self._verifier_pharmacien()
         self._verifier_plafond(vals)
-        return super().write(vals)
+        refuser_champs_serveur(self, vals, ("signalement",))
+        changees = self.browse()
+        if not self.env.su and not set(CHAMPS_IDENTITE).isdisjoint(vals):
+            changees = self.filtered(lambda a: any(a._differe(c, vals[c]) for c in CHAMPS_IDENTITE if c in vals))
+        resultat = super().write(vals)
+        if changees:
+            changees._signaler_changement(sorted(c for c in CHAMPS_IDENTITE if c in vals))
+        return resultat
+
+    def _differe(self, champ, valeur):
+        actuelle = self[champ]
+        if isinstance(actuelle, models.BaseModel):
+            return actuelle.id != (valeur or False)
+        if self._fields[champ].type == "date":
+            return actuelle != fields.Date.to_date(valeur)
+        return (actuelle or False) != (valeur or False)
+
+    def _signaler_changement(self, champs):
+        """R11 (audit du lot 20) : la carte est celle du patient, commune aux pharmacies ; changée par un pharmacien
+        quand une autre pharmacie s'en sert, les managers de cette pharmacie sont prévenus et la prochaine vente avec
+        la carte est à vérifier."""
+        mes_pharmacies = self.env["chantrea.pharmacie"].sudo().search(
+            [("company_id", "in", self.env.user.company_ids.ids)])
+        managers = self.env.ref(MANAGERS).sudo().all_user_ids.filtered(lambda u: u.active and not u.share)
+        for adhesion in self.sudo():
+            autres = self.env["chantrea.prise.en.charge"].sudo().search(
+                [("adhesion_id", "in", adhesion._meme_carte().ids)]).pharmacie_id - mes_pharmacies
+            if not autres:
+                continue
+            libelles = ", ".join(adhesion._fields[c].get_description(self.env)["string"] for c in champs)
+            adhesion.signalement = self.env._(
+                "Card %(card)s changed (%(fields)s) by %(user)s on %(date)s, while %(pharmacies)s use it.",
+                card=adhesion.numero, fields=libelles, user=self.env.user.name,
+                date=fields.Date.context_today(self), pharmacies=", ".join(autres.mapped("name")))
+            adhesion.message_post(body=adhesion.signalement)
+            for pharmacie in autres:
+                for manager in managers.filtered(lambda u: pharmacie.company_id in u.company_ids):
+                    langue = self.with_context(lang=manager.lang or self.env.lang)
+                    pharmacie.activity_schedule(
+                        "mail.mail_activity_data_todo", user_id=manager.id,
+                        summary=langue.env._("Third-party card changed by another pharmacy"),
+                        note=Markup("%s<p>%s</p>") % (adhesion._get_html_link(), adhesion.signalement))
+            _logger.info("Carte %s changée par %s alors que %s s'en servent.", adhesion.numero, self.env.user.login,
+                         ", ".join(autres.mapped("name")))
 
     def unlink(self):
         # Une carte qui a servi s'archive : supprimée, ses ventes perdraient leur carte (plafond remis à zéro).

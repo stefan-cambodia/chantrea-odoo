@@ -118,6 +118,8 @@ class PosOrder(models.Model):
         if resultat["montant"] > total:
             resultat["montant"] = self.currency_id.round(total)
             resultat["motifs"].append(self.env._("Never more than the sale total (%s).", total))
+        if adhesion.signalement:  # R11 : carte changée par une autre pharmacie depuis la dernière vente
+            alertes.append(adhesion.signalement)
         if adhesion.partner_id.commercial_partner_id != self.partner_id.commercial_partner_id:
             alertes.append(self.env._("Card %(card)s is not the card of %(patient)s.", card=adhesion.numero,
                                       patient=self.partner_id.display_name or "?"))
@@ -179,6 +181,8 @@ class PosOrder(models.Model):
         if not draft and self.state != "cancel" and self._chantrea_paiements_tiers():
             commande = self.sudo()
             self.env["chantrea.prise.en.charge"]._depuis_commande(commande, commande._chantrea_part_attendue())
+            # R11 : le changement de la carte est signalé sur cette vente, plus sur les suivantes.
+            commande.chantrea_adhesion_id._meme_carte().filtered("signalement").signalement = False
         if not draft and self.state != "cancel":
             for vente in self._chantrea_ventes_tiers_rendues():
                 for prise in vente.sudo().chantrea_prise_ids:

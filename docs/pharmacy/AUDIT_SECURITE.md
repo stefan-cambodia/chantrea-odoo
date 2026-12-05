@@ -129,7 +129,7 @@ réglages (administrateur seulement) ; tâches planifiées (non appelables) ; au
 # Troisième audit — 05/12/2026 (lot 20, D101)
 
 Résultat : 35 failles corrigées (S30 à S64) et 6 points vérifiés en plus corrigés (S65 à S70), chacun couvert par
-un test (sauf S59, sérialisation de deux caisses, vérifiée par relecture) ; un risque résiduel à trancher (R11).
+un test (sauf S59, sérialisation de deux caisses, vérifiée par relecture) ; un risque résiduel, R11, traité au choix de l'utilisateur (06/12/2026) par un signalement.
 
 Périmètre : ce qui a été ajouté depuis le second audit (lots 17 à 19) : `chantrea_pharmacie_tiers_payant`,
 `chantrea_kh_declarations`, `chantrea_kh_caminv` (avec `chantrea_kh_facture`), `chantrea_pharmacie_distance`,
@@ -209,4 +209,4 @@ renvoi d'une vente déjà payée (ignoré par Odoo), taux GDT et réglages (admi
 
 | # | Gravité | Risque | Proposition |
 |---|---|---|---|
-| R11 | Faible | Les **cartes de tiers payant** sont celles du patient, communes à toutes les pharmacies (D84) : un pharmacien de n'importe quelle pharmacie change le numéro ou les dates d'une carte dont une autre pharmacie se sert. Changements suivis dans l'historique de la carte. | Les limiter aux pharmaciens des pharmacies où la carte a servi (ou qui l'ont créée) retirerait une fonction voulue : un patient présente sa carte dans n'importe quelle pharmacie du réseau. À décider. |
+| R11 | Faible | Les **cartes de tiers payant** sont celles du patient, communes à toutes les pharmacies (D84) : un pharmacien de n'importe quelle pharmacie change le numéro ou les dates d'une carte dont une autre pharmacie se sert. Changements suivis dans l'historique de la carte. | **Traité (06/12/2026, choix de l'utilisateur : garder et signaler).** La carte reste modifiable dans toutes les pharmacies ; un changement du patient, de l'organisme, du numéro, de l'assuré principal ou des dates d'une carte dont une autre pharmacie s'est servie est noté sur la carte (bandeau), une activité va aux managers de ces pharmacies, et la vente suivante avec la carte passe « à vérifier » (test `test_r11_carte_changee_par_une_autre_pharmacie`). |

@@ -13,7 +13,7 @@ Les noms de pays ne sont pas listés : ils viennent du référentiel Unicode CLD
 Ordre conseillé : parties 1 et 2 d'abord (ce que chaque client voit sur ses documents
 et sur l'accueil), puis la partie 3.
 
-**0 / 2899 textes relus.**
+**0 / 2903 textes relus.**
 
 ## 1. Documents imprimés et pages Chantrea
 
@@ -132,7 +132,7 @@ Libellés des devis, factures, rapports d'intervention, tickets de caisse et pag
 
 Catégories de tickets, courriels, accueil de l'espace client… À corriger dans `addons/<module>/i18n/km.po`.
 
-0 / 2254 textes relus.
+0 / 2258 textes relus.
 
 | Statut | Khmer | Anglais | Module(s) |
 |---|---|---|---|
@@ -2219,12 +2219,14 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | ការទូទាត់ដោយភាគីទីបី ត្រូវការអ្នកជំងឺ និងប័ណ្ណរបស់គាត់។ | A third-party payment needs the patient and their card. | home |
 | ⏳ à relire | បន្ថែមក្រុមហ៊ុនធានារ៉ាប់រង និយោជក ឬអង្គការក្រៅរដ្ឋាភិបាល ដែលបង់ថ្លៃឱសថមួយផ្នែក | Add an insurer, employer or NGO that pays part of the medicines | home |
 | ⏳ à relire | នៅម៉ាស៊ីនគិតលុយ សូមជ្រើសរើសអ្នកជំងឺដែលមានកាត បន្ទាប់មកវិធីទូទាត់ «ភាគីទីបីដែលបង់ថ្លៃ»៖ ចំណែកភាគីទីបី ត្រូវបានគណនា និងកត់ត្រានៅទីនេះ។ | At the till, choose a patient with a card, then the payment method « Third-party payer »: the part of the third party is computed and recorded here. | home |
+| ⏳ à relire | កាត %(card)s ត្រូវបានកែប្រែ (%(fields)s) ដោយ %(user)s នៅថ្ងៃ %(date)s ខណៈពេលដែល %(pharmacies)s កំពុងប្រើវា។ | Card %(card)s changed (%(fields)s) by %(user)s on %(date)s, while %(pharmacies)s use it. | home |
 | ⏳ à relire | កាត %(card)s មិនមែនជាកាតរបស់ %(patient)s ទេ។ | Card %(card)s is not the card of %(patient)s. | home |
 | ⏳ à relire | កាត %(card)s របស់ %(payer)s មិនមានសុពលភាពនៅថ្ងៃ %(date)s ទេ។ | Card %(card)s of %(payer)s is not valid on %(date)s. | home |
 | ⏳ à relire | កាតដែលបានជ្រើសនៅម៉ាស៊ីនគិតលុយ | Card chosen at the till | home |
 | ⏳ à relire | លេខកាត | Card number | home |
 | ⏳ à relire | កាត | Cards | home |
 | ⏳ à relire | កាត (ម៉ាស៊ីនគិតលុយ) | Cards (till) | home |
+| ⏳ à relire | បានកែប្រែនៅកន្លែងផ្សេង | Changed elsewhere | home |
 | ⏳ à relire | ឱ្យអ្នកជំងឺទទួលបន្ទុក | Charge it to the patient | home |
 | ⏳ à relire | អ្នកជំងឺទទួលបន្ទុក | Charged to the patient | home |
 | ⏳ à relire | បានពិនិត្យដោយ %s៖ អាចចេញវិក្កយបត្របាន។ | Checked by %s: it can be billed. | home |
@@ -2313,6 +2315,7 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | បានបដិសេធ កត់ជាការខាតបង់ | Refused, written off | home |
 | ⏳ à relire | សរុបការលក់ | Sale total | home |
 | ⏳ à relire | ផ្ញើម្តងទៀត | Send again | home |
+| ⏳ à relire | បំពេញនៅពេលឱសថស្ថានមួយកែប្រែកាត ខណៈពេលដែលឱសថស្ថានមួយទៀតកំពុងប្រើវា៖ ការលក់បន្ទាប់ជាមួយកាតនេះត្រូវពិនិត្យ បន្ទាប់មកវាលនេះត្រូវបានសម្អាត។ | Set when a pharmacy changes the card while another pharmacy uses it: the next sale with the card is flagged for checking, then this is cleared. | home |
 | ⏳ à relire | មានការលក់ដោយភាគីទីបីច្រើននៅថ្ងៃ %(date)s សម្រាប់ប័ណ្ណ %(card)s៖ សរុប %(amount)s លើសពីពិដានក្នុងមួយការលក់ (%(limit)s)។ | Several third-party sales on %(date)s for card %(card)s: %(amount)s in all, above the limit per sale (%(limit)s). | home |
 | ⏳ à relire | ចំណែកនៃជួរដែលត្រូវបានធានា ដែលភាគីទីបីបង់។ | Share of the covered lines paid by the third party. | home |
 | ⏳ à relire | តារាងទូទាត់ | Statement | home |
@@ -2332,6 +2335,7 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | ម៉ាស៊ីនគិតលុយបានគិតលើសពីអ្វីដែលកាតធានា ឬកាតមិនមានសុពលភាព។ | The till charged more than the card covers, or the card was not valid. | home |
 | ⏳ à relire | ដែនកំណត់ប្រចាំឆ្នាំមិនអាចអវិជ្ជមានបានទេ។ | The yearly limit cannot be negative. | home |
 | ⏳ à relire | ពិដានប្រចាំឆ្នាំរបស់ប័ណ្ណ មិនអាចលើសពីពិដានរបស់ %(payer)s (%(limit)s) បានទេ។ | The yearly limit of a card cannot be above the limit of %(payer)s (%(limit)s). | home |
+| ⏳ à relire | កាតភាគីទីបីដែលបង់ថ្លៃត្រូវបានកែប្រែដោយឱសថស្ថានមួយទៀត | Third-party card changed by another pharmacy | home |
 | ⏳ à relire | ការទូទាត់ដោយភាគីទីបី | Third-party claim | home |
 | ⏳ à relire | ការទូទាត់ដោយភាគីទីបី | Third-party claims | home |
 | ⏳ à relire | ចំណែកភាគីទីបី | Third-party part | home |

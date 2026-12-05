@@ -28,7 +28,9 @@ numéro, assuré principal (pour un ayant droit), validité, photo de la carte ;
 manager, jamais au-dessus de celui de l'organisme. La caisse reçoit les cartes valables du patient. Utilisé et
 reste de l'année (pharmaciens) calculés d'après les prises en charge (refus exclus), pour le patient chez cet
 organisme : une carte refaite ne remet pas le compteur à zéro. Une carte qui a servi s'archive, elle ne se
-supprime pas.
+supprime pas. La carte est commune aux pharmacies : modifiée (patient, organisme, numéro, assuré principal,
+dates) par une pharmacie alors qu'une autre s'en est servie, elle porte un bandeau, les managers de ces pharmacies
+reçoivent une activité et la vente suivante avec la carte est à vérifier (R11, lot 20).
 
 ## À la caisse (D85)
 
