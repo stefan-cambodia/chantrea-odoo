@@ -13,7 +13,7 @@ Les noms de pays ne sont pas listés : ils viennent du référentiel Unicode CLD
 Ordre conseillé : parties 1 et 2 d'abord (ce que chaque client voit sur ses documents
 et sur l'accueil), puis la partie 3.
 
-**0 / 2412 textes relus.**
+**0 / 2413 textes relus.**
 
 ## 1. Documents imprimés et pages Chantrea
 
@@ -131,7 +131,7 @@ Libellés des devis, factures, rapports d'intervention, tickets de caisse et pag
 
 Catégories de tickets, courriels, accueil de l'espace client… À corriger dans `addons/<module>/i18n/km.po`.
 
-0 / 1761 textes relus.
+0 / 1762 textes relus.
 
 | Statut | Khmer | Anglais | Module(s) |
 |---|---|---|---|
@@ -1148,6 +1148,7 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | វេជ្ជបញ្ជា និងការលើកលែង | Prescriptions and exceptions | home |
 | ⏳ à relire | វេជ្ជបញ្ជា និងការអនុញ្ញាតពិសេស ត្រូវបានអនុម័តដោយលេខកូដផ្ទៀងផ្ទាត់របស់ឱសថការី ដែលពិនិត្យដោយម៉ាស៊ីនមេ និងមិនដែលផ្ញើទៅបេឡាទេ (D43)។ ពេលគ្មានអ៊ីនធឺណិត លេខ PIN បេឡាត្រូវបានពិនិត្យនៅនឹងកន្លែង ហើយការចែកចាយត្រូវបានរាយការណ៍ទៅឱសថការីទទួលខុសត្រូវ។ « ជានិច្ច » ៖ មិនអនុម័តពេលគ្មានអ៊ីនធឺណិត។ « តែលេខ PIN បេឡា » ៖ របៀបចាស់ ៖ លេខ PIN បេឡាអាចត្រូវបានរកឃើញពីទិន្នន័យរបស់បេឡា។ | Prescriptions and exceptions are approved with the pharmacist's validation code, checked by the server and never sent to the till (D43). Offline, the till PIN is checked on the spot and the dispensing is flagged to the responsible pharmacist. « Always »: no approval offline. « Till PIN only »: former behaviour; the till PIN can be recovered from the till's data. | home |
 | ⏳ à relire | វេជ្ជបញ្ជា និងការអនុញ្ញាតពិសេស ត្រូវបានកត់ត្រាដោយបេឡាគិតលុយ ៖ មានតែឱសថការីប៉ុណ្ណោះដែលអាចកែតម្រូវបាន។ | Prescriptions and exceptions are recorded by the till; only a pharmacist can correct them. | home |
+| ⏳ à relire | តម្លៃត្រូវបានបញ្ចុះនៅម៉ាស៊ីនគិតលុយ ជំនួសឱ្យការបញ្ចុះតម្លៃ៖ %s។ | Price lowered at the till instead of a discount: %s. | home |
 | ⏳ à relire | តម្លៃនៃជួរដែលបានបញ្ចុះមុនការបញ្ចុះ ដក តម្លៃក្រោយការបញ្ចុះ (មិនរួមពន្ធ)។ | Price of the discounted lines before the discount, minus their price after it (without taxes). | home |
 | ⏳ à relire | បោះពុម្ពស្លាក | Print labels | home |
 | ⏳ à relire | មូលហេតុនៃការបញ្ចុះតម្លៃ / ការសងប្រាក់វិញ | Reason for the discount / refund | home |

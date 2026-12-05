@@ -217,11 +217,30 @@ class PosOrder(models.Model):
                 and not self.chantrea_accord_verifie):
             anomalies.append(self.env._("Discount or refund approved by %s without the server checking their "
                                         "validation code (offline, or no code).", self.chantrea_accord_employe_id.name))
+        baisses = self._chantrea_prix_baisses()
+        if baisses:
+            # Prix baissé à la main au lieu d'une remise (R10, audit du lot 16) : la remise demande un accord.
+            anomalies.append(self.env._("Price lowered at the till instead of a discount: %s.", ", ".join(
+                f"{ligne.product_id.display_name} ({ligne.price_unit:g} < {prix:g})" for ligne, prix in baisses)))
         if self.chantrea_accord_employe_id and self._chantrea_au_dela_de_l_accord():
             anomalies.append(self.env._("Discount or refund larger than what %(name)s approved (%(approved)s).",
                                         name=self.chantrea_accord_employe_id.name,
                                         approved=self.chantrea_accord_plafond or "?"))
         return anomalies
+
+    def _chantrea_prix_baisses(self):
+        """[(ligne, prix du tarif)] des lignes vendues sous le prix du tarif de la vente (0,5 % de marge)."""
+        self.ensure_one()
+        baisses = []
+        for ligne in self.lines.filtered(lambda l: l.qty > 0 and not l.combo_parent_id
+                                         and not getattr(l, "is_reward_line", False)):
+            produit = ligne.product_id
+            prix = (self.pricelist_id._get_product_price(produit, ligne.qty, currency=self.currency_id,
+                                                         date=self.date_order)
+                    if self.pricelist_id else produit.lst_price)
+            if ligne.price_unit < prix * 0.995 - 0.0005:
+                baisses.append((ligne, prix))
+        return baisses
 
     def _chantrea_montant_retour(self):
         """Montant rendu, hors taxes : même calcul que la caisse (regles.js, plafondAccord)."""

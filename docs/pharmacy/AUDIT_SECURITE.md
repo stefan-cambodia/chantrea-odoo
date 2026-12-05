@@ -49,6 +49,9 @@ gestionnaire de bases fermé, sauvegardes chiffrées, mots de passe.
 
 # Second audit — 05/12/2026 (lot 16, D80)
 
+Résultat : 24 failles corrigées (S6 à S29), chacune couverte par un test ; risques résiduels tranchés le
+05/12/2026 pour R5, R7 (acceptés) et R10 (traité) ; pour R6, R8 et R9, l'acceptation est proposée, à confirmer.
+
 Périmètre : ce qui a été ajouté depuis le premier audit (lots 7 à 15) : `chantrea_pharmacie_registres`
 (couverture, réceptions, retours, destructions, comptages, rappels, effets indésirables, dépôts en banque),
 `chantrea_caisse` et `chantrea_pharmacie_pos` (contrôle de caisse, conseil au comptoir),
@@ -110,13 +113,13 @@ paramétré, résumé hebdomadaire calculé avec les droits de chaque destinatai
 recherche, regroupement, export, rapport) ; code de validation (vérifié par le serveur, blocage après 5 essais) ;
 réglages (administrateur seulement) ; tâches planifiées (non appelables) ; aucun `t-raw`, messages échappés.
 
-## Risques résiduels (décisions à prendre)
+## Risques résiduels (décisions du 05/12/2026)
 
-| # | Gravité | Risque | Recommandation |
+| # | Gravité | Risque | Décision |
 |---|---|---|---|
-| R5 | Moyenne | **Comptage à l'aveugle** : un caissier lit le stock par les écrans et l'API natifs d'Odoo (quantités en stock, lots), pas seulement par la feuille. Le comptage reste à l'aveugle dans l'application, pas face à un caissier qui va chercher le chiffre. | Option : retirer aux caissiers la lecture du stock natif (à essayer avec la caisse, qui en a besoin pour les lots) ; sinon accepter et faire compter les écarts importants par un second compteur (recomptage). |
-| R6 | Faible | **Informations d'autres pharmacies visibles par choix** : rythme de vente d'une autre pharmacie (transfert suggéré, D44), prix d'achat et quantités de toutes les pharmacies (D77), lignes des autres pharmacies d'un achat groupé (D76). | Accepté (une même société, des achats communs). |
-| R7 | Faible | **Points de fidélité** calculés par la caisse et carte de points modifiable par un caissier (fonctionnement natif de `pos_loyalty`). Les remises sur médicaments sont signalées (S25), pas les points. | Accepter, ou vérifier les points au serveur (à développer). |
-| R8 | Faible | Dette et retard des clients pros lisibles par les caissiers (nécessaires au contrôle du crédit à la caisse). | Accepté. |
-| R9 | Faible | Le responsable d'un écart de caisse est l'employé connecté à la caisse (PIN de `pos_hr`) : un caissier connecté sous le nom d'un collègue lui attribue l'écart. | Limité par le code de validation (D43), qui n'est pas le PIN ; accepter. |
-| R10 | Faible | Un prix baissé ligne par ligne (au lieu d'une remise) n'est pas signalé (R2 du premier audit : la caisse fixe les prix). | Option : signaler un prix sous le prix de vente du tarif. |
+| R5 | Moyenne → **accepté (05/12/2026)** | **Comptage à l'aveugle** : un caissier lit le stock par les écrans et l'API natifs d'Odoo (quantités en stock, lots), pas seulement par la feuille. Le comptage reste à l'aveugle dans l'application, pas face à un caissier qui va chercher le chiffre. | Accepté : les écarts importants sont recomptés par une autre personne (bouton de recomptage). Retirer la lecture du stock natif aux caissiers obligerait à refaire le chargement des lots de la caisse. |
+| R6 | Faible → acceptation proposée | **Informations d'autres pharmacies visibles par choix** : rythme de vente d'une autre pharmacie (transfert suggéré, D44), prix d'achat et quantités de toutes les pharmacies (D77), lignes des autres pharmacies d'un achat groupé (D76). | Accepté (une même société, des achats communs). |
+| R7 | Faible → **accepté (05/12/2026)** | **Points de fidélité** calculés par la caisse et carte de points modifiable par un caissier (fonctionnement natif de `pos_loyalty`). Les remises sur médicaments sont signalées (S25), pas les points. | Accepté : points en trop repérables dans l'historique de la carte. |
+| R8 | Faible → acceptation proposée | Dette et retard des clients pros lisibles par les caissiers (nécessaires au contrôle du crédit à la caisse). | Accepté. |
+| R9 | Faible → acceptation proposée | Le responsable d'un écart de caisse est l'employé connecté à la caisse (PIN de `pos_hr`) : un caissier connecté sous le nom d'un collègue lui attribue l'écart. | Limité par le code de validation (D43), qui n'est pas le PIN ; accepter. |
+| R10 | Faible → **traité (05/12/2026)** | Un prix baissé ligne par ligne (au lieu d'une remise) n'était pas signalé (R2 du premier audit : la caisse fixe les prix). | Fait : une ligne vendue sous le prix du tarif de la vente est une anomalie signalée au pharmacien responsable (test `test_prix_baisse_a_la_main`). |

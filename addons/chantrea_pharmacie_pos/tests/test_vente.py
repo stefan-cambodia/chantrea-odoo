@@ -150,6 +150,16 @@ class TestVente(VenteCaisseCase):
         self.assertFalse(commande.chantrea_accord_verifie)
         self.assertIn("without the server checking", commande.chantrea_anomalie)
 
+    def test_prix_baisse_a_la_main(self):
+        """R10 (audit du lot 16) : un prix baissé à la caisse au lieu d'une remise est signalé ; le prix du tarif non."""
+        lot = self.lots[(self.paracetamol, "LOIN")]
+        ligne, _d = self.ligne(self.paracetamol, lot, 10)
+        self.assertFalse(self.commande([(ligne, None)]).chantrea_a_verifier)
+        ligne, _d = self.ligne(self.paracetamol, lot, 10)
+        ligne.update(price_unit=0.01, price_subtotal=0.1, price_subtotal_incl=0.1)
+        commande = self.commande([(ligne, None)])
+        self.assertIn("Price lowered at the till", commande.chantrea_anomalie)
+
     def test_accord_lie_a_ce_qui_est_approuve(self):
         """S21 (audit du lot 16) : le jeton d'une délivrance ne vaut pas accord de remise ; un accord donné pour
         20 % ne couvre pas 100 % ; changer l'approbateur sans jeton fait tomber la vérification."""
