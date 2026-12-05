@@ -57,7 +57,9 @@ class PosOrder(models.Model):
 
     chantrea_adhesion_id = fields.Many2one("chantrea.adhesion", string="Third-party payer card", readonly=True,
                                            index="btree_not_null")
-    chantrea_prise_ids = fields.One2many("chantrea.prise.en.charge", "order_id", string="Third-party claim")
+    # Réservé aux pharmaciens (droits de lecture des prises en charge) : la caisse relit la commande d'un caissier.
+    chantrea_prise_ids = fields.One2many("chantrea.prise.en.charge", "order_id", string="Third-party claim",
+                                         groups="chantrea_pharmacie.groupe_pharmacien")
     # Carte choisie à la caisse (identifiant) : le serveur en fait chantrea_adhesion_id et la vérifie.
     chantrea_carte = fields.Integer(string="Card chosen at the till", copy=False)
 

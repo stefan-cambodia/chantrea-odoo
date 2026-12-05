@@ -14,9 +14,10 @@ class TestToursTiersPayant(CaissePharmacieCase, HttpCase):
     def setUpClass(cls):
         super().setUpClass()
         cls.env["ir.config_parameter"].sudo().set_param("auth_totp.policy", "optional")
+        # Un caissier (rôle « Assistant / Cashier » seul) : il ne lit pas les prises en charge.
         cls.utilisateur_tour = new_test_user(
-            cls.env, login="tour_tiers", groups="chantrea_pharmacie.groupe_manager,hr.group_hr_user",
-            company_id=cls.pp.company_id.id, company_ids=[(6, 0, (cls.pp.company_id | cls.mere).ids)],
+            cls.env, login="tour_tiers", groups="chantrea_pharmacie.groupe_assistant",
+            company_id=cls.pp.company_id.id, company_ids=[(6, 0, cls.pp.company_id.ids)],
             lang="en_US", tz="Asia/Phnom_Penh")
         cls.caisse.payment_method_ids.filtered("chantrea_tiers_payant").with_context(
             lang="en_US").name = "Third-party payer"
