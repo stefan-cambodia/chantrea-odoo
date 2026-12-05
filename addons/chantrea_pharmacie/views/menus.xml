@@ -25,4 +25,6 @@
               action="action_voies"/>
     <menuitem id="menu_classes" name="Therapeutic classes" parent="menu_configuration" sequence="50"
               action="action_classes"/>
+    <menuitem id="menu_medicaments_taxes" name="Medicines tax check" parent="menu_configuration" sequence="60"
+              action="action_medicaments_taxes"/>
 </odoo>

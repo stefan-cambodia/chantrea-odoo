@@ -101,6 +101,9 @@
                         domain="[('chantrea_etat_visa', 'in', ['expire', 'absent'])]"/>
                 <filter string="Dispensing" name="groupby_chantrea_delivrance" context="{'group_by': 'chantrea_delivrance'}"/>
                 <filter string="Therapeutic class" name="groupby_chantrea_classe" context="{'group_by': 'chantrea_classe_id'}"/>
+                <!-- Contrôle des taxes (lot 18, D93) : aucune règle fiscale, seulement de quoi repérer les oublis. -->
+                <filter string="No sales tax" name="chantrea_sans_taxe" domain="[('taxes_id', '=', False)]"/>
+                <filter string="Sales taxes" name="groupby_taxes" context="{'group_by': 'taxes_id'}"/>
             </xpath>
         </field>
     </record>
@@ -122,6 +125,7 @@
                        decoration-warning="chantrea_delivrance == 'ordonnance'" decoration-danger="chantrea_delivrance == 'stupefiant'"/>
                 <field name="chantrea_etat_visa" optional="show"/>
                 <field name="list_price" optional="show"/>
+                <field name="taxes_id" widget="many2many_tags" optional="hide"/>
                 <field name="qty_available" optional="show" string="On hand"/>
                 <field name="uom_id" optional="hide"/>
             </list>
@@ -139,6 +143,21 @@
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">Create your first medicine</p>
             <p>Medicines are tracked by lot with an expiry date and sold first-expiry-first-out.</p>
+        </field>
+    </record>
+
+    <!-- Taxes des médicaments (lot 18, D93) : regroupés par taxe de vente ; un médicament sans taxe ou avec une
+         taxe différente des autres saute aux yeux. La taxe à appliquer est l'affaire du comptable du client. -->
+    <record id="action_medicaments_taxes" model="ir.actions.act_window">
+        <field name="name">Medicines tax check</field>
+        <field name="res_model">product.template</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="medicament_view_list"/>
+        <field name="domain">[('chantrea_medicament', '=', True)]</field>
+        <field name="context">{'search_default_groupby_taxes': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No medicine yet</p>
+            <p>Medicines grouped by sales tax: check with your accountant that each group has the right tax.</p>
         </field>
     </record>
 </odoo>

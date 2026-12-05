@@ -93,6 +93,14 @@ class TestDeclarations(TransactionCase):
         lignes = self.env["account.move.line"].search(detail["domain"])
         self.assertEqual(lignes.move_id.partner_id, self.assujetti)
 
+    def test_numero_de_tva_ecrit_dans_la_transaction(self):
+        """Le calcul (requête directe) voit un numéro de TVA écrit juste avant, sans enregistrement explicite."""
+        self.facture(self.particulier, 50.0, self.tva_vente)
+        self.particulier.vat = "K001-900000099"
+        d = self.declaration()
+        self.assertEqual(self.case(d, "KH_T7001_3_2_2_1A", "balance"), 200000)
+        self.assertEqual(self.case(d, "KH_T7001_3_2_2_1B", "balance"), 0)
+
     def test_acompte_et_credit_reporte(self):
         self.ventes_du_mois()
         d = self.declaration()

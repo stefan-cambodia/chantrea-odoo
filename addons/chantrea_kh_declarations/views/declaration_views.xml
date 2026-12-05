@@ -66,7 +66,7 @@
                     <notebook>
                         <page string="Boxes" name="cases">
                             <field name="ligne_ids" readonly="1">
-                                <list create="0" delete="0" decoration-bf="niveau &lt;= 1" decoration-muted="not a_montant and not a_taxe">
+                                <list create="0" delete="0" limit="100" decoration-bf="niveau &lt;= 1" decoration-muted="not a_montant and not a_taxe">
                                     <field name="niveau" column_invisible="1"/>
                                     <field name="a_montant" column_invisible="1"/>
                                     <field name="a_taxe" column_invisible="1"/>
@@ -82,7 +82,7 @@
                         </page>
                         <page string="Branches" name="annexe" invisible="not annexe_ids">
                             <field name="annexe_ids" readonly="1">
-                                <list create="0" delete="0" decoration-bf="niveau &lt;= 1">
+                                <list create="0" delete="0" limit="200" decoration-bf="niveau &lt;= 1">
                                     <field name="niveau" column_invisible="1"/>
                                     <field name="a_montant" column_invisible="1"/>
                                     <field name="a_taxe" column_invisible="1"/>

@@ -158,6 +158,7 @@ class ChantreaDeclarationFiscale(models.Model):
 
     def _chiffre_affaires(self, societes, taux):
         """Ventes hors TVA du mois (comptes de produits), en dollars et en riels (D90)."""
+        self.env.flush_all()  # requête directe : les écritures en attente d'abord
         self.env.cr.execute("""
             SELECT m.date, COALESCE(m.chantrea_taux_khr, 0) AS taux_document, -SUM(aml.balance) AS montant
               FROM account_move_line aml

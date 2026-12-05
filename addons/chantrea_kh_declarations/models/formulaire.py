@@ -74,6 +74,7 @@ class Taux:
 def mouvements_etiquetes(env, societes, debut, fin, pays):
     """Lignes validées de la période portant une étiquette de taxe du pays, regroupées par écriture et étiquette :
     [{etiquette, company_id, move_id, date, taux_document, assujetti, solde}]."""
+    env.flush_all()  # requête directe : les écritures en attente d'abord
     env.cr.execute("""
         SELECT tag.name->>'en_US' AS etiquette, aml.company_id, aml.move_id, m.date,
                COALESCE(m.chantrea_taux_khr, 0) AS taux_document,
@@ -87,6 +88,7 @@ def mouvements_etiquetes(env, societes, debut, fin, pays):
 def lignes_des_etiquettes(env, societes, debut, fin, pays, etiquettes):
     """Lignes d'écriture validées dont l'étiquette, classée selon l'acheteur, est dans `etiquettes` (détail d'une
     case : les mêmes lignes que le calcul)."""
+    env.flush_all()  # requête directe : les écritures en attente d'abord
     env.cr.execute("""
         SELECT aml.id, tag.name->>'en_US' AS etiquette,
                COALESCE(NULLIF(acheteur.vat, ''), NULL) IS NOT NULL AS assujetti
