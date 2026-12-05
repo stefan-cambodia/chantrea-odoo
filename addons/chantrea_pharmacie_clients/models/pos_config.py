@@ -32,11 +32,11 @@ class PosConfig(models.Model):
         """Moyen « Customer Account » (vente à crédit, D67) sur chaque caisse de pharmacie : Odoo ne le met
         que sur la première caisse d'une société. Une caisse ouverte le reçoit à la session suivante."""
         for config in self.sudo().filtered(lambda c: c.chantrea_pharmacie_id and not c.current_session_id):
-            if config.payment_method_ids.filtered(lambda m: m.type == "pay_later"):
+            if config.payment_method_ids.filtered(lambda m: m._chantrea_est_credit()):
                 continue
             Methode = self.env["pos.payment.method"].sudo().with_company(config.company_id)
             methode = Methode.search([("company_id", "=", config.company_id.id), ("split_transactions", "=", True),
-                                      ("journal_id", "=", False)], limit=1)
+                                      ("journal_id", "=", False)]).filtered(lambda m: m._chantrea_est_credit())[:1]
             if not methode:
                 methode = Methode.create({"name": "Customer Account", "split_transactions": True,
                                           "company_id": config.company_id.id})

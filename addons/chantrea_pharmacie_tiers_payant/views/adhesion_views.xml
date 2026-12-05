@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="adhesion_view_list" model="ir.ui.view">
+        <field name="name">chantrea.adhesion.list</field>
+        <field name="model">chantrea.adhesion</field>
+        <field name="arch" type="xml">
+            <list string="Cards" decoration-muted="not active">
+                <field name="partner_id"/>
+                <field name="tiers_id"/>
+                <field name="numero"/>
+                <field name="assure_principal" optional="show"/>
+                <field name="date_debut" optional="hide"/>
+                <field name="date_fin"/>
+                <field name="consomme_annee" optional="show"/>
+                <field name="reste_annee" optional="show"/>
+                <field name="active" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="adhesion_view_form" model="ir.ui.view">
+        <field name="name">chantrea.adhesion.form</field>
+        <field name="model">chantrea.adhesion</field>
+        <field name="arch" type="xml">
+            <form string="Card">
+                <sheet>
+                    <field name="photo" widget="image" class="oe_avatar" options="{'size': [180, 120]}"/>
+                    <div class="oe_title"><h1><field name="numero" placeholder="Card number"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="partner_id"/>
+                            <field name="tiers_id"/>
+                            <field name="assure_principal"/>
+                            <field name="active"/>
+                        </group>
+                        <group>
+                            <field name="date_debut"/>
+                            <field name="date_fin"/>
+                            <field name="plafond_annuel"/>
+                            <field name="consomme_annee"/>
+                            <field name="reste_annee"/>
+                        </group>
+                    </group>
+                    <field name="note" placeholder="Notes"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="adhesion_view_search" model="ir.ui.view">
+        <field name="name">chantrea.adhesion.search</field>
+        <field name="model">chantrea.adhesion</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="numero"/>
+                <field name="partner_id"/>
+                <field name="tiers_id"/>
+                <filter string="Archived" name="archivees" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter string="Third-party payer" name="groupby_tiers" context="{'group_by': 'tiers_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_adhesions" model="ir.actions.act_window">
+        <field name="name">Cards</field>
+        <field name="res_model">chantrea.adhesion</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Fiche du patient : ses cartes de tiers payant. -->
+    <record id="res_partner_view_form" model="ir.ui.view">
+        <field name="name">res.partner.form.inherit.chantrea.tiers.payant</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Third-party payers" name="chantrea_tiers_payant" invisible="is_company"
+                      groups="chantrea_pharmacie.groupe_assistant">
+                    <field name="chantrea_adhesion_ids" context="{'default_partner_id': id, 'active_test': False}">
+                        <list editable="bottom" decoration-muted="not active">
+                            <field name="tiers_id"/>
+                            <field name="numero"/>
+                            <field name="assure_principal" optional="show"/>
+                            <field name="date_debut" optional="hide"/>
+                            <field name="date_fin"/>
+                            <field name="plafond_annuel" optional="hide"/>
+                            <field name="reste_annee" optional="show"/>
+                            <field name="active" widget="boolean_toggle"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

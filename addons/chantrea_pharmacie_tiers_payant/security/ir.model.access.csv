@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_tiers_assistant,chantrea.tiers.payant assistant,model_chantrea_tiers_payant,chantrea_pharmacie.groupe_assistant,1,0,0,0
+access_tiers_manager,chantrea.tiers.payant manager,model_chantrea_tiers_payant,chantrea_pharmacie.groupe_manager,1,1,1,0
+access_adhesion_assistant,chantrea.adhesion assistant,model_chantrea_adhesion,chantrea_pharmacie.groupe_assistant,1,0,0,0
+access_adhesion_pharmacien,chantrea.adhesion pharmacien,model_chantrea_adhesion,chantrea_pharmacie.groupe_pharmacien,1,1,1,1
+access_prise_pharmacien,chantrea.prise.en.charge pharmacien,model_chantrea_prise_en_charge,chantrea_pharmacie.groupe_pharmacien,1,0,0,0
+access_bordereau_pharmacien,chantrea.tiers.bordereau pharmacien,model_chantrea_tiers_bordereau,chantrea_pharmacie.groupe_pharmacien,1,0,0,0
+access_bordereau_manager,chantrea.tiers.bordereau manager,model_chantrea_tiers_bordereau,chantrea_pharmacie.groupe_manager,1,1,0,0
+access_refus_manager,chantrea.tiers.refus manager,model_chantrea_tiers_refus,chantrea_pharmacie.groupe_manager,1,1,1,0

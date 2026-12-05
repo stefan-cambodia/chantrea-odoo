@@ -24,7 +24,8 @@ patch(OrderPaymentValidation.prototype, {
         const order = this.order;
         const pos = this.pos;
         const credit = order.payment_ids
-            .filter((p) => p.payment_method_id?.type === "pay_later" && !p.is_change)
+            // Le tiers payant (lot 17) est aussi un compte client, mais la créance est sur l'organisme.
+            .filter((p) => p.payment_method_id?.type === "pay_later" && !p.payment_method_id.chantrea_tiers_payant && !p.is_change)
             .reduce((total, p) => total + p.amount, 0);
         if (pos.chantreaPharmacie && credit > 0) {
             const client = order.getPartner();

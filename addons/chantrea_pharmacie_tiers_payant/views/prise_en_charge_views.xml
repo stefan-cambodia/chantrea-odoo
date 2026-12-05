@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="prise_en_charge_view_list" model="ir.ui.view">
+        <field name="name">chantrea.prise.en.charge.list</field>
+        <field name="model">chantrea.prise.en.charge</field>
+        <field name="arch" type="xml">
+            <list string="Third-party claims" create="0" edit="0" delete="0" decoration-danger="a_verifier"
+                  decoration-muted="state in ('refuse_patient', 'refuse_perte')" decoration-success="state == 'paye'">
+                <field name="date"/>
+                <field name="order_id"/>
+                <field name="pharmacie_id" optional="show"/>
+                <field name="tiers_id"/>
+                <field name="partner_id"/>
+                <field name="numero" optional="show"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="montant_vente" optional="hide"/>
+                <field name="montant_tiers" sum="Total"/>
+                <field name="montant_attendu" optional="hide"/>
+                <field name="a_verifier" optional="show"/>
+                <field name="bordereau_id" optional="show"/>
+                <field name="state" widget="badge" decoration-info="state == 'a_facturer'"
+                       decoration-warning="state == 'facture'" decoration-success="state == 'paye'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="prise_en_charge_view_form" model="ir.ui.view">
+        <field name="name">chantrea.prise.en.charge.form</field>
+        <field name="model">chantrea.prise.en.charge</field>
+        <field name="arch" type="xml">
+            <form string="Third-party claim" create="0" edit="0" delete="0">
+                <header>
+                    <field name="state" widget="statusbar" statusbar_visible="a_facturer,facture,paye"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="order_id"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="date"/>
+                            <field name="pharmacie_id"/>
+                            <field name="tiers_id"/>
+                            <field name="partner_id"/>
+                            <field name="adhesion_id"/>
+                            <field name="ordonnances"/>
+                        </group>
+                        <group>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="montant_vente"/>
+                            <field name="base"/>
+                            <field name="taux"/>
+                            <field name="montant_tiers"/>
+                            <field name="montant_attendu"/>
+                            <field name="a_verifier"/>
+                            <field name="bordereau_id"/>
+                            <field name="ligne_id" groups="account.group_account_readonly"/>
+                        </group>
+                    </group>
+                    <group string="Medicines"><field name="detail" nolabel="1" colspan="2"/></group>
+                    <group string="Refusal" invisible="not refus_type">
+                        <field name="refus_type"/>
+                        <field name="motif_refus"/>
+                        <field name="refuse_par_id"/>
+                        <field name="refus_move_id" groups="account.group_account_readonly"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="prise_en_charge_view_search" model="ir.ui.view">
+        <field name="name">chantrea.prise.en.charge.search</field>
+        <field name="model">chantrea.prise.en.charge</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="order_id"/>
+                <field name="partner_id"/>
+                <field name="numero"/>
+                <field name="tiers_id"/>
+                <field name="pharmacie_id"/>
+                <filter string="To check" name="a_verifier" domain="[('a_verifier', '=', True)]"/>
+                <filter string="To bill" name="a_facturer" domain="[('state', '=', 'a_facturer')]"/>
+                <filter string="Unpaid" name="impayes" domain="[('state', '=', 'facture')]"/>
+                <filter string="Refused" name="refusees" domain="[('state', 'in', ('refuse_patient', 'refuse_perte'))]"/>
+                <separator/>
+                <filter string="Date" name="date" date="date"/>
+                <group>
+                    <filter string="Third-party payer" name="groupby_tiers" context="{'group_by': 'tiers_id'}"/>
+                    <filter string="Pharmacy" name="groupby_pharmacie" context="{'group_by': 'pharmacie_id'}"/>
+                    <filter string="Status" name="groupby_state" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_prises_en_charge" model="ir.actions.act_window">
+        <field name="name">Third-party sales</field>
+        <field name="res_model">chantrea.prise.en.charge</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No sale paid in part by a third party yet</p>
+            <p>At the till, choose a patient with a card, then the payment method « Third-party payer »: the part of the
+               third party is computed and recorded here.</p>
+        </field>
+    </record>
+</odoo>

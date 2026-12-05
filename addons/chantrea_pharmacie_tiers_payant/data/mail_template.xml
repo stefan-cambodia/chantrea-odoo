@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="mail_bordereau" model="mail.template">
+        <field name="name">Pharmacies: third-party statement</field>
+        <field name="model_id" ref="model_chantrea_tiers_bordereau"/>
+        <field name="subject">{{ object.pharmacie_id.name }} – {{ object.name }}</field>
+        <field name="email_to">{{ object._email_destinataire() }}</field>
+        <field name="report_template_ids" eval="[(4, ref('chantrea_pharmacie_tiers_payant.action_rapport_bordereau'))]"/>
+        <field name="body_html" type="html">
+<div>
+    <p>Dear Sir or Madam,</p>
+    <p>Please find attached the statement <t t-out="object.name"/> of <t t-out="object.pharmacie_id.name"/>:
+        <t t-out="object.nb_ventes"/> sale(s) of your members from <t t-out="format_date(object.date_debut)"/> to
+        <t t-out="format_date(object.date_fin)"/>, for a total of
+        <t t-out="format_amount(object.montant_total, object.currency_id)"/>, due on
+        <t t-out="format_date(object.date_echeance)"/>.</p>
+    <p>Best regards,<br/><t t-out="object.pharmacie_id.name"/></p>
+</div>
+        </field>
+        <field name="auto_delete" eval="True"/>
+    </record>
+</odoo>

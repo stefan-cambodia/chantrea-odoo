@@ -25,7 +25,7 @@ class PosOrder(models.Model):
     def _compute_chantrea_credit(self):
         for commande in self:
             commande.chantrea_credit = sum(commande.payment_ids.filtered(
-                lambda p: p.payment_method_id.type == "pay_later").mapped("amount"))
+                lambda p: p.payment_method_id._chantrea_est_credit()).mapped("amount"))
 
     # Accord de crédit : jeton propre (portée « credit »), lié au montant approuvé (audit du lot 16).
     _CHANTREA_ACCORDS = PosOrderPharmacie._CHANTREA_ACCORDS + [(
@@ -40,7 +40,7 @@ class PosOrder(models.Model):
         if session.config_id.chantrea_pharmacie_id and order.get("state") == "paid":
             methodes = [commande[2].get("payment_method_id") for commande in order.get("payment_ids") or []
                         if len(commande) == 3 and isinstance(commande[2], dict)]
-            if any(m.type == "pay_later" for m in self.env["pos.payment.method"].browse(m for m in methodes if m)):
+            if any(m._chantrea_est_credit() for m in self.env["pos.payment.method"].browse(m for m in methodes if m)):
                 order["to_invoice"] = session.company_id.sudo().root_id.chantrea_credit_facturation == "vente"
         return super()._process_order(order, existing_order)
 
@@ -90,3 +90,13 @@ class PosOrder(models.Model):
                                             amount=self.chantrea_credit, name=self.chantrea_credit_employe_id.name,
                                             approved=self.chantrea_credit_plafond or "?"))
         return anomalies
+
+
+class PosPaymentMethod(models.Model):
+    _inherit = "pos.payment.method"
+
+    def _chantrea_est_credit(self):
+        """Vente à crédit au client (D67) : le compte client ; un autre module peut en exclure un moyen (tiers payant,
+        lot 17 : la créance est sur l'organisme, pas sur le client)."""
+        self.ensure_one()
+        return self.type == "pay_later"

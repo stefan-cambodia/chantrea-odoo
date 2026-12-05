@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_rapport_bordereau" model="ir.actions.report">
+        <field name="name">Third-party statement</field>
+        <field name="model">chantrea.tiers.bordereau</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">chantrea_pharmacie_tiers_payant.bordereau</field>
+        <field name="report_file">chantrea_pharmacie_tiers_payant.bordereau</field>
+        <field name="print_report_name">'%s - %s' % (object.name, object.tiers_id.name)</field>
+        <field name="binding_model_id" ref="model_chantrea_tiers_bordereau"/>
+        <field name="binding_type">report</field>
+        <field name="group_ids" eval="[(4, ref('chantrea_pharmacie.groupe_pharmacien'))]"/>
+    </record>
+
+    <!-- Bordereau mensuel d'un organisme (D87), titres fixes en khmer et en anglais. -->
+    <template id="bordereau">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-set="devise" t-value="o.currency_id"/>
+                <t t-call="web.external_layout">
+                    <div class="page" t-translation="off" style="font-size: 9pt;">
+                        <h3 class="text-center">
+                            <div>តារាងទូទាត់ភាគីទីបី</div>
+                            <div>Third-party payer statement</div>
+                        </h3>
+                        <p>
+                            លេខ / Number : <strong t-out="o.name"/><br/>
+                            ឱសថស្ថាន / Pharmacy : <span t-out="o.pharmacie_id.name"/><br/>
+                            អ្នកទូទាត់ / Payer : <strong t-out="o.tiers_id.name"/>
+                            (<span t-out="o.tiers_id.partner_id.name"/>)<br/>
+                            រយៈពេល / Period : <span t-out="o.date_debut and o.date_debut.strftime('%d/%m/%Y')"/> –
+                            <span t-out="o.date_fin and o.date_fin.strftime('%d/%m/%Y')"/><br/>
+                            កាលបរិច្ឆេទ / Date : <span t-out="o.date.strftime('%d/%m/%Y')"/> ·
+                            ថ្ងៃផុតកំណត់ / Due : <strong t-out="o.date_echeance and o.date_echeance.strftime('%d/%m/%Y')"/>
+                        </p>
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>កាលបរិច្ឆេទ / Date</th>
+                                    <th>ការលក់ / Sale</th>
+                                    <th>អ្នកជំងឺ / Patient</th>
+                                    <th>កាត / Card</th>
+                                    <th>វេជ្ជបញ្ជា / Prescription</th>
+                                    <th>ឱសថ / Medicines</th>
+                                    <th class="text-end">សរុប / Total</th>
+                                    <th class="text-end">% </th>
+                                    <th class="text-end">ភាគីទីបី / Third party</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="o.prise_ids.sorted('date')" t-as="p">
+                                    <td t-out="p.date.strftime('%d/%m/%Y')"/>
+                                    <td t-out="p.order_id.pos_reference or p.order_id.name"/>
+                                    <td>
+                                        <span t-out="p.partner_id.name"/>
+                                        <t t-if="p.adhesion_id.assure_principal"><br/><small>(<span t-out="p.adhesion_id.assure_principal"/>)</small></t>
+                                    </td>
+                                    <td t-out="p.numero"/>
+                                    <td t-out="p.ordonnances or ''"/>
+                                    <td><small style="white-space: pre-line;" t-out="p.detail"/></td>
+                                    <td class="text-end" t-out="p.montant_vente" t-options="{'widget': 'monetary', 'display_currency': devise}"/>
+                                    <td class="text-end" t-out="'%g' % p.taux"/>
+                                    <td class="text-end">
+                                        <span t-out="p.montant_tiers" t-options="{'widget': 'monetary', 'display_currency': devise}"/>
+                                        <t t-if="p.refus_type"><br/><small class="text-danger">បានបដិសេធ / refused</small></t>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <table class="table table-sm table-borderless w-auto ms-auto">
+                            <tr>
+                                <td>សរុប / Total</td>
+                                <td class="text-end"><strong t-out="o.montant_total" t-options="{'widget': 'monetary', 'display_currency': devise}"/></td>
+                            </tr>
+                            <tr t-if="o.montant_refuse">
+                                <td>បានបដិសេធ / Refused</td>
+                                <td class="text-end" t-out="o.montant_refuse" t-options="{'widget': 'monetary', 'display_currency': devise}"/>
+                            </tr>
+                            <tr t-if="o.montant_paye">
+                                <td>បានបង់ / Paid</td>
+                                <td class="text-end" t-out="o.montant_paye" t-options="{'widget': 'monetary', 'display_currency': devise}"/>
+                            </tr>
+                            <tr>
+                                <td>ត្រូវបង់ / Due</td>
+                                <td class="text-end"><strong t-out="o.reste" t-options="{'widget': 'monetary', 'display_currency': devise}"/></td>
+                            </tr>
+                        </table>
+                        <p class="mt-4 small">
+                            សូមទូទាត់ចំនួនទឹកប្រាក់នេះត្រឹមថ្ងៃផុតកំណត់ ដោយយោងលេខតារាងនេះ។<br/>
+                            Please pay this amount by the due date, quoting the statement number.
+                        </p>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

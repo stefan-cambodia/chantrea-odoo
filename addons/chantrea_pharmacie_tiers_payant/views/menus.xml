@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_tiers_payant" name="Third-party payers" parent="chantrea_pharmacie.menu_racine" sequence="37"
+              groups="chantrea_pharmacie.groupe_pharmacien"/>
+    <menuitem id="menu_prises_en_charge" name="Third-party sales" parent="menu_tiers_payant" sequence="10"
+              action="action_prises_en_charge"/>
+    <menuitem id="menu_bordereaux" name="Statements" parent="menu_tiers_payant" sequence="20" action="action_bordereaux"/>
+    <menuitem id="menu_adhesions" name="Cards" parent="menu_tiers_payant" sequence="30" action="action_adhesions"/>
+    <menuitem id="menu_organismes" name="Third-party payers" parent="menu_tiers_payant" sequence="40"
+              action="action_organismes"/>
+</odoo>

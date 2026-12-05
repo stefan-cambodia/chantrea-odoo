@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Prises en charge et bordereaux : ceux de ses pharmacies. Organismes et cartes : communs au client. -->
+    <record id="regle_prise_en_charge_societes" model="ir.rule">
+        <field name="name">Third-party claims: own pharmacies</field>
+        <field name="model_id" ref="model_chantrea_prise_en_charge"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="regle_bordereau_societes" model="ir.rule">
+        <field name="name">Third-party statements: own pharmacies</field>
+        <field name="model_id" ref="model_chantrea_tiers_bordereau"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

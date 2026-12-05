@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="sequence_bordereau" model="ir.sequence">
+        <field name="name">Third-party statement</field>
+        <field name="code">chantrea.tiers.bordereau</field>
+        <field name="prefix">TPS/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>

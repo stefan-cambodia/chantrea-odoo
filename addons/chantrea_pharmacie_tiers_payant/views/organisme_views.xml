@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="organisme_view_list" model="ir.ui.view">
+        <field name="name">chantrea.tiers.payant.list</field>
+        <field name="model">chantrea.tiers.payant</field>
+        <field name="arch" type="xml">
+            <list string="Third-party payers">
+                <field name="name"/>
+                <field name="type"/>
+                <field name="partner_id"/>
+                <field name="taux"/>
+                <field name="plafond_vente" optional="show"/>
+                <field name="plafond_annuel" optional="show"/>
+                <field name="ordonnance_requise" optional="show"/>
+                <field name="nb_adhesions" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="organisme_view_form" model="ir.ui.view">
+        <field name="name">chantrea.tiers.payant.form</field>
+        <field name="model">chantrea.tiers.payant</field>
+        <field name="arch" type="xml">
+            <form string="Third-party payer">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_voir_adhesions" type="object" class="oe_stat_button" icon="fa-id-card">
+                            <field name="nb_adhesions" widget="statinfo" string="Cards"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title"><h1><field name="name" placeholder="e.g. Angkor Health Insurance"/></h1></div>
+                    <group>
+                        <group string="Payer">
+                            <field name="type"/>
+                            <field name="partner_id"/>
+                            <field name="email"/>
+                            <field name="delai_paiement"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                        <group string="Coverage">
+                            <field name="taux"/>
+                            <field name="plafond_vente"/>
+                            <field name="plafond_annuel"/>
+                            <field name="medicaments_seulement"/>
+                            <field name="ordonnance_requise"/>
+                            <field name="classe_exclue_ids" widget="many2many_tags"/>
+                        </group>
+                    </group>
+                    <field name="note" placeholder="Contract reference, contact, what the cards look like…"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_organismes" model="ir.actions.act_window">
+        <field name="name">Third-party payers</field>
+        <field name="res_model">chantrea.tiers.payant</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Add an insurer, employer or NGO that pays part of the medicines</p>
+            <p>Its coverage rules apply at the till when the patient shows their card; its part of each sale is a
+               receivable on it, billed once a month with a statement.</p>
+        </field>
+    </record>
+</odoo>

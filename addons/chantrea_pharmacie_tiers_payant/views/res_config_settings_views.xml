@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.chantrea.tiers.payant</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="chantrea_pharmacie.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@name='chantrea_licences']" position="before">
+                <block title="Third-party payers" name="chantrea_tiers_payant">
+                    <setting id="chantrea_tiers_compte_perte_id" string="Refusals written off"
+                             help="Expense account of the third-party sales refused by the payer and written off. Refusals charged to the patient go to the patient's customer account.">
+                        <field name="chantrea_tiers_compte_perte_id"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>
