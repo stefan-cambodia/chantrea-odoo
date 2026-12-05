@@ -316,11 +316,33 @@ patch(PosStore.prototype, {
     },
 
     async addLineToOrder(vals, order, opts = {}, configure = true) {
-        const modele = typeof vals.product_tmpl_id === "number"
-            ? this.data.models["product.template"].get(vals.product_tmpl_id)
-            : vals.product_tmpl_id;
+        const modele = this.chantreaModele(vals);
         if (!this.chantreaPharmacie || !modele?.chantrea_medicament) {
             return super.addLineToOrder(...arguments);
+        }
+        // Un médicament à la fois : celui tapé pendant l'ajout du précédent (lot, question au pharmacien)
+        // attend qu'il soit sur le ticket, sinon leur interaction échapperait au contrôle (D66).
+        const precedent = this.chantreaFileMedicaments || Promise.resolve();
+        let liberer;
+        this.chantreaFileMedicaments = new Promise((resolve) => (liberer = resolve));
+        try {
+            await precedent;
+            return await this.chantreaAjouterMedicament(vals, order, opts, configure);
+        } finally {
+            liberer();
+        }
+    },
+
+    chantreaModele(vals) {
+        return typeof vals.product_tmpl_id === "number"
+            ? this.data.models["product.template"].get(vals.product_tmpl_id)
+            : vals.product_tmpl_id;
+    },
+
+    async chantreaAjouterMedicament(vals, order, opts, configure) {
+        const modele = this.chantreaModele(vals);
+        if (!modele?.chantrea_medicament) {
+            return super.addLineToOrder(vals, order, opts, configure);
         }
         // Plus de lot vendable : les équivalents en stock sont proposés (D65).
         if (opts.code?.type !== "lot" && this.chantreaEquivalents(modele).length) {
@@ -331,7 +353,7 @@ patch(PosStore.prototype, {
                     _t("%s is out of stock: equivalent medicines in stock", modele.display_name)
                 );
                 if (choix) {
-                    return this.addLineToOrder(
+                    return this.chantreaAjouterMedicament(
                         { ...vals, product_tmpl_id: choix.modele, product_id: choix.produit },
                         order,
                         opts,
@@ -389,7 +411,7 @@ patch(PosStore.prototype, {
                 return;
             }
         }
-        const line = await super.addLineToOrder(...arguments);
+        const line = await super.addLineToOrder(vals, order, opts, configure);
         if (!line || line.qty < 0) {
             return line;
         }
