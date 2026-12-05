@@ -349,5 +349,7 @@ class ChantreaDeclarationLigne(models.Model):
         return {
             "type": "ir.actions.act_window", "res_model": "account.move.line", "name": self.name,
             "view_mode": "list,form", "domain": [("id", "in", ids)],
-            "context": {"search_default_group_by_move": 0, "allowed_company_ids": societes.ids},
+            # Sociétés actives de l'utilisateur (une branche archivée ferait refuser l'action par le client web).
+            "context": {"search_default_group_by_move": 0,
+                        "allowed_company_ids": (societes.filtered("active") & self.env.user.company_ids).ids},
         }

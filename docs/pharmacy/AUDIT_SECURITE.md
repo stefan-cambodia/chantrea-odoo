@@ -123,3 +123,90 @@ réglages (administrateur seulement) ; tâches planifiées (non appelables) ; au
 | R8 | Faible → **traité (05/12/2026)** | Dette et retard des clients pros lisibles par les caissiers. | Fait : plus chargés dans la caisse ; la caisse demande au serveur si le crédit de la vente passe (`chantrea_situation_credit`), qui ne donne les montants qu'à un pharmacien ; champs réservés aux pharmaciens ; hors ligne, l'accord d'un pharmacien est demandé. |
 | R9 | Faible → **traité (05/12/2026)** | Le responsable d'un écart de caisse était l'employé connecté (PIN de `pos_hr`, qui se partage ou se devine). | Fait : au-delà du seuil, l'employé qui clôture se nomme et tape son code de validation (tout employé peut en avoir un), vérifié par le serveur avec blocage après 5 essais ; responsable « confirmé par code » dans *Cash differences* ; sans code, l'écart est signalé « non confirmé ». Tests `test_r9_*`, tour de clôture. |
 | R10 | Faible → **traité (05/12/2026)** | Un prix baissé ligne par ligne (au lieu d'une remise) n'était pas signalé (R2 du premier audit : la caisse fixe les prix). | Fait : une ligne vendue sous le prix du tarif de la vente est une anomalie signalée au pharmacien responsable (test `test_prix_baisse_a_la_main`). |
+
+---
+
+# Troisième audit — 05/12/2026 (lot 20, D101)
+
+Résultat : 35 failles corrigées (S30 à S64) et 6 points vérifiés en plus corrigés (S65 à S70), chacun couvert par
+un test (sauf S59, sérialisation de deux caisses, vérifiée par relecture) ; un risque résiduel à trancher (R11).
+
+Périmètre : ce qui a été ajouté depuis le second audit (lots 17 à 19) : `chantrea_pharmacie_tiers_payant`,
+`chantrea_kh_declarations`, `chantrea_kh_caminv` (avec `chantrea_kh_facture`), `chantrea_pharmacie_distance`,
+et leurs changements dans `chantrea_pharmacie_clients` et `chantrea_pharmacie_pos`.
+
+## Méthode
+
+Même modèle d'attaque qu'aux deux premiers audits (utilisateur connecté qui appelle n'importe quelle méthode
+publique, ou envoie une vente fabriquée à `sync_from_ui`), plus un **attaquant extérieur sur Telegram** (n'importe
+quel compte qui écrit au bot, avec des messages et des boutons fabriqués) et la **comptabilité** (comptable d'une
+seule branche, facturière).
+
+1. **Lecture du code**, en quatre relectures indépendantes (tiers payant, déclarations, CamInv, commandes à
+   distance), vérifiée contre le source d'Odoo 19.
+2. **Un test par attaque** : `tests/test_audit_lot20.py` de `chantrea_kh_caminv`, `chantrea_kh_declarations`,
+   `chantrea_pharmacie_tiers_payant` et `chantrea_pharmacie_distance`.
+
+La cause la plus fréquente reste celle du second audit (`readonly=True` ne protège que l'écran) : les nouveaux
+modules n'avaient pas encore la protection des champs du serveur. Deux causes nouvelles : une **tâche planifiée**
+qui tombe sur une donnée inattendue annule tout son passage et recommence chaque minute ; un **client web
+générique** (déclarations, CamInv) ne sait rien des pharmacies, ses contrôles doivent tenir compte des branches.
+
+## Constats
+
+| # | Gravité | Constat | État |
+|---|---|---|---|
+| S30 | Moyenne | **CamInv** : une facture marquée « envoyée, acceptée » à la main, avec le lien du QR de vérification vers une fausse page (F1). | Corrigé : champs d'envoi écrits par le serveur seulement. |
+| S31 | Moyenne | Facture envoyée à CamInv remise en brouillon (écriture de l'état) puis modifiée, ou annulée (F2). | Corrigé : jamais en brouillon ni annulée ; bouton d'Odoo masqué. |
+| S32 | Faible | Facture fournisseur ou facture d'un patient sans TVA envoyée à CamInv (F3). | Corrigé : seules les factures concernées partent. |
+| S33 | Faible | Un nom de client avec un caractère de contrôle faisait échouer tout l'envoi, à chaque passage (F4). | Corrigé : caractère retiré ; une facture impossible à convertir est « refusée », les autres partent. |
+| S34 | Faible | Identifiant de document qui visait un autre chemin de l'API ; statut demandé par un simple lecteur (F5). | Corrigé : identifiant encodé ; statut réservé à qui peut envoyer, 50 factures à la fois. |
+| S35 | Faible | Factures d'un client détournées vers la boîte CamInv d'un tiers (identifiant modifiable par tout gestionnaire de contacts) (F6). | Corrigé : réservé à la facturation, suivi des modifications. |
+| S36 | Faible | Jetons CamInv envoyés à une autre adresse au renouvellement suivant (F7). | Corrigé : adresse en https, jetons oubliés quand elle change. |
+| S37 | Moyenne | **Déclarations fiscales** : cases d'une déclaration validée réécrites (TVA à payer à zéro), effacées ou ajoutées (K1). | Corrigé : cases en lecture seule, écrites par le calcul. |
+| S38 | Moyenne | Déclaration « validée » à la main, jamais calculée, au nom d'un autre ; déplacée vers une autre société (K2). | Corrigé : état, chiffres, validation et société écrits par les boutons. |
+| S39 | Moyenne | Mois en cours (ou 2099) validé : taxes verrouillées pour toutes les pharmacies, sans écran pour reculer la date ; un comptable d'une seule branche verrouillait toute la société (K3). | Corrigé : mois terminé seulement ; validation réservée à qui a toutes les branches ; la remise en brouillon de la dernière déclaration rouvre le mois. |
+| S40 | Moyenne | Comptable d'une branche : annexe des autres branches, livres et détail de toutes (K4, K7). | Corrigé : calcul, validation, impression, livres, détail réservés à qui a toutes les branches ; annexe visible branche par branche. |
+| S41 | Faible | Nom de client « =HYPERLINK(…) » devenu formule dans les livres Excel du comptable (K5). | Corrigé : textes écrits comme du texte. |
+| S42 | Moyenne | Taux USD/KHR d'une facture validée changé par la facturation (riels de la TVA faussés) (K6). | Corrigé : figé une fois validée. |
+| S43 | Faible | Acompte, crédit reporté ou autres taxes négatifs, taux d'acompte au-delà de 100 % (K8). | Corrigé : contrainte. |
+| S44 | **Élevée** | **Commandes à distance** : un caissier rattachait sa commande à la **conversation Telegram d'un autre patient** : le bot envoyait son texte (hameçonnage) à tout patient, et les messages et photos d'ordonnance du patient arrivaient dans la commande de l'attaquant (D1). | Corrigé : conversation et canal écrits par le bot seulement ; la commande ouverte du bot est une commande Telegram du patient de la conversation. |
+| S45 | Moyenne | Ordonnance « vérifiée », paiement « reçu », état, lignes et montants écrits à la main par un caissier ; lignes changées après « prête » (D2). | Corrigé : champs écrits par les étapes ; lignes en lecture seule ; pharmacie et patient figés après la préparation, remise, zone et frais après « prête » ; zone de la pharmacie de la commande. |
+| S46 | Moyenne | Une commande sans moyen KHQR (ou prête sans date) faisait tomber la tâche de chaque minute : messages Telegram rejoués, rien enregistré, pour toutes les pharmacies (D3). | Corrigé : chaque commande et chaque message à part ; décalage Telegram enregistré et validé message par message. |
+| S47 | Moyenne | QR KHQR d'une commande annulée (et remboursée) repris sur une vente au comptoir : paiement « vérifié par Bakong », espèces gardées (D4). | Corrigé : le QR d'une commande ne vaut que pour son ticket ; ailleurs, le paiement est signalé. |
+| S48 | Faible | Commande « remise » par un ticket à un centime, un retour, ou un second ticket (D5). | Corrigé : jamais un retour, un ticket à zéro ni une commande déjà encaissée ; ticket plus petit que la préparation signalé. |
+| S49 | Faible | « Posologie » d'une ligne qui changeait le prix sur le ticket du pharmacien (D6). | Corrigé : seules les valeurs de posologie passent (serveur et caisse). |
+| S50 | Faible | Photo d'ordonnance d'un autre dossier détachée de son enregistrement en la mettant sur une commande (D7). | Corrigé : seulement ses propres pièces nouvelles. |
+| S51 | Faible | Conversations Telegram de tous les patients lisibles et modifiables par un manager d'une seule pharmacie (D8). | Corrigé : règle par pharmacie ; seul « Bloquée » se change à la main. |
+| S52 | Faible | Jeton du bot dans le journal à chaque panne réseau (D9). | Corrigé : retiré des messages. |
+| S53 | Faible | Bouton fabriqué qui choisissait une pharmacie ou une zone archivée (D10). | Corrigé. |
+| S54 | Moyenne | **Tiers payant** : vente antidatée (carte expirée, plafond d'une autre année) acceptée sans signalement (T1). | Corrigé : date hors de la session → carte vérifiée à la réception, signalée. |
+| S55 | Moyenne | Vente en tiers payant rendue en espèces : l'organisme la payait quand même (T2). | Corrigé : retour signalé, prise en charge retenue jusqu'à sa vérification par un manager. |
+| S56 | Moyenne | Plafond d'une carte relevé par un pharmacien ; carte supprimée et refaite pour remettre le compteur à zéro (T3). | Corrigé : plafond par un manager, jamais au-dessus de celui de l'organisme ; carte utilisée archivée, pas supprimée ; plafond suivi par patient et organisme. |
+| S57 | Moyenne | Carte d'une vente changée avant la clôture : créance sur un autre organisme ou sur le patient (T4). | Corrigé : carte posée par la caisse seulement ; clôture selon la prise en charge ; créance introuvable signalée. |
+| S58 | Faible | Échange à zéro (+100, −100) payé 80 par l'organisme et 80 sortis de la caisse (T5). | Corrigé : part jamais au-dessus de la vente, signalée. |
+| S59 | Faible | Deux caisses, même carte, même instant : plafond annuel dépassé sans signalement (T7). | Corrigé : la carte est verrouillée, la seconde vente est rejouée et voit la première. |
+| S60 | Faible | Prises en charge signalées facturées quand même au montant de la caisse (T6). | Corrigé : hors bordereau jusqu'à leur levée par un manager (bouton « Mark as checked »). |
+| S61 | Faible | Photo des cartes et dépenses de santé de l'année de chaque patient lisibles par un caissier (T8). | Corrigé : réservées aux pharmaciens ; la caisse ne reçoit plus le reste du plafond. |
+| S62 | Faible | Bordereau annulé sans libérer ses ventes, déplacé, ou envoyé à un autre organisme (T9). | Corrigé : écrit par ses boutons. |
+| S63 | Faible | Organisme partagé (adresse, compte, taux) modifié par un manager d'une seule pharmacie (T10). | Corrigé : manager de toutes les pharmacies ; les notes restent libres. |
+| S64 | Faible | Déclarations : action « détail » refusée quand une branche est archivée. | Corrigé : sociétés actives de l'utilisateur. |
+| S65 | Faible | Refus d'une créance en partie payée : le patient se voyait réclamer toute la part. | Corrigé : seulement le reste dû. |
+| S66 | Moyenne | Vente en tiers payant et à crédit, facturation « par vente » : facture au patient qui réclamait aussi la part de l'organisme. | Corrigé : jamais facturée au patient ; sa part à crédit reste une créance sur lui. |
+| S67 | Faible | Paiement du tiers sans patient ni carte : clôture de la session bloquée. | Corrigé : refusé à la réception (la caisse ne peut pas le produire). |
+| S68 | Faible | Plafond par vente contourné en coupant la vente en deux. | Signalé. |
+| S69 | Faible | Fiche d'un employé (numéro professionnel) rattachée à une conversation de patient ; même numéro pour plusieurs patients. | Corrigé : jamais un utilisateur ni un employé ; numéro partagé signalé sur la commande. |
+| S70 | Faible | 30 messages par heure de 10 Mo : des gigaoctets par jour et par compte Telegram ; copie de la base qui relevait le même bot et répondait aux vrais patients. | Corrigé : 20 fichiers par jour et par conversation ; jeton retiré d'une copie neutralisée (`odoo neutralize`, `scripts/restauration.sh`). |
+
+Vérifié sans faille : partage du contact Telegram (le sien seulement), discussions privées seulement, valeurs des
+boutons contrôlées, taille des fichiers vérifiée trois fois, aucun HTML venu du patient, SQL paramétré (bot,
+déclarations, formules sans `eval`), jeton du bot réservé aux administrateurs, KHQR d'une commande (montant ou
+empreinte changés : Bakong compare, une vérification ne sert qu'une fois), prises en charge créées en sudo et
+toujours recalculées par le serveur, assistant de refus (montant de la comptabilité, journal de la pharmacie),
+renvoi d'une vente déjà payée (ignoré par Odoo), taux GDT et réglages (administrateurs).
+
+## Risque résiduel (à trancher)
+
+| # | Gravité | Risque | Proposition |
+|---|---|---|---|
+| R11 | Faible | Les **cartes de tiers payant** sont celles du patient, communes à toutes les pharmacies (D84) : un pharmacien de n'importe quelle pharmacie change le numéro ou les dates d'une carte dont une autre pharmacie se sert. Changements suivis dans l'historique de la carte. | Les limiter aux pharmaciens des pharmacies où la carte a servi (ou qui l'ont créée) retirerait une fonction voulue : un patient présente sa carte dans n'importe quelle pharmacie du réseau. À décider. |

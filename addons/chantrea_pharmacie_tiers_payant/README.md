@@ -24,9 +24,11 @@ Aucun organisme réel n'est fourni : les contrats viennent du client.
 ## Cartes (D84)
 
 Onglet *Third-party payers* de la fiche du patient (ou menu *Cards*), saisies par un pharmacien : organisme,
-numéro, assuré principal (pour un ayant droit), validité, plafond annuel propre, photo de la carte. La caisse
-reçoit les cartes valables du patient. Utilisé et reste de l'année calculés d'après les prises en charge
-(refus exclus).
+numéro, assuré principal (pour un ayant droit), validité, photo de la carte ; plafond annuel propre fixé par un
+manager, jamais au-dessus de celui de l'organisme. La caisse reçoit les cartes valables du patient. Utilisé et
+reste de l'année (pharmaciens) calculés d'après les prises en charge (refus exclus), pour le patient chez cet
+organisme : une carte refaite ne remet pas le compteur à zéro. Une carte qui a servi s'archive, elle ne se
+supprime pas.
 
 ## À la caisse (D85)
 
@@ -56,13 +58,16 @@ Le paiement de l'organisme se rapproche de ces lignes comme d'une facture.
 clôturées) ; bouton *Prepare the statements now* pour tout ce qui attend. PDF khmer / anglais (patient, carte,
 ordonnance, médicaments, part du tiers), **Send** par courriel à l'organisme (adresse de l'organisme, sinon celle
 du partenaire), échéance d'après son délai. Le bordereau est payé quand toutes ses créances sont rapprochées ou
-refusées.
+refusées. Les prises en charge **à vérifier** (part plus grande que le calcul du serveur, carte d'un autre patient,
+vente antidatée, ventes du jour au-delà du plafond par vente, retour d'articles, créance introuvable à la clôture)
+restent hors bordereau jusqu'à ce qu'un manager les lève (*Mark as checked*).
 
 **Refused sales** (managers) : l'organisme refuse une vente ; au choix :
 - **reprise sur le patient** : écriture qui transfère la créance au compte client du patient (il la doit) ;
 - **passée en perte** : écriture sur le compte de charge des réglages (*Settings › Third-party payers*).
 
-Dans les deux cas la créance de l'organisme est soldée (rapprochée) et le motif est noté.
+Dans les deux cas la créance de l'organisme est soldée (rapprochée) et le motif est noté ; une créance en partie
+payée n'est reprise que pour le reste dû.
 
 ## Droits
 
@@ -70,13 +75,16 @@ Dans les deux cas la créance de l'organisme est soldée (rapprochée) et le mot
 |---|---|
 | Caissier | utiliser le tiers payant à la caisse (lire organismes et cartes) |
 | Pharmacien | saisir les cartes ; lire prises en charge et bordereaux de ses pharmacies |
-| Manager des pharmacies | organismes ; préparer, envoyer, annuler les bordereaux ; refus |
+| Manager des pharmacies | organismes (adresse, compte, règles : manager de toutes les pharmacies) ; plafond propre d'une carte ; lever une prise en charge à vérifier ; préparer, envoyer, annuler les bordereaux ; refus |
 
 ## Limites
 
 - Retour d'une vente en tiers payant : le moyen « Third-party payer » ne sert pas au remboursement (la caisse
   refuse une part nulle ou négative) ; la caisse rend au patient ce qu'il a payé, et la part de l'organisme se
-  régularise avec lui à la main (avoir sur son compte client).
+  régularise avec lui à la main (avoir sur son compte client). Le retour est signalé et la prise en charge
+  retenue jusqu'à sa vérification.
+- Vente en tiers payant et à crédit : jamais facturée au patient, même avec la facturation « par vente » ; sa part
+  à crédit reste une créance sur lui.
 - Le plafond annuel est vérifié à la vente quand la caisse est en ligne ; hors ligne, il l'est à la réception (vente
   signalée s'il est dépassé).
 - Pas d'échange électronique avec les assureurs : le bordereau est un PDF envoyé par courriel.
@@ -85,5 +93,6 @@ Dans les deux cas la créance de l'organisme est soldée (rapprochée) et le mot
 
 `tests/test_tiers_payant.py` (part du tiers : médicaments, ordonnance, classe exclue, plafonds ; carte expirée ;
 prise en charge et contrôles ; créance sur l'organisme à la clôture, bordereau, paiement rapproché ; refus repris
-sur le patient ou en perte ; droits), `tests/test_tours.py` (tour de caisse : part de l'assureur mise en paiement),
+sur le patient ou en perte ; droits), `tests/test_audit_lot20.py` (une attaque par test, T1 à T10),
+`tests/test_tours.py` (tour de caisse : part de l'assureur mise en paiement),
 `tests/regles_tiers.test.mjs` (règle hors ligne).

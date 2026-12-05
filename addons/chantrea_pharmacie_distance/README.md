@@ -42,9 +42,17 @@ les messages chaque minute (`getUpdates`, pas de webhook). Conversations privée
 4. textes, photos et PDF vont dans la commande ouverte (créée au premier envoi). `/start` recommence les
    choix, `/cancel` annule une commande pas encore préparée.
 
-Limites : 30 messages par heure, 10 Mo par fichier, photos (JPEG, PNG, WebP) et PDF seulement ; une
-conversation peut être bloquée par un manager. Ce que le patient envoie n'est qu'une donnée. Messages du bot
-en khmer et en anglais (`i18n/km.po`).
+Limites : 30 messages par heure, 10 Mo par fichier, 20 fichiers par jour et par conversation, photos (JPEG, PNG,
+WebP) et PDF seulement ; une conversation peut être bloquée par un manager (seul réglage modifiable à la main).
+Ce que le patient envoie n'est qu'une donnée. Le numéro partagé ne rattache jamais la fiche d'un utilisateur ou
+d'un employé ; un numéro commun à plusieurs fiches est signalé sur la commande. Messages du bot en khmer et en
+anglais (`i18n/km.po`).
+
+Sûreté (audit du lot 20) : conversation, canal, état, ordonnance vérifiée, paiement, lignes et montants ne
+s'écrivent que par les étapes, la caisse et le bot ; pharmacie et patient sont figés après la préparation,
+remise, zone et frais après « prête ». Le relevé Telegram enregistre son décalage message par message : un message
+qui échoue n'est jamais rejoué. Le QR KHQR d'une commande ne vaut que pour son ticket ; un ticket plus petit que la
+préparation est signalé. Une copie neutralisée de la base (`odoo neutralize`) perd le jeton du bot.
 
 ## Préparation à la caisse (D97, D98)
 
@@ -100,5 +108,6 @@ plus : remboursement à la caisse.
 - Démo : `CHANTREA_ENV=.env.pharmacie scripts/donnees_demo_pharmacie.sh --distance` (zones, coursier, quatre
   commandes « DEMO » dont une avec la photo d'une ordonnance ; bot inactif).
 - Tests : `tests/test_distance.py` (faux Telegram, faux Bakong : conversation, règle des ordonnances,
-  paiement, remise, relances, droits), `tests/test_tours.py` (tour de caisse : préparation puis remise avec
-  paiement KHQR repris), `tests/regles_distance.test.mjs` (Node).
+  paiement, remise, relances, droits), `tests/test_audit_lot20.py` (une attaque par test, D1 à D10),
+  `tests/test_tours.py` (tour de caisse : préparation puis remise avec paiement KHQR repris),
+  `tests/regles_distance.test.mjs` (Node).

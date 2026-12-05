@@ -58,4 +58,7 @@ TVA), TVA par taux (catégorie `S` ou `Z`, schéma `VAT`), totaux, lignes. Ordre
 
 `tests/test_caminv.py` : inactif sans connexion, connexion et état anti-falsification, facture UBL (champs, ordre,
 taux), jeton renouvelé, avoir qui référence la facture, refus puis renvoi, statuts relevés, pas de retour en
-brouillon, QR sur la facture imprimée, déconnexion.
+brouillon, QR sur la facture imprimée, déconnexion. `tests/test_audit_lot20.py` : une attaque par test (F1 à F7 :
+champs d'envoi écrits par le serveur, facture envoyée jamais en brouillon, factures concernées seulement, facture
+impossible à convertir qui n'arrête pas l'envoi, identifiant encodé, identifiant du client réservé à la
+facturation, adresse en https).
