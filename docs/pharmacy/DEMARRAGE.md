@@ -15,7 +15,8 @@ dans le `.env` du client :
 | `SOCIETE_NOM` | Nom de la société mère du client, par exemple `Sokha Pharmacies Co., Ltd.` |
 | `ODOO_DB_NAME` | Nom de la base, par exemple `pharmacie`. |
 
-Puis `scripts/init_serveur.sh`. **Un serveur par client** : chaque installation a son propre Caddy
+Puis `scripts/init_serveur.sh` ; l'exploitation de plusieurs clients (taille du serveur, mises à jour,
+surveillance) est dans [`EXPLOITATION.md`](EXPLOITATION.md). **Un serveur par client** : chaque installation a son propre Caddy
 sur les ports 80 et 443 ; plusieurs clients sur un même serveur demanderaient un proxy commun, non
 prévu ici.
 
