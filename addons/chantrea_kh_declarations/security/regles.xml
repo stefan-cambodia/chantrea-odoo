@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Une déclaration se voit depuis la société qui déclare ou l'une de ses branches. -->
+    <record id="regle_declaration_societe" model="ir.rule">
+        <field name="name">Tax returns: own company group</field>
+        <field name="model_id" ref="model_chantrea_declaration_fiscale"/>
+        <field name="domain_force">[('company_id', 'parent_of', company_ids)]</field>
+    </record>
+    <record id="regle_ligne_societe" model="ir.rule">
+        <field name="name">Tax return boxes: own company group</field>
+        <field name="model_id" ref="model_chantrea_declaration_ligne"/>
+        <field name="domain_force">[('declaration_id.company_id', 'parent_of', company_ids)]</field>
+    </record>
+</odoo>

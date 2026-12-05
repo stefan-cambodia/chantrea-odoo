@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+acces_declaration_lecture,declaration lecture,model_chantrea_declaration_fiscale,account.group_account_readonly,1,0,0,0
+acces_declaration_admin,declaration admin,model_chantrea_declaration_fiscale,account.group_account_manager,1,1,1,1
+acces_ligne_lecture,ligne lecture,model_chantrea_declaration_ligne,account.group_account_readonly,1,0,0,0
+acces_ligne_admin,ligne admin,model_chantrea_declaration_ligne,account.group_account_manager,1,1,1,1

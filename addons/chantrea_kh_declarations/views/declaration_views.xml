@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="vue_declaration_liste" model="ir.ui.view">
+        <field name="name">chantrea.declaration.fiscale.list</field>
+        <field name="model">chantrea.declaration.fiscale</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state == 'done'">
+                <field name="date_debut" string="Month" widget="date" options="{'format': 'MM/yyyy'}"/>
+                <field name="type"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="calcule_le"/>
+                <field name="valide_le"/>
+                <field name="state" widget="badge" decoration-success="state == 'done'" decoration-info="state == 'draft'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="vue_declaration_formulaire" model="ir.ui.view">
+        <field name="name">chantrea.declaration.fiscale.form</field>
+        <field name="model">chantrea.declaration.fiscale</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_calculer" type="object" string="Compute" class="btn-primary" invisible="state != 'draft' or calcule_le"/>
+                    <button name="action_calculer" type="object" string="Compute again" invisible="state != 'draft' or not calcule_le"/>
+                    <button name="action_valider" type="object" string="Validate" class="btn-primary" invisible="state != 'draft' or not calcule_le"
+                            confirm="The return is computed again on the entries of today, then frozen; taxes are locked until the end of the month."/>
+                    <button name="action_imprimer" type="object" string="Print" invisible="not calcule_le"/>
+                    <button name="action_livres" type="object" string="Purchase and sales books" invisible="type != 't7001' or not calcule_le"/>
+                    <button name="action_brouillon" type="object" string="Reset to draft" invisible="state != 'done'"
+                            confirm="Reset this return to draft? The tax lock date stays: move it back in the settings if entries must be corrected."/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name" readonly="1"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="type" readonly="id"/>
+                            <field name="mois" readonly="id"/>
+                            <field name="date_debut" invisible="not id"/>
+                            <field name="date_fin" invisible="not id"/>
+                            <field name="company_id" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="calcule_le"/>
+                            <field name="taux_fin" invisible="not calcule_le"/>
+                            <field name="valide_le" invisible="state != 'done'"/>
+                            <field name="valide_par_id" invisible="state != 'done'"/>
+                        </group>
+                    </group>
+                    <group string="Entered boxes (KHR)" invisible="type != 't7001'">
+                        <group>
+                            <field name="chiffre_affaires_usd"/>
+                            <field name="chiffre_affaires_khr"/>
+                            <field name="acompte_taux" readonly="state != 'draft'"/>
+                        </group>
+                        <group>
+                            <field name="acompte_khr" readonly="state != 'draft'"/>
+                            <field name="credit_precedent_khr" readonly="state != 'draft'"/>
+                            <field name="autres_taxes_khr" readonly="state != 'draft'"/>
+                        </group>
+                        <div colspan="2" class="text-muted" invisible="state != 'draft'">
+                            After changing these boxes, click « Compute again ».
+                        </div>
+                    </group>
+                    <notebook>
+                        <page string="Boxes" name="cases">
+                            <field name="ligne_ids" readonly="1">
+                                <list create="0" delete="0" decoration-bf="niveau &lt;= 1" decoration-muted="not a_montant and not a_taxe">
+                                    <field name="niveau" column_invisible="1"/>
+                                    <field name="a_montant" column_invisible="1"/>
+                                    <field name="a_taxe" column_invisible="1"/>
+                                    <field name="code" optional="hide"/>
+                                    <field name="name"/>
+                                    <field name="montant_khr" string="Amount (KHR)" invisible="not a_montant"/>
+                                    <field name="taxe_khr" string="Tax (KHR)" invisible="not a_taxe"/>
+                                    <field name="montant_usd" invisible="not a_montant" optional="show"/>
+                                    <field name="taxe_usd" invisible="not a_taxe" optional="show"/>
+                                    <button name="action_detail" type="object" icon="fa-search" title="Entries" invisible="not a_montant and not a_taxe"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Branches" name="annexe" invisible="not annexe_ids">
+                            <field name="annexe_ids" readonly="1">
+                                <list create="0" delete="0" decoration-bf="niveau &lt;= 1">
+                                    <field name="niveau" column_invisible="1"/>
+                                    <field name="a_montant" column_invisible="1"/>
+                                    <field name="a_taxe" column_invisible="1"/>
+                                    <field name="branche_id"/>
+                                    <field name="code" optional="hide"/>
+                                    <field name="name"/>
+                                    <field name="montant_khr" string="Amount (KHR)" invisible="not a_montant"/>
+                                    <field name="taxe_khr" string="Tax (KHR)" invisible="not a_taxe"/>
+                                    <field name="montant_usd" invisible="not a_montant" optional="show"/>
+                                    <field name="taxe_usd" invisible="not a_taxe" optional="show"/>
+                                    <button name="action_detail" type="object" icon="fa-search" title="Entries" invisible="not a_montant and not a_taxe"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Notes" name="notes">
+                            <field name="note" placeholder="Filing reference, payment, remarks…"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="vue_declaration_recherche" model="ir.ui.view">
+        <field name="name">chantrea.declaration.fiscale.search</field>
+        <field name="model">chantrea.declaration.fiscale</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <filter string="T7001" name="t7001" domain="[('type', '=', 't7001')]"/>
+                <filter string="WT003" name="wt003" domain="[('type', '=', 'wt003')]"/>
+                <separator/>
+                <filter string="Draft" name="brouillon" domain="[('state', '=', 'draft')]"/>
+                <filter string="Validated" name="valide" domain="[('state', '=', 'done')]"/>
+                <group>
+                    <filter string="Form" name="par_type" context="{'group_by': 'type'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_declarations" model="ir.actions.act_window">
+        <field name="name">Tax returns (Cambodia)</field>
+        <field name="res_model">chantrea.declaration.fiscale</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Prepare the tax return of a month</p>
+            <p>T7001 (VAT, prepayment of tax on income) and WT003 (withholding tax) of the company and all its
+               branches, computed from the posted entries of the month, in riels at the GDT rate of each entry.
+               Validated, the return is frozen and the month is locked for taxes.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_declarations" name="Tax returns (Cambodia)" parent="account.menu_finance_reports"
+              action="action_declarations" sequence="5" groups="account.group_account_manager,account.group_account_readonly"/>
+</odoo>

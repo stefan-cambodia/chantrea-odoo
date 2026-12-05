@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_rapport_declaration" model="ir.actions.report">
+        <field name="name">Tax return</field>
+        <field name="model">chantrea.declaration.fiscale</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">chantrea_kh_declarations.declaration</field>
+        <field name="report_file">chantrea_kh_declarations.declaration</field>
+        <field name="print_report_name">'%s - %s' % (object.name, object.company_id.name)</field>
+        <field name="binding_model_id" ref="model_chantrea_declaration_fiscale"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- Déclaration en riels (montants déclarés), libellés khmer (traduction de l10n_kh) et anglais (D89). -->
+    <template id="declaration">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <t t-set="company" t-value="o.company_id"/>
+                    <div class="page" t-translation="off" style="font-size: 8.5pt;">
+                        <h4 class="text-center">
+                            <div t-if="o.type == 't7001'">លិខិតប្រកាសពន្ធប្រចាំខែ (T7001)</div>
+                            <div t-if="o.type == 'wt003'">លិខិតប្រកាសពន្ធកាត់ទុក (WT003)</div>
+                            <div t-out="dict(o._fields['type']._description_selection(o.env)).get(o.type)"/>
+                        </h4>
+                        <p>
+                            ក្រុមហ៊ុន / Company : <strong t-out="o.company_id.name"/> ·
+                            លេខអត្តសញ្ញាណកម្ម អតប / VATTIN : <strong t-out="o.company_id.vat or '—'"/><br/>
+                            ខែ / Month : <strong t-out="o.date_debut.strftime('%m/%Y')"/>
+                            (<span t-out="o.date_debut.strftime('%d/%m/%Y')"/> – <span t-out="o.date_fin.strftime('%d/%m/%Y')"/>) ·
+                            ស្ថានភាព / Status : <span t-if="o.state == 'done'">បានបញ្ជាក់ / validated <t t-out="o.valide_le.strftime('%d/%m/%Y')"/></span><span t-else="">សេចក្ដីព្រាង / draft</span><br/>
+                            ចំនួនទឹកប្រាក់ជារៀល តាមអត្រាអគ្គនាយកដ្ឋានពន្ធដារនៃថ្ងៃនីមួយៗ / Amounts in riels at the GDT rate of each day
+                        </p>
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>ប្រអប់ / Box</th>
+                                    <th class="text-end">ចំនួនទឹកប្រាក់ / Amount (៛)</th>
+                                    <th class="text-end">ពន្ធ / Tax (៛)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="o.ligne_ids" t-as="l" t-att-style="'font-weight: bold;' if l.niveau &lt;= 1 else ''">
+                                    <td t-att-style="'padding-left: %spx;' % (4 + 10 * (l.niveau or 0))">
+                                        <span t-out="l.report_line_id.with_context(lang='km_KH').name"/>
+                                        <t t-if="l.report_line_id.with_context(lang='km_KH').name != l.report_line_id.with_context(lang='en_US').name">
+                                            / <span t-out="l.report_line_id.with_context(lang='en_US').name"/>
+                                        </t>
+                                    </td>
+                                    <td class="text-end"><t t-if="l.a_montant" t-out="'{:,.0f}'.format(l.montant_khr)"/></td>
+                                    <td class="text-end"><t t-if="l.a_taxe" t-out="'{:,.0f}'.format(l.taxe_khr)"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p t-if="o.type == 't7001'" class="small">
+                            ផលរបរ / Turnover : <span t-out="'{:,.0f}'.format(o.chiffre_affaires_khr)"/> ៛ ·
+                            អត្រាប្រាក់រំដោះ / Prepayment rate : <span t-out="'%g' % o.acompte_taux"/> %
+                        </p>
+                        <t t-if="o.annexe_ids">
+                            <h5 class="mt-4">ឧបសម្ព័ន្ធតាមសាខា / Annex by branch</h5>
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr><th>សាខា / Branch</th><th>ប្រអប់ / Box</th><th class="text-end">ចំនួនទឹកប្រាក់ / Amount (៛)</th><th class="text-end">ពន្ធ / Tax (៛)</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="o.annexe_ids.filtered(lambda l: l.a_montant or l.a_taxe)" t-as="l">
+                                        <td t-out="l.branche_id.name"/>
+                                        <td t-out="l.report_line_id.with_context(lang='en_US').name"/>
+                                        <td class="text-end"><t t-if="l.a_montant" t-out="'{:,.0f}'.format(l.montant_khr)"/></td>
+                                        <td class="text-end"><t t-if="l.a_taxe" t-out="'{:,.0f}'.format(l.taxe_khr)"/></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </t>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>
