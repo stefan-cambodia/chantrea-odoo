@@ -37,6 +37,13 @@ prévu ici.
   (partenaire facturé avec son adresse courriel, taux, plafonds, ordonnance exigée, classes exclues, délai de
   paiement), par un manager ; dans les réglages, le compte de charge des refus passés en perte. Les cartes
   des patients se saisissent sur leur fiche (onglet *Third-party payers*), par un pharmacien.
+- Déclarations fiscales (lot 18) : numéro de TVA de la société (fiche de la société mère) et de chaque client
+  assujetti ; *Invoicing › Configuration › Settings › Taxes* : taux de l'acompte sur l'impôt sur le bénéfice (1 %
+  proposé, **à confirmer par le comptable**) ; *Pharmacies › Configuration › Medicines tax check* : vérifier avec le
+  comptable la taxe de vente de chaque groupe de médicaments. Le comptable doit être « administrateur » de la
+  facturation.
+- CamInv (lot 18, si le client y est inscrit) : identifiants de la GDDE dans *Settings › CamInv*, environnement de
+  test d'abord, **Connect to CamInv** ; une facture d'essai à un client assujetti, vérifier son QR code.
 - Achats (lot 15) : réglages *Purchases* — marge minimale sur les achats (0 % : alerte quand le prix
   d'achat atteint le prix de vente), écart « fournisseur moins cher » (5 %), relance des avoirs (30 jours).
   Le pharmacien prépare les demandes de prix, seul un manager confirme ; les tarifs des fournisseurs
@@ -124,6 +131,10 @@ par un ajustement d'inventaire : registre des stupéfiants et valeur du stock pa
   l'organisme, rapprocher son règlement des lignes de son compte client ; une vente refusée :
   **Refused sales** sur le bordereau (reprise sur le patient ou perte). Les ventes signalées sont dans
   *Third-party sales* (filtre *To check*).
+- Chaque mois, avant l'échéance de la GDT : *Invoicing › Reporting › Tax returns (Cambodia)* — **New** (T7001, mois
+  précédent), **Compute**, contrôler les cases (loupe : les écritures), l'acompte et les autres taxes, **Purchase and
+  sales books** pour la déclaration en ligne, **Print**, puis **Validate** (le mois est verrouillé pour les taxes) ;
+  idem WT003 s'il y a des retenues. Factures CamInv refusées : filtre *CamInv: to send or refused*.
 - Chaque semaine : lire le résumé du lundi (ou *Pharmacies › Dashboard*), puis *Reporting › Cash
   differences*, *KHQR payments*, *Discounts and refunds*.
 - Réception d'une commande fournisseur : **Scan boxes** (codes GS1 des boîtes) ou saisie du lot et de la

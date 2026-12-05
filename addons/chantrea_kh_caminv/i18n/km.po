@@ -1,0 +1,336 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20261112\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-05 11:10+0000\n"
+"PO-Revision-Date: 2026-12-05 11:10+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: km\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: chantrea_kh_caminv
+#: model_terms:ir.ui.view,arch_db:chantrea_kh_caminv.document_facture_kh_caminv
+msgid ""
+"<span class=\"km\">វិក្កយបត្រអេឡិចត្រូនិក CamInv — ស្កេនដើម្បីផ្ទៀងផ្ទាត់</span>\n"
+"                        <span class=\"en\">CamInv e-invoice — scan to verify</span>"
+msgstr ""
+"<span class=\"km\">វិក្កយបត្រអេឡិចត្រូនិក CamInv — ស្កេនដើម្បីផ្ទៀងផ្ទាត់</span>\n"
+"                        <span class=\"en\">CamInv e-invoice — scan to verify</span>"
+
+#. module: chantrea_kh_caminv
+#: model_terms:ir.ui.view,arch_db:chantrea_kh_caminv.vue_facture_caminv
+msgid "<strong>Refused by CamInv:</strong>"
+msgstr "<strong>ត្រូវបានបដិសេធដោយ CamInv៖</strong>"
+
+#. module: chantrea_kh_caminv
+#. odoo-python
+#: code:addons/chantrea_kh_caminv/models/account_move.py:0
+msgid "An invoice sent to CamInv cannot be changed or deleted: issue a credit note."
+msgstr "វិក្កយបត្រដែលបានផ្ញើទៅ CamInv មិនអាចកែប្រែ ឬលុបបានទេ៖ សូមចេញវិក្កយបត្រឥណទាន។"
+
+#. module: chantrea_kh_caminv
+#: model:ir.model.fields,field_description:chantrea_kh_caminv.field_account_bank_statement_line__chantrea_caminv_etat model:ir.model.fields,field_description:chantrea_kh_caminv.field_account_move__chantrea_caminv_etat model_terms:ir.ui.view,arch_db:chantrea_kh_caminv.document_facture_kh_caminv model_terms:ir.ui.view,arch_db:chantrea_kh_caminv.vue_facture_caminv
+msgid "CamInv"
+msgstr "CamInv"
+
+#. module: chantrea_kh_caminv
+#: model_terms:ir.ui.view,arch_db:chantrea_kh_caminv.res_config_settings_view_form
+msgid "CamInv (Cambodian e-invoicing)"
+msgstr "CamInv (វិក្កយបត្រអេឡិចត្រូនិកកម្ពុជា)"
+
+#. module: chantrea_kh_caminv
+#: model:ir.model.fields,field_description:chantrea_kh_caminv.field_res_company__chantrea_caminv_url model:ir.model.fields,field_description:chantrea_kh_caminv.field_res_config_settings__chantrea_caminv_url
+msgid "CamInv API address"
+msgstr "អាសយដ្ឋាន API របស់ CamInv"
+
+#. module: chantrea_kh_caminv
+#: model:ir.model.fields,field_description:chantrea_kh_caminv.field_res_company__chantrea_caminv_tin
+msgid "CamInv TIN"
+msgstr "លេខអត្តសញ្ញាណកម្មសារពើពន្ធ CamInv"
+
+#. module: chantrea_kh_caminv
+#: model:ir.model.fields,field_description:chantrea_kh_caminv.field_res_company__chantrea_caminv_jeton
+msgid "CamInv access token"
+msgstr "សញ្ញាសម្គាល់ចូលប្រើ CamInv"
+
+#. module: chantrea_kh_caminv
+#. odoo-python
+#: code:addons/chantrea_kh_caminv/models/client.py:0
+msgid "CamInv cannot be reached: %s"
+msgstr "មិនអាចភ្ជាប់ទៅ CamInv បានទេ៖ %s"
+
+#. module: chantrea_kh_caminv
+#: model:ir.model.fields,field_description:chantrea_kh_caminv.field_res_company__chantrea_caminv_client_id model:ir.model.fields,field_description:chantrea_kh_caminv.field_res_config_settings__chantrea_caminv_client_id
+msgid "CamInv client ID"
+msgstr "លេខសម្គាល់អតិថិជន CamInv"
+
+#. module: chantrea_kh_caminv
+#: model:ir.model.fields,field_description:chantrea_kh_caminv.field_res_company__chantrea_caminv_client_secret model:ir.model.fields,field_description:chantrea_kh_caminv.field_res_config_settings__chantrea_caminv_client_secret
+msgid "CamInv client secret"
+msgstr "លេខសម្ងាត់អតិថិជន CamInv"
+
+#. module: chantrea_kh_caminv
+#: model:ir.model.fields,field_description:chantrea_kh_caminv.field_res_company__chantrea_caminv_nom model:ir.model.fields,field_description:chantrea_kh_caminv.field_res_config_settings__chantrea_caminv_nom
+msgid "CamInv company name"
+msgstr "ឈ្មោះក្រុមហ៊ុននៅលើ CamInv"
+
+#. module: chantrea_kh_caminv
+#. odoo-python
+#: code:addons/chantrea_kh_caminv/models/client.py:0
+msgid "CamInv did not return an access token."
+msgstr "CamInv មិនបានផ្តល់សញ្ញាសម្គាល់ចូលប្រើទេ។"
+
+#. module: chantrea_kh_caminv
+#. odoo-python
+#: code:addons/chantrea_kh_caminv/models/res_company.py:0
+msgid "CamInv did not return an authorisation."
+msgstr "CamInv មិនបានផ្តល់ការអនុញ្ញាតទេ។"
+
+#. module: chantrea_kh_caminv
+#. odoo-python
+#: code:addons/chantrea_kh_caminv/models/client.py:0
+msgid "CamInv did not return the connection tokens."
+msgstr "CamInv មិនបានផ្តល់សញ្ញាសម្គាល់ការភ្ជាប់ទេ។"
+
+#. module: chantrea_kh_caminv
+#: model:ir.model.fields,field_description:chantrea_kh_caminv.field_account_bank_statement_line__chantrea_caminv_document_id model:ir.model.fields,field_description:chantrea_kh_caminv.field_account_move__chantrea_caminv_document_id
+msgid "CamInv document"
+msgstr "ឯកសារ CamInv"
+
+#. module: chantrea_kh_caminv
+#: model:ir.model.fields,field_description:chantrea_kh_caminv.field_res_company__chantrea_caminv_environnement model:ir.model.fields,field_description:chantrea_kh_caminv.field_res_config_settings__chantrea_caminv_environnement
+msgid "CamInv environment"
+msgstr "បរិស្ថាន CamInv"
+
+#. module: chantrea_kh_caminv
+#: model:ir.model.fields,field_description:chantrea_kh_caminv.field_res_company__chantrea_caminv_derniere_releve
+msgid "CamInv last update"
+msgstr "ការធ្វើបច្ចុប្បន្នភាពចុងក្រោយ CamInv"
+
+#. module: chantrea_kh_caminv
+#: model:ir.model.fields,field_description:chantrea_kh_caminv.field_res_company__chantrea_caminv_endpoint_id model:ir.model.fields,field_description:chantrea_kh_caminv.field_res_config_settings__chantrea_caminv_endpoint_id model:ir.model.fields,field_description:chantrea_kh_caminv.field_res_partner__chantrea_caminv_endpoint_id model:ir.model.fields,field_description:chantrea_kh_caminv.field_res_users__chantrea_caminv_endpoint_id
+msgid "CamInv member ID"
+msgstr "លេខសម្គាល់សមាជិក CamInv"
+
+#. module: chantrea_kh_caminv
+#: model:ir.model.fields,field_description:chantrea_kh_caminv.field_account_bank_statement_line__chantrea_caminv_message model:ir.model.fields,field_description:chantrea_kh_caminv.field_account_move__chantrea_caminv_message
+msgid "CamInv message"
+msgstr "សារពី CamInv"
+
+#. module: chantrea_kh_caminv
+#: model:ir.model.fields,field_description:chantrea_kh_caminv.field_res_company__chantrea_caminv_renouvellement
+msgid "CamInv refresh token"
+msgstr "សញ្ញាសម្គាល់បន្ត CamInv"
+
+#. module: chantrea_kh_caminv
+#. odoo-python
+#: code:addons/chantrea_kh_caminv/models/client.py:0
+msgid "CamInv refused %(what)s (%(status)s): %(message)s"
+msgstr "CamInv បានបដិសេធ %(what)s (%(status)s)៖ %(message)s"
+
+#. module: chantrea_kh_caminv
+#: model:ir.model.fields,field_description:chantrea_kh_caminv.field_res_company__chantrea_caminv_etat_connexion
+msgid "CamInv state"
+msgstr "ស្ថានភាពការភ្ជាប់ CamInv"
+
+#. module: chantrea_kh_caminv
+#: model:ir.model.fields,field_description:chantrea_kh_caminv.field_res_company__chantrea_caminv_etat_expire
+msgid "CamInv state expiry"
+msgstr "ការផុតកំណត់ស្ថានភាព CamInv"
+
+#. module: chantrea_kh_caminv
+#: model:ir.model.fields,field_description:chantrea_kh_caminv.field_account_bank_statement_line__chantrea_caminv_statut model:ir.model.fields,field_description:chantrea_kh_caminv.field_account_move__chantrea_caminv_statut model_terms:ir.ui.view,arch_db:chantrea_kh_caminv.vue_facture_caminv
+msgid "CamInv status"
+msgstr "ស្ថានភាព CamInv"
+
+#. module: chantrea_kh_caminv
+#: model:ir.model.fields,field_description:chantrea_kh_caminv.field_res_company__chantrea_caminv_jeton_expire
+msgid "CamInv token expiry"
+msgstr "ការផុតកំណត់សញ្ញាសម្គាល់ CamInv"
+
+#. module: chantrea_kh_caminv
+#: model:ir.model.fields,field_description:chantrea_kh_caminv.field_account_bank_statement_line__chantrea_caminv_lien model:ir.model.fields,field_description:chantrea_kh_caminv.field_account_move__chantrea_caminv_lien
+msgid "CamInv verification link"
+msgstr "តំណផ្ទៀងផ្ទាត់ CamInv"
+
+#. module: chantrea_kh_caminv
+#: model:ir.actions.server,name:chantrea_kh_caminv.cron_caminv_ir_actions_server
+msgid "CamInv: send invoices and read statuses"
+msgstr "CamInv៖ ផ្ញើវិក្កយបត្រ និងអានស្ថានភាព"
+
+#. module: chantrea_kh_caminv
+#: model_terms:ir.ui.view,arch_db:chantrea_kh_caminv.vue_factures_recherche_caminv
+msgid "CamInv: to send or refused"
+msgstr "CamInv៖ ត្រូវផ្ញើ ឬបានបដិសេធ"
+
+#. module: chantrea_kh_caminv
+#: model:ir.model,name:chantrea_kh_caminv.model_res_company
+msgid "Companies"
+msgstr "ក្រុមហ៊ុន"
+
+#. module: chantrea_kh_caminv
+#: model:ir.model,name:chantrea_kh_caminv.model_res_config_settings
+msgid "Config Settings"
+msgstr "ការកំណត់"
+
+#. module: chantrea_kh_caminv
+#. odoo-python
+#: code:addons/chantrea_kh_caminv/models/client.py:0
+msgid "Connect the company to CamInv first (Settings › CamInv)."
+msgstr "សូមភ្ជាប់ក្រុមហ៊ុនទៅ CamInv ជាមុនសិន (ការកំណត់ › CamInv)។"
+
+#. module: chantrea_kh_caminv
+#: model_terms:ir.ui.view,arch_db:chantrea_kh_caminv.res_config_settings_view_form
+msgid "Connect to CamInv"
+msgstr "ភ្ជាប់ទៅ CamInv"
+
+#. module: chantrea_kh_caminv
+#: model:ir.model.fields,field_description:chantrea_kh_caminv.field_res_company__chantrea_caminv_actif model:ir.model.fields,field_description:chantrea_kh_caminv.field_res_config_settings__chantrea_caminv_actif
+msgid "Connected to CamInv"
+msgstr "បានភ្ជាប់ទៅ CamInv"
+
+#. module: chantrea_kh_caminv
+#: model_terms:ir.ui.view,arch_db:chantrea_kh_caminv.res_config_settings_view_form
+msgid "Connection"
+msgstr "ការភ្ជាប់"
+
+#. module: chantrea_kh_caminv
+#: model:ir.model,name:chantrea_kh_caminv.model_res_partner
+msgid "Contact"
+msgstr "ទំនាក់ទំនង"
+
+#. module: chantrea_kh_caminv
+#: model_terms:ir.ui.view,arch_db:chantrea_kh_caminv.res_config_settings_view_form
+msgid "Credentials"
+msgstr "ព័ត៌មានសម្គាល់"
+
+#. module: chantrea_kh_caminv
+#: model_terms:ir.ui.view,arch_db:chantrea_kh_caminv.res_config_settings_view_form
+msgid "Customer invoices and credit notes of customers with a VAT number are sent to CamInv every 15 minutes once connected; the verification QR code is printed on the invoice."
+msgstr "នៅពេលភ្ជាប់រួច វិក្កយបត្រ និងវិក្កយបត្រឥណទានរបស់អតិថិជនដែលមានលេខ អតប ត្រូវបានផ្ញើទៅ CamInv រៀងរាល់ 15 នាទី កូដ QR ផ្ទៀងផ្ទាត់ត្រូវបានបោះពុម្ពលើវិក្កយបត្រ។"
+
+#. module: chantrea_kh_caminv
+#: model_terms:ir.ui.view,arch_db:chantrea_kh_caminv.res_config_settings_view_form
+msgid "Disconnect"
+msgstr "ផ្តាច់"
+
+#. module: chantrea_kh_caminv
+#: model:ir.model.fields,field_description:chantrea_kh_caminv.field_account_move__display_name model:ir.model.fields,field_description:chantrea_kh_caminv.field_res_company__display_name model:ir.model.fields,field_description:chantrea_kh_caminv.field_res_config_settings__display_name model:ir.model.fields,field_description:chantrea_kh_caminv.field_res_partner__display_name
+msgid "Display Name"
+msgstr "ឈ្មោះសំរាប់បង្ហាញ"
+
+#. module: chantrea_kh_caminv
+#. odoo-python
+#: code:addons/chantrea_kh_caminv/models/client.py:0
+msgid "Enter the CamInv client ID and secret in the settings first."
+msgstr "សូមបញ្ចូលលេខសម្គាល់ និងលេខសម្ងាត់អតិថិជន CamInv ក្នុងការកំណត់ជាមុនសិន។"
+
+#. module: chantrea_kh_caminv
+#: model_terms:ir.ui.view,arch_db:chantrea_kh_caminv.res_config_settings_view_form
+msgid "Forget the CamInv connection? Invoices are no longer sent."
+msgstr "បំភ្លេចការភ្ជាប់ CamInv? វិក្កយបត្រនឹងលែងត្រូវបានផ្ញើ។"
+
+#. module: chantrea_kh_caminv
+#: model_terms:ir.ui.view,arch_db:chantrea_kh_caminv.res_config_settings_view_form
+msgid "Given by the GDDE (General Department of Digital Economy) once the company is registered on CamInv. Without them, nothing is sent."
+msgstr "ផ្តល់ដោយអគ្គនាយកដ្ឋានសេដ្ឋកិច្ចឌីជីថល នៅពេលក្រុមហ៊ុនចុះឈ្មោះលើ CamInv។ បើគ្មាន គ្មានអ្វីត្រូវបានផ្ញើទេ។"
+
+#. module: chantrea_kh_caminv
+#: model:ir.model.fields,help:chantrea_kh_caminv.field_res_company__chantrea_caminv_url model:ir.model.fields,help:chantrea_kh_caminv.field_res_config_settings__chantrea_caminv_url
+msgid "Given by the GDDE with the credentials."
+msgstr "ផ្តល់ដោយអគ្គនាយកដ្ឋានសេដ្ឋកិច្ចឌីជីថល ជាមួយព័ត៌មានសម្គាល់។"
+
+#. module: chantrea_kh_caminv
+#: model:ir.model.fields,field_description:chantrea_kh_caminv.field_account_move__id model:ir.model.fields,field_description:chantrea_kh_caminv.field_res_company__id model:ir.model.fields,field_description:chantrea_kh_caminv.field_res_config_settings__id model:ir.model.fields,field_description:chantrea_kh_caminv.field_res_partner__id
+msgid "ID"
+msgstr "ID"
+
+#. module: chantrea_kh_caminv
+#: model:ir.model.fields,help:chantrea_kh_caminv.field_res_partner__chantrea_caminv_endpoint_id model:ir.model.fields,help:chantrea_kh_caminv.field_res_users__chantrea_caminv_endpoint_id
+msgid "Identifier of the customer on CamInv (KHUID…), if known: invoices are delivered to its CamInv inbox."
+msgstr "លេខសម្គាល់អតិថិជននៅលើ CamInv (KHUID…) ប្រសិនបើដឹង៖ វិក្កយបត្រត្រូវបានបញ្ជូនទៅប្រអប់សំបុត្រ CamInv របស់គេ។"
+
+#. module: chantrea_kh_caminv
+#: model:ir.model,name:chantrea_kh_caminv.model_account_move
+msgid "Journal Entry"
+msgstr "ការចុះទិន្នានុប្បរត្ត"
+
+#. module: chantrea_kh_caminv
+#. odoo-python
+#: code:addons/chantrea_kh_caminv/models/account_move.py:0
+msgid "No answer from CamInv for this document."
+msgstr "គ្មានចម្លើយពី CamInv សម្រាប់ឯកសារនេះទេ។"
+
+#. module: chantrea_kh_caminv
+#. odoo-python
+#: code:addons/chantrea_kh_caminv/models/account_move.py:0
+msgid "Nothing to send to CamInv: only posted customer invoices and credit notes of customers with a VAT number, not sent yet."
+msgstr "គ្មានអ្វីត្រូវផ្ញើទៅ CamInv ទេ៖ មានតែវិក្កយបត្រ និងវិក្កយបត្រឥណទានដែលបានប្រកាស របស់អតិថិជនដែលមានលេខ អតប ដែលមិនទាន់ផ្ញើ។"
+
+#. module: chantrea_kh_caminv
+#. odoo-python
+#: code:addons/chantrea_kh_caminv/models/res_company.py:0
+msgid "Only an administrator can connect the company to CamInv."
+msgstr "មានតែអ្នកគ្រប់គ្រងប្រព័ន្ធប៉ុណ្ណោះ ដែលអាចភ្ជាប់ក្រុមហ៊ុនទៅ CamInv។"
+
+#. module: chantrea_kh_caminv
+#: model:ir.model.fields.selection,name:chantrea_kh_caminv.selection__res_company__chantrea_caminv_environnement__production
+msgid "Production"
+msgstr "ផលិតកម្ម"
+
+#. module: chantrea_kh_caminv
+#: model:ir.model.fields,help:chantrea_kh_caminv.field_res_company__chantrea_caminv_etat_connexion
+msgid "Random value of the connection under way (anti-forgery)."
+msgstr "តម្លៃចៃដន្យនៃការភ្ជាប់កំពុងដំណើរការ (ប្រឆាំងការក្លែង)។"
+
+#. module: chantrea_kh_caminv
+#: model:ir.model.fields.selection,name:chantrea_kh_caminv.selection__account_move__chantrea_caminv_etat__refuse
+msgid "Refused by CamInv"
+msgstr "ត្រូវបានបដិសេធដោយ CamInv"
+
+#. module: chantrea_kh_caminv
+#. odoo-python
+#: code:addons/chantrea_kh_caminv/models/account_move.py:0
+msgid "Refused by CamInv: %s"
+msgstr "ត្រូវបានបដិសេធដោយ CamInv៖ %s"
+
+#. module: chantrea_kh_caminv
+#: model_terms:ir.ui.view,arch_db:chantrea_kh_caminv.vue_facture_caminv
+msgid "Send to CamInv"
+msgstr "ផ្ញើទៅ CamInv"
+
+#. module: chantrea_kh_caminv
+#: model:ir.model.fields.selection,name:chantrea_kh_caminv.selection__account_move__chantrea_caminv_etat__envoye
+msgid "Sent"
+msgstr "បានផ្ញើ"
+
+#. module: chantrea_kh_caminv
+#: model:ir.model.fields,field_description:chantrea_kh_caminv.field_account_bank_statement_line__chantrea_caminv_envoye_le model:ir.model.fields,field_description:chantrea_kh_caminv.field_account_move__chantrea_caminv_envoye_le
+msgid "Sent to CamInv on"
+msgstr "បានផ្ញើទៅ CamInv នៅ"
+
+#. module: chantrea_kh_caminv
+#: model:ir.model.fields,help:chantrea_kh_caminv.field_account_bank_statement_line__chantrea_caminv_statut model:ir.model.fields,help:chantrea_kh_caminv.field_account_move__chantrea_caminv_statut
+msgid "Status on CamInv: VALID, DELIVERED, ACCEPTED, REJECTED, PAID…"
+msgstr "ស្ថានភាពនៅលើ CamInv៖ VALID, DELIVERED, ACCEPTED, REJECTED, PAID…"
+
+#. module: chantrea_kh_caminv
+#: model:ir.model.fields.selection,name:chantrea_kh_caminv.selection__res_company__chantrea_caminv_environnement__sandbox
+msgid "Test (sandbox)"
+msgstr "សាកល្បង (sandbox)"
+
+#. module: chantrea_kh_caminv
+#. odoo-python
+#: code:addons/chantrea_kh_caminv/models/res_company.py:0
+msgid "This CamInv connection is not the one under way, or it has expired: start it again from the settings."
+msgstr "ការភ្ជាប់ CamInv នេះមិនមែនជាការភ្ជាប់កំពុងដំណើរការទេ ឬវាបានផុតកំណត់៖ សូមចាប់ផ្តើមម្តងទៀតពីការកំណត់។"
+
+#. module: chantrea_kh_caminv
+#: model:ir.model.fields.selection,name:chantrea_kh_caminv.selection__account_move__chantrea_caminv_etat__a_envoyer
+msgid "To send"
+msgstr "ត្រូវផ្ញើ"
