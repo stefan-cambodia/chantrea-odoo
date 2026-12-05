@@ -13,7 +13,7 @@ Les noms de pays ne sont pas listés : ils viennent du référentiel Unicode CLD
 Ordre conseillé : parties 1 et 2 d'abord (ce que chaque client voit sur ses documents
 et sur l'accueil), puis la partie 3.
 
-**0 / 2416 textes relus.**
+**0 / 2435 textes relus.**
 
 ## 1. Documents imprimés et pages Chantrea
 
@@ -131,7 +131,7 @@ Libellés des devis, factures, rapports d'intervention, tickets de caisse et pag
 
 Catégories de tickets, courriels, accueil de l'espace client… À corriger dans `addons/<module>/i18n/km.po`.
 
-0 / 1765 textes relus.
+0 / 1784 textes relus.
 
 | Statut | Khmer | Anglais | Module(s) |
 |---|---|---|---|
@@ -770,7 +770,7 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | ឡូត៍/លេខស៊េរី | Lot/Serial | home |
 | ⏳ à relire | ឡូត៍ | Lots | home |
 | ⏳ à relire | ឱសថដែលមានប្រាក់ចំណេញដុលទាប | Low margin medicines | home |
-| ⏳ à relire | តម្លៃទាបបំផុតក្នុងមួយឯកតា ក្នុងចំណោមអ្នកផ្គត់ផ្គង់ទាំងអស់នៃឱសថនេះ។ | Lowest price per unit among all the suppliers of this medicine. | home |
+| ⏳ à relire | តម្លៃទាបបំផុតក្នុងមួយឯកតា ក្នុងចំណោមអ្នកផ្គត់ផ្គង់ទាំងអស់នៃឱសថនេះ សម្រាប់ឱសថស្ថាននេះ។ | Lowest price per unit among all the suppliers of this medicine, for this pharmacy. | home |
 | ⏳ à relire | តម្លៃទាបបំផុតក្នុងមួយឯកតារបស់អ្នកផ្គត់ផ្គង់ផ្សេងទៀត៖ ការទិញចុងក្រោយក្នុង 12 ខែចុងក្រោយ ឬតារាងតម្លៃ។ | Lowest price per unit of another supplier: last purchase in the last 12 months or price list. | home |
 | ⏳ à relire | ប្រាក់ចំណេញដុល (%) | Margin (%) | home |
 | ⏳ à relire | ប្រាក់ចំណេញដុលនៃតម្លៃលក់ធៀបនឹងតម្លៃចុងក្រោយរបស់អ្នកផ្គត់ផ្គង់នេះ (តារាងតម្លៃ បើមិនទាន់មានការទិញ)។ | Margin of the sale price over the last price of this supplier (price list without purchase). | home |
@@ -879,6 +879,7 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | ការលក់ជាឥណទានឱ្យអតិថិជនដែលមានវិក្កយបត្រយឺតលើសពីនេះ ត្រូវការការយល់ព្រមពីឱសថការី (0៖ មិនពិនិត្យ)។ | A credit sale to a customer with an invoice overdue by more than this needs a pharmacist's approval (0: no check). | home |
 | ⏳ à relire | ចំនួនទឹកប្រាក់ជាឥណទានដែលឱសថការីបានយល់ព្រម (ចុះហត្ថលេខាដោយសញ្ញាសម្គាល់)។ | Amount on credit approved by the pharmacist (signed by the token). | home |
 | ⏳ à relire | ចំនួនទឹកប្រាក់ជំពាក់ | Amount owed | home |
+| ⏳ à relire | វិក្កយបត្រមួយរបស់អតិថិជននេះហួសកាលកំណត់។ | An invoice of this customer is overdue. | home |
 | ⏳ à relire | អនុវត្តនៅម៉ាស៊ីនគិតលុយនៃឱសថស្ថាននីមួយៗ នៅពេលជ្រើសរើសអតិថិជននេះ (ដូចគ្នាគ្រប់សាខា)។ | Applied at the till of every pharmacy when this customer is chosen (the same in all branches). | home |
 | ⏳ à relire | យល់ព្រមបន្ទាប់ពី | Approval after | home |
 | ⏳ à relire | ជ្រើសរើសអតិថិជនអាជីពដែលទិញជាឥណទាន។ | Choose the professional customer who buys on credit. | home |
@@ -948,6 +949,8 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | ការរំលឹកលើកទី២ (ថ្ងៃយឺត) | Second reminder (days overdue) | home |
 | ⏳ à relire | របាយការណ៍គណនី | Statement of account | home |
 | ⏳ à relire | របាយការណ៍គណនី – {{ object.name }} | Statement of account – {{ object.name }} | home |
+| ⏳ à relire | ម៉ាស៊ីនគិតលុយគ្មានអ៊ីនធឺណិត៖ មិនអាចពិនិត្យបំណុលរបស់អតិថិជនបានទេ។ | The till is offline: the customer's debt cannot be checked. | home |
+| ⏳ à relire | ការលក់នេះលើសដែនកំណត់ឥណទានរបស់អតិថិជន។ | This sale goes over the customer's credit limit. | home |
 | ⏳ à relire | សមតុល្យមិនទាន់បង់នៃគណនីអតិថិជននៅគ្រប់ឱសថស្ថាន បូកការលក់ជាឥណទាននៃវគ្គដែលមិនទាន់បិទ។ | Unpaid balance of the customer account in every pharmacy, plus the credit sales of sessions not yet closed. | home |
 | ⏳ à relire | អតិថិជនដើរចូល | a walk-in customer | home |
 | ⏳ à relire | ថ្ងៃយឺត | days overdue | home |
@@ -983,8 +986,9 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | %s៖ ឱសថតាមវេជ្ជបញ្ជាត្រូវបានលក់ដោយគ្មានវេជ្ជបញ្ជា ឬការលើកលែងដែលបានអនុម័ត។ | %s: prescription medicine sold without a prescription or an approved exception. | home |
 | ⏳ à relire | %s៖ ត្រូវបានលក់ដោយគ្មានការចុះបញ្ជីត្រឹមត្រូវនៅក្រសួង (វីសា)។ | %s: sold without a valid Ministry registration (visa). | home |
 | ⏳ à relire | (អ្នកជំងឺ ៣០ ថ្ងៃចុងក្រោយ) | (patient, last 30 days) | home |
-| ⏳ à relire | លេខ 6 ដល់ 12 ខ្ទង់ ដែលឱសថការីវាយបញ្ចូល ដើម្បីអនុម័តវេជ្ជបញ្ជា ឬការអនុញ្ញាតពិសេសនៅបេឡា។ ពិនិត្យដោយម៉ាស៊ីនមេ មិនដែលផ្ញើទៅបេឡាទេ ៖ ខុសពីលេខ PIN របស់បេឡា។ | 6 to 12 digits, typed by the pharmacist to approve a prescription or an exception at the till. Checked by the server, never sent to the till: different from the till PIN. | home |
-| ⏳ à relire | មានលេខកូដផ្ទៀងផ្ទាត់រួចហើយ។ គ្មានលេខកូដផ្ទៀងផ្ទាត់ ៖ ការអនុម័តនៅបេឡាមិនត្រូវបានពិនិត្យដោយម៉ាស៊ីនមេទេ។ | A validation code is set. No validation code: approvals at the till are not checked by the server. | home |
+| ⏳ à relire | លេខ 6 ដល់ 12 ខ្ទង់ ដែលឱសថការីវាយបញ្ចូលដើម្បីយល់ព្រមវេជ្ជបញ្ជា ឬការលើកលែងនៅម៉ាស៊ីនគិតលុយ និងដោយបុគ្គលិកណាម្នាក់ដែលបិទម៉ាស៊ីនគិតលុយដែលមានគម្លាតសាច់ប្រាក់។ ត្រូវបានផ្ទៀងផ្ទាត់ដោយម៉ាស៊ីនមេ មិនដែលផ្ញើទៅម៉ាស៊ីនគិតលុយទេ៖ ខុសពីលេខ PIN របស់ម៉ាស៊ីនគិតលុយ។ | 6 to 12 digits, typed by the pharmacist to approve a prescription or an exception at the till, and by any employee who closes a till with a cash difference. Checked by the server, never sent to the till: different from the till PIN. | home |
+| ⏳ à relire | ៖ បុគ្គលិកដែលបិទម៉ាស៊ីនគិតលុយទទួលខុសត្រូវចំពោះវា។ គាត់បញ្ជាក់ដោយលេខកូដផ្ទៀងផ្ទាត់របស់គាត់។ | : the employee who closes the till is responsible for it. They confirm with their validation code. | home |
+| ⏳ à relire | បានកំណត់លេខកូដផ្ទៀងផ្ទាត់។ គ្មានលេខកូដផ្ទៀងផ្ទាត់៖ ការយល់ព្រម និងការបិទម៉ាស៊ីនគិតលុយ មិនត្រូវបានផ្ទៀងផ្ទាត់ដោយម៉ាស៊ីនមេទេ។ | A validation code is set. No validation code: approvals and closings at the till are not checked by the server. | home |
 | ⏳ à relire | ការផ្តល់ឱសថដែលមាន uuid នេះមានរួចហើយ។ | A dispensing with this uuid already exists. | home |
 | ⏳ à relire | ការបញ្ចុះតម្លៃច្រើនជាងនេះលើជួរមួយ ត្រូវការការយល់ព្រមពីឱសថការីនៅម៉ាស៊ីនគិតលុយ។ 0៖ គ្មានការត្រួតពិនិត្យ។ | A larger discount on a line needs the approval of a pharmacist at the till. 0: no control. | home |
 | ⏳ à relire | ឱសថការីត្រូវយល់ព្រមលើការបញ្ចុះតម្លៃ ឬការសងប្រាក់វិញនេះ ប៉ុន្តែគ្មានឱសថការីត្រូវបានកំណត់នៅម៉ាស៊ីនគិតលុយនេះទេ។ | A pharmacist must approve this discount or refund, but no pharmacist is set up on this till. | home |
@@ -1012,16 +1016,21 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | ពុម្ពអក្សរទាំងពីរត្រូវបានបញ្ចូលក្នុងបញ្ជរគិតប្រាក់ ដូច្នេះបង្កាន់ដៃបោះពុម្ពដូចគ្នានៅលើគ្រប់ឧបករណ៍។ | Both fonts are embedded in the till, so receipts print the same on every device. | home |
 | ⏳ à relire | ប្រអប់ / បន្ទះ | Box / blister | home |
 | ⏳ à relire | តាមលំនាំដើម ឱសថការីដែលបានចូលបញ្ជរគិតប្រាក់ អនុម័តវេជ្ជបញ្ជាដោយមិនចាំបាច់វាយលេខ PIN ម្តងទៀត។ | By default, a pharmacist logged in at the till approves prescriptions without typing their PIN again. | home |
+| ⏳ à relire | គម្លាតសាច់ប្រាក់ | Cash difference of | home |
 | ⏳ à relire | គម្លាតសាច់ប្រាក់ %(value)s នៅ %(session)s | Cash difference of %(value)s at %(session)s | home |
 | ⏳ à relire | អ្នកគិតលុយ | Cashiers | home |
 | ⏳ à relire | ពិនិត្យមុនពេលលក់ | Check before selling | home |
 | ⏳ à relire | ពិនិត្យការលក់ %s | Check the sale %s | home |
 | ⏳ à relire | បានពិនិត្យ លក់ | Checked, sell | home |
 | ⏳ à relire | សូមជ្រើសរើសឱសថការីដែលអនុម័ត។ | Choose the pharmacist who approves. | home |
+| ⏳ à relire | សូមជ្រើសរើសអ្នកបិទម៉ាស៊ីនគិតលុយ ហើយវាយលេខកូដផ្ទៀងផ្ទាត់របស់គាត់។ | Choose who closes the till and type their validation code. | home |
 | ⏳ à relire | ជំងឺរ៉ាំរ៉ៃ ការមានផ្ទៃពោះ ការព្យាបាលបច្ចុប្បន្ន… | Chronic conditions, pregnancy, current treatments… | home |
+| ⏳ à relire | បិទដោយគ្មានលេខកូដ | Close without a code | home |
 | ⏳ à relire | បិទដោយ | Closed by | home |
 | ⏳ à relire | លេខកូដបានពិនិត្យដោយម៉ាស៊ីនមេ | Code checked by the server | home |
 | ⏳ à relire | ឈ្មោះទូទៅបំបែកដោយក្បៀស ឧ. amoxicillin, aspirin។ បញ្ជរគិតប្រាក់ព្រមានមុនពេលលក់។ | Comma-separated generic names, e.g. amoxicillin, aspirin. The till warns before selling them. | home |
+| ⏳ à relire | បញ្ជាក់ ហើយបិទ | Confirm and close | home |
+| ⏳ à relire | បានបញ្ជាក់ដោយលេខកូដ | Confirmed by code | home |
 | ⏳ à relire | បានបញ្ជាក់ដោយអ្នកគិតលុយ ប៉ុន្តែ Bakong មិនបង្ហាញទេ៖ សូមពិនិត្យក្នុងកម្មវិធីធនាគារ។ | Confirmed by the cashier, but Bakong does not show them: check them in the banking app. | home |
 | ⏳ à relire | បានយល់ព្រមនៅ | Consent given on | home |
 | ⏳ à relire | យល់ព្រមឱ្យរក្សាទុកទិន្នន័យសុខភាព | Consent to keep health data | home |
@@ -1092,6 +1101,7 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | សារធាតុញៀន និងចិត្តសាស្ត្រ៖ វេជ្ជបញ្ជាដែលឱសថការីអនុម័ត គ្មានការលើកលែង។ | Narcotics and psychotropics: prescription approved by a pharmacist, no exception. | home |
 | ⏳ à relire | សារធាតុញៀន៖ ត្រូវមានវេជ្ជបញ្ជាជានិច្ច | Narcotics: prescription always required | home |
 | ⏳ à relire | លេខកូដថ្មី (6 ដល់ 12 ខ្ទង់) | New code (6 to 12 digits) | home |
+| ⏳ à relire | គ្មានបុគ្គលិកណាម្នាក់នៃម៉ាស៊ីនគិតលុយនេះមានលេខកូដផ្ទៀងផ្ទាត់ទេ៖ គម្លាតនឹងត្រូវរាយការណ៍ថាមិនទាន់បញ្ជាក់។ | No employee of this till has a validation code: the difference will be reported as not confirmed. | home |
 | ⏳ à relire | គ្មានឱសថស្មើនឹង %s ក្នុងស្តុកទេ។ | No equivalent of %s in stock. | home |
 | ⏳ à relire | មិនអនុញ្ញាតការលើកលែងសម្រាប់សារធាតុញៀន ឬចិត្តសាស្ត្រទេ៖ ត្រូវមានវេជ្ជបញ្ជា។ | No exception is allowed for a narcotic or psychotropic: a prescription is required. | home |
 | ⏳ à relire | គ្មានស្លាក | No labels | home |
@@ -1163,6 +1173,7 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | ការសងប្រាក់វិញរបស់ %(employee)s៖ %(share)s %% នៃការលក់ | Refunds of %(employee)s: %(share)s %% of their sales | home |
 | ⏳ à relire | ចាំបាច់ | Required | home |
 | ⏳ à relire | ចាំបាច់៖ ការលក់ត្រូវការវេជ្ជបញ្ជា ឬការលើកលែងដែលឱសថការីអនុម័ត។ ស្រេចចិត្ត៖ បញ្ជរគិតប្រាក់ស្នើឱ្យកត់ត្រាវេជ្ជបញ្ជា ការលក់អាចបន្តដោយគ្មានវា។ មិនសួរ៖ គ្មានអ្វីនៅបញ្ជរគិតប្រាក់ទេ។ | Required: the sale needs a prescription or an exception approved by a pharmacist. Optional: the till offers to record the prescription, the sale can go on without it. Not asked: nothing at the till. | home |
+| ⏳ à relire | អ្នកទទួលខុសត្រូវ៖ %s មិនបានបញ្ជាក់ដោយលេខកូដផ្ទៀងផ្ទាត់ទេ។ | Responsible: %s, not confirmed by a validation code. | home |
 | ⏳ à relire | អត្រាប្រាក់រៀល | Riel rate | home |
 | ⏳ à relire | ការបង្គត់ប្រាក់រៀល | Riel rounding | home |
 | ⏳ à relire | ប្រាក់រៀលនៅបញ្ជរគិតប្រាក់ | Riels at the till | home |
@@ -1178,6 +1189,7 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | ក្រដាសប្រាក់រៀលតូចបំផុតដែលអាប់ឱ្យ។ ចំនួនត្រូវបង់ជារៀលត្រូវបង្គត់ឡើង ប្រាក់អាប់ជារៀលត្រូវបង្គត់ទៅជិតបំផុត។ | Smallest riel note given back. Amounts to pay in riels are rounded up to it, change in riels to the nearest. | home |
 | ⏳ à relire | ក្រដាសប្រាក់រៀលតូចបំផុតដែលអាប់ឱ្យ៖ ចំនួនត្រូវបង់ជារៀលត្រូវបង្គត់ឡើង។ | Smallest riel note given back: amounts to pay in riels are rounded up to it. | home |
 | ⏳ à relire | មិនអាចបោះពុម្ពស្លាកចេញឱសថបានទេ៖ %s | The dispensing labels could not be printed: %s | home |
+| ⏳ à relire | បុគ្គលិកដែលបានបិទម៉ាស៊ីនគិតលុយបានបញ្ជាក់ដោយលេខកូដផ្ទៀងផ្ទាត់របស់គាត់ (ផ្ទៀងផ្ទាត់ដោយម៉ាស៊ីនមេ)។ បើមិនដូច្នោះទេ៖ បុគ្គលិកដែលបានចូលម៉ាស៊ីនគិតលុយ ដោយប្រើតែលេខ PIN ប៉ុណ្ណោះ។ | The employee who closed the till confirmed with their validation code (checked by the server). Otherwise: the employee logged in at the till, with the till PIN only. | home |
 | ⏳ à relire | អត្រាថេររបស់បញ្ជរគិតប្រាក់ត្រូវធំជាងសូន្យ។ | The fixed till rate must be greater than zero. | home |
 | ⏳ à relire | អ្នកជំងឺយល់ព្រមឱ្យឱសថស្ថានរក្សាទុកអាឡែស៊ី និងកំណត់ចំណាំសុខភាពរបស់ខ្លួន។ | The patient agrees that the pharmacy keeps their allergies and health notes. | home |
 | ⏳ à relire | លេខកូដផ្ទៀងផ្ទាត់របស់ឱសថការីត្រូវបានពិនិត្យដោយម៉ាស៊ីនមេពេលអនុម័ត។ មិនបានពិនិត្យ ៖ បានអនុម័តពេលគ្មានអ៊ីនធឺណិតដោយលេខ PIN បេឡា (ឬមុន D43)។ | The pharmacist's validation code was checked by the server when approving. Not checked: approved offline with the till PIN (or before D43). | home |
@@ -1189,9 +1201,13 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | លេខកូដផ្ទៀងផ្ទាត់ត្រូវមានពី 6 ដល់ 12 ខ្ទង់។ | The validation code must have 6 to 12 digits. | home |
 | ⏳ à relire | ឱសថទាំងនេះត្រូវការវេជ្ជបញ្ជា ឬការលើកលែងដែលឱសថការីអនុម័ត៖ %s។ សូមដកចេញ ហើយបន្ថែមម្តងទៀតដើម្បីបញ្ចូល។ | These medicines need a prescription or an exception approved by a pharmacist: %s. Remove them and add them again to enter it. | home |
 | ⏳ à relire | បុគ្គលិកនេះមិនអាចអនុម័តការចែកចាយនៅទីនេះបានទេ។ | This employee cannot approve dispensings here. | home |
+| ⏳ à relire | បុគ្គលិកនេះមិនធ្វើការនៅឱសថស្ថាននេះទេ។ | This employee does not work in this pharmacy. | home |
+| ⏳ à relire | បុគ្គលិកនេះមិនមានលេខកូដផ្ទៀងផ្ទាត់ទេ។ | This employee has no validation code. | home |
 | ⏳ à relire | ឱសថការីនេះគ្មានលេខ PIN ទេ៖ សូមកំណត់នៅលើបុគ្គលិក (ផ្ទាំងការកំណត់ធនធានមនុស្ស)។ | This pharmacist has no PIN: set it on the employee (HR Settings tab). | home |
 | ⏳ à relire | ឱសថការីនេះគ្មានលេខកូដផ្ទៀងផ្ទាត់ទេ ៖ សូមកំណត់វានៅលើទម្រង់បុគ្គលិក។ | This pharmacist has no validation code: set it on the employee form. | home |
+| ⏳ à relire | វគ្គនេះត្រូវបានបិទរួចហើយ។ | This session is already closed. | home |
 | ⏳ à relire | តែលេខ PIN បេឡាប៉ុណ្ណោះ (មិនណែនាំ) | Till PIN only (not recommended) | home |
+| ⏳ à relire | លេខកូដខុសច្រើនដងពេក៖ បុគ្គលិកនេះត្រូវបានរារាំង 15 នាទី។ | Too many wrong codes: this employee is blocked for 15 minutes. | home |
 | ⏳ à relire | លេខកូដខុសច្រើនពេក ៖ ឱសថការីនេះត្រូវបានបិទ 15 នាទី។ | Too many wrong codes: this pharmacist is blocked for 15 minutes. | home |
 | ⏳ à relire | ការយល់ព្រមមិនស្គាល់។ | Unknown approval. | home |
 | ⏳ à relire | ការអនុម័តត្រូវបានបិទរហូតដល់ | Validation blocked until | home |
@@ -1201,6 +1217,7 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | សញ្ញាសម្គាល់ការអនុម័ត | Validation token | home |
 | ⏳ à relire | ពិនិត្យដោយម៉ាស៊ីនមេពេលបេឡាមានអ៊ីនធឺណិត | Verified by the server when the till is online | home |
 | ⏳ à relire | អ្វីដែលឱសថការីបានយល់ព្រម៖ ការបញ្ចុះតម្លៃធំបំផុត (%) និងចំនួនប្រាក់ប្រគល់វិញ (មិនរួមពន្ធ) « បញ្ចុះតម្លៃ/ប្រគល់វិញ »។ | What the pharmacist approved: largest discount (%) and refunded amount (excl. tax), « discount/refund ». | home |
+| ⏳ à relire | តើនរណាបិទម៉ាស៊ីនគិតលុយ? | Who closes the till? | home |
 | ⏳ à relire | លេខ PIN មិនត្រឹមត្រូវ។ | Wrong PIN. | home |
 | ⏳ à relire | លេខកូដផ្ទៀងផ្ទាត់ខុស។ | Wrong validation code. | home |
 | ⏳ à relire | លេខកូដផ្ទៀងផ្ទាត់ខុស | Wrong validation codes | home |
@@ -1274,7 +1291,7 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | ឡូត៍ទាំងអស់ | All lots | home |
 | ⏳ à relire | ស្តុកទាំងអស់ | All stock | home |
 | ⏳ à relire | បានដាក់ដាច់ដោយឡែករួចហើយ | Already in quarantine | home |
-| ⏳ à relire | ឱសថស្ថានផ្សេងដែលលក់ផលិតផលនេះលឿនជាង ៖ ការផ្ទេរអាចសង្គ្រោះឡូត៍បាន។ | Another pharmacy that sells this product faster: a transfer could save the lot. | home |
+| ⏳ à relire | ឱសថស្ថានមួយផ្សេងទៀតរបស់អ្នកលក់ផលិតផលនេះលឿនជាង៖ ការផ្ទេរអាចជួយសង្គ្រោះឡូត៍នេះបាន។ | Another of your pharmacies that sells this product faster: a transfer could save the lot. | home |
 | ⏳ à relire | ថ្នាំអង់ទីប៊ីយ៉ូទិក | Antibiotics | home |
 | ⏳ à relire | បានអនុវត្តលើស្តុក | Applied to stock | home |
 | ⏳ à relire | ត្រូវអនុម័តលើសពី | Approval above | home |
@@ -1398,6 +1415,7 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | ការរំលឹកផុតកំណត់បានផ្ញើ | Expiry reminder sent | home |
 | ⏳ à relire | ការរំលឹកផុតកំណត់ | Expiry reminders | home |
 | ⏳ à relire | ហានិភ័យផុតកំណត់ | Expiry risk | home |
+| ⏳ à relire | ឱសថស្ថានដែលលក់លឿនជាង (បច្ចេកទេស) | Faster pharmacies (technical) | home |
 | ⏳ à relire | ស្រី | Female | home |
 | ⏳ à relire | បំពេញកំណត់ហេតុពីកន្លែងដាក់ដាច់ដោយឡែក បញ្ជាក់នៅចំពោះមុខសាក្សី រួចបោះពុម្ពសម្រាប់ចុះហត្ថលេខា។ ឡូត៍ចេញពីស្តុក និងពីតម្លៃស្តុក ៖ សារធាតុញៀនបង្ហាញក្នុងបញ្ជី។ | Fill the report from the quarantine, validate it in front of the witness, print it for signatures. The lots leave the stock and its value; narcotics appear in the register. | home |
 | ⏳ à relire | ការរំលឹកផុតកំណត់លើកទី១ (ថ្ងៃ) | First expiry alert (days) | home |
@@ -1625,6 +1643,7 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | ស្នើសុំស្តុក | Request stock | home |
 | ⏳ à relire | ស្នើសុំស្តុកពីឱសថស្ថានផ្សេង | Request stock from another pharmacy | home |
 | ⏳ à relire | ចាំបាច់ នៅពេលបំផ្លាញសារធាតុញៀន ឬចិត្តសាស្ត្រ។ | Required when narcotics or psychotropics are destroyed. | home |
+| ⏳ à relire | អ្នកទទួលខុសត្រូវមិនទាន់បញ្ជាក់ | Responsible not confirmed | home |
 | ⏳ à relire | លទ្ធផល | Result | home |
 | ⏳ à relire | បំពេញស្តុកដោយ | Resupplied by | home |
 | ⏳ à relire | ការប្រគល់វិញរៀបចំដោយ %(user)s៖ %(lots)s | Return prepared by %(user)s: %(lots)s | home |
