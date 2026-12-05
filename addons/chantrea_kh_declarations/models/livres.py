@@ -85,7 +85,9 @@ class ChantreaDeclarationFiscale(models.Model):
     def _fichier_livres(self):
         """Classeur Excel (octets) : feuilles « Purchases » et « Sales »."""
         tampon = io.BytesIO()
-        classeur = xlsxwriter.Workbook(tampon, {"in_memory": True})
+        # Textes écrits comme du texte : un nom de client « =HYPERLINK(…) » ne devient pas une formule (K5).
+        classeur = xlsxwriter.Workbook(tampon, {"in_memory": True, "strings_to_formulas": False,
+                                                "strings_to_urls": False})
         gras = classeur.add_format({"bold": True, "text_wrap": True, "valign": "top", "bg_color": "#EEEEEE",
                                     "border": 1})
         date_fmt = classeur.add_format({"num_format": "dd/mm/yyyy"})
@@ -128,6 +130,7 @@ class ChantreaDeclarationFiscale(models.Model):
         """Télécharge les livres des achats et des ventes du mois (pièce jointe de la déclaration)."""
         self.ensure_one()
         self._verifier_comptable()
+        self._verifier_societes()
         piece = self.env["ir.attachment"].create({
             "name": f"Purchases-Sales {self.company_id.name} {self.date_debut.strftime('%Y-%m')}.xlsx",
             "datas": base64.b64encode(self._fichier_livres()),

@@ -77,6 +77,15 @@ class AccountMove(models.Model):
             move.chantrea_total_khr = valeurs.get("total_khr", 0.0)
             move.chantrea_total_usd = valeurs.get("total_usd", 0.0)
 
+    def write(self, vals):
+        # Taux d'une pièce validée : figé (il fait les riels de la facture et de la déclaration T7001) ; seule la
+        # validation l'écrit (audit du lot 20, K6).
+        if not self.env.su and {"chantrea_taux_khr", "chantrea_taux_date", "chantrea_taux_source"} & set(vals) \
+                and self.filtered(lambda m: m.state == "posted"):
+            raise UserError(self.env._("The USD/KHR rate of a posted entry cannot be changed: reset it to draft "
+                                       "first."))
+        return super().write(vals)
+
     # ------------------------------------------------------------------
     # Validation : contrôle du type et taux figé
     # ------------------------------------------------------------------
@@ -87,7 +96,7 @@ class AccountMove(models.Model):
             move._chantrea_verifier_taux_disponible()
         posted = super()._post(soft)
         for move in posted.filtered(lambda m: m._chantrea_est_facture_client()):
-            move._chantrea_fixer_taux()
+            move.sudo()._chantrea_fixer_taux()
         return posted
 
     def _chantrea_trouver_taux(self):

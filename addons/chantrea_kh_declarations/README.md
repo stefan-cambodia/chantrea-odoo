@@ -37,9 +37,17 @@ du mois précédent est repris de la déclaration validée du mois précédent (
 
 ## Validation
 
-*Validate* recalcule sur les écritures du moment, fige la déclaration et pose la date de verrouillage fiscale
-(`tax_lock_date`) de la société mère à la fin du mois — elle vaut pour les branches : Odoo reporte alors une nouvelle
-facture avec taxes sur la période suivante. *Reset to draft* rouvre la déclaration sans reculer le verrouillage.
+*Validate* (mois terminé seulement) recalcule sur les écritures du moment, fige la déclaration et pose la date de
+verrouillage fiscale (`tax_lock_date`) de la société mère à la fin du mois — elle vaut pour les branches : Odoo
+reporte alors une nouvelle facture avec taxes sur la période suivante. *Reset to draft* rouvre la déclaration ; si
+c'est la dernière validée, le verrouillage revient à la fin de la déclaration validée précédente (Odoo Community n'a
+pas d'écran pour reculer cette date).
+
+Droits (audit du lot 20) : préparer, calculer, valider, imprimer, sortir les livres et ouvrir le détail d'une case
+sont réservés aux administrateurs de la comptabilité qui ont la société **et toutes ses branches** ; la déclaration se
+voit quand la société mère est cochée, et une ligne d'annexe seulement quand sa branche l'est aussi. État, chiffres et
+validation ne s'écrivent que par les boutons ; les cases sont en lecture seule. Le taux USD/KHR d'une pièce validée
+ne se modifie plus (`chantrea_kh_facture`).
 PDF khmer / anglais (libellés khmers de `l10n_kh`), montants en riels.
 
 ## Livres des achats et des ventes (D91)

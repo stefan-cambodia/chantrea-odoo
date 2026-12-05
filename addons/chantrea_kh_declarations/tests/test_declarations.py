@@ -11,8 +11,8 @@ from odoo.tests import TransactionCase, new_test_user, tagged
 MOIS = date(2025, 3, 1)
 
 
-@tagged("post_install", "-at_install", "chantrea")
-class TestDeclarations(TransactionCase):
+class DeclarationsCase(TransactionCase):
+    """Société, branche, taxes, partenaires et factures du mois (aussi pour tests/test_audit_lot20.py)."""
 
     @classmethod
     def setUpClass(cls):
@@ -68,6 +68,11 @@ class TestDeclarations(TransactionCase):
         self.facture(self.particulier, 30.0, self.tva_vente, societe=self.branche)
         # Facture fournisseur : Odoo la passe en comptabilité au dernier jour du mois (taux du 31/03 : 4 020).
         self.facture(self.fournisseur, 40.0, self.tva_achat, type_="in_invoice")
+
+
+
+@tagged("post_install", "-at_install", "chantrea")
+class TestDeclarations(DeclarationsCase):
 
     def test_t7001_cases_et_riels(self):
         self.ventes_du_mois()

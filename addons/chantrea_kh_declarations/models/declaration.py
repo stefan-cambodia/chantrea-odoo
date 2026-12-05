@@ -5,6 +5,8 @@ par le moteur de `formulaire.py`, avec une annexe par branche. Validée, elle es
 les taxes (`tax_lock_date` de la société mère, qui vaut pour ses branches).
 """
 import logging
+from datetime import timedelta
+
 from dateutil.relativedelta import relativedelta
 
 from odoo import api, fields, models
@@ -20,6 +22,10 @@ CASE_AUTRES_TAXES = ("KH_T7001_2_7", "tax")
 CASE_ACOMPTE = ("KH_T7001_3_1_1", "tax")
 CASE_CREDIT_PRECEDENT = ("KH_T7001_3_1_2", "tax")
 CASE_CREDIT_REPORTE = ("KH_T7001_3_1_4", "tax")
+# Écrits par le calcul et la validation seulement (audit du lot 20, K2) : une déclaration « validée » à la main,
+# jamais calculée, au nom d'un autre, est refusée.
+CHAMPS_SERVEUR = {"state", "calcule_le", "valide_le", "valide_par_id", "taux_fin", "chiffre_affaires_usd",
+                  "chiffre_affaires_khr", "ligne_ids", "annexe_ids"}
 
 
 class ChantreaDeclarationFiscale(models.Model):
@@ -111,15 +117,29 @@ class ChantreaDeclarationFiscale(models.Model):
                                            form=declaration.type.upper(),
                                            month=declaration.date_debut.strftime("%m/%Y")))
 
+    @api.constrains("acompte_taux", "acompte_khr", "credit_precedent_khr", "autres_taxes_khr")
+    def _check_montants(self):
+        for declaration in self:
+            if min(declaration.acompte_taux, declaration.acompte_khr, declaration.credit_precedent_khr,
+                   declaration.autres_taxes_khr) < 0 or declaration.acompte_taux > 100:
+                raise ValidationError(self.env._("The amounts entered cannot be negative, nor the prepayment rate "
+                                                 "above 100 %."))
+
     @api.model_create_multi
     def create(self, vals_list):
         self._verifier_comptable()
         for vals in vals_list:
+            if not self.env.su and CHAMPS_SERVEUR & set(vals):
+                raise AccessError(self.env._("Status, figures and validation of a return are written by its "
+                                             "buttons only."))
             if vals.get("company_id"):
                 vals["company_id"] = self.env["res.company"].browse(vals["company_id"]).root_id.id
         return super().create(vals_list)
 
     def write(self, vals):
+        if not self.env.su and (CHAMPS_SERVEUR | {"company_id"}) & set(vals):
+            raise AccessError(self.env._("Status, figures and validation of a return are written by its buttons "
+                                         "only."))
         if self.filtered(lambda d: d.state == "done") and set(vals) - {"note", "message_main_attachment_id"}:
             raise UserError(self.env._("A validated return cannot be changed. Reset it to draft first."))
         return super().write(vals)
@@ -132,6 +152,19 @@ class ChantreaDeclarationFiscale(models.Model):
     def _verifier_comptable(self):
         if not (self.env.su or self.env.user.has_group(COMPTABLES)):
             raise AccessError(self.env._("Only an accounting administrator can prepare a tax return."))
+
+    def _verifier_societes(self):
+        """Calculer, valider, imprimer, sortir les livres, ouvrir le détail : réservé à qui a la société et toutes
+        ses branches (K3, K4) — un comptable d'une seule branche ne voit pas les chiffres des autres ni ne verrouille
+        leur mois."""
+        if self.env.su:
+            return
+        for declaration in self:
+            manquantes = declaration._societes().filtered("active") - self.env.user.company_ids
+            if manquantes:
+                raise AccessError(self.env._("%(name)s covers companies you do not have access to: %(companies)s.",
+                                             name=declaration.name,
+                                             companies=", ".join(manquantes.mapped("name"))))
 
     # ------------------------------------------------------------------
     # Calcul
@@ -177,6 +210,7 @@ class ChantreaDeclarationFiscale(models.Model):
     def action_calculer(self):
         """Calcule (ou recalcule) les cases d'après les écritures validées du mois."""
         self._verifier_comptable()
+        self._verifier_societes()
         for declaration in self:
             if declaration.state == "done":
                 raise UserError(self.env._("A validated return cannot be computed again."))
@@ -235,9 +269,15 @@ class ChantreaDeclarationFiscale(models.Model):
     def action_valider(self):
         """Fige la déclaration et verrouille le mois pour les taxes (société mère et branches)."""
         self._verifier_comptable()
+        self._verifier_societes()
+        aujourd_hui = fields.Date.context_today(self)
         for declaration in self:
             if declaration.state != "draft":
                 continue
+            if declaration.date_fin >= aujourd_hui:
+                # Verrouiller un mois pas terminé bloquerait toute écriture avec taxe (clôtures de caisse, factures)
+                # dans toutes les pharmacies (K3).
+                raise UserError(self.env._("%s can only be validated once the month is over.", declaration.name))
             declaration._calculer()  # sur les écritures du moment
             societe = declaration.company_id.sudo()
             if not societe.tax_lock_date or societe.tax_lock_date < declaration.date_fin:
@@ -249,15 +289,27 @@ class ChantreaDeclarationFiscale(models.Model):
         return True
 
     def action_brouillon(self):
-        """Remise en brouillon (correction) : la date de verrouillage reste ; le comptable la recule dans les réglages
-        s'il doit corriger des écritures."""
+        """Remise en brouillon (correction) : si cette déclaration est la dernière validée, le verrouillage des taxes
+        revient à la fin de la précédente (Odoo Community n'a pas d'écran pour reculer la date) ; sinon il reste."""
         self._verifier_comptable()
+        self._verifier_societes()
         for declaration in self.filtered(lambda d: d.state == "done"):
             super(ChantreaDeclarationFiscale, declaration.sudo()).write({"state": "draft"})
-            declaration.message_post(body=self.env._("Return reset to draft."))
+            societe = declaration.company_id.sudo()
+            autres = self.sudo().search([("company_id", "=", societe.id), ("state", "=", "done"),
+                                         ("id", "!=", declaration.id)])
+            if societe.tax_lock_date == declaration.date_fin and not autres.filtered(
+                    lambda d: d.date_fin >= declaration.date_fin):
+                societe.tax_lock_date = max(autres.mapped("date_fin"), default=False)
+                declaration.message_post(body=self.env._(
+                    "Return reset to draft; taxes unlocked from %s.",
+                    (declaration.date_debut).strftime("%d/%m/%Y")))
+            else:
+                declaration.message_post(body=self.env._("Return reset to draft."))
         return True
 
     def action_imprimer(self):
+        self._verifier_societes()
         return self.env.ref("chantrea_kh_declarations.action_rapport_declaration").report_action(self)
 
 
@@ -286,6 +338,7 @@ class ChantreaDeclarationLigne(models.Model):
         """Lignes d'écriture de la case (étiquettes de ses expressions, ventes classées selon l'acheteur)."""
         self.ensure_one()
         declaration = self.declaration_id
+        declaration._verifier_societes()
         expressions = self.report_line_id.expression_ids.filtered(lambda e: e.engine == "tax_tags")
         if not expressions:
             raise UserError(self.env._("This box is computed from other boxes or entered: it has no entries."))
