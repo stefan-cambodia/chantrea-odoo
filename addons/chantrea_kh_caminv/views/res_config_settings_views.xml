@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.chantrea.caminv</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="account.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@name='default_taxes_setting_container']" position="after">
+                <block title="CamInv (Cambodian e-invoicing)" id="chantrea_caminv" groups="base.group_system">
+                    <setting string="Credentials" help="Given by the GDDE (General Department of Digital Economy) once the company is registered on CamInv. Without them, nothing is sent.">
+                        <div class="content-group">
+                            <div class="row mt8"><label for="chantrea_caminv_environnement" class="col-lg-4 o_light_label"/><field name="chantrea_caminv_environnement"/></div>
+                            <div class="row"><label for="chantrea_caminv_url" class="col-lg-4 o_light_label"/><field name="chantrea_caminv_url"/></div>
+                            <div class="row"><label for="chantrea_caminv_client_id" class="col-lg-4 o_light_label"/><field name="chantrea_caminv_client_id"/></div>
+                            <div class="row"><label for="chantrea_caminv_client_secret" class="col-lg-4 o_light_label"/><field name="chantrea_caminv_client_secret" password="True"/></div>
+                        </div>
+                    </setting>
+                    <setting string="Connection" help="Customer invoices and credit notes of customers with a VAT number are sent to CamInv every 15 minutes once connected; the verification QR code is printed on the invoice.">
+                        <div class="content-group">
+                            <div invisible="not chantrea_caminv_actif">
+                                <i class="fa fa-check text-success"/> <field name="chantrea_caminv_nom" class="oe_inline"/>
+                                (<field name="chantrea_caminv_endpoint_id" class="oe_inline"/>)
+                            </div>
+                            <button name="action_chantrea_caminv_connecter" type="object" string="Connect to CamInv" class="btn-link" icon="fa-plug"
+                                    invisible="chantrea_caminv_actif"/>
+                            <button name="action_chantrea_caminv_deconnecter" type="object" string="Disconnect" class="btn-link"
+                                    invisible="not chantrea_caminv_actif" confirm="Forget the CamInv connection? Invoices are no longer sent."/>
+                        </div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

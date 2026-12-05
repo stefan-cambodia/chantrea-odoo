@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- QR code du lien de vérification CamInv sous les totaux de la facture khmère (D94). -->
+    <template id="document_facture_kh_caminv" inherit_id="chantrea_kh_facture.document_facture_kh">
+        <xpath expr="//div[hasclass('ck-bas')]" position="after">
+            <table t-if="o.chantrea_caminv_lien" class="ck-khqr">
+                <tr>
+                    <td class="ck-khqr-image">
+                        <img t-att-src="'/report/barcode/?barcode_type=QR&amp;value=%s&amp;width=140&amp;height=140' % quote_plus(o.chantrea_caminv_lien)" alt="CamInv"/>
+                    </td>
+                    <td class="ck-khqr-texte">
+                        <span class="km">វិក្កយបត្រអេឡិចត្រូនិក CamInv — ស្កេនដើម្បីផ្ទៀងផ្ទាត់</span>
+                        <span class="en">CamInv e-invoice — scan to verify</span>
+                        <div><small t-out="o.chantrea_caminv_document_id"/></div>
+                    </td>
+                </tr>
+            </table>
+        </xpath>
+    </template>
+</odoo>
