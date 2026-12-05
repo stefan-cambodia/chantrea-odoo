@@ -33,6 +33,10 @@ prévu ici.
   ventes à crédit (mensuelle par défaut, ou à chaque vente), délai de retard avant accord (60 jours),
   relances (15, 30, 60 jours) ; vérifier que le taux USD/KHR du jour est saisi (facture du 1ᵉʳ du mois).
   Fidélité : *Pharmacies › Configuration › Loyalty programs* (jamais sur les médicaments).
+- Tiers payant (lot 17) : *Pharmacies › Third-party payers › Third-party payers* — un organisme par contrat
+  (partenaire facturé avec son adresse courriel, taux, plafonds, ordonnance exigée, classes exclues, délai de
+  paiement), par un manager ; dans les réglages, le compte de charge des refus passés en perte. Les cartes
+  des patients se saisissent sur leur fiche (onglet *Third-party payers*), par un pharmacien.
 - Achats (lot 15) : réglages *Purchases* — marge minimale sur les achats (0 % : alerte quand le prix
   d'achat atteint le prix de vente), écart « fournisseur moins cher » (5 %), relance des avoirs (30 jours).
   Le pharmacien prépare les demandes de prix, seul un manager confirme ; les tarifs des fournisseurs
@@ -114,6 +118,12 @@ par un ajustement d'inventaire : registre des stupéfiants et valeur du stock pa
   employé « manager access » de la caisse), motif obligatoire au-delà de 2 $ d'écart ;
   imprimer le rapport de clôture. Puis déposer les espèces à la banque (*Stock and registers ›
   Bank deposits*, bordereau).
+- Tiers payant : à la caisse, choisir le patient puis **Third-party payer** (la part de l'organisme se met
+  seule, le patient paie le reste) ; demander la carte et vérifier sa validité. Le 1ᵉʳ du mois, les
+  bordereaux sont préparés (*Third-party payers › Statements*) : les relire, **Send** ; au paiement de
+  l'organisme, rapprocher son règlement des lignes de son compte client ; une vente refusée :
+  **Refused sales** sur le bordereau (reprise sur le patient ou perte). Les ventes signalées sont dans
+  *Third-party sales* (filtre *To check*).
 - Chaque semaine : lire le résumé du lundi (ou *Pharmacies › Dashboard*), puis *Reporting › Cash
   differences*, *KHQR payments*, *Discounts and refunds*.
 - Réception d'une commande fournisseur : **Scan boxes** (codes GS1 des boîtes) ou saisie du lot et de la
