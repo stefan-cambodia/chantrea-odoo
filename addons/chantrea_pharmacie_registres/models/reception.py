@@ -11,6 +11,8 @@ import logging
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError
 
+from odoo.addons.chantrea_pharmacie.models.outils import refuser_champs_serveur
+
 _logger = logging.getLogger(__name__)
 
 # Motifs d'un retour au fournisseur (D48), choisis dans l'assistant et gardés sur le transfert.
@@ -49,7 +51,22 @@ class StockPicking(models.Model):
 
     @staticmethod
     def _chantrea_cle(ligne):
-        return f"{ligne.product_id.id}|{ligne.lot_id.name or ligne.lot_name or ''}|{ligne.expiration_date or ''}"
+        # La quantité en fait partie : un accord pour 2 boîtes ne vaut pas pour 200 (audit du lot 16).
+        return (f"{ligne.product_id.id}|{ligne.lot_id.name or ligne.lot_name or ''}|{ligne.expiration_date or ''}"
+                f"|{ligne.quantity}")
+
+    # Accord du pharmacien : écrit seulement par action_chantrea_accepter_courtes (audit du lot 16).
+    _CHANTREA_CHAMPS_SERVEUR = ("chantrea_courtes_acceptees", "chantrea_courtes_acceptees_par")
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        for valeurs in vals_list:
+            refuser_champs_serveur(self, valeurs, self._CHANTREA_CHAMPS_SERVEUR)
+        return super().create(vals_list)
+
+    def write(self, vals):
+        refuser_champs_serveur(self, vals, self._CHANTREA_CHAMPS_SERVEUR)
+        return super().write(vals)
 
     def _chantrea_controle_reception(self):
         """(refus, courtes) : lignes refusées avec leur motif, lignes à péremption courte non acceptées."""
@@ -93,6 +110,15 @@ class StockPicking(models.Model):
 
     def _sanity_check(self, separate_pickings=True):
         super()._sanity_check(separate_pickings=separate_pickings)
+        self._chantrea_verifier_reception()
+
+    def _action_done(self):
+        # Odoo saute _sanity_check quand le contexte contient skip_sanity_check (fourni par l'appelant) :
+        # le contrôle est refait ici, où il ne peut pas être évité (audit du lot 16).
+        self._chantrea_verifier_reception()
+        return super()._action_done()
+
+    def _chantrea_verifier_reception(self):
         for transfert in self:
             if not transfert._chantrea_reception_pharmacie():
                 continue

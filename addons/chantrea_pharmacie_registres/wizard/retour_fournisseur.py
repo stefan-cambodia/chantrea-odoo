@@ -79,6 +79,10 @@ class ChantreaRetourFournisseur(models.TransientModel):
                 raise UserError(self.env._("%(lot)s: only %(qty)s in this location.",
                                            lot=ligne.lot_id.name, qty=ligne.quant_id.quantity))
         lignes.quant_id.check_access("read")
+        # L'assistant peut être créé par un appel direct : pharmacie accessible, lots de cette pharmacie.
+        self.pharmacie_id.check_access("read")
+        if lignes.quant_id.filtered(lambda q: q.location_id.warehouse_id != self.pharmacie_id.sudo().warehouse_id):
+            raise AccessError(self.env._("These lots are not in the stock of %s.", self.pharmacie_id.name))
         pharmacie = self.pharmacie_id.sudo()
         entrepot = pharmacie.warehouse_id
         destination = self.partner_id.property_stock_supplier or self.env.ref("stock.stock_location_suppliers")

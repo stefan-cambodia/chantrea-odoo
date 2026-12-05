@@ -49,8 +49,9 @@ class ChantreaRisquePeremption(models.Model):
     moyenne_suggeree = fields.Float(string="Sold per day there", digits=(16, 2), aggregator=None)
 
     @api.model
-    def _chantrea_recalculer(self):
-        """Toutes les pharmacies : lots vendables (non périmés, hors quarantaine) d'après la couverture."""
+    def _chantrea_recalculer(self, pharmacies=None):
+        """Lots vendables (non périmés, hors quarantaine) d'après la couverture : toutes les pharmacies, ou
+        celles données (bouton : celles de l'utilisateur, audit du lot 16)."""
         maintenant = fields.Datetime.now()
         Couverture = self.env["chantrea.couverture.stock"].sudo()
         moyennes = {(ligne.pharmacie_id, ligne.product_id): ligne.moyenne_jour
@@ -59,7 +60,9 @@ class ChantreaRisquePeremption(models.Model):
         for (pharmacie, produit), moyenne in moyennes.items():
             meilleures.setdefault(produit, []).append((moyenne, pharmacie))
         lignes = []
-        for pharmacie in self.env["chantrea.pharmacie"].sudo().search([]):
+        if pharmacies is None:
+            pharmacies = self.env["chantrea.pharmacie"].sudo().search([])
+        for pharmacie in pharmacies.sudo():
             stock = pharmacie.warehouse_id.lot_stock_id
             quants = self.env["stock.quant"].sudo().search([
                 ("location_id", "child_of", stock.id), ("quantity", ">", 0), ("lot_id.expiration_date", ">", maintenant)])
@@ -83,12 +86,12 @@ class ChantreaRisquePeremption(models.Model):
                         "pharmacie_suggeree_id": autres[-1][1].id if autres else False,
                         "moyenne_suggeree": autres[-1][0] if autres else 0.0,
                     })
-        self.sudo().search([]).unlink()
+        self.sudo().search([("pharmacie_id", "in", pharmacies.ids)]).unlink()
         self.sudo().create(lignes)
         _logger.info("Risque de péremption recalculé : %d lot(s) à risque.", len(lignes))
 
     def action_recalculer(self):
         if not (self.env.su or self.env.user.has_group("chantrea_pharmacie.groupe_pharmacien")):
             raise AccessError(self.env._("Only a pharmacist can recompute the expiry risk."))
-        self._chantrea_recalculer()
+        self._chantrea_recalculer(self.env["chantrea.pharmacie"].search([("company_id", "in", self.env.companies.ids)]))
         return {"type": "ir.actions.client", "tag": "soft_reload"}

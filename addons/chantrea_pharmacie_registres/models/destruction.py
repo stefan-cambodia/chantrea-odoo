@@ -11,6 +11,8 @@ import logging
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError
 
+from odoo.addons.chantrea_pharmacie.models.outils import refuser_champs_serveur, verifier_pharmacie_accessible
+
 _logger = logging.getLogger(__name__)
 
 METHODES = [("incineration", "Incineration"), ("authority", "Handed to the health authority"),
@@ -51,6 +53,26 @@ class ChantreaDestruction(models.Model):
             destruction.contient_stupefiant = any(
                 ligne.product_id.product_tmpl_id.chantrea_delivrance == "stupefiant" for ligne in destruction.ligne_ids)
 
+    # Écrits seulement par les actions (audit du lot 16) ; un procès-verbal validé ou annulé est figé.
+    _CHAMPS_SERVEUR = ("state", "name", "pharmacien_id", "scrap_ids")
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        for valeurs in vals_list:
+            refuser_champs_serveur(self, valeurs, self._CHAMPS_SERVEUR)
+            verifier_pharmacie_accessible(self, valeurs)
+        return super().create(vals_list)
+
+    def write(self, vals):
+        refuser_champs_serveur(self, vals, self._CHAMPS_SERVEUR)
+        verifier_pharmacie_accessible(self, vals)
+        self._verifier_brouillon()
+        return super().write(vals)
+
+    def _verifier_brouillon(self):
+        if not self.env.su and self.filtered(lambda d: d.state != "draft"):
+            raise UserError(self.env._("A validated or cancelled destruction report cannot be changed."))
+
     def _verifier_pharmacien(self):
         if not (self.env.su or self.env.user.has_group("chantrea_pharmacie.groupe_pharmacien")):
             raise AccessError(self.env._("Only a pharmacist can prepare or validate a destruction."))
@@ -82,13 +104,14 @@ class ChantreaDestruction(models.Model):
                 raise UserError(self.env._("Narcotics are destroyed in front of a representative of the health "
                                            "authority: enter their name."))
             destruction.check_access("write")
-            pharmacie = destruction.pharmacie_id.sudo()
+            destruction = destruction.sudo()
+            pharmacie = destruction.pharmacie_id
             for ligne in lignes:
                 ligne._verifier_disponible()
             Rebut = self.env["stock.scrap"].sudo().with_company(pharmacie.company_id)
             for ligne in lignes:
                 produit = ligne.product_id.with_company(pharmacie.company_id)
-                ligne.cout_unitaire = produit.standard_price
+                ligne.sudo().cout_unitaire = produit.standard_price
                 rebut = Rebut.create({
                     "product_id": produit.id, "product_uom_id": produit.uom_id.id, "scrap_qty": ligne.quantite,
                     "lot_id": ligne.lot_id.id, "location_id": ligne.location_id.id,
@@ -108,7 +131,8 @@ class ChantreaDestruction(models.Model):
         self._verifier_pharmacien()
         if self.filtered(lambda d: d.state != "draft"):
             raise UserError(self.env._("A validated destruction cannot be cancelled: the goods are gone."))
-        self.state = "cancel"
+        self.check_access("write")
+        self.sudo().state = "cancel"
         return True
 
     def action_imprimer(self):
@@ -166,6 +190,26 @@ class ChantreaDestructionLigne(models.Model):
             if quant:
                 self.location_id = quant.location_id
                 self.quantite = self.quantite or quant.quantity
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        for valeurs in vals_list:
+            refuser_champs_serveur(self, valeurs, ("cout_unitaire",))
+        lignes = super().create(vals_list)
+        lignes.destruction_id._verifier_brouillon()
+        return lignes
+
+    def write(self, vals):
+        refuser_champs_serveur(self, vals, ("cout_unitaire",))
+        self.destruction_id._verifier_brouillon()
+        resultat = super().write(vals)
+        self.destruction_id._verifier_brouillon()  # ligne déplacée vers un procès-verbal validé
+        return resultat
+
+    @api.ondelete(at_uninstall=False)
+    def _unlink_brouillon(self):
+        if self.destruction_id.filtered(lambda d: d.state == "done"):
+            raise UserError(self.env._("A validated destruction report cannot be changed."))
 
     def _verifier_disponible(self):
         quantite = sum(self.env["stock.quant"].sudo().search([
