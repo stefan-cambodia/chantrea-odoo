@@ -17,6 +17,8 @@ import math
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError
 
+from odoo.addons.chantrea_pharmacie.models.outils import refuser_champs_serveur
+
 _logger = logging.getLogger(__name__)
 
 LIVRAISONS = [("repartie", "One pharmacy receives and distributes"),
@@ -81,7 +83,30 @@ class ChantreaAchatGroupe(models.Model):
     def create(self, vals_list):
         for vals in vals_list:
             vals["name"] = self.env["ir.sequence"].next_by_code("chantrea.achat.groupe") or "/"
-        return super().create(vals_list)
+        achats = super().create(vals_list)
+        achats._verifier_pharmacies_de_l_utilisateur()
+        return achats
+
+    def write(self, vals):
+        resultat = super().write(vals)
+        if {"pharmacie_ids", "pharmacie_reception_id", "ligne_ids"} & set(vals):
+            self._verifier_pharmacies_de_l_utilisateur()
+        return resultat
+
+    def _verifier_pharmacies_de_l_utilisateur(self):
+        """Les actions de l'achat travaillent en sudo (commandes, transferts) : toutes ses pharmacies doivent être
+        celles de l'utilisateur, et chaque ligne pour une pharmacie de l'achat (audit du lot 16)."""
+        if self.env.su:
+            return
+        for achat in self.sudo():
+            pharmacies = achat.pharmacie_ids | achat.pharmacie_reception_id | achat.ligne_ids.pharmacie_id
+            interdites = pharmacies.filtered(lambda p: p.company_id not in self.env.user.company_ids)
+            if interdites:
+                raise AccessError(self.env._("You have no access to %s.", ", ".join(interdites.mapped("name"))))
+            hors_achat = achat.ligne_ids.pharmacie_id - achat.pharmacie_ids
+            if hors_achat:
+                raise UserError(self.env._("%s is not one of the pharmacies of this purchase.",
+                                           ", ".join(hors_achat.mapped("name"))))
 
     @api.constrains("livraison", "pharmacie_reception_id", "pharmacie_ids")
     def _check_pharmacie_reception(self):
@@ -226,10 +251,10 @@ class ChantreaAchatGroupe(models.Model):
                     "Some purchase prices leave a margin below the minimum: tick \"I accept the prices with a low "
                     "margin\" or change them."))
             if marges:
-                marges.write({"chantrea_prix_acceptes_par": self.env.user.id,
-                              "chantrea_prix_acceptes_le": fields.Datetime.now()})
+                marges.sudo().write({"chantrea_prix_acceptes_par": self.env.user.id,
+                                     "chantrea_prix_acceptes_le": fields.Datetime.now()})
             for commande in commandes:
-                commande.with_company(commande.company_id).with_context(chantrea_prix_acceptes=True).button_confirm()
+                commande.with_company(commande.company_id).button_confirm()
             achat.message_post(body=self.env._("Orders confirmed: %s", ", ".join(commandes.mapped("name"))))
         return True
 
@@ -401,6 +426,19 @@ class ChantreaAchatGroupeLigne(models.Model):
 
     _unique_produit_pharmacie = models.Constraint(
         "UNIQUE(achat_id, product_id, pharmacie_id)", "A medicine appears once per pharmacy in a grouped purchase.")
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        lignes = super().create(vals_list)
+        lignes.achat_id._verifier_pharmacies_de_l_utilisateur()
+        return lignes
+
+    def write(self, vals):
+        refuser_champs_serveur(self, vals, ("quantite_repartie",))
+        resultat = super().write(vals)
+        if {"pharmacie_id", "achat_id"} & set(vals):
+            self.achat_id._verifier_pharmacies_de_l_utilisateur()
+        return resultat
 
     @api.depends("quantite_repartie", "achat_id.livraison", "achat_id.commande_ids.order_line.qty_received")
     def _compute_quantite_recue(self):

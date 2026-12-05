@@ -12,6 +12,8 @@ from datetime import timedelta
 
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError
+
+from odoo.addons.chantrea_pharmacie.models.outils import refuser_champs_serveur
 from odoo.tools import format_date
 
 _logger = logging.getLogger(__name__)
@@ -98,11 +100,37 @@ class ChantreaAvoirFournisseur(models.Model):
         ids = self.search([("state", "in", ("attendu", "partiel"))]).filtered("en_retard").ids
         return [("id", "in" if (operator == "=") == value else "not in", ids)]
 
+    # Le pharmacien rattache les avoirs reçus, choisit le suivi et le motif d'abandon ; le reste vient du retour
+    # et des actions (audit du lot 16).
+    _CHAMPS_SERVEUR = ("name", "pharmacie_id", "partner_id", "picking_id", "date", "ligne_ids", "montant_attendu",
+                       "montant_recu", "reste", "abandonne", "state", "relance_le")
+
     @api.model_create_multi
     def create(self, vals_list):
+        if not self.env.su:
+            raise AccessError(self.env._("An expected supplier credit is created when a return is validated."))
         for vals in vals_list:
             vals["name"] = self.env["ir.sequence"].sudo().next_by_code("chantrea.avoir.fournisseur") or "/"
         return super().create(vals_list)
+
+    def write(self, vals):
+        refuser_champs_serveur(self, vals, self._CHAMPS_SERVEUR)
+        if not self.env.su and "motif_abandon" in vals and self.filtered("abandonne"):
+            raise UserError(self.env._("The reason of a written-off credit cannot be changed."))
+        return super().write(vals)
+
+    @api.constrains("facture_ids")
+    def _check_factures(self):
+        """Un avoir rattaché est un avoir de ce fournisseur, dans cette pharmacie : sinon n'importe quel avoir
+        comptabilisé ferait passer l'avoir attendu pour reçu."""
+        for avoir in self:
+            etrangeres = avoir.facture_ids.filtered(
+                lambda f: f.move_type != "in_refund" or f.company_id != avoir.company_id
+                or f.commercial_partner_id != avoir.partner_id.commercial_partner_id)
+            if etrangeres:
+                raise UserError(self.env._("%(moves)s: not a credit note of %(supplier)s in this pharmacy.",
+                                           moves=", ".join(etrangeres.mapped("display_name")),
+                                           supplier=avoir.partner_id.display_name))
 
     # Création au retour
 
@@ -189,14 +217,16 @@ class ChantreaAvoirFournisseur(models.Model):
         for avoir in self:
             if not avoir.motif_abandon:
                 raise UserError(self.env._("Enter the reason for writing off this credit (it becomes a loss)."))
-            avoir.abandonne = True
+            avoir.check_access("write")
+            avoir.sudo().abandonne = True
             avoir.activity_unlink(["mail.mail_activity_data_todo"])
         return True
 
     def action_reprendre(self):
         if not (self.env.su or self.env.user.has_group("chantrea_pharmacie.groupe_manager")):
             raise AccessError(self.env._("Only a pharmacies manager can write off a supplier credit."))
-        self.write({"abandonne": False})
+        self.check_access("write")
+        self.sudo().write({"abandonne": False})
         return True
 
     def action_voir_factures(self):

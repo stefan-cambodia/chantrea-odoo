@@ -22,11 +22,11 @@ class ChantreaConfirmationPrix(models.TransientModel):
         commande = self.order_id
         commande._chantrea_verifier_manager()
         lignes = commande.order_line.filtered("chantrea_alerte_marge")
-        commande.write({"chantrea_prix_acceptes_par": self.env.user.id,
-                        "chantrea_prix_acceptes_le": fields.Datetime.now()})
+        commande.sudo().write({"chantrea_prix_acceptes_par": self.env.user.id,
+                               "chantrea_prix_acceptes_le": fields.Datetime.now()})
         commande.message_post(body=self.env._(
             "Purchase prices accepted by %(user)s despite a low margin: %(lines)s", user=self.env.user.name,
             lines="; ".join(f"{l.product_id.display_name} ({l.chantrea_marge:.1f} %)" for l in lignes)))
         _logger.info("Commande %s : prix acceptés par %s malgré une marge faible (%d lignes).", commande.name,
                      self.env.user.login, len(lignes))
-        return commande.with_context(chantrea_prix_acceptes=True).button_confirm()
+        return commande.button_confirm()

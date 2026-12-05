@@ -7,12 +7,25 @@ D78 : marge sur le prix de vente public sous un seuil : ligne signalée, prix ac
       à la confirmation (nom et date notés sur la commande).
 """
 import logging
+from contextvars import ContextVar
 
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError
 from odoo.tools import float_compare
 
+from odoo.addons.chantrea_pharmacie.models.outils import refuser_champs_serveur
+
 _logger = logging.getLogger(__name__)
+
+# Confirmation en cours par un manager (button_approve, après son contrôle) : variable du serveur, que
+# l'appelant ne peut pas fournir, contrairement au contexte (audit du lot 16).
+CONFIRMATION_MANAGER = ContextVar("chantrea_confirmation_manager", default=False)
+# Écrits seulement par l'application : acceptation des prix (D78), achat groupé (D76).
+CHAMPS_SERVEUR = ("chantrea_prix_acceptes_par", "chantrea_prix_acceptes_le", "chantrea_achat_groupe_id")
+ETATS_CONFIRMES = ("to approve", "purchase", "done")
+# Ce qui change ce que l'on achète ou son prix, sur une ligne de commande.
+CHAMPS_LIGNE_ACHAT = {"product_id", "product_qty", "product_uom_qty", "product_uom_id", "price_unit",
+                      "technical_price_unit", "discount", "tax_ids", "order_id"}
 
 
 class PurchaseOrder(models.Model):
@@ -49,12 +62,38 @@ class PurchaseOrder(models.Model):
                 "Only a pharmacies manager can confirm a purchase order of a pharmacy. "
                 "Send the request for quotation to a manager."))
 
+    def _chantrea_confirmation_libre(self):
+        """Hors confirmation par un manager, un pharmacien ne fait pas passer une commande de pharmacie à
+        « confirmée » par une simple écriture (D75, audit du lot 16)."""
+        return self.env.su or CONFIRMATION_MANAGER.get() or self.env.user.has_group("chantrea_pharmacie.groupe_manager")
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            refuser_champs_serveur(self, vals, CHAMPS_SERVEUR)
+            if vals.get("state") in ETATS_CONFIRMES and not self._chantrea_confirmation_libre():
+                raise AccessError(self.env._("A purchase order is confirmed with its button."))
+        return super().create(vals_list)
+
+    def write(self, vals):
+        refuser_champs_serveur(self, vals, CHAMPS_SERVEUR)
+        if vals.get("state") in ETATS_CONFIRMES and not self._chantrea_confirmation_libre() \
+                and self.filtered("chantrea_pharmacie_id"):
+            raise AccessError(self.env._(
+                "Only a pharmacies manager can confirm a purchase order of a pharmacy. "
+                "Send the request for quotation to a manager."))
+        return super().write(vals)
+
+    def button_draft(self):
+        # Prix acceptés pour une commande remise en brouillon : à accepter de nouveau (D78).
+        self.sudo().write({"chantrea_prix_acceptes_par": False, "chantrea_prix_acceptes_le": False})
+        return super().button_draft()
+
     def button_confirm(self):
         a_confirmer = self.filtered(lambda c: c.state in ("draft", "sent"))
         a_confirmer._chantrea_verifier_manager()
         a_accepter = a_confirmer.filtered(
-            lambda c: c.chantrea_pharmacie_id and c.chantrea_alerte_marge
-            and not self.env.context.get("chantrea_prix_acceptes"))
+            lambda c: c.chantrea_pharmacie_id and c.chantrea_alerte_marge and not c.chantrea_prix_acceptes_par)
         if a_accepter:
             if len(self) > 1:
                 raise UserError(self.env._(
@@ -65,7 +104,17 @@ class PurchaseOrder(models.Model):
 
     def button_approve(self, force=False):
         self._chantrea_verifier_manager()
-        resultat = super().button_approve(force=force)
+        # Appelé directement, button_approve ne doit pas confirmer des prix à marge trop faible non acceptés (D78).
+        sans_accord = self.filtered(lambda c: c.chantrea_pharmacie_id and c.chantrea_alerte_marge
+                                    and not c.chantrea_prix_acceptes_par)
+        if sans_accord:
+            raise UserError(self.env._("%s: accept the purchase prices first (button Confirm Order).",
+                                       ", ".join(sans_accord.mapped("name"))))
+        jeton = CONFIRMATION_MANAGER.set(True)
+        try:
+            resultat = super().button_approve(force=force)
+        finally:
+            CONFIRMATION_MANAGER.reset(jeton)
         self.filtered(lambda c: c.state == "purchase" and c.chantrea_pharmacie_id)._chantrea_mettre_a_jour_tarifs()
         return resultat
 
@@ -138,6 +187,32 @@ class PurchaseOrderLine(models.Model):
     chantrea_meilleur_fournisseur_id = fields.Many2one("res.partner", string="Cheaper supplier",
                                                        compute="_compute_chantrea_prix")
     chantrea_alerte_prix = fields.Boolean(string="Cheaper elsewhere", compute="_compute_chantrea_prix")
+
+    def _chantrea_verifier_commande_ouverte(self, commandes, champs):
+        """Une commande de pharmacie confirmée ne change plus de produits, de quantités ni de prix, sauf par un
+        manager : sinon un pharmacien achèterait plus, ou plus cher, que ce qui a été confirmé (D75, D78)."""
+        if not (champs & CHAMPS_LIGNE_ACHAT) or commandes._chantrea_confirmation_libre():
+            return
+        confirmees = commandes.filtered(lambda c: c.state in ETATS_CONFIRMES and c.chantrea_pharmacie_id)
+        if confirmees:
+            raise AccessError(self.env._(
+                "%s: a confirmed order of a pharmacy is changed by a pharmacies manager.",
+                ", ".join(confirmees.mapped("name"))))
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        commandes = self.env["purchase.order"].browse({v["order_id"] for v in vals_list if v.get("order_id")})
+        self._chantrea_verifier_commande_ouverte(commandes, {"order_id"})
+        return super().create(vals_list)
+
+    def write(self, vals):
+        commandes = self.order_id | self.env["purchase.order"].browse(vals.get("order_id") or [])
+        self._chantrea_verifier_commande_ouverte(commandes, set(vals))
+        if {"price_unit", "discount", "product_uom_id", "product_id"} & set(vals):
+            # Prix changé après l'acceptation d'un manager : à accepter de nouveau (D78).
+            self.order_id.filtered(lambda c: c.state in ("draft", "sent") and c.chantrea_prix_acceptes_par).sudo().write(
+                {"chantrea_prix_acceptes_par": False, "chantrea_prix_acceptes_le": False})
+        return super().write(vals)
 
     @api.depends("price_unit", "discount", "product_id", "product_uom_id", "order_id.partner_id",
                  "order_id.currency_id", "order_id.company_id")

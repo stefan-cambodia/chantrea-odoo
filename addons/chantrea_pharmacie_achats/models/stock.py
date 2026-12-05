@@ -1,6 +1,8 @@
 """Réceptions des achats groupés (D76) : répartition entre pharmacies, valorisation au prix d'achat.
 Retours au fournisseur (D79) : avoir attendu à la validation."""
-from odoo import fields, models
+from odoo import api, fields, models
+
+from odoo.addons.chantrea_pharmacie.models.outils import refuser_champs_serveur
 
 
 class StockMove(models.Model):
@@ -10,6 +12,17 @@ class StockMove(models.Model):
         string="Grouped purchase price", digits="Product Price", copy=False,
         help="Arrival in a pharmacy of its share of a grouped purchase: valued at this purchase price per unit "
              "(currency of the company), not at the cost of the pharmacy.")
+
+    # Posé par la répartition d'un achat groupé (sudo) ; jamais à la main : il fixe la valeur du stock.
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            refuser_champs_serveur(self, vals, ("chantrea_prix_achat",))
+        return super().create(vals_list)
+
+    def write(self, vals):
+        refuser_champs_serveur(self, vals, ("chantrea_prix_achat",))
+        return super().write(vals)
 
     def _get_value_from_quotation(self, quantity, at_date=None):
         if self.purchase_line_id or not self.chantrea_prix_achat:
