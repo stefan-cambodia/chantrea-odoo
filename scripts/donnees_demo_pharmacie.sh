@@ -13,6 +13,7 @@
 #         CHANTREA_ENV=.env.pharmacie scripts/donnees_demo_pharmacie.sh --achats       # lot 15 seul
 #         CHANTREA_ENV=.env.pharmacie scripts/donnees_demo_pharmacie.sh --tiers        # lot 17 seul
 #         CHANTREA_ENV=.env.pharmacie scripts/donnees_demo_pharmacie.sh --fiscal       # lot 18 seul
+#         CHANTREA_ENV=.env.pharmacie scripts/donnees_demo_pharmacie.sh --distance     # lot 19 seul
 #         DEMO_JOURS=60 … (nombre de jours d'historique, 42 par défaut)
 # Ne jamais lancer sur un serveur.
 set -euo pipefail
@@ -62,6 +63,10 @@ if [ "${1:-}" = "--fiscal" ]; then
   shell < scripts/lib/donnees_demo_pharmacie_fiscal.py
   exit 0
 fi
+if [ "${1:-}" = "--distance" ]; then
+  shell < scripts/lib/donnees_demo_pharmacie_distance.py
+  exit 0
+fi
 if [ "${1:-}" = "--tiers" ]; then
   shell < scripts/lib/donnees_demo_pharmacie_tiers.py
   exit 0
@@ -89,3 +94,5 @@ echo "Tiers payant (lot 17)…"
 shell < scripts/lib/donnees_demo_pharmacie_tiers.py
 echo "Déclarations fiscales (lot 18)…"
 shell < scripts/lib/donnees_demo_pharmacie_fiscal.py
+echo "Commandes à distance (lot 19)…"
+shell < scripts/lib/donnees_demo_pharmacie_distance.py
