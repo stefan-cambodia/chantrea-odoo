@@ -10,6 +10,7 @@ from dateutil.relativedelta import relativedelta
 
 from odoo import api, fields, models
 from odoo.exceptions import AccessError
+from odoo.fields import Domain
 from odoo.tools import format_amount, formatLang
 from odoo.tools.misc import babel_locale_parse, get_lang
 from odoo.tools.safe_eval import safe_eval
@@ -173,16 +174,18 @@ class ChantreaPharmacie(models.Model):
         stupéfiants pas comptés depuis plus d'un mois."""
         resultat = {p.id: defaultdict(float) for p in pharmacies}
         Quant = self.env["stock.quant"].sudo()
-        for pharmacie, valeur in Quant._read_group(
-                [("chantrea_pharmacie_id", "in", pharmacies.ids), ("location_id.usage", "=", "internal"),
-                 ("quantity", "!=", 0)], ["chantrea_pharmacie_id"], ["value:sum"]):
-            resultat[pharmacie.id]["valeur_stock"] = valeur or 0.0
-        Couverture = self.env["chantrea.couverture.stock"].sudo()
-        for pharmacie, nombre in Couverture._read_group(self._domaine_ruptures(pharmacies), ["pharmacie_id"], ["__count"]):
-            resultat[pharmacie.id]["ruptures"] = nombre
-        for pharmacie, nombre in Couverture._read_group(
-                [("pharmacie_id", "in", pharmacies.ids), ("a_commander", "=", True)], ["pharmacie_id"], ["__count"]):
-            resultat[pharmacie.id]["a_commander"] = nombre
+        for pharmacie, valeur in self._valeur_du_stock(pharmacies).items():
+            resultat[pharmacie.id]["valeur_stock"] = valeur
+        # Ruptures et « à commander » en une lecture de la couverture (vue SQL calculée à chaque lecture).
+        for ligne in self.env["chantrea.couverture.stock"].sudo().search_fetch(
+                Domain.OR([self._domaine_ruptures(pharmacies),
+                           [("pharmacie_id", "in", pharmacies.ids), ("a_commander", "=", True)]]),
+                ["pharmacie_id", "medicament", "stock_vendable", "vendu_90", "a_commander"]):
+            valeurs = resultat[ligne.pharmacie_id.id]
+            if ligne.medicament and ligne.stock_vendable <= 0 and ligne.vendu_90 > 0:
+                valeurs["ruptures"] += 1
+            if ligne.a_commander:
+                valeurs["a_commander"] += 1
         for pharmacie, valeur in self.env["chantrea.risque.peremption"].sudo()._read_group(
                 [("pharmacie_id", "in", pharmacies.ids)], ["pharmacie_id"], ["valeur_a_risque:sum"]):
             resultat[pharmacie.id]["risque_peremption"] = valeur or 0.0
@@ -206,6 +209,31 @@ class ChantreaPharmacie(models.Model):
             valeurs["bientot_perimes"] = pharmacie.nb_lots_bientot_perimes
             valeurs["a_deposer"] = pharmacie.a_deposer_valeur
         return resultat
+
+    def _valeur_du_stock(self, pharmacies):
+        """{pharmacie: valeur du stock}. Odoo calcule la valeur quant par quant, en Python (champ non stocké) :
+        25 s pour une pharmacie de 1 500 médicaments (lot 16, PERFORMANCES.md). Au coût standard ou moyen, elle vaut
+        quantité × coût du produit dans la branche : quantités regroupées par produit, une lecture des coûts par
+        branche. Un produit au coût FIFO garde le calcul d'Odoo."""
+        Quant = self.env["stock.quant"].sudo()
+        domaine = [("chantrea_pharmacie_id", "in", pharmacies.ids), ("location_id.usage", "=", "internal"),
+                   ("quantity", "!=", 0), ("owner_id", "=", False)]
+        valeurs = defaultdict(float)
+        par_pharmacie = defaultdict(dict)
+        for pharmacie, produit, quantite in Quant._read_group(
+                domaine, ["chantrea_pharmacie_id", "product_id"], ["quantity:sum"]):
+            par_pharmacie[pharmacie][produit] = quantite
+        for pharmacie, quantites in par_pharmacie.items():
+            produits = self.env["product.product"].sudo().browse([p.id for p in quantites]).with_company(
+                pharmacie.company_id)
+            categories_fifo = produits.categ_id.filtered(lambda c: c.property_cost_method == "fifo")
+            fifo = produits.filtered(lambda p: p.categ_id in categories_fifo or p.lot_valuated)
+            for produit in produits - fifo:
+                valeurs[pharmacie] += quantites[produit] * produit.standard_price
+            if fifo:
+                valeurs[pharmacie] += sum(Quant.search(domaine + [("chantrea_pharmacie_id", "=", pharmacie.id),
+                                                                  ("product_id", "in", fifo.ids)]).mapped("value"))
+        return valeurs
 
     @staticmethod
     def _domaine_ruptures(pharmacies):
@@ -291,7 +319,7 @@ class ChantreaPharmacie(models.Model):
         definitions = [
             ("valeur_stock", _("Stock value"), "monetaire", None,
              self._action("chantrea_pharmacie_registres.action_valeur_stock",
-                          [("chantrea_pharmacie_id", "in", pharmacies.ids)])),
+                          [("pharmacie_id", "in", pharmacies.ids)])),
             ("ruptures", _("Out of stock"), "nombre", "danger",
              self._action(couverture, self._domaine_ruptures(pharmacies))),
             ("a_commander", _("To order"), "nombre", "warning",

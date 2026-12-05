@@ -56,11 +56,18 @@ class TestRapports(VenteCaisseCase):
     def test_valeur_du_stock_par_pharmacie(self):
         self.amoxicilline.standard_price = 0.06
         action = self.env.ref("chantrea_pharmacie_registres.action_valeur_stock")
-        Quant = self.env["stock.quant"]
-        domaine = safe_eval(action.domain)
-        groupes = dict(Quant._read_group(domaine + [("product_id", "=", self.amoxicilline.id)],
-                                         ["chantrea_pharmacie_id"], ["quantity:sum"]))
-        self.assertEqual(groupes, {self.pp: 180})
+        Valeur = self.env[action.res_model]
+        domaine = safe_eval(action.domain) + [("product_id", "=", self.amoxicilline.id)]
+        groupes = {pharmacie: (quantite, valeur) for pharmacie, quantite, valeur in Valeur._read_group(
+            domaine, ["pharmacie_id"], ["quantite:sum", "valeur:sum"])}
+        self.assertEqual(set(groupes), {self.pp})
+        quantite, valeur = groupes[self.pp]
+        self.assertEqual(quantite, 180)
+        # Même valeur que le calcul d'Odoo (quant par quant), en une requête (lot 16).
+        quants = self.env["stock.quant"].search([("product_id", "=", self.amoxicilline.id),
+                                                 ("chantrea_pharmacie_id", "=", self.pp.id),
+                                                 ("location_id.usage", "=", "internal")])
+        self.assertAlmostEqual(valeur, sum(quants.mapped("value")), places=2)
 
     def test_tableau_de_bord(self):
         self.ouvrir_session()

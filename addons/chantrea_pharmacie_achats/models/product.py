@@ -9,8 +9,8 @@ class ProductProduct(models.Model):
         self.ensure_one()
         produit = self.with_company(societe)
         taxes = produit.taxes_id._filter_taxes_by_company(societe)
-        if not taxes:
-            return produit.lst_price
+        if not taxes or not any(taxes.mapped("price_include")):
+            return produit.lst_price  # taxes en sus du prix : il est déjà hors taxes
         return taxes.compute_all(produit.lst_price, currency=societe.currency_id, product=produit)["total_excluded"]
 
     def _chantrea_marge(self, prix_achat, societe):

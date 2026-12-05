@@ -119,10 +119,19 @@ class ChantreaPrixFournisseur(models.Model):
     @api.depends("prix_reference", "dernier_prix", "tarif")
     def _compute_marge(self):
         societe = self.env.company
+        seuil = societe.chantrea_achat_marge_min
+        ventes = {}  # prix de vente hors taxes, une fois par médicament (plusieurs fournisseurs par médicament)
         for ligne in self:
+            produit = ligne.product_id
             prix = ligne.dernier_prix or ligne.tarif
-            vente, marge, faible = ligne.product_id._chantrea_marge(prix, societe) if ligne.product_id else (0, 0, False)
-            ligne.prix_vente, ligne.marge, ligne.marge_faible = vente, marge, faible
+            if produit not in ventes:
+                ventes[produit] = produit._chantrea_prix_vente_ht(societe) if produit else 0.0
+            vente = ventes[produit]
+            if vente <= 0 or prix <= 0:
+                ligne.prix_vente, ligne.marge, ligne.marge_faible = vente, 0.0, False
+                continue
+            marge = (vente - prix) / vente * 100.0  # même calcul que product._chantrea_marge (D78)
+            ligne.prix_vente, ligne.marge, ligne.marge_faible = vente, marge, marge < seuil - 1e-9 or prix >= vente
 
     def _search_marge_faible(self, operator, value):
         """D78 : médicaments dont le dernier prix d'achat d'un fournisseur laisse une marge sous le seuil."""

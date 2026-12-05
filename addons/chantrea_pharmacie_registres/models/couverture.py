@@ -1,6 +1,5 @@
 """Couverture du stock de chaque pharmacie, d'après ses ventes (lot 7)."""
-from odoo import api, fields, models, tools
-from odoo.fields import Domain
+from odoo import fields, models, tools
 
 JOURS_MOYENNE = 30
 # Saisons (D45) : l'an dernier, ventes des 30 jours qui viennent rapportées aux 30 jours passés. Ce rapport
@@ -38,6 +37,7 @@ class ChantreaCouvertureStock(models.Model):
         "stock.move": ["state", "product_qty", "date", "location_id", "location_dest_id", "product_id"],
         "stock.lot": ["expiration_date"],
         "chantrea.pharmacie": ["warehouse_id", "company_id", "active"],
+        "res.company": ["chantrea_reappro_delai"],
     }
 
     pharmacie_id = fields.Many2one("chantrea.pharmacie", string="Pharmacy", readonly=True)
@@ -64,28 +64,9 @@ class ChantreaCouvertureStock(models.Model):
     couverture_jours = fields.Float(string="Days of cover", digits=(16, 1), readonly=True, aggregator=None,
                                     help="Sellable stock divided by the expected sales per day. Empty: no sale in 30 days.")
     derniere_vente = fields.Datetime(string="Last sale", readonly=True)
-    a_commander = fields.Boolean(string="To order", compute="_compute_a_commander", search="_search_a_commander",
+    a_commander = fields.Boolean(string="To order", readonly=True,
                                  help="Sold, and the stock (with what is incoming) lasts less than the supplier lead time.")
     dormant = fields.Boolean(string="Dormant", readonly=True, help="In stock, no sale in 90 days.")
-
-    @api.depends("company_id.chantrea_reappro_delai")
-    def _compute_a_commander(self):
-        """Délai fournisseur de la pharmacie (réglage recopié sur sa branche)."""
-        for ligne in self:
-            ligne.a_commander = ligne.moyenne_prevue > 0 and (
-                ligne.stock_vendable + ligne.en_commande) < ligne.moyenne_prevue * ligne.company_id.chantrea_reappro_delai
-
-    def _search_a_commander(self, operator, value):
-        if operator not in ("=", "!=") or not isinstance(value, bool):
-            return NotImplemented
-        self.env.flush_all()  # ventes et stock encore en mémoire
-        self.env.cr.execute(f"""
-            SELECT c.id FROM {self._table} c JOIN res_company co ON co.id = c.company_id
-             WHERE c.moyenne_prevue > 0
-               AND c.stock_vendable + c.en_commande < c.moyenne_prevue * COALESCE(co.chantrea_reappro_delai, 0)""")
-        ids = [ligne[0] for ligne in self.env.cr.fetchall()]
-        positif = (operator == "=") == value
-        return Domain("id", "in" if positif else "not in", ids)
 
     def init(self):
         tools.drop_view_if_exists(self.env.cr, self._table)
@@ -97,96 +78,108 @@ class ChantreaCouvertureStock(models.Model):
                   JOIN stock_warehouse wh ON wh.id = ph.warehouse_id
                   JOIN stock_location stock ON stock.id = wh.lot_stock_id
                  WHERE ph.active
-            ), maintenant AS (
-                SELECT (now() AT TIME ZONE 'UTC') AS t
-            ), stock AS (
-                SELECT ph.pharmacie_id, q.product_id,
-                       SUM(q.quantity) FILTER (WHERE lot.expiration_date IS NULL
-                                                  OR lot.expiration_date > (SELECT t FROM maintenant)) AS vendable,
-                       SUM(q.quantity) FILTER (WHERE lot.expiration_date <= (SELECT t FROM maintenant)) AS perime
-                  FROM stock_quant q
-                  JOIN stock_location l ON l.id = q.location_id
+            ), lieux AS (
+                -- emplacements du stock de chaque pharmacie (sous son stock : la quarantaine n'en est pas) ;
+                -- précalculés une fois, puis joints par identifiant (lot 16 : performances)
+                SELECT l.id AS location_id, ph.pharmacie_id
+                  FROM stock_location l
                   JOIN pharmacies ph ON l.parent_path LIKE ph.chemin || '%%'
+            ), stock AS (
+                SELECT li.pharmacie_id, q.product_id,
+                       SUM(q.quantity) FILTER (WHERE lot.expiration_date IS NULL
+                                                  OR lot.expiration_date > (now() AT TIME ZONE 'UTC')) AS vendable,
+                       SUM(q.quantity) FILTER (WHERE lot.expiration_date <= (now() AT TIME ZONE 'UTC')) AS perime
+                  FROM stock_quant q
+                  JOIN lieux li ON li.location_id = q.location_id
              LEFT JOIN stock_lot lot ON lot.id = q.lot_id
-                 GROUP BY ph.pharmacie_id, q.product_id
+                 WHERE q.quantity <> 0
+                 GROUP BY li.pharmacie_id, q.product_id
             ), mouvements AS (
-                -- ventes (quantité positive) et retours (négative) ; « avant » / « apres » : l'an dernier,
-                -- les 30 jours avant et après la date d'aujourd'hui
-                SELECT ph.pharmacie_id, m.product_id, m.date, dst.usage = 'customer' AS sortie,
-                       CASE WHEN dst.usage = 'customer' THEN m.product_qty ELSE -m.product_qty END AS q,
-                       m.date >= mt.t - interval '{365 + JOURS_MOYENNE} days' AND m.date < mt.t - interval '365 days' AS avant,
-                       m.date >= mt.t - interval '365 days'
-                           AND m.date < mt.t - interval '{365 - JOURS_MOYENNE} days' AS apres,
-                       m.date >= mt.t - interval '{JOURS_MOYENNE} days' AS recent,
-                       m.date >= mt.t - interval '90 days' AS recent_90
+                -- ventes (quantité positive) et retours (négative), sur 13 mois
+                SELECT li.pharmacie_id, m.product_id, m.date, TRUE AS sortie, m.product_qty AS q
                   FROM stock_move m
-                  CROSS JOIN maintenant mt
-                  JOIN stock_location src ON src.id = m.location_id
-                  JOIN stock_location dst ON dst.id = m.location_dest_id
-                  JOIN pharmacies ph ON (dst.usage = 'customer' AND src.parent_path LIKE ph.chemin || '%%')
-                                     OR (src.usage = 'customer' AND dst.parent_path LIKE ph.chemin || '%%')
-                 WHERE m.state = 'done' AND m.date >= mt.t - interval '{365 + JOURS_MOYENNE} days'
+                  JOIN lieux li ON li.location_id = m.location_id
+                  JOIN stock_location dst ON dst.id = m.location_dest_id AND dst.usage = 'customer'
+                 WHERE m.state = 'done' AND m.date >= (now() AT TIME ZONE 'UTC') - interval '{365 + JOURS_MOYENNE} days'
+                UNION ALL
+                SELECT li.pharmacie_id, m.product_id, m.date, FALSE AS sortie, -m.product_qty AS q
+                  FROM stock_move m
+                  JOIN lieux li ON li.location_id = m.location_dest_id
+                  JOIN stock_location src ON src.id = m.location_id AND src.usage = 'customer'
+                 WHERE m.state = 'done' AND m.date >= (now() AT TIME ZONE 'UTC') - interval '{365 + JOURS_MOYENNE} days'
             ), ventes AS (
+                -- « avant » / « apres » : l'an dernier, les 30 jours avant et après la date d'aujourd'hui
                 SELECT pharmacie_id, product_id,
-                       SUM(q) FILTER (WHERE recent) AS vendu_30,
-                       SUM(q) FILTER (WHERE recent_90) AS vendu_90,
-                       SUM(q) FILTER (WHERE avant) AS av, SUM(q * q) FILTER (WHERE avant) AS av2,
-                       SUM(q) FILTER (WHERE apres) AS ap, SUM(q * q) FILTER (WHERE apres) AS ap2,
+                       SUM(q) FILTER (WHERE date >= (now() AT TIME ZONE 'UTC') - interval '{JOURS_MOYENNE} days') AS vendu_30,
+                       SUM(q) FILTER (WHERE date >= (now() AT TIME ZONE 'UTC') - interval '90 days') AS vendu_90,
+                       SUM(q) FILTER (WHERE date < (now() AT TIME ZONE 'UTC') - interval '365 days') AS av,
+                       SUM(q * q) FILTER (WHERE date < (now() AT TIME ZONE 'UTC') - interval '365 days') AS av2,
+                       SUM(q) FILTER (WHERE date >= (now() AT TIME ZONE 'UTC') - interval '365 days'
+                                        AND date < (now() AT TIME ZONE 'UTC') - interval '{365 - JOURS_MOYENNE} days') AS ap,
+                       SUM(q * q) FILTER (WHERE date >= (now() AT TIME ZONE 'UTC') - interval '365 days'
+                                            AND date < (now() AT TIME ZONE 'UTC') - interval '{365 - JOURS_MOYENNE} days') AS ap2,
                        MAX(date) FILTER (WHERE sortie) AS derniere_vente
                   FROM mouvements
                  GROUP BY pharmacie_id, product_id
-            ), saison_pharmacie AS (
+            ), saison_pharmacie AS MATERIALIZED (  -- calculées une fois, même filtrées (lot 16)
                 SELECT pharmacie_id, {_log_saison("SUM(av)", "SUM(ap)", "SUM(av2)", "SUM(ap2)")} AS lg
                   FROM ventes GROUP BY pharmacie_id
             ), saison_ensemble AS (
                 SELECT CASE WHEN SUM(av) > 0 AND SUM(ap) > 0 THEN LN(SUM(ap) / SUM(av)) ELSE 0 END AS lg
                   FROM ventes
-            ), saison_produit AS (
+            ), saison_produit AS MATERIALIZED (
                 SELECT product_id, {_log_saison("SUM(av)", "SUM(ap)", "SUM(av2)", "SUM(ap2)",
                                                 "(SELECT lg FROM saison_ensemble)")} AS lg
                   FROM ventes GROUP BY product_id
-            ), saisons AS (
+            ), saisons AS MATERIALIZED (
                 SELECT v.pharmacie_id, v.product_id,
                        LEAST(GREATEST(EXP(sph.lg + spr.lg), {FACTEUR_MIN}), {FACTEUR_MAX}) AS facteur
                   FROM ventes v
                   JOIN saison_pharmacie sph ON sph.pharmacie_id = v.pharmacie_id
                   JOIN saison_produit spr ON spr.product_id = v.product_id
             ), entrees AS (
-                SELECT ph.pharmacie_id, m.product_id, SUM(m.product_qty) AS en_commande
+                SELECT li.pharmacie_id, m.product_id, SUM(m.product_qty) AS en_commande
                   FROM stock_move m
-                  JOIN stock_location src ON src.id = m.location_id
-                  JOIN stock_location dst ON dst.id = m.location_dest_id
-                  JOIN pharmacies ph ON dst.parent_path LIKE ph.chemin || '%%'
-                                    AND src.parent_path NOT LIKE ph.chemin || '%%'
-                 WHERE m.state NOT IN ('draft', 'done', 'cancel')
-                 GROUP BY ph.pharmacie_id, m.product_id
+                  JOIN lieux li ON li.location_id = m.location_dest_id
+             LEFT JOIN lieux depuis ON depuis.location_id = m.location_id AND depuis.pharmacie_id = li.pharmacie_id
+                 WHERE m.state IN ('waiting', 'confirmed', 'partially_available', 'assigned') AND depuis.location_id IS NULL
+                 GROUP BY li.pharmacie_id, m.product_id
             ), cles AS (
                 SELECT pharmacie_id, product_id FROM stock WHERE vendable > 0 OR perime > 0
                 UNION SELECT pharmacie_id, product_id FROM ventes WHERE vendu_90 IS NOT NULL
                 UNION SELECT pharmacie_id, product_id FROM entrees
+            ), lignes AS (
+                SELECT c.pharmacie_id::bigint * 1000000 + c.product_id AS id,
+                       c.pharmacie_id, ph.company_id, c.product_id,
+                       COALESCE(pt.chantrea_medicament, FALSE) AS medicament,
+                       COALESCE(s.vendable, 0) AS stock_vendable,
+                       COALESCE(s.perime, 0) AS stock_perime,
+                       COALESCE(e.en_commande, 0) AS en_commande,
+                       COALESCE(v.vendu_30, 0) AS vendu_30,
+                       COALESCE(v.vendu_90, 0) AS vendu_90,
+                       GREATEST(COALESCE(v.vendu_30, 0), 0) / {JOURS_MOYENNE}.0 AS moyenne_jour,
+                       COALESCE(sa.facteur, 1.0) AS facteur_saison,
+                       GREATEST(COALESCE(v.vendu_30, 0), 0) / {JOURS_MOYENNE}.0 * COALESCE(sa.facteur, 1.0) AS moyenne_prevue,
+                       CASE WHEN COALESCE(v.vendu_30, 0) > 0
+                            THEN COALESCE(s.vendable, 0) / (v.vendu_30 / {JOURS_MOYENNE}.0 * COALESCE(sa.facteur, 1.0))
+                       END AS couverture_jours,
+                       v.derniere_vente,
+                       (COALESCE(s.vendable, 0) > 0 AND COALESCE(v.vendu_90, 0) <= 0) AS dormant,
+                       COALESCE(co.chantrea_reappro_delai, 0) AS delai
+                  FROM cles c
+                  JOIN pharmacies ph ON ph.pharmacie_id = c.pharmacie_id
+                  JOIN res_company co ON co.id = ph.company_id
+                  JOIN product_product pp ON pp.id = c.product_id
+                  JOIN product_template pt ON pt.id = pp.product_tmpl_id
+             LEFT JOIN stock s ON s.pharmacie_id = c.pharmacie_id AND s.product_id = c.product_id
+             LEFT JOIN ventes v ON v.pharmacie_id = c.pharmacie_id AND v.product_id = c.product_id
+             LEFT JOIN saisons sa ON sa.pharmacie_id = c.pharmacie_id AND sa.product_id = c.product_id
+             LEFT JOIN entrees e ON e.pharmacie_id = c.pharmacie_id AND e.product_id = c.product_id
             )
-            SELECT c.pharmacie_id::bigint * 1000000 + c.product_id AS id,
-                   c.pharmacie_id, ph.company_id, c.product_id,
-                   COALESCE(pt.chantrea_medicament, FALSE) AS medicament,
-                   COALESCE(s.vendable, 0) AS stock_vendable,
-                   COALESCE(s.perime, 0) AS stock_perime,
-                   COALESCE(e.en_commande, 0) AS en_commande,
-                   COALESCE(v.vendu_30, 0) AS vendu_30,
-                   COALESCE(v.vendu_90, 0) AS vendu_90,
-                   GREATEST(COALESCE(v.vendu_30, 0), 0) / {JOURS_MOYENNE}.0 AS moyenne_jour,
-                   COALESCE(sa.facteur, 1.0) AS facteur_saison,
-                   GREATEST(COALESCE(v.vendu_30, 0), 0) / {JOURS_MOYENNE}.0 * COALESCE(sa.facteur, 1.0) AS moyenne_prevue,
-                   CASE WHEN COALESCE(v.vendu_30, 0) > 0
-                        THEN COALESCE(s.vendable, 0) / (v.vendu_30 / {JOURS_MOYENNE}.0 * COALESCE(sa.facteur, 1.0))
-                   END AS couverture_jours,
-                   v.derniere_vente,
-                   (COALESCE(s.vendable, 0) > 0 AND COALESCE(v.vendu_90, 0) <= 0) AS dormant
-              FROM cles c
-              JOIN pharmacies ph ON ph.pharmacie_id = c.pharmacie_id
-              JOIN product_product pp ON pp.id = c.product_id
-              JOIN product_template pt ON pt.id = pp.product_tmpl_id
-         LEFT JOIN stock s ON s.pharmacie_id = c.pharmacie_id AND s.product_id = c.product_id
-         LEFT JOIN ventes v ON v.pharmacie_id = c.pharmacie_id AND v.product_id = c.product_id
-         LEFT JOIN saisons sa ON sa.pharmacie_id = c.pharmacie_id AND sa.product_id = c.product_id
-         LEFT JOIN entrees e ON e.pharmacie_id = c.pharmacie_id AND e.product_id = c.product_id
+            -- « à commander » : vendu, et le stock (avec ce qui arrive) dure moins que le délai du fournisseur
+            SELECT id, pharmacie_id, company_id, product_id, medicament, stock_vendable, stock_perime, en_commande,
+                   vendu_30, vendu_90, moyenne_jour, facteur_saison, moyenne_prevue, couverture_jours,
+                   derniere_vente, dormant,
+                   (moyenne_prevue > 0 AND stock_vendable + en_commande < moyenne_prevue * delai) AS a_commander
+              FROM lignes
             )""")

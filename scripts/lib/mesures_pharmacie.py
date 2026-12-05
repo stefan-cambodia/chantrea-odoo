@@ -27,14 +27,17 @@ def mesurer(nom, fonction, objectif=2.0, fois=2):
         debut = time.perf_counter()
         try:
             detail = fonction()
+        except Exception as erreur:  # noqa: BLE001 — une mesure en erreur n'arrête pas les autres
+            detail = f"ERREUR {type(erreur).__name__}: {erreur}"[:200]
         finally:
             duree = time.perf_counter() - debut
             env.cr.rollback()
         temps.append((duree, env.cr.sql_log_count - requetes))
     froid, chaud = temps[0], temps[-1]
-    etat = "✅" if chaud[0] <= objectif else "⚠️"
+    etat = "❌" if str(detail).startswith("ERREUR") else "✅" if chaud[0] <= objectif else "⚠️"
     resultats.append((nom, froid, chaud, objectif, etat, detail or ""))
-    print(f"{etat} {nom} : {froid[0]:.2f} s ({froid[1]} requêtes) à froid, {chaud[0]:.2f} s à chaud", flush=True)
+    print(f"{etat} {nom} : {froid[0]:.2f} s ({froid[1]} requêtes) à froid, {chaud[0]:.2f} s à chaud {detail or ''}",
+          flush=True)
 
 
 def liste(modele, domaine, champs, ordre=None, limite=80):
@@ -56,6 +59,13 @@ mesurer("À commander, toutes les pharmacies", lambda: liste(
 mesurer("Risque de péremption", lambda: liste(
     "chantrea.risque.peremption", [], ["pharmacie_id", "product_id", "lot_id", "quantite_a_risque",
                                        "valeur_a_risque", "pharmacie_suggeree_id"]))
+def valeur_du_stock():
+    """Écran « Stock value by pharmacy » : liste groupée par pharmacie, avec le total de la valeur."""
+    groupes = env["chantrea.valeur.stock"]._read_group([], ["pharmacie_id"], ["quantite:sum", "valeur:sum"])
+    return f"{len(groupes)} pharmacies"
+
+
+mesurer("Valeur du stock par pharmacie (écran groupé)", valeur_du_stock)
 mesurer("Registre des stupéfiants, un mois", lambda: liste(
     "chantrea.registre.stupefiant", [("pharmacie_id", "=", pp.id),
                                      ("date", ">=", fields.Datetime.to_datetime(aujourd_hui - timedelta(days=30)))],
@@ -63,11 +73,11 @@ mesurer("Registre des stupéfiants, un mois", lambda: liste(
 
 # --- Achats ------------------------------------------------------------------------------------------------
 mesurer("Prix fournisseurs", lambda: liste(
-    "chantrea.prix.fournisseur", [], ["product_id", "partner_id", "dernier_prix", "prix_moyen", "prix_tarif",
+    "chantrea.prix.fournisseur", [], ["product_id", "partner_id", "dernier_prix", "prix_moyen", "tarif",
                                       "meilleur", "ecart"]))
 mesurer("Médicaments à marge faible", lambda: liste(
     "chantrea.prix.fournisseur", [("marge_faible", "=", True)], ["product_id", "partner_id", "marge"]))
-grosse = env["purchase.order"].search([("chantrea_pharmacie_id", "!=", False)], order="id desc", limit=50)
+grosse = env["purchase.order"].search([("company_id", "in", pharmacies.company_id.ids)], order="id desc", limit=50)
 grosse = max(grosse, key=lambda c: len(c.order_line), default=env["purchase.order"])
 
 
@@ -98,9 +108,9 @@ mesurer("Tableau de bord, une pharmacie, mois", lambda: bool(Tableau.tableau_de_
 
 
 def analyse_ventes():
-    groupes = env["report.pos.order"].read_group(
+    groupes = env["report.pos.order"]._read_group(
         [("date", ">=", fields.Datetime.to_datetime(aujourd_hui - timedelta(days=365)))],
-        ["price_total:sum", "margin:sum"], ["date:month", "config_id"], lazy=False)
+        ["date:month", "config_id"], ["price_total:sum", "margin:sum"])
     return f"{len(groupes)} groupes"
 
 

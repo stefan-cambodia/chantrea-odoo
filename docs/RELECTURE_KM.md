@@ -13,7 +13,7 @@ Les noms de pays ne sont pas listés : ils viennent du référentiel Unicode CLD
 Ordre conseillé : parties 1 et 2 d'abord (ce que chaque client voit sur ses documents
 et sur l'accueil), puis la partie 3.
 
-**0 / 2413 textes relus.**
+**0 / 2416 textes relus.**
 
 ## 1. Documents imprimés et pages Chantrea
 
@@ -131,7 +131,7 @@ Libellés des devis, factures, rapports d'intervention, tickets de caisse et pag
 
 Catégories de tickets, courriels, accueil de l'espace client… À corriger dans `addons/<module>/i18n/km.po`.
 
-0 / 1762 textes relus.
+0 / 1765 textes relus.
 
 | Statut | Khmer | Anglais | Module(s) |
 |---|---|---|---|
@@ -1315,6 +1315,7 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | មតិយោបល់ | Comment | home |
 | ⏳ à relire | មានសារធាតុញៀន | Contains narcotics | home |
 | ⏳ à relire | តម្លៃដើមនៃផលិតផលក្នុងសាខា កំណត់ជាស្ថាពរនៅពេលបញ្ជាក់។ | Cost of the product in the branch, fixed at validation. | home |
+| ⏳ à relire | ថ្លៃដើមនៃផលិតផលនៅក្នុងសាខា។ | Cost of the product in the branch. | home |
 | ⏳ à relire | ការរាប់លើក្រដាសដែលបញ្ចូលពេលក្រោយ៖ ម៉ោងដែលធ្នើត្រូវបានរាប់។ ទទេ៖ ជួរនីមួយៗត្រូវប្រៀបធៀបជាមួយស្តុកនៅម៉ោងដែលបរិមាណរបស់វាត្រូវបានបញ្ចូល។ | Count on paper keyed in later: time at which the shelves were counted. Empty: each line is compared with the stock at the time its quantity is entered. | home |
 | ⏳ à relire | សន្លឹករាប់ស្តុក | Count sheet | home |
 | ⏳ à relire | ការរាប់បានបញ្ជាក់ដោយ %(user)s៖ គម្លាត %(nb)s បានអនុវត្តលើស្តុក តម្លៃ %(value).2f។ | Count validated by %(user)s: %(nb)s variance(s) applied to the stock, value %(value).2f. | home |
@@ -1486,6 +1487,7 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | គ្មានផលិតផលណាដល់ពេលត្រូវរាប់ទេ។ | No product is due for counting. | home |
 | ⏳ à relire | គ្មានស្តុកដែលត្រូវប្រមូលមកវិញ ដែលកំពុងដាក់ដាច់ដោយឡែក ត្រូវបញ្ចេញនៅឱសថស្ថានរបស់អ្នកទេ។ | No recalled stock in quarantine to send out in your pharmacies. | home |
 | ⏳ à relire | គ្មានការរាប់ស្តុកត្រូវធ្វើទេ | No stock count to do | home |
+| ⏳ à relire | គ្មានស្តុកនៅក្នុងឱសថស្ថានទេ | No stock in the pharmacies | home |
 | ⏳ à relire | គ្មានគម្លាតក្នុងការរាប់ស្តុកដែលបានបញ្ជាក់ទេ | No variance in the validated stock counts | home |
 | ⏳ à relire | គ្មានគម្លាតត្រូវរាប់ឡើងវិញទេ។ | No variance to recount. | home |
 | ⏳ à relire | គ្មាននរណាត្រូវទូរស័ព្ទទៅទេ៖ សូមបិទសេចក្តីជូនដំណឹងនៅក្នុងឱសថស្ថាន។ | Nobody to call: put up a notice in the pharmacy. | home |
@@ -1574,6 +1576,7 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | បរិមាណ និងការលក់ឱសថ តាមប្រភេទព្យាបាល ដែលលក់តាមវេជ្ជបញ្ជា តាមការអនុញ្ញាតពិសេសរបស់ឱសថការី ឬគ្មានវេជ្ជបញ្ជា។ តម្រង « ថ្នាំអង់ទីប៊ីយ៉ូទិក » អនុញ្ញាតឱ្យតាមដានថ្នាំអង់ទីប៊ីយ៉ូទិកដែលលក់ដោយគ្មានវេជ្ជបញ្ជា។ | Quantities and sales of medicines, by therapeutic class, sold on prescription, on a pharmacist's exception or without prescription. Use the « Antibiotics » filter to follow antibiotics sold without prescription. | home |
 | ⏳ à relire | បរិមាណដែលបានបន្ថែម ឬដកចេញពីស្តុកនៅពេលបញ្ជាក់។ ការខ្វះត្រូវអនុវត្តតែមួយផ្នែក នៅពេលស្តុកត្រូវបានលក់ក្នុងពេលនោះ៖ ស្តុកមិនដែលធ្លាក់ក្រោមសូន្យទេ។ | Quantity added to or removed from the stock at validation. A shortage is applied in part when the stock was sold in the meantime: the stock never goes below zero. | home |
 | ⏳ à relire | បរិមាណដែលរកឃើញ | Quantity found | home |
+| ⏳ à relire | បរិមាណក្នុងស្តុករបស់ឱសថស្ថាននីមួយៗ (រួមទាំងទំនិញដាក់ដាច់ដោយឡែក) គុណនឹងថ្លៃដើមនៃផលិតផល នៅក្នុងសាខារបស់ឱសថស្ថាន។ | Quantity in the stock of each pharmacy (quarantine included) times the cost of the product in the pharmacy's branch. | home |
 | ⏳ à relire | បរិមាណផលិតផលក្នុងស្តុកនេះ គិតជាឯកតារង្វាស់លំនាំដើមរបស់ផលិតផល | Quantity of products in this quant, in the default unit of measure of the product | home |
 | ⏳ à relire | បរិមាណបានលក់ | Quantity sold | home |
 | ⏳ à relire | បរិមាណដែលនៅសល់ក្នុងស្តុកនៅថ្ងៃផុតកំណត់ ប្រសិនបើការលក់បន្តតាមល្បឿនបច្ចុប្បន្ន (ផុតកំណត់មុន លក់មុន)។ | Quantity still in stock at the expiry date if sales go on at the current pace, first-expiring lots sold first. | home |

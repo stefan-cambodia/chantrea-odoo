@@ -14,14 +14,16 @@ from odoo.addons.chantrea_kh.libelles_documents import CODES_ODOO
 
 def _calculer_noms(enregistrements, champ="name"):
     installees = {code for code, _nom in enregistrements.env["res.lang"].get_installed()}
+    # Une lecture par langue pour tous les enregistrements (lot[i][champ] relisait enregistrement par
+    # enregistrement : 9 s pour charger une caisse de 1 500 médicaments, lot 16).
     traduits = {
-        langue: enregistrements.with_context(lang=code)
+        langue: enregistrements.with_context(lang=code).mapped(champ)
         for langue, code in CODES_ODOO.items() if code == "en_US" or code in installees
     }
     for i, enregistrement in enumerate(enregistrements):
-        anglais = traduits["en"][i][champ] or ""
+        anglais = traduits["en"][i] or ""
         enregistrement.chantrea_nom_en = anglais
-        enregistrement.chantrea_noms = {langue: (lot[i][champ] or anglais) for langue, lot in traduits.items()}
+        enregistrement.chantrea_noms = {langue: (noms[i] or anglais) for langue, noms in traduits.items()}
 
 
 class ProductTemplate(models.Model):

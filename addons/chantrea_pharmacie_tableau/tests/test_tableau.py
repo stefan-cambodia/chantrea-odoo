@@ -92,7 +92,12 @@ class TestTableau(VenteCaisseCase):
         self.assertEqual(self.tuile(donnees, "perimes", "instantanes")["valeur"], 3)
         self.assertEqual(self.tuile(donnees, "perimes", "instantanes")["alerte"], "danger")
         self.assertEqual(self.tuile(donnees, "bientot_perimes", "instantanes")["valeur"], 3)
-        self.assertEqual(self.tuile(donnees, "valeur_stock", "instantanes")["action"]["res_model"], "stock.quant")
+        self.assertEqual(self.tuile(donnees, "valeur_stock", "instantanes")["action"]["res_model"], "chantrea.valeur.stock")
+        # Valeur du stock calculée par regroupement (lot 16) : la même que celle d'Odoo, quant par quant.
+        quants = self.env["stock.quant"].search([("chantrea_pharmacie_id", "=", self.pp.id),
+                                                 ("location_id.usage", "=", "internal"), ("quantity", "!=", 0)])
+        self.assertAlmostEqual(self.tuile(donnees, "valeur_stock", "instantanes")["valeur"], sum(quants.mapped("value")),
+                               places=2)
         self.assertEqual(donnees["attention"][0]["niveau"], "danger")
         self.assertIn("expired", donnees["attention"][0]["texte"])
         self.assertIn("Narcotics", " ".join(p["texte"] for p in donnees["attention"]), "diazépam jamais compté")

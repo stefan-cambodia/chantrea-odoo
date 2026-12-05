@@ -106,4 +106,9 @@
         <field name="model_id" ref="model_chantrea_depot_banque"/>
         <field name="domain_force">[('company_id', 'in', company_ids)]</field>
     </record>
+    <record id="regle_valeur_stock_societes" model="ir.rule">
+        <field name="name">Stock value: own pharmacies</field>
+        <field name="model_id" ref="model_chantrea_valeur_stock"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
 </odoo>
