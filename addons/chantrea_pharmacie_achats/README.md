@@ -102,6 +102,19 @@ minimale, écart « moins cher ailleurs », délai de relance des avoirs.
 - Pas d'appels d'offres (module natif `purchase_requisition` écarté, D77).
 - La marge se calcule sur le prix de vente public de la fiche du médicament.
 
+## Sécurité (lot 16)
+
+Second audit (`docs/pharmacy/AUDIT_SECURITE.md`, S15 à S20, `tests/test_audit_lot16.py`) :
+- une commande d'une pharmacie ne passe à « confirmée » que par `button_approve` d'un manager (variable du
+  serveur pendant la confirmation, pas le contexte) ; confirmée, ses lignes (produit, quantité, prix) ne
+  changent que par un manager ;
+- l'acceptation des prix (D78) est écrite par l'assistant, exigée par `button_approve`, et tombe quand un prix
+  change ou que la commande repasse en brouillon ;
+- l'achat groupé d'une commande, le prix de valorisation d'un mouvement et les montants d'un avoir attendu ne
+  s'écrivent pas à la main ; un avoir attendu naît seulement d'un retour ; un avoir rattaché est du bon
+  fournisseur et de la bonne pharmacie ;
+- un achat groupé ne porte que sur des pharmacies de l'utilisateur.
+
 ## Tests
 
 `tests/test_commandes.py` (droits, prix à l'unité, marge, moins cher ailleurs, tarifs, comparaison),

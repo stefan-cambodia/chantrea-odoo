@@ -43,6 +43,13 @@ crédit au compte client, facturation par vente ou mensuelle, relevé de compte 
   remis à 0 une fois tout payé.
 - Le paiement s'enregistre sur la facture (natif : *Register Payment*), en espèces ou par virement.
 
+## Sécurité (lot 16)
+
+- L'accord de crédit a son propre jeton, qui signe le montant approuvé (`chantrea_credit_plafond`) : la caisse
+  le redemande au-delà, le serveur signale un crédit plus grand.
+- Un tarif pro utilisé pour un client qui ne l'a pas est signalé.
+- Le relevé de compte est réservé aux pharmaciens ; le niveau de relance n'est écrit que par la tâche planifiée.
+
 ## Tests
 
 `scripts/tests.sh --profil pharmacie` : droits, compte client sur chaque caisse, dette, plafond, retard,

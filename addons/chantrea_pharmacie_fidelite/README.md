@@ -15,6 +15,12 @@ programs* (managers).
 - Les **clients pros** (`chantrea_pharmacie_clients`, tarif négocié) n'accumulent pas de points.
 - Cartes cadeaux et porte-monnaie électronique (moyens de paiement) restent utilisables sur toute la vente.
 
+## Contrôle au serveur (lot 16)
+
+La caisse calcule seule les remises de fidélité : à la réception d'une vente, le serveur signale une remise plus
+grande que la part hors médicaments de la vente, ou un médicament offert (anomalie au pharmacien responsable,
+D10). Les points eux-mêmes restent calculés par la caisse (risque accepté, R7).
+
 ## Tests
 
 Règles et récompenses (Python) ; tour dans Chrome : 25 points pour 2,50 $ de thermomètre, rien pour le

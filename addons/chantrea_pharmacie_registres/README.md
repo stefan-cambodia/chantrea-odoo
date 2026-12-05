@@ -147,7 +147,9 @@ pharmaciens et aux managers ; chacun ne voit que ses pharmacies.
 - **Medicines dispensed** : médicaments par classe thérapeutique et mode de délivrance ; avec le filtre
   *Antibiotics*, la part des antibiotiques vendus sans ordonnance.
 - **Busy hours** : ventes par heure et par jour de la semaine, pour planifier le personnel.
-- Valeur du stock par pharmacie (managers du stock : Odoo leur réserve la valeur).
+- Valeur du stock par pharmacie (managers du stock : Odoo leur réserve la valeur) : vue SQL `chantrea.valeur.stock`,
+  quantité × coût du produit dans la branche (lot 16 : le calcul d'Odoo, quant par quant, prenait 47 s pour
+  10 pharmacies ; voir `docs/pharmacy/PERFORMANCES.md`).
 - Ordonnances et dérogations par pharmacie et par mois ; périmés.
 - **Losses** : valeur au coût des médicaments détruits (procès-verbaux validés), par pharmacie et par mois.
 - **Stock variances** : démarque constatée aux comptages (voir ci-dessus).
@@ -174,9 +176,13 @@ destructions (rebuts, valeur, stupéfiants devant les autorités, droits), compt
 l'instant du comptage, écarts appliqués en différence, approbation, comptage mensuel des stupéfiants,
 classes ABC et produits dus, droits du compteur), rappels (lancement par un manager, quarantaine dans
 toutes les pharmacies, ventes et patients prévenus, retours, destructions, clôture, cloisonnement),
-effets indésirables (droits, signalement d'un lot, envoi, rappel préparé).
+effets indésirables (droits, signalement d'un lot, envoi, rappel préparé). `tests/test_audit_lot16.py` : une
+attaque par appel direct par test (second audit de sécurité, `docs/pharmacy/AUDIT_SECURITE.md`).
 
 ## Limites connues
+
+- Valeur du stock par pharmacie : suppose le coût standard ou moyen (réglage des pharmacies) ; un produit au
+  coût FIFO y est valorisé à son coût de la branche.
 
 - Les quantités prescrites ne sont pas saisies à la caisse : une ordonnance n'a pas d'état « partiellement
   délivrée » ; elle liste ce qui a été délivré.

@@ -107,6 +107,18 @@ pharmacien, accord non vérifié par le serveur.
   employés ; donner un **PIN** aux pharmaciens et aux caissiers (fiche employé, onglet Paramètres RH), et un
   **code de validation** à chaque pharmacien (fiche employé, sous « Pharmacist » ; managers et RH).
 
+## Sécurité (lot 16)
+
+Second audit (`docs/pharmacy/AUDIT_SECURITE.md`) :
+- jeton d'accord du pharmacien : une portée par objet (délivrance, remise ou retour, crédit) ; pour une remise
+  ou un retour, il signe le plafond approuvé (`chantrea_accord_plafond` : « plus grande remise|montant rendu
+  hors taxes ») ; la caisse redemande l'accord au-delà (`regles.js`, `accordCouvre`), le serveur signale une
+  vente qui en sort ; changer l'approbateur sans jeton fait tomber la vérification ;
+- anomalie et « à vérifier » : écrits par le contrôle du serveur, jamais crus de la caisse ;
+- une ligne vendue sous le prix du tarif (prix baissé au lieu d'une remise) est signalée (R10) ;
+- historique des médicaments du patient : utilisateurs de la caisse, ventes de leurs pharmacies seulement ;
+- lots rappelés envoyés aux caisses : communs ou de la pharmacie de la caisse.
+
 ## Tests
 
 `scripts/tests.sh --profil pharmacie` : chargement des données, ventes reçues (délivrances, écarts,
