@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 11:10+0000\n"
+"POT-Creation-Date: 2026-12-05 17:21+0000\n"
 "PO-Revision-Date: 2026-12-05 11:10+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -32,6 +32,12 @@ msgstr "<strong>Refusée par CamInv :</strong>"
 #: code:addons/chantrea_kh_caminv/models/account_move.py:0
 msgid "An invoice sent to CamInv cannot be changed or deleted: issue a credit note."
 msgstr "Une facture envoyée à CamInv ne peut être ni modifiée ni supprimée : faites un avoir."
+
+#. module: chantrea_kh_caminv
+#. odoo-python
+#: code:addons/chantrea_kh_caminv/models/account_move.py:0
+msgid "Ask CamInv for at most %s invoices at once."
+msgstr "Demandez à CamInv au plus %s factures à la fois."
 
 #. module: chantrea_kh_caminv
 #: model:ir.model.fields,field_description:chantrea_kh_caminv.field_account_bank_statement_line__chantrea_caminv_etat model:ir.model.fields,field_description:chantrea_kh_caminv.field_account_move__chantrea_caminv_etat model_terms:ir.ui.view,arch_db:chantrea_kh_caminv.document_facture_kh_caminv model_terms:ir.ui.view,arch_db:chantrea_kh_caminv.vue_facture_caminv
@@ -323,6 +329,24 @@ msgstr "Statut sur CamInv : VALID, DELIVERED, ACCEPTED, REJECTED, PAID…"
 #: model:ir.model.fields.selection,name:chantrea_kh_caminv.selection__res_company__chantrea_caminv_environnement__sandbox
 msgid "Test (sandbox)"
 msgstr "Essai (bac à sable)"
+
+#. module: chantrea_kh_caminv
+#. odoo-python
+#: code:addons/chantrea_kh_caminv/models/res_company.py:0
+msgid "The CamInv API address must start with https://."
+msgstr "L'adresse de l'API CamInv doit commencer par https://."
+
+#. module: chantrea_kh_caminv
+#. odoo-python
+#: code:addons/chantrea_kh_caminv/models/account_move.py:0
+msgid "The CamInv fields are written by the sending to CamInv only."
+msgstr "Les champs CamInv ne sont écrits que par l'envoi à CamInv."
+
+#. module: chantrea_kh_caminv
+#. odoo-python
+#: code:addons/chantrea_kh_caminv/models/account_move.py:0
+msgid "The invoice could not be converted for CamInv: %s"
+msgstr "La facture n'a pas pu être convertie pour CamInv : %s"
 
 #. module: chantrea_kh_caminv
 #. odoo-python

@@ -6,14 +6,21 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 14:03+0000\n"
-"PO-Revision-Date: 2026-12-05 14:03+0000\n"
+"POT-Creation-Date: 2026-12-05 17:21+0000\n"
+"PO-Revision-Date: 2026-12-05 17:21+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
+
+#. module: chantrea_pharmacie_distance
+#. odoo-python
+#: code:addons/chantrea_pharmacie_distance/models/commande.py:0
+msgid ""
+"%(file)s belongs to another document: upload the file again on %(name)s."
+msgstr ""
 
 #. module: chantrea_pharmacie_distance
 #. odoo-javascript
@@ -70,6 +77,14 @@ msgstr ""
 #. module: chantrea_pharmacie_distance
 #. odoo-python
 #: code:addons/chantrea_pharmacie_distance/models/commande.py:0
+msgid ""
+"%s is already prepared: pharmacy, patient, handover and delivery fee can no "
+"longer change."
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-python
+#: code:addons/chantrea_pharmacie_distance/models/commande.py:0
 msgid "%s is already sold: make a refund at the till."
 msgstr ""
 
@@ -114,6 +129,13 @@ msgstr ""
 msgid ""
 "<span invisible=\"not paye\" class=\"text-success\"><i class=\"fa fa-"
 "check\"/> KHQR</span>"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-python
+#: code:addons/chantrea_pharmacie_distance/models/conversation.py:0
+msgid ""
+"A Telegram conversation is written by the bot only (except « Blocked »)."
 msgstr ""
 
 #. module: chantrea_pharmacie_distance
@@ -445,6 +467,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_telegram_conversation__display_name
 #: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_pos_config__display_name
 #: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_pos_order__display_name
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_pos_payment__display_name
 #: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_res_company__display_name
 #: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_res_config_settings__display_name
 msgid "Display Name"
@@ -552,6 +575,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_telegram_conversation__id
 #: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_pos_config__id
 #: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_pos_order__id
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_pos_payment__id
 #: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_res_company__id
 #: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_res_config_settings__id
 msgid "ID"
@@ -975,6 +999,11 @@ msgid "Point of Sale Orders"
 msgstr ""
 
 #. module: chantrea_pharmacie_distance
+#: model:ir.model,name:chantrea_pharmacie_distance.model_pos_payment
+msgid "Point of Sale Payments"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
 #: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance_ligne__posologie
 msgid "Posology"
 msgstr ""
@@ -1134,6 +1163,22 @@ msgid "Remote order %(name)s is %(state)s: this step is not possible."
 msgstr ""
 
 #. module: chantrea_pharmacie_distance
+#. odoo-python
+#: code:addons/chantrea_pharmacie_distance/models/pos.py:0
+msgid ""
+"Remote order %(name)s: prepared medicines missing from the ticket: "
+"%(products)s."
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-python
+#: code:addons/chantrea_pharmacie_distance/models/pos.py:0
+msgid ""
+"Remote order %(name)s: ticket total %(total)s below the prepared amount "
+"%(amount)s."
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
 #: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_pos_order__chantrea_commande_distance
 msgid "Remote order (till)"
 msgstr ""
@@ -1244,6 +1289,14 @@ msgstr ""
 #. module: chantrea_pharmacie_distance
 #. odoo-python
 #: code:addons/chantrea_pharmacie_distance/models/conversation.py:0
+msgid ""
+"Several patient records have this phone number: check that %s is the right "
+"patient."
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-python
+#: code:addons/chantrea_pharmacie_distance/models/conversation.py:0
 msgid "Share my phone number"
 msgstr ""
 
@@ -1328,6 +1381,12 @@ msgstr ""
 msgid ""
 "The KHQR payment method of this order is not on this till: add the payment "
 "by hand."
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-python
+#: code:addons/chantrea_pharmacie_distance/models/commande.py:0
+msgid "The delivery zone %s belongs to another pharmacy."
 msgstr ""
 
 #. module: chantrea_pharmacie_distance
@@ -1446,6 +1505,14 @@ msgstr ""
 #. odoo-python
 #: code:addons/chantrea_pharmacie_distance/models/conversation.py:0
 msgid "You have no order under way."
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-python
+#: code:addons/chantrea_pharmacie_distance/models/conversation.py:0
+msgid ""
+"You have sent many files today: please wait until tomorrow, or call the "
+"pharmacy."
 msgstr ""
 
 #. module: chantrea_pharmacie_distance

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 10:57+0000\n"
+"POT-Creation-Date: 2026-12-05 17:21+0000\n"
 "PO-Revision-Date: 2026-12-05 10:57+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -12,6 +12,18 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
+
+#. module: chantrea_kh_declarations
+#. odoo-python
+#: code:addons/chantrea_kh_declarations/models/declaration.py:0
+msgid "%(name)s covers companies you do not have access to: %(companies)s."
+msgstr "%(name)s couvre des sociétés auxquelles vous n'avez pas accès : %(companies)s."
+
+#. module: chantrea_kh_declarations
+#. odoo-python
+#: code:addons/chantrea_kh_declarations/models/declaration.py:0
+msgid "%s can only be validated once the month is over."
+msgstr "%s ne peut être validée qu'une fois le mois terminé."
 
 #. module: chantrea_kh_declarations
 #: model:ir.actions.report,print_report_name:chantrea_kh_declarations.action_rapport_declaration
@@ -397,6 +409,12 @@ msgstr "Déclaration remise en brouillon."
 #. module: chantrea_kh_declarations
 #. odoo-python
 #: code:addons/chantrea_kh_declarations/models/declaration.py:0
+msgid "Return reset to draft; taxes unlocked from %s."
+msgstr "Déclaration remise en brouillon ; taxes déverrouillées à partir du %s."
+
+#. module: chantrea_kh_declarations
+#. odoo-python
+#: code:addons/chantrea_kh_declarations/models/declaration.py:0
 msgid "Return validated; taxes locked until %s."
 msgstr "Déclaration validée ; taxes verrouillées jusqu'au %s."
 
@@ -424,6 +442,12 @@ msgstr "Part du chiffre d'affaires mensuel proposée comme acompte sur l'impôt 
 #: model:ir.model.fields,field_description:chantrea_kh_declarations.field_chantrea_declaration_fiscale__state
 msgid "Status"
 msgstr "Statut"
+
+#. module: chantrea_kh_declarations
+#. odoo-python
+#: code:addons/chantrea_kh_declarations/models/declaration.py:0
+msgid "Status, figures and validation of a return are written by its buttons only."
+msgstr "L'état, les chiffres et la validation d'une déclaration ne sont écrits que par ses boutons."
 
 #. module: chantrea_kh_declarations
 #: model_terms:ir.ui.view,arch_db:chantrea_kh_declarations.vue_declaration_recherche
@@ -470,6 +494,12 @@ msgstr "Case de déclaration fiscale"
 #: model:ir.actions.act_window,name:chantrea_kh_declarations.action_declarations model:ir.ui.menu,name:chantrea_kh_declarations.menu_declarations
 msgid "Tax returns (Cambodia)"
 msgstr "Déclarations fiscales (Cambodge)"
+
+#. module: chantrea_kh_declarations
+#. odoo-python
+#: code:addons/chantrea_kh_declarations/models/declaration.py:0
+msgid "The amounts entered cannot be negative, nor the prepayment rate above 100 %."
+msgstr "Les montants saisis ne peuvent pas être négatifs, ni le taux d'acompte dépasser 100 %."
 
 #. module: chantrea_kh_declarations
 #: model:ir.model.fields,help:chantrea_kh_declarations.field_chantrea_declaration_fiscale__company_id

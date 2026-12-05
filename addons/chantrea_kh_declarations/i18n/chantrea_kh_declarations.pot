@@ -6,14 +6,26 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 10:57+0000\n"
-"PO-Revision-Date: 2026-12-05 10:57+0000\n"
+"POT-Creation-Date: 2026-12-05 17:21+0000\n"
+"PO-Revision-Date: 2026-12-05 17:21+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
+
+#. module: chantrea_kh_declarations
+#. odoo-python
+#: code:addons/chantrea_kh_declarations/models/declaration.py:0
+msgid "%(name)s covers companies you do not have access to: %(companies)s."
+msgstr ""
+
+#. module: chantrea_kh_declarations
+#. odoo-python
+#: code:addons/chantrea_kh_declarations/models/declaration.py:0
+msgid "%s can only be validated once the month is over."
+msgstr ""
 
 #. module: chantrea_kh_declarations
 #: model:ir.actions.report,print_report_name:chantrea_kh_declarations.action_rapport_declaration
@@ -423,6 +435,12 @@ msgstr ""
 #. module: chantrea_kh_declarations
 #. odoo-python
 #: code:addons/chantrea_kh_declarations/models/declaration.py:0
+msgid "Return reset to draft; taxes unlocked from %s."
+msgstr ""
+
+#. module: chantrea_kh_declarations
+#. odoo-python
+#: code:addons/chantrea_kh_declarations/models/declaration.py:0
 msgid "Return validated; taxes locked until %s."
 msgstr ""
 
@@ -452,6 +470,13 @@ msgstr ""
 #. module: chantrea_kh_declarations
 #: model:ir.model.fields,field_description:chantrea_kh_declarations.field_chantrea_declaration_fiscale__state
 msgid "Status"
+msgstr ""
+
+#. module: chantrea_kh_declarations
+#. odoo-python
+#: code:addons/chantrea_kh_declarations/models/declaration.py:0
+msgid ""
+"Status, figures and validation of a return are written by its buttons only."
 msgstr ""
 
 #. module: chantrea_kh_declarations
@@ -497,6 +522,13 @@ msgstr ""
 #: model:ir.actions.act_window,name:chantrea_kh_declarations.action_declarations
 #: model:ir.ui.menu,name:chantrea_kh_declarations.menu_declarations
 msgid "Tax returns (Cambodia)"
+msgstr ""
+
+#. module: chantrea_kh_declarations
+#. odoo-python
+#: code:addons/chantrea_kh_declarations/models/declaration.py:0
+msgid ""
+"The amounts entered cannot be negative, nor the prepayment rate above 100 %."
 msgstr ""
 
 #. module: chantrea_kh_declarations

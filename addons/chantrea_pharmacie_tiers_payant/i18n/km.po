@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 08:03+0000\n"
+"POT-Creation-Date: 2026-12-05 17:21+0000\n"
 "PO-Revision-Date: 2026-12-05 08:03+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -12,6 +12,12 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
+
+#. module: chantrea_pharmacie_tiers_payant
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tiers_payant/models/organisme.py:0
+msgid "%(payer)s is shared by all the pharmacies: only a manager of all of them can change it (missing: %(companies)s)."
+msgstr "%(payer)s ត្រូវបានប្រើរួមគ្នាដោយឱសថស្ថានទាំងអស់៖ មានតែអ្នកគ្រប់គ្រងឱសថស្ថានទាំងអស់ប៉ុណ្ណោះដែលអាចកែប្រែវាបាន (ខ្វះ៖ %(companies)s)។"
 
 #. module: chantrea_pharmacie_tiers_payant
 #. odoo-python
@@ -83,6 +89,12 @@ msgstr "តារាងទូទាត់ដែលបានលុបចោល �
 #: model:ir.model.constraint,message:chantrea_pharmacie_tiers_payant.constraint_chantrea_prise_en_charge_commande_unique
 msgid "A sale has one third-party claim."
 msgstr "ការលក់មួយមានការទូទាត់ដោយភាគីទីបីតែមួយ។"
+
+#. module: chantrea_pharmacie_tiers_payant
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tiers_payant/models/pos.py:0
+msgid "A third-party payment needs the patient and their card."
+msgstr "ការទូទាត់ដោយភាគីទីបី ត្រូវការអ្នកជំងឺ និងប័ណ្ណរបស់គាត់។"
 
 #. module: chantrea_pharmacie_tiers_payant
 #: model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_adhesion__message_needaction model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_prise_en_charge__message_needaction model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_bordereau__message_needaction model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_payant__message_needaction
@@ -185,6 +197,12 @@ msgstr "ឱ្យអ្នកជំងឺទទួលបន្ទុក"
 #: model:ir.model.fields.selection,name:chantrea_pharmacie_tiers_payant.selection__chantrea_prise_en_charge__refus_type__patient
 msgid "Charged to the patient"
 msgstr "អ្នកជំងឺទទួលបន្ទុក"
+
+#. module: chantrea_pharmacie_tiers_payant
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tiers_payant/models/prise_en_charge.py:0
+msgid "Checked by %s: it can be billed."
+msgstr "បានពិនិត្យដោយ %s៖ អាចចេញវិក្កយបត្របាន។"
 
 #. module: chantrea_pharmacie_tiers_payant
 #. odoo-python
@@ -381,6 +399,12 @@ msgid "Is Follower"
 msgstr "ជាអ្នកតាមដាន"
 
 #. module: chantrea_pharmacie_tiers_payant
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tiers_payant/models/pos.py:0
+msgid "Items returned by %s: correct the claim (refusal or new statement) before billing it."
+msgstr "ទំនិញត្រូវបានប្រគល់មកវិញដោយ %s៖ សូមកែតម្រូវការធានារ៉ាប់រង (ការបដិសេធ ឬបញ្ជីថ្មី) មុនពេលចេញវិក្កយបត្រ។"
+
+#. module: chantrea_pharmacie_tiers_payant
 #: model_terms:ir.actions.act_window,help:chantrea_pharmacie_tiers_payant.action_organismes
 msgid ""
 "Its coverage rules apply at the till when the patient shows their card; its part of each sale is a\n"
@@ -432,6 +456,11 @@ msgid "Main member"
 msgstr "សមាជិកចម្បង"
 
 #. module: chantrea_pharmacie_tiers_payant
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_tiers_payant.prise_en_charge_view_form
+msgid "Mark as checked"
+msgstr "សម្គាល់ថាបានពិនិត្យ"
+
+#. module: chantrea_pharmacie_tiers_payant
 #: model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_prise_en_charge__detail model_terms:ir.ui.view,arch_db:chantrea_pharmacie_tiers_payant.prise_en_charge_view_form
 msgid "Medicines"
 msgstr "ឱសថ"
@@ -478,9 +507,21 @@ msgstr "ឈ្មោះ"
 
 #. module: chantrea_pharmacie_tiers_payant
 #. odoo-python
+#: code:addons/chantrea_pharmacie_tiers_payant/models/pos.py:0
+msgid "Never more than the sale total (%s)."
+msgstr "មិនលើសពីសរុបនៃការលក់ (%s) ឡើយ។"
+
+#. module: chantrea_pharmacie_tiers_payant
+#. odoo-python
 #: code:addons/chantrea_pharmacie_tiers_payant/wizard/refus.py:0
 msgid "No miscellaneous journal for %s."
 msgstr "គ្មានសៀវភៅទិន្នានុប្បវត្តិផ្សេងៗសម្រាប់ %s ទេ។"
+
+#. module: chantrea_pharmacie_tiers_payant
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tiers_payant/models/pos.py:0
+msgid "No receivable on %(payer)s found in the closing entry of %(session)s: check the entry."
+msgstr "រកមិនឃើញបំណុលត្រូវទារពី %(payer)s នៅក្នុងបញ្ជីបិទវគ្គ %(session)s ទេ៖ សូមពិនិត្យបញ្ជីនេះ។"
 
 #. module: chantrea_pharmacie_tiers_payant
 #: model_terms:ir.actions.act_window,help:chantrea_pharmacie_tiers_payant.action_prises_en_charge
@@ -568,6 +609,12 @@ msgstr ""
 
 #. module: chantrea_pharmacie_tiers_payant
 #. odoo-python
+#: code:addons/chantrea_pharmacie_tiers_payant/models/prise_en_charge.py:0
+msgid "Only a pharmacies manager can clear a claim to check."
+msgstr "មានតែអ្នកគ្រប់គ្រងឱសថស្ថានប៉ុណ្ណោះ ដែលអាចដោះលែងការធានារ៉ាប់រងដែលត្រូវពិនិត្យបាន។"
+
+#. module: chantrea_pharmacie_tiers_payant
+#. odoo-python
 #: code:addons/chantrea_pharmacie_tiers_payant/models/bordereau.py:0
 msgid "Only a pharmacies manager can prepare or send a third-party statement."
 msgstr "មានតែអ្នកគ្រប់គ្រងឱសថស្ថានប៉ុណ្ណោះ ដែលអាចរៀបចំ ឬផ្ញើតារាងទូទាត់ភាគីទីបី។"
@@ -577,6 +624,12 @@ msgstr "មានតែអ្នកគ្រប់គ្រងឱសថស្ថ
 #: code:addons/chantrea_pharmacie_tiers_payant/wizard/refus.py:0
 msgid "Only a pharmacies manager can record a refusal of a third-party payer."
 msgstr "មានតែអ្នកគ្រប់គ្រងឱសថស្ថានប៉ុណ្ណោះ ដែលអាចកត់ត្រាការបដិសេធរបស់ភាគីទីបី។"
+
+#. module: chantrea_pharmacie_tiers_payant
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tiers_payant/models/adhesion.py:0
+msgid "Only a pharmacies manager can set the own yearly limit of a card."
+msgstr "មានតែអ្នកគ្រប់គ្រងឱសថស្ថានប៉ុណ្ណោះ ដែលអាចកំណត់ពិដានប្រចាំឆ្នាំផ្ទាល់របស់ប័ណ្ណបាន។"
 
 #. module: chantrea_pharmacie_tiers_payant
 #. odoo-python
@@ -608,8 +661,8 @@ msgstr "ផ្សេងៗ"
 
 #. module: chantrea_pharmacie_tiers_payant
 #: model:ir.model.fields,help:chantrea_pharmacie_tiers_payant.field_chantrea_adhesion__plafond_annuel
-msgid "Own limit of this card for the calendar year. 0: the limit of the third party."
-msgstr "ដែនកំណត់ផ្ទាល់របស់កាតនេះសម្រាប់ឆ្នាំប្រតិទិន។ 0៖ ដែនកំណត់របស់ភាគីទីបី។"
+msgid "Own limit of this card for the calendar year, set by a manager, never above the limit of the third party. 0: the limit of the third party."
+msgstr "ពិដានផ្ទាល់របស់ប័ណ្ណនេះសម្រាប់ឆ្នាំប្រតិទិន កំណត់ដោយអ្នកគ្រប់គ្រង មិនដែលលើសពីពិដានរបស់ភាគីទីបីឡើយ។ 0៖ ពិដានរបស់ភាគីទីបី។"
 
 #. module: chantrea_pharmacie_tiers_payant
 #: model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_bordereau__montant_paye model:ir.model.fields.selection,name:chantrea_pharmacie_tiers_payant.selection__chantrea_prise_en_charge__state__paye model_terms:ir.ui.view,arch_db:chantrea_pharmacie_tiers_payant.bordereau_view_form
@@ -737,6 +790,12 @@ msgid "Record the refusal"
 msgstr "កត់ត្រាការបដិសេធ"
 
 #. module: chantrea_pharmacie_tiers_payant
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tiers_payant/models/pos.py:0
+msgid "Refund of third-party sale %s: its claim is held until it is corrected."
+msgstr "ការសងប្រាក់វិញនៃការលក់ដោយភាគីទីបី %s៖ ការធានារ៉ាប់រងរបស់វាត្រូវបានផ្អាករហូតដល់ត្រូវបានកែតម្រូវ។"
+
+#. module: chantrea_pharmacie_tiers_payant
 #: model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_prise_en_charge__refus_type model_terms:ir.ui.view,arch_db:chantrea_pharmacie_tiers_payant.prise_en_charge_view_form
 msgid "Refusal"
 msgstr "ការបដិសេធ"
@@ -835,6 +894,12 @@ msgid "Session"
 msgstr "វគ្គ"
 
 #. module: chantrea_pharmacie_tiers_payant
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tiers_payant/models/pos.py:0
+msgid "Several third-party sales on %(date)s for card %(card)s: %(amount)s in all, above the limit per sale (%(limit)s)."
+msgstr "មានការលក់ដោយភាគីទីបីច្រើននៅថ្ងៃ %(date)s សម្រាប់ប័ណ្ណ %(card)s៖ សរុប %(amount)s លើសពីពិដានក្នុងមួយការលក់ (%(limit)s)។"
+
+#. module: chantrea_pharmacie_tiers_payant
 #: model:ir.model.fields,help:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_payant__taux
 msgid "Share of the covered lines paid by the third party."
 msgstr "ចំណែកនៃជួរដែលត្រូវបានធានា ដែលភាគីទីបីបង់។"
@@ -878,6 +943,11 @@ msgid "The card ends before it starts."
 msgstr "កាតផុតកំណត់មុនពេលចាប់ផ្តើម។"
 
 #. module: chantrea_pharmacie_tiers_payant
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_tiers_payant.prise_en_charge_view_form
+msgid "The claim will go on the next statement. Checked?"
+msgstr "ការធានារ៉ាប់រងនឹងត្រូវដាក់ក្នុងបញ្ជីបន្ទាប់។ បានពិនិត្យហើយឬ?"
+
+#. module: chantrea_pharmacie_tiers_payant
 #: model:ir.model.fields,help:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_payant__partner_id
 msgid "The company that pays: its customer account receives the third-party part of each sale."
 msgstr "ក្រុមហ៊ុនដែលបង់៖ គណនីអតិថិជនរបស់វាទទួលចំណែកភាគីទីបីនៃការលក់នីមួយៗ។"
@@ -886,6 +956,12 @@ msgstr "ក្រុមហ៊ុនដែលបង់៖ គណនីអតិ�
 #: model:ir.model.constraint,message:chantrea_pharmacie_tiers_payant.constraint_chantrea_tiers_payant_taux_valide
 msgid "The coverage is between 0 and 100 %."
 msgstr "ការធានាគឺនៅចន្លោះ 0 និង 100 %។"
+
+#. module: chantrea_pharmacie_tiers_payant
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tiers_payant/models/pos.py:0
+msgid "The date of the sale (%s) is outside its session: the card was checked at the date it was received."
+msgstr "កាលបរិច្ឆេទនៃការលក់ (%s) នៅក្រៅវគ្គរបស់វា៖ ប័ណ្ណត្រូវបានពិនិត្យតាមកាលបរិច្ឆេទដែលបានទទួល។"
 
 #. module: chantrea_pharmacie_tiers_payant
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_tiers_payant.refus_view_form
@@ -908,6 +984,12 @@ msgid "The third-party part is already in the payments."
 msgstr "ចំណែកភាគីទីបីមានរួចហើយក្នុងការទូទាត់។"
 
 #. module: chantrea_pharmacie_tiers_payant
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tiers_payant/models/pos.py:0
+msgid "The third-party payer card of a sale is set by the till only."
+msgstr "ប័ណ្ណភាគីទីបីនៃការលក់ ត្រូវបានកំណត់ដោយម៉ាស៊ីនគិតលុយតែប៉ុណ្ណោះ។"
+
+#. module: chantrea_pharmacie_tiers_payant
 #: model:ir.model.fields,help:chantrea_pharmacie_tiers_payant.field_chantrea_prise_en_charge__a_verifier
 msgid "The till charged more than the card covers, or the card was not valid."
 msgstr "ម៉ាស៊ីនគិតលុយបានគិតលើសពីអ្វីដែលកាតធានា ឬកាតមិនមានសុពលភាព។"
@@ -917,6 +999,12 @@ msgstr "ម៉ាស៊ីនគិតលុយបានគិតលើសពី
 #: code:addons/chantrea_pharmacie_tiers_payant/models/adhesion.py:0
 msgid "The yearly limit cannot be negative."
 msgstr "ដែនកំណត់ប្រចាំឆ្នាំមិនអាចអវិជ្ជមានបានទេ។"
+
+#. module: chantrea_pharmacie_tiers_payant
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tiers_payant/models/adhesion.py:0
+msgid "The yearly limit of a card cannot be above the limit of %(payer)s (%(limit)s)."
+msgstr "ពិដានប្រចាំឆ្នាំរបស់ប័ណ្ណ មិនអាចលើសពីពិដានរបស់ %(payer)s (%(limit)s) បានទេ។"
 
 #. module: chantrea_pharmacie_tiers_payant
 #: model:ir.model,name:chantrea_pharmacie_tiers_payant.model_chantrea_prise_en_charge model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_pos_order__chantrea_prise_ids model_terms:ir.ui.view,arch_db:chantrea_pharmacie_tiers_payant.prise_en_charge_view_form
@@ -1001,6 +1089,12 @@ msgstr "តារាងទូទាត់ភាគីទីបី"
 #: model:ir.model.constraint,message:chantrea_pharmacie_tiers_payant.constraint_chantrea_adhesion_numero_unique
 msgid "This card is already recorded for this patient."
 msgstr "កាតនេះត្រូវបានកត់ត្រារួចហើយសម្រាប់អ្នកជំងឺនេះ។"
+
+#. module: chantrea_pharmacie_tiers_payant
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tiers_payant/models/adhesion.py:0
+msgid "This card was used for sales: archive it instead of deleting it."
+msgstr "ប័ណ្ណនេះត្រូវបានប្រើសម្រាប់ការលក់រួចហើយ៖ សូមដាក់វាក្នុងបណ្ណសារជំនួសឱ្យការលុប។"
 
 #. module: chantrea_pharmacie_tiers_payant
 #: model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_bordereau__date_fin
@@ -1130,3 +1224,6 @@ msgstr "tiers_id"
 #: model:mail.template,subject:chantrea_pharmacie_tiers_payant.mail_bordereau
 msgid "{{ object.pharmacie_id.name }} – {{ object.name }}"
 msgstr "{{ object.pharmacie_id.name }} – {{ object.name }}"
+
+#~ msgid "Own limit of this card for the calendar year. 0: the limit of the third party."
+#~ msgstr "ដែនកំណត់ផ្ទាល់របស់កាតនេះសម្រាប់ឆ្នាំប្រតិទិន។ 0៖ ដែនកំណត់របស់ភាគីទីបី។"

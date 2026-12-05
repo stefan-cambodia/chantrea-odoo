@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 14:03+0000\n"
+"POT-Creation-Date: 2026-12-05 17:21+0000\n"
 "PO-Revision-Date: 2026-12-05 14:03+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -15,6 +15,12 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
+
+#. module: chantrea_pharmacie_distance
+#. odoo-python
+#: code:addons/chantrea_pharmacie_distance/models/commande.py:0
+msgid "%(file)s belongs to another document: upload the file again on %(name)s."
+msgstr "%(file)s ជារបស់ឯកសារផ្សេង៖ សូមផ្ទុកឯកសារនេះឡើងម្ដងទៀតនៅលើ %(name)s។"
 
 #. module: chantrea_pharmacie_distance
 #. odoo-javascript
@@ -68,6 +74,12 @@ msgstr "%s បានបង់ប្រាក់រួចហើយ៖ មិន�
 #. module: chantrea_pharmacie_distance
 #. odoo-python
 #: code:addons/chantrea_pharmacie_distance/models/commande.py:0
+msgid "%s is already prepared: pharmacy, patient, handover and delivery fee can no longer change."
+msgstr "%s ត្រូវបានរៀបចំរួចហើយ៖ ឱសថស្ថាន អ្នកជំងឺ របៀបប្រគល់ និងថ្លៃដឹកជញ្ជូន មិនអាចផ្លាស់ប្ដូរបានទៀតទេ។"
+
+#. module: chantrea_pharmacie_distance
+#. odoo-python
+#: code:addons/chantrea_pharmacie_distance/models/commande.py:0
 msgid "%s is already sold: make a refund at the till."
 msgstr "%s បានលក់រួចហើយ៖ សូមធ្វើការសងប្រាក់វិញនៅម៉ាស៊ីនគិតលុយ។"
 
@@ -106,6 +118,12 @@ msgstr "រូបថត ឬឯកសារ %s៖ សូមមើលការប�
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_distance.vue_commande_kanban
 msgid "<span invisible=\"not paye\" class=\"text-success\"><i class=\"fa fa-check\"/> KHQR</span>"
 msgstr "<span invisible=\"not paye\" class=\"text-success\"><i class=\"fa fa-check\"/> KHQR</span>"
+
+#. module: chantrea_pharmacie_distance
+#. odoo-python
+#: code:addons/chantrea_pharmacie_distance/models/conversation.py:0
+msgid "A Telegram conversation is written by the bot only (except « Blocked »)."
+msgstr "ការសន្ទនា Telegram ត្រូវបានសរសេរដោយបូតតែប៉ុណ្ណោះ (លើកលែងតែ « បានរារាំង »)។"
 
 #. module: chantrea_pharmacie_distance
 #: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance__message_needaction
@@ -394,7 +412,7 @@ msgid "Discount (%)"
 msgstr "បញ្ចុះតម្លៃ (%)"
 
 #. module: chantrea_pharmacie_distance
-#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance__display_name model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance_ligne__display_name model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_distance_message__display_name model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_distance_zone__display_name model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_telegram_conversation__display_name model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_pos_config__display_name model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_pos_order__display_name model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_res_company__display_name model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance__display_name model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance_ligne__display_name model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_distance_message__display_name model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_distance_zone__display_name model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_telegram_conversation__display_name model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_pos_config__display_name model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_pos_order__display_name model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_pos_payment__display_name model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_res_company__display_name model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_res_config_settings__display_name
 msgid "Display Name"
 msgstr "ឈ្មោះបង្ហាញ"
 
@@ -488,7 +506,7 @@ msgid "How do you want to receive your order?"
 msgstr "តើអ្នកចង់ទទួលការបញ្ជាទិញរបស់អ្នកដោយរបៀបណា?"
 
 #. module: chantrea_pharmacie_distance
-#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance__id model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance_ligne__id model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_distance_message__id model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_distance_zone__id model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_telegram_conversation__id model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_pos_config__id model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_pos_order__id model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_res_company__id model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_res_config_settings__id
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance__id model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance_ligne__id model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_distance_message__id model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_distance_zone__id model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_telegram_conversation__id model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_pos_config__id model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_pos_order__id model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_pos_payment__id model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_res_company__id model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_res_config_settings__id
 msgid "ID"
 msgstr "ID"
 
@@ -878,6 +896,11 @@ msgid "Point of Sale Orders"
 msgstr "ការបញ្ជាទិញនៅចំណុចលក់"
 
 #. module: chantrea_pharmacie_distance
+#: model:ir.model,name:chantrea_pharmacie_distance.model_pos_payment
+msgid "Point of Sale Payments"
+msgstr "ការទូទាត់នៅចំណុចលក់"
+
+#. module: chantrea_pharmacie_distance
 #: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance_ligne__posologie
 msgid "Posology"
 msgstr "របៀបប្រើ"
@@ -1028,6 +1051,18 @@ msgid "Remote order %(name)s is %(state)s: this step is not possible."
 msgstr "ការបញ្ជាទិញពីចម្ងាយ %(name)s ស្ថិតក្នុងស្ថានភាព « %(state)s »៖ មិនអាចធ្វើជំហាននេះបានទេ។"
 
 #. module: chantrea_pharmacie_distance
+#. odoo-python
+#: code:addons/chantrea_pharmacie_distance/models/pos.py:0
+msgid "Remote order %(name)s: prepared medicines missing from the ticket: %(products)s."
+msgstr "ការបញ្ជាទិញពីចម្ងាយ %(name)s៖ ឱសថដែលបានរៀបចំ មិនមាននៅលើវិក្កយបត្រលក់៖ %(products)s។"
+
+#. module: chantrea_pharmacie_distance
+#. odoo-python
+#: code:addons/chantrea_pharmacie_distance/models/pos.py:0
+msgid "Remote order %(name)s: ticket total %(total)s below the prepared amount %(amount)s."
+msgstr "ការបញ្ជាទិញពីចម្ងាយ %(name)s៖ សរុបនៃវិក្កយបត្រលក់ %(total)s តិចជាងចំនួនដែលបានរៀបចំ %(amount)s។"
+
+#. module: chantrea_pharmacie_distance
 #: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_pos_order__chantrea_commande_distance
 msgid "Remote order (till)"
 msgstr "ការបញ្ជាទិញពីចម្ងាយ (ម៉ាស៊ីនគិតលុយ)"
@@ -1131,6 +1166,12 @@ msgstr "សេវា និងលេខកក់ (Grab, Nham24…)។"
 #. module: chantrea_pharmacie_distance
 #. odoo-python
 #: code:addons/chantrea_pharmacie_distance/models/conversation.py:0
+msgid "Several patient records have this phone number: check that %s is the right patient."
+msgstr "មានប័ណ្ណអ្នកជំងឺច្រើនដែលមានលេខទូរស័ព្ទនេះ៖ សូមពិនិត្យថា %s ជាអ្នកជំងឺត្រឹមត្រូវ។"
+
+#. module: chantrea_pharmacie_distance
+#. odoo-python
+#: code:addons/chantrea_pharmacie_distance/models/conversation.py:0
 msgid "Share my phone number"
 msgstr "ចែករំលែកលេខទូរស័ព្ទរបស់ខ្ញុំ"
 
@@ -1214,6 +1255,12 @@ msgstr "Telegram បានបដិសេធ %(method)s៖ %(message)s"
 #: code:addons/chantrea_pharmacie_distance/static/src/js/distance.js:0
 msgid "The KHQR payment method of this order is not on this till: add the payment by hand."
 msgstr "វិធីបង់ប្រាក់ KHQR នៃការបញ្ជាទិញនេះមិនមាននៅលើម៉ាស៊ីនគិតលុយនេះទេ៖ សូមបន្ថែមការបង់ប្រាក់ដោយដៃ។"
+
+#. module: chantrea_pharmacie_distance
+#. odoo-python
+#: code:addons/chantrea_pharmacie_distance/models/commande.py:0
+msgid "The delivery zone %s belongs to another pharmacy."
+msgstr "តំបន់ដឹកជញ្ជូន %s ជារបស់ឱសថស្ថានផ្សេង។"
 
 #. module: chantrea_pharmacie_distance
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_distance.vue_message_form
@@ -1324,6 +1371,12 @@ msgstr "អ្នកមានការបញ្ជាទិញកំពុងដ
 #: code:addons/chantrea_pharmacie_distance/models/conversation.py:0
 msgid "You have no order under way."
 msgstr "អ្នកមិនមានការបញ្ជាទិញកំពុងដំណើរការទេ។"
+
+#. module: chantrea_pharmacie_distance
+#. odoo-python
+#: code:addons/chantrea_pharmacie_distance/models/conversation.py:0
+msgid "You have sent many files today: please wait until tomorrow, or call the pharmacy."
+msgstr "ថ្ងៃនេះអ្នកបានផ្ញើឯកសារច្រើនហើយ៖ សូមរង់ចាំដល់ថ្ងៃស្អែក ឬទូរស័ព្ទទៅឱសថស្ថាន។"
 
 #. module: chantrea_pharmacie_distance
 #. odoo-python

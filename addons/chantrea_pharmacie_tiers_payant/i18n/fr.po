@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 08:03+0000\n"
+"POT-Creation-Date: 2026-12-05 17:21+0000\n"
 "PO-Revision-Date: 2026-12-05 08:03+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -12,6 +12,12 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
+
+#. module: chantrea_pharmacie_tiers_payant
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tiers_payant/models/organisme.py:0
+msgid "%(payer)s is shared by all the pharmacies: only a manager of all of them can change it (missing: %(companies)s)."
+msgstr "%(payer)s est partagé par toutes les pharmacies : seul un manager de toutes peut le modifier (manquantes : %(companies)s)."
 
 #. module: chantrea_pharmacie_tiers_payant
 #. odoo-python
@@ -83,6 +89,12 @@ msgstr "Un bordereau annulé ne peut pas être envoyé."
 #: model:ir.model.constraint,message:chantrea_pharmacie_tiers_payant.constraint_chantrea_prise_en_charge_commande_unique
 msgid "A sale has one third-party claim."
 msgstr "Une vente a une seule prise en charge."
+
+#. module: chantrea_pharmacie_tiers_payant
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tiers_payant/models/pos.py:0
+msgid "A third-party payment needs the patient and their card."
+msgstr "Un paiement par le tiers payant demande le patient et sa carte."
 
 #. module: chantrea_pharmacie_tiers_payant
 #: model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_adhesion__message_needaction model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_prise_en_charge__message_needaction model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_bordereau__message_needaction model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_payant__message_needaction
@@ -185,6 +197,12 @@ msgstr "Reprendre sur le patient"
 #: model:ir.model.fields.selection,name:chantrea_pharmacie_tiers_payant.selection__chantrea_prise_en_charge__refus_type__patient
 msgid "Charged to the patient"
 msgstr "Reprise sur le patient"
+
+#. module: chantrea_pharmacie_tiers_payant
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tiers_payant/models/prise_en_charge.py:0
+msgid "Checked by %s: it can be billed."
+msgstr "Vérifiée par %s : elle peut être facturée."
 
 #. module: chantrea_pharmacie_tiers_payant
 #. odoo-python
@@ -381,6 +399,12 @@ msgid "Is Follower"
 msgstr "Est un abonné"
 
 #. module: chantrea_pharmacie_tiers_payant
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tiers_payant/models/pos.py:0
+msgid "Items returned by %s: correct the claim (refusal or new statement) before billing it."
+msgstr "Articles rendus par %s : corrigez la prise en charge (refus ou nouveau bordereau) avant de la facturer."
+
+#. module: chantrea_pharmacie_tiers_payant
 #: model_terms:ir.actions.act_window,help:chantrea_pharmacie_tiers_payant.action_organismes
 msgid ""
 "Its coverage rules apply at the till when the patient shows their card; its part of each sale is a\n"
@@ -432,6 +456,11 @@ msgid "Main member"
 msgstr "Assuré principal"
 
 #. module: chantrea_pharmacie_tiers_payant
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_tiers_payant.prise_en_charge_view_form
+msgid "Mark as checked"
+msgstr "Marquer comme vérifiée"
+
+#. module: chantrea_pharmacie_tiers_payant
 #: model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_prise_en_charge__detail model_terms:ir.ui.view,arch_db:chantrea_pharmacie_tiers_payant.prise_en_charge_view_form
 msgid "Medicines"
 msgstr "Médicaments"
@@ -478,9 +507,21 @@ msgstr "Nom"
 
 #. module: chantrea_pharmacie_tiers_payant
 #. odoo-python
+#: code:addons/chantrea_pharmacie_tiers_payant/models/pos.py:0
+msgid "Never more than the sale total (%s)."
+msgstr "Jamais plus que le total de la vente (%s)."
+
+#. module: chantrea_pharmacie_tiers_payant
+#. odoo-python
 #: code:addons/chantrea_pharmacie_tiers_payant/wizard/refus.py:0
 msgid "No miscellaneous journal for %s."
 msgstr "Aucun journal des opérations diverses pour %s."
+
+#. module: chantrea_pharmacie_tiers_payant
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tiers_payant/models/pos.py:0
+msgid "No receivable on %(payer)s found in the closing entry of %(session)s: check the entry."
+msgstr "Aucune créance sur %(payer)s trouvée dans l'écriture de clôture de %(session)s : vérifiez l'écriture."
 
 #. module: chantrea_pharmacie_tiers_payant
 #: model_terms:ir.actions.act_window,help:chantrea_pharmacie_tiers_payant.action_prises_en_charge
@@ -568,6 +609,12 @@ msgstr ""
 
 #. module: chantrea_pharmacie_tiers_payant
 #. odoo-python
+#: code:addons/chantrea_pharmacie_tiers_payant/models/prise_en_charge.py:0
+msgid "Only a pharmacies manager can clear a claim to check."
+msgstr "Seul un manager des pharmacies peut lever une prise en charge à vérifier."
+
+#. module: chantrea_pharmacie_tiers_payant
+#. odoo-python
 #: code:addons/chantrea_pharmacie_tiers_payant/models/bordereau.py:0
 msgid "Only a pharmacies manager can prepare or send a third-party statement."
 msgstr "Seul un manager des pharmacies peut préparer ou envoyer un bordereau de tiers payant."
@@ -577,6 +624,12 @@ msgstr "Seul un manager des pharmacies peut préparer ou envoyer un bordereau de
 #: code:addons/chantrea_pharmacie_tiers_payant/wizard/refus.py:0
 msgid "Only a pharmacies manager can record a refusal of a third-party payer."
 msgstr "Seul un manager des pharmacies peut enregistrer un refus d'un organisme."
+
+#. module: chantrea_pharmacie_tiers_payant
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tiers_payant/models/adhesion.py:0
+msgid "Only a pharmacies manager can set the own yearly limit of a card."
+msgstr "Seul un manager des pharmacies peut fixer le plafond annuel propre d'une carte."
 
 #. module: chantrea_pharmacie_tiers_payant
 #. odoo-python
@@ -608,8 +661,8 @@ msgstr "Autre"
 
 #. module: chantrea_pharmacie_tiers_payant
 #: model:ir.model.fields,help:chantrea_pharmacie_tiers_payant.field_chantrea_adhesion__plafond_annuel
-msgid "Own limit of this card for the calendar year. 0: the limit of the third party."
-msgstr "Plafond propre de cette carte sur l'année civile. 0 : celui de l'organisme."
+msgid "Own limit of this card for the calendar year, set by a manager, never above the limit of the third party. 0: the limit of the third party."
+msgstr "Plafond propre de cette carte pour l'année civile, fixé par un manager, jamais au-dessus de celui du tiers. 0 : le plafond du tiers."
 
 #. module: chantrea_pharmacie_tiers_payant
 #: model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_bordereau__montant_paye model:ir.model.fields.selection,name:chantrea_pharmacie_tiers_payant.selection__chantrea_prise_en_charge__state__paye model_terms:ir.ui.view,arch_db:chantrea_pharmacie_tiers_payant.bordereau_view_form
@@ -737,6 +790,12 @@ msgid "Record the refusal"
 msgstr "Enregistrer le refus"
 
 #. module: chantrea_pharmacie_tiers_payant
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tiers_payant/models/pos.py:0
+msgid "Refund of third-party sale %s: its claim is held until it is corrected."
+msgstr "Retour de la vente en tiers payant %s : sa prise en charge est retenue jusqu'à sa correction."
+
+#. module: chantrea_pharmacie_tiers_payant
 #: model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_prise_en_charge__refus_type model_terms:ir.ui.view,arch_db:chantrea_pharmacie_tiers_payant.prise_en_charge_view_form
 msgid "Refusal"
 msgstr "Refus"
@@ -835,6 +894,12 @@ msgid "Session"
 msgstr "Session"
 
 #. module: chantrea_pharmacie_tiers_payant
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tiers_payant/models/pos.py:0
+msgid "Several third-party sales on %(date)s for card %(card)s: %(amount)s in all, above the limit per sale (%(limit)s)."
+msgstr "Plusieurs ventes en tiers payant le %(date)s pour la carte %(card)s : %(amount)s en tout, au-dessus du plafond par vente (%(limit)s)."
+
+#. module: chantrea_pharmacie_tiers_payant
 #: model:ir.model.fields,help:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_payant__taux
 msgid "Share of the covered lines paid by the third party."
 msgstr "Part des lignes couvertes payée par l'organisme."
@@ -878,6 +943,11 @@ msgid "The card ends before it starts."
 msgstr "La carte se termine avant de commencer."
 
 #. module: chantrea_pharmacie_tiers_payant
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_tiers_payant.prise_en_charge_view_form
+msgid "The claim will go on the next statement. Checked?"
+msgstr "La prise en charge ira sur le prochain bordereau. Vérifiée ?"
+
+#. module: chantrea_pharmacie_tiers_payant
 #: model:ir.model.fields,help:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_payant__partner_id
 msgid "The company that pays: its customer account receives the third-party part of each sale."
 msgstr "La société qui paie : son compte client reçoit la part du tiers de chaque vente."
@@ -886,6 +956,12 @@ msgstr "La société qui paie : son compte client reçoit la part du tiers de ch
 #: model:ir.model.constraint,message:chantrea_pharmacie_tiers_payant.constraint_chantrea_tiers_payant_taux_valide
 msgid "The coverage is between 0 and 100 %."
 msgstr "La prise en charge est entre 0 et 100 %."
+
+#. module: chantrea_pharmacie_tiers_payant
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tiers_payant/models/pos.py:0
+msgid "The date of the sale (%s) is outside its session: the card was checked at the date it was received."
+msgstr "La date de la vente (%s) est hors de sa session : la carte a été vérifiée à la date de sa réception."
 
 #. module: chantrea_pharmacie_tiers_payant
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_tiers_payant.refus_view_form
@@ -908,6 +984,12 @@ msgid "The third-party part is already in the payments."
 msgstr "La part du tiers est déjà dans les paiements."
 
 #. module: chantrea_pharmacie_tiers_payant
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tiers_payant/models/pos.py:0
+msgid "The third-party payer card of a sale is set by the till only."
+msgstr "La carte de tiers payant d'une vente n'est posée que par la caisse."
+
+#. module: chantrea_pharmacie_tiers_payant
 #: model:ir.model.fields,help:chantrea_pharmacie_tiers_payant.field_chantrea_prise_en_charge__a_verifier
 msgid "The till charged more than the card covers, or the card was not valid."
 msgstr "La caisse a compté plus que ce que la carte couvre, ou la carte n'était pas valable."
@@ -917,6 +999,12 @@ msgstr "La caisse a compté plus que ce que la carte couvre, ou la carte n'étai
 #: code:addons/chantrea_pharmacie_tiers_payant/models/adhesion.py:0
 msgid "The yearly limit cannot be negative."
 msgstr "Le plafond annuel ne peut pas être négatif."
+
+#. module: chantrea_pharmacie_tiers_payant
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tiers_payant/models/adhesion.py:0
+msgid "The yearly limit of a card cannot be above the limit of %(payer)s (%(limit)s)."
+msgstr "Le plafond annuel d'une carte ne peut pas dépasser celui de %(payer)s (%(limit)s)."
 
 #. module: chantrea_pharmacie_tiers_payant
 #: model:ir.model,name:chantrea_pharmacie_tiers_payant.model_chantrea_prise_en_charge model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_pos_order__chantrea_prise_ids model_terms:ir.ui.view,arch_db:chantrea_pharmacie_tiers_payant.prise_en_charge_view_form
@@ -1001,6 +1089,12 @@ msgstr "Bordereau de tiers payant"
 #: model:ir.model.constraint,message:chantrea_pharmacie_tiers_payant.constraint_chantrea_adhesion_numero_unique
 msgid "This card is already recorded for this patient."
 msgstr "Cette carte est déjà enregistrée pour ce patient."
+
+#. module: chantrea_pharmacie_tiers_payant
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tiers_payant/models/adhesion.py:0
+msgid "This card was used for sales: archive it instead of deleting it."
+msgstr "Cette carte a servi à des ventes : archivez-la au lieu de la supprimer."
 
 #. module: chantrea_pharmacie_tiers_payant
 #: model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_bordereau__date_fin
@@ -1130,3 +1224,6 @@ msgstr "tiers_id"
 #: model:mail.template,subject:chantrea_pharmacie_tiers_payant.mail_bordereau
 msgid "{{ object.pharmacie_id.name }} – {{ object.name }}"
 msgstr "{{ object.pharmacie_id.name }} – {{ object.name }}"
+
+#~ msgid "Own limit of this card for the calendar year. 0: the limit of the third party."
+#~ msgstr "Plafond propre de cette carte sur l'année civile. 0 : celui de l'organisme."
