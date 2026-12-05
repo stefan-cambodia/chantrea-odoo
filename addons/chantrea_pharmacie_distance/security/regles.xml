@@ -11,6 +11,13 @@
         <field name="model_id" ref="model_chantrea_commande_distance_ligne"/>
         <field name="domain_force">[('commande_id.company_id', 'in', company_ids)]</field>
     </record>
+    <!-- Conversations Telegram : celles d'une pharmacie de l'utilisateur, ou liées à l'une de ses commandes
+         (audit du lot 20, D8). -->
+    <record id="regle_conversation_societes" model="ir.rule">
+        <field name="name">Telegram conversations: allowed companies</field>
+        <field name="model_id" ref="model_chantrea_telegram_conversation"/>
+        <field name="domain_force">['|', ('pharmacie_id.company_id', 'in', company_ids), ('commande_ids.company_id', 'in', company_ids)]</field>
+    </record>
     <record id="regle_zone_societes" model="ir.rule">
         <field name="name">Delivery zones: allowed companies</field>
         <field name="model_id" ref="model_chantrea_distance_zone"/>

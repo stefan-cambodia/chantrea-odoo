@@ -203,8 +203,12 @@ patch(PosStore.prototype, {
             if (ligne.discount) {
                 nouvelle.setDiscount(ligne.discount);
             }
-            if (ligne.posologie && Object.keys(ligne.posologie).length) {
-                nouvelle.update(ligne.posologie);
+            // Posologie seulement : jamais un prix ni un autre champ de la ligne (audit du lot 20, D6).
+            const posologie = Object.fromEntries(
+                Object.entries(ligne.posologie || {}).filter(([cle]) => cle.startsWith("chantrea_poso_"))
+            );
+            if (Object.keys(posologie).length) {
+                nouvelle.update(posologie);
             }
             if (ligne.alertes && !nouvelle.chantrea_alertes) {
                 nouvelle.update({ chantrea_alertes: ligne.alertes });

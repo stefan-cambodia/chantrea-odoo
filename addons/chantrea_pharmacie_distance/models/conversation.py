@@ -13,8 +13,8 @@ from datetime import timedelta
 
 from markupsafe import Markup
 
-from odoo import api, fields, models
-from odoo.exceptions import UserError
+from odoo import api, fields, models, modules
+from odoo.exceptions import AccessError, UserError
 
 from .client_telegram import PARAM_DECALAGE, ClientTelegram, ErreurTelegram
 from .commande import MAX_OUVERTES, OUVERTES
@@ -22,6 +22,7 @@ from .commande import MAX_OUVERTES, OUVERTES
 _logger = logging.getLogger(__name__)
 
 MESSAGES_PAR_HEURE = 30
+FICHIERS_PAR_JOUR = 20  # par conversation : 200 Mo par jour au plus (audit du lot 20)
 LANGUES = [("km_KH", "ភាសាខ្មែរ"), ("en_US", "English")]
 TYPES_ACCEPTES = ("image/jpeg", "image/png", "image/webp", "application/pdf")
 ETAPES = [
@@ -52,6 +53,7 @@ def textes_bot(env):
         "nouvelle": _("New order %(name)s for %(pharmacy)s (%(handover)s). Send /start to change these choices."),
         "ajoute": _("Added to your order %(name)s."),
         "fichier_refuse": _("Only photos and PDF files of 10 MB at most are accepted."),
+        "trop_fichiers": _("You have sent many files today: please wait until tomorrow, or call the pharmacy."),
         "trop": _("Too many messages: please wait a little, the pharmacy will answer you."),
         "trop_commandes": _("You already have %s orders under way: please wait until they are ready.",
                             MAX_OUVERTES),
@@ -94,6 +96,12 @@ class ChantreaTelegramConversation(models.Model):
 
     _chat_unique = models.Constraint("UNIQUE(chat_id)", "One conversation per Telegram chat.")
 
+    def write(self, vals):
+        # Seul le blocage se change à la main : discussion, patient, pharmacie… sont écrits par le bot (D8).
+        if not self.env.su and set(vals) - {"bloquee"}:
+            raise AccessError(self.env._("A Telegram conversation is written by the bot only (except « Blocked »)."))
+        return super().write(vals)
+
     # ------------------------------------------------------------------
     @api.model
     def _relever(self):
@@ -103,14 +111,25 @@ class ChantreaTelegramConversation(models.Model):
             return
         parametres = self.env["ir.config_parameter"].sudo()
         decalage = int(parametres.get_param(PARAM_DECALAGE) or 0)
+        en_tache = bool(self.env.context.get("cron_id"))
         for nouvelle in client.nouvelles(decalage):
+            # Décalage enregistré AVANT le traitement, et chaque message validé à part dans la tâche planifiée : un
+            # message qui fait échouer ou tomber le processus n'est pas rejoué chaque minute (audit du lot 20, D3).
             decalage = max(decalage, int(nouvelle.get("update_id", 0)) + 1)
+            parametres.set_param(PARAM_DECALAGE, str(decalage))
+            if en_tache:
+                self.env.cr.commit()
             try:
                 with self.env.cr.savepoint():
                     self.sudo()._traiter(client, nouvelle)
             except (UserError, ErreurTelegram, ValueError, KeyError, TypeError) as erreur:
                 _logger.warning("Message Telegram %s non traité : %s", nouvelle.get("update_id"), erreur)
-            parametres.set_param(PARAM_DECALAGE, str(decalage))
+            except Exception:
+                if modules.module.current_test and not self.env.context.get("chantrea_essai_erreurs"):
+                    raise
+                _logger.exception("Message Telegram %s non traité", nouvelle.get("update_id"))
+            if en_tache:
+                self.env.cr.commit()
 
     @api.model
     def _traiter(self, client, nouvelle):
@@ -208,7 +227,8 @@ class ChantreaTelegramConversation(models.Model):
                 self.partner_id.lang = self._langue_installee(valeur) or self.partner_id.lang
             self._demander(client, "pharmacie" if self.partner_id else "telephone")
         elif cle == "pharmacie" and self.etape == "pharmacie" and valeur.isdigit():
-            pharmacie = self.env["chantrea.pharmacie"].sudo().browse(int(valeur)).exists()
+            # search et non browse().exists() : une pharmacie ou une zone archivée n'est jamais choisie (D10).
+            pharmacie = self.env["chantrea.pharmacie"].sudo().search([("id", "=", int(valeur))])
             if pharmacie:
                 self.pharmacie_id = pharmacie
                 self._demander(client, "remise")
@@ -217,7 +237,7 @@ class ChantreaTelegramConversation(models.Model):
             self.mode_remise = valeur
             self._apres_remise(client)
         elif cle == "zone" and self.etape == "zone" and valeur.isdigit():
-            zone = self.env["chantrea.distance.zone"].sudo().browse(int(valeur)).exists()
+            zone = self.env["chantrea.distance.zone"].sudo().search([("id", "=", int(valeur))])
             if zone and zone.pharmacie_id == self.pharmacie_id:
                 self.zone_id = zone
                 self._demander(client, "adresse")
@@ -256,13 +276,8 @@ class ChantreaTelegramConversation(models.Model):
         if len(national) < 8:
             raise UserError(self.env._("Invalid phone number."))
         self.env["res.partner"].flush_model(["phone", "active"])
-        self.env.cr.execute("""
-            SELECT id FROM res_partner
-             WHERE active AND NOT is_company
-               AND regexp_replace(regexp_replace(COALESCE(phone, ''), '\\D', '', 'g'), '^(855)?0*', '') = %s
-             ORDER BY id DESC LIMIT 1""", [national])
-        ligne = self.env.cr.fetchone()
-        patient = self.env["res.partner"].browse(ligne[0]) if ligne else self.env["res.partner"].create({
+        patients = self._patients_du_numero(national)
+        patient = patients[:1] or self.env["res.partner"].create({
             "name": self.nom_telegram or " ".join(filter(None, [auteur.get("first_name"), auteur.get("last_name")]))
                     or "Telegram",
             "phone": f"+855 {national}",
@@ -270,13 +285,46 @@ class ChantreaTelegramConversation(models.Model):
         })
         self.partner_id = patient
 
+    def _patients_du_numero(self, national):
+        """Fiches de patients avec ce numéro, la plus récente d'abord. Jamais la fiche d'un utilisateur ou d'un
+        employé (un employé qui a donné son numéro professionnel ne reçoit pas les commandes d'un patient)."""
+        self.env["res.partner"].flush_model(["phone", "active"])
+        self.env["res.users"].flush_model(["partner_id"])
+        self.env["hr.employee"].flush_model(["work_contact_id"])
+        self.env.cr.execute("""
+            SELECT id FROM res_partner p
+             WHERE active AND NOT is_company
+               AND regexp_replace(regexp_replace(COALESCE(phone, ''), '\\D', '', 'g'), '^(855)?0*', '') = %s
+               AND NOT EXISTS (SELECT 1 FROM res_users u WHERE u.partner_id = p.id)
+               AND NOT EXISTS (SELECT 1 FROM hr_employee e WHERE e.work_contact_id = p.id)
+             ORDER BY id DESC""", [national])
+        return self.env["res.partner"].browse([ligne[0] for ligne in self.env.cr.fetchall()])
+
     def _commande_ouverte(self):
-        return self.commande_ids.filtered(lambda c: c.state in OUVERTES).sorted("id")[-1:]
+        # Seulement une commande du bot pour CE patient : une commande saisie au comptoir n'attire jamais les
+        # messages et les photos d'une conversation (audit du lot 20, D1).
+        return self.commande_ids.filtered(
+            lambda c: c.state in OUVERTES and c.canal == "telegram" and c.partner_id == self.partner_id
+        ).sorted("id")[-1:]
+
+    def _fichiers_du_jour(self):
+        commandes = self.commande_ids.ids
+        if not commandes:
+            return 0
+        return self.env["ir.attachment"].sudo().search_count([
+            ("res_model", "=", "chantrea.commande.distance"), ("res_id", "in", commandes),
+            ("create_date", ">", fields.Datetime.now() - timedelta(days=1))])
 
     def _contenu(self, client, message, texte):
         """Texte, photo ou PDF : ajoutés à la commande ouverte, sinon une nouvelle commande est créée."""
         t = self._t()
-        piece = self._piece(client, message)
+        piece = None
+        if (message.get("photo") or message.get("document")) and self._fichiers_du_jour() >= FICHIERS_PAR_JOUR:
+            self._dire(client, t["trop_fichiers"])
+            if not texte:
+                return
+        else:
+            piece = self._piece(client, message)
         if piece is False:
             self._dire(client, t["fichier_refuse"])
             if not texte:
@@ -295,6 +343,10 @@ class ChantreaTelegramConversation(models.Model):
             self._dire(client, t["nouvelle"] % {"name": commande.name, "pharmacy": self.pharmacie_id.name,
                                                  "handover": t["modes"][self.mode_remise]})
             commande._envoyer_patient(commande._textes()["recue"] % {"name": commande.name})
+            if len(self._patients_du_numero(numero_national(self.partner_id.phone))) > 1:
+                commande.message_post(body=self.env._(
+                    "Several patient records have this phone number: check that %s is the right patient.",
+                    self.partner_id.name), message_type="comment", subtype_xmlid="mail.mt_note")
         else:
             if texte and commande.state == "nouvelle":
                 commande.demande = "\n".join(filter(None, [commande.demande, texte]))

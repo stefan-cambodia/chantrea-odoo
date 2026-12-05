@@ -32,12 +32,17 @@ class ClientTelegram:
     def actif(self):
         return bool(self.jeton)
 
+    def _sans_jeton(self, erreur):
+        """Texte d'une erreur réseau sans le jeton du bot (l'adresse appelée le contient ; journal, D9)."""
+        texte = str(erreur)
+        return texte.replace(self.jeton, "<token>") if self.jeton else texte
+
     def _appel(self, methode, donnees=None, fichiers=None):
         """POST https://api.telegram.org/bot<jeton>/<methode> → résultat (champ « result »)."""
         try:
             reponse = requests.post(f"{URL}/bot{self.jeton}/{methode}", data=donnees, files=fichiers, timeout=30)
         except requests.RequestException as erreur:
-            raise ErreurTelegram(self.env._("Telegram cannot be reached: %s", erreur)) from erreur
+            raise ErreurTelegram(self.env._("Telegram cannot be reached: %s", self._sans_jeton(erreur))) from None
         try:
             resultat = reponse.json()
         except ValueError:
@@ -58,7 +63,7 @@ class ClientTelegram:
                     return None
             return contenu
         except requests.RequestException as erreur:
-            raise ErreurTelegram(self.env._("Telegram cannot be reached: %s", erreur)) from erreur
+            raise ErreurTelegram(self.env._("Telegram cannot be reached: %s", self._sans_jeton(erreur))) from None
 
     # ------------------------------------------------------------------
     def nouvelles(self, decalage):
