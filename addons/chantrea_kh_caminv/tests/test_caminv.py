@@ -52,8 +52,8 @@ class FauxCamInv:
         return 404, {"message": "not found"}
 
 
-@tagged("post_install", "-at_install", "chantrea")
-class TestCamInv(TransactionCase):
+class CamInvCase(TransactionCase):
+    """Société, taxe, clients et faux serveur CamInv (aussi pour tests/test_audit_lot20.py)."""
 
     @classmethod
     def setUpClass(cls):
@@ -94,6 +94,10 @@ class TestCamInv(TransactionCase):
 
     def xml(self, index=-1):
         return etree.fromstring(self.faux.documents[index][1])
+
+
+@tagged("post_install", "-at_install", "chantrea")
+class TestCamInv(CamInvCase):
 
     def test_inactif_sans_connexion(self):
         facture = self.facture(self.clinique)

@@ -10,7 +10,7 @@ Tous les appels passent par `_appel` : les tests le remplacent par un faux serve
 import base64
 import logging
 from datetime import timedelta
-from urllib.parse import urlencode
+from urllib.parse import quote, urlencode
 
 import requests
 
@@ -136,7 +136,9 @@ class ClientCamInv:
         return valides, refuses
 
     def detail(self, document_id):
-        statut, corps = self._appel("GET", f"/api/v1/document/{document_id}", self._entetes_bearer())
+        # Identifiant encodé : il ne peut viser un autre chemin de l'API (F5).
+        statut, corps = self._appel("GET", f"/api/v1/document/{quote(str(document_id), safe='')}",
+                                    self._entetes_bearer())
         return self._verifier(statut, corps, "the document details")
 
     def releve(self, depuis=None):

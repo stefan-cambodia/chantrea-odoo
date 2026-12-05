@@ -87,18 +87,36 @@ class ResCompany(models.Model):
     def action_chantrea_caminv_deconnecter(self):
         """Oublie les jetons (la révocation côté CamInv se fait sur son portail)."""
         self._chantrea_caminv_verifier_admin()
-        self.sudo().root_id.write({
+        self.sudo().root_id._chantrea_caminv_oublier()
+        return True
+
+    def _chantrea_caminv_oublier(self):
+        self.sudo().write({
             "chantrea_caminv_jeton": False, "chantrea_caminv_jeton_expire": False,
             "chantrea_caminv_renouvellement": False, "chantrea_caminv_endpoint_id": False,
             "chantrea_caminv_tin": False, "chantrea_caminv_nom": False})
-        return True
+
+    def write(self, vals):
+        """Adresse de l'API en https seulement ; changée (ou environnement changé), la connexion est oubliée : les
+        jetons ne partent jamais vers une autre adresse que celle où ils ont été obtenus (F7)."""
+        url = vals.get("chantrea_caminv_url")
+        if url and not str(url).lower().startswith("https://"):
+            raise UserError(self.env._("The CamInv API address must start with https://."))
+        suivie = "chantrea_caminv_url" in vals or "chantrea_caminv_environnement" in vals
+        avant = {societe.id: societe.sudo().chantrea_caminv_url for societe in self} if suivie else {}
+        resultat = super().write(vals)
+        if suivie:
+            changees = self.filtered(lambda s: s.sudo().chantrea_caminv_url != avant[s.id])
+            if changees:
+                changees._chantrea_caminv_oublier()
+        return resultat
 
 
 class ResPartner(models.Model):
     _inherit = "res.partner"
 
     chantrea_caminv_endpoint_id = fields.Char(
-        string="CamInv member ID", help="Identifier of the customer on CamInv (KHUID…), if known: invoices are "
+        string="CamInv member ID", groups="account.group_account_invoice", tracking=True, help="Identifier of the customer on CamInv (KHUID…), if known: invoices are "
                                          "delivered to its CamInv inbox.")
 
 

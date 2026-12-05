@@ -4,6 +4,8 @@ Ordre des éléments : celui du schéma UBL 2.1 (CamInv l'impose), éléments ti
 TVA en catégorie « S » (taux) ou « Z » (zéro) avec le schéma « VAT » ; devise de la facture (dollars) et taux vers le
 riel (`TaxExchangeRate`, obligatoire hors riel) au taux fixé sur la facture (chantrea_kh_facture).
 """
+import re
+
 from lxml import etree
 
 NS_FACTURE = "urn:oasis:names:specification:ubl:schema:xsd:Invoice-2"
@@ -13,9 +15,17 @@ NS_CBC = "urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2"
 TYPE_FACTURE_TVA, TYPE_FACTURE_COMMERCIALE = "388", "380"
 
 
+# Caractères de contrôle interdits en XML (lxml refuserait tout le document) : retirés des textes (F4).
+INTERDITS = re.compile("[\x00-\x08\x0b\x0c\x0e-\x1f\ufffe\uffff]")
+
+
+def _texte(valeur):
+    return INTERDITS.sub("", str(valeur))
+
+
 def _cbc(parent, nom, valeur, **attributs):
-    element = etree.SubElement(parent, f"{{{NS_CBC}}}{nom}", {k: str(v) for k, v in attributs.items()})
-    element.text = str(valeur)
+    element = etree.SubElement(parent, f"{{{NS_CBC}}}{nom}", {k: _texte(v) for k, v in attributs.items()})
+    element.text = _texte(valeur)
     return element
 
 
