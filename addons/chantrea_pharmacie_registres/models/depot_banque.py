@@ -12,6 +12,8 @@ from markupsafe import Markup
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError
 
+from odoo.addons.chantrea_pharmacie.models.outils import refuser_champs_serveur, verifier_pharmacie_accessible
+
 _logger = logging.getLogger(__name__)
 
 PHARMACIENS = "chantrea_pharmacie.groupe_pharmacien"
@@ -41,6 +43,21 @@ class ChantreaDepotBanque(models.Model):
     state = fields.Selection([("draft", "Draft"), ("done", "Done"), ("cancel", "Cancelled")], string="Status",
                              default="draft", required=True, readonly=True, tracking=True, copy=False)
 
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            refuser_champs_serveur(self, vals, ("state", "name"))
+            verifier_pharmacie_accessible(self, vals)
+        return super().create(vals_list)
+
+    def write(self, vals):
+        """Numéro et état écrits par les boutons ; un dépôt validé ou annulé ne change plus (audit du lot 16)."""
+        refuser_champs_serveur(self, vals, ("state", "name"))
+        verifier_pharmacie_accessible(self, vals)
+        if not self.env.su and self.filtered(lambda d: d.state != "draft"):
+            raise UserError(self.env._("A validated or cancelled deposit cannot be changed."))
+        return super().write(vals)
+
     def _verifier_pharmacien(self):
         if not (self.env.su or self.env.user.has_group(PHARMACIENS)):
             raise AccessError(self.env._("Only a pharmacist can record a bank deposit."))
@@ -57,7 +74,8 @@ class ChantreaDepotBanque(models.Model):
                 raise UserError(self.env._("Enter the reference of the deposit slip."))
             depot.check_access("write")
             numero = self.env["ir.sequence"].sudo().next_by_code("chantrea.depot.banque") or "0"
-            depot.write({"name": f"DEP/{depot.pharmacie_id.sudo().code}/{depot.date.year}/{numero}", "state": "done"})
+            depot.sudo().write({"name": f"DEP/{depot.pharmacie_id.sudo().code}/{depot.date.year}/{numero}",
+                                "state": "done"})
             _logger.info("Pharmacie %s : dépôt %s de %.2f $ et %d ៛ par %s.", depot.pharmacie_id.name, depot.name,
                          depot.montant_usd, depot.montant_khr, self.env.user.login)
         return True
@@ -66,7 +84,8 @@ class ChantreaDepotBanque(models.Model):
         self._verifier_pharmacien()
         if self.filtered(lambda d: d.state == "done"):
             raise UserError(self.env._("A validated deposit cannot be cancelled: record a correction instead."))
-        self.state = "cancel"
+        self.check_access("write")
+        self.sudo().state = "cancel"
         return True
 
     @api.ondelete(at_uninstall=False)
@@ -78,11 +97,12 @@ class ChantreaDepotBanque(models.Model):
 class ChantreaPharmacie(models.Model):
     _inherit = "chantrea.pharmacie"
 
+    # Espèces du coffre : réservées aux pharmaciens (audit du lot 16).
     a_deposer_usd = fields.Monetary(string="Dollars to deposit", compute="_compute_a_deposer",
-                                    currency_field="currency_id")
-    a_deposer_khr = fields.Integer(string="Riels to deposit", compute="_compute_a_deposer")
+                                    currency_field="currency_id", groups=PHARMACIENS)
+    a_deposer_khr = fields.Integer(string="Riels to deposit", compute="_compute_a_deposer", groups=PHARMACIENS)
     a_deposer_valeur = fields.Monetary(
-        string="Cash to deposit", compute="_compute_a_deposer", currency_field="currency_id",
+        string="Cash to deposit", compute="_compute_a_deposer", currency_field="currency_id", groups=PHARMACIENS,
         help="Cash counted at each closing since the start date of the settings, opening float deducted, minus "
              "the validated bank deposits; riels at the rate of the tills.")
 

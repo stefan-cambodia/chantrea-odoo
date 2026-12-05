@@ -16,6 +16,8 @@ from datetime import datetime, time
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError
 
+from odoo.addons.chantrea_pharmacie.models.outils import refuser_champs_serveur, verifier_pharmacie_accessible
+
 _logger = logging.getLogger(__name__)
 
 PERIMETRES = [("all", "All stock"), ("narcotics", "Narcotics and psychotropics"),
@@ -35,8 +37,12 @@ CHAMPS_COMPTEUR = {"quantite_comptee", "comptee", "lot_nom", "peremption"}
 CHAMPS_COMPTEUR_CREATION = CHAMPS_COMPTEUR | {"inventaire_id", "product_id", "lot_id", "location_id"}
 CHAMPS_LIGNE_PREVUE = {"product_id", "lot_id", "location_id", "inventaire_id"}
 # Feuille : ce qu'un compteur peut écrire, ce que seuls les boutons écrivent, ce qui est figé à l'ouverture.
-CHAMPS_FEUILLE_COMPTEUR = {"ligne_ids", "note", "date_reference"}
-CHAMPS_FEUILLE_ACTIONS = {"state", "name"}
+# L'heure d'un comptage sur papier change le stock théorique : fixée par un pharmacien (audit du lot 16).
+CHAMPS_FEUILLE_COMPTEUR = {"ligne_ids", "note"}
+CHAMPS_FEUILLE_ACTIONS = {"state", "name", "valide_par_id", "date_validation", "approuve_par_id"}
+# Ligne : écrits seulement par les actions (stock théorique, écarts, coût, ouverture de la feuille).
+CHAMPS_LIGNE_SERVEUR = ("stupefiant", "ecart", "valeur_ecart", "cout_unitaire", "quantite_theorique", "ecart_applique",
+                        "date_comptage", "compte_par_id", "ajoutee", "classe_abc", "dernier_comptage")
 CHAMPS_FEUILLE_BROUILLON = {"pharmacie_id", "perimetre", "location_id", "product_ids", "date"}
 CHAMPS_FEUILLE_COMPTAGE = {"compteur_id", "date_reference"}
 ETATS_OUVERTS = ("draft", "counting", "review")
@@ -121,6 +127,8 @@ class ChantreaInventaire(models.Model):
         if not self.env.su:
             vals_list = [{champ: valeur for champ, valeur in vals.items() if champ not in CHAMPS_FEUILLE_ACTIONS}
                          for vals in vals_list]
+            for vals in vals_list:
+                verifier_pharmacie_accessible(self, vals)
         return super().create(vals_list)
 
     def write(self, vals):
@@ -129,6 +137,7 @@ class ChantreaInventaire(models.Model):
         par la feuille)."""
         if not self.env.su:
             champs = set(vals)
+            verifier_pharmacie_accessible(self, vals)
             if champs & CHAMPS_FEUILLE_ACTIONS:
                 raise AccessError(self.env._("The status of a stock count is changed with its buttons."))
             if champs & CHAMPS_FEUILLE_BROUILLON and self.filtered(lambda i: i.state != "draft"):
@@ -562,15 +571,32 @@ class ChantreaInventaireLigne(models.Model):
             {vals.get("inventaire_id") for vals in vals_list if vals.get("inventaire_id")})
         for vals in vals_list:
             self._verifier_saisie(inventaires, vals, CHAMPS_COMPTEUR_CREATION)
+            refuser_champs_serveur(self, vals, CHAMPS_LIGNE_SERVEUR)
         lignes = super().create([self._valeurs_de_comptage(vals) for vals in vals_list])
+        lignes._verifier_emplacements()
         lignes._recalculer_en_revue()
         return lignes
 
+    def _verifier_emplacements(self):
+        """Une ligne ne compte que le stock de la pharmacie de sa feuille : sans ce contrôle, une ligne posée
+        sur l'emplacement d'une autre pharmacie en lirait et modifierait le stock (audit du lot 16)."""
+        if self.env.su:
+            return
+        for ligne in self.sudo():
+            racine = ligne.inventaire_id.pharmacie_id.warehouse_id.view_location_id
+            if not ligne.location_id._child_of(racine):
+                raise AccessError(self.env._("%s is not a location of this pharmacy.", ligne.location_id.display_name))
+            if ligne.lot_id.company_id and ligne.lot_id.company_id != ligne.company_id:
+                raise AccessError(self.env._("Lot %s belongs to another pharmacy.", ligne.lot_id.name))
+
     def write(self, vals):
         self._verifier_saisie(self.inventaire_id, vals, CHAMPS_COMPTEUR)
+        refuser_champs_serveur(self, vals, CHAMPS_LIGNE_SERVEUR)
         if not self.env.su and CHAMPS_LIGNE_PREVUE & set(vals) and self.filtered(lambda l: not l.ajoutee):
             raise UserError(self.env._("The product, lot and location of a line of the count cannot be changed."))
         resultat = super().write(self._valeurs_de_comptage(vals))
+        if {"location_id", "lot_id", "inventaire_id"} & set(vals):
+            self._verifier_emplacements()
         if {"quantite_comptee", "comptee", "lot_id", "location_id", "product_id"} & set(vals):
             self._recalculer_en_revue()
         return resultat

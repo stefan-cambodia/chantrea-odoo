@@ -9,6 +9,8 @@ import logging
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError
 
+from odoo.addons.chantrea_pharmacie.models.outils import refuser_champs_serveur, verifier_pharmacie_accessible
+
 _logger = logging.getLogger(__name__)
 
 PHARMACIENS = "chantrea_pharmacie.groupe_pharmacien"
@@ -86,14 +88,28 @@ class ChantreaEffetIndesirable(models.Model):
     def create(self, vals_list):
         if not (self.env.su or self.env.user.has_group(PHARMACIENS)):
             raise AccessError(self.env._("Only a pharmacist can report an adverse reaction."))
+        if not self.env.su:
+            # Le déclarant est celui qui déclare ; numéro et état viennent de l'application (audit du lot 16).
+            for vals in vals_list:
+                refuser_champs_serveur(self, vals, ("state", "name"))
+                verifier_pharmacie_accessible(self, vals)
+                vals["declarant_id"] = self.env.uid
         effets = super().create(vals_list)
         for effet in effets:
             numero = self.env["ir.sequence"].sudo().next_by_code("chantrea.effet.indesirable") or "0"
-            effet.name = f"ADR/{effet.pharmacie_id.sudo().code}/{effet.date_declaration.year}/{numero}"
+            effet.sudo().name = f"ADR/{effet.pharmacie_id.sudo().code}/{effet.date_declaration.year}/{numero}"
             _logger.info("Pharmacie %s : effet indésirable %s déclaré par %s (%s, grave : %s).",
                          effet.pharmacie_id.name, effet.name, self.env.user.login, effet.product_id.display_name,
                          effet.grave)
         return effets
+
+    def write(self, vals):
+        """Une déclaration envoyée au Ministère ne change plus (audit du lot 16)."""
+        refuser_champs_serveur(self, vals, ("state", "name", "declarant_id"))
+        verifier_pharmacie_accessible(self, vals)
+        if not self.env.su and self.filtered(lambda e: e.state == "sent"):
+            raise UserError(self.env._("A report sent to the Ministry cannot be changed."))
+        return super().write(vals)
 
     def action_imprimer(self):
         return self.env.ref("chantrea_pharmacie_registres.action_rapport_effet_indesirable").report_action(self)
@@ -105,13 +121,15 @@ class ChantreaEffetIndesirable(models.Model):
                 raise UserError(self.env._("This report has already been sent or cancelled."))
             if not effet.date_envoi:
                 raise UserError(self.env._("Enter the date the report was sent to the Ministry."))
-        self.state = "sent"
+        self.check_access("write")
+        self.sudo().state = "sent"
         return True
 
     def action_annuler(self):
         if self.filtered(lambda e: e.state == "sent"):
             raise UserError(self.env._("A report sent to the Ministry cannot be cancelled."))
-        self.state = "cancel"
+        self.check_access("write")
+        self.sudo().state = "cancel"
         return True
 
     def action_preparer_rappel(self):
@@ -120,7 +138,8 @@ class ChantreaEffetIndesirable(models.Model):
         if not self.lot_id:
             raise UserError(self.env._("Enter the lot of the suspected medicine first."))
         if not self.rappel_id:
-            self.rappel_id = self.env["chantrea.rappel"].create({
+            self.check_access("write")
+            self.sudo().rappel_id = self.env["chantrea.rappel"].create({
                 "product_id": self.product_id.id, "lot_ids": [(6, 0, self.lot_id.ids)], "source": "internal",
                 "reference": self.name,
                 "motif": self.env._("Adverse reaction reported (%(report)s, %(seriousness)s).", report=self.name,

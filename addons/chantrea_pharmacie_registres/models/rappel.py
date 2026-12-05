@@ -12,6 +12,8 @@ from markupsafe import Markup
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError
 
+from odoo.addons.chantrea_pharmacie.models.outils import refuser_champs_serveur
+
 _logger = logging.getLogger(__name__)
 
 SOURCES = [("manufacturer", "Manufacturer"), ("ministry", "Ministry of Health"), ("supplier", "Supplier"),
@@ -131,8 +133,19 @@ class ChantreaRappel(models.Model):
         if not (self.env.su or self.env.user.has_group(PHARMACIENS)):
             raise AccessError(self.env._("Only a pharmacist can prepare a recall."))
 
+    # Écrits seulement par le lancement, la clôture et les suites du rappel (audit du lot 16).
+    _CHAMPS_SERVEUR = ("state", "name", "date_lancement", "lance_par_id", "stock_ids", "quarantaine_ids",
+                       "retour_ids", "destruction_ids", "date_cloture")
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            refuser_champs_serveur(self, vals, self._CHAMPS_SERVEUR)
+        return super().create(vals_list)
+
     def write(self, vals):
         """Une fois lancé, le rappel ne change plus de médicament ni de lots (ils sont en quarantaine)."""
+        refuser_champs_serveur(self, vals, self._CHAMPS_SERVEUR)
         if not self.env.su and {"product_id", "lot_ids", "tous_les_lots"} & set(vals) and self.filtered(
                 lambda r: r.state != "draft"):
             raise UserError(self.env._("The medicine and lots of a launched recall cannot be changed."))
@@ -339,6 +352,8 @@ class ChantreaRappel(models.Model):
     def _unlink_brouillon(self):
         if self.filtered(lambda r: r.state not in ("draft", "cancel")):
             raise UserError(self.env._("Only a draft or cancelled recall can be deleted."))
+        if not (self.env.su or self.env.user.has_group(MANAGERS)) and self.filtered(lambda r: r.create_uid != self.env.user):
+            raise AccessError(self.env._("Only its author or a pharmacies manager can delete a recall."))
 
 
 class ChantreaRappelStock(models.Model):
