@@ -69,10 +69,11 @@ for n in range(3, NB_PHARMACIES + 1):
     env.cr.commit()
 pharmacies = Pharmacie.search([], order="id")
 branches = pharmacies.company_id
-admin.company_ids |= branches
 manager = env["res.users"].search([("login", "=", "manager@demo.example")], limit=1)
-manager.company_ids |= branches
-env.cr.commit()  # avant les processus parallèles : sinon chacun réécrit ces utilisateurs dans sa première période
+# Une seule fois (préparation) : les processus parallèles qui réécriraient ces utilisateurs se bloqueraient.
+for utilisateur in (admin | manager).filtered(lambda u: branches - u.company_ids):
+    utilisateur.company_ids |= branches
+    env.cr.commit()
 env = env(user=admin, context=dict(env.context, allowed_company_ids=(mere | branches).ids))
 pharmacies = pharmacies.with_env(env)
 
