@@ -13,7 +13,7 @@ class ClientsCase(VenteCaisseCase):
         cls.clinique = cls.env["res.partner"].create({
             "name": "Clinique Sokha (test)", "is_company": True, "chantrea_client_pro": "clinique",
             "chantrea_plafond_credit": 10.0})
-        cls.compte_client = cls.caisse.payment_method_ids.filtered(lambda m: m.type == "pay_later")
+        cls.compte_client = cls.caisse.payment_method_ids.filtered(lambda m: m._chantrea_est_credit())
         # Taux USD/KHR du jour : exigé pour confirmer une facture (chantrea_kh_facture).
         khr = cls.env.ref("base.KHR")
         cls.env["res.currency.rate"].create({"currency_id": khr.id, "name": fields.Date.today(), "rate": 4100,

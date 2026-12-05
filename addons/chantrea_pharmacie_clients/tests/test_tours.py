@@ -16,7 +16,7 @@ class TestToursClients(CaissePharmacieCase, HttpCase):
             cls.env, login="tour_clients", groups="chantrea_pharmacie.groupe_manager,hr.group_hr_user",
             company_id=cls.pp.company_id.id, company_ids=[(6, 0, (cls.pp.company_id | cls.mere).ids)],
             lang="en_US", tz="Asia/Phnom_Penh")
-        cls.caisse.payment_method_ids.filtered(lambda m: m.type == "pay_later").with_context(
+        cls.caisse.payment_method_ids.filtered(lambda m: m._chantrea_est_credit()).with_context(
             lang="en_US").name = "Customer Account"
         tarif = cls.env["product.pricelist"].create({
             "name": "Clinics (test)", "chantrea_tarif_pro": True, "company_id": False,

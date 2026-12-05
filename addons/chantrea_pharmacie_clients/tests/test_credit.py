@@ -14,7 +14,7 @@ class TestCredit(ClientsCase):
     def test_compte_client_sur_chaque_caisse(self):
         self.assertEqual(len(self.compte_client), 1, "« Customer Account » sur la caisse créée par « New till »")
         deuxieme = self.env["pos.config"].browse(self.pp.action_nouvelle_caisse()["res_id"])
-        self.assertTrue(deuxieme.payment_method_ids.filtered(lambda m: m.type == "pay_later"))
+        self.assertTrue(deuxieme.payment_method_ids.filtered(lambda m: m._chantrea_est_credit()))
 
     def test_client_pro_reserve_aux_managers(self):
         contacts = self.clinique.with_user(self.gestionnaire_contacts)
