@@ -44,6 +44,12 @@ prévu ici.
   facturation.
 - CamInv (lot 18, si le client y est inscrit) : identifiants de la GDDE dans *Settings › CamInv*, environnement de
   test d'abord, **Connect to CamInv** ; une facture d'essai à un client assujetti, vérifier son QR code.
+- Commandes à distance (lot 19) : dans les réglages *Remote orders*, modes de remise proposés (retrait, livraison
+  par la pharmacie, coursier), règle des médicaments sur ordonnance (photo vérifiée par défaut), relance (2 jours)
+  et annulation proposée (7 jours) ; *Pharmacies › Configuration › Delivery zones* : zones et frais de chaque
+  pharmacie qui livre. Bot Telegram (facultatif) : le créer avec @BotFather au nom du client, coller son jeton
+  (administrateur), l'essayer depuis un téléphone. Paiement KHQR avant la remise : moyen KHQR en dollars sur la
+  caisse de chaque pharmacie, jeton Bakong pour la vérification automatique.
 - Achats (lot 15) : réglages *Purchases* — marge minimale sur les achats (0 % : alerte quand le prix
   d'achat atteint le prix de vente), écart « fournisseur moins cher » (5 %), relance des avoirs (30 jours).
   Le pharmacien prépare les demandes de prix, seul un manager confirme ; les tarifs des fournisseurs

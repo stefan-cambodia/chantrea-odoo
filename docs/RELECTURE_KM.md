@@ -13,13 +13,13 @@ Les noms de pays ne sont pas listés : ils viennent du référentiel Unicode CLD
 Ordre conseillé : parties 1 et 2 d'abord (ce que chaque client voit sur ses documents
 et sur l'accueil), puis la partie 3.
 
-**0 / 2638 textes relus.**
+**0 / 2862 textes relus.**
 
 ## 1. Documents imprimés et pages Chantrea
 
 Libellés des devis, factures, rapports d'intervention, tickets de caisse et pages du parc matériel ; mois et format des dates écrites en khmer. À corriger dans le gabarit XML du module indiqué (les mois : `chantrea_kh/outils_km.py` ; « Free » du ticket de caisse : `chantrea_caisse/static/src/js/caisse.js`).
 
-0 / 103 textes relus.
+0 / 104 textes relus.
 
 | Statut | Khmer | Anglais | Module(s) |
 |---|---|---|---|
@@ -42,6 +42,7 @@ Libellés des devis, factures, rapports d'intervention, tickets de caisse et pag
 | ⏳ à relire | អត្រាប្តូរប្រាក់ | Exchange rate | chantrea_caisse, chantrea_kh_facture |
 | ⏳ à relire | ប្រាក់ទទួល | Received | chantrea_caisse |
 | ⏳ à relire | ប្រាក់អាប់ | Change given | chantrea_caisse |
+| ⏳ à relire | វិក្កយបត្រអេឡិចត្រូនិក CamInv — ស្កេនដើម្បីផ្ទៀងផ្ទាត់ | CamInv e-invoice — scan to verify | chantrea_kh_caminv |
 | ⏳ à relire | វិក្កយបត្របណ្ដោះអាសន្ន | PRO-FORMA INVOICE | chantrea_kh_facture |
 | ⏳ à relire | ប័ណ្ណបញ្ជាទិញ | SALES ORDER | chantrea_kh_facture |
 | ⏳ à relire | សម្រង់តម្លៃ | QUOTATION | chantrea_kh_facture |
@@ -131,7 +132,7 @@ Libellés des devis, factures, rapports d'intervention, tickets de caisse et pag
 
 Catégories de tickets, courriels, accueil de l'espace client… À corriger dans `addons/<module>/i18n/km.po`.
 
-0 / 1989 textes relus.
+0 / 2217 textes relus.
 
 | Statut | Khmer | Anglais | Module(s) |
 |---|---|---|---|
@@ -269,6 +270,64 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | កំពុងរង់ចាំការទូទាត់ ពិនិត្យជាមួយ Bakong… | Waiting for the payment, checked with Bakong… | home |
 | ⏳ à relire | ដោយមាន token API Bakong ម៉ាស៊ីនគិតលុយបញ្ជាក់ការទូទាត់ KHQR ភ្លាមៗពេលវាមកដល់។ បើគ្មាន អ្នកគិតលុយជាអ្នកបញ្ជាក់។ | With a Bakong API token, the till confirms a KHQR payment as soon as it arrives. Without it, the cashier confirms it. | home |
 | ⏳ à relire | និង | and | home |
+| ⏳ à relire | វិក្កយបត្រអេឡិចត្រូនិក CamInv — ស្កេនដើម្បីផ្ទៀងផ្ទាត់ CamInv e-invoice — scan to verify | វិក្កយបត្រអេឡិចត្រូនិក CamInv — ស្កេនដើម្បីផ្ទៀងផ្ទាត់ CamInv e-invoice — scan to verify | home |
+| ⏳ à relire | ត្រូវបានបដិសេធដោយ CamInv៖ | Refused by CamInv: | home |
+| ⏳ à relire | វិក្កយបត្រដែលបានផ្ញើទៅ CamInv មិនអាចកែប្រែ ឬលុបបានទេ៖ សូមចេញវិក្កយបត្រឥណទាន។ | An invoice sent to CamInv cannot be changed or deleted: issue a credit note. | home |
+| ⏳ à relire | CamInv (វិក្កយបត្រអេឡិចត្រូនិកកម្ពុជា) | CamInv (Cambodian e-invoicing) | home |
+| ⏳ à relire | អាសយដ្ឋាន API របស់ CamInv | CamInv API address | home |
+| ⏳ à relire | លេខអត្តសញ្ញាណកម្មសារពើពន្ធ CamInv | CamInv TIN | home |
+| ⏳ à relire | សញ្ញាសម្គាល់ចូលប្រើ CamInv | CamInv access token | home |
+| ⏳ à relire | មិនអាចភ្ជាប់ទៅ CamInv បានទេ៖ %s | CamInv cannot be reached: %s | home |
+| ⏳ à relire | លេខសម្គាល់អតិថិជន CamInv | CamInv client ID | home |
+| ⏳ à relire | លេខសម្ងាត់អតិថិជន CamInv | CamInv client secret | home |
+| ⏳ à relire | ឈ្មោះក្រុមហ៊ុននៅលើ CamInv | CamInv company name | home |
+| ⏳ à relire | CamInv មិនបានផ្តល់សញ្ញាសម្គាល់ចូលប្រើទេ។ | CamInv did not return an access token. | home |
+| ⏳ à relire | CamInv មិនបានផ្តល់ការអនុញ្ញាតទេ។ | CamInv did not return an authorisation. | home |
+| ⏳ à relire | CamInv មិនបានផ្តល់សញ្ញាសម្គាល់ការភ្ជាប់ទេ។ | CamInv did not return the connection tokens. | home |
+| ⏳ à relire | ឯកសារ CamInv | CamInv document | home |
+| ⏳ à relire | បរិស្ថាន CamInv | CamInv environment | home |
+| ⏳ à relire | ការធ្វើបច្ចុប្បន្នភាពចុងក្រោយ CamInv | CamInv last update | home |
+| ⏳ à relire | លេខសម្គាល់សមាជិក CamInv | CamInv member ID | home |
+| ⏳ à relire | សារពី CamInv | CamInv message | home |
+| ⏳ à relire | សញ្ញាសម្គាល់បន្ត CamInv | CamInv refresh token | home |
+| ⏳ à relire | CamInv បានបដិសេធ %(what)s (%(status)s)៖ %(message)s | CamInv refused %(what)s (%(status)s): %(message)s | home |
+| ⏳ à relire | ស្ថានភាពការភ្ជាប់ CamInv | CamInv state | home |
+| ⏳ à relire | ការផុតកំណត់ស្ថានភាព CamInv | CamInv state expiry | home |
+| ⏳ à relire | ស្ថានភាព CamInv | CamInv status | home |
+| ⏳ à relire | ការផុតកំណត់សញ្ញាសម្គាល់ CamInv | CamInv token expiry | home |
+| ⏳ à relire | តំណផ្ទៀងផ្ទាត់ CamInv | CamInv verification link | home |
+| ⏳ à relire | CamInv៖ ផ្ញើវិក្កយបត្រ និងអានស្ថានភាព | CamInv: send invoices and read statuses | home |
+| ⏳ à relire | CamInv៖ ត្រូវផ្ញើ ឬបានបដិសេធ | CamInv: to send or refused | home |
+| ⏳ à relire | ក្រុមហ៊ុន | Companies | home |
+| ⏳ à relire | សូមភ្ជាប់ក្រុមហ៊ុនទៅ CamInv ជាមុនសិន (ការកំណត់ › CamInv)។ | Connect the company to CamInv first (Settings › CamInv). | home |
+| ⏳ à relire | ភ្ជាប់ទៅ CamInv | Connect to CamInv | home |
+| ⏳ à relire | បានភ្ជាប់ទៅ CamInv | Connected to CamInv | home |
+| ⏳ à relire | ការភ្ជាប់ | Connection | home |
+| ⏳ à relire | ទំនាក់ទំនង | Contact | account, contract, home, portal |
+| ⏳ à relire | ព័ត៌មានសម្គាល់ | Credentials | home |
+| ⏳ à relire | នៅពេលភ្ជាប់រួច វិក្កយបត្រ និងវិក្កយបត្រឥណទានរបស់អតិថិជនដែលមានលេខ អតប ត្រូវបានផ្ញើទៅ CamInv រៀងរាល់ 15 នាទី កូដ QR ផ្ទៀងផ្ទាត់ត្រូវបានបោះពុម្ពលើវិក្កយបត្រ។ | Customer invoices and credit notes of customers with a VAT number are sent to CamInv every 15 minutes once connected; the verification QR code is printed on the invoice. | home |
+| ⏳ à relire | ផ្តាច់ | Disconnect | home |
+| ⏳ à relire | ឈ្មោះសំរាប់បង្ហាញ | Display Name | home |
+| ⏳ à relire | សូមបញ្ចូលលេខសម្គាល់ និងលេខសម្ងាត់អតិថិជន CamInv ក្នុងការកំណត់ជាមុនសិន។ | Enter the CamInv client ID and secret in the settings first. | home |
+| ⏳ à relire | បំភ្លេចការភ្ជាប់ CamInv? វិក្កយបត្រនឹងលែងត្រូវបានផ្ញើ។ | Forget the CamInv connection? Invoices are no longer sent. | home |
+| ⏳ à relire | ផ្តល់ដោយអគ្គនាយកដ្ឋានសេដ្ឋកិច្ចឌីជីថល នៅពេលក្រុមហ៊ុនចុះឈ្មោះលើ CamInv។ បើគ្មាន គ្មានអ្វីត្រូវបានផ្ញើទេ។ | Given by the GDDE (General Department of Digital Economy) once the company is registered on CamInv. Without them, nothing is sent. | home |
+| ⏳ à relire | ផ្តល់ដោយអគ្គនាយកដ្ឋានសេដ្ឋកិច្ចឌីជីថល ជាមួយព័ត៌មានសម្គាល់។ | Given by the GDDE with the credentials. | home |
+| ⏳ à relire | លេខសម្គាល់អតិថិជននៅលើ CamInv (KHUID…) ប្រសិនបើដឹង៖ វិក្កយបត្រត្រូវបានបញ្ជូនទៅប្រអប់សំបុត្រ CamInv របស់គេ។ | Identifier of the customer on CamInv (KHUID…), if known: invoices are delivered to its CamInv inbox. | home |
+| ⏳ à relire | ការចុះទិន្នានុប្បរត្ត | Journal Entry | home |
+| ⏳ à relire | គ្មានចម្លើយពី CamInv សម្រាប់ឯកសារនេះទេ។ | No answer from CamInv for this document. | home |
+| ⏳ à relire | គ្មានអ្វីត្រូវផ្ញើទៅ CamInv ទេ៖ មានតែវិក្កយបត្រ និងវិក្កយបត្រឥណទានដែលបានប្រកាស របស់អតិថិជនដែលមានលេខ អតប ដែលមិនទាន់ផ្ញើ។ | Nothing to send to CamInv: only posted customer invoices and credit notes of customers with a VAT number, not sent yet. | home |
+| ⏳ à relire | មានតែអ្នកគ្រប់គ្រងប្រព័ន្ធប៉ុណ្ណោះ ដែលអាចភ្ជាប់ក្រុមហ៊ុនទៅ CamInv។ | Only an administrator can connect the company to CamInv. | home |
+| ⏳ à relire | ផលិតកម្ម | Production | home |
+| ⏳ à relire | តម្លៃចៃដន្យនៃការភ្ជាប់កំពុងដំណើរការ (ប្រឆាំងការក្លែង)។ | Random value of the connection under way (anti-forgery). | home |
+| ⏳ à relire | ត្រូវបានបដិសេធដោយ CamInv | Refused by CamInv | home |
+| ⏳ à relire | ត្រូវបានបដិសេធដោយ CamInv៖ %s | Refused by CamInv: %s | home |
+| ⏳ à relire | ផ្ញើទៅ CamInv | Send to CamInv | home |
+| ⏳ à relire | បានផ្ញើ | Sent | home |
+| ⏳ à relire | បានផ្ញើទៅ CamInv នៅ | Sent to CamInv on | home |
+| ⏳ à relire | ស្ថានភាពនៅលើ CamInv៖ VALID, DELIVERED, ACCEPTED, REJECTED, PAID… | Status on CamInv: VALID, DELIVERED, ACCEPTED, REJECTED, PAID… | home |
+| ⏳ à relire | សាកល្បង (sandbox) | Test (sandbox) | home |
+| ⏳ à relire | ការភ្ជាប់ CamInv នេះមិនមែនជាការភ្ជាប់កំពុងដំណើរការទេ ឬវាបានផុតកំណត់៖ សូមចាប់ផ្តើមម្តងទៀតពីការកំណត់។ | This CamInv connection is not the one under way, or it has expired: start it again from the settings. | home |
+| ⏳ à relire | ត្រូវផ្ញើ | To send | home |
 | ⏳ à relire | លិខិតប្រកាសដែលបានបញ្ជាក់ មិនអាចកែប្រែបានទេ។ សូមដាក់វាជាសេចក្ដីព្រាងវិញជាមុនសិន។ | A validated return cannot be changed. Reset it to draft first. | home |
 | ⏳ à relire | លិខិតប្រកាសដែលបានបញ្ជាក់ មិនអាចគណនាម្តងទៀតបានទេ។ | A validated return cannot be computed again. | home |
 | ⏳ à relire | លិខិតប្រកាសដែលបានបញ្ជាក់ មិនអាចលុបបានទេ។ | A validated return cannot be deleted. | home |
@@ -285,12 +344,10 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | លិខិតប្រកាសពន្ធកម្ពុជា | Cambodian tax return | home |
 | ⏳ à relire | លិខិតប្រកាសពន្ធកម្ពុជា | Cambodian tax returns | home |
 | ⏳ à relire | កូដ | Code | home |
-| ⏳ à relire | ក្រុមហ៊ុន | Companies | home |
 | ⏳ à relire | ក្រុមហ៊ុន | Company | home |
 | ⏳ à relire | គណនា | Compute | home |
 | ⏳ à relire | គណនាម្តងទៀត | Compute again | home |
 | ⏳ à relire | គណនានៅ | Computed on | home |
-| ⏳ à relire | ឈ្មោះសំរាប់បង្ហាញ | Display Name | home |
 | ⏳ à relire | សេចក្តីព្រាង | Draft | home |
 | ⏳ à relire | ទទេ៖ ក្រុមហ៊ុនទាំងមូល។ | Empty: the whole company. | home |
 | ⏳ à relire | ប្រអប់ដែលបញ្ចូល (រៀល) | Entered boxes (KHR) | home |
@@ -834,7 +891,6 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | កំពុងដំណើរការ | In progress | home |
 | ⏳ à relire | គិតជាឯកតារបស់ឱសថ។ | In the unit of the medicine. | home |
 | ⏳ à relire | ជាឱសថ | Is a medicine | home |
-| ⏳ à relire | ការចុះទិន្នានុប្បរត្ត | Journal Entry | home |
 | ⏳ à relire | តម្លៃចុងក្រោយ | Last price | home |
 | ⏳ à relire | ការទិញចុងក្រោយ | Last purchase | home |
 | ⏳ à relire | យឺត | Late | home |
@@ -960,7 +1016,6 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | គ្លីនិក | Clinic | home |
 | ⏳ à relire | គ្លីនិក អង្គការក្រៅរដ្ឋាភិបាល ក្រុមហ៊ុន និងឱសថស្ថានផ្សេងទៀត។ ផ្តល់ឱ្យពួកគេនូវតារាងតម្លៃអាជីព ដែលអនុវត្តនៅម៉ាស៊ីនគិតលុយ នៅពេលជ្រើសរើស និងដែនកំណត់ឥណទាន ដើម្បីឱ្យពួកគេទិញលើគណនីអតិថិជន។ | Clinics, NGOs, companies and other pharmacies. Give them a professional pricelist, applied at the till when they are chosen, and a credit limit to let them buy on the customer account. | home |
 | ⏳ à relire | គ្លីនិក អង្គការក្រៅរដ្ឋាភិបាល ក្រុមហ៊ុន និងឱសថស្ថានផ្សេងទៀត៖ តារាងតម្លៃផ្ទាល់ខ្លួននៅម៉ាស៊ីនគិតលុយ ហើយបើមានដែនកំណត់ឥណទាន ការលក់ជាឥណទានលើគណនីអតិថិជន។ កំណត់ដោយអ្នកគ្រប់គ្រងឱសថស្ថាន។ | Clinics, NGOs, companies and other pharmacies: their own pricelist at the till and, with a credit limit, credit sales on the customer account. Set by a pharmacies manager. | home |
-| ⏳ à relire | ទំនាក់ទំនង | Contact | account, contract, home, portal |
 | ⏳ à relire | អនុញ្ញាតឥណទាន | Credit allowed | home |
 | ⏳ à relire | ការយល់ព្រមឥណទានបានពិនិត្យដោយម៉ាស៊ីនមេ | Credit approval checked by the server | home |
 | ⏳ à relire | សញ្ញាសម្គាល់ការយល់ព្រមឥណទាន | Credit approval token | home |
@@ -1029,6 +1084,190 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | ថ្ងៃយឺត | days overdue | home |
 | ⏳ à relire | មិនបានផ្ញើ (គ្មានអ៊ីមែល) | not sent (no email) | home |
 | ⏳ à relire | បានផ្ញើតាមអ៊ីមែល | sent by email | home |
+| ⏳ à relire | %(name)s រួចរាល់ហើយ៖ %(amount)s និងកូដ KHQR ត្រូវបានផ្ញើទៅអ្នកជំងឺ។ | %(name)s is ready: %(amount)s and the KHQR code are sent to the patient. | home |
+| ⏳ à relire | %(name)s រួចរាល់ហើយ៖ %(amount)s ត្រូវបង់ពេលប្រគល់។ | %(name)s is ready: %(amount)s to pay at handover. | home |
+| ⏳ à relire | %(patient)s មានការបញ្ជាទិញពីចម្ងាយកំពុងដំណើរការ %(count)s រួចហើយ។ | %(patient)s already has %(count)s remote orders under way. | home |
+| ⏳ à relire | %s មិនមានការបង់ប្រាក់ KHQR កំពុងរង់ចាំទេ។ | %s has no KHQR payment waiting. | home |
+| ⏳ à relire | %s មិនមានរូបថតវេជ្ជបញ្ជាទេ។ | %s has no prescription photo. | home |
+| ⏳ à relire | %s ជាសារធាតុញៀន៖ មិនលក់ពីចម្ងាយទេ អ្នកជំងឺត្រូវមកផ្ទាល់។ | %s is a narcotic: never sold remotely, the patient must come in person. | home |
+| ⏳ à relire | %s ជាការបញ្ជាទិញដែលត្រូវមកយកនៅឱសថស្ថាន។ | %s is a pick-up order. | home |
+| ⏳ à relire | %s បានបង់ប្រាក់រួចហើយ៖ មិនអាចរៀបចំម្តងទៀតបានទេ។ | %s is already paid: it cannot be prepared again. | home |
+| ⏳ à relire | %s បានលក់រួចហើយ៖ សូមធ្វើការសងប្រាក់វិញនៅម៉ាស៊ីនគិតលុយ។ | %s is already sold: make a refund at the till. | home |
+| ⏳ à relire | %s មិនទាន់បង់ប្រាក់នៅឡើយ៖ សូមទទួលប្រាក់នៅម៉ាស៊ីនគិតលុយ ពេលអ្នកដឹកជញ្ជូនត្រឡប់មកវិញ។ | %s is not paid yet: cash it at the till when the driver comes back. | home |
+| ⏳ à relire | %s ត្រូវការវេជ្ជបញ្ជា៖ ឱសថការីត្រូវពិនិត្យរូបថតវេជ្ជបញ្ជា មុននឹងចុច « ការបញ្ជាទិញរួចរាល់ »។ | %s needs a prescription: a pharmacist must check the prescription photo before « Order ready ». | home |
+| ⏳ à relire | %s ត្រូវការវេជ្ជបញ្ជា៖ ឱសថការីត្រូវពិនិត្យរូបថតវេជ្ជបញ្ជានៃការបញ្ជាទិញនេះជាមុនសិន។ | %s needs a prescription: a pharmacist must first check the prescription photo of this order. | home |
+| ⏳ à relire | %s ត្រូវការវេជ្ជបញ្ជា៖ មិនលក់ពីចម្ងាយទេ។ | %s needs a prescription: not sold remotely. | home |
+| ⏳ à relire | រូបថត ឬឯកសារ %s៖ សូមមើលការបញ្ជាទិញ។ | %s photo(s) or document(s): see the order. | home |
+| ⏳ à relire | សូមបន្ថែមឱសថ រួចចុច « ការបញ្ជាទិញរួចរាល់ »។ | Add the medicines, then press « Order ready ». | home |
+| ⏳ à relire | បានបន្ថែមទៅក្នុងការបញ្ជាទិញ %(name)s របស់អ្នក។ | Added to your order %(name)s. | home |
+| ⏳ à relire | កំពុងរៀបចំ | Being prepared | home |
+| ⏳ à relire | ត្រូវបានរារាំង | Blocked | home |
+| ⏳ à relire | បោះបង់ការបញ្ជាទិញពីចម្ងាយ %s ឬ? | Cancel remote order %s? | home |
+| ⏳ à relire | បោះបង់ការបញ្ជាទិញ | Cancel the order | home |
+| ⏳ à relire | ការបោះបង់ | Cancellation | home |
+| ⏳ à relire | បានស្នើឱ្យបោះបង់ | Cancellation proposed | home |
+| ⏳ à relire | ស្នើឱ្យបោះបង់ក្រោយ (ថ្ងៃ) | Cancellation proposed after (days) | home |
+| ⏳ à relire | មូលហេតុនៃការបោះបង់ | Cancellation reason | home |
+| ⏳ à relire | បានបោះបង់ដោយអ្នកជំងឺ | Cancelled by the patient | home |
+| ⏳ à relire | ទទួលប្រាក់ (អ្នកដឹកជញ្ជូនត្រឡប់មកវិញ) | Cash in (driver back) | home |
+| ⏳ à relire | ឆានែល | Channel | home |
+| ⏳ à relire | រូបថតដែលបានពិនិត្យ៖ ឱសថការីពិនិត្យរូបថតវេជ្ជបញ្ជា មុនពេលការបញ្ជាទិញរួចរាល់ វេជ្ជបញ្ជាច្បាប់ដើមត្រូវបង្ហាញពេលប្រគល់ ហើយសារធាតុញៀនមិនលក់ពីចម្ងាយឡើយ។ | Checked photo: a pharmacist checks the prescription photo before the order is ready, the original is shown at handover, narcotics are never sold remotely. | home |
+| ⏳ à relire | រូបថតវេជ្ជបញ្ជាដែលបានពិនិត្យ គ្មានសារធាតុញៀន | Checked prescription photo, no narcotics | home |
+| ⏳ à relire | ការព្រមានដែលបានបញ្ជាក់ | Checked warnings | home |
+| ⏳ à relire | ជម្រើសដែលផ្តល់ដោយបូត Telegram និងនៅលើការបញ្ជាទិញដែលបញ្ចូលដោយបុគ្គលិក។ | Choices offered by the Telegram bot and on the orders entered by the staff. | home |
+| ⏳ à relire | បិទ | Close | account, account_payment, home, portal, sale, web |
+| ⏳ à relire | ការកក់អ្នកដឹកជញ្ជូន | Courier booking | home |
+| ⏳ à relire | សេវាដឹកជញ្ជូន | Courier service | home |
+| ⏳ à relire | បង្កើតបូតជាមួយ @BotFather ក្នុង Telegram ហើយបិទភ្ជាប់ token របស់វានៅទីនេះ។ សារត្រូវបានអានរៀងរាល់នាទី។ | Create the bot with @BotFather in Telegram and paste its token here. Messages are read every minute. | home |
+| ⏳ à relire | បានដឹកដល់ | Delivered | home |
+| ⏳ à relire | ដឹកដោយ | Delivered by | home |
+| ⏳ à relire | ការដឹកជញ្ជូន | Deliveries | home |
+| ⏳ à relire | អាសយដ្ឋានដឹកជញ្ជូន | Delivery address | home, portal |
+| ⏳ à relire | ដឹកជញ្ជូនដោយសេវាដឹកជញ្ជូន | Delivery by a courier service | home |
+| ⏳ à relire | ដឹកជញ្ជូនតាមសេវាដឹកជញ្ជូន (Grab, Nham24…) | Delivery by courier (Grab, Nham24…) | home |
+| ⏳ à relire | ដឹកជញ្ជូនដោយឱសថស្ថាន | Delivery by the pharmacy | home |
+| ⏳ à relire | ថ្លៃដឹកជញ្ជូន | Delivery fee | home |
+| ⏳ à relire | ផលិតផលថ្លៃដឹកជញ្ជូន | Delivery fee product | home |
+| ⏳ à relire | តំបន់ដឹកជញ្ជូន | Delivery zone | home |
+| ⏳ à relire | តំបន់ដឹកជញ្ជូន? | Delivery zone? | home |
+| ⏳ à relire | តំបន់ដឹកជញ្ជូន | Delivery zones | home |
+| ⏳ à relire | តើអ្នកបានឃើញការបង់ប្រាក់ KHQR នេះក្នុងកម្មវិធីធនាគាររបស់ឱសថស្ថានដែរឬទេ? | Did you see this KHQR payment in the banking app of the pharmacy? | home |
+| ⏳ à relire | បញ្ចុះតម្លៃ (%) | Discount (%) | account, contract, home |
+| ⏳ à relire | ឯកសារដែលអ្នកជំងឺបានផ្ញើ៖ %s | Document sent by the patient: %s | home |
+| ⏳ à relire | ឯកសារ | Documents | home, sale |
+| ⏳ à relire | បញ្ចូលដោយបុគ្គលិក | Entered by the staff | home |
+| ⏳ à relire | ផ្តល់ដោយ @BotFather ពេលបង្កើតបូតរបស់ឱសថស្ថាន។ ទទេ៖ គ្មានបូត ការបញ្ជាទិញពីចម្ងាយត្រូវបញ្ចូលដោយបុគ្គលិក។ | Given by @BotFather when the bot of the pharmacies is created. Empty: no bot, remote orders are entered by the staff. | home |
+| ⏳ à relire | ប្រគល់ | Hand over | home |
+| ⏳ à relire | ប្រគល់ឱ្យអ្នកដឹកជញ្ជូន | Hand over to the driver | home |
+| ⏳ à relire | បានប្រគល់ | Handed over | home |
+| ⏳ à relire | ប្រគល់នៅថ្ងៃ | Handed over on | home |
+| ⏳ à relire | ការប្រគល់ | Handover | home |
+| ⏳ à relire | វិធីប្រគល់ដែលផ្តល់ជូនអ្នកជំងឺ | Handover offered to the patient | home |
+| ⏳ à relire | ម៉ោងចាប់ផ្តើមនៅ | Hour started on | home |
+| ⏳ à relire | តើអ្នកចង់ទទួលការបញ្ជាទិញរបស់អ្នកដោយរបៀបណា? | How do you want to receive your order? | home |
+| ⏳ à relire | លេខទូរស័ព្ទមិនត្រឹមត្រូវ។ | Invalid phone number. | home |
+| ⏳ à relire | ចំនួនទឹកប្រាក់ KHQR | KHQR amount | home |
+| ⏳ à relire | កូដ KHQR | KHQR code | home |
+| ⏳ à relire | ការបង់ប្រាក់ KHQR ត្រូវបានផ្ទៀងផ្ទាត់ដោយ Bakong (%s)។ | KHQR payment checked by Bakong (%s). | home |
+| ⏳ à relire | វិធីបង់ប្រាក់ KHQR | KHQR payment method | home |
+| ⏳ à relire | ភាសា | Language | home |
+| ⏳ à relire | សារចុងក្រោយ | Last message | home |
+| ⏳ à relire | កំពុងផ្ទុក… | Loading… | home, mail |
+| ⏳ à relire | កំណត់ការបញ្ជាទិញថាកំពុងរៀបចំ ហើយជូនដំណឹងដល់អ្នកជំងឺ។ ឱសថត្រូវបន្ថែមនៅម៉ាស៊ីនគិតលុយ។ | Marks the order as being prepared and tells the patient; the medicines are added at the till. | home |
+| ⏳ à relire | សារ | Message | home, mail |
+| ⏳ à relire | សារជាភាសារបស់អ្នកជំងឺ… | Message in the language of the patient… | home |
+| ⏳ à relire | សារទៅអ្នកជំងឺ | Message to the patient | home |
+| ⏳ à relire | សាររបស់ការសន្ទនាដែលត្រូវបានរារាំងមិនត្រូវបានយកមកពិចារណាទេ។ | Messages of a blocked conversation are ignored. | home |
+| ⏳ à relire | សារក្នុងម៉ោងនេះ | Messages this hour | home |
+| ⏳ à relire | ការបញ្ជាទិញថ្មី %(name)s សម្រាប់ %(pharmacy)s (%(handover)s)។ ផ្ញើ /start ដើម្បីប្តូរជម្រើសទាំងនេះ។ | New order %(name)s for %(pharmacy)s (%(handover)s). Send /start to change these choices. | home |
+| ⏳ à relire | គ្មានឱសថតាមវេជ្ជបញ្ជា | No prescription-only medicines | home |
+| ⏳ à relire | គ្មានការបញ្ជាទិញពីចម្ងាយកំពុងដំណើរការ | No remote order under way | home |
+| ⏳ à relire | គ្មានការបញ្ជាទិញពីចម្ងាយកំពុងដំណើរការទេ។ | No remote order under way. | home |
+| ⏳ à relire | គ្មានអត្ថបទ៖ សូមមើលរូបថត។ | No text: see the photos. | home |
+| ⏳ à relire | មិនបានបន្ថែម | Not added | home |
+| ⏳ à relire | ការសន្ទនាមួយសម្រាប់ការជជែក Telegram មួយ។ | One conversation per Telegram chat. | home |
+| ⏳ à relire | មានតែឱសថការីប៉ុណ្ណោះដែលអាចពិនិត្យវេជ្ជបញ្ជាបាន។ | Only a pharmacist can check a prescription. | home |
+| ⏳ à relire | មានតែឱសថការីប៉ុណ្ណោះដែលអាចបញ្ជាក់ការបង់ប្រាក់បាន។ | Only a pharmacist can confirm a payment. | home |
+| ⏳ à relire | ទទួលយកតែរូបថត និងឯកសារ PDF ដែលមានទំហំមិនលើសពី 10 MB ប៉ុណ្ណោះ។ | Only photos and PDF files of 10 MB at most are accepted. | home |
+| ⏳ à relire | ការបញ្ជាទិញ | Order | home |
+| ⏳ à relire | ការបញ្ជាទិញ %(name)s ត្រូវបានប្រគល់ហើយ។ សូមឱ្យឆាប់បានជាសះស្បើយ! | Order %(name)s handed over. Get well soon! | home |
+| ⏳ à relire | ការបញ្ជាទិញរួចរាល់ | Order ready | home |
+| ⏳ à relire | ការបញ្ជាទិញដែលអ្នកជំងឺផ្ញើទៅបូត Telegram របស់ឱសថស្ថាន ឬបញ្ចូលនៅទីនេះសម្រាប់ការបញ្ជាទិញដែលទទួលបានតាម ទូរស័ព្ទ Facebook ឬ WhatsApp។ ពួកវាត្រូវរៀបចំនៅម៉ាស៊ីនគិតលុយ។ | Orders sent by patients to the Telegram bot of the pharmacies, or entered here for orders received by phone, Facebook or WhatsApp. They are prepared at the till. | home |
+| ⏳ à relire | កំពុងដឹកជញ្ជូន | Out for delivery | home |
+| ⏳ à relire | បានបង់ %(amount)s តាម KHQR៖ សូមសងប្រាក់ឱ្យអ្នកជំងឺវិញពីកម្មវិធីធនាគារ។ | Paid %(amount)s by KHQR: refund the patient from the banking app. | home |
+| ⏳ à relire | បានបង់តាម KHQR | Paid by KHQR | home |
+| ⏳ à relire | បានបង់នៅថ្ងៃ | Paid on | home |
+| ⏳ à relire | អ្នកជំងឺ | Patient | home |
+| ⏳ à relire | បានទទួលការបង់ប្រាក់សម្រាប់ %(name)s សូមអរគុណ។ យើងនឹងដឹកជូនឆាប់ៗនេះ។ | Payment received for %(name)s, thank you. We will deliver it soon. | home |
+| ⏳ à relire | បានទទួលការបង់ប្រាក់សម្រាប់ %(name)s សូមអរគុណ។ ការបញ្ជាទិញរបស់អ្នកកំពុងរង់ចាំអ្នកនៅ %(pharmacy)s។ | Payment received for %(name)s, thank you. Your order is waiting for you at %(pharmacy)s. | home |
+| ⏳ à relire | លេខទូរស័ព្ទ | Phone number | home |
+| ⏳ à relire | រូបថត និងឯកសារ | Photos and documents | home |
+| ⏳ à relire | មកយកផ្ទាល់ | Pick-up | home |
+| ⏳ à relire | មកយកផ្ទាល់នៅឱសថស្ថាន | Pick-up at the pharmacy | home |
+| ⏳ à relire | សូមចែករំលែកលេខទូរស័ព្ទផ្ទាល់ខ្លួនរបស់អ្នក ដោយប្រើប៊ូតុងខាងក្រោម។ | Please share your own phone number with the button below. | home |
+| ⏳ à relire | សូមចែករំលែកលេខទូរស័ព្ទរបស់អ្នក ដោយប្រើប៊ូតុងខាងក្រោម ដើម្បីឱ្យឱសថស្ថានអាចរកឃើញកំណត់ត្រាអ្នកជំងឺរបស់អ្នក និងហៅទូរស័ព្ទទៅអ្នកបើចាំបាច់។ | Please share your phone number with the button below, so that the pharmacy can find your patient record and call you if needed. | home |
+| ⏳ à relire | សូមបង្ហាញវេជ្ជបញ្ជាច្បាប់ដើម ពេលអ្នកទទួលឱសថ។ | Please show the original prescription when you receive the medicines. | home |
+| ⏳ à relire | របៀបប្រើ | Posology | home |
+| ⏳ à relire | ការរៀបចំ | Preparation | home |
+| ⏳ à relire | រៀបចំ | Prepare | home |
+| ⏳ à relire | រៀបចំ %s | Prepare %s | home |
+| ⏳ à relire | រៀបចំម្តងទៀត | Prepare again | home |
+| ⏳ à relire | រៀបចំនៅម៉ាស៊ីនគិតលុយ | Prepare at the till | home |
+| ⏳ à relire | រៀបចំដោយ | Prepared by | home |
+| ⏳ à relire | បន្ទាត់ដែលបានរៀបចំ | Prepared lines | home |
+| ⏳ à relire | វេជ្ជបញ្ជាបានពិនិត្យ | Prescription checked | home |
+| ⏳ à relire | វេជ្ជបញ្ជាពិនិត្យដោយ | Prescription checked by | home |
+| ⏳ à relire | វេជ្ជបញ្ជាមិនទាន់បានពិនិត្យ (ការិយាល័យ ឱសថការី) | Prescription not checked yet (back office, pharmacist) | home |
+| ⏳ à relire | រូបថតវេជ្ជបញ្ជា និងឯកសារផ្សេងទៀតដែលអ្នកជំងឺបានផ្ញើ។ | Prescription photos and other documents sent by the patient. | home |
+| ⏳ à relire | ឱសថតាមវេជ្ជបញ្ជា | Prescription-only medicines | home |
+| ⏳ à relire | ឱសថតាមវេជ្ជបញ្ជាដែលបញ្ជាទិញពីចម្ងាយ | Prescription-only medicines ordered remotely | home |
+| ⏳ à relire | រួចរាល់ | Ready | home |
+| ⏳ à relire | រួចរាល់ %s ថ្ងៃហើយ តែមិនទាន់មកយក។ | Ready for %s days and not collected. | home |
+| ⏳ à relire | រួចរាល់នៅថ្ងៃ | Ready on | home |
+| ⏳ à relire | ការបញ្ជាទិញរួចរាល់ដែលមិនទាន់មកយក៖ អ្នកជំងឺត្រូវបានរំលឹក បន្ទាប់មកការបោះបង់ត្រូវបានស្នើទៅឱសថការីទទួលខុសត្រូវ។ | Ready orders not collected: the patient is reminded, then cancellation is proposed to the responsible pharmacist. | home |
+| ⏳ à relire | ធ្វើឱ្យថ្មី | Refresh | home |
+| ⏳ à relire | សងប្រាក់ KHQR នៃ %s វិញ | Refund the KHQR payment of %s | home |
+| ⏳ à relire | រំលឹកក្រោយ (ថ្ងៃ) | Reminder after (days) | home |
+| ⏳ à relire | ការរំលឹកបានផ្ញើនៅថ្ងៃ | Reminder sent on | home |
+| ⏳ à relire | ការរំលឹក | Reminders | home |
+| ⏳ à relire | ការបញ្ជាទិញពីចម្ងាយ | Remote order | home |
+| ⏳ à relire | ការបញ្ជាទិញពីចម្ងាយ %(name)s ស្ថិតក្នុងស្ថានភាព « %(state)s »៖ មិនអាចធ្វើជំហាននេះបានទេ។ | Remote order %(name)s is %(state)s: this step is not possible. | home |
+| ⏳ à relire | ការបញ្ជាទិញពីចម្ងាយ (ម៉ាស៊ីនគិតលុយ) | Remote order (till) | home |
+| ⏳ à relire | បន្ទាត់ការបញ្ជាទិញពីចម្ងាយ | Remote order line | home |
+| ⏳ à relire | ការបញ្ជាទិញពីចម្ងាយ | Remote orders | home |
+| ⏳ à relire | ការបញ្ជាទិញពីចម្ងាយមិនទាន់បើកនៅឡើយទេ។ សូមទូរស័ព្ទទៅឱសថស្ថាន។ | Remote orders are not open yet. Please call the pharmacy. | home |
+| ⏳ à relire | ការបញ្ជាទិញពីចម្ងាយ៖ សារ Telegram និងការបង់ប្រាក់ KHQR | Remote orders: Telegram messages and KHQR payments | home |
+| ⏳ à relire | ការបញ្ជាទិញពីចម្ងាយ៖ ការរំលឹក | Remote orders: reminders | home |
+| ⏳ à relire | ស្នើសុំ | Request | home |
+| ⏳ à relire | ការលក់ | Sale | home |
+| ⏳ à relire | ច្បាប់ដូចនៅបញ្ជរ | Same rules as at the counter | home |
+| ⏳ à relire | រក្សាទុកការរៀបចំនៃ %s ហើយផ្ញើចំនួនទឹកប្រាក់ទៅអ្នកជំងឺឬ? | Save the preparation of %s and send the amount to the patient? | home |
+| ⏳ à relire | ផ្ញើ | Send | account, home, mail, portal, sale |
+| ⏳ à relire | សូមផ្ញើអាសយដ្ឋានដឹកជញ្ជូនរបស់អ្នក (អត្ថបទ) ឬចែករំលែកទីតាំងរបស់អ្នក។ | Send your delivery address (text), or share your location. | home |
+| ⏳ à relire | សូមផ្ញើការបញ្ជាទិញរបស់អ្នក៖ ឱសថដែលអ្នកត្រូវការ (អត្ថបទ) និង/ឬរូបថតវេជ្ជបញ្ជារបស់អ្នក។ ឱសថស្ថាននឹងឆ្លើយតបនៅទីនេះ។ | Send your order: the medicines you need (text) and/or a photo of your prescription. The pharmacy answers here. | home |
+| ⏳ à relire | ផ្ញើទៅអ្នកជំងឺតាម Telegram | Sent to the patient by Telegram | home |
+| ⏳ à relire | ផ្ញើទៅអ្នកជំងឺតាម Telegram ឬកត់ទុកលើការបញ្ជាទិញ ដើម្បីឱ្យអ្នកប្រាប់គាត់ដោយខ្លួនឯង។ | Sent to the patient by Telegram, or noted on the order to tell them yourself. | home |
+| ⏳ à relire | សេវា និងលេខកក់ (Grab, Nham24…)។ | Service and booking number (Grab, Nham24…). | home |
+| ⏳ à relire | ចែករំលែកលេខទូរស័ព្ទរបស់ខ្ញុំ | Share my phone number | home |
+| ⏳ à relire | បង្ហាញដល់អ្នកជំងឺ ឧ. « ក្រុងកំពត », « រហូតដល់ 5 គីឡូម៉ែត្រ »។ | Shown to the patient, e.g. « Kampot town », « Up to 5 km ». | home |
+| ⏳ à relire | ជំហាន | Step | home |
+| ⏳ à relire | បូត Telegram | Telegram bot | home |
+| ⏳ à relire | Token របស់បូត Telegram | Telegram bot token | home |
+| ⏳ à relire | មិនអាចភ្ជាប់ទៅ Telegram បានទេ៖ %s | Telegram cannot be reached: %s | home |
+| ⏳ à relire | ការជជែក Telegram | Telegram chat | home |
+| ⏳ à relire | ការសន្ទនា Telegram | Telegram conversation | home |
+| ⏳ à relire | ការសន្ទនា Telegram | Telegram conversations | home |
+| ⏳ à relire | ឈ្មោះ Telegram | Telegram name | home |
+| ⏳ à relire | Telegram បានបដិសេធ %(method)s៖ %(message)s | Telegram refused %(method)s: %(message)s | home |
+| ⏳ à relire | វិធីបង់ប្រាក់ KHQR នៃការបញ្ជាទិញនេះមិនមាននៅលើម៉ាស៊ីនគិតលុយនេះទេ៖ សូមបន្ថែមការបង់ប្រាក់ដោយដៃ។ | The KHQR payment method of this order is not on this till: add the payment by hand. | home |
+| ⏳ à relire | អ្នកជំងឺនឹងត្រូវបានប្រាប់ពីមូលហេតុនៃការបោះបង់។ | The patient is told the reason of the cancellation. | home |
+| ⏳ à relire | វិក្កយបត្រទទេ។ | The ticket is empty. | home |
+| ⏳ à relire | វិក្កយបត្រទទេ៖ សូមបន្ថែមឱសថនៃការបញ្ជាទិញជាមុនសិន។ | The ticket is empty: add the medicines of the order first. | home |
+| ⏳ à relire | បន្ទាត់ទាំងនេះមិនអាចបន្ថែមបានទេ (ឡូត៍បានលក់ ឬផុតកំណត់ក្រោយការរៀបចំ?)៖ %s | These lines could not be added (lot sold or expired since the preparation?): %s | home |
+| ⏳ à relire | វិធីប្រគល់នេះមិនត្រូវបានផ្តល់ជូនទេ៖ សូមមើល ឱសថស្ថាន › ការកំណត់ › ការបញ្ជាទិញពីចម្ងាយ។ | This handover is not offered: see Pharmacies › Settings › Remote orders. | home |
+| ⏳ à relire | ត្រូវប្រាប់អ្នកជំងឺ (ទូរស័ព្ទ សារ) | To tell the patient (phone, message) | home |
+| ⏳ à relire | សារច្រើនពេក៖ សូមរង់ចាំបន្តិច ឱសថស្ថាននឹងឆ្លើយតបអ្នក។ | Too many messages: please wait a little, the pharmacy will answer you. | home |
+| ⏳ à relire | មិនបានធីក៖ ការបង់ប្រាក់ត្រូវបានបញ្ជាក់ដោយបុគ្គលិកតាមកម្មវិធីធនាគារ (ផ្ទៀងផ្ទាត់ម្តងទៀតនៅពេលយប់)។ | Unchecked: payment confirmed by the staff from the banking app (checked again at night). | home |
+| ⏳ à relire | កំពុងដំណើរការ | Under way | home |
+| ⏳ à relire | តម្លៃឯកតា | Unit price | home |
+| ⏳ à relire | កំពុងរង់ចាំការបង់ប្រាក់ | Waiting for payment | home |
+| ⏳ à relire | យើងបានទទួលការបញ្ជាទិញ %(name)s របស់អ្នកហើយ។ ឱសថការីនឹងរៀបចំវា។ | We have received your order %(name)s. A pharmacist will prepare it. | home |
+| ⏳ à relire | អ្វីដែលអ្នកជំងឺស្នើសុំ តាមពាក្យរបស់គាត់។ | What the patient asks for, in their words. | home |
+| ⏳ à relire | ឱសថស្ថានមួយណា? | Which pharmacy? | home |
+| ⏳ à relire | អ្នកមានការបញ្ជាទិញកំពុងដំណើរការ %s រួចហើយ៖ សូមរង់ចាំរហូតដល់វារួចរាល់។ | You already have %s orders under way: please wait until they are ready. | home |
+| ⏳ à relire | អ្នកមិនមានការបញ្ជាទិញកំពុងដំណើរការទេ។ | You have no order under way. | home |
+| ⏳ à relire | ការបញ្ជាទិញ %(name)s របស់អ្នកត្រូវបានបោះបង់។ %(reason)s | Your order %(name)s has been cancelled. %(reason)s | home |
+| ⏳ à relire | ការបញ្ជាទិញ %(name)s របស់អ្នកកំពុងត្រូវបានរៀបចំ។ | Your order %(name)s is being prepared. | home |
+| ⏳ à relire | ការបញ្ជាទិញ %(name)s របស់អ្នកកំពុងដឹកមក។ | Your order %(name)s is on its way. | home |
+| ⏳ à relire | ការបញ្ជាទិញ %(name)s របស់អ្នករួចរាល់ហើយ៖ %(lines)s សរុប៖ %(amount)s ត្រូវបង់ %(handover)s។ | Your order %(name)s is ready: %(lines)s Total: %(amount)s, to pay at %(handover)s. | home |
+| ⏳ à relire | ការបញ្ជាទិញ %(name)s របស់អ្នករួចរាល់ហើយ៖ %(lines)s សរុប៖ %(amount)s។ សូមបង់ប្រាក់ដោយស្កេនកូដ KHQR ខាងក្រោម (កម្មវិធីធនាគារកម្ពុជាណាមួយក៏បាន) ឬបង់ %(handover)s។ | Your order %(name)s is ready: %(lines)s Total: %(amount)s. Pay with the KHQR code below (any Cambodian banking app), or at %(handover)s. | home |
+| ⏳ à relire | ការបញ្ជាទិញ %(name)s របស់អ្នកនៅតែរង់ចាំអ្នកនៅ %(pharmacy)s។ | Your order %(name)s is still waiting for you at %(pharmacy)s. | home |
+| ⏳ à relire | ការបញ្ជាទិញ %s របស់អ្នកកំពុងត្រូវបានរៀបចំហើយ៖ សូមទូរស័ព្ទទៅឱសថស្ថានដើម្បីបោះបង់។ | Your order %s is already being prepared: call the pharmacy to cancel it. | home |
+| ⏳ à relire | ការបញ្ជាទិញ %s របស់អ្នកត្រូវបានបោះបង់។ | Your order %s is cancelled. | home |
+| ⏳ à relire | តំបន់ | Zone | home |
+| ⏳ à relire | ពេលដឹកដល់ | delivery | home |
+| ⏳ à relire | នៅឱសថស្ថាន (មកយកផ្ទាល់) | the pharmacy (pick-up) | home |
+| ⏳ à relire | ភាសាខ្មែរ | ភាសាខ្មែរ | home |
 | ⏳ à relire | ឱសថមិនអាចផ្តល់ជារង្វាន់ភក្ដីភាពបានទេ (%s)។ | A medicine cannot be given as a loyalty reward (%s). | home |
 | ⏳ à relire | រង្វាន់ភក្ដីភាព | Loyalty Reward | home |
 | ⏳ à relire | ច្បាប់ភក្ដីភាព | Loyalty Rule | home |
@@ -1195,10 +1434,8 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | មានតែអ្នកគ្រប់គ្រងឱសថស្ថានប៉ុណ្ណោះដែលអាចរៀបចំការទូទាត់ KHQR បាន។ | Only a pharmacies manager can set up KHQR payments. | home |
 | ⏳ à relire | មានតែអ្នកប្រើប្រាស់បេឡាប៉ុណ្ណោះដែលអាចពិនិត្យលេខកូដរបស់ឱសថការីបាន។ | Only till users can check a pharmacist's code. | home |
 | ⏳ à relire | ស្រេចចិត្ត | Optional | home |
-| ⏳ à relire | ការបញ្ជាទិញ | Order | home |
 | ⏳ à relire | បន្ទាត់ការបញ្ជាទិញ | Order lines | home |
 | ⏳ à relire | PIN សូម្បីតែឱសថការីដែលបានចូល | PIN even for the logged-in pharmacist | home |
-| ⏳ à relire | អ្នកជំងឺ | Patient | home |
 | ⏳ à relire | ទូរស័ព្ទអ្នកជំងឺ | Patient phone | home |
 | ⏳ à relire | ឱសថស្ថាន៖ ការសងប្រាក់វិញលើសកម្រិតជូនដំណឹង | Pharmacies: refunds above the alert threshold | home |
 | ⏳ à relire | ការអនុម័តដោយឱសថការី | Pharmacist approval | home |
@@ -1218,7 +1455,6 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | បន្ទាត់ការបញ្ជាទិញនៃផ្ទាំងលក់ | Point of Sale Order Lines | home |
 | ⏳ à relire | ការបញ្ជាទិញនៃផ្ទាំងលក់ | Point of Sale Orders | home |
 | ⏳ à relire | វគ្គនៃផ្ទាំងលក់ | Point of Sale Session | home |
-| ⏳ à relire | របៀបប្រើ | Posology | home |
 | ⏳ à relire | វេជ្ជបណ្ឌិតចេញវេជ្ជបញ្ជា | Prescriber | home |
 | ⏳ à relire | វេជ្ជបញ្ជា %s | Prescription %s | home |
 | ⏳ à relire | វេជ្ជបញ្ជា / ការលើកលែង | Prescription / exception | home |
@@ -1226,7 +1462,6 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | កាលបរិច្ឆេទវេជ្ជបញ្ជា | Prescription date | home |
 | ⏳ à relire | ការផ្តល់ឱសថតាមវេជ្ជបញ្ជា | Prescription dispensing | home |
 | ⏳ à relire | ត្រូវការវេជ្ជបញ្ជា | Prescription required | home |
-| ⏳ à relire | ឱសថតាមវេជ្ជបញ្ជា | Prescription-only medicines | home |
 | ⏳ à relire | វេជ្ជបញ្ជា | Prescriptions | home |
 | ⏳ à relire | វេជ្ជបញ្ជា និងការលើកលែង | Prescriptions and exceptions | home |
 | ⏳ à relire | វេជ្ជបញ្ជា និងការអនុញ្ញាតពិសេស ត្រូវបានអនុម័តដោយលេខកូដផ្ទៀងផ្ទាត់របស់ឱសថការី ដែលពិនិត្យដោយម៉ាស៊ីនមេ និងមិនដែលផ្ញើទៅបេឡាទេ (D43)។ ពេលគ្មានអ៊ីនធឺណិត លេខ PIN បេឡាត្រូវបានពិនិត្យនៅនឹងកន្លែង ហើយការចែកចាយត្រូវបានរាយការណ៍ទៅឱសថការីទទួលខុសត្រូវ។ « ជានិច្ច » ៖ មិនអនុម័តពេលគ្មានអ៊ីនធឺណិត។ « តែលេខ PIN បេឡា » ៖ របៀបចាស់ ៖ លេខ PIN បេឡាអាចត្រូវបានរកឃើញពីទិន្នន័យរបស់បេឡា។ | Prescriptions and exceptions are approved with the pharmacist's validation code, checked by the server and never sent to the till (D43). Offline, the till PIN is checked on the spot and the dispensing is flagged to the responsible pharmacist. « Always »: no approval offline. « Till PIN only »: former behaviour; the till PIN can be recovered from the till's data. | home |
@@ -1396,7 +1631,6 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | សូមជ្រើសរើសអ្នកផ្គត់ផ្គង់។ | Choose the supplier. | home |
 | ⏳ à relire | សូមជ្រើសរើសឱសថស្ថានពីរផ្សេងគ្នា។ | Choose two different pharmacies. | home |
 | ⏳ à relire | ផលិតផលដែលបានជ្រើស | Chosen products | home |
-| ⏳ à relire | បិទ | Close | account, account_payment, home, portal, sale, web |
 | ⏳ à relire | បិទការប្រមូលមកវិញ | Close the recall | home |
 | ⏳ à relire | បានបិទ | Closed | home |
 | ⏳ à relire | បានបិទនៅ | Closed on | home |
@@ -1709,7 +1943,6 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | កាលបរិច្ឆេទរបាយការណ៍ | Report date | home |
 | ⏳ à relire | រាយការណ៍ដោយ | Reported by | home |
 | ⏳ à relire | របាយការណ៍ | Reporting | home |
-| ⏳ à relire | ស្នើសុំ | Request | home |
 | ⏳ à relire | ស្នើសុំស្តុក | Request stock | home |
 | ⏳ à relire | ស្នើសុំស្តុកពីឱសថស្ថានផ្សេង | Request stock from another pharmacy | home |
 | ⏳ à relire | ចាំបាច់ នៅពេលបំផ្លាញសារធាតុញៀន ឬចិត្តសាស្ត្រ។ | Required when narcotics or psychotropics are destroyed. | home |
@@ -1729,7 +1962,6 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | រៀលត្រូវដាក់ | Riels to deposit | home |
 | ⏳ à relire | ការរាប់វិលជុំ | Rolling counts | home |
 | ⏳ à relire | ការរាប់ស្តុកវិលជុំ | Rolling stock count | home |
-| ⏳ à relire | ការលក់ | Sale | home |
 | ⏳ à relire | ចំនួនការលក់ | Sale count | home |
 | ⏳ à relire | ជួរនៃការលក់ | Sale line | home |
 | ⏳ à relire | ការលក់ | Sales | home |
@@ -1758,7 +1990,6 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | ស្តុកអាចលក់បានរបស់ឱសថស្ថាននីមួយៗ ធៀបនឹងការលក់ 30 ថ្ងៃចុងក្រោយ ៖ ចំនួនថ្ងៃគ្រប់គ្រាន់ ត្រូវបញ្ជាទិញ (ពណ៌ក្រហម) ស្តុកមិនមានចលនា (ពណ៌ប្រផេះ) ឡូត៍ផុតកំណត់ដែលនៅក្នុងស្តុក។ | Sellable stock of each pharmacy against its sales of the last 30 days: days of cover, what to order (in red), dormant stock (no sale in 90 days, in grey), expired lots still in stock. | home |
 | ⏳ à relire | លក់លឿនជាង | Sells faster | home |
 | ⏳ à relire | បញ្ជូនត្រឡប់វិញ | Send back | home |
-| ⏳ à relire | បានផ្ញើ | Sent | home |
 | ⏳ à relire | បញ្ជូនត្រឡប់វិញដោយ %s៖ ត្រូវរាប់ឡើងវិញ ឬពន្យល់ មុនពេលបញ្ជាក់ម្តងទៀត។ | Sent back by %s: to recount or explain before validating again. | home |
 | ⏳ à relire | បានផ្ញើនៅ | Sent on | home |
 | ⏳ à relire | ផ្ញើទៅក្រសួងសុខាភិបាល | Sent to the Ministry of Health | home |
@@ -1845,7 +2076,6 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | ត្រូវបញ្ជាទិញ | To order | home |
 | ⏳ à relire | ទៅឱសថស្ថាន | To pharmacy | home |
 | ⏳ à relire | ត្រូវប្រគល់វិញ | To return | home |
-| ⏳ à relire | ត្រូវផ្ញើ | To send | home |
 | ⏳ à relire | ត្រូវបញ្ជាក់ | To validate | home |
 | ⏳ à relire | បានជូនដំណឹង | Told | home |
 | ⏳ à relire | ជូនដំណឹងដោយ | Told by | home |
@@ -2051,7 +2281,6 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | បានបដិសេធ អ្នកជំងឺទទួលបន្ទុក | Refused, charged to the patient | home |
 | ⏳ à relire | បានបដិសេធ កត់ជាការខាតបង់ | Refused, written off | home |
 | ⏳ à relire | សរុបការលក់ | Sale total | home |
-| ⏳ à relire | ផ្ញើ | Send | account, home, mail, portal, sale |
 | ⏳ à relire | ផ្ញើម្តងទៀត | Send again | home |
 | ⏳ à relire | ចំណែកនៃជួរដែលត្រូវបានធានា ដែលភាគីទីបីបង់។ | Share of the covered lines paid by the third party. | home |
 | ⏳ à relire | តារាងទូទាត់ | Statement | home |
@@ -2129,7 +2358,7 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 
 Pages standard de l'espace client, fenêtres et courriels d'Odoo et des modules OCA. À corriger dans `addons/chantrea_portail/i18n_clients/km.po` (la colonne indique le module d'origine).
 
-0 / 546 textes relus.
+0 / 541 textes relus.
 
 | Statut | Khmer | Anglais | Module(s) |
 |---|---|---|---|
@@ -2155,7 +2384,6 @@ Pages standard de l'espace client, fenêtres et courriels d'Odoo et des modules 
 | ⏳ à relire | ប្រវត្តិទំនាក់ទំនង | Communication history | account, helpdesk_mgmt, sale |
 | ⏳ à relire | កិច្ចសន្យា | Contracts | account, contract |
 | ⏳ à relire | អតិថិជន៖ | Customer: | account, contract |
-| ⏳ à relire | បញ្ចុះតម្លៃ (%) | Discount (%) | account, contract |
 | ⏳ à relire | តាមដាន ទាញយក ឬបង់វិក្កយបត្ររបស់យើង | Follow, download or pay our invoices | account |
 | ⏳ à relire | តាមដាន ទាញយក ឬបង់វិក្កយបត្ររបស់លោកអ្នក | Follow, download or pay your invoices | account |
 | ⏳ à relire | ដាក់ជាក្រុមតាម | Group By | account |
@@ -2488,8 +2716,6 @@ Pages standard de l'espace client, fenêtres et courriels d'Odoo et des modules 
 | ⏳ à relire | ឯកសារធំពេក | File too large | mail |
 | ⏳ à relire | ដោយក្តីគោរព | Kind Regards | mail |
 | ⏳ à relire | បង្ហាញបន្ថែម | Load More | mail |
-| ⏳ à relire | កំពុងផ្ទុក… | Loading… | mail |
-| ⏳ à relire | សារ | Message | mail |
 | ⏳ à relire | បានចម្លងតំណសារ! | Message Link Copied! | mail |
 | ⏳ à relire | ទេ | No | mail |
 | ⏳ à relire | បើកតំណ | Open Link | mail |
@@ -2530,7 +2756,6 @@ Pages standard de l'espace client, fenêtres et courriels d'Odoo et des modules 
 | ⏳ à relire | ព័ត៌មានទំនាក់ទំនង | Contact Details | portal |
 | ⏳ à relire | មិនអាចរក្សាទុកឯកសារ %s បានទេ | Could not save file %s | portal |
 | ⏳ à relire | អាសយដ្ឋានដឹកជញ្ជូន | Delivery Address | portal |
-| ⏳ à relire | អាសយដ្ឋានដឹកជញ្ជូន | Delivery address | portal |
 | ⏳ à relire | ផុតកំណត់ក្នុង %s ថ្ងៃ | Due in %s days | portal |
 | ⏳ à relire | ផុតកំណត់ថ្ងៃនេះ | Due today | portal |
 | ⏳ à relire | កែប្រែអាសយដ្ឋាននេះ | Edit this address | portal |
@@ -2586,7 +2811,6 @@ Pages standard de l'espace client, fenêtres et courriels d'Odoo et des modules 
 | ⏳ à relire | យល់ព្រម និងបង់ប្រាក់ | Accept & Pay | sale |
 | ⏳ à relire | ចំនួនបានបង់៖ | Amount paid: | sale |
 | ⏳ à relire | កាលបរិច្ឆេទដឹកជញ្ជូន៖ | Delivery Date: | sale |
-| ⏳ à relire | ឯកសារ | Documents | sale |
 | ⏳ à relire | ប្រាក់កក់ | Down payment | sale |
 | ⏳ à relire | ចំនួនពេញ | Full amount | sale |
 | ⏳ à relire | រួមពន្ធ) | Incl. tax) | sale |

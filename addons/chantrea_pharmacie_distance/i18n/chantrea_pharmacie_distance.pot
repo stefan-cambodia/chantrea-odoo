@@ -1,0 +1,1525 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* chantrea_pharmacie_distance
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20261112\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-05 14:03+0000\n"
+"PO-Revision-Date: 2026-12-05 14:03+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: chantrea_pharmacie_distance
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_distance/static/src/js/distance.js:0
+msgid ""
+"%(name)s is ready: %(amount)s and the KHQR code are sent to the patient."
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_distance/static/src/js/distance.js:0
+msgid "%(name)s is ready: %(amount)s to pay at handover."
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-python
+#: code:addons/chantrea_pharmacie_distance/models/commande.py:0
+msgid "%(patient)s already has %(count)s remote orders under way."
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-python
+#: code:addons/chantrea_pharmacie_distance/models/commande.py:0
+msgid "%s has no KHQR payment waiting."
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-python
+#: code:addons/chantrea_pharmacie_distance/models/commande.py:0
+msgid "%s has no prescription photo."
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-javascript
+#. odoo-python
+#: code:addons/chantrea_pharmacie_distance/models/commande.py:0
+#: code:addons/chantrea_pharmacie_distance/static/src/js/distance.js:0
+msgid ""
+"%s is a narcotic: never sold remotely, the patient must come in person."
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-python
+#: code:addons/chantrea_pharmacie_distance/models/commande.py:0
+msgid "%s is a pick-up order."
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-python
+#: code:addons/chantrea_pharmacie_distance/models/commande.py:0
+msgid "%s is already paid: it cannot be prepared again."
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-python
+#: code:addons/chantrea_pharmacie_distance/models/commande.py:0
+msgid "%s is already sold: make a refund at the till."
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-python
+#: code:addons/chantrea_pharmacie_distance/models/commande.py:0
+msgid "%s is not paid yet: cash it at the till when the driver comes back."
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_distance/static/src/js/distance.js:0
+msgid ""
+"%s needs a prescription: a pharmacist must check the prescription photo "
+"before « Order ready »."
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-python
+#: code:addons/chantrea_pharmacie_distance/models/commande.py:0
+msgid ""
+"%s needs a prescription: a pharmacist must first check the prescription "
+"photo of this order."
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-javascript
+#. odoo-python
+#: code:addons/chantrea_pharmacie_distance/models/commande.py:0
+#: code:addons/chantrea_pharmacie_distance/static/src/js/distance.js:0
+msgid "%s needs a prescription: not sold remotely."
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_distance/static/src/js/distance.js:0
+msgid "%s photo(s) or document(s): see the order."
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_distance.vue_commande_kanban
+msgid ""
+"<span invisible=\"not paye\" class=\"text-success\"><i class=\"fa fa-"
+"check\"/> KHQR</span>"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_distance_zone__active
+msgid "Active"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance__activity_ids
+msgid "Activities"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance__activity_state
+msgid "Activity State"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance__activity_type_icon
+msgid "Activity Type Icon"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_distance/static/src/js/distance.js:0
+msgid "Add the medicines, then press « Order ready »."
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-python
+#: code:addons/chantrea_pharmacie_distance/models/conversation.py:0
+msgid "Added to your order %(name)s."
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_telegram_conversation__adresse
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_distance.selection__chantrea_telegram_conversation__etape__adresse
+msgid "Address"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_distance.selection__chantrea_commande_distance__state__preparation
+msgid "Being prepared"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_telegram_conversation__bloquee
+msgid "Blocked"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance__company_id
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_distance_zone__company_id
+msgid "Branch"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,help:chantrea_pharmacie_distance.field_chantrea_commande_distance__company_id
+#: model:ir.model.fields,help:chantrea_pharmacie_distance.field_chantrea_distance_zone__company_id
+msgid ""
+"Branch of the company that runs this pharmacy. Created with the pharmacy."
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_distance.vue_commande_form
+msgid "Cancel"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-python
+#: code:addons/chantrea_pharmacie_distance/models/commande.py:0
+msgid "Cancel remote order %s?"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_distance.vue_message_form
+msgid "Cancel the order"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_distance_message__annulation
+msgid "Cancellation"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance__annulation_proposee
+msgid "Cancellation proposed"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_res_company__chantrea_distance_annulation_jours
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_res_config_settings__chantrea_distance_annulation_jours
+msgid "Cancellation proposed after (days)"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance__motif_annulation
+msgid "Cancellation reason"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_distance.selection__chantrea_commande_distance__state__annulee
+msgid "Cancelled"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-python
+#: code:addons/chantrea_pharmacie_distance/models/conversation.py:0
+msgid "Cancelled by the patient"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_distance/static/src/js/distance.js:0
+msgid "Cash in (driver back)"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance__canal
+msgid "Channel"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance__paiement_verifie
+msgid "Checked by Bakong"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_distance.res_config_settings_view_form
+msgid ""
+"Checked photo: a pharmacist checks the prescription photo before the order "
+"is ready, the original is shown at handover, narcotics are never sold "
+"remotely."
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_distance.selection__res_company__chantrea_distance_regle__photo
+msgid "Checked prescription photo, no narcotics"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance_ligne__alertes
+msgid "Checked warnings"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_distance.res_config_settings_view_form
+msgid ""
+"Choices offered by the Telegram bot and on the orders entered by the staff."
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_distance/static/src/xml/distance.xml:0
+msgid "Close"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model,name:chantrea_pharmacie_distance.model_res_company
+msgid "Companies"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model,name:chantrea_pharmacie_distance.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance__coursier_reference
+msgid "Courier booking"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_distance.selection__chantrea_commande_distance__mode_remise__coursier
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_distance.selection__chantrea_telegram_conversation__mode_remise__coursier
+msgid "Courier service"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_distance.res_config_settings_view_form
+msgid ""
+"Create the bot with @BotFather in Telegram and paste its token here. "
+"Messages are read every minute."
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance__create_uid
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance_ligne__create_uid
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_distance_message__create_uid
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_distance_zone__create_uid
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_telegram_conversation__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance__create_date
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance_ligne__create_date
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_distance_message__create_date
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_distance_zone__create_date
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_telegram_conversation__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance__currency_id
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance_ligne__currency_id
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_distance_zone__currency_id
+msgid "Currency"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_distance/static/src/js/distance.js:0
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_distance.vue_commande_form
+msgid "Delivered"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance__livreur_id
+msgid "Delivered by"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_distance.vue_commande_recherche
+msgid "Deliveries"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-python
+#: code:addons/chantrea_pharmacie_distance/models/conversation.py:0
+msgid "Delivery"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance__adresse
+msgid "Delivery address"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_res_company__chantrea_distance_coursier
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_res_config_settings__chantrea_distance_coursier
+msgid "Delivery by a courier service"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-python
+#: code:addons/chantrea_pharmacie_distance/models/conversation.py:0
+msgid "Delivery by courier (Grab, Nham24…)"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_res_company__chantrea_distance_livraison
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_res_config_settings__chantrea_distance_livraison
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_distance.selection__chantrea_commande_distance__mode_remise__livraison
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_distance.selection__chantrea_telegram_conversation__mode_remise__livraison
+msgid "Delivery by the pharmacy"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-python
+#: code:addons/chantrea_pharmacie_distance/models/commande.py:0
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance__frais
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_distance_zone__frais
+#: model:product.template,name:chantrea_pharmacie_distance.produit_frais_livraison_product_template
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_distance.vue_commande_form
+msgid "Delivery fee"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_pos_config__chantrea_frais_livraison_id
+msgid "Delivery fee product"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model,name:chantrea_pharmacie_distance.model_chantrea_distance_zone
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance__zone_id
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_telegram_conversation__zone_id
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_distance.selection__chantrea_telegram_conversation__etape__zone
+msgid "Delivery zone"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-python
+#: code:addons/chantrea_pharmacie_distance/models/conversation.py:0
+msgid "Delivery zone?"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.actions.act_window,name:chantrea_pharmacie_distance.action_zones
+#: model:ir.ui.menu,name:chantrea_pharmacie_distance.menu_zones
+msgid "Delivery zones"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_distance.vue_commande_form
+msgid "Did you see this KHQR payment in the banking app of the pharmacy?"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_distance.vue_message_form
+msgid "Discard"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance_ligne__remise
+msgid "Discount (%)"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance__display_name
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance_ligne__display_name
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_distance_message__display_name
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_distance_zone__display_name
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_telegram_conversation__display_name
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_pos_config__display_name
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_pos_order__display_name
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_res_company__display_name
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-python
+#: code:addons/chantrea_pharmacie_distance/models/conversation.py:0
+msgid "Document sent by the patient: %s"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance__nb_pieces
+msgid "Documents"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_distance.selection__chantrea_telegram_conversation__langue__en_us
+msgid "English"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_distance.selection__chantrea_commande_distance__canal__saisie
+msgid "Entered by the staff"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,help:chantrea_pharmacie_distance.field_chantrea_commande_distance__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,help:chantrea_pharmacie_distance.field_res_config_settings__chantrea_telegram_jeton
+msgid ""
+"Given by @BotFather when the bot of the pharmacies is created. Empty: no "
+"bot, remote orders are entered by the staff."
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_distance/static/src/js/distance.js:0
+msgid "Hand over"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_distance/static/src/js/distance.js:0
+msgid "Hand over to the driver"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_distance.selection__chantrea_commande_distance__state__remise
+msgid "Handed over"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance__remise_le
+msgid "Handed over on"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance__mode_remise
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_telegram_conversation__mode_remise
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_distance.selection__chantrea_telegram_conversation__etape__remise
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_distance.vue_commande_recherche
+msgid "Handover"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_distance.res_config_settings_view_form
+msgid "Handover offered to the patient"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_telegram_conversation__fenetre_debut
+msgid "Hour started on"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-python
+#: code:addons/chantrea_pharmacie_distance/models/conversation.py:0
+msgid "How do you want to receive your order?"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance__id
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance_ligne__id
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_distance_message__id
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_distance_zone__id
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_telegram_conversation__id
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_pos_config__id
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_pos_order__id
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_res_company__id
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_res_config_settings__id
+msgid "ID"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance__activity_exception_icon
+msgid "Icon"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,help:chantrea_pharmacie_distance.field_chantrea_commande_distance__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,help:chantrea_pharmacie_distance.field_chantrea_commande_distance__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,help:chantrea_pharmacie_distance.field_chantrea_commande_distance__message_has_error
+#: model:ir.model.fields,help:chantrea_pharmacie_distance.field_chantrea_commande_distance__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-python
+#: code:addons/chantrea_pharmacie_distance/models/conversation.py:0
+msgid "Invalid phone number."
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_distance/static/src/xml/distance.xml:0
+msgid "KHQR"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance__khqr_montant
+msgid "KHQR amount"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance__khqr_image
+msgid "KHQR code"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance__khqr_md5
+msgid "KHQR fingerprint"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-python
+#: code:addons/chantrea_pharmacie_distance/models/commande.py:0
+msgid "KHQR payment checked by Bakong (%s)."
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance__khqr_methode_id
+msgid "KHQR payment method"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_telegram_conversation__langue
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_distance.selection__chantrea_telegram_conversation__etape__langue
+msgid "Language"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance__write_uid
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance_ligne__write_uid
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_distance_message__write_uid
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_distance_zone__write_uid
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_telegram_conversation__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance__write_date
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance_ligne__write_date
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_distance_message__write_date
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_distance_zone__write_date
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_telegram_conversation__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_distance.vue_conversation_liste
+msgid "Last message"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_distance/static/src/xml/distance.xml:0
+msgid "Loading…"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance_ligne__lot_nom
+msgid "Lot"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_distance.vue_commande_form
+msgid ""
+"Marks the order as being prepared and tells the patient; the medicines are "
+"added at the till."
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance__montant_lignes
+msgid "Medicines"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_distance_message__texte
+msgid "Message"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_distance.vue_message_form
+msgid "Message in the language of the patient…"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model,name:chantrea_pharmacie_distance.model_chantrea_distance_message
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_distance.vue_commande_form
+msgid "Message to the patient"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,help:chantrea_pharmacie_distance.field_chantrea_telegram_conversation__bloquee
+msgid "Messages of a blocked conversation are ignored."
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_telegram_conversation__nb_messages
+msgid "Messages this hour"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_distance.selection__chantrea_commande_distance__state__nouvelle
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_distance.vue_commande_recherche
+msgid "New"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-python
+#: code:addons/chantrea_pharmacie_distance/models/conversation.py:0
+msgid ""
+"New order %(name)s for %(pharmacy)s (%(handover)s). Send /start to change "
+"these choices."
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance__activity_summary
+msgid "Next Activity Summary"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance__activity_type_id
+msgid "Next Activity Type"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_distance.selection__res_company__chantrea_distance_regle__aucune
+msgid "No prescription-only medicines"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model_terms:ir.actions.act_window,help:chantrea_pharmacie_distance.action_commandes
+msgid "No remote order under way"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_distance/static/src/xml/distance.xml:0
+msgid "No remote order under way."
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_distance/static/src/js/distance.js:0
+msgid "No text: see the photos."
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_distance/static/src/js/distance.js:0
+msgid "Not added"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance__name
+msgid "Number"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,help:chantrea_pharmacie_distance.field_chantrea_commande_distance__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,help:chantrea_pharmacie_distance.field_chantrea_commande_distance__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.constraint,message:chantrea_pharmacie_distance.constraint_chantrea_telegram_conversation_chat_unique
+msgid "One conversation per Telegram chat."
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-python
+#: code:addons/chantrea_pharmacie_distance/models/commande.py:0
+msgid "Only a pharmacist can check a prescription."
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-python
+#: code:addons/chantrea_pharmacie_distance/models/commande.py:0
+msgid "Only a pharmacist can confirm a payment."
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-python
+#: code:addons/chantrea_pharmacie_distance/models/conversation.py:0
+msgid "Only photos and PDF files of 10 MB at most are accepted."
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance_ligne__commande_id
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_distance_message__commande_id
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_distance.selection__chantrea_telegram_conversation__etape__commande
+msgid "Order"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-python
+#: code:addons/chantrea_pharmacie_distance/models/commande.py:0
+msgid "Order %(name)s handed over. Get well soon!"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_distance/static/src/js/distance.js:0
+#: code:addons/chantrea_pharmacie_distance/static/src/xml/distance.xml:0
+msgid "Order ready"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_telegram_conversation__commande_ids
+msgid "Orders"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model_terms:ir.actions.act_window,help:chantrea_pharmacie_distance.action_commandes
+msgid ""
+"Orders sent by patients to the Telegram bot of the pharmacies, or entered here for orders received by\n"
+"                phone, Facebook or WhatsApp. They are prepared at the till."
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_distance.vue_commande_form
+msgid "Other"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_distance/static/src/js/distance.js:0
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_distance.selection__chantrea_commande_distance__state__en_route
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_distance.vue_commande_form
+msgid "Out for delivery"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-python
+#: code:addons/chantrea_pharmacie_distance/models/commande.py:0
+msgid "Paid %(amount)s by KHQR: refund the patient from the banking app."
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance__paye
+msgid "Paid by KHQR"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance__paye_le
+msgid "Paid on"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance__partner_id
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_telegram_conversation__partner_id
+msgid "Patient"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_distance.vue_commande_form
+msgid "Payment received"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-python
+#: code:addons/chantrea_pharmacie_distance/models/commande.py:0
+msgid "Payment received for %(name)s, thank you. We will deliver it soon."
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-python
+#: code:addons/chantrea_pharmacie_distance/models/commande.py:0
+msgid ""
+"Payment received for %(name)s, thank you. Your order is waiting for you at "
+"%(pharmacy)s."
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance__pharmacie_id
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_distance_zone__pharmacie_id
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_telegram_conversation__pharmacie_id
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_distance.selection__chantrea_telegram_conversation__etape__pharmacie
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_distance.vue_commande_recherche
+msgid "Pharmacy"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance__telephone
+msgid "Phone"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_distance.selection__chantrea_telegram_conversation__etape__telephone
+msgid "Phone number"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance__piece_ids
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_distance.vue_commande_form
+msgid "Photos and documents"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_distance.selection__chantrea_commande_distance__mode_remise__retrait
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_distance.selection__chantrea_telegram_conversation__mode_remise__retrait
+msgid "Pick-up"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-python
+#: code:addons/chantrea_pharmacie_distance/models/conversation.py:0
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_res_company__chantrea_distance_retrait
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_res_config_settings__chantrea_distance_retrait
+msgid "Pick-up at the pharmacy"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-python
+#: code:addons/chantrea_pharmacie_distance/models/conversation.py:0
+msgid "Please share your own phone number with the button below."
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-python
+#: code:addons/chantrea_pharmacie_distance/models/conversation.py:0
+msgid ""
+"Please share your phone number with the button below, so that the pharmacy "
+"can find your patient record and call you if needed."
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-python
+#: code:addons/chantrea_pharmacie_distance/models/commande.py:0
+msgid "Please show the original prescription when you receive the medicines."
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model,name:chantrea_pharmacie_distance.model_pos_config
+msgid "Point of Sale Configuration"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model,name:chantrea_pharmacie_distance.model_pos_order
+msgid "Point of Sale Orders"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance_ligne__posologie
+msgid "Posology"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_distance.vue_commande_form
+msgid "Preparation"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_distance/static/src/js/distance.js:0
+msgid "Prepare"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_distance/static/src/js/distance.js:0
+msgid "Prepare %s"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_distance/static/src/js/distance.js:0
+msgid "Prepare again"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_distance.vue_commande_form
+msgid "Prepare at the till"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance__prepare_par
+msgid "Prepared by"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance__ligne_ids
+msgid "Prepared lines"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_distance/static/src/xml/distance.xml:0
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance__ordonnance_verifiee
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_distance.vue_commande_form
+msgid "Prescription checked"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance__ordonnance_verifiee_par
+msgid "Prescription checked by"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_distance/static/src/xml/distance.xml:0
+msgid "Prescription not checked yet (back office, pharmacist)"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,help:chantrea_pharmacie_distance.field_chantrea_commande_distance__piece_ids
+msgid "Prescription photos and other documents sent by the patient."
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_distance.res_config_settings_view_form
+msgid "Prescription-only medicines"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_pos_config__chantrea_distance_regle
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_res_company__chantrea_distance_regle
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_res_config_settings__chantrea_distance_regle
+msgid "Prescription-only medicines ordered remotely"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance_ligne__product_id
+msgid "Product"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance_ligne__quantite
+msgid "Quantity"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_distance.selection__chantrea_commande_distance__state__prete
+msgid "Ready"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-python
+#: code:addons/chantrea_pharmacie_distance/models/commande.py:0
+msgid "Ready for %s days and not collected."
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance__prete_le
+msgid "Ready on"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_distance.res_config_settings_view_form
+msgid ""
+"Ready orders not collected: the patient is reminded, then cancellation is "
+"proposed to the responsible pharmacist."
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_distance.vue_commande_liste
+msgid "Received"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_distance/static/src/xml/distance.xml:0
+msgid "Refresh"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-python
+#: code:addons/chantrea_pharmacie_distance/models/commande.py:0
+msgid "Refund the KHQR payment of %s"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_res_company__chantrea_distance_relance_jours
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_res_config_settings__chantrea_distance_relance_jours
+msgid "Reminder after (days)"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance__relance_le
+msgid "Reminder sent on"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_distance.res_config_settings_view_form
+msgid "Reminders"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_distance/static/src/js/distance.js:0
+#: model:ir.model,name:chantrea_pharmacie_distance.model_chantrea_commande_distance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_pos_order__chantrea_commande_distance_id
+msgid "Remote order"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-python
+#: code:addons/chantrea_pharmacie_distance/models/commande.py:0
+msgid "Remote order %(name)s is %(state)s: this step is not possible."
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_pos_order__chantrea_commande_distance
+msgid "Remote order (till)"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model,name:chantrea_pharmacie_distance.model_chantrea_commande_distance_ligne
+msgid "Remote order line"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_distance/static/src/xml/distance.xml:0
+#: model:ir.actions.act_window,name:chantrea_pharmacie_distance.action_commandes
+#: model:ir.ui.menu,name:chantrea_pharmacie_distance.menu_distance
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_distance.res_config_settings_view_form
+msgid "Remote orders"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-python
+#: code:addons/chantrea_pharmacie_distance/models/conversation.py:0
+msgid "Remote orders are not open yet. Please call the pharmacy."
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.actions.server,name:chantrea_pharmacie_distance.cron_distance_minute_ir_actions_server
+msgid "Remote orders: Telegram messages and KHQR payments"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.actions.server,name:chantrea_pharmacie_distance.cron_distance_relances_ir_actions_server
+msgid "Remote orders: reminders"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance__demande
+msgid "Request"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance__activity_user_id
+msgid "Responsible User"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance__pos_order_id
+msgid "Sale"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_distance.selection__res_company__chantrea_distance_regle__comptoir
+msgid "Same rules as at the counter"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_distance/static/src/js/distance.js:0
+msgid "Save the preparation of %s and send the amount to the patient?"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_distance.vue_message_form
+msgid "Send"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-python
+#: code:addons/chantrea_pharmacie_distance/models/conversation.py:0
+msgid "Send your delivery address (text), or share your location."
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-python
+#: code:addons/chantrea_pharmacie_distance/models/conversation.py:0
+msgid ""
+"Send your order: the medicines you need (text) and/or a photo of your "
+"prescription. The pharmacy answers here."
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-python
+#: code:addons/chantrea_pharmacie_distance/models/commande.py:0
+msgid "Sent to the patient by Telegram"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_distance.vue_message_form
+msgid ""
+"Sent to the patient by Telegram, or noted on the order to tell them "
+"yourself."
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_distance_zone__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,help:chantrea_pharmacie_distance.field_chantrea_commande_distance__coursier_reference
+msgid "Service and booking number (Grab, Nham24…)."
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-python
+#: code:addons/chantrea_pharmacie_distance/models/conversation.py:0
+msgid "Share my phone number"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,help:chantrea_pharmacie_distance.field_chantrea_distance_zone__name
+msgid "Shown to the patient, e.g. « Kampot town », « Up to 5 km »."
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance__state
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_distance.vue_commande_recherche
+msgid "Status"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,help:chantrea_pharmacie_distance.field_chantrea_commande_distance__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_telegram_conversation__etape
+msgid "Step"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_distance.selection__chantrea_commande_distance__canal__telegram
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_distance.vue_commande_recherche
+msgid "Telegram"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_distance.res_config_settings_view_form
+msgid "Telegram bot"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_res_config_settings__chantrea_telegram_jeton
+msgid "Telegram bot token"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-python
+#: code:addons/chantrea_pharmacie_distance/models/client_telegram.py:0
+msgid "Telegram cannot be reached: %s"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_telegram_conversation__chat_id
+msgid "Telegram chat"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model,name:chantrea_pharmacie_distance.model_chantrea_telegram_conversation
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance__conversation_id
+msgid "Telegram conversation"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.actions.act_window,name:chantrea_pharmacie_distance.action_conversations
+#: model:ir.ui.menu,name:chantrea_pharmacie_distance.menu_conversations
+msgid "Telegram conversations"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_telegram_conversation__nom_telegram
+msgid "Telegram name"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-python
+#: code:addons/chantrea_pharmacie_distance/models/client_telegram.py:0
+msgid "Telegram refused %(method)s: %(message)s"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_distance/static/src/js/distance.js:0
+msgid ""
+"The KHQR payment method of this order is not on this till: add the payment "
+"by hand."
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_distance.vue_message_form
+msgid "The patient is told the reason of the cancellation."
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_distance/static/src/js/distance.js:0
+msgid "The ticket is empty."
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-python
+#: code:addons/chantrea_pharmacie_distance/models/commande.py:0
+msgid "The ticket is empty: add the medicines of the order first."
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_distance/static/src/js/distance.js:0
+msgid ""
+"These lines could not be added (lot sold or expired since the preparation?):"
+" %s"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-python
+#: code:addons/chantrea_pharmacie_distance/models/commande.py:0
+msgid ""
+"This handover is not offered: see Pharmacies › Settings › Remote orders."
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-python
+#: code:addons/chantrea_pharmacie_distance/models/commande.py:0
+msgid "To tell the patient (phone, message)"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-python
+#: code:addons/chantrea_pharmacie_distance/models/conversation.py:0
+msgid "Too many messages: please wait a little, the pharmacy will answer you."
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance__montant
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance_ligne__sous_total
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_distance.vue_commande_liste
+msgid "Total"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,help:chantrea_pharmacie_distance.field_chantrea_commande_distance__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,help:chantrea_pharmacie_distance.field_chantrea_commande_distance__paiement_verifie
+msgid ""
+"Unchecked: payment confirmed by the staff from the banking app (checked "
+"again at night)."
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_distance.vue_commande_recherche
+msgid "Under way"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance_ligne__prix_unitaire
+msgid "Unit price"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_distance.vue_commande_recherche
+msgid "Waiting for payment"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-python
+#: code:addons/chantrea_pharmacie_distance/models/commande.py:0
+msgid "We have received your order %(name)s. A pharmacist will prepare it."
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance__website_message_ids
+msgid "Website Messages"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,help:chantrea_pharmacie_distance.field_chantrea_commande_distance__website_message_ids
+msgid "Website communication history"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,help:chantrea_pharmacie_distance.field_chantrea_commande_distance__demande
+msgid "What the patient asks for, in their words."
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-python
+#: code:addons/chantrea_pharmacie_distance/models/conversation.py:0
+msgid "Which pharmacy?"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-python
+#: code:addons/chantrea_pharmacie_distance/models/conversation.py:0
+msgid ""
+"You already have %s orders under way: please wait until they are ready."
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-python
+#: code:addons/chantrea_pharmacie_distance/models/conversation.py:0
+msgid "You have no order under way."
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-python
+#: code:addons/chantrea_pharmacie_distance/models/commande.py:0
+msgid "Your order %(name)s has been cancelled. %(reason)s"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-python
+#: code:addons/chantrea_pharmacie_distance/models/commande.py:0
+msgid "Your order %(name)s is being prepared."
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-python
+#: code:addons/chantrea_pharmacie_distance/models/commande.py:0
+msgid "Your order %(name)s is on its way."
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-python
+#: code:addons/chantrea_pharmacie_distance/models/commande.py:0
+msgid ""
+"Your order %(name)s is ready: %(lines)s\n"
+"Total: %(amount)s, to pay at %(handover)s."
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-python
+#: code:addons/chantrea_pharmacie_distance/models/commande.py:0
+msgid ""
+"Your order %(name)s is ready: %(lines)s\n"
+"Total: %(amount)s.\n"
+"Pay with the KHQR code below (any Cambodian banking app), or at %(handover)s."
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-python
+#: code:addons/chantrea_pharmacie_distance/models/commande.py:0
+msgid "Your order %(name)s is still waiting for you at %(pharmacy)s."
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-python
+#: code:addons/chantrea_pharmacie_distance/models/conversation.py:0
+msgid ""
+"Your order %s is already being prepared: call the pharmacy to cancel it."
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-python
+#: code:addons/chantrea_pharmacie_distance/models/conversation.py:0
+msgid "Your order %s is cancelled."
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_distance_zone__name
+msgid "Zone"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-python
+#: code:addons/chantrea_pharmacie_distance/models/commande.py:0
+msgid "delivery"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#. odoo-python
+#: code:addons/chantrea_pharmacie_distance/models/commande.py:0
+msgid "the pharmacy (pick-up)"
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_distance.selection__chantrea_telegram_conversation__langue__km_kh
+msgid "ភាសាខ្មែរ"
+msgstr ""
