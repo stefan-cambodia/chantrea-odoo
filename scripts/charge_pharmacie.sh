@@ -7,6 +7,8 @@
 #   CHARGE_JOURS=7 CHANTREA_ENV=.env.charge scripts/charge_pharmacie.sh   # essai rapide (base neuve)
 #   CHARGE_PROCESSUS=5 (par défaut) : processus en parallèle, chacun pour ses pharmacies
 #   CHARGE_PROFIL=1 … : profil d'une journée de la première pharmacie (rien n'est gardé)
+#   CHANTREA_ENV=.env.charge scripts/charge_pharmacie.sh --lots-17-19   # lot 20 : tiers payant, commandes à
+#                                                                        # distance, factures (environ 3 mois)
 # Ne jamais lancer sur un serveur.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -31,6 +33,13 @@ if ! psql_charge -d charge -tAc "SELECT 1 FROM chantrea_pharmacie WHERE code='PN
   echo "Données de base (deux pharmacies, utilisateurs de démo)…"
   docker compose run --rm -T -e DEMO_CLIENT_PASSWORD odoo odoo shell -d charge --no-http --log-level=warn \
     < scripts/lib/donnees_demo_pharmacie.py
+fi
+if [ "${1:-}" = "--lots-17-19" ]; then
+  # Lot 20 (D102) : trois mois de tiers payant, commandes à distance et factures ajoutés à la base existante,
+  # un seul processus. Relançable (reprend après la dernière semaine faite).
+  docker compose run --rm -T -e CHARGE_JOURS -e CHARGE_TIERS -e CHARGE_DISTANCE -e CHARGE_RATTRAPAGE odoo \
+    odoo shell -d charge --no-http --log-level=warn < scripts/lib/charge_pharmacie_lots17_19.py
+  exit 0
 fi
 if [ -n "${CHARGE_PROFIL:-}" ]; then
   CHARGE_ETAPE=tout shell

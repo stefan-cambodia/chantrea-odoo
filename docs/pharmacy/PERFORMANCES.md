@@ -1,4 +1,4 @@
-# Performances des modules pharmacie (lot 16, D81)
+# Performances des modules pharmacie (lots 16 et 20, D81, D102)
 
 ## Base de charge
 
@@ -104,3 +104,90 @@ Côté serveur, à chaud, avec les droits du manager ; « avant » : version du 
   dans les lignes de vente).
 - Le renvoi d'une vente par la caisse coûte 0,28 s côté serveur : une caisse restée hors ligne une journée
   (100 ventes) se resynchronise en une demi-minute environ.
+
+## Lot 20 : lots 17 à 19 sur la base de charge (06/12/2026, D102)
+
+```bash
+CHANTREA_ENV=.env.charge scripts/charge_pharmacie.sh --lots-17-19   # modules installés, 3 mois d'activité
+CHANTREA_ENV=.env.charge scripts/mesures_pharmacie.sh
+```
+
+`scripts/lib/charge_pharmacie_lots17_19.py` (un seul processus, la mémoire du poste) installe le tiers
+payant, les déclarations, CamInv et les commandes à distance sur la base existante, puis ajoute sur les
+13 dernières semaines : 5 organismes et des cartes sur les patients de chaque pharmacie, environ 10 % des
+ventes en tiers payant envoyées comme par la caisse, des commandes à distance chaque jour (bot et
+personnel, tous les modes de remise), des factures aux clients assujettis, les clôtures et bordereaux.
+Un premier passage n'avait mis des cartes que dans 4 pharmacies (règle de répartition fausse) : un
+rattrapage (`CHARGE_RATTRAPAGE`) a ajouté les 6 autres.
+
+| Ajouté | Nombre |
+|---|---|
+| Ventes en tiers payant (prises en charge) | 1 109 |
+| Bordereaux | 72 |
+| Commandes à distance | 2 761 |
+| Factures aux clients assujettis | 529 |
+| Ventes de caisse en tout | 110 512 (176 435 lignes) |
+
+### Résultats
+
+Côté serveur, à chaud, avec les droits du manager (comptable pour les déclarations).
+
+| Lots 17 à 19 | Mesure | Objectif |
+|---|---|---|
+| Tiers payant : part du tiers demandée par la caisse | 0,03 s | 1 s |
+| Tiers payant : listes des ventes et des bordereaux | 0,02 s / 0,06 s | 2 s |
+| Tiers payant : plus gros bordereau en PDF (35 ventes) | 2,8 s | 10 s |
+| Tâche : bordereaux du mois, 10 pharmacies (20 bordereaux) | 0,4 s | 60 s |
+| T7001 d'un mois, société et 10 pharmacies (55 cases, 70 lignes d'annexe) | 0,21 s | 10 s |
+| WT003 d'un mois | 0,16 s | 10 s |
+| Livres des achats et des ventes d'un mois (Excel) | 0,67 s | 10 s |
+| Commandes à distance : liste, en cours | 0,02 s | 2 s |
+| Caisse : commandes à distance de la pharmacie / compteur | 0,06 s / 0,01 s | 1 s / 0,5 s |
+| Tâche : relevé du bot Telegram (100 messages) | 0,60 s | 60 s |
+| Tâche : relances des commandes à distance | 0,16 s | 60 s |
+
+Mesures du lot 16 refaites sur la base complétée ; « avant » : série du lot 20 sur le code des lots 17
+à 19 (la série lancée pendant la suite de tests de Chantrea Systems n'est pas retenue).
+
+| Mesure | Lot 16 | Avant | Après | Objectif |
+|---|---|---|---|---|
+| **Médicaments à marge faible** | 1,5 s | 19,9 s | 1,5 s | 2 s |
+| **Commande fournisseur ouverte** (104 lignes, alertes) | 0,4 s | 2,3 s | 0,34 s | 2 s |
+| **Tableau de bord, toutes les pharmacies, mois** | 2,0 s | 2,3 s | 1,5 s | 2 s |
+| **Tableau de bord, toutes les pharmacies, année** | 2,1 s | 2,8 s | 1,9 s | 2 s |
+| Tableau de bord, une pharmacie, mois | 0,8 s | 0,9 s | 0,66 s | 2 s |
+| Analyse des ventes, 12 mois par mois et caisse | 1,6 s | 2,1 s | 1,6 s | 2 s |
+| Couverture du stock, toutes les pharmacies / à commander | 1,1 s / 1,0 s | 1,3 s / 1,5 s | 1,15 s / 1,1 s | 2 s |
+| Chargement de la caisse (7 196 enregistrements) | 2,8 s | 3,6 s | 2,8 s | 10 s |
+| Renvoi de 20 ventes par une caisse | 0,28 s par vente | 0,29 s | 0,30 s | — |
+| Tâche : résumé hebdomadaire | 4 s | 7,9 s | 3,7 s | 60 s |
+| Tâches : péremptions / réapprovisionnement | 9 s / 20 s | 9,9 s / 33 s | 9,4 s / 21 s | 60 s |
+
+Les écarts de moins de 30 % d'une série à l'autre sans changement de code (analyse des ventes,
+couverture, caisse, réapprovisionnement) viennent du poste, où d'autres programmes tournaient.
+
+### Corrections
+
+- **Marge faible** : la recherche relisait par l'ORM, lot par lot, les 29 860 lignes de la vue des prix
+  fournisseurs et calculait le prix de vente hors taxes de chaque ligne (filtre des taxes par société,
+  calcul des taxes). Elle lit la vue en une requête SQL (lignes des sociétés de l'utilisateur ; la
+  recherche qui suit applique ses règles), et le prix de vente est gardé par médicament et société, le
+  filtre et le calcul des taxes par jeu de taxes et prix.
+- **Commande fournisseur ouverte** : les prix des autres fournisseurs étaient filtrés dans toute la
+  liste pour chaque ligne (220 000 comparaisons) ; ils sont regroupés par médicament et société.
+- **Tableau de bord** : le graphique relisait 13 mois de lignes de vente de 10 pharmacies à chaque
+  ouverture (0,8 s). Les mois finis depuis plus d'un mois sont gardés (`chantrea.tableau.mois`), et oubliés
+  quand une de leurs ventes est créée ou modifiée plus tard. La valeur du stock est lue dans la vue
+  `chantrea.valeur.stock` (lot 16) au lieu d'être recalculée produit par produit (1 s → 0,1 s) ; les
+  produits au coût FIFO ou valorisés par lot gardent le calcul d'Odoo (test).
+- **Mesure des bordereaux** : le script remettait les ventes « à facturer » sans leur état stocké ;
+  corrigé (20 bordereaux préparés au lieu de 0).
+
+### Limites
+
+- Les premières ouvertures après un redémarrage d'Odoo sont plus lentes (tableau de bord de toutes les
+  pharmacies : 2,6 s pour le mois) : caches d'Odoo et de PostgreSQL vides.
+- 1 109 ventes en tiers payant et 2 761 commandes à distance en 3 mois : plus que ce qu'attend un premier
+  client, mais pas de volume sur 2 ans pour ces modules.
+- Le bot Telegram et Bakong sont simulés (faux serveurs) : le temps de réponse des vrais services n'est
+  pas compté.
