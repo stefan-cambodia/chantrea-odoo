@@ -9,8 +9,10 @@ cd "$(dirname "$0")/.."
 . scripts/lib/commun_sauvegarde.sh
 
 case "${1:-}" in *?@?*.?*) ;; *) echo "Usage : scripts/essai_courriel.sh adresse@exemple.com"; exit 2 ;; esac
-[ -f .env ] || echouer "fichier .env absent."
-set -a; . ./.env; set +a
+# .env, ou le fichier nommé par CHANTREA_ENV (installation locale de démonstration ou d'essai).
+FICHIER_ENV="${CHANTREA_ENV:-.env}"
+[ -f "$FICHIER_ENV" ] || echouer "fichier $FICHIER_ENV absent."
+set -a; . "./$FICHIER_ENV"; set +a
 DB="${ODOO_DB_NAME:-chantrea}"
 UTILISATEUR_PG="${POSTGRES_USER:-odoo}"
 

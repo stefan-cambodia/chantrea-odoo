@@ -10,7 +10,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 . scripts/lib/commun_sauvegarde.sh
 
-[ -f .env ] || { echo "Fichier .env absent : cp .env.example .env puis le remplir (docs/DEPLOIEMENT.md)."; exit 1; }
+[ -f "${CHANTREA_ENV:-.env}" ] || { echo "Fichier ${CHANTREA_ENV:-.env} absent : cp .env.example .env puis le remplir (docs/DEPLOIEMENT.md)."; exit 1; }
 . scripts/lib/env.sh
 DB="${ODOO_DB_NAME:-chantrea}"
 UTILISATEUR_PG="${POSTGRES_USER:-odoo}"
