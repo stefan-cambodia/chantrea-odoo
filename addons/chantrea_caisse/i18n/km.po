@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 06:07+0000\n"
+"POT-Creation-Date: 2026-12-05 00:48+0000\n"
 "PO-Revision-Date: 2026-12-04 06:07+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -20,6 +20,11 @@ msgstr ""
 #: model:ir.actions.report,print_report_name:chantrea_caisse.action_rapport_cloture
 msgid "'Closing - %s' % object.name.replace('/', '-')"
 msgstr "'Closing - %s' % object.name.replace('/', '-')"
+
+#. module: chantrea_caisse
+#: model:ir.model.constraint,message:chantrea_caisse.constraint_chantrea_khqr_verification_md5_unique
+msgid "A KHQR code is confirmed once."
+msgstr "កូដ KHQR ត្រូវបានបញ្ជាក់តែម្តងប៉ុណ្ណោះ។"
 
 #. module: chantrea_caisse
 #. odoo-python
@@ -45,6 +50,11 @@ msgid "All in riels"
 msgstr "ទាំងអស់ជារៀល"
 
 #. module: chantrea_caisse
+#: model:ir.model.fields,field_description:chantrea_caisse.field_chantrea_khqr_verification__montant
+msgid "Amount"
+msgstr "ចំនួនទឹកប្រាក់"
+
+#. module: chantrea_caisse
 #: model:ir.model.fields,help:chantrea_caisse.field_pos_config__chantrea_ecart_signale model:ir.model.fields,help:chantrea_caisse.field_res_config_settings__pos_chantrea_ecart_signale
 msgid "At closing, a difference above this value (dollars and riels together, in dollars) needs a reason in the closing note and is reported. 0: never."
 msgstr "នៅពេលបិទ គម្លាតលើសពីតម្លៃនេះ (ដុល្លារ និងរៀលរួមគ្នា គិតជាដុល្លារ) ត្រូវការមូលហេតុក្នុងកំណត់ចំណាំពេលបិទ ហើយត្រូវរាយការណ៍។ 0៖ មិនដែល។"
@@ -63,6 +73,11 @@ msgstr "Token API របស់ Bakong"
 #: model:ir.model.fields,help:chantrea_caisse.field_pos_payment__chantrea_khqr_payeur
 msgid "Bakong account of the customer, as reported by Bakong."
 msgstr "គណនី Bakong របស់អតិថិជន តាមការរាយការណ៍របស់ Bakong។"
+
+#. module: chantrea_caisse
+#: model:ir.model.fields,field_description:chantrea_caisse.field_chantrea_khqr_verification__hash
+msgid "Bakong reference"
+msgstr "លេខយោង Bakong"
 
 #. module: chantrea_caisse
 #. odoo-python
@@ -179,7 +194,17 @@ msgid "Counted in dollars and riels"
 msgstr "បានរាប់ជាដុល្លារ និងរៀល"
 
 #. module: chantrea_caisse
-#: model:ir.model,name:chantrea_caisse.model_res_currency
+#: model:ir.model.fields,field_description:chantrea_caisse.field_chantrea_khqr_verification__create_uid
+msgid "Created by"
+msgstr "បង្កើតដោយ"
+
+#. module: chantrea_caisse
+#: model:ir.model.fields,field_description:chantrea_caisse.field_chantrea_khqr_verification__create_date
+msgid "Created on"
+msgstr "បង្កើតនៅ"
+
+#. module: chantrea_caisse
+#: model:ir.model,name:chantrea_caisse.model_res_currency model:ir.model.fields,field_description:chantrea_caisse.field_chantrea_khqr_verification__devise_id
 msgid "Currency"
 msgstr "រូបិយប័ណ្ណ"
 
@@ -216,7 +241,7 @@ msgid "Discard"
 msgstr "បោះបង់"
 
 #. module: chantrea_caisse
-#: model:ir.model.fields,field_description:chantrea_caisse.field_account_tax_group__display_name model:ir.model.fields,field_description:chantrea_caisse.field_pos_config__display_name model:ir.model.fields,field_description:chantrea_caisse.field_pos_order__display_name model:ir.model.fields,field_description:chantrea_caisse.field_pos_payment__display_name model:ir.model.fields,field_description:chantrea_caisse.field_pos_payment_method__display_name model:ir.model.fields,field_description:chantrea_caisse.field_pos_session__display_name model:ir.model.fields,field_description:chantrea_caisse.field_product_template__display_name model:ir.model.fields,field_description:chantrea_caisse.field_res_config_settings__display_name model:ir.model.fields,field_description:chantrea_caisse.field_res_currency__display_name model:ir.model.fields,field_description:chantrea_caisse.field_uom_uom__display_name
+#: model:ir.model.fields,field_description:chantrea_caisse.field_account_tax_group__display_name model:ir.model.fields,field_description:chantrea_caisse.field_chantrea_khqr_verification__display_name model:ir.model.fields,field_description:chantrea_caisse.field_pos_config__display_name model:ir.model.fields,field_description:chantrea_caisse.field_pos_order__display_name model:ir.model.fields,field_description:chantrea_caisse.field_pos_payment__display_name model:ir.model.fields,field_description:chantrea_caisse.field_pos_payment_method__display_name model:ir.model.fields,field_description:chantrea_caisse.field_pos_session__display_name model:ir.model.fields,field_description:chantrea_caisse.field_product_template__display_name model:ir.model.fields,field_description:chantrea_caisse.field_res_config_settings__display_name model:ir.model.fields,field_description:chantrea_caisse.field_res_currency__display_name model:ir.model.fields,field_description:chantrea_caisse.field_uom_uom__display_name
 msgid "Display Name"
 msgstr "ឈ្មោះបង្ហាញ"
 
@@ -301,7 +326,7 @@ msgid "Give back"
 msgstr "ត្រូវអាប់"
 
 #. module: chantrea_caisse
-#: model:ir.model.fields,field_description:chantrea_caisse.field_account_tax_group__id model:ir.model.fields,field_description:chantrea_caisse.field_pos_config__id model:ir.model.fields,field_description:chantrea_caisse.field_pos_order__id model:ir.model.fields,field_description:chantrea_caisse.field_pos_payment__id model:ir.model.fields,field_description:chantrea_caisse.field_pos_payment_method__id model:ir.model.fields,field_description:chantrea_caisse.field_pos_session__id model:ir.model.fields,field_description:chantrea_caisse.field_product_template__id model:ir.model.fields,field_description:chantrea_caisse.field_res_config_settings__id model:ir.model.fields,field_description:chantrea_caisse.field_res_currency__id model:ir.model.fields,field_description:chantrea_caisse.field_uom_uom__id
+#: model:ir.model.fields,field_description:chantrea_caisse.field_account_tax_group__id model:ir.model.fields,field_description:chantrea_caisse.field_chantrea_khqr_verification__id model:ir.model.fields,field_description:chantrea_caisse.field_pos_config__id model:ir.model.fields,field_description:chantrea_caisse.field_pos_order__id model:ir.model.fields,field_description:chantrea_caisse.field_pos_payment__id model:ir.model.fields,field_description:chantrea_caisse.field_pos_payment_method__id model:ir.model.fields,field_description:chantrea_caisse.field_pos_session__id model:ir.model.fields,field_description:chantrea_caisse.field_product_template__id model:ir.model.fields,field_description:chantrea_caisse.field_res_config_settings__id model:ir.model.fields,field_description:chantrea_caisse.field_res_currency__id model:ir.model.fields,field_description:chantrea_caisse.field_uom_uom__id
 msgid "ID"
 msgstr "ID"
 
@@ -317,9 +342,14 @@ msgid "KHQR check"
 msgstr "ការពិនិត្យ KHQR"
 
 #. module: chantrea_caisse
-#: model:ir.model.fields,field_description:chantrea_caisse.field_pos_payment__chantrea_khqr_md5
+#: model:ir.model.fields,field_description:chantrea_caisse.field_chantrea_khqr_verification__md5 model:ir.model.fields,field_description:chantrea_caisse.field_pos_payment__chantrea_khqr_md5
 msgid "KHQR fingerprint"
 msgstr "ស្នាមម្រាមដៃ KHQR"
+
+#. module: chantrea_caisse
+#: model:ir.model,name:chantrea_caisse.model_chantrea_khqr_verification
+msgid "KHQR payment confirmed by Bakong"
+msgstr "ការទូទាត់ KHQR ដែលបានបញ្ជាក់ដោយ Bakong"
 
 #. module: chantrea_caisse
 #. odoo-python
@@ -345,6 +375,16 @@ msgid ""
 msgstr ""
 "ការទូទាត់ KHQR ដែលបានបញ្ជាក់ដោយអ្នកគិតលុយ ត្រូវបានពិនិត្យម្តងទៀតជាមួយ Bakong រៀងរាល់យប់ (ដោយមាន\n"
 "               token Bakong)។ ការទូទាត់ដែលរកមិនឃើញ ឬមិនត្រូវនឹងកូដ QR ត្រូវពិនិត្យក្នុងកម្មវិធីធនាគារ។"
+
+#. module: chantrea_caisse
+#: model:ir.model.fields,field_description:chantrea_caisse.field_chantrea_khqr_verification__write_uid
+msgid "Last Updated by"
+msgstr "កែប្រែចុងក្រោយដោយ"
+
+#. module: chantrea_caisse
+#: model:ir.model.fields,field_description:chantrea_caisse.field_chantrea_khqr_verification__write_date
+msgid "Last Updated on"
+msgstr "កែប្រែចុងក្រោយនៅ"
 
 #. module: chantrea_caisse
 #: model:ir.model.fields,help:chantrea_caisse.field_pos_payment__chantrea_khqr_md5
@@ -412,12 +452,17 @@ msgid "Opening float in riels"
 msgstr "ប្រាក់ដើមគ្រាជារៀល"
 
 #. module: chantrea_caisse
-#: model:ir.model.fields,field_description:chantrea_caisse.field_pos_payment__chantrea_khqr_payeur
+#: model:ir.model.fields,field_description:chantrea_caisse.field_chantrea_khqr_verification__payeur model:ir.model.fields,field_description:chantrea_caisse.field_pos_payment__chantrea_khqr_payeur
 msgid "Paid from"
 msgstr "បានបង់ពី"
 
 #. module: chantrea_caisse
-#: model_terms:ir.ui.view,arch_db:chantrea_caisse.pos_payment_view_search_khqr
+#: model:ir.model.fields,field_description:chantrea_caisse.field_chantrea_khqr_verification__paiement_id
+msgid "Payment"
+msgstr "ការទូទាត់"
+
+#. module: chantrea_caisse
+#: model:ir.model.fields,field_description:chantrea_caisse.field_chantrea_khqr_verification__methode_id model_terms:ir.ui.view,arch_db:chantrea_caisse.pos_payment_view_search_khqr
 msgid "Payment method"
 msgstr "វិធីទូទាត់"
 
@@ -590,6 +635,12 @@ msgid "The KHQR code asks for the amount in riels, converted at the till rate an
 msgstr "កូដ KHQR ស្នើចំនួនទឹកប្រាក់ជារៀល ប្តូរតាមអត្រាម៉ាស៊ីនគិតលុយ ហើយបង្គត់ឡើងតាមការបង្គត់រៀល។ បើមិនដូច្នោះទេ វាស្នើជាដុល្លារ។"
 
 #. module: chantrea_caisse
+#. odoo-python
+#: code:addons/chantrea_caisse/models/pos_session.py:0
+msgid "The cash count of a session is recorded by the till."
+msgstr "ការរាប់សាច់ប្រាក់នៃវគ្គមួយ ត្រូវបានកត់ត្រាដោយម៉ាស៊ីនគិតលុយ។"
+
+#. module: chantrea_caisse
 #. odoo-javascript
 #: code:addons/chantrea_caisse/static/src/js/caisse.js:0
 msgid "The cash difference is %(value)s (%(usd)s and %(khr)s). Write the reason in the closing note."
@@ -599,6 +650,12 @@ msgstr "គម្លាតសាច់ប្រាក់គឺ %(value)s (%(usd)
 #: model:ir.model.fields,help:chantrea_caisse.field_pos_session__chantrea_ecart_signale
 msgid "The cash difference is above the threshold of the till: the closing note explains it."
 msgstr "គម្លាតសាច់ប្រាក់លើសកម្រិតរបស់ម៉ាស៊ីនគិតលុយ៖ កំណត់ចំណាំពេលបិទពន្យល់វា។"
+
+#. module: chantrea_caisse
+#. odoo-python
+#: code:addons/chantrea_caisse/models/pos_session.py:0
+msgid "The count in dollars and riels does not match the total counted (difference %s)."
+msgstr "ការរាប់ជាដុល្លារ និងរៀល មិនត្រូវនឹងសរុបដែលបានរាប់ទេ (គម្លាត %s)។"
 
 #. module: chantrea_caisse
 #: model:ir.model.constraint,message:chantrea_caisse.constraint_pos_config_check_taux_fixe

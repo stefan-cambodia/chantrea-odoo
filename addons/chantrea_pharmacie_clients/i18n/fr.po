@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 09:47+0000\n"
+"POT-Creation-Date: 2026-12-05 00:48+0000\n"
 "PO-Revision-Date: 2026-12-04 09:47+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -15,6 +15,12 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
+
+#. module: chantrea_pharmacie_clients
+#. odoo-python
+#: code:addons/chantrea_pharmacie_clients/models/pos_order.py:0
+msgid "%(amount)s on credit, more than what %(name)s approved (%(approved)s)."
+msgstr "%(amount)s à crédit, plus que ce que %(name)s a approuvé (%(approved)s)."
 
 #. module: chantrea_pharmacie_clients
 #. odoo-javascript
@@ -50,6 +56,11 @@ msgstr ""
 #: model:ir.model.fields,help:chantrea_pharmacie_clients.field_res_company__chantrea_credit_retard_max model:ir.model.fields,help:chantrea_pharmacie_clients.field_res_config_settings__chantrea_credit_retard_max
 msgid "A credit sale to a customer with an invoice overdue by more than this needs a pharmacist's approval (0: no check)."
 msgstr "Une vente à crédit à un client dont une facture est en retard de plus que cela demande l'accord d'un pharmacien (0 : pas de contrôle)."
+
+#. module: chantrea_pharmacie_clients
+#: model:ir.model.fields,help:chantrea_pharmacie_clients.field_pos_order__chantrea_credit_plafond
+msgid "Amount on credit approved by the pharmacist (signed by the token)."
+msgstr "Montant à crédit approuvé par le pharmacien (signé par le jeton)."
 
 #. module: chantrea_pharmacie_clients
 #: model:ir.model.fields,field_description:chantrea_pharmacie_clients.field_res_partner__chantrea_dette model:ir.model.fields,field_description:chantrea_pharmacie_clients.field_res_users__chantrea_dette
@@ -136,6 +147,11 @@ msgstr "Crédit approuvé par"
 #: code:addons/chantrea_pharmacie_clients/models/pos_order.py:0
 msgid "Credit approved by %s without the server checking their validation code (offline, or no code)."
 msgstr "Crédit approuvé par %s sans que le serveur vérifie son code de validation (hors ligne, ou pas de code)."
+
+#. module: chantrea_pharmacie_clients
+#: model:ir.model.fields,field_description:chantrea_pharmacie_clients.field_pos_order__chantrea_credit_plafond
+msgid "Credit approved up to"
+msgstr "Crédit approuvé jusqu'à"
 
 #. module: chantrea_pharmacie_clients
 #: model:ir.model.fields,field_description:chantrea_pharmacie_clients.field_res_partner__chantrea_plafond_credit model:ir.model.fields,field_description:chantrea_pharmacie_clients.field_res_users__chantrea_plafond_credit
@@ -412,6 +428,12 @@ msgid "Professional pricelist"
 msgstr "Tarif pro"
 
 #. module: chantrea_pharmacie_clients
+#. odoo-python
+#: code:addons/chantrea_pharmacie_clients/models/pos_order.py:0
+msgid "Professional pricelist %(pricelist)s used for %(customer)s, who does not have it."
+msgstr "Tarif pro %(pricelist)s utilisé pour %(customer)s, qui ne l'a pas."
+
+#. module: chantrea_pharmacie_clients
 #: model:ir.model.fields,field_description:chantrea_pharmacie_clients.field_pos_order__chantrea_credit_motif
 msgid "Reason for the credit"
 msgstr "Motif du crédit"
@@ -446,6 +468,12 @@ msgstr "Relevé de compte – {{ object.name }}"
 #: model:ir.model.fields,help:chantrea_pharmacie_clients.field_res_partner__chantrea_dette model:ir.model.fields,help:chantrea_pharmacie_clients.field_res_users__chantrea_dette
 msgid "Unpaid balance of the customer account in every pharmacy, plus the credit sales of sessions not yet closed."
 msgstr "Solde impayé du compte client dans toutes les pharmacies, plus les ventes à crédit des sessions pas encore clôturées."
+
+#. module: chantrea_pharmacie_clients
+#. odoo-python
+#: code:addons/chantrea_pharmacie_clients/models/pos_order.py:0
+msgid "a walk-in customer"
+msgstr "un client de passage"
 
 #. module: chantrea_pharmacie_clients
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_clients.res_config_settings_view_form

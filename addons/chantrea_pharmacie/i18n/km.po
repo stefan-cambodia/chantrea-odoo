@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 08:34+0000\n"
+"POT-Creation-Date: 2026-12-05 00:47+0000\n"
 "PO-Revision-Date: 2026-11-30 06:07+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -21,6 +21,12 @@ msgstr ""
 #: code:addons/chantrea_pharmacie/models/pharmacie.py:0
 msgid "%(employee)s is not marked as a pharmacist."
 msgstr "%(employee)s មិនត្រូវបានកំណត់ជាឱសថការីទេ។"
+
+#. module: chantrea_pharmacie
+#. odoo-python
+#: code:addons/chantrea_pharmacie/models/outils.py:0
+msgid "%(model)s: these fields are set by the application, not by hand: %(fields)s."
+msgstr "%(model)s៖ វាលទាំងនេះត្រូវបានបំពេញដោយកម្មវិធី មិនមែនដោយដៃទេ៖ %(fields)s។"
 
 #. module: chantrea_pharmacie
 #. odoo-python

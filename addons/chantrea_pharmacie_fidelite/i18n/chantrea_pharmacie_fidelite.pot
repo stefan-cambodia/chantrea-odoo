@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 09:47+0000\n"
-"PO-Revision-Date: 2026-12-04 09:47+0000\n"
+"POT-Creation-Date: 2026-12-05 00:48+0000\n"
+"PO-Revision-Date: 2026-12-05 00:48+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -24,12 +24,14 @@ msgstr ""
 #. module: chantrea_pharmacie_fidelite
 #: model:ir.model.fields,field_description:chantrea_pharmacie_fidelite.field_loyalty_reward__display_name
 #: model:ir.model.fields,field_description:chantrea_pharmacie_fidelite.field_loyalty_rule__display_name
+#: model:ir.model.fields,field_description:chantrea_pharmacie_fidelite.field_pos_order__display_name
 msgid "Display Name"
 msgstr ""
 
 #. module: chantrea_pharmacie_fidelite
 #: model:ir.model.fields,field_description:chantrea_pharmacie_fidelite.field_loyalty_reward__id
 #: model:ir.model.fields,field_description:chantrea_pharmacie_fidelite.field_loyalty_rule__id
+#: model:ir.model.fields,field_description:chantrea_pharmacie_fidelite.field_pos_order__id
 msgid "ID"
 msgstr ""
 
@@ -44,14 +46,33 @@ msgid "Loyalty Rule"
 msgstr ""
 
 #. module: chantrea_pharmacie_fidelite
+#. odoo-python
+#: code:addons/chantrea_pharmacie_fidelite/models/pos_order.py:0
+msgid ""
+"Loyalty discount of %(discount)s on %(other)s of products that are not "
+"medicines: medicines were discounted."
+msgstr ""
+
+#. module: chantrea_pharmacie_fidelite
 #: model:ir.actions.act_window,name:chantrea_pharmacie_fidelite.action_programmes_fidelite
 #: model:ir.ui.menu,name:chantrea_pharmacie_fidelite.menu_fidelite
 msgid "Loyalty programs"
 msgstr ""
 
 #. module: chantrea_pharmacie_fidelite
+#. odoo-python
+#: code:addons/chantrea_pharmacie_fidelite/models/pos_order.py:0
+msgid "Medicine given as a loyalty reward: %s."
+msgstr ""
+
+#. module: chantrea_pharmacie_fidelite
 #: model_terms:ir.actions.act_window,help:chantrea_pharmacie_fidelite.action_programmes_fidelite
 msgid "No loyalty program yet"
+msgstr ""
+
+#. module: chantrea_pharmacie_fidelite
+#: model:ir.model,name:chantrea_pharmacie_fidelite.model_pos_order
+msgid "Point of Sale Orders"
 msgstr ""
 
 #. module: chantrea_pharmacie_fidelite

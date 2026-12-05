@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 14:55+0000\n"
+"POT-Creation-Date: 2026-12-05 00:47+0000\n"
 "PO-Revision-Date: 2026-11-30 10:57+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -102,7 +102,7 @@ msgstr "%s ត្រូវបានដាក់ដាច់ដោយឡែកក
 
 #. module: chantrea_pharmacie_registres
 #. odoo-python
-#: code:addons/chantrea_pharmacie_registres/models/destruction.py:0
+#: code:addons/chantrea_pharmacie_registres/models/destruction.py:0 code:addons/chantrea_pharmacie_registres/models/inventaire.py:0
 msgid "%s is not a location of this pharmacy."
 msgstr "%s មិនមែនជាទីតាំងរបស់ឱសថស្ថាននេះទេ។"
 
@@ -240,6 +240,12 @@ msgstr "របាយការណ៍ដែលបានផ្ញើទៅក្រ
 #. module: chantrea_pharmacie_registres
 #. odoo-python
 #: code:addons/chantrea_pharmacie_registres/models/effet_indesirable.py:0
+msgid "A report sent to the Ministry cannot be changed."
+msgstr "របាយការណ៍ដែលបានផ្ញើទៅក្រសួងហើយ មិនអាចកែប្រែបានទេ។"
+
+#. module: chantrea_pharmacie_registres
+#. odoo-python
+#: code:addons/chantrea_pharmacie_registres/models/effet_indesirable.py:0
 msgid "A report sent to the Ministry cannot be deleted."
 msgstr "របាយការណ៍ដែលបានផ្ញើទៅក្រសួងហើយ មិនអាចលុបបានទេ។"
 
@@ -280,8 +286,26 @@ msgstr "ការបំផ្លាញដែលបានបញ្ជាក់រ
 #. module: chantrea_pharmacie_registres
 #. odoo-python
 #: code:addons/chantrea_pharmacie_registres/models/destruction.py:0
+msgid "A validated destruction report cannot be changed."
+msgstr "កំណត់ហេតុនៃការបំផ្លាញដែលបានបញ្ជាក់ហើយ មិនអាចកែប្រែបានទេ។"
+
+#. module: chantrea_pharmacie_registres
+#. odoo-python
+#: code:addons/chantrea_pharmacie_registres/models/destruction.py:0
 msgid "A validated destruction report cannot be deleted."
 msgstr "កំណត់ហេតុនៃការបំផ្លាញដែលបានបញ្ជាក់រួចមិនអាចលុបបានទេ។"
+
+#. module: chantrea_pharmacie_registres
+#. odoo-python
+#: code:addons/chantrea_pharmacie_registres/models/depot_banque.py:0
+msgid "A validated or cancelled deposit cannot be changed."
+msgstr "ការដាក់ប្រាក់ដែលបានបញ្ជាក់ ឬបានលុបចោលហើយ មិនអាចកែប្រែបានទេ។"
+
+#. module: chantrea_pharmacie_registres
+#. odoo-python
+#: code:addons/chantrea_pharmacie_registres/models/destruction.py:0
+msgid "A validated or cancelled destruction report cannot be changed."
+msgstr "កំណត់ហេតុនៃការបំផ្លាញដែលបានបញ្ជាក់ ឬបានលុបចោលហើយ មិនអាចកែប្រែបានទេ។"
 
 #. module: chantrea_pharmacie_registres
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_inventaire_ligne__classe_abc model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.inventaire_ligne_view_search model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.inventaire_ligne_view_search_analyse
@@ -1487,6 +1511,12 @@ msgid "Lot"
 msgstr "ឡូត៍"
 
 #. module: chantrea_pharmacie_registres
+#. odoo-python
+#: code:addons/chantrea_pharmacie_registres/models/inventaire.py:0
+msgid "Lot %s belongs to another pharmacy."
+msgstr "ឡូត៍ %s ជារបស់ឱសថស្ថានផ្សេង។"
+
+#. module: chantrea_pharmacie_registres
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_inventaire_ligne__lot_nom
 msgid "Lot found"
 msgstr "ឡូត៍ដែលរកឃើញ"
@@ -2101,6 +2131,12 @@ msgstr "មានតែឱសថការីប៉ុណ្ណោះដែលអ
 #: code:addons/chantrea_pharmacie_registres/wizard/retour_fournisseur.py:0
 msgid "Only a pharmacist can return goods to a supplier."
 msgstr "មានតែឱសថការីប៉ុណ្ណោះដែលអាចប្រគល់ទំនិញជូនអ្នកផ្គត់ផ្គង់វិញបាន។"
+
+#. module: chantrea_pharmacie_registres
+#. odoo-python
+#: code:addons/chantrea_pharmacie_registres/models/rappel.py:0
+msgid "Only its author or a pharmacies manager can delete a recall."
+msgstr "មានតែអ្នកបង្កើត ឬអ្នកគ្រប់គ្រងឱសថស្ថានប៉ុណ្ណោះ ដែលអាចលុបការប្រមូលមកវិញបាន។"
 
 #. module: chantrea_pharmacie_registres
 #. odoo-python
@@ -3333,6 +3369,12 @@ msgstr "លួច ឬបាត់បង់"
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_report_pos_order__chantrea_classe_id model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.report_pos_order_view_search
 msgid "Therapeutic class"
 msgstr "ថ្នាក់ព្យាបាល"
+
+#. module: chantrea_pharmacie_registres
+#. odoo-python
+#: code:addons/chantrea_pharmacie_registres/wizard/retour_fournisseur.py:0
+msgid "These lots are not in the stock of %s."
+msgstr "ឡូត៍ទាំងនេះមិនមាននៅក្នុងស្តុករបស់ %s ទេ។"
 
 #. module: chantrea_pharmacie_registres
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.picking_reception_view_form

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 14:55+0000\n"
+"POT-Creation-Date: 2026-12-05 00:47+0000\n"
 "PO-Revision-Date: 2026-11-30 10:56+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -102,7 +102,7 @@ msgstr "%s est en quarantaine dans Odoo : retirez les boîtes des étagères mai
 
 #. module: chantrea_pharmacie_registres
 #. odoo-python
-#: code:addons/chantrea_pharmacie_registres/models/destruction.py:0
+#: code:addons/chantrea_pharmacie_registres/models/destruction.py:0 code:addons/chantrea_pharmacie_registres/models/inventaire.py:0
 msgid "%s is not a location of this pharmacy."
 msgstr "%s n'est pas un emplacement de cette pharmacie."
 
@@ -240,6 +240,12 @@ msgstr "Une déclaration envoyée au Ministère ne peut pas être annulée."
 #. module: chantrea_pharmacie_registres
 #. odoo-python
 #: code:addons/chantrea_pharmacie_registres/models/effet_indesirable.py:0
+msgid "A report sent to the Ministry cannot be changed."
+msgstr "Une déclaration envoyée au Ministère ne peut plus être modifiée."
+
+#. module: chantrea_pharmacie_registres
+#. odoo-python
+#: code:addons/chantrea_pharmacie_registres/models/effet_indesirable.py:0
 msgid "A report sent to the Ministry cannot be deleted."
 msgstr "Une déclaration envoyée au Ministère ne peut pas être supprimée."
 
@@ -280,8 +286,26 @@ msgstr "Une destruction validée ne peut pas être annulée : la marchandise n'e
 #. module: chantrea_pharmacie_registres
 #. odoo-python
 #: code:addons/chantrea_pharmacie_registres/models/destruction.py:0
+msgid "A validated destruction report cannot be changed."
+msgstr "Un procès-verbal de destruction validé ne peut plus être modifié."
+
+#. module: chantrea_pharmacie_registres
+#. odoo-python
+#: code:addons/chantrea_pharmacie_registres/models/destruction.py:0
 msgid "A validated destruction report cannot be deleted."
 msgstr "Un procès-verbal de destruction validé ne peut pas être supprimé."
+
+#. module: chantrea_pharmacie_registres
+#. odoo-python
+#: code:addons/chantrea_pharmacie_registres/models/depot_banque.py:0
+msgid "A validated or cancelled deposit cannot be changed."
+msgstr "Un dépôt validé ou annulé ne peut plus être modifié."
+
+#. module: chantrea_pharmacie_registres
+#. odoo-python
+#: code:addons/chantrea_pharmacie_registres/models/destruction.py:0
+msgid "A validated or cancelled destruction report cannot be changed."
+msgstr "Un procès-verbal de destruction validé ou annulé ne peut plus être modifié."
 
 #. module: chantrea_pharmacie_registres
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_inventaire_ligne__classe_abc model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.inventaire_ligne_view_search model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.inventaire_ligne_view_search_analyse
@@ -1487,6 +1511,12 @@ msgid "Lot"
 msgstr "Lot"
 
 #. module: chantrea_pharmacie_registres
+#. odoo-python
+#: code:addons/chantrea_pharmacie_registres/models/inventaire.py:0
+msgid "Lot %s belongs to another pharmacy."
+msgstr "Le lot %s appartient à une autre pharmacie."
+
+#. module: chantrea_pharmacie_registres
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_inventaire_ligne__lot_nom
 msgid "Lot found"
 msgstr "Lot trouvé"
@@ -2101,6 +2131,12 @@ msgstr "Seul un pharmacien peut déclarer un effet indésirable."
 #: code:addons/chantrea_pharmacie_registres/wizard/retour_fournisseur.py:0
 msgid "Only a pharmacist can return goods to a supplier."
 msgstr "Seul un pharmacien peut retourner de la marchandise à un fournisseur."
+
+#. module: chantrea_pharmacie_registres
+#. odoo-python
+#: code:addons/chantrea_pharmacie_registres/models/rappel.py:0
+msgid "Only its author or a pharmacies manager can delete a recall."
+msgstr "Seul son auteur ou un manager des pharmacies peut supprimer un rappel."
 
 #. module: chantrea_pharmacie_registres
 #. odoo-python
@@ -3333,6 +3369,12 @@ msgstr "Vol ou perte"
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_report_pos_order__chantrea_classe_id model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.report_pos_order_view_search
 msgid "Therapeutic class"
 msgstr "Classe thérapeutique"
+
+#. module: chantrea_pharmacie_registres
+#. odoo-python
+#: code:addons/chantrea_pharmacie_registres/wizard/retour_fournisseur.py:0
+msgid "These lots are not in the stock of %s."
+msgstr "Ces lots ne sont pas dans le stock de %s."
 
 #. module: chantrea_pharmacie_registres
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.picking_reception_view_form

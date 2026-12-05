@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 06:07+0000\n"
+"POT-Creation-Date: 2026-12-05 00:48+0000\n"
 "PO-Revision-Date: 2026-11-25 19:41+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -20,6 +20,11 @@ msgstr ""
 #: model:ir.actions.report,print_report_name:chantrea_caisse.action_rapport_cloture
 msgid "'Closing - %s' % object.name.replace('/', '-')"
 msgstr "'Cloture - %s' % object.name.replace('/', '-')"
+
+#. module: chantrea_caisse
+#: model:ir.model.constraint,message:chantrea_caisse.constraint_chantrea_khqr_verification_md5_unique
+msgid "A KHQR code is confirmed once."
+msgstr "Un code KHQR n'est confirmé qu'une fois."
 
 #. module: chantrea_caisse
 #. odoo-python
@@ -45,6 +50,11 @@ msgid "All in riels"
 msgstr "Tout en riels"
 
 #. module: chantrea_caisse
+#: model:ir.model.fields,field_description:chantrea_caisse.field_chantrea_khqr_verification__montant
+msgid "Amount"
+msgstr "Montant"
+
+#. module: chantrea_caisse
 #: model:ir.model.fields,help:chantrea_caisse.field_pos_config__chantrea_ecart_signale model:ir.model.fields,help:chantrea_caisse.field_res_config_settings__pos_chantrea_ecart_signale
 msgid "At closing, a difference above this value (dollars and riels together, in dollars) needs a reason in the closing note and is reported. 0: never."
 msgstr "À la clôture, un écart au-delà de cette valeur (dollars et riels ensemble, en dollars) demande un motif dans la note de clôture et est signalé. 0 : jamais."
@@ -63,6 +73,11 @@ msgstr "Jeton de l'API Bakong"
 #: model:ir.model.fields,help:chantrea_caisse.field_pos_payment__chantrea_khqr_payeur
 msgid "Bakong account of the customer, as reported by Bakong."
 msgstr "Compte Bakong du client, tel que donné par Bakong."
+
+#. module: chantrea_caisse
+#: model:ir.model.fields,field_description:chantrea_caisse.field_chantrea_khqr_verification__hash
+msgid "Bakong reference"
+msgstr "Référence Bakong"
 
 #. module: chantrea_caisse
 #. odoo-python
@@ -179,7 +194,17 @@ msgid "Counted in dollars and riels"
 msgstr "Compté en dollars et en riels"
 
 #. module: chantrea_caisse
-#: model:ir.model,name:chantrea_caisse.model_res_currency
+#: model:ir.model.fields,field_description:chantrea_caisse.field_chantrea_khqr_verification__create_uid
+msgid "Created by"
+msgstr "Créé par"
+
+#. module: chantrea_caisse
+#: model:ir.model.fields,field_description:chantrea_caisse.field_chantrea_khqr_verification__create_date
+msgid "Created on"
+msgstr "Créé le"
+
+#. module: chantrea_caisse
+#: model:ir.model,name:chantrea_caisse.model_res_currency model:ir.model.fields,field_description:chantrea_caisse.field_chantrea_khqr_verification__devise_id
 msgid "Currency"
 msgstr "Devise"
 
@@ -216,7 +241,7 @@ msgid "Discard"
 msgstr "Annuler"
 
 #. module: chantrea_caisse
-#: model:ir.model.fields,field_description:chantrea_caisse.field_account_tax_group__display_name model:ir.model.fields,field_description:chantrea_caisse.field_pos_config__display_name model:ir.model.fields,field_description:chantrea_caisse.field_pos_order__display_name model:ir.model.fields,field_description:chantrea_caisse.field_pos_payment__display_name model:ir.model.fields,field_description:chantrea_caisse.field_pos_payment_method__display_name model:ir.model.fields,field_description:chantrea_caisse.field_pos_session__display_name model:ir.model.fields,field_description:chantrea_caisse.field_product_template__display_name model:ir.model.fields,field_description:chantrea_caisse.field_res_config_settings__display_name model:ir.model.fields,field_description:chantrea_caisse.field_res_currency__display_name model:ir.model.fields,field_description:chantrea_caisse.field_uom_uom__display_name
+#: model:ir.model.fields,field_description:chantrea_caisse.field_account_tax_group__display_name model:ir.model.fields,field_description:chantrea_caisse.field_chantrea_khqr_verification__display_name model:ir.model.fields,field_description:chantrea_caisse.field_pos_config__display_name model:ir.model.fields,field_description:chantrea_caisse.field_pos_order__display_name model:ir.model.fields,field_description:chantrea_caisse.field_pos_payment__display_name model:ir.model.fields,field_description:chantrea_caisse.field_pos_payment_method__display_name model:ir.model.fields,field_description:chantrea_caisse.field_pos_session__display_name model:ir.model.fields,field_description:chantrea_caisse.field_product_template__display_name model:ir.model.fields,field_description:chantrea_caisse.field_res_config_settings__display_name model:ir.model.fields,field_description:chantrea_caisse.field_res_currency__display_name model:ir.model.fields,field_description:chantrea_caisse.field_uom_uom__display_name
 msgid "Display Name"
 msgstr "Nom d'affichage"
 
@@ -301,7 +326,7 @@ msgid "Give back"
 msgstr "À rendre"
 
 #. module: chantrea_caisse
-#: model:ir.model.fields,field_description:chantrea_caisse.field_account_tax_group__id model:ir.model.fields,field_description:chantrea_caisse.field_pos_config__id model:ir.model.fields,field_description:chantrea_caisse.field_pos_order__id model:ir.model.fields,field_description:chantrea_caisse.field_pos_payment__id model:ir.model.fields,field_description:chantrea_caisse.field_pos_payment_method__id model:ir.model.fields,field_description:chantrea_caisse.field_pos_session__id model:ir.model.fields,field_description:chantrea_caisse.field_product_template__id model:ir.model.fields,field_description:chantrea_caisse.field_res_config_settings__id model:ir.model.fields,field_description:chantrea_caisse.field_res_currency__id model:ir.model.fields,field_description:chantrea_caisse.field_uom_uom__id
+#: model:ir.model.fields,field_description:chantrea_caisse.field_account_tax_group__id model:ir.model.fields,field_description:chantrea_caisse.field_chantrea_khqr_verification__id model:ir.model.fields,field_description:chantrea_caisse.field_pos_config__id model:ir.model.fields,field_description:chantrea_caisse.field_pos_order__id model:ir.model.fields,field_description:chantrea_caisse.field_pos_payment__id model:ir.model.fields,field_description:chantrea_caisse.field_pos_payment_method__id model:ir.model.fields,field_description:chantrea_caisse.field_pos_session__id model:ir.model.fields,field_description:chantrea_caisse.field_product_template__id model:ir.model.fields,field_description:chantrea_caisse.field_res_config_settings__id model:ir.model.fields,field_description:chantrea_caisse.field_res_currency__id model:ir.model.fields,field_description:chantrea_caisse.field_uom_uom__id
 msgid "ID"
 msgstr "ID"
 
@@ -317,9 +342,14 @@ msgid "KHQR check"
 msgstr "Vérification KHQR"
 
 #. module: chantrea_caisse
-#: model:ir.model.fields,field_description:chantrea_caisse.field_pos_payment__chantrea_khqr_md5
+#: model:ir.model.fields,field_description:chantrea_caisse.field_chantrea_khqr_verification__md5 model:ir.model.fields,field_description:chantrea_caisse.field_pos_payment__chantrea_khqr_md5
 msgid "KHQR fingerprint"
 msgstr "Empreinte KHQR"
+
+#. module: chantrea_caisse
+#: model:ir.model,name:chantrea_caisse.model_chantrea_khqr_verification
+msgid "KHQR payment confirmed by Bakong"
+msgstr "Paiement KHQR confirmé par Bakong"
 
 #. module: chantrea_caisse
 #. odoo-python
@@ -345,6 +375,16 @@ msgid ""
 msgstr ""
 "Les paiements KHQR confirmés par la caissière sont revérifiés auprès de Bakong chaque nuit (avec un jeton\n"
 "               Bakong). Ceux introuvables, ou qui ne correspondent pas au QR code, sont à vérifier dans l'application bancaire."
+
+#. module: chantrea_caisse
+#: model:ir.model.fields,field_description:chantrea_caisse.field_chantrea_khqr_verification__write_uid
+msgid "Last Updated by"
+msgstr "Dernière modification par"
+
+#. module: chantrea_caisse
+#: model:ir.model.fields,field_description:chantrea_caisse.field_chantrea_khqr_verification__write_date
+msgid "Last Updated on"
+msgstr "Dernière modification le"
 
 #. module: chantrea_caisse
 #: model:ir.model.fields,help:chantrea_caisse.field_pos_payment__chantrea_khqr_md5
@@ -412,12 +452,17 @@ msgid "Opening float in riels"
 msgstr "Fond de caisse en riels"
 
 #. module: chantrea_caisse
-#: model:ir.model.fields,field_description:chantrea_caisse.field_pos_payment__chantrea_khqr_payeur
+#: model:ir.model.fields,field_description:chantrea_caisse.field_chantrea_khqr_verification__payeur model:ir.model.fields,field_description:chantrea_caisse.field_pos_payment__chantrea_khqr_payeur
 msgid "Paid from"
 msgstr "Payé depuis"
 
 #. module: chantrea_caisse
-#: model_terms:ir.ui.view,arch_db:chantrea_caisse.pos_payment_view_search_khqr
+#: model:ir.model.fields,field_description:chantrea_caisse.field_chantrea_khqr_verification__paiement_id
+msgid "Payment"
+msgstr "Paiement"
+
+#. module: chantrea_caisse
+#: model:ir.model.fields,field_description:chantrea_caisse.field_chantrea_khqr_verification__methode_id model_terms:ir.ui.view,arch_db:chantrea_caisse.pos_payment_view_search_khqr
 msgid "Payment method"
 msgstr "Moyen de paiement"
 
@@ -590,6 +635,12 @@ msgid "The KHQR code asks for the amount in riels, converted at the till rate an
 msgstr "Le QR code KHQR demande le montant en riels, converti au taux de la caisse et arrondi au billet supérieur. Sinon, il demande des dollars."
 
 #. module: chantrea_caisse
+#. odoo-python
+#: code:addons/chantrea_caisse/models/pos_session.py:0
+msgid "The cash count of a session is recorded by the till."
+msgstr "Le comptage d'une session est enregistré par la caisse."
+
+#. module: chantrea_caisse
 #. odoo-javascript
 #: code:addons/chantrea_caisse/static/src/js/caisse.js:0
 msgid "The cash difference is %(value)s (%(usd)s and %(khr)s). Write the reason in the closing note."
@@ -599,6 +650,12 @@ msgstr "L'écart de caisse est de %(value)s (%(usd)s et %(khr)s). Écrivez le mo
 #: model:ir.model.fields,help:chantrea_caisse.field_pos_session__chantrea_ecart_signale
 msgid "The cash difference is above the threshold of the till: the closing note explains it."
 msgstr "L'écart de caisse dépasse le seuil de la caisse : la note de clôture l'explique."
+
+#. module: chantrea_caisse
+#. odoo-python
+#: code:addons/chantrea_caisse/models/pos_session.py:0
+msgid "The count in dollars and riels does not match the total counted (difference %s)."
+msgstr "Le comptage en dollars et en riels ne correspond pas au total compté (écart %s)."
 
 #. module: chantrea_caisse
 #: model:ir.model.constraint,message:chantrea_caisse.constraint_pos_config_check_taux_fixe
@@ -701,6 +758,3 @@ msgstr "et"
 #: model_terms:ir.ui.view,arch_db:chantrea_caisse.res_config_settings_view_form
 msgid "https://api-bakong.nbc.gov.kh"
 msgstr "https://api-bakong.nbc.gov.kh"
-
-#~ msgid "Riels received − given back"
-#~ msgstr "Riels reçus − rendus"

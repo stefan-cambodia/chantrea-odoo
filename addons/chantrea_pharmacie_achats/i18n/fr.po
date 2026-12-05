@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 14:55+0000\n"
+"POT-Creation-Date: 2026-12-05 00:48+0000\n"
 "PO-Revision-Date: 2026-12-04 14:55+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -14,6 +14,12 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
+
+#. module: chantrea_pharmacie_achats
+#. odoo-python
+#: code:addons/chantrea_pharmacie_achats/models/avoir.py:0
+msgid "%(moves)s: not a credit note of %(supplier)s in this pharmacy."
+msgstr "%(moves)s : ce n'est pas un avoir de %(supplier)s dans cette pharmacie."
 
 #. module: chantrea_pharmacie_achats
 #. odoo-python
@@ -32,6 +38,24 @@ msgstr "%(supplier)s : %(amount)s toujours attendus pour le retour %(picking)s d
 #: code:addons/chantrea_pharmacie_achats/models/stock.py:0
 msgid "%(value)s for %(quantity)s %(unit)s at the price of the grouped purchase"
 msgstr "%(value)s pour %(quantity)s %(unit)s au prix de l'achat groupé"
+
+#. module: chantrea_pharmacie_achats
+#. odoo-python
+#: code:addons/chantrea_pharmacie_achats/models/achat_groupe.py:0
+msgid "%s is not one of the pharmacies of this purchase."
+msgstr "%s n'est pas l'une des pharmacies de cet achat."
+
+#. module: chantrea_pharmacie_achats
+#. odoo-python
+#: code:addons/chantrea_pharmacie_achats/models/purchase_order.py:0
+msgid "%s: a confirmed order of a pharmacy is changed by a pharmacies manager."
+msgstr "%s : une commande confirmée d'une pharmacie est modifiée par un manager des pharmacies."
+
+#. module: chantrea_pharmacie_achats
+#. odoo-python
+#: code:addons/chantrea_pharmacie_achats/models/purchase_order.py:0
+msgid "%s: accept the purchase prices first (button Confirm Order)."
+msgstr "%s : acceptez d'abord les prix d'achat (bouton Confirmer la commande)."
 
 #. module: chantrea_pharmacie_achats
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_achats.achat_groupe_view_form
@@ -57,6 +81,12 @@ msgstr "Un avoir toujours attendu ce nombre de jours après le départ de la mar
 #: model:ir.model.constraint,message:chantrea_pharmacie_achats.constraint_chantrea_achat_groupe_ligne_unique_produit_pharmacie
 msgid "A medicine appears once per pharmacy in a grouped purchase."
 msgstr "Un médicament n'apparaît qu'une fois par pharmacie dans un achat groupé."
+
+#. module: chantrea_pharmacie_achats
+#. odoo-python
+#: code:addons/chantrea_pharmacie_achats/models/purchase_order.py:0
+msgid "A purchase order is confirmed with its button."
+msgstr "Une commande fournisseur se confirme avec son bouton."
 
 #. module: chantrea_pharmacie_achats
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_achats.res_config_settings_view_form
@@ -134,6 +164,12 @@ msgstr "Montant"
 #: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_achat_groupe__montant model_terms:ir.ui.view,arch_db:chantrea_pharmacie_achats.avoir_fournisseur_view_form
 msgid "Amount (excl. tax)"
 msgstr "Montant (HT)"
+
+#. module: chantrea_pharmacie_achats
+#. odoo-python
+#: code:addons/chantrea_pharmacie_achats/models/avoir.py:0
+msgid "An expected supplier credit is created when a return is validated."
+msgstr "Un avoir fournisseur attendu est créé à la validation d'un retour."
 
 #. module: chantrea_pharmacie_achats
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_achats.purchase_order_form
@@ -1207,6 +1243,12 @@ msgid "The pharmacy where the supplier delivers everything; it sends their share
 msgstr "La pharmacie où le fournisseur livre tout ; elle envoie leur part aux autres pharmacies."
 
 #. module: chantrea_pharmacie_achats
+#. odoo-python
+#: code:addons/chantrea_pharmacie_achats/models/avoir.py:0
+msgid "The reason of a written-off credit cannot be changed."
+msgstr "Le motif d'un avoir abandonné ne peut plus être modifié."
+
+#. module: chantrea_pharmacie_achats
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_achats.avoir_fournisseur_view_form
 msgid "The supplier will not give this credit: it becomes a loss. Continue?"
 msgstr "Le fournisseur ne fera pas cet avoir : il devient une perte. Continuer ?"
@@ -1300,6 +1342,12 @@ msgstr "Abandon"
 #: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur__abandonne model:ir.model.fields.selection,name:chantrea_pharmacie_achats.selection__chantrea_avoir_fournisseur__state__abandonne model_terms:ir.ui.view,arch_db:chantrea_pharmacie_achats.avoir_fournisseur_view_search
 msgid "Written off"
 msgstr "Abandonné"
+
+#. module: chantrea_pharmacie_achats
+#. odoo-python
+#: code:addons/chantrea_pharmacie_achats/models/achat_groupe.py:0
+msgid "You have no access to %s."
+msgstr "Vous n'avez pas accès à %s."
 
 #. module: chantrea_pharmacie_achats
 #. odoo-python
