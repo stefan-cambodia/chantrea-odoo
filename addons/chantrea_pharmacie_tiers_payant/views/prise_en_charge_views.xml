@@ -30,6 +30,9 @@
         <field name="arch" type="xml">
             <form string="Third-party claim" create="0" edit="0" delete="0">
                 <header>
+                    <button name="action_marquer_verifiee" type="object" string="Mark as checked"
+                            invisible="not a_verifier" groups="chantrea_pharmacie.groupe_manager"
+                            confirm="The claim will go on the next statement. Checked?"/>
                     <field name="state" widget="statusbar" statusbar_visible="a_facturer,facture,paye"/>
                 </header>
                 <sheet>

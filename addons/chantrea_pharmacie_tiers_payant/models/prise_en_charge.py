@@ -1,6 +1,7 @@
 """Prise en charge d'une vente par un organisme (lot 17) : enregistrée à la réception de la vente (D85), créance sur
 l'organisme à la clôture de la session (D86), puis bordereau, paiement ou refus (D87)."""
 from odoo import api, fields, models
+from odoo.exceptions import AccessError
 
 ETATS = [("a_facturer", "To bill"), ("facture", "On a statement"), ("paye", "Paid"),
          ("refuse_patient", "Refused, charged to the patient"), ("refuse_perte", "Refused, written off")]
@@ -48,6 +49,17 @@ class ChantreaPriseEnCharge(models.Model):
 
     _commande_unique = models.Constraint("UNIQUE(order_id)", "A sale has one third-party claim.")
 
+    def action_marquer_verifiee(self):
+        """Un manager a vérifié la prise en charge signalée : elle peut aller sur un bordereau (T6)."""
+        if not (self.env.su or self.env.user.has_group("chantrea_pharmacie.groupe_manager")):
+            raise AccessError(self.env._("Only a pharmacies manager can clear a claim to check."))
+        self.check_access("read")
+        for prise in self.filtered("a_verifier"):
+            prise.sudo().a_verifier = False
+            prise.sudo().message_post(body=self.env._("Checked by %s: it can be billed.", self.env.user.name),
+                                      author_id=self.env.user.partner_id.id)
+        return True
+
     @api.depends("bordereau_id", "refus_type", "ligne_id.amount_residual", "ligne_id.reconciled")
     def _compute_state(self):
         for prise in self:
@@ -72,11 +84,12 @@ class ChantreaPriseEnCharge(models.Model):
         lignes = commande.lines.filtered(lambda l: l.qty)
         prise = self.sudo().create({
             "order_id": commande.id, "pharmacie_id": commande.config_id.chantrea_pharmacie_id.id,
-            "date": fields.Date.context_today(commande, commande.date_order), "tiers_id": tiers.id,
+            "date": attendu.get("jour") or fields.Date.context_today(commande, commande.date_order),
+            "tiers_id": tiers.id,
             "adhesion_id": adhesion.id, "numero": adhesion.numero, "partner_id": commande.partner_id.id,
             "montant_vente": commande.amount_total, "base": attendu.get("base", 0.0), "taux": tiers.taux,
             "montant_tiers": montant, "montant_attendu": attendu.get("montant", 0.0),
-            "a_verifier": montant > attendu.get("montant", 0.0) + 0.009,
+            "a_verifier": montant > attendu.get("montant", 0.0) + 0.009 or bool(attendu.get("alertes")),
             "ordonnances": ", ".join(filter(None, lignes.chantrea_delivrance_id.mapped("numero_ordonnance"))) or False,
             "detail": "\n".join(f"{l.product_id.display_name} × {l.qty:g} : {l.price_subtotal_incl:.2f}" for l in lignes),
         })

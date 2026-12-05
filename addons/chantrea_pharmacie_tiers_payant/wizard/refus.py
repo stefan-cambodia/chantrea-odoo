@@ -56,7 +56,8 @@ class ChantreaTiersRefus(models.TransientModel):
             [("type", "=", "general"), *self.env["account.journal"]._check_company_domain(societe)], limit=1)
         if not journal:
             raise UserError(self.env._("No miscellaneous journal for %s.", societe.name))
-        montant = prise.ligne_id.balance
+        # Ce qui reste dû par l'organisme (une créance en partie payée n'est reprise que pour le reste).
+        montant = prise.ligne_id.amount_residual
         if self.type == "patient":
             patient = prise.partner_id.commercial_partner_id
             debit = {"account_id": patient.with_company(societe).property_account_receivable_id.id,

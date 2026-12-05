@@ -2,9 +2,10 @@
 from datetime import date
 
 from odoo import api, fields, models
-from odoo.exceptions import AccessError, ValidationError
+from odoo.exceptions import AccessError, UserError, ValidationError
 
 PHARMACIENS = "chantrea_pharmacie.groupe_pharmacien"
+MANAGERS = "chantrea_pharmacie.groupe_manager"
 # Prises en charge qui comptent dans le plafond annuel : toutes, sauf celles refusées par l'organisme.
 ETATS_CONSOMMES = ("a_facturer", "facture", "paye")
 
@@ -27,14 +28,17 @@ class ChantreaAdhesion(models.Model):
     date_debut = fields.Date(string="Valid from", tracking=True)
     date_fin = fields.Date(string="Valid until", tracking=True, help="Empty: no end date.")
     plafond_annuel = fields.Float(string="Yearly limit", digits=(12, 2), tracking=True,
-                                  help="Own limit of this card for the calendar year. 0: the limit of the third party.")
-    photo = fields.Image(string="Photo of the card", max_width=1600, max_height=1600)
+                                  help="Own limit of this card for the calendar year, set by a manager, never above "
+                                       "the limit of the third party. 0: the limit of the third party.")
+    # Photo et montants : pharmaciens seulement (audit du lot 20, T8 ; la caisse lit les cartes valides).
+    photo = fields.Image(string="Photo of the card", max_width=1600, max_height=1600, groups=PHARMACIENS)
     active = fields.Boolean(default=True)
     note = fields.Char(string="Notes")
     consomme_annee = fields.Float(string="Used this year", digits=(12, 2), compute="_compute_consomme",
+                                  groups=PHARMACIENS,
                                   help="Third-party part of the sales of this calendar year, refusals excluded.")
     reste_annee = fields.Float(string="Left this year", digits=(12, 2), compute="_compute_consomme",
-                               help="Empty: no yearly limit.")
+                               groups=PHARMACIENS, help="Empty: no yearly limit.")
 
     _numero_unique = models.Constraint("UNIQUE(tiers_id, numero, partner_id)",
                                        "This card is already recorded for this patient.")
@@ -46,6 +50,10 @@ class ChantreaAdhesion(models.Model):
                 raise ValidationError(self.env._("The card ends before it starts."))
             if adhesion.plafond_annuel < 0:
                 raise ValidationError(self.env._("The yearly limit cannot be negative."))
+            plafond_tiers = adhesion.tiers_id.plafond_annuel
+            if plafond_tiers and adhesion.plafond_annuel > plafond_tiers:
+                raise ValidationError(self.env._("The yearly limit of a card cannot be above the limit of %(payer)s "
+                                                 "(%(limit)s).", payer=adhesion.tiers_id.name, limit=plafond_tiers))
 
     @api.depends("partner_id", "numero", "tiers_id")
     def _compute_display_name(self):
@@ -54,13 +62,23 @@ class ChantreaAdhesion(models.Model):
 
     def _plafond(self):
         self.ensure_one()
-        return self.plafond_annuel or self.tiers_id.plafond_annuel
+        plafonds = [p for p in (self.plafond_annuel, self.tiers_id.plafond_annuel) if p]
+        return min(plafonds) if plafonds else 0.0
+
+    def _meme_carte(self):
+        """Cartes du même patient (ou du même numéro) chez le même organisme, archivées comprises : une carte
+        refaite ou doublée ne remet pas le plafond annuel à zéro (audit du lot 20, T3)."""
+        self.ensure_one()
+        return self.sudo().with_context(active_test=False).search([
+            ("tiers_id", "=", self.tiers_id.id), "|", ("partner_id", "=", self.partner_id.id),
+            ("numero", "=", self.numero)])
 
     def _consomme(self, annee, sauf_commande=None):
         """Part du tiers déjà prise sur l'année civile (lu sans droits : toutes les pharmacies du client)."""
         self.ensure_one()
-        domaine = [("adhesion_id", "=", self.id), ("state", "in", ETATS_CONSOMMES),
-                   ("date", ">=", date(annee, 1, 1)), ("date", "<=", date(annee, 12, 31))]
+        domaine = ["|", ("adhesion_id", "in", self._meme_carte().ids),
+                   "&", ("tiers_id", "=", self.tiers_id.id), ("numero", "=", self.numero),
+                   ("state", "in", ETATS_CONSOMMES), ("date", ">=", date(annee, 1, 1)), ("date", "<=", date(annee, 12, 31))]
         if sauf_commande:
             domaine.append(("order_id", "!=", sauf_commande.id))
         return sum(self.env["chantrea.prise.en.charge"].sudo().search(domaine).mapped("montant_tiers"))
@@ -84,14 +102,30 @@ class ChantreaAdhesion(models.Model):
         if not (self.env.su or self.env.user.has_group(PHARMACIENS)):
             raise AccessError(self.env._("Only a pharmacist can record a third-party payer card."))
 
+    def _verifier_plafond(self, vals):
+        if "plafond_annuel" in vals and not (self.env.su or self.env.user.has_group(MANAGERS)) \
+                and any(vals["plafond_annuel"] != adhesion.plafond_annuel for adhesion in self or [self]):
+            raise AccessError(self.env._("Only a pharmacies manager can set the own yearly limit of a card."))
+
     @api.model_create_multi
     def create(self, vals_list):
         self._verifier_pharmacien()
+        for vals in vals_list:
+            if vals.get("plafond_annuel"):
+                self.browse()._verifier_plafond(vals)
         return super().create(vals_list)
 
     def write(self, vals):
         self._verifier_pharmacien()
+        self._verifier_plafond(vals)
         return super().write(vals)
+
+    def unlink(self):
+        # Une carte qui a servi s'archive : supprimée, ses ventes perdraient leur carte (plafond remis à zéro).
+        if not self.env.su and self.env["chantrea.prise.en.charge"].sudo().search_count(
+                [("adhesion_id", "in", self.ids)], limit=1):
+            raise UserError(self.env._("This card was used for sales: archive it instead of deleting it."))
+        return super().unlink()
 
     # ------------------------------------------------------------------
     # Part du tiers (D85)
@@ -138,8 +172,8 @@ class ChantreaAdhesion(models.Model):
                    for l in lignes if int(l.get("product_id") or 0) in par_id]
         jour = fields.Date.context_today(self)
         resultat = self.sudo()._calculer_part(donnees, jour, config.currency_id)
-        return {"montant": resultat["montant"], "taux": resultat["taux"], "motifs": resultat["motifs"],
-                "reste": resultat["reste"]}
+        # Le reste du plafond annuel (dépenses de santé du patient) n'est pas renvoyé à la caisse (T8).
+        return {"montant": resultat["montant"], "taux": resultat["taux"], "motifs": resultat["motifs"]}
 
 
 class ResPartner(models.Model):
@@ -147,7 +181,7 @@ class ResPartner(models.Model):
 
     chantrea_adhesion_ids = fields.One2many("chantrea.adhesion", "partner_id", string="Third-party payer cards")
     chantrea_adhesions_pos = fields.Json(
-        string="Cards (till)", compute="_compute_chantrea_adhesions_pos",
+        string="Cards (till)", compute="_compute_chantrea_adhesions_pos", groups="point_of_sale.group_pos_user",
         help="Valid cards of the patient, for the till.")
 
     @api.depends("chantrea_adhesion_ids.numero", "chantrea_adhesion_ids.date_fin", "chantrea_adhesion_ids.active")

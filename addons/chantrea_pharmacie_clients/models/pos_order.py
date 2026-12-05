@@ -41,8 +41,13 @@ class PosOrder(models.Model):
             methodes = [commande[2].get("payment_method_id") for commande in order.get("payment_ids") or []
                         if len(commande) == 3 and isinstance(commande[2], dict)]
             if any(m._chantrea_est_credit() for m in self.env["pos.payment.method"].browse(m for m in methodes if m)):
-                order["to_invoice"] = session.company_id.sudo().root_id.chantrea_credit_facturation == "vente"
+                order["to_invoice"] = self._chantrea_facturer_credit(order, session)
         return super()._process_order(order, existing_order)
+
+    @api.model
+    def _chantrea_facturer_credit(self, order, session):
+        """Vente à crédit facturée tout de suite (réglage « par vente ») ?"""
+        return session.company_id.sudo().root_id.chantrea_credit_facturation == "vente"
 
     def _chantrea_motifs_credit(self):
         """Pourquoi cette vente à crédit demande l'accord d'un pharmacien (D68), en phrases."""

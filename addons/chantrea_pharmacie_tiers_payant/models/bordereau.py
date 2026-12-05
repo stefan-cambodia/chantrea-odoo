@@ -12,8 +12,13 @@ from dateutil.relativedelta import relativedelta
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError
 
+from odoo.addons.chantrea_pharmacie.models.outils import refuser_champs_serveur
+
 _logger = logging.getLogger(__name__)
 MANAGERS = "chantrea_pharmacie.groupe_manager"
+# Écrits par la préparation, l'envoi et l'annulation seulement (audit du lot 20, T9).
+CHAMPS_SERVEUR = ("name", "tiers_id", "pharmacie_id", "date_debut", "date_fin", "date", "date_echeance", "state",
+                  "prise_ids")
 
 
 class ChantreaTiersBordereau(models.Model):
@@ -57,6 +62,16 @@ class ChantreaTiersBordereau(models.Model):
         if not (self.env.su or self.env.user.has_group(MANAGERS)):
             raise AccessError(self.env._("Only a pharmacies manager can prepare or send a third-party statement."))
 
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            refuser_champs_serveur(self, vals, CHAMPS_SERVEUR)
+        return super().create(vals_list)
+
+    def write(self, vals):
+        refuser_champs_serveur(self, vals, CHAMPS_SERVEUR)
+        return super().write(vals)
+
     # ------------------------------------------------------------------
     # Préparation
     # ------------------------------------------------------------------
@@ -64,7 +79,9 @@ class ChantreaTiersBordereau(models.Model):
     def _preparer(self, jusqu_au, pharmacies=None):
         """Un bordereau par organisme et pharmacie, avec les prises en charge à facturer jusqu'au « jusqu_au » inclus
         (sessions clôturées : la créance existe). Rend les bordereaux créés."""
-        domaine = [("state", "=", "a_facturer"), ("ligne_id", "!=", False), ("date", "<=", jusqu_au)]
+        # Les prises en charge « à vérifier » attendent qu'un manager les lève (T6).
+        domaine = [("state", "=", "a_facturer"), ("ligne_id", "!=", False), ("date", "<=", jusqu_au),
+                   ("a_verifier", "=", False)]
         if pharmacies is not None:
             domaine.append(("pharmacie_id", "in", pharmacies.ids))
         prises = self.env["chantrea.prise.en.charge"].sudo().search(domaine, order="date, id")

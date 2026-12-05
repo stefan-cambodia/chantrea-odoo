@@ -69,7 +69,21 @@ class ChantreaTiersPayant(models.Model):
 
     def write(self, vals):
         self._verifier_manager()
+        if set(vals) - {"note"}:
+            self._verifier_toutes_pharmacies()
         return super().write(vals)
+
+    def _verifier_toutes_pharmacies(self):
+        """Un organisme sert toutes les pharmacies (D83) : ses règles, son adresse et son compte client ne sont
+        changés que par un manager de toutes les pharmacies (audit du lot 20, T10)."""
+        if self.env.su:
+            return
+        manquantes = self.env["chantrea.pharmacie"].sudo().search([]).company_id - self.env.user.company_ids
+        if manquantes:
+            raise AccessError(self.env._("%(payer)s is shared by all the pharmacies: only a manager of all of them "
+                                         "can change it (missing: %(companies)s).",
+                                         payer=", ".join(self.mapped("name")),
+                                         companies=", ".join(manquantes.mapped("name"))))
 
     def _ligne_couverte(self, produit, ordonnance):
         """La ligne de ce produit est-elle couverte ? « ordonnance » : délivrée sur ordonnance."""
