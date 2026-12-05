@@ -1,0 +1,1132 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20261112\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-05 08:03+0000\n"
+"PO-Revision-Date: 2026-12-05 08:03+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: km\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: chantrea_pharmacie_tiers_payant
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tiers_payant/wizard/refus.py:0
+msgid "%(sale)s refused by %(payer)s"
+msgstr "%(sale)s ត្រូវបានបដិសេធដោយ %(payer)s"
+
+#. module: chantrea_pharmacie_tiers_payant
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tiers_payant/wizard/refus.py:0
+msgid "%s cannot be refused: its session is not closed, or it is already paid or refused."
+msgstr "%s មិនអាចបដិសេធបានទេ៖ វគ្គរបស់វាមិនទាន់បិទ ឬវាត្រូវបានបង់ ឬបដិសេធរួចហើយ។"
+
+#. module: chantrea_pharmacie_tiers_payant
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tiers_payant/wizard/refus.py:0
+msgid "%s has no patient to charge."
+msgstr "%s គ្មានអ្នកជំងឺដើម្បីទទួលបន្ទុកទេ។"
+
+#. module: chantrea_pharmacie_tiers_payant
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_tiers_payant/static/src/js/tiers_payant.js:0
+msgid "%s has no valid third-party payer card. Record it on the patient's form."
+msgstr "%s គ្មានកាតភាគីទីបីដែលបង់ថ្លៃដែលមានសុពលភាពទេ។ សូមកត់ត្រាវានៅលើប័ណ្ណអ្នកជំងឺ។"
+
+#. module: chantrea_pharmacie_tiers_payant
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tiers_payant/models/bordereau.py:0
+msgid "%s has paid or refused sales: it cannot be cancelled."
+msgstr "%s មានការលក់ដែលបានបង់ ឬបានបដិសេធ៖ មិនអាចលុបចោលបានទេ។"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.actions.report,print_report_name:chantrea_pharmacie_tiers_payant.action_rapport_bordereau
+msgid "'%s - %s' % (object.name, object.tiers_id.name)"
+msgstr "'%s - %s' % (object.name, object.tiers_id.name)"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:mail.template,body_html:chantrea_pharmacie_tiers_payant.mail_bordereau
+msgid ""
+"<div>\n"
+"    <p>Dear Sir or Madam,</p>\n"
+"    <p>Please find attached the statement <t t-out=\"object.name\"/> of <t t-out=\"object.pharmacie_id.name\"/>:\n"
+"        <t t-out=\"object.nb_ventes\"/> sale(s) of your members from <t t-out=\"format_date(object.date_debut)\"/> to\n"
+"        <t t-out=\"format_date(object.date_fin)\"/>, for a total of\n"
+"        <t t-out=\"format_amount(object.montant_total, object.currency_id)\"/>, due on\n"
+"        <t t-out=\"format_date(object.date_echeance)\"/>.</p>\n"
+"    <p>Best regards,<br/><t t-out=\"object.pharmacie_id.name\"/></p>\n"
+"</div>\n"
+"        "
+msgstr ""
+"<div>\n"
+"    <p>Dear Sir or Madam,</p>\n"
+"    <p>Please find attached the statement <t t-out=\"object.name\"/> of <t t-out=\"object.pharmacie_id.name\"/>:\n"
+"        <t t-out=\"object.nb_ventes\"/> sale(s) of your members from <t t-out=\"format_date(object.date_debut)\"/> to\n"
+"        <t t-out=\"format_date(object.date_fin)\"/>, for a total of\n"
+"        <t t-out=\"format_amount(object.montant_total, object.currency_id)\"/>, due on\n"
+"        <t t-out=\"format_date(object.date_echeance)\"/>.</p>\n"
+"    <p>Best regards,<br/><t t-out=\"object.pharmacie_id.name\"/></p>\n"
+"</div>\n"
+"        "
+
+#. module: chantrea_pharmacie_tiers_payant
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tiers_payant/models/bordereau.py:0
+msgid "A cancelled statement cannot be sent."
+msgstr "តារាងទូទាត់ដែលបានលុបចោល មិនអាចផ្ញើបានទេ។"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.constraint,message:chantrea_pharmacie_tiers_payant.constraint_chantrea_prise_en_charge_commande_unique
+msgid "A sale has one third-party claim."
+msgstr "ការលក់មួយមានការទូទាត់ដោយភាគីទីបីតែមួយ។"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_adhesion__message_needaction model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_prise_en_charge__message_needaction model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_bordereau__message_needaction model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_payant__message_needaction
+msgid "Action Needed"
+msgstr "ត្រូវការសកម្មភាព"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_adhesion__active model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_payant__active
+msgid "Active"
+msgstr "សកម្ម"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model_terms:ir.actions.act_window,help:chantrea_pharmacie_tiers_payant.action_organismes
+msgid "Add an insurer, employer or NGO that pays part of the medicines"
+msgstr "បន្ថែមក្រុមហ៊ុនធានារ៉ាប់រង និយោជក ឬអង្គការក្រៅរដ្ឋាភិបាល ដែលបង់ថ្លៃឱសថមួយផ្នែក"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_tiers_payant.adhesion_view_search model_terms:ir.ui.view,arch_db:chantrea_pharmacie_tiers_payant.organisme_view_form
+msgid "Archived"
+msgstr "បានទុកក្នុងបណ្ណសារ"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model_terms:ir.actions.act_window,help:chantrea_pharmacie_tiers_payant.action_prises_en_charge
+msgid ""
+"At the till, choose a patient with a card, then the payment method « Third-party payer »: the part of the\n"
+"               third party is computed and recorded here."
+msgstr ""
+"នៅម៉ាស៊ីនគិតលុយ សូមជ្រើសរើសអ្នកជំងឺដែលមានកាត បន្ទាប់មកវិធីទូទាត់ «ភាគីទីបីដែលបង់ថ្លៃ»៖ ចំណែកភាគីទីបី\n"
+"               ត្រូវបានគណនា និងកត់ត្រានៅទីនេះ។"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_adhesion__message_attachment_count model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_prise_en_charge__message_attachment_count model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_bordereau__message_attachment_count model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_payant__message_attachment_count
+msgid "Attachment Count"
+msgstr "ចំនួនឯកសារភ្ជាប់"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_prise_en_charge__company_id model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_bordereau__company_id
+msgid "Branch"
+msgstr "សាខា"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,help:chantrea_pharmacie_tiers_payant.field_chantrea_prise_en_charge__company_id model:ir.model.fields,help:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_bordereau__company_id
+msgid "Branch of the company that runs this pharmacy. Created with the pharmacy."
+msgstr "សាខារបស់ក្រុមហ៊ុនដែលដំណើរការឱសថស្ថាននេះ។ បង្កើតជាមួយឱសថស្ថាន។"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_tiers_payant.bordereau_view_form model_terms:ir.ui.view,arch_db:chantrea_pharmacie_tiers_payant.refus_view_form
+msgid "Cancel"
+msgstr "បោះបង់"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_tiers_payant.selection__chantrea_tiers_bordereau__state__cancel
+msgid "Cancelled"
+msgstr "បានបោះបង់"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_prise_en_charge__adhesion_id model_terms:ir.ui.view,arch_db:chantrea_pharmacie_tiers_payant.adhesion_view_form
+msgid "Card"
+msgstr "កាត"
+
+#. module: chantrea_pharmacie_tiers_payant
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tiers_payant/models/pos.py:0
+msgid "Card %(card)s is not the card of %(patient)s."
+msgstr "កាត %(card)s មិនមែនជាកាតរបស់ %(patient)s ទេ។"
+
+#. module: chantrea_pharmacie_tiers_payant
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tiers_payant/models/adhesion.py:0
+msgid "Card %(card)s of %(payer)s is not valid on %(date)s."
+msgstr "កាត %(card)s របស់ %(payer)s មិនមានសុពលភាពនៅថ្ងៃ %(date)s ទេ។"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_pos_order__chantrea_carte
+msgid "Card chosen at the till"
+msgstr "កាតដែលបានជ្រើសនៅម៉ាស៊ីនគិតលុយ"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_adhesion__numero model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_prise_en_charge__numero model_terms:ir.ui.view,arch_db:chantrea_pharmacie_tiers_payant.adhesion_view_form
+msgid "Card number"
+msgstr "លេខកាត"
+
+#. module: chantrea_pharmacie_tiers_payant
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tiers_payant/models/organisme.py:0 model:ir.actions.act_window,name:chantrea_pharmacie_tiers_payant.action_adhesions model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_payant__adhesion_ids model:ir.ui.menu,name:chantrea_pharmacie_tiers_payant.menu_adhesions model_terms:ir.ui.view,arch_db:chantrea_pharmacie_tiers_payant.adhesion_view_list model_terms:ir.ui.view,arch_db:chantrea_pharmacie_tiers_payant.organisme_view_form
+msgid "Cards"
+msgstr "កាត"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_res_partner__chantrea_adhesions_pos model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_res_users__chantrea_adhesions_pos
+msgid "Cards (till)"
+msgstr "កាត (ម៉ាស៊ីនគិតលុយ)"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_tiers_payant.selection__chantrea_tiers_refus__type__patient
+msgid "Charge it to the patient"
+msgstr "ឱ្យអ្នកជំងឺទទួលបន្ទុក"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_tiers_payant.selection__chantrea_prise_en_charge__refus_type__patient
+msgid "Charged to the patient"
+msgstr "អ្នកជំងឺទទួលបន្ទុក"
+
+#. module: chantrea_pharmacie_tiers_payant
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tiers_payant/wizard/refus.py:0
+msgid "Choose the account for third-party refusals written off in the settings (Pharmacies › Configuration › Settings)."
+msgstr "សូមជ្រើសរើសគណនីសម្រាប់ការបដិសេធដែលកត់ជាការខាតបង់ ក្នុងការកំណត់ (ឱសថស្ថាន › ការកំណត់រចនាសម្ព័ន្ធ › ការកំណត់)។"
+
+#. module: chantrea_pharmacie_tiers_payant
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_tiers_payant/static/src/js/tiers_payant.js:0
+msgid "Choose the patient first: their third-party payer card is on their form."
+msgstr "សូមជ្រើសរើសអ្នកជំងឺជាមុនសិន៖ កាតភាគីទីបីដែលបង់ថ្លៃរបស់គាត់មាននៅលើប័ណ្ណរបស់គាត់។"
+
+#. module: chantrea_pharmacie_tiers_payant
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tiers_payant/wizard/refus.py:0
+msgid "Choose the refused sales."
+msgstr "សូមជ្រើសរើសការលក់ដែលត្រូវបានបដិសេធ។"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model,name:chantrea_pharmacie_tiers_payant.model_res_company
+msgid "Companies"
+msgstr "ក្រុមហ៊ុន"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model,name:chantrea_pharmacie_tiers_payant.model_res_config_settings
+msgid "Config Settings"
+msgstr "កំណត់រចនាសម្ព័ន្ធ"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model,name:chantrea_pharmacie_tiers_payant.model_res_partner
+msgid "Contact"
+msgstr "ទំនាក់ទំនង"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,help:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_payant__note
+msgid "Contract reference, contact, what the cards look like."
+msgstr "លេខយោងកិច្ចសន្យា ទំនាក់ទំនង រូបរាងកាត។"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_tiers_payant.organisme_view_form
+msgid "Contract reference, contact, what the cards look like…"
+msgstr "លេខយោងកិច្ចសន្យា ទំនាក់ទំនង រូបរាងកាត…"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_tiers_payant.organisme_view_form
+msgid "Coverage"
+msgstr "ការធានា"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_prise_en_charge__taux model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_payant__taux
+msgid "Coverage (%)"
+msgstr "ការធានា (%)"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_prise_en_charge__base
+msgid "Covered lines"
+msgstr "ជួរដែលត្រូវបានធានា"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_adhesion__create_uid model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_prise_en_charge__create_uid model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_bordereau__create_uid model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_payant__create_uid model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_refus__create_uid
+msgid "Created by"
+msgstr "បង្កើតដោយ"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_adhesion__create_date model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_prise_en_charge__create_date model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_bordereau__create_date model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_payant__create_date model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_refus__create_date
+msgid "Created on"
+msgstr "បង្កើតនៅ"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_prise_en_charge__currency_id model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_bordereau__currency_id
+msgid "Currency"
+msgstr "រូបិយវត្ថុ"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_prise_en_charge__date model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_bordereau__date model_terms:ir.ui.view,arch_db:chantrea_pharmacie_tiers_payant.prise_en_charge_view_search
+msgid "Date"
+msgstr "កាលបរិច្ឆេទ"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_adhesion__display_name model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_pharmacie__display_name model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_prise_en_charge__display_name model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_bordereau__display_name model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_payant__display_name model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_refus__display_name model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_pos_config__display_name model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_pos_order__display_name model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_pos_payment_method__display_name model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_pos_session__display_name model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_res_company__display_name model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_res_config_settings__display_name model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_res_partner__display_name
+msgid "Display Name"
+msgstr "ឈ្មោះសំរាប់បង្ហាញ"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_bordereau__date_echeance
+msgid "Due date"
+msgstr "ថ្ងៃផុតកំណត់"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,help:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_payant__delai_paiement
+msgid "Due date of the monthly statement, after its date."
+msgstr "ថ្ងៃផុតកំណត់នៃតារាងទូទាត់ប្រចាំខែ បន្ទាប់ពីកាលបរិច្ឆេទរបស់វា។"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,help:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_payant__email
+msgid "E-mail address for the monthly statements. Empty: the e-mail of the invoiced partner."
+msgstr "អាសយដ្ឋានអ៊ីមែលសម្រាប់តារាងទូទាត់ប្រចាំខែ។ ទទេ៖ អ៊ីមែលរបស់ដៃគូដែលចេញវិក្កយបត្រ។"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_tiers_payant.selection__chantrea_tiers_payant__type__employeur
+msgid "Employer"
+msgstr "និយោជក"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,help:chantrea_pharmacie_tiers_payant.field_chantrea_adhesion__date_fin
+msgid "Empty: no end date."
+msgstr "ទទេ៖ គ្មានថ្ងៃបញ្ចប់។"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,help:chantrea_pharmacie_tiers_payant.field_chantrea_adhesion__reste_annee
+msgid "Empty: no yearly limit."
+msgstr "ទទេ៖ គ្មានដែនកំណត់ប្រចាំឆ្នាំ។"
+
+#. module: chantrea_pharmacie_tiers_payant
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tiers_payant/models/bordereau.py:0
+msgid "Enter the e-mail address of %s for the statements."
+msgstr "សូមបញ្ចូលអាសយដ្ឋានអ៊ីមែលរបស់ %s សម្រាប់តារាងទូទាត់។"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_payant__classe_exclue_ids
+msgid "Excluded classes"
+msgstr "ថ្នាក់ដែលមិនរាប់បញ្ចូល"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,help:chantrea_pharmacie_tiers_payant.field_res_company__chantrea_tiers_compte_perte_id model:ir.model.fields,help:chantrea_pharmacie_tiers_payant.field_res_config_settings__chantrea_tiers_compte_perte_id
+msgid "Expense account of the third-party sales refused by the payer and written off (not charged to the patient)."
+msgstr "គណនីចំណាយនៃការលក់ដែលភាគីទីបីបដិសេធ ហើយកត់ជាការខាតបង់ (មិនឱ្យអ្នកជំងឺទទួលបន្ទុក)។"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_tiers_payant.res_config_settings_view_form
+msgid "Expense account of the third-party sales refused by the payer and written off. Refusals charged to the patient go to the patient's customer account."
+msgstr "គណនីចំណាយនៃការលក់ដែលភាគីទីបីបដិសេធ ហើយកត់ជាការខាតបង់។ ការបដិសេធដែលអ្នកជំងឺទទួលបន្ទុក ទៅគណនីអតិថិជនរបស់អ្នកជំងឺ។"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_adhesion__message_follower_ids model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_prise_en_charge__message_follower_ids model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_bordereau__message_follower_ids model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_payant__message_follower_ids
+msgid "Followers"
+msgstr "អ្នកតាមដាន"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_adhesion__message_partner_ids model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_prise_en_charge__message_partner_ids model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_bordereau__message_partner_ids model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_payant__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "អ្នកតាមដាន (ដៃគូ)"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,help:chantrea_pharmacie_tiers_payant.field_chantrea_adhesion__assure_principal
+msgid "For a dependant (spouse, child): name of the member whose card or contract covers them."
+msgstr "សម្រាប់អ្នកពឹងផ្អែក (ប្តីប្រពន្ធ កូន)៖ ឈ្មោះសមាជិកដែលកាត ឬកិច្ចសន្យារបស់គាត់ធានាពួកគេ។"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_bordereau__date_debut
+msgid "From"
+msgstr "ពី"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_bordereau__paye
+msgid "Fully paid"
+msgstr "បានបង់គ្រប់"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_adhesion__has_message model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_prise_en_charge__has_message model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_bordereau__has_message model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_payant__has_message
+msgid "Has Message"
+msgstr "មានសារ"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_adhesion__id model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_pharmacie__id model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_prise_en_charge__id model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_bordereau__id model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_payant__id model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_refus__id model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_pos_config__id model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_pos_order__id model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_pos_payment_method__id model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_pos_session__id model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_res_company__id model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_res_config_settings__id model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_res_partner__id
+msgid "ID"
+msgstr "ID"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,help:chantrea_pharmacie_tiers_payant.field_chantrea_adhesion__message_needaction model:ir.model.fields,help:chantrea_pharmacie_tiers_payant.field_chantrea_prise_en_charge__message_needaction model:ir.model.fields,help:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_bordereau__message_needaction model:ir.model.fields,help:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_payant__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "បើធីក សារថ្មីត្រូវការការយកចិត្តទុកដាក់ពីអ្នក។"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,help:chantrea_pharmacie_tiers_payant.field_chantrea_adhesion__message_has_error model:ir.model.fields,help:chantrea_pharmacie_tiers_payant.field_chantrea_adhesion__message_has_sms_error model:ir.model.fields,help:chantrea_pharmacie_tiers_payant.field_chantrea_prise_en_charge__message_has_error model:ir.model.fields,help:chantrea_pharmacie_tiers_payant.field_chantrea_prise_en_charge__message_has_sms_error model:ir.model.fields,help:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_bordereau__message_has_error model:ir.model.fields,help:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_bordereau__message_has_sms_error model:ir.model.fields,help:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_payant__message_has_error model:ir.model.fields,help:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_payant__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "បើធីក សារខ្លះមានបញ្ហាក្នុងការផ្ញើ។"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_tiers_payant.selection__chantrea_tiers_payant__type__assureur
+msgid "Insurer"
+msgstr "ក្រុមហ៊ុនធានារ៉ាប់រង"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_payant__partner_id
+msgid "Invoiced partner"
+msgstr "ដៃគូដែលចេញវិក្កយបត្រ"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_adhesion__message_is_follower model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_prise_en_charge__message_is_follower model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_bordereau__message_is_follower model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_payant__message_is_follower
+msgid "Is Follower"
+msgstr "ជាអ្នកតាមដាន"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model_terms:ir.actions.act_window,help:chantrea_pharmacie_tiers_payant.action_organismes
+msgid ""
+"Its coverage rules apply at the till when the patient shows their card; its part of each sale is a\n"
+"               receivable on it, billed once a month with a statement."
+msgstr ""
+"ច្បាប់ធានារបស់វាអនុវត្តនៅម៉ាស៊ីនគិតលុយ នៅពេលអ្នកជំងឺបង្ហាញកាត។ ចំណែករបស់វានៃការលក់នីមួយៗ ជាបំណុលលើវា\n"
+"               ចេញវិក្កយបត្រម្តងក្នុងមួយខែ ជាមួយតារាងទូទាត់។"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_adhesion__write_uid model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_prise_en_charge__write_uid model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_bordereau__write_uid model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_payant__write_uid model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_refus__write_uid
+msgid "Last Updated by"
+msgstr "កែប្រែចុងក្រោយដោយ"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_adhesion__write_date model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_prise_en_charge__write_date model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_bordereau__write_date model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_payant__write_date model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_refus__write_date
+msgid "Last Updated on"
+msgstr "កែប្រែចុងក្រោយនៅ"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_adhesion__reste_annee
+msgid "Left this year"
+msgstr "នៅសល់ឆ្នាំនេះ"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_payant__plafond_vente
+msgid "Limit per sale"
+msgstr "ដែនកំណត់ក្នុងមួយការលក់"
+
+#. module: chantrea_pharmacie_tiers_payant
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tiers_payant/models/adhesion.py:0
+msgid "Limit per sale: %s."
+msgstr "ដែនកំណត់ក្នុងមួយការលក់៖ %s។"
+
+#. module: chantrea_pharmacie_tiers_payant
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tiers_payant/models/organisme.py:0
+msgid "Limits and payment term cannot be negative."
+msgstr "ដែនកំណត់ និងរយៈពេលទូទាត់ មិនអាចអវិជ្ជមានបានទេ។"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,help:chantrea_pharmacie_tiers_payant.field_chantrea_prise_en_charge__ligne_id
+msgid "Line of the closing entry of the session, on the customer account of the payer."
+msgstr "ជួរនៃការកត់ត្រាបិទវគ្គ នៅលើគណនីអតិថិជនរបស់ភាគីទីបី។"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_adhesion__assure_principal
+msgid "Main member"
+msgstr "សមាជិកចម្បង"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_prise_en_charge__detail model_terms:ir.ui.view,arch_db:chantrea_pharmacie_tiers_payant.prise_en_charge_view_form
+msgid "Medicines"
+msgstr "ឱសថ"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,help:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_payant__classe_exclue_ids
+msgid "Medicines of these therapeutic classes (or their sub-classes) are not covered."
+msgstr "ឱសថនៃថ្នាក់ព្យាបាលទាំងនេះ (ឬថ្នាក់រងរបស់វា) មិនត្រូវបានធានាទេ។"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_payant__medicaments_seulement
+msgid "Medicines only"
+msgstr "តែឱសថប៉ុណ្ណោះ"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_adhesion__message_has_error model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_prise_en_charge__message_has_error model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_bordereau__message_has_error model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_payant__message_has_error
+msgid "Message Delivery error"
+msgstr "បញ្ហាក្នុងការផ្ញើសារ"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_adhesion__message_ids model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_prise_en_charge__message_ids model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_bordereau__message_ids model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_payant__message_ids
+msgid "Messages"
+msgstr "សារ"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,help:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_payant__plafond_annuel
+msgid "Most the third party pays for one card in a calendar year. 0: no limit. A card can have its own limit."
+msgstr "ចំនួនអតិបរមាដែលភាគីទីបីបង់សម្រាប់កាតមួយក្នុងឆ្នាំប្រតិទិន។ 0៖ គ្មានដែនកំណត់។ កាតមួយអាចមានដែនកំណត់ផ្ទាល់ខ្លួន។"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,help:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_payant__plafond_vente
+msgid "Most the third party pays for one sale. 0: no limit."
+msgstr "ចំនួនអតិបរមាដែលភាគីទីបីបង់សម្រាប់ការលក់មួយ។ 0៖ គ្មានដែនកំណត់។"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_tiers_payant.selection__chantrea_tiers_payant__type__ong
+msgid "NGO"
+msgstr "អង្គការក្រៅរដ្ឋាភិបាល"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_payant__name
+msgid "Name"
+msgstr "ឈ្មោះ"
+
+#. module: chantrea_pharmacie_tiers_payant
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tiers_payant/wizard/refus.py:0
+msgid "No miscellaneous journal for %s."
+msgstr "គ្មានសៀវភៅទិន្នានុប្បវត្តិផ្សេងៗសម្រាប់ %s ទេ។"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model_terms:ir.actions.act_window,help:chantrea_pharmacie_tiers_payant.action_prises_en_charge
+msgid "No sale paid in part by a third party yet"
+msgstr "មិនទាន់មានការលក់ដែលភាគីទីបីបង់មួយផ្នែកនៅឡើយទេ"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model_terms:ir.actions.act_window,help:chantrea_pharmacie_tiers_payant.action_bordereaux
+msgid "No third-party statement yet"
+msgstr "មិនទាន់មានតារាងទូទាត់ភាគីទីបីនៅឡើយទេ"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_adhesion__note model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_payant__note model_terms:ir.ui.view,arch_db:chantrea_pharmacie_tiers_payant.adhesion_view_form
+msgid "Notes"
+msgstr "កំណត់សម្គាល់"
+
+#. module: chantrea_pharmacie_tiers_payant
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_tiers_payant/static/src/js/tiers_payant.js:0
+msgid "Nothing of this sale is covered by %s."
+msgstr "គ្មានអ្វីក្នុងការលក់នេះត្រូវបានធានាដោយ %s ទេ។"
+
+#. module: chantrea_pharmacie_tiers_payant
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tiers_payant/models/bordereau.py:0
+msgid "Nothing to bill: no third-party sale of a closed session waiting for a statement."
+msgstr "គ្មានអ្វីត្រូវចេញវិក្កយបត្រទេ៖ គ្មានការលក់ដែលភាគីទីបីបង់ ពីវគ្គដែលបានបិទ ដែលរង់ចាំតារាងទូទាត់ទេ។"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_bordereau__name
+msgid "Number"
+msgstr "លេខ"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_adhesion__message_needaction_counter model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_prise_en_charge__message_needaction_counter model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_bordereau__message_needaction_counter model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_payant__message_needaction_counter
+msgid "Number of Actions"
+msgstr "ចំនួនសកម្មភាព"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_payant__nb_adhesions
+msgid "Number of cards"
+msgstr "ចំនួនកាត"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_adhesion__message_has_error_counter model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_prise_en_charge__message_has_error_counter model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_bordereau__message_has_error_counter model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_payant__message_has_error_counter
+msgid "Number of errors"
+msgstr "ចំនួនកំហុស"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,help:chantrea_pharmacie_tiers_payant.field_chantrea_adhesion__message_needaction_counter model:ir.model.fields,help:chantrea_pharmacie_tiers_payant.field_chantrea_prise_en_charge__message_needaction_counter model:ir.model.fields,help:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_bordereau__message_needaction_counter model:ir.model.fields,help:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_payant__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "ចំនួនសារដែលត្រូវការសកម្មភាព"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,help:chantrea_pharmacie_tiers_payant.field_chantrea_adhesion__message_has_error_counter model:ir.model.fields,help:chantrea_pharmacie_tiers_payant.field_chantrea_prise_en_charge__message_has_error_counter model:ir.model.fields,help:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_bordereau__message_has_error_counter model:ir.model.fields,help:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_payant__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "ចំនួនសារដែលមានបញ្ហាក្នុងការផ្ញើ"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_bordereau__nb_ventes
+msgid "Number of sales"
+msgstr "ចំនួនការលក់"
+
+#. module: chantrea_pharmacie_tiers_payant
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_tiers_payant/static/src/js/tiers_payant.js:0
+msgid "Offline: the yearly limit is checked when the sale reaches the server."
+msgstr "គ្មានអ៊ីនធឺណិត៖ ដែនកំណត់ប្រចាំឆ្នាំត្រូវបានពិនិត្យនៅពេលការលក់ទៅដល់ម៉ាស៊ីនមេ។"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_tiers_payant.selection__chantrea_prise_en_charge__state__facture
+msgid "On a statement"
+msgstr "នៅលើតារាងទូទាត់"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model_terms:ir.actions.act_window,help:chantrea_pharmacie_tiers_payant.action_bordereaux
+msgid ""
+"On the 1st of each month, one statement per third-party payer and pharmacy groups the third-party sales of\n"
+"               the past month (closed sessions). Send it to the payer; it is paid when its receivables are reconciled\n"
+"               with the payer's payment."
+msgstr ""
+"នៅថ្ងៃទី 1 នៃខែនីមួយៗ តារាងទូទាត់មួយក្នុងមួយភាគីទីបី និងឱសថស្ថាន ប្រមូលការលក់ដែលភាគីទីបីបង់\n"
+"               នៃខែមុន (វគ្គដែលបានបិទ)។ សូមផ្ញើទៅភាគីទីបី វាត្រូវបានបង់នៅពេលបំណុលរបស់វាត្រូវបានផ្ទៀងផ្ទាត់\n"
+"               ជាមួយការទូទាត់របស់ភាគីទីបី។"
+
+#. module: chantrea_pharmacie_tiers_payant
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tiers_payant/models/bordereau.py:0
+msgid "Only a pharmacies manager can prepare or send a third-party statement."
+msgstr "មានតែអ្នកគ្រប់គ្រងឱសថស្ថានប៉ុណ្ណោះ ដែលអាចរៀបចំ ឬផ្ញើតារាងទូទាត់ភាគីទីបី។"
+
+#. module: chantrea_pharmacie_tiers_payant
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tiers_payant/wizard/refus.py:0
+msgid "Only a pharmacies manager can record a refusal of a third-party payer."
+msgstr "មានតែអ្នកគ្រប់គ្រងឱសថស្ថានប៉ុណ្ណោះ ដែលអាចកត់ត្រាការបដិសេធរបស់ភាគីទីបី។"
+
+#. module: chantrea_pharmacie_tiers_payant
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tiers_payant/models/organisme.py:0
+msgid "Only a pharmacies manager can set up a third-party payer."
+msgstr "មានតែអ្នកគ្រប់គ្រងឱសថស្ថានប៉ុណ្ណោះ ដែលអាចកំណត់ភាគីទីបីដែលបង់ថ្លៃ។"
+
+#. module: chantrea_pharmacie_tiers_payant
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tiers_payant/models/adhesion.py:0
+msgid "Only a pharmacist can record a third-party payer card."
+msgstr "មានតែឱសថការីប៉ុណ្ណោះ ដែលអាចកត់ត្រាកាតភាគីទីបីដែលបង់ថ្លៃ។"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,help:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_payant__ordonnance_requise
+msgid "Only the lines dispensed on a prescription are covered (not the exceptions without prescription)."
+msgstr "មានតែជួរដែលផ្តល់តាមវេជ្ជបញ្ជាប៉ុណ្ណោះ ដែលត្រូវបានធានា (មិនមែនការលើកលែងដោយគ្មានវេជ្ជបញ្ជាទេ)។"
+
+#. module: chantrea_pharmacie_tiers_payant
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tiers_payant/models/adhesion.py:0
+msgid "Only till users can compute a third-party part."
+msgstr "មានតែអ្នកប្រើម៉ាស៊ីនគិតលុយប៉ុណ្ណោះ ដែលអាចគណនាចំណែកភាគីទីបី។"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_tiers_payant.selection__chantrea_tiers_payant__type__autre
+msgid "Other"
+msgstr "ផ្សេងៗ"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,help:chantrea_pharmacie_tiers_payant.field_chantrea_adhesion__plafond_annuel
+msgid "Own limit of this card for the calendar year. 0: the limit of the third party."
+msgstr "ដែនកំណត់ផ្ទាល់របស់កាតនេះសម្រាប់ឆ្នាំប្រតិទិន។ 0៖ ដែនកំណត់របស់ភាគីទីបី។"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_bordereau__montant_paye model:ir.model.fields.selection,name:chantrea_pharmacie_tiers_payant.selection__chantrea_prise_en_charge__state__paye model_terms:ir.ui.view,arch_db:chantrea_pharmacie_tiers_payant.bordereau_view_form
+msgid "Paid"
+msgstr "បានបង់"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_prise_en_charge__montant_attendu
+msgid "Part covered"
+msgstr "ចំណែកដែលត្រូវបានធានា"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,help:chantrea_pharmacie_tiers_payant.field_pos_payment_method__chantrea_tiers_payant
+msgid "Part of the sale paid by the insurer, employer or NGO of the patient's card: a receivable on the third party, not on the patient."
+msgstr "ចំណែកនៃការលក់ដែលក្រុមហ៊ុនធានារ៉ាប់រង និយោជក ឬអង្គការនៃកាតអ្នកជំងឺបង់៖ ជាបំណុលលើភាគីទីបី មិនមែនលើអ្នកជំងឺទេ។"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_adhesion__partner_id model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_prise_en_charge__partner_id
+msgid "Patient"
+msgstr "អ្នកជំងឺ"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_tiers_payant.organisme_view_form
+msgid "Payer"
+msgstr "អ្នកទូទាត់"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_payant__delai_paiement
+msgid "Payment term (days)"
+msgstr "រយៈពេលទូទាត់ (ថ្ងៃ)"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.actions.server,name:chantrea_pharmacie_tiers_payant.cron_preparer_bordereaux_ir_actions_server
+msgid "Pharmacies: monthly third-party statements"
+msgstr "ឱសថស្ថាន៖ តារាងទូទាត់ភាគីទីបីប្រចាំខែ"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:mail.template,name:chantrea_pharmacie_tiers_payant.mail_bordereau
+msgid "Pharmacies: third-party statement"
+msgstr "ឱសថស្ថាន៖ តារាងទូទាត់ភាគីទីបី"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model,name:chantrea_pharmacie_tiers_payant.model_chantrea_pharmacie model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_prise_en_charge__pharmacie_id model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_bordereau__pharmacie_id model_terms:ir.ui.view,arch_db:chantrea_pharmacie_tiers_payant.prise_en_charge_view_search
+msgid "Pharmacy"
+msgstr "ឱសថស្ថាន"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_adhesion__photo
+msgid "Photo of the card"
+msgstr "រូបថតកាត"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model,name:chantrea_pharmacie_tiers_payant.model_pos_config
+msgid "Point of Sale Configuration"
+msgstr "ការកំណត់រចនាសម្ព័ន្ធផ្ទាំងលក់"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model,name:chantrea_pharmacie_tiers_payant.model_pos_order
+msgid "Point of Sale Orders"
+msgstr "ការបញ្ជាទិញនៃផ្ទាំងលក់"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model,name:chantrea_pharmacie_tiers_payant.model_pos_payment_method
+msgid "Point of Sale Payment Methods"
+msgstr "វិធីទូទាត់នៅចំណុចលក់"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model,name:chantrea_pharmacie_tiers_payant.model_pos_session
+msgid "Point of Sale Session"
+msgstr "វគ្គនៃផ្ទាំងលក់"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_tiers_payant.bordereau_view_list
+msgid "Prepare the statements now"
+msgstr "រៀបចំតារាងទូទាត់ឥឡូវនេះ"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_payant__ordonnance_requise
+msgid "Prescription required"
+msgstr "ត្រូវការវេជ្ជបញ្ជា"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_prise_en_charge__ordonnances
+msgid "Prescriptions"
+msgstr "វេជ្ជបញ្ជា"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_tiers_payant.bordereau_view_form
+msgid "Print"
+msgstr "បោះពុម្ព"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,help:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_payant__medicaments_seulement
+msgid "Products that are not medicines are never covered."
+msgstr "ផលិតផលដែលមិនមែនជាឱសថ មិនដែលត្រូវបានធានាទេ។"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_tiers_payant.selection__chantrea_tiers_payant__type__public
+msgid "Public body"
+msgstr "ស្ថាប័នសាធារណៈ"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_prise_en_charge__motif_refus
+msgid "Reason for the refusal"
+msgstr "មូលហេតុនៃការបដិសេធ"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_refus__motif
+msgid "Reason given by the payer"
+msgstr "មូលហេតុដែលភាគីទីបីផ្តល់"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_prise_en_charge__ligne_id
+msgid "Receivable"
+msgstr "បំណុលត្រូវទារ"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,help:chantrea_pharmacie_tiers_payant.field_chantrea_prise_en_charge__montant_attendu
+msgid "Recomputed by the server when the sale arrived."
+msgstr "ត្រូវបានគណនាឡើងវិញដោយម៉ាស៊ីនមេ នៅពេលការលក់មកដល់។"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_tiers_payant.refus_view_form
+msgid "Record the refusal"
+msgstr "កត់ត្រាការបដិសេធ"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_prise_en_charge__refus_type model_terms:ir.ui.view,arch_db:chantrea_pharmacie_tiers_payant.prise_en_charge_view_form
+msgid "Refusal"
+msgstr "ការបដិសេធ"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_prise_en_charge__refus_move_id
+msgid "Refusal entry"
+msgstr "ការកត់ត្រាការបដិសេធ"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_prise_en_charge__refuse_par_id
+msgid "Refusal recorded by"
+msgstr "ការបដិសេធកត់ត្រាដោយ"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_tiers_payant.res_config_settings_view_form
+msgid "Refusals written off"
+msgstr "ការបដិសេធដែលកត់ជាការខាតបង់"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_bordereau__montant_refuse model_terms:ir.ui.view,arch_db:chantrea_pharmacie_tiers_payant.prise_en_charge_view_search
+msgid "Refused"
+msgstr "បានបដិសេធ"
+
+#. module: chantrea_pharmacie_tiers_payant
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tiers_payant/wizard/refus.py:0
+msgid "Refused by %(payer)s, charged to the patient: %(reason)s"
+msgstr "ត្រូវបានបដិសេធដោយ %(payer)s អ្នកជំងឺទទួលបន្ទុក៖ %(reason)s"
+
+#. module: chantrea_pharmacie_tiers_payant
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tiers_payant/wizard/refus.py:0
+msgid "Refused by %(payer)s, written off: %(reason)s"
+msgstr "ត្រូវបានបដិសេធដោយ %(payer)s កត់ជាការខាតបង់៖ %(reason)s"
+
+#. module: chantrea_pharmacie_tiers_payant
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tiers_payant/models/bordereau.py:0 model_terms:ir.ui.view,arch_db:chantrea_pharmacie_tiers_payant.refus_view_form
+msgid "Refused by the third-party payer"
+msgstr "ត្រូវបានបដិសេធដោយភាគីទីបីដែលបង់ថ្លៃ"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_refus__prise_ids model_terms:ir.ui.view,arch_db:chantrea_pharmacie_tiers_payant.bordereau_view_form
+msgid "Refused sales"
+msgstr "ការលក់ដែលត្រូវបានបដិសេធ"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_tiers_payant.selection__chantrea_prise_en_charge__state__refuse_patient
+msgid "Refused, charged to the patient"
+msgstr "បានបដិសេធ អ្នកជំងឺទទួលបន្ទុក"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_tiers_payant.selection__chantrea_prise_en_charge__state__refuse_perte
+msgid "Refused, written off"
+msgstr "បានបដិសេធ កត់ជាការខាតបង់"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_adhesion__message_has_sms_error model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_prise_en_charge__message_has_sms_error model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_bordereau__message_has_sms_error model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_payant__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "បញ្ហាក្នុងការផ្ញើ SMS"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_prise_en_charge__order_id
+msgid "Sale"
+msgstr "ការលក់"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_prise_en_charge__montant_vente
+msgid "Sale total"
+msgstr "សរុបការលក់"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_bordereau__prise_ids
+msgid "Sales"
+msgstr "ការលក់"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_tiers_payant.bordereau_view_form
+msgid "Send"
+msgstr "ផ្ញើ"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_tiers_payant.bordereau_view_form
+msgid "Send again"
+msgstr "ផ្ញើម្តងទៀត"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_tiers_payant.selection__chantrea_tiers_bordereau__state__sent
+msgid "Sent"
+msgstr "បានផ្ញើ"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_prise_en_charge__session_id
+msgid "Session"
+msgstr "វគ្គ"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,help:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_payant__taux
+msgid "Share of the covered lines paid by the third party."
+msgstr "ចំណែកនៃជួរដែលត្រូវបានធានា ដែលភាគីទីបីបង់។"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_prise_en_charge__bordereau_id model_terms:ir.ui.view,arch_db:chantrea_pharmacie_tiers_payant.bordereau_view_form
+msgid "Statement"
+msgstr "តារាងទូទាត់"
+
+#. module: chantrea_pharmacie_tiers_payant
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tiers_payant/models/bordereau.py:0
+msgid "Statement sent to %s."
+msgstr "តារាងទូទាត់ត្រូវបានផ្ញើទៅ %s។"
+
+#. module: chantrea_pharmacie_tiers_payant
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tiers_payant/models/bordereau.py:0 model:ir.actions.act_window,name:chantrea_pharmacie_tiers_payant.action_bordereaux model:ir.ui.menu,name:chantrea_pharmacie_tiers_payant.menu_bordereaux model_terms:ir.ui.view,arch_db:chantrea_pharmacie_tiers_payant.bordereau_view_list
+msgid "Statements"
+msgstr "តារាងទូទាត់"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_payant__email
+msgid "Statements sent to"
+msgstr "តារាងទូទាត់ផ្ញើទៅ"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_prise_en_charge__state model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_bordereau__state model_terms:ir.ui.view,arch_db:chantrea_pharmacie_tiers_payant.prise_en_charge_view_search
+msgid "Status"
+msgstr "ស្ថានភាព"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_bordereau__reste
+msgid "Still due"
+msgstr "នៅជំពាក់"
+
+#. module: chantrea_pharmacie_tiers_payant
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tiers_payant/models/adhesion.py:0
+msgid "The card ends before it starts."
+msgstr "កាតផុតកំណត់មុនពេលចាប់ផ្តើម។"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,help:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_payant__partner_id
+msgid "The company that pays: its customer account receives the third-party part of each sale."
+msgstr "ក្រុមហ៊ុនដែលបង់៖ គណនីអតិថិជនរបស់វាទទួលចំណែកភាគីទីបីនៃការលក់នីមួយៗ។"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.constraint,message:chantrea_pharmacie_tiers_payant.constraint_chantrea_tiers_payant_taux_valide
+msgid "The coverage is between 0 and 100 %."
+msgstr "ការធានាគឺនៅចន្លោះ 0 និង 100 %។"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_tiers_payant.refus_view_form
+msgid ""
+"The payer will not pay these sales. Charged to the patient: they owe the amount\n"
+"                    (customer account). Written off: the amount becomes a loss (account of the settings)."
+msgstr ""
+"ភាគីទីបីនឹងមិនបង់ការលក់ទាំងនេះទេ។ អ្នកជំងឺទទួលបន្ទុក៖ គាត់ជំពាក់ចំនួននេះ\n"
+"                    (គណនីអតិថិជន)។ កត់ជាការខាតបង់៖ ចំនួននេះក្លាយជាការខាតបង់ (គណនីក្នុងការកំណត់)។"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_tiers_payant.bordereau_view_form
+msgid "The sales of this statement will be to bill again."
+msgstr "ការលក់នៃតារាងទូទាត់នេះ នឹងត្រូវចេញវិក្កយបត្រម្តងទៀត។"
+
+#. module: chantrea_pharmacie_tiers_payant
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_tiers_payant/static/src/js/tiers_payant.js:0
+msgid "The third-party part is already in the payments."
+msgstr "ចំណែកភាគីទីបីមានរួចហើយក្នុងការទូទាត់។"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,help:chantrea_pharmacie_tiers_payant.field_chantrea_prise_en_charge__a_verifier
+msgid "The till charged more than the card covers, or the card was not valid."
+msgstr "ម៉ាស៊ីនគិតលុយបានគិតលើសពីអ្វីដែលកាតធានា ឬកាតមិនមានសុពលភាព។"
+
+#. module: chantrea_pharmacie_tiers_payant
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tiers_payant/models/adhesion.py:0
+msgid "The yearly limit cannot be negative."
+msgstr "ដែនកំណត់ប្រចាំឆ្នាំមិនអាចអវិជ្ជមានបានទេ។"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model,name:chantrea_pharmacie_tiers_payant.model_chantrea_prise_en_charge model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_pos_order__chantrea_prise_ids model_terms:ir.ui.view,arch_db:chantrea_pharmacie_tiers_payant.prise_en_charge_view_form
+msgid "Third-party claim"
+msgstr "ការទូទាត់ដោយភាគីទីបី"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_tiers_payant.prise_en_charge_view_list
+msgid "Third-party claims"
+msgstr "ការទូទាត់ដោយភាគីទីបី"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_prise_en_charge__montant_tiers
+msgid "Third-party part"
+msgstr "ចំណែកភាគីទីបី"
+
+#. module: chantrea_pharmacie_tiers_payant
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tiers_payant/models/pos.py:0
+msgid "Third-party part of %(paid)s, more than the %(covered)s covered by %(payer)s. %(reasons)s"
+msgstr "ចំណែកភាគីទីបី %(paid)s ច្រើនជាង %(covered)s ដែល %(payer)s ធានា។ %(reasons)s"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,help:chantrea_pharmacie_tiers_payant.field_chantrea_adhesion__consomme_annee
+msgid "Third-party part of the sales of this calendar year, refusals excluded."
+msgstr "ចំណែកភាគីទីបីនៃការលក់ក្នុងឆ្នាំប្រតិទិននេះ មិនរាប់ការបដិសេធ។"
+
+#. module: chantrea_pharmacie_tiers_payant
+#. odoo-javascript
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tiers_payant/models/pos.py:0 code:addons/chantrea_pharmacie_tiers_payant/static/src/js/tiers_payant.js:0 model:ir.model,name:chantrea_pharmacie_tiers_payant.model_chantrea_tiers_payant model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_adhesion__tiers_id model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_prise_en_charge__tiers_id model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_bordereau__tiers_id model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_pos_payment_method__chantrea_tiers_payant model_terms:ir.ui.view,arch_db:chantrea_pharmacie_tiers_payant.adhesion_view_search model_terms:ir.ui.view,arch_db:chantrea_pharmacie_tiers_payant.organisme_view_form model_terms:ir.ui.view,arch_db:chantrea_pharmacie_tiers_payant.prise_en_charge_view_search
+msgid "Third-party payer"
+msgstr "ភាគីទីបីដែលបង់ថ្លៃ"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model,name:chantrea_pharmacie_tiers_payant.model_chantrea_adhesion model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_pos_order__chantrea_adhesion_id
+msgid "Third-party payer card"
+msgstr "កាតភាគីទីបីដែលបង់ថ្លៃ"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_res_partner__chantrea_adhesion_ids model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_res_users__chantrea_adhesion_ids
+msgid "Third-party payer cards"
+msgstr "កាតភាគីទីបីដែលបង់ថ្លៃ"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model,name:chantrea_pharmacie_tiers_payant.model_chantrea_tiers_bordereau
+msgid "Third-party payer statement"
+msgstr "តារាងទូទាត់ភាគីទីបី"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.actions.act_window,name:chantrea_pharmacie_tiers_payant.action_organismes model:ir.ui.menu,name:chantrea_pharmacie_tiers_payant.menu_organismes model:ir.ui.menu,name:chantrea_pharmacie_tiers_payant.menu_tiers_payant model_terms:ir.ui.view,arch_db:chantrea_pharmacie_tiers_payant.organisme_view_list model_terms:ir.ui.view,arch_db:chantrea_pharmacie_tiers_payant.res_config_settings_view_form model_terms:ir.ui.view,arch_db:chantrea_pharmacie_tiers_payant.res_partner_view_form
+msgid "Third-party payers"
+msgstr "ភាគីទីបីដែលបង់ថ្លៃ"
+
+#. module: chantrea_pharmacie_tiers_payant
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tiers_payant/models/pos.py:0
+msgid "Third-party payment of %s without a card."
+msgstr "ការបង់ដោយភាគីទីបី %s ដោយគ្មានកាត។"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model,name:chantrea_pharmacie_tiers_payant.model_chantrea_tiers_refus
+msgid "Third-party refusal"
+msgstr "ការបដិសេធរបស់ភាគីទីបី"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_res_company__chantrea_tiers_compte_perte_id model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_res_config_settings__chantrea_tiers_compte_perte_id
+msgid "Third-party refusals written off to"
+msgstr "ការបដិសេធរបស់ភាគីទីបី កត់ជាការខាតបង់ទៅ"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.actions.act_window,name:chantrea_pharmacie_tiers_payant.action_prises_en_charge model:ir.ui.menu,name:chantrea_pharmacie_tiers_payant.menu_prises_en_charge
+msgid "Third-party sales"
+msgstr "ការលក់ដែលភាគីទីបីបង់"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.actions.report,name:chantrea_pharmacie_tiers_payant.action_rapport_bordereau
+msgid "Third-party statement"
+msgstr "តារាងទូទាត់ភាគីទីបី"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.constraint,message:chantrea_pharmacie_tiers_payant.constraint_chantrea_adhesion_numero_unique
+msgid "This card is already recorded for this patient."
+msgstr "កាតនេះត្រូវបានកត់ត្រារួចហើយសម្រាប់អ្នកជំងឺនេះ។"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_bordereau__date_fin
+msgid "To"
+msgstr "ទៅ"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_tiers_payant.selection__chantrea_prise_en_charge__state__a_facturer model_terms:ir.ui.view,arch_db:chantrea_pharmacie_tiers_payant.prise_en_charge_view_search
+msgid "To bill"
+msgstr "ត្រូវចេញវិក្កយបត្រ"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_prise_en_charge__a_verifier model_terms:ir.ui.view,arch_db:chantrea_pharmacie_tiers_payant.prise_en_charge_view_search
+msgid "To check"
+msgstr "ត្រូវពិនិត្យ"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_tiers_payant.selection__chantrea_tiers_bordereau__state__draft
+msgid "To send"
+msgstr "ត្រូវផ្ញើ"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_bordereau__montant_total model_terms:ir.ui.view,arch_db:chantrea_pharmacie_tiers_payant.bordereau_view_form model_terms:ir.ui.view,arch_db:chantrea_pharmacie_tiers_payant.bordereau_view_list model_terms:ir.ui.view,arch_db:chantrea_pharmacie_tiers_payant.prise_en_charge_view_list
+msgid "Total"
+msgstr "សរុប"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_payant__type
+msgid "Type"
+msgstr "ប្រភេទ"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_tiers_payant.prise_en_charge_view_search
+msgid "Unpaid"
+msgstr "មិនទាន់បង់"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_adhesion__consomme_annee
+msgid "Used this year"
+msgstr "បានប្រើឆ្នាំនេះ"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,help:chantrea_pharmacie_tiers_payant.field_res_partner__chantrea_adhesions_pos model:ir.model.fields,help:chantrea_pharmacie_tiers_payant.field_res_users__chantrea_adhesions_pos
+msgid "Valid cards of the patient, for the till."
+msgstr "កាតដែលមានសុពលភាពរបស់អ្នកជំងឺ សម្រាប់ម៉ាស៊ីនគិតលុយ។"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_adhesion__date_debut
+msgid "Valid from"
+msgstr "មានសុពលភាពពី"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_adhesion__date_fin
+msgid "Valid until"
+msgstr "មានសុពលភាពរហូតដល់"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_adhesion__website_message_ids model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_prise_en_charge__website_message_ids model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_bordereau__website_message_ids model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_payant__website_message_ids
+msgid "Website Messages"
+msgstr "សារវែបសាយ"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,help:chantrea_pharmacie_tiers_payant.field_chantrea_adhesion__website_message_ids model:ir.model.fields,help:chantrea_pharmacie_tiers_payant.field_chantrea_prise_en_charge__website_message_ids model:ir.model.fields,help:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_bordereau__website_message_ids model:ir.model.fields,help:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_payant__website_message_ids
+msgid "Website communication history"
+msgstr "ប្រវត្តិទំនាក់ទំនងវែបសាយ"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_refus__type
+msgid "What to do"
+msgstr "ត្រូវធ្វើអ្វី"
+
+#. module: chantrea_pharmacie_tiers_payant
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_tiers_payant/static/src/js/tiers_payant.js:0
+msgid "Which card?"
+msgstr "កាតណា?"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_tiers_payant.selection__chantrea_tiers_refus__type__perte
+msgid "Write it off"
+msgstr "កត់ជាការខាតបង់"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_tiers_payant.selection__chantrea_prise_en_charge__refus_type__perte
+msgid "Written off"
+msgstr "បានលុបចោល"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_adhesion__plafond_annuel
+msgid "Yearly limit"
+msgstr "ដែនកំណត់ប្រចាំឆ្នាំ"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tiers_payant.field_chantrea_tiers_payant__plafond_annuel
+msgid "Yearly limit per member"
+msgstr "ដែនកំណត់ប្រចាំឆ្នាំក្នុងមួយសមាជិក"
+
+#. module: chantrea_pharmacie_tiers_payant
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tiers_payant/models/adhesion.py:0
+msgid "Yearly limit reached: %s left."
+msgstr "ដល់ដែនកំណត់ប្រចាំឆ្នាំ៖ នៅសល់ %s។"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_tiers_payant.organisme_view_form
+msgid "e.g. Angkor Health Insurance"
+msgstr "ឧ. Angkor Health Insurance"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_tiers_payant.refus_view_form
+msgid "e.g. card expired, medicine not covered by the contract"
+msgstr "ឧ. កាតផុតកំណត់ ឱសថមិនត្រូវបានធានាដោយកិច្ចសន្យា"
+
+#. module: chantrea_pharmacie_tiers_payant
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tiers_payant/models/bordereau.py:0
+msgid "id"
+msgstr "id"
+
+#. module: chantrea_pharmacie_tiers_payant
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tiers_payant/models/organisme.py:0
+msgid "tiers_id"
+msgstr "tiers_id"
+
+#. module: chantrea_pharmacie_tiers_payant
+#: model:mail.template,subject:chantrea_pharmacie_tiers_payant.mail_bordereau
+msgid "{{ object.pharmacie_id.name }} – {{ object.name }}"
+msgstr "{{ object.pharmacie_id.name }} – {{ object.name }}"

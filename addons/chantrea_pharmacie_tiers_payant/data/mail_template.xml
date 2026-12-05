@@ -5,6 +5,8 @@
         <field name="model_id" ref="model_chantrea_tiers_bordereau"/>
         <field name="subject">{{ object.pharmacie_id.name }} – {{ object.name }}</field>
         <field name="email_to">{{ object._email_destinataire() }}</field>
+        <!-- Dans la langue de l'organisme (son partenaire), pas dans celle de qui l'envoie. -->
+        <field name="lang">{{ object.tiers_id.partner_id.lang }}</field>
         <field name="report_template_ids" eval="[(4, ref('chantrea_pharmacie_tiers_payant.action_rapport_bordereau'))]"/>
         <field name="body_html" type="html">
 <div>
