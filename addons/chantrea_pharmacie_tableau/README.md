@@ -38,6 +38,12 @@ rappels, licence à renouveler ou expirée, ruptures, comptages à approuver, st
 depuis plus de 31 jours, clôtures à expliquer, espèces au-delà du seuil de dépôt.
 
 Graphique : chiffre d'affaires hors taxes des 13 mois qui finissent avec la période, par pharmacie.
+Les mois finis depuis plus d'un mois sont gardés (`chantrea.tableau.mois`, écrit par la page en sudo) :
+seuls le mois en cours et le précédent sont relus dans les ventes (lot 20). Une vente créée ou modifiée
+plus tard dans un mois gardé (caisse restée hors ligne, correction) fait oublier ce mois, relu à
+l'ouverture suivante. Valeur du stock : celle de
+l'écran *Stock value by pharmacy* (vue SQL), sauf les produits au coût FIFO ou valorisés par lot, dont la
+valeur est calculée par Odoo.
 Dates et noms des mois mis en forme par le serveur (Babel) : le Chrome de bureau n'a pas les données
 du khmer et retomberait sur la langue du système.
 

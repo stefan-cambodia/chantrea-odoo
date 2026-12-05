@@ -133,27 +133,40 @@ class ChantreaPrixFournisseur(models.Model):
             WINDOW w AS (PARTITION BY company_id, product_id)
             )""")
 
+    @api.model
+    def _marge(self, produit, societe, prix, memoire):
+        """(prix de vente hors taxes, marge, marge faible) d'un prix d'achat ; « memoire » : prix de vente déjà
+        calculés (plusieurs fournisseurs par médicament, taxes communes à beaucoup de médicaments)."""
+        if ("vente", produit.id, societe.id) not in memoire:
+            memoire["vente", produit.id, societe.id] = produit._chantrea_prix_vente_ht(societe, memoire) \
+                if produit else 0.0
+        vente = memoire["vente", produit.id, societe.id]
+        if vente <= 0 or prix <= 0:
+            return vente, 0.0, False
+        marge = (vente - prix) / vente * 100.0  # même calcul que product._chantrea_marge (D78)
+        return vente, marge, marge < societe.chantrea_achat_marge_min - 1e-9 or prix >= vente
+
     @api.depends("prix_reference", "dernier_prix", "tarif", "company_id")
     def _compute_marge(self):
-        ventes = {}  # prix de vente hors taxes, une fois par médicament et société (plusieurs fournisseurs)
+        memoire = {}
         for ligne in self:
-            produit = ligne.product_id
-            societe = ligne.company_id or self.env.company
-            seuil = societe.chantrea_achat_marge_min
-            prix = ligne.dernier_prix or ligne.tarif
-            if (produit, societe) not in ventes:
-                ventes[produit, societe] = produit._chantrea_prix_vente_ht(societe) if produit else 0.0
-            vente = ventes[produit, societe]
-            if vente <= 0 or prix <= 0:
-                ligne.prix_vente, ligne.marge, ligne.marge_faible = vente, 0.0, False
-                continue
-            marge = (vente - prix) / vente * 100.0  # même calcul que product._chantrea_marge (D78)
-            ligne.prix_vente, ligne.marge, ligne.marge_faible = vente, marge, marge < seuil - 1e-9 or prix >= vente
+            ligne.prix_vente, ligne.marge, ligne.marge_faible = self._marge(
+                ligne.product_id, ligne.company_id or self.env.company, ligne.dernier_prix or ligne.tarif, memoire)
 
     def _search_marge_faible(self, operator, value):
-        """D78 : médicaments dont le dernier prix d'achat d'un fournisseur laisse une marge sous le seuil."""
+        """D78 : médicaments dont le dernier prix d'achat d'un fournisseur laisse une marge sous le seuil. Lot 20 :
+        la vue entière est lue en tuples (30 000 lignes : 30 s par l'ORM lot par lot), pour les sociétés de
+        l'utilisateur ; la recherche qui suit applique ses règles d'accès."""
         if operator not in ("=", "!=") or not isinstance(value, bool):
             return NotImplemented
-        self.invalidate_model(["prix_vente", "marge", "marge_faible"])  # le seuil a pu changer
-        faibles = self.search([]).filtered("marge_faible").ids
+        self.env.flush_all()
+        self.env.cr.execute(f"""
+            SELECT id, product_id, company_id, COALESCE(NULLIF(dernier_prix, 0), tarif, 0)
+              FROM {self._table} WHERE company_id = ANY(%s)""", [self.env.companies.ids])
+        lignes = self.env.cr.fetchall()
+        produits = {p.id: p for p in self.env["product.product"].browse({l[1] for l in lignes})}
+        societes = {s.id: s for s in self.env["res.company"].browse({l[2] for l in lignes})}
+        memoire = {}
+        faibles = [ident for ident, produit, societe, prix in lignes
+                   if self._marge(produits[produit], societes[societe], prix, memoire)[2]]
         return Domain("id", "in" if (operator == "=") == value else "not in", faibles)

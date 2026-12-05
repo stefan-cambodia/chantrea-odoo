@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 12:35+0000\n"
+"POT-Creation-Date: 2026-12-05 18:14+0000\n"
 "PO-Revision-Date: 2026-12-04 12:35+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -116,11 +116,26 @@ msgid "Counted at closing, net"
 msgstr "Comptés à la clôture, en net"
 
 #. module: chantrea_pharmacie_tableau
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tableau.field_chantrea_tableau_mois__create_uid
+msgid "Created by"
+msgstr "Créé par"
+
+#. module: chantrea_pharmacie_tableau
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tableau.field_chantrea_tableau_mois__create_date
+msgid "Created on"
+msgstr "Créé le"
+
+#. module: chantrea_pharmacie_tableau
 #: model:ir.actions.client,name:chantrea_pharmacie_tableau.action_tableau_de_bord
 #: model:ir.ui.menu,name:chantrea_pharmacie_tableau.menu_tableau_de_bord
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_tableau.res_config_settings_view_form
 msgid "Dashboard"
 msgstr "Tableau de bord"
+
+#. module: chantrea_pharmacie_tableau
+#: model:ir.model,name:chantrea_pharmacie_tableau.model_chantrea_tableau_mois
+msgid "Dashboard: sales of a past month"
+msgstr "Tableau de bord : ventes d'un mois passé"
 
 #. module: chantrea_pharmacie_tableau
 #. odoo-javascript
@@ -130,6 +145,7 @@ msgstr "Jour"
 
 #. module: chantrea_pharmacie_tableau
 #: model:ir.model.fields,field_description:chantrea_pharmacie_tableau.field_chantrea_pharmacie__display_name
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tableau.field_chantrea_tableau_mois__display_name
 #: model:ir.model.fields,field_description:chantrea_pharmacie_tableau.field_res_company__display_name
 #: model:ir.model.fields,field_description:chantrea_pharmacie_tableau.field_res_config_settings__display_name
 msgid "Display Name"
@@ -176,6 +192,7 @@ msgstr ""
 
 #. module: chantrea_pharmacie_tableau
 #: model:ir.model.fields,field_description:chantrea_pharmacie_tableau.field_chantrea_pharmacie__id
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tableau.field_chantrea_tableau_mois__id
 #: model:ir.model.fields,field_description:chantrea_pharmacie_tableau.field_res_company__id
 #: model:ir.model.fields,field_description:chantrea_pharmacie_tableau.field_res_config_settings__id
 msgid "ID"
@@ -185,6 +202,16 @@ msgstr "ID"
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_tableau.courriel_resume
 msgid "Indicator"
 msgstr "Indicateur"
+
+#. module: chantrea_pharmacie_tableau
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tableau.field_chantrea_tableau_mois__write_uid
+msgid "Last Updated by"
+msgstr "Dernière modification par"
+
+#. module: chantrea_pharmacie_tableau
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tableau.field_chantrea_tableau_mois__write_date
+msgid "Last Updated on"
+msgstr "Dernière modification le"
 
 #. module: chantrea_pharmacie_tableau
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_tableau.courriel_resume
@@ -239,6 +266,7 @@ msgstr "Médicaments vendus ces 90 derniers jours, sans stock vendable"
 #. module: chantrea_pharmacie_tableau
 #. odoo-javascript
 #: code:addons/chantrea_pharmacie_tableau/static/src/tableau/tableau.js:0
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tableau.field_chantrea_tableau_mois__mois
 msgid "Month"
 msgstr "Mois"
 
@@ -259,6 +287,11 @@ msgstr "Période suivante"
 #: code:addons/chantrea_pharmacie_tableau/static/src/tableau/tableau.xml:0
 msgid "Nothing to report."
 msgstr "Rien à signaler."
+
+#. module: chantrea_pharmacie_tableau
+#: model:ir.model.constraint,message:chantrea_pharmacie_tableau.constraint_chantrea_tableau_mois_mois_unique
+msgid "One amount per pharmacy and month."
+msgstr "Un montant par pharmacie et par mois."
 
 #. module: chantrea_pharmacie_tableau
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_tableau.courriel_resume
@@ -304,6 +337,7 @@ msgstr "Pharmacies : résumé hebdomadaire par courriel"
 #. odoo-javascript
 #: code:addons/chantrea_pharmacie_tableau/static/src/tableau/tableau.xml:0
 #: model:ir.model,name:chantrea_pharmacie_tableau.model_chantrea_pharmacie
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tableau.field_chantrea_tableau_mois__pharmacie_id
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_tableau.courriel_resume
 msgid "Pharmacy"
 msgstr "Pharmacie"
@@ -352,6 +386,11 @@ msgid "Sales count"
 msgstr "Nombre de ventes"
 
 #. module: chantrea_pharmacie_tableau
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tableau.field_chantrea_tableau_mois__montant
+msgid "Sales excl. taxes"
+msgstr "Ventes hors taxes"
+
+#. module: chantrea_pharmacie_tableau
 #. odoo-python
 #: code:addons/chantrea_pharmacie_tableau/models/tableau.py:0
 msgid "Stock and incoming last less than the supplier lead time"
@@ -390,6 +429,11 @@ msgstr "Cocher mes pharmacies"
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_tableau.courriel_resume
 msgid "Tickets"
 msgstr "Tickets"
+
+#. module: chantrea_pharmacie_tableau
+#: model:ir.model.fields,field_description:chantrea_pharmacie_tableau.field_chantrea_tableau_mois__fuseau
+msgid "Time zone"
+msgstr "Fuseau horaire"
 
 #. module: chantrea_pharmacie_tableau
 #. odoo-javascript

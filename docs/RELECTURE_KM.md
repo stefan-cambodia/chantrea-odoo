@@ -13,7 +13,7 @@ Les noms de pays ne sont pas listés : ils viennent du référentiel Unicode CLD
 Ordre conseillé : parties 1 et 2 d'abord (ce que chaque client voit sur ses documents
 et sur l'accueil), puis la partie 3.
 
-**0 / 2895 textes relus.**
+**0 / 2899 textes relus.**
 
 ## 1. Documents imprimés et pages Chantrea
 
@@ -132,7 +132,7 @@ Libellés des devis, factures, rapports d'intervention, tickets de caisse et pag
 
 Catégories de tickets, courriels, accueil de l'espace client… À corriger dans `addons/<module>/i18n/km.po`.
 
-0 / 2250 textes relus.
+0 / 2254 textes relus.
 
 | Statut | Khmer | Anglais | Module(s) |
 |---|---|---|---|
@@ -2161,6 +2161,7 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | ធៀបនឹង៖ | Compared with: | home |
 | ⏳ à relire | រាប់ពេលបិទម៉ាស៊ីនគិតលុយ គិតសុទ្ធ | Counted at closing, net | home |
 | ⏳ à relire | ផ្ទាំងគ្រប់គ្រង | Dashboard | home |
+| ⏳ à relire | ផ្ទាំងគ្រប់គ្រង៖ ការលក់នៃខែមុន | Dashboard: sales of a past month | home |
 | ⏳ à relire | ថ្ងៃ | Day | home |
 | ⏳ à relire | រៀងរាល់ថ្ងៃច័ន្ទ ម៉ោង 7:00 (ម៉ោងកម្ពុជា)៖ សប្តាហ៍មុន ធៀបនឹងសប្តាហ៍មុននោះ និងសប្តាហ៍ដូចគ្នាកាលពីឆ្នាំមុន។ អ្នកគ្រប់គ្រងទទួលបានឱសថស្ថានទាំងអស់របស់ខ្លួន ឱសថការីទទួលខុសត្រូវម្នាក់ៗទទួលបានឱសថស្ថានរបស់ខ្លួន ជាភាសារបស់ខ្លួន។ | Every Monday at 7:00 (Cambodia time): the past week compared with the week before and the same week last year. Managers receive all their pharmacies, each responsible pharmacist their own pharmacy, in their language. | home |
 | ⏳ à relire | រៀងរាល់ថ្ងៃច័ន្ទ ម៉ោង 7:00 អ្នកគ្រប់គ្រងឱសថស្ថានទទួលបានសេចក្តីសង្ខេបនៃសប្តាហ៍មុនសម្រាប់ឱសថស្ថានទាំងអស់របស់ខ្លួន ហើយឱសថការីទទួលខុសត្រូវម្នាក់ៗទទួលបានសេចក្តីសង្ខេបនៃឱសថស្ថានរបស់ខ្លួន។ | Every Monday at 7:00, the pharmacy managers receive the summary of the past week for all their pharmacies, and each responsible pharmacist the one of their pharmacy. | home |
@@ -2176,6 +2177,7 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | សារធាតុញៀនមិនបានរាប់លើសពីមួយខែ | Narcotics not counted for more than a month | home |
 | ⏳ à relire | រយៈពេលបន្ទាប់ | Next period | home |
 | ⏳ à relire | គ្មានអ្វីត្រូវរាយការណ៍ទេ។ | Nothing to report. | home |
+| ⏳ à relire | ចំនួនទឹកប្រាក់មួយក្នុងមួយឱសថស្ថាន និងមួយខែ។ | One amount per pharmacy and month. | home |
 | ⏳ à relire | បើកផ្ទាំងគ្រប់គ្រង | Open the dashboard | home |
 | ⏳ à relire | អស់ស្តុក | Out of stock | home |
 | ⏳ à relire | បង្កាន់ដៃដែលបានបង់ មិនរាប់ការសងប្រាក់វិញ | Paid tickets, refunds excluded | home |
@@ -2189,10 +2191,12 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | ការលក់ (មិនរួមពន្ធ) | Sales (excl. tax) | home |
 | ⏳ à relire | ការលក់ (មិនរួមពន្ធ) 13 ខែចុងក្រោយ | Sales (excl. tax), last 13 months | home |
 | ⏳ à relire | ចំនួនការលក់ | Sales count | home |
+| ⏳ à relire | ការលក់ (មិនរួមពន្ធ) | Sales excl. taxes | home |
 | ⏳ à relire | ស្តុក និងទំនិញកំពុងមកដល់ មិនគ្រប់គ្រាន់ដល់រយៈពេលដឹកជញ្ជូនរបស់អ្នកផ្គត់ផ្គង់ | Stock and incoming last less than the supplier lead time | home |
 | ⏳ à relire | ផ្ទាំងគ្រប់គ្រងនេះសម្រាប់តែអ្នកគ្រប់គ្រងឱសថស្ថាន និងឱសថការីទទួលខុសត្រូវ។ | The dashboard is for pharmacy managers and responsible pharmacists. | home |
 | ⏳ à relire | ធីកឱសថស្ថានរបស់ខ្ញុំ | Tick my pharmacies | home |
 | ⏳ à relire | បង្កាន់ដៃ | Tickets | home |
+| ⏳ à relire | ល្វែងម៉ោង | Time zone | home |
 | ⏳ à relire | ត្រូវពិនិត្យ | To look at | home |
 | ⏳ à relire | ថ្ងៃនេះ | Today | home, mail |
 | ⏳ à relire | ការរាប់ស្តុកដែលបានផ្ទៀងផ្ទាត់ គិតតាមតម្លៃដើម | Validated stock counts, at cost | home |

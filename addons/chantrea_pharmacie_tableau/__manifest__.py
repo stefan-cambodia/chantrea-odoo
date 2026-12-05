@@ -10,6 +10,7 @@
     "license": "LGPL-3",
     "depends": ["chantrea_pharmacie_registres"],
     "data": [
+        "security/ir.model.access.csv",
         "views/tableau_views.xml",
         "views/res_config_settings_views.xml",
         "views/courriel.xml",

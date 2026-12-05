@@ -6,6 +6,8 @@ D77 : prix ramené à l'unité du médicament, ligne signalée quand un autre fo
 D78 : marge sur le prix de vente public sous un seuil : ligne signalée, prix acceptés par le manager
       à la confirmation (nom et date notés sur la commande).
 """
+from collections import defaultdict
+
 import logging
 from contextvars import ContextVar
 
@@ -220,7 +222,13 @@ class PurchaseOrderLine(models.Model):
         Prix = self.env["chantrea.prix.fournisseur"].sudo()
         Prix.invalidate_model()  # vue SQL : relue après les commandes confirmées dans la même transaction
         lignes = self.filtered(lambda l: l.product_id and not l.display_type)
-        autres = Prix.search([("product_id", "in", lignes.product_id.ids), ("prix_reference", ">", 0)])
+        autres = Prix.search_fetch([("product_id", "in", lignes.product_id.ids), ("prix_reference", ">", 0),
+                                    ("company_id", "in", lignes.order_id.company_id.ids)],
+                                   ["product_id", "partner_id", "company_id", "prix_reference"])
+        par_produit = defaultdict(lambda: Prix)  # (médicament, société) → prix des fournisseurs, lus une fois
+        for prix_fournisseur in autres:
+            par_produit[prix_fournisseur.product_id.id, prix_fournisseur.company_id.id] |= prix_fournisseur
+        memoire = {}  # prix de vente hors taxes : taxes filtrées une fois par médicament et société
         for ligne in self:
             valeurs = {"chantrea_prix_unite": 0.0, "chantrea_prix_vente": 0.0, "chantrea_marge": 0.0,
                        "chantrea_alerte_marge": False, "chantrea_meilleur_prix": 0.0,
@@ -234,10 +242,9 @@ class PurchaseOrderLine(models.Model):
                 prix = commande.currency_id._convert(prix, societe.currency_id, societe,
                                                      commande.date_order or fields.Date.context_today(ligne),
                                                      round=False) if commande.currency_id else prix
-                vente, marge, faible = produit._chantrea_marge(prix, societe)
+                vente, marge, faible = produit._chantrea_marge(prix, societe, memoire)
                 fournisseur = commande.partner_id.commercial_partner_id
-                concurrents = autres.filtered(lambda p: p.product_id == produit and p.partner_id != fournisseur
-                                              and p.company_id == societe)
+                concurrents = par_produit[produit.id, societe.id].filtered(lambda p: p.partner_id != fournisseur)
                 meilleur = concurrents.sorted("prix_reference")[:1]
                 ecart = societe.chantrea_achat_ecart_prix / 100.0
                 valeurs.update({

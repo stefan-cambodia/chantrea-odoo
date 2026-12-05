@@ -4,6 +4,7 @@ import logging
 from collections import defaultdict
 from datetime import datetime, time, timedelta
 
+import psycopg2
 import pytz
 from babel.dates import format_interval, format_skeleton
 from dateutil.relativedelta import relativedelta
@@ -213,26 +214,33 @@ class ChantreaPharmacie(models.Model):
     def _valeur_du_stock(self, pharmacies):
         """{pharmacie: valeur du stock}. Odoo calcule la valeur quant par quant, en Python (champ non stocké) :
         25 s pour une pharmacie de 1 500 médicaments (lot 16, PERFORMANCES.md). Au coût standard ou moyen, elle vaut
-        quantité × coût du produit dans la branche : quantités regroupées par produit, une lecture des coûts par
-        branche. Un produit au coût FIFO garde le calcul d'Odoo."""
+        quantité × coût du produit dans la branche : lue dans la vue « Stock value by pharmacy » (lot 20 : même
+        chiffre que cet écran, en une requête). Un produit au coût FIFO ou valorisé par lot garde le calcul d'Odoo."""
         Quant = self.env["stock.quant"].sudo()
+        Produit = self.env["product.product"].sudo()
         domaine = [("chantrea_pharmacie_id", "in", pharmacies.ids), ("location_id.usage", "=", "internal"),
                    ("quantity", "!=", 0), ("owner_id", "=", False)]
+        par_lot = Produit.search([("lot_valuated", "=", True)])
+        categories = self.env["product.category"].sudo().search([])
+        fifo = {}  # société → produits valorisés par Odoo
+        for societe in pharmacies.company_id:
+            categories_fifo = categories.with_company(societe).filtered(lambda c: c.property_cost_method == "fifo")
+            fifo[societe] = par_lot | (Produit.search([("categ_id", "in", categories_fifo.ids)])
+                                       if categories_fifo else Produit)
         valeurs = defaultdict(float)
-        par_pharmacie = defaultdict(dict)
-        for pharmacie, produit, quantite in Quant._read_group(
-                domaine, ["chantrea_pharmacie_id", "product_id"], ["quantity:sum"]):
-            par_pharmacie[pharmacie][produit] = quantite
-        for pharmacie, quantites in par_pharmacie.items():
-            produits = self.env["product.product"].sudo().browse([p.id for p in quantites]).with_company(
-                pharmacie.company_id)
-            categories_fifo = produits.categ_id.filtered(lambda c: c.property_cost_method == "fifo")
-            fifo = produits.filtered(lambda p: p.categ_id in categories_fifo or p.lot_valuated)
-            for produit in produits - fifo:
-                valeurs[pharmacie] += quantites[produit] * produit.standard_price
-            if fifo:
-                valeurs[pharmacie] += sum(Quant.search(domaine + [("chantrea_pharmacie_id", "=", pharmacie.id),
-                                                                  ("product_id", "in", fifo.ids)]).mapped("value"))
+        Valeur = self.env["chantrea.valeur.stock"].sudo()
+        sans_fifo = pharmacies.filtered(lambda p: not fifo[p.company_id])
+        for pharmacie, valeur in Valeur._read_group([("pharmacie_id", "in", sans_fifo.ids)], ["pharmacie_id"],
+                                                    ["valeur:sum"]):
+            valeurs[pharmacie] += valeur
+        for pharmacie in pharmacies - sans_fifo:
+            produits = fifo[pharmacie.company_id]
+            for (valeur,) in Valeur._read_group([("pharmacie_id", "=", pharmacie.id),
+                                                 ("product_id", "not in", produits.ids)], [], ["valeur:sum"]):
+                valeurs[pharmacie] += valeur
+            valeurs[pharmacie] += sum(Quant.with_company(pharmacie.company_id).search(
+                domaine + [("chantrea_pharmacie_id", "=", pharmacie.id), ("product_id", "in", produits.ids)]
+            ).mapped("value"))
         return valeurs
 
     @staticmethod
@@ -356,9 +364,44 @@ class ChantreaPharmacie(models.Model):
         return lignes
 
     def _graphique(self, pharmacies, fin):
-        """Chiffre d'affaires hors taxes des 13 mois qui finissent avec la période, par pharmacie."""
+        """Chiffre d'affaires hors taxes des 13 mois qui finissent avec la période, par pharmacie. Les mois finis
+        depuis plus d'un mois sont gardés (``chantrea.tableau.mois``) : seuls le mois en cours et le précédent sont
+        relus dans les lignes de vente (lot 20 : 13 mois de 10 pharmacies relus à chaque ouverture, plus de 2 s)."""
         mois = periodes.mois_du_graphique(fin)
         fuseau = self._fuseau_du_tableau()
+        limite = self._aujourd_hui_du_tableau().replace(day=1) - relativedelta(months=1)
+        finis = [jour for jour in mois if jour < limite]
+        Memoire = self.env["chantrea.tableau.mois"].sudo()
+        gardes = Memoire.search_fetch([("pharmacie_id", "in", pharmacies.ids), ("mois", "in", finis),
+                                       ("fuseau", "=", fuseau)], ["pharmacie_id", "mois", "montant"])
+        montants = {(g.pharmacie_id.id, g.mois): g.montant for g in gardes}
+        manquants = [jour for jour in finis if any((p.id, jour) not in montants for p in pharmacies)]
+        if manquants:
+            lus = self._ventes_par_mois(pharmacies, manquants[0], manquants[-1] + relativedelta(months=1), fuseau)
+            nouveaux = [{"pharmacie_id": p.id, "mois": jour, "fuseau": fuseau, "montant": lus.get((p.id, jour), 0.0)}
+                        for jour in manquants for p in pharmacies if (p.id, jour) not in montants]
+            try:
+                with self.env.cr.savepoint():
+                    Memoire.create(nouveaux)
+            except psycopg2.IntegrityError:  # gardés au même instant par un autre utilisateur
+                pass
+            montants.update({cle: valeur for cle, valeur in lus.items() if cle[1] in manquants})
+            for jour in manquants:
+                for p in pharmacies:
+                    montants.setdefault((p.id, jour), 0.0)
+        recents = [jour for jour in mois if jour >= limite]
+        if recents:
+            montants.update(self._ventes_par_mois(pharmacies, recents[0], recents[-1] + relativedelta(months=1),
+                                                  fuseau))
+        return {
+            "mois": [jour.isoformat() for jour in mois],
+            "series": [{"name": p.name, "valeurs": [round(montants.get((p.id, jour), 0.0), 2) for jour in mois]}
+                       for p in pharmacies],
+        }
+
+    def _ventes_par_mois(self, pharmacies, debut, fin, fuseau):
+        """{(pharmacie, premier jour du mois): chiffre d'affaires hors taxes} des mois de ``debut`` à ``fin``
+        (exclu)."""
         self.env.cr.execute("""
             SELECT c.chantrea_pharmacie_id,
                    date_trunc('month', o.date_order AT TIME ZONE 'UTC' AT TIME ZONE %s)::date,
@@ -369,14 +412,9 @@ class ChantreaPharmacie(models.Model):
               JOIN pos_config c ON c.id = s.config_id
              WHERE o.state IN %s AND o.date_order >= %s AND o.date_order < %s
                AND c.chantrea_pharmacie_id = ANY(%s)
-             GROUP BY 1, 2""", [fuseau, ETATS_VENDUS, self._instant_utc(mois[0]),
-                                self._instant_utc(mois[-1] + relativedelta(months=1)), pharmacies.ids])
-        montants = {(pharmacie_id, jour): montant for pharmacie_id, jour, montant in self.env.cr.fetchall()}
-        return {
-            "mois": [jour.isoformat() for jour in mois],
-            "series": [{"name": p.name, "valeurs": [round(montants.get((p.id, jour), 0.0), 2) for jour in mois]}
-                       for p in pharmacies],
-        }
+             GROUP BY 1, 2""", [fuseau, ETATS_VENDUS, self._instant_utc(debut), self._instant_utc(fin),
+                                pharmacies.ids])
+        return {(pharmacie_id, jour): montant for pharmacie_id, jour, montant in self.env.cr.fetchall()}
 
     def _points_attention(self, pharmacies, instantanes, courant):
         _ = self.env._
@@ -485,3 +523,18 @@ class ChantreaPharmacie(models.Model):
             "lignes": lignes, "du_jour": du_jour, "par_pharmacie": par_pharmacie, "attention": donnees["attention"],
             "libelles": donnees["libelles"], "url": url, "pharmacies": ", ".join(pharmacies), "couleurs": couleurs,
         })
+
+
+class ChantreaTableauMois(models.Model):
+    """Chiffre d'affaires hors taxes d'un mois fini d'une pharmacie, gardé pour le graphique du tableau de bord
+    (écrit en sudo par le tableau de bord ; un mois fini depuis plus d'un mois ne change plus)."""
+    _name = "chantrea.tableau.mois"
+    _description = "Dashboard: sales of a past month"
+
+    pharmacie_id = fields.Many2one("chantrea.pharmacie", string="Pharmacy", required=True, ondelete="cascade",
+                                   index=True)
+    mois = fields.Date(string="Month", required=True)
+    fuseau = fields.Char(string="Time zone", required=True)
+    montant = fields.Float(string="Sales excl. taxes")
+
+    _mois_unique = models.Constraint("UNIQUE(pharmacie_id, mois, fuseau)", "One amount per pharmacy and month.")

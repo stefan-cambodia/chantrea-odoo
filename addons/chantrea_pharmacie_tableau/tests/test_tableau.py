@@ -71,6 +71,26 @@ class TestTableau(VenteCaisseCase):
         self.assertFalse(annee["libelles"]["precedente"], "l'année n'a que l'an dernier")
         self.assertEqual(annee["libelles"]["periode"], str(fields.Date.today().year))
 
+    def test_graphique_mois_finis_gardes(self):
+        """Lot 20 : les mois finis depuis plus d'un mois sont gardés, le mois en cours et le précédent relus."""
+        an_dernier = self.commande([self.ligne(self.paracetamol, self.lots[(self.paracetamol, "LOIN")], quantite=20)])
+        an_dernier.date_order = fields.Datetime.now() - relativedelta(years=1)
+        premier = self.tableau(self.manager, pharmacie_id=self.pp.id)["graphique"]
+        gardes = self.env["chantrea.tableau.mois"].search([("pharmacie_id", "=", self.pp.id)])
+        self.assertEqual(len(gardes), 11, "13 mois moins le mois en cours et le précédent")
+        self.assertAlmostEqual(sum(gardes.mapped("montant")), 1.0)
+        self.commande([self.ligne(self.paracetamol, self.lots[(self.paracetamol, "LOIN")], quantite=10)])
+        second = self.tableau(self.manager, pharmacie_id=self.pp.id)["graphique"]
+        self.assertEqual(second["series"][0]["valeurs"][:-1], premier["series"][0]["valeurs"][:-1])
+        self.assertAlmostEqual(second["series"][0]["valeurs"][-1] - premier["series"][0]["valeurs"][-1], 0.5,
+                               msg="le mois en cours est relu")
+        self.assertEqual(len(self.env["chantrea.tableau.mois"].search([("pharmacie_id", "=", self.pp.id)])), 11)
+        # Une vente arrivée en retard dans un mois gardé (caisse restée hors ligne) : le mois est relu.
+        tardive = self.commande([self.ligne(self.paracetamol, self.lots[(self.paracetamol, "LOIN")], quantite=10)])
+        tardive.date_order = an_dernier.date_order
+        troisieme = self.tableau(self.manager, pharmacie_id=self.pp.id)["graphique"]
+        self.assertAlmostEqual(sum(troisieme["series"][0]["valeurs"]) - sum(second["series"][0]["valeurs"]), 0.5)
+
     def test_pertes_ecarts_de_caisse_et_consolide(self):
         destruction = self.env["chantrea.destruction"].create({
             "pharmacie_id": self.pp.id, "temoin": "Témoin",
@@ -86,6 +106,20 @@ class TestTableau(VenteCaisseCase):
         self.assertIn("1", caisse["detail"])
         self.assertEqual([ligne["id"] for ligne in donnees["par_pharmacie"]], [self.pp.id, self.sr.id])
         self.assertTrue(any("cash closing" in point["texte"] for point in donnees["attention"]))
+
+    def test_valeur_du_stock_avec_un_produit_fifo(self):
+        """Lot 20 : valeur lue dans la vue « Stock value by pharmacy », sauf les produits au coût FIFO (calcul
+        d'Odoo) ; le total reste celui d'Odoo, quant par quant."""
+        categorie = self.env["product.category"].create({"name": "FIFO (test)"})
+        categorie.with_company(self.pp.company_id).property_cost_method = "fifo"
+        self.paracetamol.categ_id = categorie
+        donnees = self.tableau(self.manager, pharmacie_id=self.pp.id)
+        quants = self.env["stock.quant"].with_company(self.pp.company_id).search([
+            ("chantrea_pharmacie_id", "=", self.pp.id), ("location_id.usage", "=", "internal"),
+            ("quantity", "!=", 0)])
+        self.assertTrue(quants.filtered(lambda q: q.product_id == self.paracetamol))
+        self.assertAlmostEqual(self.tuile(donnees, "valeur_stock", "instantanes")["valeur"],
+                               sum(quants.mapped("value")), places=2)
 
     def test_au_jour_et_points_attention(self):
         donnees = self.tableau(self.pharmacien_pp)

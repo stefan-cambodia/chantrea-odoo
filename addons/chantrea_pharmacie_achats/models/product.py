@@ -4,19 +4,34 @@ from odoo import models
 class ProductProduct(models.Model):
     _inherit = "product.product"
 
-    def _chantrea_prix_vente_ht(self, societe):
-        """Prix de vente public à l'unité du médicament, hors taxes (taxes de vente de la société)."""
+    def _chantrea_prix_vente_ht(self, societe, memoire=None):
+        """Prix de vente public à l'unité du médicament, hors taxes (taxes de vente de la société).
+        « memoire » (dict) : partagé entre les appels d'un même calcul, il évite de refaire le filtre des taxes et le
+        calcul hors taxes pour chaque médicament et chaque pharmacie (le résultat ne dépend que des taxes et du prix
+        quand elles sont en pourcentage)."""
         self.ensure_one()
-        produit = self.with_company(societe)
-        taxes = produit.taxes_id._filter_taxes_by_company(societe)
+        memoire = {} if memoire is None else memoire
+        # Taxes et prix public : communs aux sociétés (les taxes sont filtrées ci-dessous), lus une fois par produit.
+        if ("produit", self.id) not in memoire:
+            memoire["produit", self.id] = (self.taxes_id, self.lst_price)
+        toutes, prix = memoire["produit", self.id]
+        cle_taxes = ("taxes", tuple(toutes.ids), societe.id)
+        if cle_taxes not in memoire:
+            memoire[cle_taxes] = toutes._filter_taxes_by_company(societe)
+        taxes = memoire[cle_taxes]
         if not taxes or not any(taxes.mapped("price_include")):
-            return produit.lst_price  # taxes en sus du prix : il est déjà hors taxes
-        return taxes.compute_all(produit.lst_price, currency=societe.currency_id, product=produit)["total_excluded"]
+            return prix  # taxes en sus du prix : il est déjà hors taxes
+        if not all(t.amount_type in ("percent", "division") for t in taxes):
+            return taxes.compute_all(prix, currency=societe.currency_id, product=self)["total_excluded"]
+        cle = ("ht", tuple(taxes.ids), prix, societe.currency_id.id)
+        if cle not in memoire:
+            memoire[cle] = taxes.compute_all(prix, currency=societe.currency_id, product=self)["total_excluded"]
+        return memoire[cle]
 
-    def _chantrea_marge(self, prix_achat, societe):
+    def _chantrea_marge(self, prix_achat, societe, memoire=None):
         """D78 : (prix de vente hors taxes, marge en %, marge sous le seuil). Sans prix de vente : pas d'alerte."""
         self.ensure_one()
-        vente = self._chantrea_prix_vente_ht(societe)
+        vente = self._chantrea_prix_vente_ht(societe, memoire)
         if vente <= 0 or prix_achat <= 0:
             return vente, 0.0, False
         marge = (vente - prix_achat) / vente * 100.0
