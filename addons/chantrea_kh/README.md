@@ -23,6 +23,10 @@ nom, logo, groupes et réglages de la société sont dans `chantrea_base`.
   `post_load`, textes de la base importés à l'installation du module, après chaque rechargement des traductions
   d'un module d'Odoo et après le plan comptable. Une traduction d'Odoo fausse est remplacée par la nôtre.
   Fournisseurs : `chantrea_portail` (espace client) et `chantrea_pharmacie` (écrans du personnel).
+- `static/src/js/dates_khmeres.js` : Chrome sur ordinateur n'a pas les données de date khmères ; les écrans en
+  khmer affichaient les mois « M12 » (ou en anglais). Dans ce cas seulement, `Intl.DateTimeFormat` et
+  `Date.toLocale…String` sont enveloppés : noms khmers des mois et des jours (ceux de `outils_km.py`), ordre
+  jour-mois-année, AM/PM. Back-office, site/portail et caisse ; tests Node `tests/dates_khmeres.test.mjs`.
 
 ## Configuration
 
