@@ -9858,11 +9858,10 @@ msgstr "លុបការមើលជាមុនទាំងអស់"
 msgid "Deleted document"
 msgstr "ឯកសារដែលបានលុប"
 
-#. module: mail, sale, sale_stock, stock
-#. odoo-javascript
-#: model:ir.model.fields.selection,name:mail.selection__mail_notification__notification_status__sent code:addons/mail/static/src/core/common/notification_model.js:0 model:ir.model.fields,field_description:sale.field_sale_order_line__qty_delivered_at_date model_terms:ir.ui.view,arch_db:sale.view_order_form model_terms:ir.ui.view,arch_db:sale_stock.portal_my_orders model_terms:ir.ui.view,arch_db:stock.report_delivery_document
+#. module: sale, sale_stock, stock
+#: model:ir.model.fields,field_description:sale.field_sale_order_line__qty_delivered_at_date model_terms:ir.ui.view,arch_db:sale.view_order_form model_terms:ir.ui.view,arch_db:sale_stock.portal_my_orders model_terms:ir.ui.view,arch_db:stock.report_delivery_document
 msgid "Delivered"
-msgstr "បានដឹកដល់"
+msgstr "បានដឹកជញ្ជូន"
 
 #. module: mail
 #. odoo-javascript

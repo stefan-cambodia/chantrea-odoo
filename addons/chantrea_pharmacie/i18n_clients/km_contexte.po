@@ -16,6 +16,12 @@ msgstr "ស្ថានភាព"
 msgid "Schedule"
 msgstr "កំណត់ពេល"
 
+#. module: mail
+#. odoo-javascript
+#: model:ir.model.fields.selection,name:mail.selection__mail_notification__notification_status__sent code:addons/mail/static/src/core/common/notification_model.js:0
+msgid "Delivered"
+msgstr "បានដឹកដល់"
+
 #. module: point_of_sale
 #. odoo-javascript
 #: code:addons/point_of_sale/static/src/app/screens/receipt_screen/receipt_screen.xml:0

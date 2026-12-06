@@ -3080,7 +3080,7 @@ Pages standard de l'espace client, fenêtres et courriels d'Odoo et des modules 
 | ⏳ à relire | កំពុងរង់ចាំមកដល់ | Awaiting arrival | sale_stock |
 | ⏳ à relire | កំពុងរៀបចំ | Preparation | sale_stock |
 | ⏳ à relire | បានដឹកចេញ | Shipped | sale_stock |
-| ⏳ à relire | បានដឹកជញ្ជូន | Delivered | sale_stock |
+| ⏳ à relire | បានដឹកជញ្ជូន | Delivered | sale, sale_stock |
 | ⏳ à relire | ការដឹកជញ្ជូនចុងក្រោយ | Last Delivery Orders | sale_stock |
 | ⏳ à relire | មិនទាន់ដឹកជញ្ជូន | Not Delivered | sale_stock |
 | ⏳ à relire | បានដឹកជញ្ជូនមួយផ្នែក | Partially Delivered | sale_stock |
