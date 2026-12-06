@@ -19,6 +19,17 @@ registry.category("web_tour.tours").add("ChantreaEquipes", {
             { content: "proposition de pointer", trigger: ".modal:contains(is not checked in)" },
             Dialog.confirm("Ok"),
             {
+                content: "Dara choisie d'office dans la liste (pas la première option)",
+                trigger: ".chantrea-pointage-dialog select",
+                run() {
+                    const liste = document.querySelector(".chantrea-pointage-dialog select");
+                    const choisie = liste.options[liste.selectedIndex]?.text || "";
+                    if (!choisie.includes("Dara")) {
+                        throw new Error(`Employé affiché : ${choisie}`);
+                    }
+                },
+            },
+            {
                 content: "code de Dara",
                 trigger: ".chantrea-pointage-dialog #chantrea_pointage_code",
                 run: "edit 112233",

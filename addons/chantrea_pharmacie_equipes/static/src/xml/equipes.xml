@@ -42,10 +42,13 @@
             <div class="chantrea-pointage-dialog d-flex flex-column gap-3">
                 <div>
                     <label class="form-label mb-0" for="chantrea_pointage_employe">Employee</label>
-                    <select id="chantrea_pointage_employe" class="form-select" t-model="state.employe_id">
+                    <select id="chantrea_pointage_employe" class="form-select"
+                            t-on-change="(ev) => this.state.employe_id = ev.target.value">
                         <!-- « personne » et non « employe » : le composant a un accesseur « employe ». -->
+                        <!-- « selected » explicite (pas de t-model) : sinon la première option s'affiche à l'ouverture. -->
                         <option t-foreach="props.employes" t-as="personne" t-key="personne.id"
-                                t-att-value="personne.id" t-esc="personne.name"/>
+                                t-att-value="personne.id" t-att-selected="'' + personne.id === state.employe_id"
+                                t-esc="personne.name"/>
                     </select>
                 </div>
                 <div t-if="employe" class="text-muted">
