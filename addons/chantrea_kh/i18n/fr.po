@@ -32,21 +32,11 @@ msgstr "Alias d'envoi par défaut"
 
 #. module: chantrea_kh
 #: model:ir.model.fields,help:chantrea_kh.field_mail_alias_domain__default_from
-msgid ""
-"Default from when it does not match outgoing server filters. Can be either a"
-" local-part e.g. 'notifications' either a complete email address e.g. "
-"'notifications@example.com' to override all outgoing emails."
-msgstr ""
-"Par défaut lorsqu'il n'y a pas de correspondance avec les filtres sortants "
-"du serveur. Il peut s'agir d'une partie locale, par ex. 'notifications' ou "
-"d'une adresse e-mail complète, par ex. 'notifications@example.com' pour "
-"outrepasser tous les e-mails sortants."
+msgid "Default from when it does not match outgoing server filters. Can be either a local-part e.g. 'notifications' either a complete email address e.g. 'notifications@example.com' to override all outgoing emails."
+msgstr "Par défaut lorsqu'il n'y a pas de correspondance avec les filtres sortants du serveur. Il peut s'agir d'une partie locale, par ex. 'notifications' ou d'une adresse e-mail complète, par ex. 'notifications@example.com' pour outrepasser tous les e-mails sortants."
 
 #. module: chantrea_kh
-#: model:ir.model.fields,field_description:chantrea_kh.field_account_chart_template__display_name
-#: model:ir.model.fields,field_description:chantrea_kh.field_ir_actions_report__display_name
-#: model:ir.model.fields,field_description:chantrea_kh.field_mail_alias_domain__display_name
-#: model:ir.model.fields,field_description:chantrea_kh.field_res_partner_bank__display_name
+#: model:ir.model.fields,field_description:chantrea_kh.field_account_chart_template__display_name model:ir.model.fields,field_description:chantrea_kh.field_ir_actions_report__display_name model:ir.model.fields,field_description:chantrea_kh.field_mail_alias_domain__display_name model:ir.model.fields,field_description:chantrea_kh.field_res_partner_bank__display_name
 msgid "Display Name"
 msgstr "Nom d'affichage"
 
@@ -56,12 +46,9 @@ msgid "Email Domain"
 msgstr "Domaine de messagerie"
 
 #. module: chantrea_kh
-#: model:ir.model.fields,field_description:chantrea_kh.field_account_chart_template__id
-#: model:ir.model.fields,field_description:chantrea_kh.field_ir_actions_report__id
-#: model:ir.model.fields,field_description:chantrea_kh.field_mail_alias_domain__id
-#: model:ir.model.fields,field_description:chantrea_kh.field_res_partner_bank__id
+#: model:ir.model.fields,field_description:chantrea_kh.field_account_chart_template__id model:ir.model.fields,field_description:chantrea_kh.field_ir_actions_report__id model:ir.model.fields,field_description:chantrea_kh.field_mail_alias_domain__id model:ir.model.fields,field_description:chantrea_kh.field_res_partner_bank__id
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: chantrea_kh
 #: model:ir.model,name:chantrea_kh.model_ir_actions_report

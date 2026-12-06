@@ -1,0 +1,79 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* chantrea_kh
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20261112\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-06 06:12+0000\n"
+"PO-Revision-Date: 2026-12-06 06:12+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: chantrea_kh
+#: model:ir.model,name:chantrea_kh.model_account_chart_template
+msgid "Account Chart Template"
+msgstr ""
+
+#. module: chantrea_kh
+#: model:ir.model,name:chantrea_kh.model_res_partner_bank
+msgid "Bank Accounts"
+msgstr ""
+
+#. module: chantrea_kh
+#: model:ir.model,name:chantrea_kh.model_chantrea_traductions_odoo
+msgid "Chantrea: translations of Odoo/OCA texts missing in their modules"
+msgstr ""
+
+#. module: chantrea_kh
+#: model:ir.model.fields,field_description:chantrea_kh.field_mail_alias_domain__default_from
+msgid "Default From Alias"
+msgstr ""
+
+#. module: chantrea_kh
+#: model:ir.model.fields,help:chantrea_kh.field_mail_alias_domain__default_from
+msgid ""
+"Default from when it does not match outgoing server filters. Can be either a"
+" local-part e.g. 'notifications' either a complete email address e.g. "
+"'notifications@example.com' to override all outgoing emails."
+msgstr ""
+
+#. module: chantrea_kh
+#: model:ir.model.fields,field_description:chantrea_kh.field_account_chart_template__display_name
+#: model:ir.model.fields,field_description:chantrea_kh.field_chantrea_traductions_odoo__display_name
+#: model:ir.model.fields,field_description:chantrea_kh.field_ir_actions_report__display_name
+#: model:ir.model.fields,field_description:chantrea_kh.field_ir_module_module__display_name
+#: model:ir.model.fields,field_description:chantrea_kh.field_mail_alias_domain__display_name
+#: model:ir.model.fields,field_description:chantrea_kh.field_res_partner_bank__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: chantrea_kh
+#: model:ir.model,name:chantrea_kh.model_mail_alias_domain
+msgid "Email Domain"
+msgstr ""
+
+#. module: chantrea_kh
+#: model:ir.model.fields,field_description:chantrea_kh.field_account_chart_template__id
+#: model:ir.model.fields,field_description:chantrea_kh.field_chantrea_traductions_odoo__id
+#: model:ir.model.fields,field_description:chantrea_kh.field_ir_actions_report__id
+#: model:ir.model.fields,field_description:chantrea_kh.field_ir_module_module__id
+#: model:ir.model.fields,field_description:chantrea_kh.field_mail_alias_domain__id
+#: model:ir.model.fields,field_description:chantrea_kh.field_res_partner_bank__id
+msgid "ID"
+msgstr ""
+
+#. module: chantrea_kh
+#: model:ir.model,name:chantrea_kh.model_ir_module_module
+msgid "Module"
+msgstr ""
+
+#. module: chantrea_kh
+#: model:ir.model,name:chantrea_kh.model_ir_actions_report
+msgid "Report Action"
+msgstr ""

@@ -1,0 +1,408 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* chantrea_kh_facture
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20261112\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-06 06:12+0000\n"
+"PO-Revision-Date: 2026-12-06 06:12+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: chantrea_kh_facture
+#. odoo-python
+#: code:addons/chantrea_kh_facture/models/res_config_settings.py:0
+msgid ""
+"%(count)s new rate(s) recorded. Rate in force: %(rate)s KHR (%(date)s)."
+msgstr ""
+
+#. module: chantrea_kh_facture
+#. odoo-python
+#: code:addons/chantrea_kh_facture/models/res_currency_rate.py:0
+msgid ""
+"%(origine)s shows a rate (%(rate)s) dated %(date)s, which is in the future: "
+"ignored."
+msgstr ""
+
+#. module: chantrea_kh_facture
+#. odoo-python
+#: code:addons/chantrea_kh_facture/models/account_move.py:0
+msgid ""
+"A VAT invoice requires the customer's VAT number (VATTIN).\n"
+"Enter it on the customer « %(partner)s », or choose « Commercial invoice »."
+msgstr ""
+
+#. module: chantrea_kh_facture
+#: model_terms:ir.ui.view,arch_db:chantrea_kh_facture.view_move_form
+msgid "Amounts in riels"
+msgstr ""
+
+#. module: chantrea_kh_facture
+#: model_terms:ir.ui.view,arch_db:chantrea_kh_facture.view_move_form
+msgid "Cambodia"
+msgstr ""
+
+#. module: chantrea_kh_facture
+#: model:ir.model.fields,field_description:chantrea_kh_facture.field_account_bank_statement_line__chantrea_type_facture
+#: model:ir.model.fields,field_description:chantrea_kh_facture.field_account_move__chantrea_type_facture
+msgid "Cambodian invoice type"
+msgstr ""
+
+#. module: chantrea_kh_facture
+#: model:ir.actions.server,name:chantrea_kh_facture.cron_taux_du_jour_ir_actions_server
+msgid "Chantrea: official USD/KHR rate of the day"
+msgstr ""
+
+#. module: chantrea_kh_facture
+#. odoo-python
+#: code:addons/chantrea_kh_facture/models/account_move.py:0
+msgid "Choose the Cambodian invoice type (VAT or commercial) for %(name)s."
+msgstr ""
+
+#. module: chantrea_kh_facture
+#: model:ir.model.fields.selection,name:chantrea_kh_facture.selection__account_move__chantrea_type_facture__commerciale
+msgid "Commercial invoice"
+msgstr ""
+
+#. module: chantrea_kh_facture
+#: model:ir.model,name:chantrea_kh_facture.model_res_company
+msgid "Companies"
+msgstr ""
+
+#. module: chantrea_kh_facture
+#: model:ir.model.fields,field_description:chantrea_kh_facture.field_res_company__chantrea_nom_km
+#: model:ir.model.fields,field_description:chantrea_kh_facture.field_res_config_settings__chantrea_nom_km
+#: model_terms:ir.ui.view,arch_db:chantrea_kh_facture.res_config_settings_view_form
+msgid "Company name in Khmer"
+msgstr ""
+
+#. module: chantrea_kh_facture
+#: model:ir.model,name:chantrea_kh_facture.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: chantrea_kh_facture
+#: model:ir.model,name:chantrea_kh_facture.model_res_partner
+msgid "Contact"
+msgstr ""
+
+#. module: chantrea_kh_facture
+#. odoo-python
+#: code:addons/chantrea_kh_facture/models/res_currency_rate.py:0
+msgid "Could not read the rate from %(origine)s: %(error)s"
+msgstr ""
+
+#. module: chantrea_kh_facture
+#: model:ir.model,name:chantrea_kh_facture.model_res_currency_rate
+msgid "Currency Rate"
+msgstr ""
+
+#. module: chantrea_kh_facture
+#. odoo-python
+#: code:addons/chantrea_kh_facture/models/account_move.py:0
+msgid "Customer invoices must be in US dollars or riels (%(name)s)."
+msgstr ""
+
+#. module: chantrea_kh_facture
+#: model_terms:ir.ui.view,arch_db:chantrea_kh_facture.vue_taux_khr_liste
+msgid "Date"
+msgstr ""
+
+#. module: chantrea_kh_facture
+#: model:ir.model.fields,field_description:chantrea_kh_facture.field_account_move__display_name
+#: model:ir.model.fields,field_description:chantrea_kh_facture.field_res_company__display_name
+#: model:ir.model.fields,field_description:chantrea_kh_facture.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:chantrea_kh_facture.field_res_currency_rate__display_name
+#: model:ir.model.fields,field_description:chantrea_kh_facture.field_res_partner__display_name
+#: model:ir.model.fields,field_description:chantrea_kh_facture.field_sale_order__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: chantrea_kh_facture
+#: model_terms:ir.ui.view,arch_db:chantrea_kh_facture.view_move_form
+msgid "Exchange rate"
+msgstr ""
+
+#. module: chantrea_kh_facture
+#: model:ir.model.fields,field_description:chantrea_kh_facture.field_res_company__chantrea_taux_alerte_user_id
+#: model:ir.model.fields,field_description:chantrea_kh_facture.field_res_config_settings__chantrea_taux_alerte_user_id
+msgid "Exchange rate alerts sent to"
+msgstr ""
+
+#. module: chantrea_kh_facture
+#: model:ir.model.fields.selection,name:chantrea_kh_facture.selection__account_move__chantrea_taux_source__gdt
+#: model:ir.model.fields.selection,name:chantrea_kh_facture.selection__res_currency_rate__chantrea_source__gdt
+msgid "GDT"
+msgstr ""
+
+#. module: chantrea_kh_facture
+#: model:ir.model.fields.selection,name:chantrea_kh_facture.selection__res_company__chantrea_taux_source__gdt
+msgid "GDT (General Department of Taxation)"
+msgstr ""
+
+#. module: chantrea_kh_facture
+#: model:ir.model.fields,field_description:chantrea_kh_facture.field_account_move__id
+#: model:ir.model.fields,field_description:chantrea_kh_facture.field_res_company__id
+#: model:ir.model.fields,field_description:chantrea_kh_facture.field_res_config_settings__id
+#: model:ir.model.fields,field_description:chantrea_kh_facture.field_res_currency_rate__id
+#: model:ir.model.fields,field_description:chantrea_kh_facture.field_res_partner__id
+#: model:ir.model.fields,field_description:chantrea_kh_facture.field_sale_order__id
+msgid "ID"
+msgstr ""
+
+#. module: chantrea_kh_facture
+#: model:ir.model,name:chantrea_kh_facture.model_account_move
+msgid "Journal Entry"
+msgstr ""
+
+#. module: chantrea_kh_facture
+#: model_terms:ir.ui.view,arch_db:chantrea_kh_facture.vue_taux_khr_liste
+msgid "KHR for 1 USD"
+msgstr ""
+
+#. module: chantrea_kh_facture
+#: model:ir.model.fields.selection,name:chantrea_kh_facture.selection__account_move__chantrea_taux_source__manuel
+#: model:ir.model.fields.selection,name:chantrea_kh_facture.selection__res_currency_rate__chantrea_source__manuel
+msgid "Manual entry"
+msgstr ""
+
+#. module: chantrea_kh_facture
+#: model:ir.model.fields.selection,name:chantrea_kh_facture.selection__account_move__chantrea_taux_source__nbc
+#: model:ir.model.fields.selection,name:chantrea_kh_facture.selection__res_currency_rate__chantrea_source__nbc
+msgid "NBC"
+msgstr ""
+
+#. module: chantrea_kh_facture
+#: model:ir.model.fields.selection,name:chantrea_kh_facture.selection__res_company__chantrea_taux_source__nbc
+msgid "NBC (National Bank of Cambodia)"
+msgstr ""
+
+#. module: chantrea_kh_facture
+#. odoo-python
+#: code:addons/chantrea_kh_facture/models/account_move.py:0
+msgid "No USD/KHR exchange rate is recorded on or before %(date)s."
+msgstr ""
+
+#. module: chantrea_kh_facture
+#. odoo-python
+#: code:addons/chantrea_kh_facture/models/account_move.py:0
+msgid ""
+"No USD/KHR exchange rate is recorded on or before %(date)s: the invoice cannot be confirmed.\n"
+"Enter the official rate in Invoicing › Configuration › USD/KHR rates, or on the invoice itself (Cambodia tab)."
+msgstr ""
+
+#. module: chantrea_kh_facture
+#. odoo-python
+#: code:addons/chantrea_kh_facture/models/res_currency_rate.py:0
+msgid ""
+"No USD/KHR rate is recorded at all: customer invoices cannot be confirmed "
+"until a rate is entered manually."
+msgstr ""
+
+#. module: chantrea_kh_facture
+#: model_terms:ir.actions.act_window,help:chantrea_kh_facture.action_taux_khr
+msgid "No USD/KHR rate yet"
+msgstr ""
+
+#. module: chantrea_kh_facture
+#. odoo-python
+#: code:addons/chantrea_kh_facture/models/res_currency_rate.py:0
+msgid ""
+"No rate for today (%(today)s). The last published rate stays in force: "
+"%(rate)s KHR for 1 USD, dated %(date)s."
+msgstr ""
+
+#. module: chantrea_kh_facture
+#: model_terms:ir.ui.view,arch_db:chantrea_kh_facture.res_config_settings_view_form
+msgid "Official USD/KHR rate"
+msgstr ""
+
+#. module: chantrea_kh_facture
+#: model:ir.model.fields,field_description:chantrea_kh_facture.field_res_company__chantrea_taux_source
+#: model:ir.model.fields,field_description:chantrea_kh_facture.field_res_config_settings__chantrea_taux_source
+msgid "Official USD/KHR rate source"
+msgstr ""
+
+#. module: chantrea_kh_facture
+#: model:ir.model.fields,help:chantrea_kh_facture.field_res_company__chantrea_nom_km
+#: model:ir.model.fields,help:chantrea_kh_facture.field_res_config_settings__chantrea_nom_km
+msgid ""
+"Printed above the Latin name on quotations and invoices. Leave empty until "
+"it is registered."
+msgstr ""
+
+#. module: chantrea_kh_facture
+#: model_terms:ir.ui.view,arch_db:chantrea_kh_facture.res_config_settings_view_form
+msgid ""
+"Printed on quotations and invoices. Leave empty until the company is "
+"registered."
+msgstr ""
+
+#. module: chantrea_kh_facture
+#: model:ir.model.fields,field_description:chantrea_kh_facture.field_account_bank_statement_line__chantrea_taux_date
+#: model:ir.model.fields,field_description:chantrea_kh_facture.field_account_move__chantrea_taux_date
+msgid "Rate date"
+msgstr ""
+
+#. module: chantrea_kh_facture
+#. odoo-python
+#: code:addons/chantrea_kh_facture/models/res_currency_rate.py:0
+msgid "Rate of %(date)s rejected: %(error)s"
+msgstr ""
+
+#. module: chantrea_kh_facture
+#: model:ir.model.fields,field_description:chantrea_kh_facture.field_account_bank_statement_line__chantrea_taux_source
+#: model:ir.model.fields,field_description:chantrea_kh_facture.field_account_move__chantrea_taux_source
+msgid "Rate source"
+msgstr ""
+
+#. module: chantrea_kh_facture
+#: model_terms:ir.ui.view,arch_db:chantrea_kh_facture.res_config_settings_view_form
+msgid "Retrieve the rate now"
+msgstr ""
+
+#. module: chantrea_kh_facture
+#: model_terms:ir.ui.view,arch_db:chantrea_kh_facture.res_config_settings_view_form
+msgid ""
+"Retrieved every day at 10:00 (Phnom Penh). On failure the last published "
+"rate stays in force and an alert is sent."
+msgstr ""
+
+#. module: chantrea_kh_facture
+#: model:ir.model.fields,field_description:chantrea_kh_facture.field_res_currency_rate__chantrea_releve_le
+msgid "Retrieved on"
+msgstr ""
+
+#. module: chantrea_kh_facture
+#: model:ir.model.fields,field_description:chantrea_kh_facture.field_account_bank_statement_line__chantrea_devise_khr_id
+#: model:ir.model.fields,field_description:chantrea_kh_facture.field_account_move__chantrea_devise_khr_id
+msgid "Riel currency"
+msgstr ""
+
+#. module: chantrea_kh_facture
+#: model:ir.model.fields,help:chantrea_kh_facture.field_account_bank_statement_line__chantrea_taux_khr
+#: model:ir.model.fields,help:chantrea_kh_facture.field_account_move__chantrea_taux_khr
+msgid ""
+"Riels for 1 US dollar. Fixed when the invoice is confirmed, from the "
+"official rate in force on the invoice date. Can be entered by hand on a "
+"draft."
+msgstr ""
+
+#. module: chantrea_kh_facture
+#: model:ir.model,name:chantrea_kh_facture.model_sale_order
+msgid "Sales Order"
+msgstr ""
+
+#. module: chantrea_kh_facture
+#: model:ir.model.fields,field_description:chantrea_kh_facture.field_res_currency_rate__chantrea_source
+msgid "Source"
+msgstr ""
+
+#. module: chantrea_kh_facture
+#. odoo-python
+#: code:addons/chantrea_kh_facture/models/account_move.py:0
+msgid ""
+"The USD/KHR rate of a posted entry cannot be changed: reset it to draft "
+"first."
+msgstr ""
+
+#. module: chantrea_kh_facture
+#. odoo-python
+#: code:addons/chantrea_kh_facture/models/res_currency_rate.py:0
+msgid "The daily USD/KHR exchange rate task needs your attention:"
+msgstr ""
+
+#. module: chantrea_kh_facture
+#: model_terms:ir.ui.view,arch_db:chantrea_kh_facture.view_move_form
+msgid ""
+"The official rate in force on the invoice date is fixed when the invoice is "
+"confirmed. To use another rate, enter it here."
+msgstr ""
+
+#. module: chantrea_kh_facture
+#: model_terms:ir.actions.act_window,help:chantrea_kh_facture.action_taux_khr
+msgid ""
+"The official rate is retrieved every day. You can also enter it here by hand"
+" (a line added here has the source « Manual entry »)."
+msgstr ""
+
+#. module: chantrea_kh_facture
+#. odoo-python
+#: code:addons/chantrea_kh_facture/models/res_currency_rate.py:0
+msgid "To enter a rate manually: Invoicing › Configuration › USD/KHR rates."
+msgstr ""
+
+#. module: chantrea_kh_facture
+#: model:ir.model.fields,field_description:chantrea_kh_facture.field_account_bank_statement_line__chantrea_total_khr
+#: model:ir.model.fields,field_description:chantrea_kh_facture.field_account_move__chantrea_total_khr
+msgid "Total (KHR)"
+msgstr ""
+
+#. module: chantrea_kh_facture
+#: model:ir.model.fields,field_description:chantrea_kh_facture.field_account_bank_statement_line__chantrea_total_usd
+#: model:ir.model.fields,field_description:chantrea_kh_facture.field_account_move__chantrea_total_usd
+msgid "Total (USD)"
+msgstr ""
+
+#. module: chantrea_kh_facture
+#: model:ir.model.fields,field_description:chantrea_kh_facture.field_account_bank_statement_line__chantrea_devise_usd_id
+#: model:ir.model.fields,field_description:chantrea_kh_facture.field_account_move__chantrea_devise_usd_id
+msgid "US dollar currency"
+msgstr ""
+
+#. module: chantrea_kh_facture
+#. odoo-python
+#: code:addons/chantrea_kh_facture/models/res_config_settings.py:0
+msgid "USD/KHR exchange rate"
+msgstr ""
+
+#. module: chantrea_kh_facture
+#: model:ir.model.fields,field_description:chantrea_kh_facture.field_account_bank_statement_line__chantrea_taux_khr
+#: model:ir.model.fields,field_description:chantrea_kh_facture.field_account_move__chantrea_taux_khr
+msgid "USD/KHR rate"
+msgstr ""
+
+#. module: chantrea_kh_facture
+#: model:ir.actions.act_window,name:chantrea_kh_facture.action_taux_khr
+#: model:ir.ui.menu,name:chantrea_kh_facture.menu_taux_khr
+#: model_terms:ir.ui.view,arch_db:chantrea_kh_facture.res_config_settings_view_form
+#: model_terms:ir.ui.view,arch_db:chantrea_kh_facture.vue_taux_khr_liste
+msgid "USD/KHR rates"
+msgstr ""
+
+#. module: chantrea_kh_facture
+#: model:ir.model.fields,field_description:chantrea_kh_facture.field_account_bank_statement_line__chantrea_ht_khr
+#: model:ir.model.fields,field_description:chantrea_kh_facture.field_account_move__chantrea_ht_khr
+msgid "Untaxed amount (KHR)"
+msgstr ""
+
+#. module: chantrea_kh_facture
+#: model:ir.model.fields,field_description:chantrea_kh_facture.field_account_bank_statement_line__chantrea_tva_khr
+#: model:ir.model.fields,field_description:chantrea_kh_facture.field_account_move__chantrea_tva_khr
+msgid "VAT (KHR)"
+msgstr ""
+
+#. module: chantrea_kh_facture
+#: model:ir.model.fields.selection,name:chantrea_kh_facture.selection__account_move__chantrea_type_facture__tva
+msgid "VAT invoice"
+msgstr ""
+
+#. module: chantrea_kh_facture
+#: model:ir.model.fields,help:chantrea_kh_facture.field_account_bank_statement_line__chantrea_type_facture
+#: model:ir.model.fields,help:chantrea_kh_facture.field_account_move__chantrea_type_facture
+msgid ""
+"VAT invoice: the customer's VAT number (VATTIN) is required.\n"
+"Commercial invoice: for customers not registered for VAT."
+msgstr ""
+
+#. module: chantrea_kh_facture
+#. odoo-python
+#: code:addons/chantrea_kh_facture/models/res_currency_rate.py:0
+msgid "[Odoo] USD/KHR exchange rate: action needed"
+msgstr ""
