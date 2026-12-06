@@ -378,16 +378,16 @@ registry.category("web_tour.tours").add("ChantreaPharmacieInteractions", {
 
 // --- Caisse hors ligne (lot 23, D114) : coupure simulée par l'utilitaire d'Odoo (OfflineUtil) --------------
 /** Réseau rétabli (juste avant) : la caisse renvoie sa file, on attend que le serveur ait reçu la vente. */
-function attendreLaSynchronisation(numeroOrdonnance) {
+function attendreLaSynchronisation(modele, domaine) {
     return {
         content: "attendre la synchronisation",
         trigger: "body",
         run: async () => {
             for (let i = 0; i < 60; i++) {
-                const n = await rpc("/web/dataset/call_kw/chantrea.delivrance/search_count", {
-                    model: "chantrea.delivrance",
+                const n = await rpc(`/web/dataset/call_kw/${modele}/search_count`, {
+                    model: modele,
                     method: "search_count",
-                    args: [[["numero_ordonnance", "=", numeroOrdonnance]]],
+                    args: [domaine],
                     kwargs: {},
                 });
                 if (n) {
@@ -432,6 +432,76 @@ registry.category("web_tour.tours").add("ChantreaPharmacieVenteHorsLigne", {
             },
             payerEnEspeces(),
             OfflineUtil.setOnlineMode(),
-            attendreLaSynchronisation("RX-OFF-1"),
+            attendreLaSynchronisation("chantrea.delivrance", [["numero_ordonnance", "=", "RX-OFF-1"]]),
+        ].flat(),
+});
+
+/** Code de validation refusé faute de réseau, puis PIN de la caisse du pharmacien (repli, D43). */
+function approuverAuPinDeLaCaisse() {
+    return [
+        saisir("chantrea_pin", "135790"),
+        approuver(),
+        { content: "message hors ligne", trigger: ".chantrea-delivrance-dialog .alert-danger:contains(Offline)" },
+        saisir("chantrea_pin", "1111"),
+        approuver(),
+    ];
+}
+
+registry.category("web_tour.tours").add("ChantreaPharmacieDerogationHorsLigne", {
+    steps: () =>
+        [
+            ouvrir(),
+            OfflineUtil.setOfflineMode(),
+            ProductScreen.clickDisplayedProduct("Amoxicillin 500 mg (test)"),
+            { content: "fenêtre d'ordonnance", trigger: ".chantrea-delivrance-dialog" },
+            {
+                content: "dérogation sans ordonnance",
+                trigger: ".chantrea-delivrance-dialog .btn:contains(Exception without prescription)",
+                run: "click",
+            },
+            saisir("chantrea_patient_nom", "Sok Dara"),
+            { content: "motif", trigger: ".chantrea-delivrance-dialog #chantrea_motif", run: "edit Renouvellement OFF-DER" },
+            approuverAuPinDeLaCaisse(),
+            {
+                content: "dérogation sous la ligne",
+                trigger: ".orderline .chantrea-delivrance-ligne:contains(Sokha)",
+            },
+            payerEnEspeces(),
+            OfflineUtil.setOnlineMode(),
+            attendreLaSynchronisation("chantrea.delivrance", [["motif_derogation", "=", "Renouvellement OFF-DER"]]),
+        ].flat(),
+});
+
+registry.category("web_tour.tours").add("ChantreaPharmacieStupefiantHorsLigne", {
+    steps: () =>
+        [
+            ouvrir(),
+            OfflineUtil.setOfflineMode(),
+            ProductScreen.clickDisplayedProduct("Diazepam 5 mg (test)"),
+            { content: "fenêtre d'ordonnance", trigger: ".chantrea-delivrance-dialog" },
+            {
+                content: "stupéfiant : pas de bouton « dérogation »",
+                trigger: ".chantrea-delivrance-dialog .alert-danger:contains(no exception)",
+            },
+            saisir("chantrea_patient_nom", "Sok Dara"),
+            saisir("chantrea_prescripteur", "Dr Chan"),
+            saisir("chantrea_etablissement", "Calmette Hospital"),
+            saisir("chantrea_numero", "RX-OFF-STUP"),
+            {
+                content: "date de l'ordonnance",
+                trigger: ".chantrea-delivrance-dialog #chantrea_date",
+                run: function () {
+                    this.anchor.value = "2026-11-29";
+                    this.anchor.dispatchEvent(new Event("input", { bubbles: true }));
+                },
+            },
+            approuverAuPinDeLaCaisse(),
+            {
+                content: "ordonnance sous la ligne, avec le pharmacien",
+                trigger: ".orderline .chantrea-delivrance-ligne:contains(RX-OFF-STUP):contains(Sokha)",
+            },
+            payerEnEspeces(),
+            OfflineUtil.setOnlineMode(),
+            attendreLaSynchronisation("chantrea.delivrance", [["numero_ordonnance", "=", "RX-OFF-STUP"]]),
         ].flat(),
 });

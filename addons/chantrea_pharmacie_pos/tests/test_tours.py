@@ -65,6 +65,26 @@ class TestToursCaisse(CaissePharmacieCase, HttpCase):
         self.assertTrue(commande.chantrea_a_verifier)
         self.assertEqual(commande.picking_ids.state, "done")
 
+    def test_derogation_hors_ligne(self):
+        """Dérogation sans ordonnance, réseau coupé : approuvée au PIN de la caisse, gardée, signalée (D10, D43)."""
+        self.env.company.root_id.chantrea_ordonnance_mode = "obligatoire"  # sinon la vente sans ordonnance est permise
+        commande = self.lancer("ChantreaPharmacieDerogationHorsLigne")
+        delivrance = commande.chantrea_delivrance_ids
+        self.assertEqual((delivrance.type, delivrance.motif_derogation), ("derogation", "Renouvellement OFF-DER"))
+        self.assertFalse(delivrance.validation_verifiee)
+        self.assertTrue(commande.chantrea_a_verifier)
+        self.assertEqual(commande.picking_ids.state, "done")
+
+    def test_stupefiant_hors_ligne(self):
+        """Stupéfiant sur ordonnance, réseau coupé : jamais de dérogation, PIN de la caisse, vente signalée."""
+        commande = self.lancer("ChantreaPharmacieStupefiantHorsLigne")
+        delivrance = commande.chantrea_delivrance_ids
+        self.assertEqual((delivrance.type, delivrance.numero_ordonnance), ("ordonnance", "RX-OFF-STUP"))
+        self.assertEqual(commande.lines.product_id, self.diazepam)
+        self.assertFalse(delivrance.validation_verifiee)
+        self.assertTrue(commande.chantrea_a_verifier)
+        self.assertEqual(commande.picking_ids.state, "done")
+
     def test_vente_libre(self):
         commande = self.lancer("ChantreaPharmacieVenteLibre")
         self.assertEqual(len(commande), 1)

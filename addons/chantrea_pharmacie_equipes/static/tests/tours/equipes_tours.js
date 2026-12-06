@@ -6,7 +6,9 @@ import * as PaymentScreen from "@point_of_sale/../tests/pos/tours/utils/payment_
 import * as ReceiptScreen from "@point_of_sale/../tests/pos/tours/utils/receipt_screen_util";
 import * as Chrome from "@point_of_sale/../tests/pos/tours/utils/chrome_util";
 import * as Dialog from "@point_of_sale/../tests/generic_helpers/dialog_util";
+import * as OfflineUtil from "@point_of_sale/../tests/generic_helpers/offline_util";
 import { registry } from "@web/core/registry";
+import { rpc } from "@web/core/network/rpc";
 
 registry.category("web_tour.tours").add("ChantreaEquipes", {
     steps: () =>
@@ -63,5 +65,77 @@ registry.category("web_tour.tours").add("ChantreaEquipes", {
             },
             PaymentScreen.clickValidate(),
             ReceiptScreen.isShown(),
+        ].flat(),
+});
+
+// Réseau coupé (lot 23, D114) : le pointage exige le serveur (renvoi à la borne), l'accord du manager se fait au
+// PIN de la caisse, la vente est gardée et rejouée au retour du réseau.
+registry.category("web_tour.tours").add("ChantreaEquipesHorsLigne", {
+    steps: () =>
+        [
+            Chrome.clickBtn("Open Register"),
+            PosHr.loginScreenIsShown(),
+            PosHr.login("Dara (caissier test)", "2222"),
+            Dialog.confirm("Open Register"),
+            OfflineUtil.setOfflineMode(),
+            { content: "proposition de pointer", trigger: ".modal:contains(is not checked in)" },
+            Dialog.confirm("Ok"),
+            { content: "code de Dara", trigger: ".chantrea-pointage-dialog #chantrea_pointage_code", run: "edit 112233" },
+            { content: "pointer", trigger: ".modal .chantrea-pointer", run: "click" },
+            {
+                content: "hors ligne : retour à la borne",
+                trigger: ".chantrea-pointage-dialog .alert-danger:contains(attendance kiosk)",
+            },
+            { content: "fermer", trigger: ".modal .btn-secondary:contains(Close)", run: "click" },
+            ProductScreen.isShown(),
+            { content: "alerte sans pharmacien", trigger: ".chantrea-sans-pharmacien" },
+            ProductScreen.clickDisplayedProduct("Amoxicillin 500 mg (test)"),
+            { content: "accord demandé", trigger: ".modal:contains(No pharmacist checked in)" },
+            { content: "motif", trigger: ".modal #chantrea_sans_pharmacien_motif", run: "edit Emergency OFF" },
+            {
+                content: "manager de la pharmacie (Sokha)",
+                trigger: ".modal #chantrea_manager",
+                run: function () {
+                    const liste = this.anchor;
+                    liste.selectedIndex = [...liste.options].findIndex((o) => o.text.includes("Sokha"));
+                    liste.dispatchEvent(new Event("change", { bubbles: true }));
+                },
+            },
+            { content: "code du manager", trigger: ".modal #chantrea_pin", run: "edit 135790" },
+            { content: "autoriser", trigger: ".modal .btn-primary:contains(Allow)", run: "click" },
+            { content: "message hors ligne", trigger: ".chantrea-sans-pharmacien-dialog .alert-danger:contains(Offline)" },
+            { content: "PIN de la caisse du manager", trigger: ".modal #chantrea_pin", run: "edit 1111" },
+            { content: "autoriser", trigger: ".modal .btn-primary:contains(Allow)", run: "click" },
+            { content: "accord accepté", trigger: "body:not(:has(.chantrea-sans-pharmacien-dialog))" },
+            { content: "vendre sans ordonnance", trigger: ".modal-footer .chantrea-sans-ordonnance", run: "click" },
+            ProductScreen.selectedOrderlineHas("Amoxicillin 500 mg (test)", "1"),
+            ProductScreen.clickPayButton(),
+            {
+                content: "espèces en dollars",
+                trigger: ".paymentmethods .button.paymentmethod:not(.chantrea-especes-riels) .payment-name:contains(Cash)",
+                run: "click",
+            },
+            PaymentScreen.clickValidate(),
+            ReceiptScreen.isShown(),
+            OfflineUtil.setOnlineMode(),
+            {
+                content: "attendre la synchronisation",
+                trigger: "body",
+                run: async () => {
+                    for (let i = 0; i < 60; i++) {
+                        const n = await rpc("/web/dataset/call_kw/pos.order/search_count", {
+                            model: "pos.order",
+                            method: "search_count",
+                            args: [[["chantrea_sans_pharmacien_motif", "=", "Emergency OFF"]]],
+                            kwargs: {},
+                        });
+                        if (n) {
+                            return;
+                        }
+                        await new Promise((r) => setTimeout(r, 500));
+                    }
+                    throw new Error("la vente hors ligne n'est jamais arrivée au serveur");
+                },
+            },
         ].flat(),
 });

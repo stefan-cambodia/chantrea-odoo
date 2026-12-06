@@ -198,3 +198,9 @@ couverture, caisse, réapprovisionnement) viennent du poste, où d'autres progra
 (`sync_from_ui`, toutes les extensions de pharmacie actives) : **18,5 s, soit 0,31 s par vente** ; aucune perdue,
 aucune en double, stock exact. Le test échoue au-delà de 2 s par vente. Sur ce poste de développement, base de test
 sans historique ; à refaire sur la base de charge avant la mise en service.
+
+`scripts/essai_caisses_paralleles.sh [ventes]` : trois caisses d'une même pharmacie rejouent leur file **en même
+temps** (trois processus, un seul lot en stock, paquets de 10 ventes) sur une copie jetable de `pharmacie_test`.
+Essai du 06/12/2026, 40 ventes par caisse : **120 ventes, aucune perdue ni en double, stock exact** ; les conflits
+de transactions font rejouer des paquets entiers (9 sur 12 au total, la caisse renvoie le paquet) ; 12 à 30 s par
+caisse, soit 0,3 à 0,75 s par vente. Même base de test sans historique : à refaire sur la base de charge.

@@ -33,6 +33,22 @@ class TestToursEquipes(CaissePharmacieCase, HttpCase):
         self.assertTrue(vente.chantrea_sans_pharmacien_verifie, "code du manager vérifié par le serveur")
         self.assertIn("allowed by Vanna (manager test) (Emergency)", vente.chantrea_anomalie)
 
+    def test_hors_ligne_pointage_refuse_et_accord_au_pin_de_la_caisse(self):
+        """Réseau coupé : pas de pointage (renvoi à la borne) ; sans pharmacien, le manager approuve au PIN de la
+        caisse, le serveur ne peut pas vérifier son code : la vente est gardée et signalée (D10, D104)."""
+        # Le PIN de la caisse n'existe hors ligne que pour un employé chargé par la caisse : un manager employé de la
+        # pharmacie (Sokha), pas celui de la société mère (Vanna), que la caisse ne charge pas.
+        self.env.ref("chantrea_pharmacie.groupe_manager").user_ids = [(4, self.pharmacien_pp.id)]
+        self.start_tour(f"/pos/ui/{self.caisse.id}", "ChantreaEquipesHorsLigne", login=self.caissier_pp.login)
+        self.env.invalidate_all()
+        self.assertFalse(self.env["hr.attendance"].search([("employee_id", "=", self.dara.id)]))
+        vente = self.env["pos.order"].search([("config_id", "=", self.caisse.id)], order="id desc", limit=1)
+        self.assertEqual(vente.chantrea_sans_pharmacien_employe_id, self.sokha)
+        self.assertEqual(vente.chantrea_sans_pharmacien_motif, "Emergency OFF")
+        self.assertFalse(vente.chantrea_sans_pharmacien_verifie)
+        self.assertIn("without the server checking", vente.chantrea_anomalie)
+        self.assertTrue(vente.chantrea_a_verifier)
+
     def test_borne_de_pointage(self):
         """Borne d'une pharmacie : PIN exigé même si la borne était réglée sans, 5 PIN faux bloquent 15 minutes."""
         societe = self.pp.company_id
