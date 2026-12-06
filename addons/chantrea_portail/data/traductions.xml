@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <!-- Importe i18n_clients/*.po (textes Odoo/OCA vus par les clients) à chaque
-         installation ou mise à jour du module. Voir models/traductions_clients.py. -->
-    <function model="chantrea.traductions.clients" name="_charger"/>
+    <!-- Importe i18n_clients/*.po (textes Odoo/OCA vus par les clients) à chaque installation ou mise à
+         jour du module. Mécanisme commun : chantrea_kh (traductions_odoo.py, models/traductions_odoo.py). -->
+    <function model="chantrea.traductions.odoo" name="_charger"/>
 </odoo>

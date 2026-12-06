@@ -1,7 +1,7 @@
 {
     "name": "Chantrea Systems – Espace client",
     "summary": "Assistance (tickets) et espace client de Chantrea Systems",
-    "version": "19.0.1.0.1",
+    "version": "19.0.1.0.2",
     "category": "Website",
     "author": "Chantrea Systems",
     # AGPL-3 : ce module dépend de modules OCA sous AGPL-3.
@@ -48,7 +48,5 @@
             "chantrea_portail/static/src/scss/messagerie.scss",
         ],
     },
-    # Complète les traductions du code d'Odoo/OCA (voir traductions_code.py).
-    "post_load": "completer_traductions_du_code",
     "installable": True,
 }

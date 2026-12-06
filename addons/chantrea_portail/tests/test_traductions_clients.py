@@ -6,64 +6,30 @@
 - les textes du code Python et JavaScript sont bien complétés ;
 - une vraie page de l'espace client sort en khmer.
 """
-import re
-from collections import Counter
-
 import polib
-from lxml import etree
 
 from odoo.tests import HttpCase, TransactionCase, tagged
 from odoo.tools.translate import code_translations
 
-from ..traductions_code import fichiers_clients
+from odoo.addons.chantrea_kh.traductions_odoo import fichiers_clients
 
 MOT_DE_PASSE = "Traductions-Test-2026!"
-VARIABLE = re.compile(r"%\([^)]+\)[sdf]|%[sdf]|\{\{.*?\}\}", re.S)
-BALISE = re.compile(r"<[^>]+>")
-INFOBULLE = re.compile(r'\b(title|aria-label|alt|placeholder|data-tooltip|label|value_label)="[^"]*"')
-KHMER = re.compile(r"[ក-៿]")
-CHINOIS = re.compile(r"[\u4e00-\u9fff]")
-CYRILLIQUE = re.compile(r"[а-яА-ЯёЁ]")
 
 
 @tagged("post_install", "-at_install", "chantrea")
 class TestFichiersDeTraduction(TransactionCase):
 
-    @staticmethod
-    def balises(texte):
-        return Counter(INFOBULLE.sub(r'\1=""', balise) for balise in BALISE.findall(texte))
-
     def test_fichiers_presents(self):
-        self.assertEqual([f.name for f in fichiers_clients("km_KH")], ["km.po", "km_pays.po"])
-        self.assertEqual([f.name for f in fichiers_clients("fr_FR")], ["fr.po"])
-        self.assertEqual([f.name for f in fichiers_clients("zh_CN")], ["zh_CN.po"])
-        self.assertEqual([f.name for f in fichiers_clients("ru_RU")], ["ru.po"])
-        self.assertEqual(fichiers_clients("en_US"), [])
+        self.assertEqual([f.name for f in fichiers_clients("km_KH", ["chantrea_portail"])], ["km.po", "km_pays.po"])
+        self.assertEqual([f.name for f in fichiers_clients("fr_FR", ["chantrea_portail"])], ["fr.po"])
+        self.assertEqual([f.name for f in fichiers_clients("zh_CN", ["chantrea_portail"])], ["zh_CN.po"])
+        self.assertEqual([f.name for f in fichiers_clients("ru_RU", ["chantrea_portail"])], ["ru.po"])
+        self.assertEqual(fichiers_clients("en_US", ["chantrea_portail"]), [])
 
-    def test_variables_et_balises_conservees(self):
-        nombre = 0
-        for langue in ("km_KH", "fr_FR", "zh_CN", "ru_RU"):
-            for fichier in fichiers_clients(langue):
-                for entree in polib.pofile(str(fichier)):
-                    nombre += 1
-                    ou = f"{fichier.name} : {entree.msgid[:60]!r}"
-                    self.assertTrue(entree.msgstr, f"{ou} : traduction vide")
-                    self.assertTrue(entree.comment.startswith("module: "), f"{ou} : commentaire « module: » absent")
-                    self.assertTrue(entree.occurrences, f"{ou} : aucune référence")
-                    self.assertEqual(Counter(VARIABLE.findall(entree.msgid)), Counter(VARIABLE.findall(entree.msgstr)),
-                                     f"{ou} : variables différentes")
-                    if any(reference.startswith("model") for reference, _ligne in entree.occurrences):
-                        # Mêmes balises ; seul le texte des infobulles (title, aria-label…) est traduit.
-                        self.assertEqual(self.balises(entree.msgid), self.balises(entree.msgstr),
-                                         f"{ou} : balises différentes")
-                        if BALISE.search(entree.msgstr):
-                            etree.fromstring(f"<racine>{entree.msgstr}</racine>".replace("&nbsp;", " "))
-                    if langue == "km_KH" and not any("mail.template" in r for r, _l in entree.occurrences):
-                        self.assertTrue(KHMER.search(entree.msgstr), f"{ou} : pas de khmer dans la traduction")
-                    if langue == "zh_CN":
-                        self.assertTrue(CHINOIS.search(entree.msgstr), f"{ou} : pas de chinois dans la traduction")
-                    if langue == "ru_RU":
-                        self.assertTrue(CYRILLIQUE.search(entree.msgstr), f"{ou} : pas de russe dans la traduction")
+    def test_fichiers_du_portail_complets(self):
+        """Contrôles des fichiers (variables, balises, langue) : chantrea_kh/tests/test_traductions_odoo.py."""
+        nombre = sum(len(polib.pofile(str(f))) for langue in ("km_KH", "fr_FR", "zh_CN", "ru_RU")
+                     for f in fichiers_clients(langue, ["chantrea_portail"]))
         self.assertGreater(nombre, 800)
 
     def test_textes_de_la_base_importes(self):
@@ -131,7 +97,7 @@ class TestFichiersDeTraduction(TransactionCase):
         self.assertIn("វិក្កយបត្រ", bonne_traduction)
         etape.with_context(lang="km_KH").name = "ancienne traduction"
         modele.with_context(lang="km_KH").body_html = bonne_traduction.replace("វិក្កយបត្រ", "ancienne traduction")
-        self.env["chantrea.traductions.clients"]._charger()
+        self.env["chantrea.traductions.odoo"]._charger()
         self.env.invalidate_all()
         self.assertEqual(etape.with_context(lang="km_KH").name, "រួចរាល់")
         corps = modele.with_context(lang="km_KH").body_html
