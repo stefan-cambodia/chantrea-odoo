@@ -1,5 +1,8 @@
 """Ventes reçues de la caisse : délivrances enregistrées, écarts signalés sans refuser la vente (D10)."""
+import ast
+import html
 import json
+import re
 import uuid
 
 from odoo.tests import tagged
@@ -53,6 +56,20 @@ class TestVente(VenteCaisseCase):
         activite = self.activites(commande)
         self.assertEqual(activite.user_id, self.pharmacien_pp, "pour le pharmacien responsable")
         self.assertIn("without a prescription", commande.message_ids[:1].body)
+
+    def test_vente_signalee_visible_du_pharmacien(self):
+        """La vente signalée se trouve (filtre « To check ») et montre son anomalie et ses délivrances."""
+        commande = self.commande([self.ligne(self.diazepam, self.lots[(self.diazepam, "LOIN")])])
+        self.assertTrue(commande.chantrea_a_verifier)
+        Commande = self.env["pos.order"].with_user(self.pharmacien_pp)
+        vues = Commande.get_views([(False, "form"), (False, "list"), (False, "search")])["views"]
+        self.assertIn("chantrea-anomalie", vues["form"]["arch"], "bandeau de l'anomalie")
+        self.assertIn('name="chantrea_pharmacie"', vues["form"]["arch"], "onglet du contrôle, pour le pharmacien")
+        self.assertIn("chantrea_a_verifier", vues["list"]["arch"])
+        filtre = re.search(r'<filter[^>]*name="chantrea_a_verifier"[^>]*domain="([^"]+)"', vues["search"]["arch"])
+        self.assertTrue(filtre, "filtre « To check »")
+        self.assertIn(commande, Commande.search(ast.literal_eval(html.unescape(filtre.group(1)))))
+        self.assertIn("without a prescription", commande.with_user(self.pharmacien_pp).chantrea_anomalie)
 
     def test_stupefiant_jamais_sur_derogation(self):
         delivrance = self.delivrance(type="derogation", motif_derogation="Patient connu")

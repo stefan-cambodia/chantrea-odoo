@@ -92,8 +92,9 @@ allergies sont lues par la caisse pour l'alerte ; rien d'autre n'y est chargé.
 ## Au serveur (réception d'une vente)
 
 La vente n'est **jamais refusée** (elle est payée). Les écarts aux règles **en vigueur** (selon les
-réglages ci-dessous) sont notés sur la commande (« Pharmacy
-check », filtre « To check »), dans son historique, et une activité est créée pour le pharmacien
+réglages ci-dessous) sont notés sur la commande (bandeau rouge et onglet « Pharmacy check » avec les
+délivrances ; colonne et filtre « To check » de la liste ; menu *Pharmacies › Prescriptions › Sales to check*
+de `chantrea_pharmacie_registres`), dans son historique, et une activité est créée pour le pharmacien
 responsable sur la fiche de la pharmacie : médicament sur ordonnance sans délivrance, stupéfiant sur
 dérogation, validation par un non-pharmacien, ordonnance incomplète, dérogation sans motif, lot périmé,
 rappelé ou inconnu, visa invalide en mode « blocage », remise au-delà du plafond ou retour sans accord d'un

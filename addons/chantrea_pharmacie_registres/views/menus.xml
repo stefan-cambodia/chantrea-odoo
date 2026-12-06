@@ -10,6 +10,8 @@
               action="action_journal_derogations"/>
     <menuitem id="menu_effets_indesirables" name="Adverse reactions" parent="menu_ordonnances_racine" sequence="40"
               action="action_effets_indesirables"/>
+    <menuitem id="menu_ventes_a_verifier" name="Sales to check" parent="menu_ordonnances_racine" sequence="35"
+              action="action_ventes_a_verifier"/>
 
     <menuitem id="menu_registres_racine" name="Stock and registers" parent="chantrea_pharmacie.menu_racine" sequence="40"
               groups="chantrea_pharmacie.groupe_pharmacien"/>

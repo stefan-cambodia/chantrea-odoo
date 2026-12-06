@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 07:08+0000\n"
+"POT-Creation-Date: 2026-12-06 02:50+0000\n"
 "PO-Revision-Date: 2026-11-30 10:56+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -258,6 +258,15 @@ msgstr "Un retour au fournisseur est préparé dans chacune de vos pharmacies av
 #: model:ir.model.fields,help:chantrea_pharmacie_registres.field_res_company__chantrea_inventaire_seuil model:ir.model.fields,help:chantrea_pharmacie_registres.field_res_config_settings__chantrea_inventaire_seuil
 msgid "A stock count whose variances (shortages and surpluses added up, at cost) are worth more than this needs the approval of a pharmacies manager. A variance on a narcotic always needs it. 0: no threshold."
 msgstr "Un comptage dont les écarts (manques et excédents additionnés, au coût) dépassent cette valeur demande l'approbation d'un manager des pharmacies. Un écart sur un stupéfiant la demande toujours. 0 : pas de seuil."
+
+#. module: chantrea_pharmacie_registres
+#: model_terms:ir.actions.act_window,help:chantrea_pharmacie_registres.action_ventes_a_verifier
+msgid ""
+"A till sale that breaks a pharmacy rule (prescription medicine without a prescription, expired or\n"
+"               recalled lot, unchecked approval…) is kept and appears here, with the reason on the sale."
+msgstr ""
+"Une vente de caisse qui ne respecte pas une règle de la pharmacie (médicament sur ordonnance sans ordonnance, lot périmé ou\n"
+"               rappelé, accord non vérifié…) est gardée et apparaît ici, avec le motif sur la vente."
 
 #. module: chantrea_pharmacie_registres
 #. odoo-python
@@ -1851,6 +1860,11 @@ msgid "No recalled stock in quarantine to send out in your pharmacies."
 msgstr "Aucun stock rappelé en quarantaine à sortir dans vos pharmacies."
 
 #. module: chantrea_pharmacie_registres
+#: model_terms:ir.actions.act_window,help:chantrea_pharmacie_registres.action_ventes_a_verifier
+msgid "No sale to check"
+msgstr "Aucune vente à vérifier"
+
+#. module: chantrea_pharmacie_registres
 #: model_terms:ir.actions.act_window,help:chantrea_pharmacie_registres.action_inventaires
 msgid "No stock count to do"
 msgstr "Aucun comptage à faire"
@@ -2890,6 +2904,11 @@ msgstr "Ventes des caisses de chaque pharmacie : par caisse, session, vendeur, m
 #: model:ir.model.fields,help:chantrea_pharmacie_registres.field_chantrea_rappel__nb_a_prevenir
 msgid "Sales to a known patient or customer who has not been told yet."
 msgstr "Ventes à un patient ou client connu qui n'a pas encore été prévenu."
+
+#. module: chantrea_pharmacie_registres
+#: model:ir.actions.act_window,name:chantrea_pharmacie_registres.action_ventes_a_verifier model:ir.ui.menu,name:chantrea_pharmacie_registres.menu_ventes_a_verifier
+msgid "Sales to check"
+msgstr "Ventes à vérifier"
 
 #. module: chantrea_pharmacie_registres
 #: model_terms:ir.actions.act_window,help:chantrea_pharmacie_registres.action_remises_retours

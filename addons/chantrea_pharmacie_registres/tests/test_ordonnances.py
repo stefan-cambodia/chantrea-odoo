@@ -56,3 +56,19 @@ class TestOrdonnances(VenteCaisseCase):
         commande = self.commande([self.ligne(self.amoxicilline, self.lots[(self.amoxicilline, "LOIN")], 1,
                                              saisie["uuid"])], [saisie])
         self.assertEqual(commande.chantrea_delivrance_ids.sudo().ordonnance_id.numero, "RX-300")
+
+    def test_menu_des_ventes_a_verifier(self):
+        """Prescriptions › Sales to check : la vente signalée, filtrée d'office, pour le pharmacien."""
+        commande = self.commande([self.ligne(self.diazepam, self.lots[(self.diazepam, "LOIN")])])
+        sans_ecart = self.commande([self.ligne(self.paracetamol, self.lots[(self.paracetamol, "PROCHE")])])
+        menu = self.env.ref("chantrea_pharmacie_registres.menu_ventes_a_verifier")
+        Menu = self.env["ir.ui.menu"]
+        chemin = {menu.id, menu.parent_id.id}  # le menu et son parent (Prescriptions, réservé aux pharmaciens)
+        self.assertLessEqual(chemin, Menu.with_user(self.pharmacien_pp)._visible_menu_ids(), "menu du pharmacien")
+        self.assertFalse(chemin <= Menu.with_user(self.caissier_pp)._visible_menu_ids(), "pas du caissier")
+        action = menu.action
+        self.assertEqual(action.res_model, "pos.order")
+        self.assertIn("search_default_chantrea_a_verifier", action.context)
+        trouvees = self.env["pos.order"].with_user(self.pharmacien_pp).search([("chantrea_a_verifier", "=", True)])
+        self.assertIn(commande, trouvees)
+        self.assertNotIn(sans_ecart, trouvees)
