@@ -130,9 +130,13 @@ registry.category("web_tour.tours").add("ChantreaPharmacieMixteUsdKhr", {
                 trigger: ".paymentmethods .chantrea-especes-riels",
                 run: "click",
             },
-            { content: "2 dollars", trigger: "#chantrea_usd", run: "edit 2" },
+            { content: "3 dollars", trigger: "#chantrea_usd", run: "edit 3" },
             { content: "2 100 riels", trigger: "#chantrea_khr", run: "edit 2100" },
             { content: "confirmer", trigger: ".modal-footer .chantrea-confirmer", run: "click" },
+            {
+                content: "monnaie à rendre affichée sans signe moins (Odoo 19 l'affiche négative)",
+                trigger: ".payment-status-amount:contains(Change) .amount:not([amount*='-'])",
+            },
             PaymentScreen.clickValidate(),
             ReceiptScreen.isShown(),
             {

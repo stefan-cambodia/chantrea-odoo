@@ -71,10 +71,11 @@ class TestToursCaisse(CaissePharmacieCase, HttpCase):
     def test_paiement_mixte_dollars_et_riels(self):
         commande = self.lancer("ChantreaPharmacieMixteUsdKhr")
         especes = commande.payment_ids.filtered(lambda p: not p.is_change)
-        self.assertEqual(especes.chantrea_especes_usd, 2.0)
+        self.assertEqual(especes.chantrea_especes_usd, 3.0)
         self.assertEqual(especes.chantrea_montant_khr, 2100)
         self.assertEqual(commande.chantrea_taux, 4000)
-        self.assertEqual(commande.chantrea_rendu_khr, 100, "2 $ + 2 100 ៛ pour 2,50 $ : 100 ៛ rendus")
+        self.assertEqual(commande.chantrea_rendu_usd, 1.0)
+        self.assertEqual(commande.chantrea_rendu_khr, 100, "3 $ + 2 100 ៛ pour 2,50 $ : 1 $ + 100 ៛ rendus")
 
     def test_vente_sans_ordonnance_et_par_boite(self):
         commande = self.lancer("ChantreaPharmacieSansOrdonnanceBoite")

@@ -374,6 +374,13 @@ patch(PaymentScreenStatus.prototype, {
     chantreaChoisirRendu(mode) {
         this.order.chantrea_mode_rendu = mode;
     },
+    /** Monnaie à rendre affichée positive : Odoo 19 montre « Change $ -3.89 » (order.change est négatif). */
+    get amountText() {
+        if (!this.isRemaining) {
+            return this.env.utils.formatCurrency(Math.abs(this.order.change));
+        }
+        return super.amountText;
+    },
 });
 
 // ---------------------------------------------------------------------------
