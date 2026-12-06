@@ -63,7 +63,8 @@ else:
              "lot": lot_fefo(produit, commande.pharmacie_id)} for produit, quantite in lignes if produit], caisse.id)
 
     sophea = patient("Sophea Lim (DEMO)", "+855 12 555 101")
-    Commande.create({
+    # Reçue par le bot Telegram : le canal n'est écrit que par l'application (sudo), comme le fait le bot.
+    Commande.sudo().create({
         "pharmacie_id": pnh.id, "partner_id": sophea.id, "canal": "telegram", "mode_remise": "retrait",
         "demande": "My prescription, please. I will come at 5 pm. (DEMO)",
         "piece_ids": [(0, 0, {"name": "prescription.jpg", "raw": ordonnance(), "mimetype": "image/jpeg"})]})
