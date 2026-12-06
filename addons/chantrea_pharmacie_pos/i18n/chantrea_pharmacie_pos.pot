@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 02:50+0000\n"
-"PO-Revision-Date: 2026-12-06 02:50+0000\n"
+"POT-Creation-Date: 2026-12-06 03:20+0000\n"
+"PO-Revision-Date: 2026-12-06 03:20+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -141,6 +141,12 @@ msgstr ""
 msgid ""
 "%s: prescription medicine sold without a prescription or an approved "
 "exception."
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#. odoo-python
+#: code:addons/chantrea_pharmacie_pos/models/pos_order.py:0
+msgid "%s: sold without a lot number."
 msgstr ""
 
 #. module: chantrea_pharmacie_pos

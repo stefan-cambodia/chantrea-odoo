@@ -71,6 +71,20 @@ class TestVente(VenteCaisseCase):
         self.assertIn(commande, Commande.search(ast.literal_eval(html.unescape(filtre.group(1)))))
         self.assertIn("without a prescription", commande.with_user(self.pharmacien_pp).chantrea_anomalie)
 
+    def test_medicament_sans_lot_signale(self):
+        """Un médicament suivi par lot vendu sans lot (vide ou absent) est signalé, sans « lot False »."""
+        commande = self.commande([self.ligne(self.paracetamol, self.lots[(self.paracetamol, "PROCHE")])])
+        self.assertFalse(commande.chantrea_a_verifier, commande.chantrea_anomalie)
+        sans_lot = self.ligne(self.paracetamol, self.lots[(self.paracetamol, "PROCHE")])
+        sans_lot[0]["pack_lot_ids"] = []
+        commande = self.commande([sans_lot])
+        self.assertIn("sold without a lot number", commande.chantrea_anomalie)
+        lot_vide = self.ligne(self.paracetamol, self.lots[(self.paracetamol, "PROCHE")])
+        lot_vide[0]["pack_lot_ids"] = [[0, 0, {"lot_name": False}]]
+        commande = self.commande([lot_vide])
+        self.assertIn("sold without a lot number", commande.chantrea_anomalie)
+        self.assertNotIn("False", commande.chantrea_anomalie)
+
     def test_stupefiant_jamais_sur_derogation(self):
         delivrance = self.delivrance(type="derogation", motif_derogation="Patient connu")
         commande = self.commande([self.ligne(self.diazepam, self.lots[(self.diazepam, "LOIN")],

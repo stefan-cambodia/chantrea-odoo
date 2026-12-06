@@ -196,7 +196,12 @@ class PosOrder(models.Model):
                     anomalies.append(self.env._("%s: exception without a reason.", nom))
             if controle_visa == "blocage" and produit.chantrea_etat_visa != "valide":
                 anomalies.append(self.env._("%s: sold without a valid Ministry registration (visa).", nom))
-            for nom_lot in ligne.pack_lot_ids.mapped("lot_name"):
+            noms_lots = [nom_lot for nom_lot in ligne.pack_lot_ids.mapped("lot_name") if nom_lot]
+            if produit.tracking == "lot" and not noms_lots:
+                # Médicament suivi par lot vendu sans lot (aucun lot vendable à la caisse, saisie vide) : le
+                # registre et un rappel ne peuvent retrouver la boîte.
+                anomalies.append(self.env._("%s: sold without a lot number.", nom))
+            for nom_lot in noms_lots:
                 lot = self.env["stock.lot"].search(
                     [("product_id", "=", produit.id), ("name", "=", nom_lot)], limit=1)
                 if not lot:

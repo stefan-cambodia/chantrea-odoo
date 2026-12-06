@@ -13,7 +13,7 @@ Les noms de pays ne sont pas listés : ils viennent du référentiel Unicode CLD
 Ordre conseillé : parties 1 et 2 d'abord (ce que chaque client voit sur ses documents
 et sur l'accueil), puis la partie 3.
 
-**0 / 3018 textes relus.**
+**0 / 3019 textes relus.**
 
 ## 1. Documents imprimés et pages Chantrea
 
@@ -132,7 +132,7 @@ Libellés des devis, factures, rapports d'intervention, tickets de caisse et pag
 
 Catégories de tickets, courriels, accueil de l'espace client… À corriger dans `addons/<module>/i18n/km.po`.
 
-0 / 2376 textes relus.
+0 / 2377 textes relus.
 
 | Statut | Khmer | Anglais | Module(s) |
 |---|---|---|---|
@@ -1433,6 +1433,7 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | %s៖ វេជ្ជបញ្ជាមិនពេញលេញ។ | %s: incomplete prescription. | home |
 | ⏳ à relire | %s៖ សារធាតុញៀន ឬចិត្តសាស្ត្រ ត្រូវបានលក់ដោយការលើកលែង។ | %s: narcotic or psychotropic sold on an exception. | home |
 | ⏳ à relire | %s៖ ឱសថតាមវេជ្ជបញ្ជាត្រូវបានលក់ដោយគ្មានវេជ្ជបញ្ជា ឬការលើកលែងដែលបានអនុម័ត។ | %s: prescription medicine sold without a prescription or an approved exception. | home |
+| ⏳ à relire | %s៖ ត្រូវបានលក់ដោយគ្មានលេខឡូត៍។ | %s: sold without a lot number. | home |
 | ⏳ à relire | %s៖ ត្រូវបានលក់ដោយគ្មានការចុះបញ្ជីត្រឹមត្រូវនៅក្រសួង (វីសា)។ | %s: sold without a valid Ministry registration (visa). | home |
 | ⏳ à relire | (អ្នកជំងឺ ៣០ ថ្ងៃចុងក្រោយ) | (patient, last 30 days) | home |
 | ⏳ à relire | លេខ 6 ដល់ 12 ខ្ទង់ ដែលឱសថការីវាយបញ្ចូលដើម្បីយល់ព្រមវេជ្ជបញ្ជា ឬការលើកលែងនៅម៉ាស៊ីនគិតលុយ និងដោយបុគ្គលិកណាម្នាក់ដែលបិទម៉ាស៊ីនគិតលុយដែលមានគម្លាតសាច់ប្រាក់។ ត្រូវបានផ្ទៀងផ្ទាត់ដោយម៉ាស៊ីនមេ មិនដែលផ្ញើទៅម៉ាស៊ីនគិតលុយទេ៖ ខុសពីលេខ PIN របស់ម៉ាស៊ីនគិតលុយ។ | 6 to 12 digits, typed by the pharmacist to approve a prescription or an exception at the till, and by any employee who closes a till with a cash difference. Checked by the server, never sent to the till: different from the till PIN. | home |
