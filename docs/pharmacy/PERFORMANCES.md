@@ -191,3 +191,10 @@ couverture, caisse, réapprovisionnement) viennent du poste, où d'autres progra
   client, mais pas de volume sur 2 ans pour ces modules.
 - Le bot Telegram et Bakong sont simulés (faux serveurs) : le temps de réponse des vrais services n'est
   pas compté.
+
+## Rejeu d'une file de caisse hors ligne (lot 23, D115)
+
+`chantrea_pharmacie_pos/tests/test_hors_ligne.py::test_longue_file` : 60 ventes d'une caisse rejouées d'un coup
+(`sync_from_ui`, toutes les extensions de pharmacie actives) : **18,5 s, soit 0,31 s par vente** ; aucune perdue,
+aucune en double, stock exact. Le test échoue au-delà de 2 s par vente. Sur ce poste de développement, base de test
+sans historique ; à refaire sur la base de charge avant la mise en service.
