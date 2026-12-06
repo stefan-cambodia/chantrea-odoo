@@ -57,7 +57,8 @@ class StockQuant(models.Model):
             domaine.append(("expiration_date", "<", maintenant))
             nom = self.env._("Expired")
         else:
-            jours = self.env.company.root_id.chantrea_peremption_seuil_1 or 90
+            # Réglage de la société mère : lu sans droits (un pharmacien d'une seule branche ne lit pas la mère).
+            jours = self.env.company.sudo().root_id.chantrea_peremption_seuil_1 or 90
             domaine += [("expiration_date", ">=", maintenant),
                         ("expiration_date", "<", fields.Datetime.add(maintenant, days=jours))]
             nom = self.env._("Expiring within %s days", jours)
