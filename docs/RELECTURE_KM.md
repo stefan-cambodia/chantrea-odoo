@@ -13,7 +13,7 @@ Les noms de pays ne sont pas listés : ils viennent du référentiel Unicode CLD
 Ordre conseillé : parties 1 et 2 d'abord (ce que chaque client voit sur ses documents
 et sur l'accueil), puis la partie 3.
 
-**0 / 2903 textes relus.**
+**0 / 3014 textes relus.**
 
 ## 1. Documents imprimés et pages Chantrea
 
@@ -94,7 +94,7 @@ Libellés des devis, factures, rapports d'intervention, tickets de caisse et pag
 | ⏳ à relire | លេខរបាយការណ៍ | Report No. | chantrea_parc |
 | ⏳ à relire | ទីតាំង | Site | chantrea_parc, home |
 | ⏳ à relire | មកដល់ | Arrival | chantrea_parc |
-| ⏳ à relire | បញ្ចប់ | End | chantrea_parc |
+| ⏳ à relire | បញ្ចប់ | End | chantrea_parc, home |
 | ⏳ à relire | អ្នកបច្ចេកទេស | Technician | chantrea_parc |
 | ⏳ à relire | សំណើជំនួយ | Ticket | chantrea_parc, fieldservice_portal, helpdesk_mgmt |
 | ⏳ à relire | ឧបករណ៍ពាក់ព័ន្ធ | Equipment concerned | chantrea_parc, home |
@@ -132,7 +132,7 @@ Libellés des devis, factures, rapports d'intervention, tickets de caisse et pag
 
 Catégories de tickets, courriels, accueil de l'espace client… À corriger dans `addons/<module>/i18n/km.po`.
 
-0 / 2258 textes relus.
+0 / 2372 textes relus.
 
 | Statut | Khmer | Anglais | Module(s) |
 |---|---|---|---|
@@ -1285,6 +1285,126 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | ពេលដឹកដល់ | delivery | home |
 | ⏳ à relire | នៅឱសថស្ថាន (មកយកផ្ទាល់) | the pharmacy (pick-up) | home |
 | ⏳ à relire | ភាសាខ្មែរ | ភាសាខ្មែរ | home |
+| ⏳ à relire | %(employee)s មិនធ្វើការនៅ %(pharmacy)s ទេ។ | %(employee)s does not work in %(pharmacy)s. | home |
+| ⏳ à relire | %s មានវេនរួចហើយនៅម៉ោងនោះ។ | %s already has a shift at that time. | home |
+| ⏳ à relire | បានកត់ត្រាការមកដល់របស់ %s។ | %s checked in. | home |
+| ⏳ à relire | បានកត់ត្រាការចេញរបស់ %s។ | %s checked out. | home |
+| ⏳ à relire | %s មិនទាន់បានចុះវត្តមានទេ។ ចុះវត្តមានឥឡូវនេះ? | %s is not checked in. Check in now? | home |
+| ⏳ à relire | %s ត្រូវការឱសថការី ហើយគ្មានឱសថការីណាម្នាក់នៃឱសថស្ថានបានចុះវត្តមានទេ។ | %s needs a pharmacist, and no pharmacist of the pharmacy is checked in. | home |
+| ⏳ à relire | %s ត្រូវការឱសថការី ហើយគ្មានឱសថការីណាម្នាក់នៃឱសថស្ថានបានចុះវត្តមានទេ។ ឱសថការីត្រូវចុះវត្តមាន (សកម្មភាព › វត្តមាន ឬម៉ាស៊ីនចុះវត្តមាន)។ | %s needs a pharmacist, and no pharmacist of the pharmacy is checked in. A pharmacist must check in (Actions › Attendance, or the attendance kiosk). | home |
+| ⏳ à relire | %s រយៈពេលគ្មានឱសថការី ក្នុង 7 ថ្ងៃចុងក្រោយ | %s period(s) without a pharmacist in the last 7 days | home |
+| ⏳ à relire | បានចម្លងវេនចំនួន %s។ | %s shift(s) copied. | home |
+| ⏳ à relire | %s ត្រូវបានរំលង៖ បុគ្គលិកមានវេនរួចហើយនៅម៉ោងនោះ។ | %s skipped: the employee already has a shift at that time. | home |
+| ⏳ à relire | អ្នកគ្រប់គ្រងឱសថស្ថានអាចអនុញ្ញាតការលក់នេះ ហើយវានឹងត្រូវបានរាយការណ៍។ | A pharmacies manager can allow this sale; it will be reported. | home |
+| ⏳ à relire | មានឱសថការីតាមផែនការពេញម៉ោងបើកទាំងអស់នៃសប្តាហ៍។ | A pharmacist is planned during all the opening hours of the week. | home |
+| ⏳ à relire | វេនមួយចាប់ផ្តើម និងបញ្ចប់នៅថ្ងៃតែមួយ ហើយម៉ោងបញ្ចប់នៅក្រោយម៉ោងចាប់ផ្តើម។ | A shift starts and ends on the same day, the end after the start. | home |
+| ⏳ à relire | បេឡាមួយនៃ %(pharmacy)s កំពុងបើក ហើយគ្មានឱសថការីចុះវត្តមានទេ (តាំងពី %(time)s)។ ឱសថដែលត្រូវការឱសថការីត្រូវបានរារាំងនៅបេឡា។ | A till of %(pharmacy)s is open and no pharmacist is checked in (since %(time)s). Medicines that need a pharmacist are blocked at the till. | home |
+| ⏳ à relire | អនុញ្ញាត | Allow | home |
+| ⏳ à relire | អនុញ្ញាតដោយអ្នកគ្រប់គ្រង | Allowed by the manager | home |
+| ⏳ à relire | អនុញ្ញាតដោយគ្មានឱសថការីដោយ | Allowed without a pharmacist by | home |
+| ⏳ à relire | បានចុះវត្តមានរួចហើយ។ | Already checked in. | home |
+| ⏳ à relire | បានកត់ត្រាការចេញរួចហើយ។ | Already checked out. | home |
+| ⏳ à relire | ថ្ងៃណាមួយនៃខែ។ | Any day of the month. | home |
+| ⏳ à relire | ការមកដល់យឺតជាង 10 នាទីបន្ទាប់ពីការចាប់ផ្តើមវេនតាមផែនការ។ | Arrivals more than 10 minutes after the start of the planned shift. | home |
+| ⏳ à relire | វត្តមាន | Attendance | home |
+| ⏳ à relire | ម៉ាស៊ីនចុះវត្តមាន | Attendance kiosk | home |
+| ⏳ à relire | វត្តមាន | Attendances | home |
+| ⏳ à relire | វត្តមានគ្មានម៉ោងចេញ | Attendances without check-out | home |
+| ⏳ à relire | សាខានៃក្រុមហ៊ុនដែលដំណើរការឱសថស្ថាននេះ។ បង្កើតជាមួយឱសថស្ថាន។ | Branch of the company that runs this pharmacy. Created with the pharmacy. | home |
+| ⏳ à relire | អាចអនុម័តវេជ្ជបញ្ជា និងការលើកលែងនៃការផ្តល់ឱសថនៅបេឡាដោយប្រើលេខ PIN របស់ខ្លួន។ | Can approve prescriptions and dispensing exceptions at the till with their PIN. | home |
+| ⏳ à relire | ចុះវត្តមានចូល | Check in | home |
+| ⏳ à relire | ចុះវត្តមានចេញ | Check out | home |
+| ⏳ à relire | ការចេញដែលភ្លេច ឬបិទដោយស្វ័យប្រវត្តិ៖ ត្រូវកែមុនពេលបើកប្រាក់ខែ។ | Check-outs forgotten or closed automatically: to correct before the payroll. | home |
+| ⏳ à relire | ពិនិត្យរៀងរាល់ 15 នាទី៖ បេឡាបើក ខណៈគ្មានឱសថការីនៃឱសថស្ថានចុះវត្តមាន។ | Checked every 15 minutes: a till open while no pharmacist of the pharmacy is checked in. | home |
+| ⏳ à relire | បានចុះវត្តមាន | Checked in | home |
+| ⏳ à relire | សូមជ្រើសរើសសប្តាហ៍ពីរផ្សេងគ្នា។ | Choose two different weeks. | home |
+| ⏳ à relire | ចម្លង | Copy | auth_totp_portal, home, sale |
+| ⏳ à relire | ចម្លងសប្តាហ៍មួយ | Copy a week | home |
+| ⏳ à relire | ចម្លងវេនរបស់សប្តាហ៍មួយ | Copy a week of shifts | home |
+| ⏳ à relire | ចម្លងសប្តាហ៍មួយទៅសប្តាហ៍បន្ទាប់ដោយ « ចម្លងសប្តាហ៍មួយ » រួចពិនិត្យថាមានឱសថការីតាមផែនការពេញម៉ោងបើក ដោយ « ការគ្របដណ្តប់ដោយឱសថការី »។ | Copy a week to the next one with « Copy a week », then check that a pharmacist is planned during all the opening hours with « Pharmacist coverage ». | home |
+| ⏳ à relire | ចម្លងសប្តាហ៍នៃ | Copy the week of | home |
+| ⏳ à relire | ថ្ងៃ | Day | home |
+| ⏳ à relire | ថ្ងៃធ្វើការ | Days worked | home |
+| ⏳ à relire | បុគ្គលិក | Employees | home |
+| ⏳ à relire | ទទេ៖ នៅតែគ្មានឱសថការី។ | Empty: still without a pharmacist. | home |
+| ⏳ à relire | ការពន្យល់ | Explanation | home |
+| ⏳ à relire | ម៉ោងបន្ថែម | Extra hours | home |
+| ⏳ à relire | ផ្អែកលើវត្តមាន និងវេនប្រចាំខែ។ មិនគណនាប្រាក់ខែទេ (Odoo Payroll ជាកម្មវិធី Enterprise)៖ សូមផ្តល់របាយការណ៍នេះទៅអ្នកបើកប្រាក់ខែ។ | From the attendances and the shifts of the month. No payroll is computed (Odoo Payroll is an Enterprise app): give this statement to whoever pays the salaries. | home |
+| ⏳ à relire | ម៉ោង | Hours | base, home, uom |
+| ⏳ à relire | ម៉ោងតាមផែនការ | Hours planned | home |
+| ⏳ à relire | របាយការណ៍ម៉ោងធ្វើការ | Hours statement | home |
+| ⏳ à relire | ម៉ោងធ្វើការ | Hours worked | home |
+| ⏳ à relire | ម៉ាស៊ីនចុះវត្តមានត្រូវបានរារាំងរហូតដល់ | Kiosk blocked until | home |
+| ⏳ à relire | ធ្វើបច្ចុប្បន្នភាពចុងក្រោយដោយ | Last Updated by | home |
+| ⏳ à relire | ធ្វើបច្ចុប្បន្នភាពចុងក្រោយនៅ | Last Updated on | home |
+| ⏳ à relire | មកយឺត | Late arrivals | home |
+| ⏳ à relire | អ្នកគ្រប់គ្រង (បេឡា) | Manager (till) | home |
+| ⏳ à relire | ការអនុញ្ញាតរបស់អ្នកគ្រប់គ្រងត្រូវបានផ្ទៀងផ្ទាត់ដោយម៉ាស៊ីនមេ | Manager approval checked by the server | home |
+| ⏳ à relire | សញ្ញាសម្គាល់ការអនុញ្ញាតរបស់អ្នកគ្រប់គ្រង | Manager approval token | home |
+| ⏳ à relire | លេខ PIN បេឡារបស់អ្នកគ្រប់គ្រង | Manager's till PIN | home |
+| ⏳ à relire | លេខកូដផ្ទៀងផ្ទាត់របស់អ្នកគ្រប់គ្រង | Manager's validation code | home |
+| ⏳ à relire | នាទីយឺត | Minutes late | home |
+| ⏳ à relire | ម៉ោងប្រចាំខែរបស់បុគ្គលិក | Monthly hours of an employee | home |
+| ⏳ à relire | របាយការណ៍ម៉ោងធ្វើការប្រចាំខែ | Monthly hours statement | home |
+| ⏳ à relire | គ្មានឱសថការី | No pharmacist | home |
+| ⏳ à relire | គ្មានឱសថការីចុះវត្តមាន | No pharmacist checked in | home |
+| ⏳ à relire | គ្មានបេឡាណាបើកដោយគ្មានឱសថការីចុះវត្តមានទេ។ | No till was open without a pharmacist checked in. | home |
+| ⏳ à relire | មិនទាន់ចុះវត្តមាន | Not checked in | home |
+| ⏳ à relire | គ្មានការពន្យល់ | Not explained | home |
+| ⏳ à relire | កំណត់ចំណាំ | Notes | home |
+| ⏳ à relire | គ្មានអ៊ីនធឺណិត៖ សូមចុះវត្តមាននៅម៉ាស៊ីនចុះវត្តមាននៃឱសថស្ថាន។ | Offline: check in at the attendance kiosk of the pharmacy. | home |
+| ⏳ à relire | កំពុងបន្ត | Ongoing | home |
+| ⏳ à relire | មានតែអ្នកគ្រប់គ្រងឱសថស្ថានទេដែលរៀបចំវេន។ | Only a pharmacies manager plans the shifts. | home |
+| ⏳ à relire | មានតែអ្នកគ្រប់គ្រងឱសថស្ថានទេដែលអានរបាយការណ៍ម៉ោងធ្វើការ។ | Only a pharmacies manager reads the hours statement. | home |
+| ⏳ à relire | មានតែអ្នកប្រើបេឡាទេដែលអាចធ្វើបាន។ | Only till users can do this. | home |
+| ⏳ à relire | បើកដោយគ្មានឱសថការីចុះវត្តមាន | Open without a pharmacist checked in | home |
+| ⏳ à relire | ម៉ោងបើកដោយគ្មានឱសថការី | Opening hours without a pharmacist | home |
+| ⏳ à relire | ម៉ោងបើកដោយគ្មានឱសថការីនៅសប្តាហ៍ក្រោយ | Opening hours without a pharmacist next week | home |
+| ⏳ à relire | ម៉ោងបើកដោយគ្មានឱសថការីតាមផែនការ | Opening hours without a pharmacist planned | home |
+| ⏳ à relire | រយៈពេលគ្មានឱសថការី | Period without a pharmacist | home |
+| ⏳ à relire | រយៈពេលគ្មានឱសថការី | Periods without a pharmacist | home |
+| ⏳ à relire | អ្នកគ្រប់គ្រងឱសថស្ថាន | Pharmacies manager | home |
+| ⏳ à relire | អ្នកគ្រប់គ្រងឱសថស្ថានដែលបានអនុញ្ញាតដោយលេខកូដផ្ទៀងផ្ទាត់របស់ខ្លួន នូវការលក់ឱសថដែលត្រូវការឱសថការី ខណៈគ្មានឱសថការីណាចុះវត្តមាន។ | Pharmacies manager who allowed, with their validation code, this sale of medicines that need a pharmacist while none was checked in. | home |
+| ⏳ à relire | ឱសថស្ថាន៖ ម៉ោងបើកដោយគ្មានឱសថការីនៅសប្តាហ៍ក្រោយ | Pharmacies: next week's opening hours without a pharmacist | home |
+| ⏳ à relire | ឱសថស្ថាន៖ បេឡាបើកដោយគ្មានឱសថការី | Pharmacies: tills open without a pharmacist | home |
+| ⏳ à relire | ការគ្របដណ្តប់ដោយឱសថការី | Pharmacist coverage | home |
+| ⏳ à relire | ការគ្របដណ្តប់ដោយឱសថការីនៃសប្តាហ៍មួយ | Pharmacist coverage of a week | home |
+| ⏳ à relire | ឱសថការី | Pharmacists | home |
+| ⏳ à relire | ឱសថស្ថានបើកដោយគ្មានឱសថការី | Pharmacy open without a pharmacist | home |
+| ⏳ à relire | រៀបចំថាអ្នកណាធ្វើការពេលណា តាមឱសថស្ថាននីមួយៗ។ | Plan who works when, pharmacy by pharmacy. | home |
+| ⏳ à relire | វេនតាមផែនការដែលមិនបានធ្វើ | Planned shifts not worked | home |
+| ⏳ à relire | ការបញ្ជាទិញនៃចំណុចលក់ | Point of Sale Orders | home |
+| ⏳ à relire | បោះពុម្ព (PDF) | Print (PDF) | home |
+| ⏳ à relire | បុគ្គលិកសាធារណៈ | Public Employee | home |
+| ⏳ à relire | មូលហេតុ (គ្មានឱសថការី) | Reason (no pharmacist) | home |
+| ⏳ à relire | សូមកំណត់ម៉ោងបើករបស់ឱសថស្ថានជាមុនសិន (ទម្រង់ឱសថស្ថាន ម៉ោងបើក)។ | Set the opening hours of the pharmacy first (pharmacy form, Opening hours). | home |
+| ⏳ à relire | វេន | Shift | home |
+| ⏳ à relire | វេន | Shifts | home |
+| ⏳ à relire | បានលក់ដោយគ្មានឱសថការីចុះវត្តមាន អនុញ្ញាតដោយ %(manager)s (%(reason)s)៖ %(products)s។ | Sold without a pharmacist checked in, allowed by %(manager)s (%(reason)s): %(products)s. | home |
+| ⏳ à relire | បានលក់ដោយគ្មានឱសថការីចុះវត្តមាន អនុញ្ញាតដោយ %(manager)s ដោយម៉ាស៊ីនមេមិនបានផ្ទៀងផ្ទាត់លេខកូដរបស់គាត់ (គ្មានអ៊ីនធឺណិត)៖ %(products)s។ | Sold without a pharmacist checked in, allowed by %(manager)s without the server checking their validation code (offline): %(products)s. | home |
+| ⏳ à relire | បានលក់ដោយគ្មានឱសថការីចុះវត្តមាន៖ %s។ | Sold without a pharmacist checked in: %s. | home |
+| ⏳ à relire | ចាប់ផ្តើម | Start | home |
+| ⏳ à relire | របាយការណ៍ | Statement | home |
+| ⏳ à relire | ម៉ាស៊ីនចុះវត្តមាននៃឱសថស្ថានតែងតែសួរលេខ PIN របស់បុគ្គលិក។ | The attendance kiosk of a pharmacy always asks for the employee's PIN. | home |
+| ⏳ à relire | វេននៃសប្តាហ៍ទីមួយត្រូវបានចម្លងទៅថ្ងៃដូចគ្នានៃសប្តាហ៍ទីពីរ ហើយវេនដែលជាន់វេនផ្សេងទៀតរបស់បុគ្គលិកត្រូវបានរំលង។ | The shifts of the first week are copied to the same days of the second one; a shift that would overlap another shift of the employee is skipped. | home |
+| ⏳ à relire | អ្នកប្រើរបស់បុគ្គលិកនេះជាអ្នកគ្រប់គ្រងឱសថស្ថាន៖ គាត់អាចអនុញ្ញាតដោយលេខកូដផ្ទៀងផ្ទាត់ នូវការលក់ដែលត្រូវការឱសថការី នៅពេលគ្មានឱសថការីចុះវត្តមាន។ | The user of this employee is a pharmacies manager: they can allow, with their validation code, a sale that needs a pharmacist when none is checked in. | home |
+| ⏳ à relire | បុគ្គលិកនេះមិនអាចអនុញ្ញាតការលក់ដោយគ្មានឱសថការីបានទេ។ | This employee cannot allow a sale without a pharmacist. | home |
+| ⏳ à relire | បុគ្គលិកនេះមិនធ្វើការនៅឱសថស្ថាននេះទេ។ | This employee does not work in this pharmacy. | home |
+| ⏳ à relire | បុគ្គលិកនេះគ្មានលេខកូដផ្ទៀងផ្ទាត់ទេ៖ សូមចុះវត្តមាននៅម៉ាស៊ីនចុះវត្តមាន។ | This employee has no validation code: check in at the attendance kiosk. | home |
+| ⏳ à relire | បេឡានេះមិនមែនជាបេឡារបស់ឱសថស្ថានទេ។ | This till is not a pharmacy till. | home |
+| ⏳ à relire | បេឡា %s | Till %s | home |
+| ⏳ à relire | ដល់ | To | home |
+| ⏳ à relire | ទៅសប្តាហ៍នៃ | To the week of | home |
+| ⏳ à relire | លេខកូដខុសច្រើនពេក៖ បុគ្គលិកនេះត្រូវបានរារាំងរយៈពេល 15 នាទី។ | Too many wrong codes: this employee is blocked for 15 minutes. | home |
+| ⏳ à relire | សកម្មភាពវត្តមានមិនស្គាល់។ | Unknown attendance action. | home |
+| ⏳ à relire | លេខកូដផ្ទៀងផ្ទាត់ | Validation code | home |
+| ⏳ à relire | សប្តាហ៍នៃ | Week of | home |
+| ⏳ à relire | ម៉ោងបន្ថែមដែលគណនាដោយ Odoo (ការកំណត់វត្តមាន)។ | Worked extra hours computed by Odoo (Attendances settings). | home |
+| ⏳ à relire | សរសេរដោយអ្នកគ្រប់គ្រងក្រោយពេលពិនិត្យ។ | Written by a manager after checking. | home |
+| ⏳ à relire | លេខ PIN ខុសនៅម៉ាស៊ីនចុះវត្តមាន | Wrong kiosk PINs | home |
+| ⏳ à relire | លេខកូដផ្ទៀងផ្ទាត់ខុស។ | Wrong validation code. | home |
+| ⏳ à relire | បាទ/ចាស | Yes | home, mail |
+| ⏳ à relire | ឧ. ករណីបន្ទាន់ ឱសថការីកំពុងធ្វើដំណើរមក | e.g. emergency, the pharmacist is on the way | home |
 | ⏳ à relire | ឱសថមិនអាចផ្តល់ជារង្វាន់ភក្ដីភាពបានទេ (%s)។ | A medicine cannot be given as a loyalty reward (%s). | home |
 | ⏳ à relire | រង្វាន់ភក្ដីភាព | Loyalty Reward | home |
 | ⏳ à relire | ច្បាប់ភក្ដីភាព | Loyalty Rule | home |
@@ -1436,7 +1556,6 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | គ្មានស្លាក | No labels | home |
 | ⏳ à relire | គ្មានឡូត៍ | No lot available | home |
 | ⏳ à relire | គ្មានឡូត៍ណាមួយនៃ %s អាចលក់បាននៅឱសថស្ថាននេះទេ (មិនរាប់បញ្ចូលឡូត៍ផុតកំណត់ និងឡូត៍ដែលត្រូវប្រមូលមកវិញ)។ | No lot of %s can be sold in this pharmacy (expired and recalled lots are excluded). | home |
-| ⏳ à relire | គ្មានឱសថការី | No pharmacist | home |
 | ⏳ à relire | មិនសួរ | Not asked | home |
 | ⏳ à relire | ឡូត៍មិនគ្រប់គ្រាន់ ៖ បរិមាណត្រូវបានបែងចែកទៅឡូត៍បន្ទាប់ (ផុតកំណត់មុន លក់មុន)។ %s | Not enough left in the lot: split over the next lots (first to expire first). %s | home |
 | ⏳ à relire | កំណត់ចំណាំ (ឧ. អង្រួនឱ្យល្អ) | Note (e.g. shake well) | home |
@@ -1526,7 +1645,6 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | លេខកូដផ្ទៀងផ្ទាត់ត្រូវមានពី 6 ដល់ 12 ខ្ទង់។ | The validation code must have 6 to 12 digits. | home |
 | ⏳ à relire | ឱសថទាំងនេះត្រូវការវេជ្ជបញ្ជា ឬការលើកលែងដែលឱសថការីអនុម័ត៖ %s។ សូមដកចេញ ហើយបន្ថែមម្តងទៀតដើម្បីបញ្ចូល។ | These medicines need a prescription or an exception approved by a pharmacist: %s. Remove them and add them again to enter it. | home |
 | ⏳ à relire | បុគ្គលិកនេះមិនអាចអនុម័តការចែកចាយនៅទីនេះបានទេ។ | This employee cannot approve dispensings here. | home |
-| ⏳ à relire | បុគ្គលិកនេះមិនធ្វើការនៅឱសថស្ថាននេះទេ។ | This employee does not work in this pharmacy. | home |
 | ⏳ à relire | បុគ្គលិកនេះមិនមានលេខកូដផ្ទៀងផ្ទាត់ទេ។ | This employee has no validation code. | home |
 | ⏳ à relire | ឱសថការីនេះគ្មានលេខ PIN ទេ៖ សូមកំណត់នៅលើបុគ្គលិក (ផ្ទាំងការកំណត់ធនធានមនុស្ស)។ | This pharmacist has no PIN: set it on the employee (HR Settings tab). | home |
 | ⏳ à relire | ឱសថការីនេះគ្មានលេខកូដផ្ទៀងផ្ទាត់ទេ ៖ សូមកំណត់វានៅលើទម្រង់បុគ្គលិក។ | This pharmacist has no validation code: set it on the employee form. | home |
@@ -1536,7 +1654,6 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | លេខកូដខុសច្រើនពេក ៖ ឱសថការីនេះត្រូវបានបិទ 15 នាទី។ | Too many wrong codes: this pharmacist is blocked for 15 minutes. | home |
 | ⏳ à relire | ការយល់ព្រមមិនស្គាល់។ | Unknown approval. | home |
 | ⏳ à relire | ការអនុម័តត្រូវបានបិទរហូតដល់ | Validation blocked until | home |
-| ⏳ à relire | លេខកូដផ្ទៀងផ្ទាត់ | Validation code | home |
 | ⏳ à relire | លេខកូដផ្ទៀងផ្ទាត់ (hash) | Validation code (hash) | home |
 | ⏳ à relire | លេខកូដផ្ទៀងផ្ទាត់របស់ឱសថការីម្នាក់ៗ (ទម្រង់បុគ្គលិក) ពិនិត្យដោយម៉ាស៊ីនមេ និងមិនដែលផ្ញើទៅបេឡាទេ។ | Validation code of each pharmacist (employee form), checked by the server and never sent to the till. | home |
 | ⏳ à relire | សញ្ញាសម្គាល់ការអនុម័ត | Validation token | home |
@@ -1544,7 +1661,6 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | អ្វីដែលឱសថការីបានយល់ព្រម៖ ការបញ្ចុះតម្លៃធំបំផុត (%) និងចំនួនប្រាក់ប្រគល់វិញ (មិនរួមពន្ធ) « បញ្ចុះតម្លៃ/ប្រគល់វិញ »។ | What the pharmacist approved: largest discount (%) and refunded amount (excl. tax), « discount/refund ». | home |
 | ⏳ à relire | តើនរណាបិទម៉ាស៊ីនគិតលុយ? | Who closes the till? | home |
 | ⏳ à relire | លេខ PIN មិនត្រឹមត្រូវ។ | Wrong PIN. | home |
-| ⏳ à relire | លេខកូដផ្ទៀងផ្ទាត់ខុស។ | Wrong validation code. | home |
 | ⏳ à relire | លេខកូដផ្ទៀងផ្ទាត់ខុស | Wrong validation codes | home |
 | ⏳ à relire | ឧ. amoxicillin, aspirin | e.g. amoxicillin, aspirin | home |
 | ⏳ à relire | ឧ. អតិថិជនប្រចាំ ប្រអប់ខូច លក់ឱសថខុស | e.g. regular customer, damaged box, wrong medicine sold | home |
@@ -1835,7 +1951,6 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | មិនទាន់ជាសះស្បើយ | Not recovered | home |
 | ⏳ à relire | មិនធ្ងន់ធ្ងរ | Not serious | home |
 | ⏳ à relire | កំណត់ចំណាំ | Note | home, mail |
-| ⏳ à relire | កំណត់ចំណាំ | Notes | home |
 | ⏳ à relire | កំណត់ចំណាំ… | Notes… | home |
 | ⏳ à relire | មិនទាន់បានរាប់អ្វីនៅឡើយទេ។ | Nothing has been counted yet. | home |
 | ⏳ à relire | មិនឃើញអ្វីទេ? គ្មានឡូត៍មានហានិភ័យ ឬសូមធីកឱសថស្ថាននៅក្នុងកម្មវិធីជ្រើសរើសក្រុមហ៊ុន (ខាងលើស្តាំ)។ | Nothing here? No lot at risk, or tick the pharmacies in the company switcher (top right). | home |
@@ -2162,7 +2277,6 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | រាប់ពេលបិទម៉ាស៊ីនគិតលុយ គិតសុទ្ធ | Counted at closing, net | home |
 | ⏳ à relire | ផ្ទាំងគ្រប់គ្រង | Dashboard | home |
 | ⏳ à relire | ផ្ទាំងគ្រប់គ្រង៖ ការលក់នៃខែមុន | Dashboard: sales of a past month | home |
-| ⏳ à relire | ថ្ងៃ | Day | home |
 | ⏳ à relire | រៀងរាល់ថ្ងៃច័ន្ទ ម៉ោង 7:00 (ម៉ោងកម្ពុជា)៖ សប្តាហ៍មុន ធៀបនឹងសប្តាហ៍មុននោះ និងសប្តាហ៍ដូចគ្នាកាលពីឆ្នាំមុន។ អ្នកគ្រប់គ្រងទទួលបានឱសថស្ថានទាំងអស់របស់ខ្លួន ឱសថការីទទួលខុសត្រូវម្នាក់ៗទទួលបានឱសថស្ថានរបស់ខ្លួន ជាភាសារបស់ខ្លួន។ | Every Monday at 7:00 (Cambodia time): the past week compared with the week before and the same week last year. Managers receive all their pharmacies, each responsible pharmacist their own pharmacy, in their language. | home |
 | ⏳ à relire | រៀងរាល់ថ្ងៃច័ន្ទ ម៉ោង 7:00 អ្នកគ្រប់គ្រងឱសថស្ថានទទួលបានសេចក្តីសង្ខេបនៃសប្តាហ៍មុនសម្រាប់ឱសថស្ថានទាំងអស់របស់ខ្លួន ហើយឱសថការីទទួលខុសត្រូវម្នាក់ៗទទួលបានសេចក្តីសង្ខេបនៃឱសថស្ថានរបស់ខ្លួន។ | Every Monday at 7:00, the pharmacy managers receive the summary of the past week for all their pharmacies, and each responsible pharmacist the one of their pharmacy. | home |
 | ⏳ à relire | តួលេខគ្របដណ្តប់ឱសថស្ថានទាំងអស់របស់អ្នក។ ដើម្បីបើកព័ត៌មានលម្អិតនៃឱសថស្ថាននីមួយៗ សូមធីកវានៅក្នុងកម្មវិធីជ្រើសរើសក្រុមហ៊ុន។ | Figures cover all your pharmacies. To open the details of every pharmacy, tick them in the company selector. | home |
@@ -2399,7 +2513,7 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 
 Pages standard de l'espace client, fenêtres et courriels d'Odoo et des modules OCA. À corriger dans `addons/chantrea_portail/i18n_clients/km.po` (la colonne indique le module d'origine).
 
-0 / 541 textes relus.
+0 / 538 textes relus.
 
 | Statut | Khmer | Anglais | Module(s) |
 |---|---|---|---|
@@ -2474,7 +2588,6 @@ Pages standard de l'espace client, fenêtres et courriels d'Odoo et des modules 
 | ⏳ à relire | បញ្ចូលពាក្យសម្ងាត់របស់លោកអ្នក | Enter your password | base, web |
 | ⏳ à relire | កាលបរិច្ឆេទផុតកំណត់ | Expiration Date | base, portal |
 | ⏳ à relire | ប្រវត្តិ | History | base, fieldservice_portal |
-| ⏳ à relire | ម៉ោង | Hours | base, uom |
 | ⏳ à relire | ចាកចេញពីឧបករណ៍ទាំងអស់ | Log out from all devices | base, portal |
 | ⏳ à relire | ឈ្មោះ៖ | Name: | base |
 | ⏳ à relire | ពាក្យសម្ងាត់ថ្មី | New Password | base |
@@ -2579,7 +2692,6 @@ Pages standard de l'espace client, fenêtres et courriels d'Odoo et des modules 
 | ⏳ à relire | យល់ព្រម និងចុះហត្ថលេខា | Accept & Sign | portal, sale |
 | ⏳ à relire | ចំនួនទឹកប្រាក់៖ | Amount: | sale |
 | ⏳ à relire | ដោយចុះហត្ថលេខា លោកអ្នកបញ្ជាក់ការយល់ព្រមក្នុងនាម | By signing, you confirm acceptance on behalf of | sale |
-| ⏳ à relire | ចម្លង | Copy | auth_totp_portal, sale |
 | ⏳ à relire | ឯកសារណែនាំ | Documentation | sale |
 | ⏳ à relire | កាលបរិច្ឆេទផុតកំណត់៖ | Expiration Date: | sale |
 | ⏳ à relire | តាមដាន មើល ឬបង់ការបញ្ជាទិញរបស់លោកអ្នក | Follow, view or pay your orders | sale |
@@ -2774,7 +2886,6 @@ Pages standard de l'espace client, fenêtres et courriels d'Odoo et des modules 
 | ⏳ à relire | បានផ្ទុកឡើង | Uploaded | mail |
 | ⏳ à relire | កំពុងផ្ទុកឡើង | Uploading | mail |
 | ⏳ à relire | មើលប្រតិកម្ម | View Reactions | mail |
-| ⏳ à relire | បាទ/ចាស | Yes | mail |
 | ⏳ à relire | ម្សិលមិញ ម៉ោង %(time)s | Yesterday at %(time)s | mail |
 | ⏳ à relire | ដោយសារលោកអ្នកបានទាក់ទងច្រើនដងពេកក្នុងរយៈពេលប៉ុន្មាននាទីចុងក្រោយនេះ។ សូមព្យាយាមម្តងទៀតនៅពេលក្រោយ។ | because you have contacted it too many times in the last few minutes. Please try again later. | mail |
 | ⏳ à relire | ឬចុច %(send_keybind)s | or press %(send_keybind)s | mail |
