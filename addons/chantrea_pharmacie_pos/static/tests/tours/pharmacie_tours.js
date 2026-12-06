@@ -8,6 +8,8 @@ import * as Chrome from "@point_of_sale/../tests/pos/tours/utils/chrome_util";
 import * as Dialog from "@point_of_sale/../tests/generic_helpers/dialog_util";
 import * as PartnerList from "@point_of_sale/../tests/pos/tours/utils/partner_list_util";
 import { registry } from "@web/core/registry";
+import * as OfflineUtil from "@point_of_sale/../tests/generic_helpers/offline_util";
+import { rpc } from "@web/core/network/rpc";
 
 /** Ouverture de la caisse par la caissière (PIN 2222). */
 function ouvrir() {
@@ -371,5 +373,65 @@ registry.category("web_tour.tours").add("ChantreaPharmacieInteractions", {
             Dialog.confirm("Checked, sell"),
             ProductScreen.selectedOrderlineHas("Ibuprofen 400 mg (test)", "1"),
             payerEnEspeces(),
+        ].flat(),
+});
+
+// --- Caisse hors ligne (lot 23, D114) : coupure simulée par l'utilitaire d'Odoo (OfflineUtil) --------------
+/** Réseau rétabli (juste avant) : la caisse renvoie sa file, on attend que le serveur ait reçu la vente. */
+function attendreLaSynchronisation(numeroOrdonnance) {
+    return {
+        content: "attendre la synchronisation",
+        trigger: "body",
+        run: async () => {
+            for (let i = 0; i < 60; i++) {
+                const n = await rpc("/web/dataset/call_kw/chantrea.delivrance/search_count", {
+                    model: "chantrea.delivrance",
+                    method: "search_count",
+                    args: [[["numero_ordonnance", "=", numeroOrdonnance]]],
+                    kwargs: {},
+                });
+                if (n) {
+                    return;
+                }
+                await new Promise((r) => setTimeout(r, 500));
+            }
+            throw new Error("la vente hors ligne n'est jamais arrivée au serveur");
+        },
+    };
+}
+
+registry.category("web_tour.tours").add("ChantreaPharmacieVenteHorsLigne", {
+    steps: () =>
+        [
+            ouvrir(),
+            OfflineUtil.setOfflineMode(),
+            ProductScreen.clickDisplayedProduct("Amoxicillin 500 mg (test)"),
+            { content: "fenêtre d'ordonnance", trigger: ".chantrea-delivrance-dialog" },
+            saisir("chantrea_patient_nom", "Sok Dara"),
+            saisir("chantrea_prescripteur", "Dr Chan"),
+            saisir("chantrea_etablissement", "Calmette Hospital"),
+            saisir("chantrea_numero", "RX-OFF-1"),
+            {
+                content: "date de l'ordonnance",
+                trigger: ".chantrea-delivrance-dialog #chantrea_date",
+                run: function () {
+                    this.anchor.value = "2026-11-29";
+                    this.anchor.dispatchEvent(new Event("input", { bubbles: true }));
+                },
+            },
+            // Le serveur est injoignable : le code de validation ne peut pas être vérifié.
+            saisir("chantrea_pin", "135790"),
+            approuver(),
+            { content: "message hors ligne", trigger: ".chantrea-delivrance-dialog .alert-danger:contains(Offline)" },
+            // Repli : PIN de la caisse du pharmacien.
+            saisir("chantrea_pin", "1111"),
+            approuver(),
+            {
+                content: "ordonnance sous la ligne, avec le pharmacien",
+                trigger: ".orderline .chantrea-delivrance-ligne:contains(RX-OFF-1):contains(Sokha)",
+            },
+            payerEnEspeces(),
+            OfflineUtil.setOnlineMode(),
+            attendreLaSynchronisation("RX-OFF-1"),
         ].flat(),
 });

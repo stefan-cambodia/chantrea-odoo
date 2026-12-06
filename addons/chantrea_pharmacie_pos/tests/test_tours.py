@@ -53,6 +53,18 @@ class TestToursCaisse(CaissePharmacieCase, HttpCase):
         self.assertEqual(commande.picking_ids.state, "done")
         self.assertFalse(commande.chantrea_a_verifier, commande.chantrea_anomalie)
 
+    def test_vente_hors_ligne_rejouee_au_retour_du_reseau(self):
+        """Réseau coupé en pleine vente sur ordonnance (D114) : le code ne peut pas être vérifié, le PIN de la
+        caisse sert de repli, la vente est gardée et rejouée au retour du réseau, signalée au pharmacien."""
+        commande = self.lancer("ChantreaPharmacieVenteHorsLigne")
+        delivrance = commande.chantrea_delivrance_ids
+        self.assertEqual(len(commande), 1)
+        self.assertEqual(delivrance.numero_ordonnance, "RX-OFF-1")
+        self.assertEqual(delivrance.employe_validateur_id, self.sokha)
+        self.assertFalse(delivrance.validation_verifiee)
+        self.assertTrue(commande.chantrea_a_verifier)
+        self.assertEqual(commande.picking_ids.state, "done")
+
     def test_vente_libre(self):
         commande = self.lancer("ChantreaPharmacieVenteLibre")
         self.assertEqual(len(commande), 1)
