@@ -1,0 +1,794 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* chantrea_pharmacie_equipes
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20261112\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-05 20:17+0000\n"
+"PO-Revision-Date: 2026-12-05 20:17+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: km\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: chantrea_pharmacie_equipes
+#. odoo-python
+#: code:addons/chantrea_pharmacie_equipes/models/creneau.py:0
+msgid "%(employee)s does not work in %(pharmacy)s."
+msgstr "%(employee)s មិនធ្វើការនៅ %(pharmacy)s ទេ។"
+
+#. module: chantrea_pharmacie_equipes
+#. odoo-python
+#: code:addons/chantrea_pharmacie_equipes/models/creneau.py:0
+msgid "%s already has a shift at that time."
+msgstr "%s មានវេនរួចហើយនៅម៉ោងនោះ។"
+
+#. module: chantrea_pharmacie_equipes
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_equipes/static/src/js/equipes.js:0
+msgid "%s checked in."
+msgstr "បានកត់ត្រាការមកដល់របស់ %s។"
+
+#. module: chantrea_pharmacie_equipes
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_equipes/static/src/js/equipes.js:0
+msgid "%s checked out."
+msgstr "បានកត់ត្រាការចេញរបស់ %s។"
+
+#. module: chantrea_pharmacie_equipes
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_equipes/static/src/js/equipes.js:0
+msgid "%s is not checked in. Check in now?"
+msgstr "%s មិនទាន់បានចុះវត្តមានទេ។ ចុះវត្តមានឥឡូវនេះ?"
+
+#. module: chantrea_pharmacie_equipes
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_equipes/static/src/js/equipes.js:0
+msgid "%s needs a pharmacist, and no pharmacist of the pharmacy is checked in."
+msgstr "%s ត្រូវការឱសថការី ហើយគ្មានឱសថការីណាម្នាក់នៃឱសថស្ថានបានចុះវត្តមានទេ។"
+
+#. module: chantrea_pharmacie_equipes
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_equipes/static/src/js/equipes.js:0
+msgid "%s needs a pharmacist, and no pharmacist of the pharmacy is checked in. A pharmacist must check in (Actions › Attendance, or the attendance kiosk)."
+msgstr "%s ត្រូវការឱសថការី ហើយគ្មានឱសថការីណាម្នាក់នៃឱសថស្ថានបានចុះវត្តមានទេ។ ឱសថការីត្រូវចុះវត្តមាន (សកម្មភាព › វត្តមាន ឬម៉ាស៊ីនចុះវត្តមាន)។"
+
+#. module: chantrea_pharmacie_equipes
+#. odoo-python
+#: code:addons/chantrea_pharmacie_equipes/models/tableau.py:0
+msgid "%s period(s) without a pharmacist in the last 7 days"
+msgstr "%s រយៈពេលគ្មានឱសថការី ក្នុង 7 ថ្ងៃចុងក្រោយ"
+
+#. module: chantrea_pharmacie_equipes
+#. odoo-python
+#: code:addons/chantrea_pharmacie_equipes/wizard/recopie.py:0
+msgid "%s shift(s) copied."
+msgstr "បានចម្លងវេនចំនួន %s។"
+
+#. module: chantrea_pharmacie_equipes
+#. odoo-python
+#: code:addons/chantrea_pharmacie_equipes/wizard/recopie.py:0
+msgid "%s skipped: the employee already has a shift at that time."
+msgstr "%s ត្រូវបានរំលង៖ បុគ្គលិកមានវេនរួចហើយនៅម៉ោងនោះ។"
+
+#. module: chantrea_pharmacie_equipes
+#: model:ir.actions.report,print_report_name:chantrea_pharmacie_equipes.action_rapport_releve
+msgid "'Hours - %s - %s' % (object.pharmacie_id.name, object.mois.strftime('%Y-%m'))"
+msgstr "'Hours - %s - %s' % (object.pharmacie_id.name, object.mois.strftime('%Y-%m'))"
+
+#. module: chantrea_pharmacie_equipes
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_equipes/static/src/js/equipes.js:0
+msgid "A pharmacies manager can allow this sale; it will be reported."
+msgstr "អ្នកគ្រប់គ្រងឱសថស្ថានអាចអនុញ្ញាតការលក់នេះ ហើយវានឹងត្រូវបានរាយការណ៍។"
+
+#. module: chantrea_pharmacie_equipes
+#. odoo-python
+#: code:addons/chantrea_pharmacie_equipes/wizard/couverture.py:0
+msgid "A pharmacist is planned during all the opening hours of the week."
+msgstr "មានឱសថការីតាមផែនការពេញម៉ោងបើកទាំងអស់នៃសប្តាហ៍។"
+
+#. module: chantrea_pharmacie_equipes
+#. odoo-python
+#: code:addons/chantrea_pharmacie_equipes/models/creneau.py:0
+msgid "A shift starts and ends on the same day, the end after the start."
+msgstr "វេនមួយចាប់ផ្តើម និងបញ្ចប់នៅថ្ងៃតែមួយ ហើយម៉ោងបញ្ចប់នៅក្រោយម៉ោងចាប់ផ្តើម។"
+
+#. module: chantrea_pharmacie_equipes
+#. odoo-python
+#: code:addons/chantrea_pharmacie_equipes/models/periode.py:0
+msgid "A till of %(pharmacy)s is open and no pharmacist is checked in (since %(time)s). Medicines that need a pharmacist are blocked at the till."
+msgstr "បេឡាមួយនៃ %(pharmacy)s កំពុងបើក ហើយគ្មានឱសថការីចុះវត្តមានទេ (តាំងពី %(time)s)។ ឱសថដែលត្រូវការឱសថការីត្រូវបានរារាំងនៅបេឡា។"
+
+#. module: chantrea_pharmacie_equipes
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_equipes/static/src/xml/equipes.xml:0
+msgid "Allow"
+msgstr "អនុញ្ញាត"
+
+#. module: chantrea_pharmacie_equipes
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_equipes/static/src/xml/equipes.xml:0
+msgid "Allowed by the manager"
+msgstr "អនុញ្ញាតដោយអ្នកគ្រប់គ្រង"
+
+#. module: chantrea_pharmacie_equipes
+#: model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_pos_order__chantrea_sans_pharmacien_employe_id
+msgid "Allowed without a pharmacist by"
+msgstr "អនុញ្ញាតដោយគ្មានឱសថការីដោយ"
+
+#. module: chantrea_pharmacie_equipes
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_equipes/static/src/js/pointage_dialog.js:0
+msgid "Already checked in."
+msgstr "បានចុះវត្តមានរួចហើយ។"
+
+#. module: chantrea_pharmacie_equipes
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_equipes/static/src/js/pointage_dialog.js:0
+msgid "Already checked out."
+msgstr "បានកត់ត្រាការចេញរួចហើយ។"
+
+#. module: chantrea_pharmacie_equipes
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_equipes.vue_releve_formulaire
+msgid "Any day of the month."
+msgstr "ថ្ងៃណាមួយនៃខែ។"
+
+#. module: chantrea_pharmacie_equipes
+#: model:ir.model.fields,help:chantrea_pharmacie_equipes.field_chantrea_equipe_releve_ligne__retards
+msgid "Arrivals more than 10 minutes after the start of the planned shift."
+msgstr "ការមកដល់យឺតជាង 10 នាទីបន្ទាប់ពីការចាប់ផ្តើមវេនតាមផែនការ។"
+
+#. module: chantrea_pharmacie_equipes
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_equipes/static/src/js/equipes.js:0 code:addons/chantrea_pharmacie_equipes/static/src/xml/equipes.xml:0 model:ir.model,name:chantrea_pharmacie_equipes.model_hr_attendance
+msgid "Attendance"
+msgstr "វត្តមាន"
+
+#. module: chantrea_pharmacie_equipes
+#: model:ir.ui.menu,name:chantrea_pharmacie_equipes.menu_borne
+msgid "Attendance kiosk"
+msgstr "ម៉ាស៊ីនចុះវត្តមាន"
+
+#. module: chantrea_pharmacie_equipes
+#: model:ir.actions.act_window,name:chantrea_pharmacie_equipes.action_pointages model:ir.ui.menu,name:chantrea_pharmacie_equipes.menu_pointages
+msgid "Attendances"
+msgstr "វត្តមាន"
+
+#. module: chantrea_pharmacie_equipes
+#. odoo-python
+#: code:addons/chantrea_pharmacie_equipes/wizard/releve.py:0 model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_chantrea_equipe_releve_ligne__sans_depart
+msgid "Attendances without check-out"
+msgstr "វត្តមានគ្មានម៉ោងចេញ"
+
+#. module: chantrea_pharmacie_equipes
+#: model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_chantrea_equipe_creneau__company_id model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_chantrea_equipe_periode__company_id
+msgid "Branch"
+msgstr "សាខា"
+
+#. module: chantrea_pharmacie_equipes
+#: model:ir.model.fields,help:chantrea_pharmacie_equipes.field_chantrea_equipe_creneau__company_id model:ir.model.fields,help:chantrea_pharmacie_equipes.field_chantrea_equipe_periode__company_id
+msgid "Branch of the company that runs this pharmacy. Created with the pharmacy."
+msgstr "សាខានៃក្រុមហ៊ុនដែលដំណើរការឱសថស្ថាននេះ។ បង្កើតជាមួយឱសថស្ថាន។"
+
+#. module: chantrea_pharmacie_equipes
+#: model:ir.model.fields,help:chantrea_pharmacie_equipes.field_chantrea_equipe_creneau__pharmacien model:ir.model.fields,help:chantrea_pharmacie_equipes.field_hr_attendance__chantrea_pharmacien
+msgid "Can approve prescriptions and dispensing exceptions at the till with their PIN."
+msgstr "អាចអនុម័តវេជ្ជបញ្ជា និងការលើកលែងនៃការផ្តល់ឱសថនៅបេឡាដោយប្រើលេខ PIN របស់ខ្លួន។"
+
+#. module: chantrea_pharmacie_equipes
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_equipes/static/src/xml/equipes.xml:0 model_terms:ir.ui.view,arch_db:chantrea_pharmacie_equipes.vue_recopie_formulaire
+msgid "Cancel"
+msgstr "បោះបង់"
+
+#. module: chantrea_pharmacie_equipes
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_equipes/static/src/xml/equipes.xml:0
+msgid "Check in"
+msgstr "ចុះវត្តមានចូល"
+
+#. module: chantrea_pharmacie_equipes
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_equipes/static/src/xml/equipes.xml:0
+msgid "Check out"
+msgstr "ចុះវត្តមានចេញ"
+
+#. module: chantrea_pharmacie_equipes
+#: model:ir.model.fields,help:chantrea_pharmacie_equipes.field_chantrea_equipe_releve_ligne__sans_depart
+msgid "Check-outs forgotten or closed automatically: to correct before the payroll."
+msgstr "ការចេញដែលភ្លេច ឬបិទដោយស្វ័យប្រវត្តិ៖ ត្រូវកែមុនពេលបើកប្រាក់ខែ។"
+
+#. module: chantrea_pharmacie_equipes
+#: model_terms:ir.actions.act_window,help:chantrea_pharmacie_equipes.action_periodes
+msgid "Checked every 15 minutes: a till open while no pharmacist of the pharmacy is checked in."
+msgstr "ពិនិត្យរៀងរាល់ 15 នាទី៖ បេឡាបើក ខណៈគ្មានឱសថការីនៃឱសថស្ថានចុះវត្តមាន។"
+
+#. module: chantrea_pharmacie_equipes
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_equipes/static/src/xml/equipes.xml:0
+msgid "Checked in"
+msgstr "បានចុះវត្តមាន"
+
+#. module: chantrea_pharmacie_equipes
+#. odoo-python
+#: code:addons/chantrea_pharmacie_equipes/wizard/recopie.py:0
+msgid "Choose two different weeks."
+msgstr "សូមជ្រើសរើសសប្តាហ៍ពីរផ្សេងគ្នា។"
+
+#. module: chantrea_pharmacie_equipes
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_equipes/static/src/xml/equipes.xml:0 model_terms:ir.ui.view,arch_db:chantrea_pharmacie_equipes.vue_couverture_formulaire model_terms:ir.ui.view,arch_db:chantrea_pharmacie_equipes.vue_releve_formulaire
+msgid "Close"
+msgstr "បិទ"
+
+#. module: chantrea_pharmacie_equipes
+#: model:ir.model,name:chantrea_pharmacie_equipes.model_res_company
+msgid "Companies"
+msgstr "ក្រុមហ៊ុន"
+
+#. module: chantrea_pharmacie_equipes
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_equipes.vue_releve_formulaire
+msgid "Compute"
+msgstr "គណនា"
+
+#. module: chantrea_pharmacie_equipes
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_equipes.vue_recopie_formulaire
+msgid "Copy"
+msgstr "ចម្លង"
+
+#. module: chantrea_pharmacie_equipes
+#: model:ir.actions.act_window,name:chantrea_pharmacie_equipes.action_recopie model:ir.ui.menu,name:chantrea_pharmacie_equipes.menu_recopie model_terms:ir.ui.view,arch_db:chantrea_pharmacie_equipes.vue_recopie_formulaire
+msgid "Copy a week"
+msgstr "ចម្លងសប្តាហ៍មួយ"
+
+#. module: chantrea_pharmacie_equipes
+#: model:ir.model,name:chantrea_pharmacie_equipes.model_chantrea_equipe_recopie
+msgid "Copy a week of shifts"
+msgstr "ចម្លងវេនរបស់សប្តាហ៍មួយ"
+
+#. module: chantrea_pharmacie_equipes
+#: model_terms:ir.actions.act_window,help:chantrea_pharmacie_equipes.action_creneaux
+msgid ""
+"Copy a week to the next one with « Copy a week », then check that a pharmacist is planned during all\n"
+"               the opening hours with « Pharmacist coverage »."
+msgstr "ចម្លងសប្តាហ៍មួយទៅសប្តាហ៍បន្ទាប់ដោយ « ចម្លងសប្តាហ៍មួយ » រួចពិនិត្យថាមានឱសថការីតាមផែនការពេញម៉ោងបើក ដោយ « ការគ្របដណ្តប់ដោយឱសថការី »។"
+
+#. module: chantrea_pharmacie_equipes
+#: model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_chantrea_equipe_recopie__source
+msgid "Copy the week of"
+msgstr "ចម្លងសប្តាហ៍នៃ"
+
+#. module: chantrea_pharmacie_equipes
+#: model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_chantrea_equipe_couverture__create_uid model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_chantrea_equipe_creneau__create_uid model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_chantrea_equipe_periode__create_uid model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_chantrea_equipe_recopie__create_uid model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_chantrea_equipe_releve__create_uid model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_chantrea_equipe_releve_ligne__create_uid
+msgid "Created by"
+msgstr "បង្កើតដោយ"
+
+#. module: chantrea_pharmacie_equipes
+#: model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_chantrea_equipe_couverture__create_date model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_chantrea_equipe_creneau__create_date model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_chantrea_equipe_periode__create_date model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_chantrea_equipe_recopie__create_date model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_chantrea_equipe_releve__create_date model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_chantrea_equipe_releve_ligne__create_date
+msgid "Created on"
+msgstr "បង្កើតនៅ"
+
+#. module: chantrea_pharmacie_equipes
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_equipes.vue_periode_recherche
+msgid "Date"
+msgstr "កាលបរិច្ឆេទ"
+
+#. module: chantrea_pharmacie_equipes
+#: model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_chantrea_equipe_creneau__date model_terms:ir.ui.view,arch_db:chantrea_pharmacie_equipes.vue_creneau_recherche
+msgid "Day"
+msgstr "ថ្ងៃ"
+
+#. module: chantrea_pharmacie_equipes
+#. odoo-python
+#: code:addons/chantrea_pharmacie_equipes/wizard/releve.py:0 model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_chantrea_equipe_releve_ligne__jours
+msgid "Days worked"
+msgstr "ថ្ងៃធ្វើការ"
+
+#. module: chantrea_pharmacie_equipes
+#: model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_chantrea_equipe_couverture__display_name model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_chantrea_equipe_creneau__display_name model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_chantrea_equipe_periode__display_name model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_chantrea_equipe_recopie__display_name model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_chantrea_equipe_releve__display_name model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_chantrea_equipe_releve_ligne__display_name model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_chantrea_pharmacie__display_name model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_hr_attendance__display_name model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_hr_employee__display_name model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_hr_employee_public__display_name model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_pos_order__display_name model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_res_company__display_name
+msgid "Display Name"
+msgstr "ឈ្មោះបង្ហាញ"
+
+#. module: chantrea_pharmacie_equipes
+#. odoo-javascript
+#. odoo-python
+#: code:addons/chantrea_pharmacie_equipes/static/src/xml/equipes.xml:0 code:addons/chantrea_pharmacie_equipes/wizard/releve.py:0 model:ir.model,name:chantrea_pharmacie_equipes.model_hr_employee model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_chantrea_equipe_creneau__employee_id model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_chantrea_equipe_releve_ligne__employee_id model_terms:ir.ui.view,arch_db:chantrea_pharmacie_equipes.vue_creneau_recherche
+msgid "Employee"
+msgstr "បុគ្គលិក"
+
+#. module: chantrea_pharmacie_equipes
+#: model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_chantrea_equipe_releve__ligne_ids
+msgid "Employees"
+msgstr "បុគ្គលិក"
+
+#. module: chantrea_pharmacie_equipes
+#: model:ir.model.fields,help:chantrea_pharmacie_equipes.field_chantrea_equipe_periode__fin
+msgid "Empty: still without a pharmacist."
+msgstr "ទទេ៖ នៅតែគ្មានឱសថការី។"
+
+#. module: chantrea_pharmacie_equipes
+#: model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_chantrea_equipe_creneau__fin
+msgid "End"
+msgstr "បញ្ចប់"
+
+#. module: chantrea_pharmacie_equipes
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_equipes.vue_releve_formulaire
+msgid "Excel"
+msgstr "Excel"
+
+#. module: chantrea_pharmacie_equipes
+#: model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_chantrea_equipe_periode__note
+msgid "Explanation"
+msgstr "ការពន្យល់"
+
+#. module: chantrea_pharmacie_equipes
+#. odoo-python
+#: code:addons/chantrea_pharmacie_equipes/wizard/releve.py:0 model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_chantrea_equipe_releve_ligne__heures_supplementaires
+msgid "Extra hours"
+msgstr "ម៉ោងបន្ថែម"
+
+#. module: chantrea_pharmacie_equipes
+#: model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_chantrea_equipe_creneau__heure_debut model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_chantrea_equipe_periode__debut
+msgid "From"
+msgstr "ពី"
+
+#. module: chantrea_pharmacie_equipes
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_equipes.vue_releve_formulaire
+msgid ""
+"From the attendances and the shifts of the month. No payroll is computed\n"
+"                    (Odoo Payroll is an Enterprise app): give this statement to whoever pays the salaries."
+msgstr "ផ្អែកលើវត្តមាន និងវេនប្រចាំខែ។ មិនគណនាប្រាក់ខែទេ (Odoo Payroll ជាកម្មវិធី Enterprise)៖ សូមផ្តល់របាយការណ៍នេះទៅអ្នកបើកប្រាក់ខែ។"
+
+#. module: chantrea_pharmacie_equipes
+#: model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_chantrea_equipe_creneau__duree model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_chantrea_equipe_periode__duree
+msgid "Hours"
+msgstr "ម៉ោង"
+
+#. module: chantrea_pharmacie_equipes
+#. odoo-python
+#: code:addons/chantrea_pharmacie_equipes/wizard/releve.py:0 model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_chantrea_equipe_releve_ligne__heures_prevues
+msgid "Hours planned"
+msgstr "ម៉ោងតាមផែនការ"
+
+#. module: chantrea_pharmacie_equipes
+#. odoo-python
+#: code:addons/chantrea_pharmacie_equipes/wizard/releve.py:0 model:ir.actions.act_window,name:chantrea_pharmacie_equipes.action_releve model:ir.actions.report,name:chantrea_pharmacie_equipes.action_rapport_releve model:ir.ui.menu,name:chantrea_pharmacie_equipes.menu_releve model_terms:ir.ui.view,arch_db:chantrea_pharmacie_equipes.vue_releve_formulaire
+msgid "Hours statement"
+msgstr "របាយការណ៍ម៉ោងធ្វើការ"
+
+#. module: chantrea_pharmacie_equipes
+#. odoo-python
+#: code:addons/chantrea_pharmacie_equipes/wizard/releve.py:0 model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_chantrea_equipe_releve_ligne__heures
+msgid "Hours worked"
+msgstr "ម៉ោងធ្វើការ"
+
+#. module: chantrea_pharmacie_equipes
+#: model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_chantrea_equipe_couverture__id model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_chantrea_equipe_creneau__id model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_chantrea_equipe_periode__id model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_chantrea_equipe_recopie__id model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_chantrea_equipe_releve__id model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_chantrea_equipe_releve_ligne__id model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_chantrea_pharmacie__id model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_hr_attendance__id model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_hr_employee__id model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_hr_employee_public__id model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_pos_order__id model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_res_company__id
+msgid "ID"
+msgstr "ID"
+
+#. module: chantrea_pharmacie_equipes
+#: model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_hr_employee__chantrea_pin_bloque_jusqu
+msgid "Kiosk blocked until"
+msgstr "ម៉ាស៊ីនចុះវត្តមានត្រូវបានរារាំងរហូតដល់"
+
+#. module: chantrea_pharmacie_equipes
+#: model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_chantrea_equipe_couverture__write_uid model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_chantrea_equipe_creneau__write_uid model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_chantrea_equipe_periode__write_uid model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_chantrea_equipe_recopie__write_uid model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_chantrea_equipe_releve__write_uid model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_chantrea_equipe_releve_ligne__write_uid
+msgid "Last Updated by"
+msgstr "ធ្វើបច្ចុប្បន្នភាពចុងក្រោយដោយ"
+
+#. module: chantrea_pharmacie_equipes
+#: model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_chantrea_equipe_couverture__write_date model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_chantrea_equipe_creneau__write_date model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_chantrea_equipe_periode__write_date model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_chantrea_equipe_recopie__write_date model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_chantrea_equipe_releve__write_date model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_chantrea_equipe_releve_ligne__write_date
+msgid "Last Updated on"
+msgstr "ធ្វើបច្ចុប្បន្នភាពចុងក្រោយនៅ"
+
+#. module: chantrea_pharmacie_equipes
+#. odoo-python
+#: code:addons/chantrea_pharmacie_equipes/wizard/releve.py:0 model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_chantrea_equipe_releve_ligne__retards
+msgid "Late arrivals"
+msgstr "មកយឺត"
+
+#. module: chantrea_pharmacie_equipes
+#: model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_pos_order__chantrea_sans_pharmacien_manager
+msgid "Manager (till)"
+msgstr "អ្នកគ្រប់គ្រង (បេឡា)"
+
+#. module: chantrea_pharmacie_equipes
+#: model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_pos_order__chantrea_sans_pharmacien_verifie
+msgid "Manager approval checked by the server"
+msgstr "ការអនុញ្ញាតរបស់អ្នកគ្រប់គ្រងត្រូវបានផ្ទៀងផ្ទាត់ដោយម៉ាស៊ីនមេ"
+
+#. module: chantrea_pharmacie_equipes
+#: model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_pos_order__chantrea_sans_pharmacien_jeton
+msgid "Manager approval token"
+msgstr "សញ្ញាសម្គាល់ការអនុញ្ញាតរបស់អ្នកគ្រប់គ្រង"
+
+#. module: chantrea_pharmacie_equipes
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_equipes/static/src/xml/equipes.xml:0
+msgid "Manager's till PIN"
+msgstr "លេខ PIN បេឡារបស់អ្នកគ្រប់គ្រង"
+
+#. module: chantrea_pharmacie_equipes
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_equipes/static/src/xml/equipes.xml:0
+msgid "Manager's validation code"
+msgstr "លេខកូដផ្ទៀងផ្ទាត់របស់អ្នកគ្រប់គ្រង"
+
+#. module: chantrea_pharmacie_equipes
+#. odoo-python
+#: code:addons/chantrea_pharmacie_equipes/wizard/releve.py:0 model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_chantrea_equipe_releve_ligne__minutes_retard
+msgid "Minutes late"
+msgstr "នាទីយឺត"
+
+#. module: chantrea_pharmacie_equipes
+#: model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_chantrea_equipe_releve__mois
+msgid "Month"
+msgstr "ខែ"
+
+#. module: chantrea_pharmacie_equipes
+#: model:ir.model,name:chantrea_pharmacie_equipes.model_chantrea_equipe_releve_ligne
+msgid "Monthly hours of an employee"
+msgstr "ម៉ោងប្រចាំខែរបស់បុគ្គលិក"
+
+#. module: chantrea_pharmacie_equipes
+#: model:ir.model,name:chantrea_pharmacie_equipes.model_chantrea_equipe_releve
+msgid "Monthly hours statement"
+msgstr "របាយការណ៍ម៉ោងធ្វើការប្រចាំខែ"
+
+#. module: chantrea_pharmacie_equipes
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_equipes/static/src/xml/equipes.xml:0
+msgid "No pharmacist"
+msgstr "គ្មានឱសថការី"
+
+#. module: chantrea_pharmacie_equipes
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_equipes/static/src/js/equipes.js:0 code:addons/chantrea_pharmacie_equipes/static/src/js/sans_pharmacien_dialog.js:0
+msgid "No pharmacist checked in"
+msgstr "គ្មានឱសថការីចុះវត្តមាន"
+
+#. module: chantrea_pharmacie_equipes
+#: model_terms:ir.actions.act_window,help:chantrea_pharmacie_equipes.action_periodes
+msgid "No till was open without a pharmacist checked in."
+msgstr "គ្មានបេឡាណាបើកដោយគ្មានឱសថការីចុះវត្តមានទេ។"
+
+#. module: chantrea_pharmacie_equipes
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_equipes/static/src/xml/equipes.xml:0
+msgid "Not checked in"
+msgstr "មិនទាន់ចុះវត្តមាន"
+
+#. module: chantrea_pharmacie_equipes
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_equipes.vue_periode_recherche
+msgid "Not explained"
+msgstr "គ្មានការពន្យល់"
+
+#. module: chantrea_pharmacie_equipes
+#: model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_chantrea_equipe_creneau__note model_terms:ir.ui.view,arch_db:chantrea_pharmacie_equipes.vue_creneau_formulaire
+msgid "Notes"
+msgstr "កំណត់ចំណាំ"
+
+#. module: chantrea_pharmacie_equipes
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_equipes/static/src/js/pointage_dialog.js:0
+msgid "Offline: check in at the attendance kiosk of the pharmacy."
+msgstr "គ្មានអ៊ីនធឺណិត៖ សូមចុះវត្តមាននៅម៉ាស៊ីនចុះវត្តមាននៃឱសថស្ថាន។"
+
+#. module: chantrea_pharmacie_equipes
+#: model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_chantrea_equipe_periode__en_cours model_terms:ir.ui.view,arch_db:chantrea_pharmacie_equipes.vue_periode_recherche
+msgid "Ongoing"
+msgstr "កំពុងបន្ត"
+
+#. module: chantrea_pharmacie_equipes
+#. odoo-python
+#: code:addons/chantrea_pharmacie_equipes/wizard/recopie.py:0
+msgid "Only a pharmacies manager plans the shifts."
+msgstr "មានតែអ្នកគ្រប់គ្រងឱសថស្ថានទេដែលរៀបចំវេន។"
+
+#. module: chantrea_pharmacie_equipes
+#. odoo-python
+#: code:addons/chantrea_pharmacie_equipes/wizard/releve.py:0
+msgid "Only a pharmacies manager reads the hours statement."
+msgstr "មានតែអ្នកគ្រប់គ្រងឱសថស្ថានទេដែលអានរបាយការណ៍ម៉ោងធ្វើការ។"
+
+#. module: chantrea_pharmacie_equipes
+#. odoo-python
+#: code:addons/chantrea_pharmacie_equipes/models/hr_employee.py:0
+msgid "Only till users can do this."
+msgstr "មានតែអ្នកប្រើបេឡាទេដែលអាចធ្វើបាន។"
+
+#. module: chantrea_pharmacie_equipes
+#. odoo-python
+#: code:addons/chantrea_pharmacie_equipes/models/tableau.py:0
+msgid "Open without a pharmacist checked in"
+msgstr "បើកដោយគ្មានឱសថការីចុះវត្តមាន"
+
+#. module: chantrea_pharmacie_equipes
+#: model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_chantrea_equipe_couverture__resultat
+msgid "Opening hours without a pharmacist"
+msgstr "ម៉ោងបើកដោយគ្មានឱសថការី"
+
+#. module: chantrea_pharmacie_equipes
+#. odoo-python
+#: code:addons/chantrea_pharmacie_equipes/models/creneau.py:0
+msgid "Opening hours without a pharmacist next week"
+msgstr "ម៉ោងបើកដោយគ្មានឱសថការីនៅសប្តាហ៍ក្រោយ"
+
+#. module: chantrea_pharmacie_equipes
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_equipes.vue_couverture_formulaire
+msgid "Opening hours without a pharmacist planned"
+msgstr "ម៉ោងបើកដោយគ្មានឱសថការីតាមផែនការ"
+
+#. module: chantrea_pharmacie_equipes
+#: model:ir.model,name:chantrea_pharmacie_equipes.model_chantrea_equipe_periode
+msgid "Period without a pharmacist"
+msgstr "រយៈពេលគ្មានឱសថការី"
+
+#. module: chantrea_pharmacie_equipes
+#: model:ir.actions.act_window,name:chantrea_pharmacie_equipes.action_periodes model:ir.ui.menu,name:chantrea_pharmacie_equipes.menu_periodes
+msgid "Periods without a pharmacist"
+msgstr "រយៈពេលគ្មានឱសថការី"
+
+#. module: chantrea_pharmacie_equipes
+#: model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_hr_employee__chantrea_manager_pharmacies model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_hr_employee_public__chantrea_manager_pharmacies
+msgid "Pharmacies manager"
+msgstr "អ្នកគ្រប់គ្រងឱសថស្ថាន"
+
+#. module: chantrea_pharmacie_equipes
+#: model:ir.model.fields,help:chantrea_pharmacie_equipes.field_pos_order__chantrea_sans_pharmacien_employe_id
+msgid "Pharmacies manager who allowed, with their validation code, this sale of medicines that need a pharmacist while none was checked in."
+msgstr "អ្នកគ្រប់គ្រងឱសថស្ថានដែលបានអនុញ្ញាតដោយលេខកូដផ្ទៀងផ្ទាត់របស់ខ្លួន នូវការលក់ឱសថដែលត្រូវការឱសថការី ខណៈគ្មានឱសថការីណាចុះវត្តមាន។"
+
+#. module: chantrea_pharmacie_equipes
+#: model:ir.actions.server,name:chantrea_pharmacie_equipes.cron_couverture_planning_ir_actions_server
+msgid "Pharmacies: next week's opening hours without a pharmacist"
+msgstr "ឱសថស្ថាន៖ ម៉ោងបើកដោយគ្មានឱសថការីនៅសប្តាហ៍ក្រោយ"
+
+#. module: chantrea_pharmacie_equipes
+#: model:ir.actions.server,name:chantrea_pharmacie_equipes.cron_periodes_sans_pharmacien_ir_actions_server
+msgid "Pharmacies: tills open without a pharmacist"
+msgstr "ឱសថស្ថាន៖ បេឡាបើកដោយគ្មានឱសថការី"
+
+#. module: chantrea_pharmacie_equipes
+#. odoo-python
+#: code:addons/chantrea_pharmacie_equipes/wizard/releve.py:0 model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_chantrea_equipe_creneau__pharmacien model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_chantrea_equipe_releve_ligne__pharmacien model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_hr_attendance__chantrea_pharmacien
+msgid "Pharmacist"
+msgstr "ឱសថការី"
+
+#. module: chantrea_pharmacie_equipes
+#: model:ir.actions.act_window,name:chantrea_pharmacie_equipes.action_couverture model:ir.ui.menu,name:chantrea_pharmacie_equipes.menu_couverture model_terms:ir.ui.view,arch_db:chantrea_pharmacie_equipes.vue_couverture_formulaire
+msgid "Pharmacist coverage"
+msgstr "ការគ្របដណ្តប់ដោយឱសថការី"
+
+#. module: chantrea_pharmacie_equipes
+#: model:ir.model,name:chantrea_pharmacie_equipes.model_chantrea_equipe_couverture
+msgid "Pharmacist coverage of a week"
+msgstr "ការគ្របដណ្តប់ដោយឱសថការីនៃសប្តាហ៍មួយ"
+
+#. module: chantrea_pharmacie_equipes
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_equipes.vue_creneau_recherche model_terms:ir.ui.view,arch_db:chantrea_pharmacie_equipes.vue_pointage_recherche
+msgid "Pharmacists"
+msgstr "ឱសថការី"
+
+#. module: chantrea_pharmacie_equipes
+#: model:ir.model,name:chantrea_pharmacie_equipes.model_chantrea_pharmacie model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_chantrea_equipe_couverture__pharmacie_id model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_chantrea_equipe_creneau__pharmacie_id model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_chantrea_equipe_periode__pharmacie_id model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_chantrea_equipe_recopie__pharmacie_id model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_chantrea_equipe_releve__pharmacie_id model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_hr_attendance__chantrea_pharmacie_id model_terms:ir.ui.view,arch_db:chantrea_pharmacie_equipes.vue_creneau_recherche model_terms:ir.ui.view,arch_db:chantrea_pharmacie_equipes.vue_periode_recherche model_terms:ir.ui.view,arch_db:chantrea_pharmacie_equipes.vue_pointage_recherche
+msgid "Pharmacy"
+msgstr "ឱសថស្ថាន"
+
+#. module: chantrea_pharmacie_equipes
+#. odoo-python
+#: code:addons/chantrea_pharmacie_equipes/models/periode.py:0
+msgid "Pharmacy open without a pharmacist"
+msgstr "ឱសថស្ថានបើកដោយគ្មានឱសថការី"
+
+#. module: chantrea_pharmacie_equipes
+#: model_terms:ir.actions.act_window,help:chantrea_pharmacie_equipes.action_creneaux
+msgid "Plan who works when, pharmacy by pharmacy."
+msgstr "រៀបចំថាអ្នកណាធ្វើការពេលណា តាមឱសថស្ថាននីមួយៗ។"
+
+#. module: chantrea_pharmacie_equipes
+#. odoo-python
+#: code:addons/chantrea_pharmacie_equipes/wizard/releve.py:0 model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_chantrea_equipe_releve_ligne__absences
+msgid "Planned shifts not worked"
+msgstr "វេនតាមផែនការដែលមិនបានធ្វើ"
+
+#. module: chantrea_pharmacie_equipes
+#: model:ir.model,name:chantrea_pharmacie_equipes.model_pos_order
+msgid "Point of Sale Orders"
+msgstr "ការបញ្ជាទិញនៃចំណុចលក់"
+
+#. module: chantrea_pharmacie_equipes
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_equipes.vue_releve_formulaire
+msgid "Print (PDF)"
+msgstr "បោះពុម្ព (PDF)"
+
+#. module: chantrea_pharmacie_equipes
+#: model:ir.model,name:chantrea_pharmacie_equipes.model_hr_employee_public
+msgid "Public Employee"
+msgstr "បុគ្គលិកសាធារណៈ"
+
+#. module: chantrea_pharmacie_equipes
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_equipes/static/src/xml/equipes.xml:0
+msgid "Reason"
+msgstr "មូលហេតុ"
+
+#. module: chantrea_pharmacie_equipes
+#: model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_pos_order__chantrea_sans_pharmacien_motif
+msgid "Reason (no pharmacist)"
+msgstr "មូលហេតុ (គ្មានឱសថការី)"
+
+#. module: chantrea_pharmacie_equipes
+#. odoo-python
+#: code:addons/chantrea_pharmacie_equipes/wizard/couverture.py:0
+msgid "Set the opening hours of the pharmacy first (pharmacy form, Opening hours)."
+msgstr "សូមកំណត់ម៉ោងបើករបស់ឱសថស្ថានជាមុនសិន (ទម្រង់ឱសថស្ថាន ម៉ោងបើក)។"
+
+#. module: chantrea_pharmacie_equipes
+#: model:ir.model,name:chantrea_pharmacie_equipes.model_chantrea_equipe_creneau model_terms:ir.ui.view,arch_db:chantrea_pharmacie_equipes.vue_creneau_formulaire
+msgid "Shift"
+msgstr "វេន"
+
+#. module: chantrea_pharmacie_equipes
+#: model:ir.actions.act_window,name:chantrea_pharmacie_equipes.action_creneaux model:ir.ui.menu,name:chantrea_pharmacie_equipes.menu_creneaux model_terms:ir.ui.view,arch_db:chantrea_pharmacie_equipes.vue_creneau_calendrier
+msgid "Shifts"
+msgstr "វេន"
+
+#. module: chantrea_pharmacie_equipes
+#. odoo-python
+#: code:addons/chantrea_pharmacie_equipes/models/pos.py:0
+msgid "Sold without a pharmacist checked in, allowed by %(manager)s (%(reason)s): %(products)s."
+msgstr "បានលក់ដោយគ្មានឱសថការីចុះវត្តមាន អនុញ្ញាតដោយ %(manager)s (%(reason)s)៖ %(products)s។"
+
+#. module: chantrea_pharmacie_equipes
+#. odoo-python
+#: code:addons/chantrea_pharmacie_equipes/models/pos.py:0
+msgid "Sold without a pharmacist checked in, allowed by %(manager)s without the server checking their validation code (offline): %(products)s."
+msgstr "បានលក់ដោយគ្មានឱសថការីចុះវត្តមាន អនុញ្ញាតដោយ %(manager)s ដោយម៉ាស៊ីនមេមិនបានផ្ទៀងផ្ទាត់លេខកូដរបស់គាត់ (គ្មានអ៊ីនធឺណិត)៖ %(products)s។"
+
+#. module: chantrea_pharmacie_equipes
+#. odoo-python
+#: code:addons/chantrea_pharmacie_equipes/models/pos.py:0
+msgid "Sold without a pharmacist checked in: %s."
+msgstr "បានលក់ដោយគ្មានឱសថការីចុះវត្តមាន៖ %s។"
+
+#. module: chantrea_pharmacie_equipes
+#: model:ir.ui.menu,name:chantrea_pharmacie_equipes.menu_equipes
+msgid "Staff"
+msgstr "បុគ្គលិក"
+
+#. module: chantrea_pharmacie_equipes
+#: model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_chantrea_equipe_creneau__debut
+msgid "Start"
+msgstr "ចាប់ផ្តើម"
+
+#. module: chantrea_pharmacie_equipes
+#: model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_chantrea_equipe_releve_ligne__releve_id
+msgid "Statement"
+msgstr "របាយការណ៍"
+
+#. module: chantrea_pharmacie_equipes
+#. odoo-python
+#: code:addons/chantrea_pharmacie_equipes/models/res_company.py:0
+msgid "The attendance kiosk of a pharmacy always asks for the employee's PIN."
+msgstr "ម៉ាស៊ីនចុះវត្តមាននៃឱសថស្ថានតែងតែសួរលេខ PIN របស់បុគ្គលិក។"
+
+#. module: chantrea_pharmacie_equipes
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_equipes.vue_recopie_formulaire
+msgid ""
+"The shifts of the first week are copied to the same days of the second one;\n"
+"                    a shift that would overlap another shift of the employee is skipped."
+msgstr "វេននៃសប្តាហ៍ទីមួយត្រូវបានចម្លងទៅថ្ងៃដូចគ្នានៃសប្តាហ៍ទីពីរ ហើយវេនដែលជាន់វេនផ្សេងទៀតរបស់បុគ្គលិកត្រូវបានរំលង។"
+
+#. module: chantrea_pharmacie_equipes
+#: model:ir.model.fields,help:chantrea_pharmacie_equipes.field_hr_employee__chantrea_manager_pharmacies model:ir.model.fields,help:chantrea_pharmacie_equipes.field_hr_employee_public__chantrea_manager_pharmacies
+msgid "The user of this employee is a pharmacies manager: they can allow, with their validation code, a sale that needs a pharmacist when none is checked in."
+msgstr "អ្នកប្រើរបស់បុគ្គលិកនេះជាអ្នកគ្រប់គ្រងឱសថស្ថាន៖ គាត់អាចអនុញ្ញាតដោយលេខកូដផ្ទៀងផ្ទាត់ នូវការលក់ដែលត្រូវការឱសថការី នៅពេលគ្មានឱសថការីចុះវត្តមាន។"
+
+#. module: chantrea_pharmacie_equipes
+#. odoo-python
+#: code:addons/chantrea_pharmacie_equipes/models/hr_employee.py:0
+msgid "This employee cannot allow a sale without a pharmacist."
+msgstr "បុគ្គលិកនេះមិនអាចអនុញ្ញាតការលក់ដោយគ្មានឱសថការីបានទេ។"
+
+#. module: chantrea_pharmacie_equipes
+#. odoo-python
+#: code:addons/chantrea_pharmacie_equipes/models/hr_employee.py:0
+msgid "This employee does not work in this pharmacy."
+msgstr "បុគ្គលិកនេះមិនធ្វើការនៅឱសថស្ថាននេះទេ។"
+
+#. module: chantrea_pharmacie_equipes
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_equipes/static/src/js/pointage_dialog.js:0
+msgid "This employee has no validation code: check in at the attendance kiosk."
+msgstr "បុគ្គលិកនេះគ្មានលេខកូដផ្ទៀងផ្ទាត់ទេ៖ សូមចុះវត្តមាននៅម៉ាស៊ីនចុះវត្តមាន។"
+
+#. module: chantrea_pharmacie_equipes
+#. odoo-python
+#: code:addons/chantrea_pharmacie_equipes/models/hr_employee.py:0
+msgid "This till is not a pharmacy till."
+msgstr "បេឡានេះមិនមែនជាបេឡារបស់ឱសថស្ថានទេ។"
+
+#. module: chantrea_pharmacie_equipes
+#. odoo-python
+#: code:addons/chantrea_pharmacie_equipes/models/hr_employee.py:0
+msgid "Till %s"
+msgstr "បេឡា %s"
+
+#. module: chantrea_pharmacie_equipes
+#: model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_chantrea_equipe_creneau__heure_fin model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_chantrea_equipe_periode__fin
+msgid "To"
+msgstr "ដល់"
+
+#. module: chantrea_pharmacie_equipes
+#: model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_chantrea_equipe_recopie__cible
+msgid "To the week of"
+msgstr "ទៅសប្តាហ៍នៃ"
+
+#. module: chantrea_pharmacie_equipes
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_equipes/static/src/js/pointage_dialog.js:0
+msgid "Too many wrong codes: this employee is blocked for 15 minutes."
+msgstr "លេខកូដខុសច្រើនពេក៖ បុគ្គលិកនេះត្រូវបានរារាំងរយៈពេល 15 នាទី។"
+
+#. module: chantrea_pharmacie_equipes
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_equipes.vue_creneau_liste model_terms:ir.ui.view,arch_db:chantrea_pharmacie_equipes.vue_periode_liste model_terms:ir.ui.view,arch_db:chantrea_pharmacie_equipes.vue_releve_formulaire
+msgid "Total"
+msgstr "សរុប"
+
+#. module: chantrea_pharmacie_equipes
+#. odoo-python
+#: code:addons/chantrea_pharmacie_equipes/models/hr_employee.py:0
+msgid "Unknown attendance action."
+msgstr "សកម្មភាពវត្តមានមិនស្គាល់។"
+
+#. module: chantrea_pharmacie_equipes
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_equipes/static/src/xml/equipes.xml:0
+msgid "Validation code"
+msgstr "លេខកូដផ្ទៀងផ្ទាត់"
+
+#. module: chantrea_pharmacie_equipes
+#: model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_chantrea_equipe_couverture__semaine
+msgid "Week of"
+msgstr "សប្តាហ៍នៃ"
+
+#. module: chantrea_pharmacie_equipes
+#: model:ir.model.fields,help:chantrea_pharmacie_equipes.field_chantrea_equipe_releve_ligne__heures_supplementaires
+msgid "Worked extra hours computed by Odoo (Attendances settings)."
+msgstr "ម៉ោងបន្ថែមដែលគណនាដោយ Odoo (ការកំណត់វត្តមាន)។"
+
+#. module: chantrea_pharmacie_equipes
+#: model:ir.model.fields,help:chantrea_pharmacie_equipes.field_chantrea_equipe_periode__note
+msgid "Written by a manager after checking."
+msgstr "សរសេរដោយអ្នកគ្រប់គ្រងក្រោយពេលពិនិត្យ។"
+
+#. module: chantrea_pharmacie_equipes
+#: model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_hr_employee__chantrea_pin_echecs
+msgid "Wrong kiosk PINs"
+msgstr "លេខ PIN ខុសនៅម៉ាស៊ីនចុះវត្តមាន"
+
+#. module: chantrea_pharmacie_equipes
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_equipes/static/src/js/pointage_dialog.js:0
+msgid "Wrong validation code."
+msgstr "លេខកូដផ្ទៀងផ្ទាត់ខុស។"
+
+#. module: chantrea_pharmacie_equipes
+#. odoo-python
+#: code:addons/chantrea_pharmacie_equipes/wizard/releve.py:0
+msgid "Yes"
+msgstr "បាទ/ចាស"
+
+#. module: chantrea_pharmacie_equipes
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_equipes/static/src/xml/equipes.xml:0
+msgid "e.g. emergency, the pharmacist is on the way"
+msgstr "ឧ. ករណីបន្ទាន់ ឱសថការីកំពុងធ្វើដំណើរមក"

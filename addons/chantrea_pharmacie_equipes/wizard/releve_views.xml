@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="vue_releve_formulaire" model="ir.ui.view">
+        <field name="name">chantrea.equipe.releve.form</field>
+        <field name="model">chantrea.equipe.releve</field>
+        <field name="arch" type="xml">
+            <form string="Hours statement">
+                <group>
+                    <group>
+                        <field name="pharmacie_id" options="{'no_create': True}"/>
+                        <field name="mois" help="Any day of the month."/>
+                    </group>
+                </group>
+                <field name="ligne_ids" readonly="1">
+                    <list>
+                        <field name="employee_id"/>
+                        <field name="pharmacien"/>
+                        <field name="jours" sum="Total"/>
+                        <field name="heures" widget="float_time" sum="Total"/>
+                        <field name="heures_prevues" widget="float_time" sum="Total"/>
+                        <field name="heures_supplementaires" widget="float_time" sum="Total"/>
+                        <field name="retards" sum="Total"/>
+                        <field name="minutes_retard"/>
+                        <field name="absences" sum="Total"/>
+                        <field name="sans_depart" decoration-danger="sans_depart > 0"/>
+                    </list>
+                </field>
+                <p class="text-muted">From the attendances and the shifts of the month. No payroll is computed
+                    (Odoo Payroll is an Enterprise app): give this statement to whoever pays the salaries.</p>
+                <footer>
+                    <button name="action_calculer" type="object" string="Compute" class="btn-primary"/>
+                    <button name="action_imprimer" type="object" string="Print (PDF)"/>
+                    <button name="action_excel" type="object" string="Excel"/>
+                    <button special="cancel" string="Close"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_releve" model="ir.actions.act_window">
+        <field name="name">Hours statement</field>
+        <field name="res_model">chantrea.equipe.releve</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

@@ -22,6 +22,10 @@ class CaissePharmacieCase(PharmacieCase):
         cls.dara = Employe.create({"name": "Dara (caissier test)", "company_id": cls.pp.company_id.id,
                                    "pin": "2222", "user_id": cls.caissier_pp.id})
         cls.pp.pharmacien_responsable_id = cls.sokha
+        if "hr.attendance" in cls.env:
+            # Pharmacie en service : pharmacien et caissier pointés (lot 21, D103, D104, chantrea_pharmacie_equipes),
+            # sinon la caisse bloque les médicaments et propose de pointer à la connexion.
+            cls.pointage_sokha, cls.pointage_dara = cls.pointer(cls.sokha), cls.pointer(cls.dara)
         Produit = cls.env["product.template"]
         cls.paracetamol = Produit.create({"name": "Paracetamol 500 mg (test)", "chantrea_medicament": True,
                                           "list_price": 0.05, "available_in_pos": True, "taxes_id": [(5, 0, 0)],
@@ -44,6 +48,13 @@ class CaissePharmacieCase(PharmacieCase):
                 cls.env["stock.quant"]._update_available_quantity(
                     produit, cls.pp.warehouse_id.lot_stock_id, quantite, lot_id=lot)
                 cls.lots[(produit, nom)] = lot
+
+    @classmethod
+    def pointer(cls, employe):
+        """Employé pointé (lot 21) : la caisse ne lui propose pas de pointer à la connexion."""
+        if "hr.attendance" in cls.env:
+            return cls.env["hr.attendance"].create({"employee_id": employe.id,
+                                                   "check_in": fields.Datetime.now() - timedelta(hours=1)})
 
     def ouvrir_session(self):
         self.caisse.with_company(self.pp.company_id).open_ui()

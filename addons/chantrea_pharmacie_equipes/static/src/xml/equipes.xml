@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="chantrea_pharmacie_equipes.SansPharmacienDialog">
+        <Dialog title="titre" size="'md'">
+            <div class="chantrea-sans-pharmacien-dialog d-flex flex-column gap-3">
+                <div class="alert alert-warning mb-0" role="alert">
+                    <div t-foreach="props.details" t-as="detail" t-key="detail_index" t-esc="detail"/>
+                </div>
+                <div>
+                    <label class="form-label mb-0" for="chantrea_sans_pharmacien_motif">Reason</label>
+                    <textarea id="chantrea_sans_pharmacien_motif" class="form-control" rows="2" t-model="state.motif"
+                              placeholder="e.g. emergency, the pharmacist is on the way"/>
+                </div>
+                <div class="row g-2 align-items-end border-top pt-3">
+                    <div class="col-md-7">
+                        <label class="form-label mb-0" for="chantrea_manager">Allowed by the manager</label>
+                        <select id="chantrea_manager" class="form-select" t-model="state.pharmacien_id">
+                            <option t-foreach="props.pharmaciens" t-as="manager" t-key="manager.id"
+                                    t-att-value="manager.id" t-esc="manager.name"/>
+                        </select>
+                    </div>
+                    <div class="col-md-5">
+                        <label t-if="pinCaisse" class="form-label mb-0" for="chantrea_pin">Manager's till PIN</label>
+                        <label t-else="" class="form-label mb-0" for="chantrea_pin">Manager's validation code</label>
+                        <input id="chantrea_pin" type="password" inputmode="numeric" autocomplete="off"
+                               class="form-control" t-model="state.pin" t-on-keydown="(ev) => ev.key === 'Enter' and confirmer()"/>
+                    </div>
+                </div>
+                <div t-if="state.erreurs.length" class="alert alert-danger mb-0" role="alert">
+                    <div t-foreach="state.erreurs" t-as="erreur" t-key="erreur_index" t-esc="erreur"/>
+                </div>
+            </div>
+            <t t-set-slot="footer">
+                <button class="btn btn-primary btn-lg" t-on-click="confirmer" t-att-disabled="state.verification">Allow</button>
+                <button class="btn btn-secondary btn-lg" t-on-click="props.close">Cancel</button>
+            </t>
+        </Dialog>
+    </t>
+
+    <t t-name="chantrea_pharmacie_equipes.PointageDialog">
+        <Dialog title.translate="Attendance" size="'md'">
+            <div class="chantrea-pointage-dialog d-flex flex-column gap-3">
+                <div>
+                    <label class="form-label mb-0" for="chantrea_pointage_employe">Employee</label>
+                    <select id="chantrea_pointage_employe" class="form-select" t-model="state.employe_id">
+                        <!-- « personne » et non « employe » : le composant a un accesseur « employe ». -->
+                        <option t-foreach="props.employes" t-as="personne" t-key="personne.id"
+                                t-att-value="personne.id" t-esc="personne.name"/>
+                    </select>
+                </div>
+                <div t-if="employe" class="text-muted">
+                    <t t-if="present"><i class="fa fa-sign-in me-1"/>Checked in</t>
+                    <t t-else=""><i class="fa fa-sign-out me-1"/>Not checked in</t>
+                </div>
+                <div>
+                    <label class="form-label mb-0" for="chantrea_pointage_code">Validation code</label>
+                    <input id="chantrea_pointage_code" type="password" inputmode="numeric" autocomplete="off"
+                           class="form-control" t-model="state.code" t-on-keydown="(ev) => ev.key === 'Enter' and confirmer()"/>
+                </div>
+                <div t-if="state.erreurs.length" class="alert alert-danger mb-0" role="alert">
+                    <div t-foreach="state.erreurs" t-as="erreur" t-key="erreur_index" t-esc="erreur"/>
+                </div>
+            </div>
+            <t t-set-slot="footer">
+                <button class="btn btn-primary btn-lg chantrea-pointer" t-on-click="confirmer" t-att-disabled="state.verification">
+                    <t t-if="present">Check out</t><t t-else="">Check in</t>
+                </button>
+                <button class="btn btn-secondary btn-lg" t-on-click="props.close">Close</button>
+            </t>
+        </Dialog>
+    </t>
+
+    <t t-name="chantrea_pharmacie_equipes.ControlButtons" t-inherit="point_of_sale.ControlButtons" t-inherit-mode="extension">
+        <xpath expr="//SelectPartnerButton" position="after">
+            <button t-if="!props.showRemainingButtons and chantreaSansPharmacien"
+                    class="btn btn-danger btn-lg chantrea-sans-pharmacien text-truncate"
+                    t-on-click="() => this.chantreaPointage()">
+                <i class="fa fa-user-md me-1"/>No pharmacist
+            </button>
+            <button t-if="props.showRemainingButtons and chantreaEquipesActives"
+                    class="btn btn-secondary btn-lg chantrea-pointage-bouton text-truncate"
+                    t-on-click="() => this.chantreaPointage()">
+                <i class="fa fa-clock-o me-1"/>Attendance
+            </button>
+        </xpath>
+    </t>
+</templates>

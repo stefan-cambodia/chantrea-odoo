@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Les managers des pharmacies corrigent les pointages et lisent les heures (D103, D107). -->
+    <record id="chantrea_pharmacie.groupe_manager" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('hr_attendance.group_hr_attendance_user'))]"/>
+    </record>
+</odoo>

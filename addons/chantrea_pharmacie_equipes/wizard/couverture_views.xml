@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="vue_couverture_formulaire" model="ir.ui.view">
+        <field name="name">chantrea.equipe.couverture.form</field>
+        <field name="model">chantrea.equipe.couverture</field>
+        <field name="arch" type="xml">
+            <form string="Pharmacist coverage">
+                <group>
+                    <field name="pharmacie_id" options="{'no_create': True}"/>
+                    <field name="semaine"/>
+                </group>
+                <separator string="Opening hours without a pharmacist planned"/>
+                <field name="resultat" nolabel="1"/>
+                <footer>
+                    <button special="cancel" string="Close" class="btn-primary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_couverture" model="ir.actions.act_window">
+        <field name="name">Pharmacist coverage</field>
+        <field name="res_model">chantrea.equipe.couverture</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

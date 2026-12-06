@@ -1,0 +1,54 @@
+from datetime import timedelta
+
+from odoo import fields
+from odoo.tests import HttpCase, tagged
+
+from odoo.addons.chantrea_pharmacie_pos.tests.common import CaissePharmacieCase
+
+
+@tagged("post_install", "-at_install", "chantrea")
+class TestToursEquipes(CaissePharmacieCase, HttpCase):
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.env["ir.config_parameter"].sudo().set_param("auth_totp.policy", "optional")
+        cls.caissier_pp.write({"lang": "en_US", "tz": "Asia/Phnom_Penh"})
+        cls.vanna = cls.env["hr.employee"].create({
+            "name": "Vanna (manager test)", "company_id": cls.mere.id, "user_id": cls.manager.id,
+            "chantrea_code_validation": "246802"})
+        cls.dara.chantrea_code_validation = "112233"
+        cls.pointage_sokha.check_out = fields.Datetime.now() - timedelta(minutes=1)
+        cls.pointage_dara.unlink()  # la caisse lui propose de pointer
+
+    def test_pointage_et_accord_du_manager(self):
+        self.start_tour(f"/pos/ui/{self.caisse.id}", "ChantreaEquipes", login=self.caissier_pp.login)
+        self.env.invalidate_all()
+        pointage = self.env["hr.attendance"].search([("employee_id", "=", self.dara.id)])
+        self.assertEqual((pointage.in_mode, bool(pointage.check_out)), ("kiosk", False))
+        vente = self.env["pos.order"].search([("config_id", "=", self.caisse.id)], order="id desc", limit=1)
+        self.assertEqual(vente.lines.product_id, self.amoxicilline)
+        self.assertEqual(vente.chantrea_sans_pharmacien_employe_id, self.vanna)
+        self.assertEqual(vente.chantrea_sans_pharmacien_motif, "Emergency")
+        self.assertTrue(vente.chantrea_sans_pharmacien_verifie, "code du manager vérifié par le serveur")
+        self.assertIn("allowed by Vanna (manager test) (Emergency)", vente.chantrea_anomalie)
+
+    def test_borne_de_pointage(self):
+        """Borne d'une pharmacie : PIN exigé même si la borne était réglée sans, 5 PIN faux bloquent 15 minutes."""
+        societe = self.pp.company_id
+        # Réglage écrit en SQL : la société d'une pharmacie le refuse (UserError), une base ancienne a pu l'avoir.
+        self.env.cr.execute("UPDATE res_company SET attendance_kiosk_use_pin = FALSE WHERE id = %s", [societe.id])
+        societe.invalidate_recordset(["attendance_kiosk_use_pin"])
+
+        def pointer(pin):
+            return self.make_jsonrpc_request("/hr_attendance/manual_selection", {
+                "token": societe.attendance_kiosk_key, "employee_id": self.dara.id, "pin_code": pin})
+
+        Pointage = self.env["hr.attendance"]
+        for _essai in range(5):
+            self.assertFalse(pointer("9999"))
+        self.assertFalse(pointer("2222"), "bloqué 15 minutes, même avec le bon PIN")
+        self.assertFalse(Pointage.search([("employee_id", "=", self.dara.id)]))
+        self.dara.sudo().chantrea_pin_bloque_jusqu = fields.Datetime.now() - timedelta(seconds=1)
+        self.assertTrue(pointer("2222"))
+        self.assertTrue(Pointage.search([("employee_id", "=", self.dara.id), ("check_out", "=", False)]))

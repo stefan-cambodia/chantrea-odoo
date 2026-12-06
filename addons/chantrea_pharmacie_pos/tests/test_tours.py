@@ -105,9 +105,9 @@ class TestToursCaisse(CaissePharmacieCase, HttpCase):
     def test_cloture_en_deux_devises(self):
         """D58 : fond et comptage en dollars et en riels, écart par devise, motif exigé au-delà de 2 $."""
         # Clôturer la caisse est réservé aux managers (pos_hr) : un employé du manager de la pharmacie.
-        self.env["hr.employee"].create({"name": "Vibol (manager test)", "company_id": self.pp.company_id.id,
-                                        "user_id": self.utilisateur_tour.id, "pin": "9999",
-                                        "chantrea_code_validation": "246810"})
+        self.pointer(self.env["hr.employee"].create({
+            "name": "Vibol (manager test)", "company_id": self.pp.company_id.id, "user_id": self.utilisateur_tour.id,
+            "pin": "9999", "chantrea_code_validation": "246810"}))
         self.start_tour(f"/pos/ui/{self.caisse.id}", "ChantreaPharmacieClotureDeuxDevises", login="tour_pharmacie")
         self.env.invalidate_all()  # écrit par le navigateur, pas par cet environnement
         session = self.env["pos.session"].search([("config_id", "=", self.caisse.id), ("state", "=", "closed")])

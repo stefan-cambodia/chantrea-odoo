@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="vue_recopie_formulaire" model="ir.ui.view">
+        <field name="name">chantrea.equipe.recopie.form</field>
+        <field name="model">chantrea.equipe.recopie</field>
+        <field name="arch" type="xml">
+            <form string="Copy a week">
+                <group>
+                    <field name="pharmacie_id" options="{'no_create': True}"/>
+                    <field name="source"/>
+                    <field name="cible"/>
+                </group>
+                <p class="text-muted">The shifts of the first week are copied to the same days of the second one;
+                    a shift that would overlap another shift of the employee is skipped.</p>
+                <footer>
+                    <button name="action_recopier" type="object" string="Copy" class="btn-primary"/>
+                    <button special="cancel" string="Cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_recopie" model="ir.actions.act_window">
+        <field name="name">Copy a week</field>
+        <field name="res_model">chantrea.equipe.recopie</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_equipes" name="Staff" parent="chantrea_pharmacie.menu_racine" sequence="60"/>
+    <menuitem id="menu_creneaux" name="Shifts" parent="menu_equipes" sequence="10" action="action_creneaux"/>
+    <menuitem id="menu_recopie" name="Copy a week" parent="menu_equipes" sequence="15" action="action_recopie"
+              groups="chantrea_pharmacie.groupe_manager"/>
+    <menuitem id="menu_couverture" name="Pharmacist coverage" parent="menu_equipes" sequence="20"
+              action="action_couverture" groups="chantrea_pharmacie.groupe_pharmacien"/>
+    <menuitem id="menu_pointages" name="Attendances" parent="menu_equipes" sequence="30" action="action_pointages"
+              groups="chantrea_pharmacie.groupe_manager"/>
+    <menuitem id="menu_borne" name="Attendance kiosk" parent="menu_equipes" sequence="35"
+              action="hr_attendance.open_kiosk_url" groups="chantrea_pharmacie.groupe_manager"/>
+    <menuitem id="menu_periodes" name="Periods without a pharmacist" parent="menu_equipes" sequence="40"
+              action="action_periodes" groups="chantrea_pharmacie.groupe_pharmacien"/>
+    <menuitem id="menu_releve" name="Hours statement" parent="menu_equipes" sequence="50" action="action_releve"
+              groups="chantrea_pharmacie.groupe_manager"/>
+</odoo>

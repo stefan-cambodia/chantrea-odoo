@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_rapport_releve" model="ir.actions.report">
+        <field name="name">Hours statement</field>
+        <field name="model">chantrea.equipe.releve</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">chantrea_pharmacie_equipes.releve</field>
+        <field name="report_file">chantrea_pharmacie_equipes.releve</field>
+        <field name="print_report_name">'Hours - %s - %s' % (object.pharmacie_id.name, object.mois.strftime('%Y-%m'))</field>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- Relevé bilingue khmer / anglais (titres fixes) : une page par employé, à signer par l'employé et le
+         manager (D107). -->
+    <template id="releve">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-set="company" t-value="o.pharmacie_id.company_id"/>
+                <t t-foreach="o.ligne_ids" t-as="l">
+                    <t t-call="web.external_layout">
+                        <div class="page" t-translation="off" style="font-size: 10pt;">
+                            <h3 class="text-center">
+                                <div>របាយការណ៍ម៉ោងធ្វើការប្រចាំខែ</div>
+                                <div>Monthly hours statement</div>
+                            </h3>
+                            <table class="table table-sm table-borderless w-auto">
+                                <tr><td>ឱសថស្ថាន / Pharmacy</td><td><strong t-out="o.pharmacie_id.name"/></td></tr>
+                                <tr><td>ខែ / Month</td><td t-out="o.mois.strftime('%m/%Y')"/></tr>
+                                <tr><td>បុគ្គលិក / Employee</td>
+                                    <td><strong t-out="l.employee_id.name"/>
+                                        <t t-if="l.pharmacien"> — ឱសថការី / Pharmacist</t></td></tr>
+                            </table>
+                            <table class="table table-sm table-bordered w-auto">
+                                <tr><td>ថ្ងៃធ្វើការ / Days worked</td><td class="text-end" t-out="l.jours"/></tr>
+                                <tr><td>ម៉ោងធ្វើការ / Hours worked</td>
+                                    <td class="text-end" t-out="l.heures" t-options="{'widget': 'float_time'}"/></tr>
+                                <tr><td>ម៉ោងតាមផែនការ / Hours planned</td>
+                                    <td class="text-end" t-out="l.heures_prevues" t-options="{'widget': 'float_time'}"/></tr>
+                                <tr><td>ម៉ោងបន្ថែម / Extra hours</td>
+                                    <td class="text-end" t-out="l.heures_supplementaires" t-options="{'widget': 'float_time'}"/></tr>
+                                <tr><td>មកយឺត / Late arrivals (minutes)</td>
+                                    <td class="text-end"><t t-out="l.retards"/> (<t t-out="l.minutes_retard"/>)</td></tr>
+                                <tr><td>វេនមិនបានធ្វើ / Planned shifts not worked</td><td class="text-end" t-out="l.absences"/></tr>
+                                <tr t-if="l.sans_depart"><td>គ្មានម៉ោងចេញ / Without check-out</td>
+                                    <td class="text-end text-danger" t-out="l.sans_depart"/></tr>
+                            </table>
+                            <table class="table table-sm table-bordered">
+                                <thead>
+                                    <tr>
+                                        <th>ថ្ងៃ<br/>Day</th>
+                                        <th>វេនតាមផែនការ<br/>Planned shift</th>
+                                        <th>ម៉ោងចូល<br/>In</th>
+                                        <th>ម៉ោងចេញ<br/>Out</th>
+                                        <th class="text-end">ម៉ោង<br/>Hours</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="o._detail(l.employee_id)" t-as="d">
+                                        <td t-out="d['jour'].strftime('%d/%m/%Y')"/>
+                                        <td t-out="d['prevu']"/>
+                                        <td t-out="d['arrivee']"/>
+                                        <td t-out="d['depart']"/>
+                                        <td class="text-end"><t t-if="d['heures']" t-out="d['heures']" t-options="{'widget': 'float_time'}"/></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <div class="row mt-5">
+                                <div class="col-6">ហត្ថលេខាបុគ្គលិក / Employee's signature</div>
+                                <div class="col-6">ហត្ថលេខាអ្នកគ្រប់គ្រង / Manager's signature</div>
+                            </div>
+                        </div>
+                    </t>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

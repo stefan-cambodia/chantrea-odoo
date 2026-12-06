@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="cron_periodes_sans_pharmacien" model="ir.cron">
+        <field name="name">Pharmacies: tills open without a pharmacist</field>
+        <field name="model_id" ref="model_chantrea_equipe_periode"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_releve()</field>
+        <field name="interval_number">15</field>
+        <field name="interval_type">minutes</field>
+    </record>
+    <record id="cron_couverture_planning" model="ir.cron">
+        <field name="name">Pharmacies: next week's opening hours without a pharmacist</field>
+        <field name="model_id" ref="chantrea_pharmacie.model_chantrea_pharmacie"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_chantrea_couverture()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">weeks</field>
+        <field name="nextcall" eval="(DateTime.now() + relativedelta(weekday=3, hour=1, minute=0, second=0)).strftime('%Y-%m-%d %H:%M:%S')"/>
+    </record>
+    <function model="chantrea.pharmacie" name="_chantrea_borne_avec_pin"/>
+</odoo>

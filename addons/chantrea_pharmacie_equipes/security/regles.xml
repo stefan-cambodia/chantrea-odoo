@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="regle_creneau_societes" model="ir.rule">
+        <field name="name">Shifts: own pharmacies</field>
+        <field name="model_id" ref="model_chantrea_equipe_creneau"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="regle_periode_societes" model="ir.rule">
+        <field name="name">Periods without a pharmacist: own pharmacies</field>
+        <field name="model_id" ref="model_chantrea_equipe_periode"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="regle_couverture_societes" model="ir.rule">
+        <field name="name">Coverage: own pharmacies</field>
+        <field name="model_id" ref="model_chantrea_equipe_couverture"/>
+        <field name="domain_force">[('pharmacie_id.company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="regle_releve_societes" model="ir.rule">
+        <field name="name">Hours statement: own pharmacies</field>
+        <field name="model_id" ref="model_chantrea_equipe_releve"/>
+        <field name="domain_force">[('pharmacie_id.company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="regle_recopie_societes" model="ir.rule">
+        <field name="name">Copy of a week: own pharmacies</field>
+        <field name="model_id" ref="model_chantrea_equipe_recopie"/>
+        <field name="domain_force">[('pharmacie_id.company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

@@ -25,3 +25,4 @@ chantrea_pharmacie_tableau
 chantrea_pharmacie_achats
 chantrea_pharmacie_tiers_payant
 chantrea_pharmacie_distance
+chantrea_pharmacie_equipes

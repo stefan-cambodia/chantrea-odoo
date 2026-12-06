@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="vue_creneau_liste" model="ir.ui.view">
+        <field name="name">chantrea.equipe.creneau.list</field>
+        <field name="model">chantrea.equipe.creneau</field>
+        <field name="arch" type="xml">
+            <list editable="bottom" decoration-info="pharmacien">
+                <field name="date"/>
+                <field name="pharmacie_id" options="{'no_create': True}"/>
+                <field name="company_id" column_invisible="True"/>
+                <field name="employee_id" options="{'no_create': True}"/>
+                <field name="pharmacien" optional="show"/>
+                <field name="heure_debut" widget="float_time"/>
+                <field name="heure_fin" widget="float_time"/>
+                <field name="duree" widget="float_time" sum="Total" optional="show"/>
+                <field name="note" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="vue_creneau_formulaire" model="ir.ui.view">
+        <field name="name">chantrea.equipe.creneau.form</field>
+        <field name="model">chantrea.equipe.creneau</field>
+        <field name="arch" type="xml">
+            <form string="Shift">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="pharmacie_id" options="{'no_create': True}"/>
+                            <field name="company_id" invisible="1"/>
+                            <field name="employee_id" options="{'no_create': True}"/>
+                            <field name="pharmacien"/>
+                        </group>
+                        <group>
+                            <field name="date"/>
+                            <field name="heure_debut" widget="float_time"/>
+                            <field name="heure_fin" widget="float_time"/>
+                            <field name="duree" widget="float_time"/>
+                        </group>
+                    </group>
+                    <field name="note" placeholder="Notes"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="vue_creneau_calendrier" model="ir.ui.view">
+        <field name="name">chantrea.equipe.creneau.calendar</field>
+        <field name="model">chantrea.equipe.creneau</field>
+        <field name="arch" type="xml">
+            <calendar string="Shifts" date_start="debut" date_stop="fin" color="employee_id" mode="week"
+                      quick_create="0" event_open_popup="1">
+                <field name="pharmacie_id" filters="1"/>
+                <field name="employee_id" filters="1"/>
+                <field name="pharmacien"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="vue_creneau_recherche" model="ir.ui.view">
+        <field name="name">chantrea.equipe.creneau.search</field>
+        <field name="model">chantrea.equipe.creneau</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="employee_id"/>
+                <field name="pharmacie_id"/>
+                <filter name="pharmaciens" string="Pharmacists" domain="[('pharmacien', '=', True)]"/>
+                <separator/>
+                <filter name="date" string="Day" date="date"/>
+                <group>
+                    <filter name="par_pharmacie" string="Pharmacy" context="{'group_by': 'pharmacie_id'}"/>
+                    <filter name="par_employe" string="Employee" context="{'group_by': 'employee_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_creneaux" model="ir.actions.act_window">
+        <field name="name">Shifts</field>
+        <field name="res_model">chantrea.equipe.creneau</field>
+        <field name="view_mode">calendar,list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Plan who works when, pharmacy by pharmacy.</p>
+            <p>Copy a week to the next one with « Copy a week », then check that a pharmacist is planned during all
+               the opening hours with « Pharmacist coverage ».</p>
+        </field>
+    </record>
+</odoo>
