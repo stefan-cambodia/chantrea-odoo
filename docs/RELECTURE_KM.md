@@ -13,7 +13,7 @@ Les noms de pays ne sont pas listés : ils viennent du référentiel Unicode CLD
 Ordre conseillé : parties 1 et 2 d'abord (ce que chaque client voit sur ses documents
 et sur l'accueil), puis la partie 3 ; pour les pharmacies, la partie 4 (écrans du personnel).
 
-**0 / 7300 textes relus.**
+**0 / 7340 textes relus.**
 
 ## 1. Documents imprimés et pages Chantrea
 
@@ -132,7 +132,7 @@ Libellés des devis, factures, rapports d'intervention, tickets de caisse et pag
 
 Catégories de tickets, courriels, accueil de l'espace client… À corriger dans `addons/<module>/i18n/km.po`.
 
-0 / 2454 textes relus.
+0 / 2496 textes relus.
 
 | Statut | Khmer | Anglais | Module(s) |
 |---|---|---|---|
@@ -1075,6 +1075,50 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | ការលុបចោល | Write-off | home |
 | ⏳ à relire | បានលុបចោល | Written off | home |
 | ⏳ à relire | អ្នកមិនមានសិទ្ធិចូលប្រើ %s ទេ។ | You have no access to %s. | home |
+| ⏳ à relire | ការបញ្ជាទិញពីចម្ងាយ %s មិនទាន់ប្រគល់ជូននៅឡើយ | %s remote order(s) not handed over yet | home |
+| ⏳ à relire | ការជជែក Telegram គឺជាលេខ។ | A Telegram chat is a number. | home |
+| ⏳ à relire | បន្ថែមអ្នកគ្រប់គ្រង និងឱសថការីដែលត្រូវជូនដំណឹង ៖ សេចក្តីសង្ខេបប្រចាំថ្ងៃ និងការជូនដំណឹងភ្លាមៗនៃឱសថស្ថានរបស់ពួកគេ តាមអ៊ីមែល និងតាម Telegram ដោយប្រើលេខការជជែក។ គ្មានអ្វីត្រូវបានផ្ញើទៅអ្នកដែលមិនមានក្នុងបញ្ជីទេ។ | Add the managers and pharmacists who must be told: the daily summary and the instant alerts of their pharmacy, by email and, with the Telegram chat number, on Telegram. Nothing is sent to anyone who is not listed. | home |
+| ⏳ à relire | ការជូនដំណឹង | Alert | home, mail, web |
+| ⏳ à relire | អ្នកទទួលការជូនដំណឹង | Alert recipient | home |
+| ⏳ à relire | អ្នកទទួលការជូនដំណឹង | Alert recipients | home |
+| ⏳ à relire | ការជូនដំណឹង | Alerts | account, home |
+| ⏳ à relire | តាមអ៊ីមែល | By email | home |
+| ⏳ à relire | សេចក្តីសង្ខេបប្រចាំថ្ងៃ | Daily summary | home |
+| ⏳ à relire | សេចក្តីសង្ខេបប្រចាំថ្ងៃនៅម៉ោង | Daily summary at | home |
+| ⏳ à relire | ការចែកចាយតាមការលើកលែង | Dispensing on an exception | home |
+| ⏳ à relire | ការលើកលែង សារធាតុញៀន ការហៅឡូត៍មកវិញ និងការលក់ដែលត្រូវពិនិត្យ ត្រូវបានផ្ញើភ្លាមៗ ហើយដែលបន្ទាប់របស់ឱសថស្ថានដដែលត្រូវដាក់ជាក្រុមក្នុងរយៈពេលចំនួននាទីនេះ។ | Exceptions, narcotics, lot recalls and sales to check are sent at once; the next ones of the same pharmacy are grouped for this many minutes. | home |
+| ⏳ à relire | រយៈពេលដាក់ជាក្រុម (នាទី) | Grouping window (minutes) | home |
+| ⏳ à relire | ការជូនដំណឹងភ្លាមៗ | Instant alert | home |
+| ⏳ à relire | ការជូនដំណឹងភ្លាមៗ | Instant alerts | home |
+| ⏳ à relire | ការជូនដំណឹងភ្លាមៗរបស់ឱសថស្ថានត្រូវបានដាក់ជាក្រុម ៖ បន្ទាប់ពីសារមួយ សារបន្ទាប់រង់ចាំចំនួននាទីនេះ ហើយចេញទៅជាមួយគ្នា។ | Instant alerts of a pharmacy are grouped: after one message, the next ones wait for this many minutes and leave together. | home |
+| ⏳ à relire | សេចក្តីសង្ខេបប្រចាំថ្ងៃចុងក្រោយ | Last daily summary | home |
+| ⏳ à relire | ការជូនដំណឹងភ្លាមៗចុងក្រោយ | Last instant alert | home |
+| ⏳ à relire | ការហៅឡូត៍មកវិញ | Lot recall | home |
+| ⏳ à relire | បានចាប់ផ្តើមការហៅឡូត៍មកវិញ %s ៖ ស្តុកដែលពាក់ព័ន្ធត្រូវបានដាក់ដាច់ដោយឡែក | Lot recall %s launched: affected stock is in quarantine | home |
+| ⏳ à relire | បានចាប់ផ្តើមការហៅឡូត៍មកវិញ | Lot recall launched | home |
+| ⏳ à relire | ថ្នាំត្រូវបានចែកតាមការលើកលែង (ការលក់ %s) | Medicine dispensed on an exception (sale %s) | home |
+| ⏳ à relire | សារធាតុញៀន ឬថ្នាំសកម្មលើប្រសាទត្រូវបានចែក | Narcotic or psychotropic dispensed | home |
+| ⏳ à relire | សារធាតុញៀន ឬថ្នាំសកម្មលើប្រសាទត្រូវបានចែក (ការលក់ %s) | Narcotic or psychotropic dispensed (sale %s) | home |
+| ⏳ à relire | មិនទាន់មានអ្នកទទួលការជូនដំណឹងនៅឡើយទេ។ | No one receives alerts yet. | home |
+| ⏳ à relire | គ្មានអ្វីត្រូវរាយការណ៍ថ្ងៃនេះទេ។ | Nothing to report today. | home |
+| ⏳ à relire | លេខនៃការលក់ ឬនៃការហៅមកវិញ។ | Number of the sale or of the recall. | home |
+| ⏳ à relire | លេខការជជែករបស់អ្នកប្រើប្រាស់ជាមួយរ៉ូបូតរបស់ឱសថស្ថាន (រ៉ូបូតនៃការបញ្ជាទិញពីចម្ងាយ)។ ទទេ ៖ គ្មាន Telegram។ | Number of the user's chat with the pharmacy bot (the bot of remote orders). Empty: no Telegram. | home |
+| ⏳ à relire | ម្តងក្នុងមួយថ្ងៃ ចាប់ពីម៉ោងនេះ (ម៉ោងកម្ពុជា) អ្នកទទួលនីមួយៗក្នុងបញ្ជីទទួលបានចំណុចត្រូវយកចិត្តទុកដាក់នៃឱសថស្ថានរបស់ខ្លួន។ | Once a day, from this time (Cambodia time), each listed recipient receives the points to watch of their pharmacy. | home |
+| ⏳ à relire | ឱសថស្ថាន ៖ សេចក្តីសង្ខេបប្រចាំថ្ងៃជូនអ្នកទទួល | Pharmacies: daily summary to the recipients | home |
+| ⏳ à relire | ឱសថស្ថាន ៖ ការជូនដំណឹងភ្លាមៗជូនអ្នកទទួល | Pharmacies: instant alerts to the recipients | home |
+| ⏳ à relire | ឱសថស្ថាន ៖ %s | Pharmacy: %s | home |
+| ⏳ à relire | អ្នកទទួល | Recipients | home |
+| ⏳ à relire | យោង | Reference | home |
+| ⏳ à relire | ការលក់ %s ត្រូវពិនិត្យបន្ទាប់ពីការធ្វើសមកាលកម្ម | Sale %s to check after synchronisation | home |
+| ⏳ à relire | ការលក់ត្រូវពិនិត្យបន្ទាប់ពីការធ្វើសមកាលកម្ម | Sale to check after synchronisation | home |
+| ⏳ à relire | បានផ្ញើនៅ | Sent on | home |
+| ⏳ à relire | ការជជែក Telegram | Telegram chat | home |
+| ⏳ à relire | រយៈពេលដាក់ជាក្រុមត្រូវនៅចន្លោះពី ១ ដល់ ១២០ នាទី។ | The grouping window must be between 1 and 120 minutes. | home |
+| ⏳ à relire | ម៉ោងនៃសេចក្តីសង្ខេបប្រចាំថ្ងៃត្រូវនៅចន្លោះពី ០:០០ ដល់ ២៣:៥៩។ | The hour of the daily summary must be between 0:00 and 23:59. | home |
+| ⏳ à relire | ការជូនដំណឹងនេះមានរួចហើយ។ | This alert already exists. | home |
+| ⏳ à relire | អ្នកប្រើប្រាស់នេះជាអ្នកទទួលសម្រាប់ឱសថស្ថាននេះរួចហើយ។ | This user is already a recipient for this pharmacy. | home |
+| ⏳ à relire | ម៉ោង (ល្វែងម៉ោងរបស់ឱសថស្ថាន) ដែលចាប់ពីនោះសេចក្តីសង្ខេបប្រចាំថ្ងៃត្រូវបានផ្ញើ ម្តងក្នុងមួយថ្ងៃ។ | Time of day (pharmacy time zone) from which the daily summary is sent, once a day. | home |
+| ⏳ à relire | អ្នកប្រើប្រាស់ | User | home |
 | ⏳ à relire | %(amount)s ជាឥណទាន ច្រើនជាងអ្វីដែល %(name)s បានយល់ព្រម (%(approved)s)។ | %(amount)s on credit, more than what %(name)s approved (%(approved)s). | home |
 | ⏳ à relire | %s មិនមានសិទ្ធិទិញជាឥណទានទេ៖ មានតែអតិថិជនអាជីព ដែលមានដែនកំណត់ឥណទាន កំណត់ដោយអ្នកគ្រប់គ្រងឱសថស្ថាន។ | %s is not allowed credit: only professional customers with a credit limit, set by a pharmacies manager. | home |
 | ⏳ à relire | ជូនចំពោះអតិថិជន វិក្កយបត្រមួយនៃគណនីរបស់អ្នកនៅឱសថស្ថានរបស់យើងបានហួសកំណត់។ សូមមើលរបាយការណ៍គណនីរបស់អ្នកដែលភ្ជាប់មកជាមួយ។ សូមអរគុណសម្រាប់ការទូទាត់ចំនួនទឹកប្រាក់ដែលហួសកំណត់ ឬទាក់ទងមកយើងខ្ញុំប្រសិនបើមានអ្វីមិនច្បាស់។ — | Dear customer, An invoice of your account with our pharmacies is overdue. Please find your statement of account attached. Thank you for paying the overdue amount, or for contacting us if anything is unclear. — | home |
@@ -1313,7 +1357,6 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | បូត Telegram | Telegram bot | home |
 | ⏳ à relire | Token របស់បូត Telegram | Telegram bot token | home |
 | ⏳ à relire | មិនអាចភ្ជាប់ទៅ Telegram បានទេ៖ %s | Telegram cannot be reached: %s | home |
-| ⏳ à relire | ការជជែក Telegram | Telegram chat | home |
 | ⏳ à relire | ការសន្ទនា Telegram | Telegram conversation | home |
 | ⏳ à relire | ការសន្ទនា Telegram | Telegram conversations | home |
 | ⏳ à relire | ឈ្មោះ Telegram | Telegram name | home |
@@ -2205,7 +2248,6 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | លក់លឿនជាង | Sells faster | home |
 | ⏳ à relire | បញ្ជូនត្រឡប់វិញ | Send back | home |
 | ⏳ à relire | បញ្ជូនត្រឡប់វិញដោយ %s៖ ត្រូវរាប់ឡើងវិញ ឬពន្យល់ មុនពេលបញ្ជាក់ម្តងទៀត។ | Sent back by %s: to recount or explain before validating again. | home |
-| ⏳ à relire | បានផ្ញើនៅ | Sent on | home |
 | ⏳ à relire | ផ្ញើទៅក្រសួងសុខាភិបាល | Sent to the Ministry of Health | home |
 | ⏳ à relire | ធ្ងន់ធ្ងរ | Serious | home |
 | ⏳ à relire | ភេទ | Sex | home |
@@ -2595,7 +2637,7 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 
 Pages standard de l'espace client, fenêtres et courriels d'Odoo et des modules OCA. À corriger dans `addons/chantrea_portail/i18n_clients/km.po` (la colonne indique le module d'origine).
 
-0 / 536 textes relus.
+0 / 535 textes relus.
 
 | Statut | Khmer | Anglais | Module(s) |
 |---|---|---|---|
@@ -3093,7 +3135,6 @@ Pages standard de l'espace client, fenêtres et courriels d'Odoo et des modules 
 | ⏳ à relire | %s ឯកសារ | %s Files | web |
 | ⏳ à relire | ទទួលយក និងចុះហត្ថលេខា | Adopt & Sign | web |
 | ⏳ à relire | កំណត់ហត្ថលេខារបស់លោកអ្នក | Adopt Your Signature | web |
-| ⏳ à relire | ការជូនដំណឹង | Alert | mail, web |
 | ⏳ à relire | មានកំហុសកើតឡើងពេលផ្ទុកឡើង។ | An error occured while uploading. | web |
 | ⏳ à relire | ស្វ័យប្រវត្តិ | Auto | stock, web |
 | ⏳ à relire | ដោយចុច «ទទួលយក និងចុះហត្ថលេខា» ខ្ញុំយល់ព្រមថា ហត្ថលេខា ឬអក្សរកាត់ដែលបានជ្រើសរើស គឺជាតំណាងអេឡិចត្រូនិកដែលមានសុពលភាព នៃហត្ថលេខា ឬអក្សរកាត់សរសេរដោយដៃរបស់ខ្ញុំ សម្រាប់គ្រប់គោលបំណង នៅពេលប្រើលើឯកសារ រួមទាំងកិច្ចសន្យាដែលមានកាតព្វកិច្ចផ្លូវច្បាប់។ | By clicking Adopt & Sign, I agree that the chosen signature/initials will be a valid electronic representation of my hand-written signature/initials for all purposes when it is used on documents, including legally binding contracts. | web |
@@ -3140,7 +3181,7 @@ Pages standard de l'espace client, fenêtres et courriels d'Odoo et des modules 
 
 Caisse, listes, formulaires, recherche, messagerie, stock, achats, employés et présences, connexion. À corriger dans `addons/chantrea_pharmacie/i18n_clients/km.po` ou `km_contexte.po` (même texte anglais traduit autrement sur certains écrans) ; la colonne indique le module d'origine. Liste refaite par `scripts/lib/textes_odoo_pharmacie.py` après une mise à jour d'Odoo.
 
-0 / 4206 textes relus.
+0 / 4205 textes relus.
 
 | Statut | Khmer | Anglais | Module(s) |
 |---|---|---|---|
@@ -3194,7 +3235,6 @@ Caisse, listes, formulaires, recherche, messagerie, stock, achats, employés et 
 | ⏳ à relire | ការកំណត់កម្រិតខ្ពស់ | Advanced Settings | account |
 | ⏳ à relire | ប៉ះពាល់មូលដ្ឋាននៃពន្ធបន្ទាប់ | Affect Base of Subsequent Taxes | account |
 | ⏳ à relire | បន្ទាប់ពី | After | account |
-| ⏳ à relire | ការជូនដំណឹង | Alerts | account |
 | ⏳ à relire | ដូមែនអ៊ីមែល | Alias Domain | account |
 | ⏳ à relire | ឈ្មោះអាសយដ្ឋានអ៊ីមែល | Alias Name | account |
 | ⏳ à relire | អនុញ្ញាតការទូទាត់ចេញ | Allows out payments | account |

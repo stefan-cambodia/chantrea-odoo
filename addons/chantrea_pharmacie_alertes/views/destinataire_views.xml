@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="vue_destinataire_liste" model="ir.ui.view">
+        <field name="name">chantrea.alerte.destinataire.list</field>
+        <field name="model">chantrea.alerte.destinataire</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="pharmacie_id"/>
+                <field name="user_id"/>
+                <field name="par_courriel"/>
+                <field name="telegram_chat_id"/>
+                <field name="resume"/>
+                <field name="immediat"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_destinataires" model="ir.actions.act_window">
+        <field name="name">Alert recipients</field>
+        <field name="res_model">chantrea.alerte.destinataire</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No one receives alerts yet.</p>
+            <p>Add the managers and pharmacists who must be told: the daily summary and the instant alerts of their pharmacy, by email and, with the Telegram chat number, on Telegram. Nothing is sent to anyone who is not listed.</p>
+        </field>
+    </record>
+</odoo>

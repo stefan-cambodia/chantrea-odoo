@@ -27,3 +27,4 @@ chantrea_pharmacie_tiers_payant
 chantrea_pharmacie_distance
 chantrea_pharmacie_equipes
 chantrea_pharmacie_guides
+chantrea_pharmacie_alertes

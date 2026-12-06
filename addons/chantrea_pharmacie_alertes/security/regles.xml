@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="regle_destinataire_societes" model="ir.rule">
+        <field name="name">Alert recipients: own pharmacies</field>
+        <field name="model_id" ref="model_chantrea_alerte_destinataire"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="regle_alerte_societes" model="ir.rule">
+        <field name="name">Instant alerts: own pharmacies</field>
+        <field name="model_id" ref="model_chantrea_alerte"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

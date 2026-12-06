@@ -1,0 +1,360 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* chantrea_pharmacie_alertes
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20261112\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-06 13:14+0000\n"
+"PO-Revision-Date: 2026-12-06 13:14+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: chantrea_pharmacie_alertes
+#. odoo-python
+#: code:addons/chantrea_pharmacie_alertes/models/pharmacie.py:0
+msgid "%s remote order(s) not handed over yet"
+msgstr ""
+
+#. module: chantrea_pharmacie_alertes
+#. odoo-python
+#: code:addons/chantrea_pharmacie_alertes/models/destinataire.py:0
+msgid "A Telegram chat is a number."
+msgstr ""
+
+#. module: chantrea_pharmacie_alertes
+#: model_terms:ir.actions.act_window,help:chantrea_pharmacie_alertes.action_destinataires
+msgid ""
+"Add the managers and pharmacists who must be told: the daily summary and the"
+" instant alerts of their pharmacy, by email and, with the Telegram chat "
+"number, on Telegram. Nothing is sent to anyone who is not listed."
+msgstr ""
+
+#. module: chantrea_pharmacie_alertes
+#. odoo-python
+#: code:addons/chantrea_pharmacie_alertes/models/alerte.py:0
+msgid "Alert"
+msgstr ""
+
+#. module: chantrea_pharmacie_alertes
+#: model:ir.model,name:chantrea_pharmacie_alertes.model_chantrea_alerte_destinataire
+msgid "Alert recipient"
+msgstr ""
+
+#. module: chantrea_pharmacie_alertes
+#: model:ir.actions.act_window,name:chantrea_pharmacie_alertes.action_destinataires
+msgid "Alert recipients"
+msgstr ""
+
+#. module: chantrea_pharmacie_alertes
+#: model:ir.ui.menu,name:chantrea_pharmacie_alertes.menu_alertes
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_alertes.res_config_settings_view_form
+msgid "Alerts"
+msgstr ""
+
+#. module: chantrea_pharmacie_alertes
+#: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_chantrea_alerte__company_id
+#: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_chantrea_alerte_destinataire__company_id
+msgid "Branch"
+msgstr ""
+
+#. module: chantrea_pharmacie_alertes
+#: model:ir.model.fields,help:chantrea_pharmacie_alertes.field_chantrea_alerte__company_id
+#: model:ir.model.fields,help:chantrea_pharmacie_alertes.field_chantrea_alerte_destinataire__company_id
+msgid ""
+"Branch of the company that runs this pharmacy. Created with the pharmacy."
+msgstr ""
+
+#. module: chantrea_pharmacie_alertes
+#: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_chantrea_alerte_destinataire__par_courriel
+msgid "By email"
+msgstr ""
+
+#. module: chantrea_pharmacie_alertes
+#: model:ir.model,name:chantrea_pharmacie_alertes.model_res_company
+msgid "Companies"
+msgstr ""
+
+#. module: chantrea_pharmacie_alertes
+#: model:ir.model,name:chantrea_pharmacie_alertes.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: chantrea_pharmacie_alertes
+#: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_chantrea_alerte__create_uid
+#: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_chantrea_alerte_destinataire__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: chantrea_pharmacie_alertes
+#: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_chantrea_alerte__create_date
+#: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_chantrea_alerte_destinataire__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: chantrea_pharmacie_alertes
+#. odoo-python
+#: code:addons/chantrea_pharmacie_alertes/models/pharmacie.py:0
+#: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_chantrea_alerte_destinataire__resume
+msgid "Daily summary"
+msgstr ""
+
+#. module: chantrea_pharmacie_alertes
+#: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_res_company__chantrea_alertes_resume_heure
+#: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_res_config_settings__chantrea_alertes_resume_heure
+msgid "Daily summary at"
+msgstr ""
+
+#. module: chantrea_pharmacie_alertes
+#: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_chantrea_alerte__date
+msgid "Date"
+msgstr ""
+
+#. module: chantrea_pharmacie_alertes
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_alertes.selection__chantrea_alerte__type__derogation
+msgid "Dispensing on an exception"
+msgstr ""
+
+#. module: chantrea_pharmacie_alertes
+#: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_chantrea_alerte__display_name
+#: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_chantrea_alerte_destinataire__display_name
+#: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_chantrea_pharmacie__display_name
+#: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_chantrea_rappel__display_name
+#: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_pos_order__display_name
+#: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_res_company__display_name
+#: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: chantrea_pharmacie_alertes
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_alertes.res_config_settings_view_form
+msgid ""
+"Exceptions, narcotics, lot recalls and sales to check are sent at once; the "
+"next ones of the same pharmacy are grouped for this many minutes."
+msgstr ""
+
+#. module: chantrea_pharmacie_alertes
+#: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_res_company__chantrea_alertes_fenetre
+#: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_res_config_settings__chantrea_alertes_fenetre
+msgid "Grouping window (minutes)"
+msgstr ""
+
+#. module: chantrea_pharmacie_alertes
+#: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_chantrea_alerte__id
+#: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_chantrea_alerte_destinataire__id
+#: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_chantrea_pharmacie__id
+#: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_chantrea_rappel__id
+#: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_pos_order__id
+#: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_res_company__id
+#: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_res_config_settings__id
+msgid "ID"
+msgstr ""
+
+#. module: chantrea_pharmacie_alertes
+#: model:ir.model,name:chantrea_pharmacie_alertes.model_chantrea_alerte
+msgid "Instant alert"
+msgstr ""
+
+#. module: chantrea_pharmacie_alertes
+#: model:ir.actions.act_window,name:chantrea_pharmacie_alertes.action_alertes
+#: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_chantrea_alerte_destinataire__immediat
+#: model:ir.ui.menu,name:chantrea_pharmacie_alertes.menu_alertes_envoyees
+msgid "Instant alerts"
+msgstr ""
+
+#. module: chantrea_pharmacie_alertes
+#: model:ir.model.fields,help:chantrea_pharmacie_alertes.field_res_company__chantrea_alertes_fenetre
+#: model:ir.model.fields,help:chantrea_pharmacie_alertes.field_res_config_settings__chantrea_alertes_fenetre
+msgid ""
+"Instant alerts of a pharmacy are grouped: after one message, the next ones "
+"wait for this many minutes and leave together."
+msgstr ""
+
+#. module: chantrea_pharmacie_alertes
+#: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_chantrea_alerte__write_uid
+#: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_chantrea_alerte_destinataire__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: chantrea_pharmacie_alertes
+#: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_chantrea_alerte__write_date
+#: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_chantrea_alerte_destinataire__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: chantrea_pharmacie_alertes
+#: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_chantrea_pharmacie__chantrea_resume_envoye
+msgid "Last daily summary"
+msgstr ""
+
+#. module: chantrea_pharmacie_alertes
+#: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_chantrea_pharmacie__chantrea_alerte_envoyee
+msgid "Last instant alert"
+msgstr ""
+
+#. module: chantrea_pharmacie_alertes
+#: model:ir.model,name:chantrea_pharmacie_alertes.model_chantrea_rappel
+msgid "Lot recall"
+msgstr ""
+
+#. module: chantrea_pharmacie_alertes
+#. odoo-python
+#: code:addons/chantrea_pharmacie_alertes/models/alerte.py:0
+msgid "Lot recall %s launched: affected stock is in quarantine"
+msgstr ""
+
+#. module: chantrea_pharmacie_alertes
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_alertes.selection__chantrea_alerte__type__rappel
+msgid "Lot recall launched"
+msgstr ""
+
+#. module: chantrea_pharmacie_alertes
+#. odoo-python
+#: code:addons/chantrea_pharmacie_alertes/models/alerte.py:0
+msgid "Medicine dispensed on an exception (sale %s)"
+msgstr ""
+
+#. module: chantrea_pharmacie_alertes
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_alertes.selection__chantrea_alerte__type__stupefiant
+msgid "Narcotic or psychotropic dispensed"
+msgstr ""
+
+#. module: chantrea_pharmacie_alertes
+#. odoo-python
+#: code:addons/chantrea_pharmacie_alertes/models/alerte.py:0
+msgid "Narcotic or psychotropic dispensed (sale %s)"
+msgstr ""
+
+#. module: chantrea_pharmacie_alertes
+#: model_terms:ir.actions.act_window,help:chantrea_pharmacie_alertes.action_destinataires
+msgid "No one receives alerts yet."
+msgstr ""
+
+#. module: chantrea_pharmacie_alertes
+#. odoo-python
+#: code:addons/chantrea_pharmacie_alertes/models/pharmacie.py:0
+msgid "Nothing to report today."
+msgstr ""
+
+#. module: chantrea_pharmacie_alertes
+#: model:ir.model.fields,help:chantrea_pharmacie_alertes.field_chantrea_alerte__reference
+msgid "Number of the sale or of the recall."
+msgstr ""
+
+#. module: chantrea_pharmacie_alertes
+#: model:ir.model.fields,help:chantrea_pharmacie_alertes.field_chantrea_alerte_destinataire__telegram_chat_id
+msgid ""
+"Number of the user's chat with the pharmacy bot (the bot of remote orders). "
+"Empty: no Telegram."
+msgstr ""
+
+#. module: chantrea_pharmacie_alertes
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_alertes.res_config_settings_view_form
+msgid ""
+"Once a day, from this time (Cambodia time), each listed recipient receives "
+"the points to watch of their pharmacy."
+msgstr ""
+
+#. module: chantrea_pharmacie_alertes
+#: model:ir.actions.server,name:chantrea_pharmacie_alertes.cron_resume_quotidien_ir_actions_server
+msgid "Pharmacies: daily summary to the recipients"
+msgstr ""
+
+#. module: chantrea_pharmacie_alertes
+#: model:ir.actions.server,name:chantrea_pharmacie_alertes.cron_alertes_immediates_ir_actions_server
+msgid "Pharmacies: instant alerts to the recipients"
+msgstr ""
+
+#. module: chantrea_pharmacie_alertes
+#: model:ir.model,name:chantrea_pharmacie_alertes.model_chantrea_pharmacie
+#: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_chantrea_alerte__pharmacie_id
+#: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_chantrea_alerte_destinataire__pharmacie_id
+msgid "Pharmacy"
+msgstr ""
+
+#. module: chantrea_pharmacie_alertes
+#. odoo-python
+#: code:addons/chantrea_pharmacie_alertes/models/pharmacie.py:0
+msgid "Pharmacy: %s"
+msgstr ""
+
+#. module: chantrea_pharmacie_alertes
+#: model:ir.model,name:chantrea_pharmacie_alertes.model_pos_order
+msgid "Point of Sale Orders"
+msgstr ""
+
+#. module: chantrea_pharmacie_alertes
+#: model:ir.ui.menu,name:chantrea_pharmacie_alertes.menu_destinataires
+msgid "Recipients"
+msgstr ""
+
+#. module: chantrea_pharmacie_alertes
+#: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_chantrea_alerte__reference
+msgid "Reference"
+msgstr ""
+
+#. module: chantrea_pharmacie_alertes
+#. odoo-python
+#: code:addons/chantrea_pharmacie_alertes/models/alerte.py:0
+msgid "Sale %s to check after synchronisation"
+msgstr ""
+
+#. module: chantrea_pharmacie_alertes
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_alertes.selection__chantrea_alerte__type__anomalie
+msgid "Sale to check after synchronisation"
+msgstr ""
+
+#. module: chantrea_pharmacie_alertes
+#: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_chantrea_alerte__envoyee_le
+msgid "Sent on"
+msgstr ""
+
+#. module: chantrea_pharmacie_alertes
+#: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_chantrea_alerte_destinataire__telegram_chat_id
+msgid "Telegram chat"
+msgstr ""
+
+#. module: chantrea_pharmacie_alertes
+#. odoo-python
+#: code:addons/chantrea_pharmacie_alertes/models/res_company.py:0
+msgid "The grouping window must be between 1 and 120 minutes."
+msgstr ""
+
+#. module: chantrea_pharmacie_alertes
+#. odoo-python
+#: code:addons/chantrea_pharmacie_alertes/models/res_company.py:0
+msgid "The hour of the daily summary must be between 0:00 and 23:59."
+msgstr ""
+
+#. module: chantrea_pharmacie_alertes
+#: model:ir.model.constraint,message:chantrea_pharmacie_alertes.constraint_chantrea_alerte_unique
+msgid "This alert already exists."
+msgstr ""
+
+#. module: chantrea_pharmacie_alertes
+#: model:ir.model.constraint,message:chantrea_pharmacie_alertes.constraint_chantrea_alerte_destinataire_unique
+msgid "This user is already a recipient for this pharmacy."
+msgstr ""
+
+#. module: chantrea_pharmacie_alertes
+#: model:ir.model.fields,help:chantrea_pharmacie_alertes.field_res_company__chantrea_alertes_resume_heure
+#: model:ir.model.fields,help:chantrea_pharmacie_alertes.field_res_config_settings__chantrea_alertes_resume_heure
+msgid ""
+"Time of day (pharmacy time zone) from which the daily summary is sent, once "
+"a day."
+msgstr ""
+
+#. module: chantrea_pharmacie_alertes
+#: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_chantrea_alerte__type
+msgid "Type"
+msgstr ""
+
+#. module: chantrea_pharmacie_alertes
+#: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_chantrea_alerte_destinataire__user_id
+msgid "User"
+msgstr ""

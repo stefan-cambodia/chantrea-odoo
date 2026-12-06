@@ -1,0 +1,42 @@
+# chantrea_pharmacie_alertes — alertes poussées des pharmacies (lot 23, D116 à D118)
+
+Prévenir les responsables sans qu'ils ouvrent Odoo.
+
+## Destinataires (D116)
+
+*Pharmacies › Alerts › Recipients* : pour chaque pharmacie, qui reçoit quoi — par courriel, et sur Telegram si le
+numéro de chat de la personne avec le bot des commandes à distance (lot 19) est renseigné ; résumé quotidien et/ou
+alertes immédiates. **Rien n'est envoyé à qui n'est pas listé.** Les messages partent dans la langue de chaque
+destinataire. Réservé aux managers pour l'écriture ; le pharmacien lit.
+
+## Résumé quotidien (D117)
+
+Une fois par jour et par pharmacie, à partir de l'heure réglée (8 h, fuseau de la société mère ; *Settings › Pharmacies
+› Alerts*). Même contenu que les points d'attention du tableau de bord (lots périmés, rappels, ruptures, comptages à
+approuver, stupéfiants pas comptés, écarts de caisse de la veille, caisse ouverte sans pharmacien…) plus les commandes
+à distance pas encore remises. Sans rien à signaler : « Nothing to report today. » plutôt que le silence. La tâche
+tourne toutes les 15 minutes : après une panne, le résumé part dès le retour.
+
+## Alertes immédiates (D118)
+
+| Événement | Déclencheur |
+|---|---|
+| Délivrance sur dérogation | vente de caisse enregistrée |
+| Stupéfiant ou psychotrope délivré | idem |
+| Rappel de lot lancé | `chantrea.rappel.action_lancer` |
+| Vente à vérifier après la synchronisation | `chantrea_a_verifier` (caisse restée hors ligne, code non vérifié…) |
+
+Une alerte par événement et par vente (une caisse qui rejoue sa file ne prévient pas deux fois). Une tâche chaque
+minute envoie tout ce qui attend, **groupé** : si rien n'est parti depuis la fenêtre réglée (5 minutes), tout part
+aussitôt ; sinon cela attend la fin de la fenêtre. **Le message ne contient ni nom de patient ni détail de santé**
+(numéro de vente ou de rappel seulement) : le détail reste dans Odoo, derrière les droits.
+
+## Limites
+
+- Le numéro de chat Telegram est saisi par un manager (le bot ne sait pas encore lier un compte Odoo).
+- Pas de confirmation de lecture ni de relance si personne ne réagit.
+- Échec d'envoi Telegram : journalisé, pas de nouvel essai.
+
+## Tests
+
+`scripts/tests.sh --profil pharmacie --rapide` (`tests/test_alertes.py`).

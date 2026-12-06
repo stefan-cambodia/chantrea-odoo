@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_alertes" name="Alerts" parent="chantrea_pharmacie.menu_racine" sequence="65"
+              groups="chantrea_pharmacie.groupe_pharmacien"/>
+    <menuitem id="menu_destinataires" name="Recipients" parent="menu_alertes" sequence="10" action="action_destinataires"
+              groups="chantrea_pharmacie.groupe_pharmacien"/>
+    <menuitem id="menu_alertes_envoyees" name="Instant alerts" parent="menu_alertes" sequence="20" action="action_alertes"
+              groups="chantrea_pharmacie.groupe_manager"/>
+</odoo>
