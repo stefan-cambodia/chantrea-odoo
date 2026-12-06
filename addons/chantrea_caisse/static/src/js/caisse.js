@@ -20,7 +20,7 @@ import { Orderline } from "@point_of_sale/app/components/orderline/orderline";
 import { ClosePosPopup } from "@point_of_sale/app/components/popups/closing_popup/closing_popup";
 import { OpeningControlPopup } from "@point_of_sale/app/components/popups/opening_control_popup/opening_control_popup";
 import { ask, makeAwaitable } from "@point_of_sale/app/utils/make_awaitable_dialog";
-import { aPayerEnRiels, ecartsDuTiroir, montantRecu, renduMonnaie } from "@chantrea_caisse/js/riels";
+import { aPayerEnRiels, ecartsDuTiroir, montantRecu, renduMonnaie, valeurDuTiroir } from "@chantrea_caisse/js/riels";
 import {
     chiffresKhmers,
     dateHeureAnglaise,
@@ -586,8 +586,13 @@ patch(ClosePosPopup.prototype, {
     chantreaCompter() {
         const riels = this.chantreaRiels;
         const { usd, khr } = this.chantreaLireComptage();
-        const valeur = montantRecu(usd, khr, riels?.taux || this.pos.chantreaTaux);
-        const id = this.props.default_cash_details.id;
+        const details = this.props.default_cash_details;
+        // Attendu d'Odoo + valeur des écarts : les riels du fond gardent leur valeur d'ouverture.
+        const valeur = riels
+            ? valeurDuTiroir(usd, khr, riels.dollars_attendus, riels.attendus_khr, riels.taux || this.pos.chantreaTaux,
+                             details.amount)
+            : montantRecu(usd, khr, this.pos.chantreaTaux);
+        const id = details.id;
         this.state.payments[id].counted = this.env.utils.formatCurrency(valeur, false);
         this.setManualCashInput(this.state.payments[id].counted);
     },

@@ -45,6 +45,16 @@ export function ecartsDuTiroir(compteUsd, compteKhr, attenduUsd, attenduKhr, tau
 }
 
 /**
+ * Valeur en dollars du tiroir compté à la clôture, celle qu'Odoo compare à son attendu : attendu d'Odoo plus la
+ * valeur des écarts. Les riels du fond gardent ainsi leur valeur du jour d'ouverture (comme pour Odoo) au lieu
+ * d'être convertis au taux de la session : compter exactement les billets attendus ne crée aucun écart.
+ */
+export function valeurDuTiroir(compteUsd, compteKhr, attenduUsd, attenduKhr, taux, attenduValeur) {
+    const { valeur } = ecartsDuTiroir(compteUsd, compteKhr, attenduUsd, attenduKhr, taux);
+    return Math.round(((attenduValeur || 0) + valeur) * 100) / 100;
+}
+
+/**
  * Monnaie à rendre, en dollars et en riels.
  * - « mixte » : les dollars entiers en billets, les centimes en riels (pas de pièces de dollar au Cambodge) ;
  * - « riels » : tout en riels ;

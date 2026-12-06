@@ -6,7 +6,7 @@ import { readFileSync } from "node:fs";
 // riels.js est un module ES servi par Odoo ; Node 18 (image Odoo) ne le lit pas comme tel
 // depuis un fichier .js : on le charge par son texte.
 const source = readFileSync(new URL("../static/src/js/riels.js", import.meta.url), "utf8");
-const { arrondirRiels, aPayerEnRiels, valeurEnDollars, montantRecu, renduMonnaie, ecartsDuTiroir } = await import(
+const { arrondirRiels, aPayerEnRiels, valeurEnDollars, montantRecu, renduMonnaie, ecartsDuTiroir, valeurDuTiroir } = await import(
     "data:text/javascript," + encodeURIComponent(source)
 );
 
@@ -63,4 +63,12 @@ test("écarts du tiroir en dollars, en riels et en valeur", () => {
     assert.deepEqual(ecartsDuTiroir(47, 12300, 48, 8200, 4100), { usd: -1, khr: 4100, valeur: 0 });
     // Sans taux, la valeur ne compte que les dollars.
     assert.deepEqual(ecartsDuTiroir(10, 500, 10, 0, 0), { usd: 0, khr: 500, valeur: 0 });
+});
+
+test("valeur du tiroir compté : les riels du fond gardent leur valeur d'ouverture", () => {
+    // Fond 50 $ + 100 000 ៛ à 4 072 (74,56 $) ; session : 2,55 $ nets en tout, dont -8 000 ៛ (taux de session 4 000).
+    // Attendu d'Odoo 77,11 $ : 60,55 $ et 92 000 ៛ dans le tiroir. Compté exact : 77,11 $, aucun écart.
+    assert.equal(valeurDuTiroir(60.55, 92000, 60.55, 92000, 4000, 77.11), 77.11);
+    // Il manque 4 000 ៛ : 1 $ de moins.
+    assert.equal(valeurDuTiroir(60.55, 88000, 60.55, 92000, 4000, 77.11), 76.11);
 });
