@@ -297,20 +297,23 @@ class PosOrder(models.Model):
 
     def _chantrea_controler(self):
         """Signale les écarts sur la commande et au pharmacien responsable."""
-        commande = self.sudo()
+        # Textes dans la langue de celui qui les lira (le pharmacien responsable), pas dans celle de la
+        # caisse qui a enregistré la vente.
+        pharmacie = self.sudo().config_id.chantrea_pharmacie_id
+        destinataire = pharmacie._destinataire_des_rappels()
+        commande = self.sudo().with_context(lang=destinataire.lang or self.env.lang)
         anomalies = commande._chantrea_anomalies()
         if not anomalies:
             return
         commande.write({"chantrea_anomalie": "\n".join(anomalies), "chantrea_a_verifier": True})
         liste = Markup("<ul>%s</ul>") % Markup().join(Markup("<li>%s</li>") % a for a in anomalies)
-        commande.message_post(body=Markup("%s%s") % (self.env._("Pharmacy rules not met:"), liste))
+        commande.message_post(body=Markup("%s%s") % (commande.env._("Pharmacy rules not met:"), liste))
         # Les commandes de caisse n'ont pas d'activités : rappel sur la fiche de la pharmacie.
-        pharmacie = commande.config_id.chantrea_pharmacie_id
-        pharmacie.activity_schedule(
+        pharmacie.with_env(commande.env).activity_schedule(
             "mail.mail_activity_data_todo",
-            summary=self.env._("Check the sale %s", commande.name),
+            summary=commande.env._("Check the sale %s", commande.name),
             note=Markup("%s%s") % (commande._get_html_link(), liste),
-            user_id=pharmacie._destinataire_des_rappels().id,
+            user_id=destinataire.id,
         )
         _logger.info("Vente %s (%s) : %d écart(s) aux règles de la pharmacie.",
                      commande.name, pharmacie.name, len(anomalies))

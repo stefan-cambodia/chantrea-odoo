@@ -91,6 +91,21 @@ class TestVente(VenteCaisseCase):
                                              delivrance_uuid=delivrance["uuid"])], [delivrance])
         self.assertIn("narcotic or psychotropic sold on an exception", commande.chantrea_anomalie)
 
+    def test_signalement_dans_la_langue_du_pharmacien(self):
+        """L'écart et le rappel sont écrits dans la langue du pharmacien responsable, pas dans celle de la
+        caisse (défaut vu en préparant les guides : rappels en français pour un pharmacien anglophone)."""
+        self.env["res.lang"]._activate_lang("fr_FR")
+        self.pharmacien_pp.lang = "fr_FR"
+        delivrance = self.delivrance(type="derogation", motif_derogation="Patient connu")
+        self.assertNotEqual(self.env.lang, "fr_FR")  # vente enregistrée dans une autre langue
+        commande = self.commande(
+            [self.ligne(self.diazepam, self.lots[(self.diazepam, "LOIN")], delivrance_uuid=delivrance["uuid"])],
+            [delivrance])
+        self.assertIn("stupéfiant ou psychotrope vendu par dérogation", commande.chantrea_anomalie)
+        activite = self.activites(commande)
+        self.assertEqual(activite.user_id, self.pharmacien_pp)
+        self.assertIn("Vérifier la vente", activite.summary)
+
     def test_validation_par_un_non_pharmacien(self):
         delivrance = self.delivrance(employe_validateur_id=self.dara.id)
         commande = self.commande([self.ligne(self.amoxicilline, self.lots[(self.amoxicilline, "LOIN")],
