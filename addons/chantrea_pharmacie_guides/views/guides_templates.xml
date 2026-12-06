@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Page Pharmacies › Guides (D110) : guides et fiches des rôles de l'utilisateur, en khmer et en anglais. -->
+    <template id="page_guides" name="Pharmacy user guides">
+        <t t-out="'&lt;!DOCTYPE html&gt;'"/>
+        <html t-att-lang="langue">
+            <head>
+                <meta charset="utf-8"/>
+                <meta name="viewport" content="width=device-width, initial-scale=1"/>
+                <title>User guides</title>
+                <style>
+                    body { font-family: "Noto Sans", "Noto Sans Khmer", sans-serif; margin: 0; background: #f7f7f9; color: #222; }
+                    main { max-width: 760px; margin: 0 auto; padding: 24px 16px; }
+                    h1 { font-size: 1.6rem; color: #1b5e57; margin: 0 0 4px; }
+                    p.intro { color: #555; margin: 0 0 20px; }
+                    section { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 14px 18px; margin-bottom: 14px; }
+                    h2 { font-size: 1.15rem; margin: 0 0 4px; }
+                    p.role { color: #666; margin: 0 0 10px; font-size: .92rem; }
+                    a.guide { display: inline-block; margin: 0 8px 6px 0; padding: 7px 12px; border-radius: 6px; text-decoration: none;
+                              border: 1px solid #1b5e57; color: #1b5e57; }
+                    a.guide.principal { background: #1b5e57; color: #fff; }
+                </style>
+            </head>
+            <body>
+                <main>
+                    <h1>User guides</h1>
+                    <p class="intro">Full guide (with screens) and one-page sheet, in Khmer and in English.</p>
+                    <section t-foreach="roles" t-as="role" t-att-class="'chantrea-guide-' + role">
+                        <h2>
+                            <t t-if="role == 'caissier'">Cashier</t>
+                            <t t-elif="role == 'pharmacien'">Pharmacist</t>
+                            <t t-elif="role == 'manager'">Pharmacies manager</t>
+                            <t t-else="">Administrator</t>
+                        </h2>
+                        <p class="role">
+                            <t t-if="role == 'caissier'">Opening the till, selling, prescriptions, payment in dollars and riels, closing.</t>
+                            <t t-elif="role == 'pharmacien'">Approvals, sales to check, receipts, expiry, recalls, registers, stock counts.</t>
+                            <t t-elif="role == 'manager'">Dashboard, reports, cash, buying, staff, third-party payers, taxes.</t>
+                            <t t-else="">New pharmacy, tills, employees, users, medicines, settings.</t>
+                        </p>
+                        <t t-foreach="[langue] + [l for l in ('km', 'en') if l != langue]" t-as="l">
+                            <a t-att-class="'guide' + (' principal' if l == langue else '')" target="_blank"
+                               t-attf-href="/chantrea_pharmacie/guide/#{role}?langue=#{l}">
+                                <t t-if="l == 'km'">Guide – ខ្មែរ</t><t t-else="">Guide – English</t>
+                            </a>
+                            <a class="guide" target="_blank" t-attf-href="/chantrea_pharmacie/guide/#{role}/fiche?langue=#{l}">
+                                <t t-if="l == 'km'">One-page sheet – ខ្មែរ</t><t t-else="">One-page sheet – English</t>
+                            </a>
+                        </t>
+                    </section>
+                </main>
+            </body>
+        </html>
+    </template>
+</odoo>

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cashier guide</title>
+<link rel="stylesheet" href="../guides.css">
+</head>
+<body>
+
+<div class="couverture">
+  <div class="marque">Pharmacy management · Odoo</div>
+  <h1>Cashier guide</h1>
+  <div class="sous-titre">Selling at the pharmacy till: opening, sales, prescriptions, payment in dollars and riels, closing.</div>
+  <div class="version">Version 1.0 — December 2026 · Screens from the demonstration database (names ending in “DEMO”).</div>
+</div>
+
+<div class="sommaire">
+  <h2>Contents</h2>
+  <ol>
+    <li>Before you start</li>
+    <li>Opening the till</li>
+    <li>Selling</li>
+    <li>Prescription medicines</li>
+    <li>When no pharmacist is checked in</li>
+    <li>Payment and receipt</li>
+    <li>Other actions: refunds, discounts, attendance</li>
+    <li>Changing cashier</li>
+    <li>Closing the till</li>
+    <li>When the internet is down</li>
+    <li>Quick help</li>
+  </ol>
+</div>
+
+<h2 class="chapitre">1. Before you start</h2>
+<p>The till runs in the web browser of the pharmacy computer or tablet. You do not need a password of your own:
+you choose your name on the till and type your <strong>PIN</strong>.</p>
+<table class="tableau">
+  <tr><th>You need</th><th>What it is for</th><th>Who gives it</th></tr>
+  <tr><td>Your <strong>PIN</strong> (4 digits)</td><td>Logging in at the till</td><td>The manager or administrator</td></tr>
+  <tr><td>Your <strong>validation code</strong> (6 digits or more)</td><td>Checking in at the till; confirming a cash difference when you close</td><td>The manager or administrator</td></tr>
+</table>
+<div class="attention"><strong class="titre">Keep your codes secret</strong>
+Never give your PIN or your validation code to a colleague, and never use someone else's: every sale, approval and
+cash count is recorded with the name of the person logged in.</div>
+
+<h2 class="chapitre">2. Opening the till</h2>
+<ol class="etapes">
+  <li>Open the till page (bookmark in the browser). If the till is closed, tap <span class="bouton">Open Register</span>;
+    if it is already open, the button says <span class="bouton">Unlock Register</span>.</li>
+</ol>
+<figure class="petite"><img src="../captures/en/caisse_accueil.jpg"><figcaption>The till is closed: tap the basket.</figcaption></figure>
+<ol class="etapes" start="2">
+  <li>Tap the name area and choose <strong>your name</strong> in the list of employees of the pharmacy.</li>
+  <li>Type your <strong>PIN</strong> and tap <span class="bouton">Confirm</span>.</li>
+</ol>
+<figure class="petite"><img src="../captures/en/caisse_pin.jpg"><figcaption>Your PIN, then Confirm.</figcaption></figure>
+<ol class="etapes" start="4">
+  <li><strong>Opening cash</strong> (first opening of the day): count the float in the drawer and type the
+    <strong>dollars</strong> and the <strong>riels</strong> in their own boxes. The till adds them up at the rate of the day.
+    Then tap <span class="bouton">Open Register</span>.</li>
+</ol>
+<figure><img src="../captures/en/caisse_fond.jpg"><figcaption>Opening cash: 50 dollars and 100,000 riels.</figcaption></figure>
+<ol class="etapes" start="5">
+  <li>If you have not checked in today, the till asks you: tap <span class="bouton">Ok</span>, check that your name
+    is selected, type your <strong>validation code</strong> and tap <span class="bouton">Check in</span>.</li>
+</ol>
+<figure><img src="../captures/en/caisse_pointage.jpg"><figcaption>Checking in at the till with your validation code.</figcaption></figure>
+<div class="astuce"><strong class="titre">Checking in</strong>
+You can also check in at the attendance kiosk of the pharmacy (tablet), with your PIN. Check out when you leave, at the
+kiosk or with <em>Actions › Attendance</em> on the till.</div>
+
+<h2 class="chapitre">3. Selling</h2>
+<ol class="etapes">
+  <li>Tap a product, type its name in <span class="menu">Search products…</span>, or scan the barcode of the box.</li>
+  <li>To change the quantity, type it on the keypad (<span class="bouton">Qty</span> mode). The stock is counted in the
+    smallest unit (tablet, capsule…): the button <span class="bouton">Box / blister</span> on the line sells a whole
+    pack; scanning the barcode of a box does the same.</li>
+  <li>Under each medicine, the till shows the <strong>dosage</strong> in Khmer and in English (it is printed on the
+    receipt and on the label). The pharmacist can change it with the <span class="bouton">Posology</span> button.</li>
+</ol>
+<figure><img src="../captures/en/caisse_vente.jpg"><figcaption>20 tablets of paracetamol: dosage under the line, lot chosen by the till.</figcaption></figure>
+<p>The till chooses the <strong>lot</strong> by itself: the one that expires first. An expired lot, or a lot recalled by
+the supplier or the Ministry, is <strong>never sold</strong>.</p>
+<figure class="petite"><img src="../captures/en/caisse_lot_indisponible.jpg"><figcaption>No lot of this medicine can be sold.</figcaption></figure>
+<div class="attention"><strong class="titre">Lot refused, recalled or expired</strong>
+If the till refuses a box, put it aside and tell the pharmacist. Never sell it by choosing another product.
+When a medicine has no lot left, the till may propose <strong>equivalents</strong> (same generic name, strength and form):
+only the pharmacist decides to replace it.</div>
+<div class="astuce"><strong class="titre">Warnings at the till</strong>
+Allergy of the customer, interaction with another medicine of the sale, contra-indication (age, pregnancy, breast-feeding):
+the till shows a warning. Call the pharmacist, who decides (“Checked, sell”) or cancels.</div>
+
+<h2 class="chapitre">4. Prescription medicines</h2>
+<p>When you add a medicine sold on prescription, the till opens the <strong>Prescription</strong> window.</p>
+<ol class="etapes">
+  <li>If the patient has a prescription, fill in the patient (name, age, phone if they agree), the prescriber, the
+    hospital or clinic, the prescription number and date. You can add a photo of the prescription.</li>
+  <li>The <strong>pharmacist</strong> chooses their name and types their <strong>validation code</strong>, then taps
+    <span class="bouton">Approve</span>. The code is checked by the server.</li>
+  <li>Without a prescription, and if the rules of the pharmacy allow it, the pharmacist uses
+    <span class="bouton">Sell without prescription</span> (with a reason when one is required).</li>
+</ol>
+<figure><img src="../captures/en/caisse_ordonnance.jpg"><figcaption>Prescription filled in, approved by the pharmacist with her code.</figcaption></figure>
+<figure class="petite"><img src="../captures/en/caisse_ordonnance_ligne.jpg"><figcaption>The approved medicine in the sale, with its lot.</figcaption></figure>
+<div class="attention"><strong class="titre">Rules that block the sale</strong>
+<ul>
+  <li>Narcotics and psychotropics: always with a prescription, never by exception.</li>
+  <li>Prescription and pharmacist-advice medicines: only when a pharmacist of the pharmacy is <strong>checked in</strong>.</li>
+  <li>The payment is not possible while a medicine that requires a prescription has none.</li>
+  <li>Only a pharmacist approves, with their own code. Never type a pharmacist's code for them.</li>
+</ul></div>
+
+<h2 class="chapitre">5. When no pharmacist is checked in</h2>
+<p>A red <span class="bouton">No pharmacist</span> button at the bottom of the screen means that no pharmacist of the
+pharmacy is checked in. Medicines that need a pharmacist (advice, prescription, narcotics) cannot be sold.</p>
+<figure class="petite"><img src="../captures/en/caisse_sans_pharmacien_bouton.jpg"><figcaption>The red button: no pharmacist checked in.</figcaption></figure>
+<p>In an emergency, a <strong>pharmacies manager</strong> can allow one sale: they write the reason, choose their name
+and type their validation code, then tap <span class="bouton">Allow</span>. The sale is reported to the responsible
+pharmacist.</p>
+<figure><img src="../captures/en/caisse_sans_pharmacien.jpg"><figcaption>Sale allowed by a manager, with a reason.</figcaption></figure>
+
+<h2 class="chapitre">6. Payment and receipt</h2>
+<ol class="etapes">
+  <li>Tap <span class="bouton">Payment</span>. The total is shown in dollars and in riels, with the rate of the day.</li>
+</ol>
+<figure><img src="../captures/en/caisse_paiement.jpg"><figcaption>Payment methods.</figcaption></figure>
+<table class="tableau">
+  <tr><th>Payment method</th><th>When</th></tr>
+  <tr><td><strong>Cash in dollars and riels</strong></td><td>Cash, in dollars, riels or both (the usual case)</td></tr>
+  <tr><td>KHQR in dollars / in riels</td><td>The customer scans the QR code with their bank app; wait for the confirmation</td></tr>
+  <tr><td>Third-party payer</td><td>Insurance, employer or NGO card of the patient: its share is paid by the organisation, the patient pays the rest</td></tr>
+  <tr><td>Customer account</td><td>Professional customers allowed to pay later</td></tr>
+  <tr><td>Card</td><td>Bank card terminal</td></tr>
+</table>
+<ol class="etapes" start="2">
+  <li>For cash, tap <span class="bouton">Cash in dollars and riels</span> and type what the customer gives:
+    <strong>dollars</strong> and <strong>riels</strong> (or use the quick buttons +1 $, +5 $, +1,000 ៛…). The window shows
+    what was received and what to give back. Tap <span class="bouton">Confirm</span>.</li>
+</ol>
+<figure><img src="../captures/en/caisse_especes.jpg"><figcaption>The customer gives 5 dollars and 2,000 riels.</figcaption></figure>
+<ol class="etapes" start="3">
+  <li><strong>Give back</strong>: by default the whole dollars in notes and the cents in riels; tap
+    <span class="bouton">All in riels</span> or <span class="bouton">All in dollars</span> if needed.
+    Then tap <span class="bouton">Validate</span>.</li>
+</ol>
+<figure><img src="../captures/en/caisse_rendu.jpg"><figcaption>Give back 3 dollars and 3,600 riels.</figcaption></figure>
+<ol class="etapes" start="4">
+  <li>The receipt is printed in Khmer and in the customer's language, with the prescription and the pharmacist.
+    <span class="bouton">Print labels</span> prints the dispensing labels (patient, dosage with pictures, lot).
+    The QR code lets the customer ask for an invoice. Tap <span class="bouton">New Order</span>.</li>
+</ol>
+<figure><img src="../captures/en/caisse_ticket.jpg"><figcaption>Receipt in Khmer and English.</figcaption></figure>
+
+<h2 class="chapitre">7. Other actions: refunds, discounts, attendance</h2>
+<p>The <span class="bouton">⋮</span> button (Actions) gives: <strong>Attendance</strong> (check in or out),
+<strong>Refund</strong>, customer note, pricelist, cancel the order…</p>
+<figure><img src="../captures/en/caisse_actions.jpg"><figcaption>The Actions window.</figcaption></figure>
+<div class="attention"><strong class="titre">Discounts and refunds need a pharmacist</strong>
+A discount above the limit (10 % unless the pharmacy changed it) and every refund need the approval of a pharmacist
+with their code, before the payment. Without it, the sale is reported. A line typed and deleted before the payment is
+recorded too.</div>
+<p><strong>Customer:</strong> choose the customer (bottom left button) for a professional customer, a loyalty card, a
+third-party payer card, or when the patient wants their history kept. Allergies of a known patient are checked by the till.</p>
+<p><strong>Remote orders:</strong> the <span class="bouton">Remote orders</span> button shows the orders received by
+Telegram or by phone; see the pharmacist guide.</p>
+
+<h2 class="chapitre">8. Changing cashier</h2>
+<p>When you leave the till, tap the <strong>padlock</strong> at the top: the till is locked. The next person chooses
+their name and types their own PIN.</p>
+<figure class="petite"><img src="../captures/en/caisse_changer_employe.jpg"><figcaption>Unlocking the till with your PIN.</figcaption></figure>
+
+<h2 class="chapitre">9. Closing the till</h2>
+<p>At the end of the day, the till is closed by an employee with <strong>manager access</strong> to the till (usually the
+pharmacist). Every sale must be sent to the server first: stay online.</p>
+<ol class="etapes">
+  <li>Tap the menu <span class="bouton">☰</span> at the top right, then <span class="bouton">Close Register</span>.</li>
+</ol>
+<figure class="petite"><img src="../captures/en/caisse_menu.jpg"><figcaption>Menu ☰ › Close Register.</figcaption></figure>
+<ol class="etapes" start="2">
+  <li>Count the drawer: the <strong>dollars</strong> on one side, the <strong>riels</strong> on the other, and type each
+    amount in its box. The till shows what it expects in each currency (with the opening cash) and the difference.</li>
+  <li>If the difference is above the limit, write the reason in the closing note; you will confirm with your
+    validation code.</li>
+  <li>Tap <span class="bouton">Close Register</span>. <span class="bouton">Closing report</span> prints the report of the
+    day in Khmer and English.</li>
+</ol>
+<figure><img src="../captures/en/caisse_cloture.jpg"><figcaption>Counted 62.55 dollars and 90,400 riels: as expected.</figcaption></figure>
+<div class="attention"><strong class="titre">Count before you type</strong>
+Type what is really in the drawer, never the expected amount. A difference is recorded with the name of the person who
+closes, and the responsible pharmacist is told when it is above the limit.</div>
+
+<h2 class="chapitre">10. When the internet is down</h2>
+<ul>
+  <li>Keep selling: the till works offline. Sales are kept on the computer and sent automatically when the connection
+    comes back. Do not close the browser tab and do not clear the browser.</li>
+  <li>Expired and recalled lots are still refused; the stock of lots is the one of the opening.</li>
+  <li>A pharmacist approves with their till PIN instead of their validation code; the sale is reported to the
+    responsible pharmacist when it is sent.</li>
+  <li>Close the till only when the connection is back and every sale has been sent.</li>
+</ul>
+
+<h2 class="chapitre">11. Quick help</h2>
+<table class="tableau">
+  <tr><th>Problem</th><th>What to do</th></tr>
+  <tr><td>My name is not in the list</td><td>You are not an employee of this pharmacy in the system: ask the manager.</td></tr>
+  <tr><td>Forgotten PIN or validation code</td><td>Ask the manager for a new one. After 5 wrong validation codes, the code is blocked for 15 minutes.</td></tr>
+  <tr><td>“No lot available”</td><td>No box of this medicine can be sold (none in stock, expired or recalled): tell the pharmacist.</td></tr>
+  <tr><td>Red “No pharmacist” button</td><td>No pharmacist is checked in: prescription and advice medicines wait for the pharmacist (or a manager's approval).</td></tr>
+  <tr><td>“Connection lost”</td><td>Continue with limited functionality; sales are sent later. Do not close the till.</td></tr>
+  <tr><td>Wrong payment method chosen</td><td>Before Validate, delete the payment line (×) and choose the right one.</td></tr>
+  <tr><td>Customer brings back a medicine</td><td>Actions › Refund, with the pharmacist's approval. A recalled lot: the pharmacist handles it.</td></tr>
+</table>
+
+</body>
+</html>

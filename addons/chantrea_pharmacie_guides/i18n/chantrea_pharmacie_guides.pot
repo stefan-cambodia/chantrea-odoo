@@ -1,0 +1,102 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* chantrea_pharmacie_guides
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20261112\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-06 03:29+0000\n"
+"PO-Revision-Date: 2026-12-06 03:29+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: chantrea_pharmacie_guides
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_guides.page_guides
+msgid "Administrator"
+msgstr ""
+
+#. module: chantrea_pharmacie_guides
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_guides.page_guides
+msgid ""
+"Approvals, sales to check, receipts, expiry, recalls, registers, stock "
+"counts."
+msgstr ""
+
+#. module: chantrea_pharmacie_guides
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_guides.page_guides
+msgid "Cashier"
+msgstr ""
+
+#. module: chantrea_pharmacie_guides
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_guides/static/src/xml/navbar.xml:0
+msgid "Cashier guide"
+msgstr ""
+
+#. module: chantrea_pharmacie_guides
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_guides.page_guides
+msgid "Dashboard, reports, cash, buying, staff, third-party payers, taxes."
+msgstr ""
+
+#. module: chantrea_pharmacie_guides
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_guides.page_guides
+msgid "Full guide (with screens) and one-page sheet, in Khmer and in English."
+msgstr ""
+
+#. module: chantrea_pharmacie_guides
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_guides.page_guides
+msgid "Guide – English"
+msgstr ""
+
+#. module: chantrea_pharmacie_guides
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_guides.page_guides
+msgid "Guide – ខ្មែរ"
+msgstr ""
+
+#. module: chantrea_pharmacie_guides
+#: model:ir.ui.menu,name:chantrea_pharmacie_guides.menu_guides
+msgid "Guides"
+msgstr ""
+
+#. module: chantrea_pharmacie_guides
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_guides.page_guides
+msgid "New pharmacy, tills, employees, users, medicines, settings."
+msgstr ""
+
+#. module: chantrea_pharmacie_guides
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_guides.page_guides
+msgid "One-page sheet – English"
+msgstr ""
+
+#. module: chantrea_pharmacie_guides
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_guides.page_guides
+msgid "One-page sheet – ខ្មែរ"
+msgstr ""
+
+#. module: chantrea_pharmacie_guides
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_guides.page_guides
+msgid ""
+"Opening the till, selling, prescriptions, payment in dollars and riels, "
+"closing."
+msgstr ""
+
+#. module: chantrea_pharmacie_guides
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_guides.page_guides
+msgid "Pharmacies manager"
+msgstr ""
+
+#. module: chantrea_pharmacie_guides
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_guides.page_guides
+msgid "Pharmacist"
+msgstr ""
+
+#. module: chantrea_pharmacie_guides
+#: model:ir.actions.act_url,name:chantrea_pharmacie_guides.action_guides
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_guides.page_guides
+msgid "User guides"
+msgstr ""

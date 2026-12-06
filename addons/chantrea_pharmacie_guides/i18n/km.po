@@ -1,0 +1,98 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* chantrea_pharmacie_guides
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20261112\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-06 03:29+0000\n"
+"PO-Revision-Date: 2026-12-06 03:29+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: km\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: chantrea_pharmacie_guides
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_guides.page_guides
+msgid "Administrator"
+msgstr "អ្នកគ្រប់គ្រងប្រព័ន្ធ"
+
+#. module: chantrea_pharmacie_guides
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_guides.page_guides
+msgid "Approvals, sales to check, receipts, expiry, recalls, registers, stock counts."
+msgstr "ការអនុម័ត ការលក់ត្រូវពិនិត្យ ការទទួលទំនិញ ការផុតកំណត់ ការប្រមូលឡូត៍មកវិញ បញ្ជី និងការរាប់ស្តុក។"
+
+#. module: chantrea_pharmacie_guides
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_guides.page_guides
+msgid "Cashier"
+msgstr "អ្នកគិតលុយ"
+
+#. module: chantrea_pharmacie_guides
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_guides/static/src/xml/navbar.xml:0
+msgid "Cashier guide"
+msgstr "សៀវភៅណែនាំអ្នកគិតលុយ"
+
+#. module: chantrea_pharmacie_guides
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_guides.page_guides
+msgid "Dashboard, reports, cash, buying, staff, third-party payers, taxes."
+msgstr "ផ្ទាំងគ្រប់គ្រង របាយការណ៍ សាច់ប្រាក់ ការទិញ បុគ្គលិក ភាគីទីបីដែលបង់ថ្លៃ និងពន្ធ។"
+
+#. module: chantrea_pharmacie_guides
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_guides.page_guides
+msgid "Full guide (with screens) and one-page sheet, in Khmer and in English."
+msgstr "សៀវភៅណែនាំពេញលេញ (មានរូបអេក្រង់) និងសន្លឹកសង្ខេបមួយទំព័រ ជាភាសាខ្មែរ និងភាសាអង់គ្លេស។"
+
+#. module: chantrea_pharmacie_guides
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_guides.page_guides
+msgid "Guide – English"
+msgstr "សៀវភៅណែនាំ – English"
+
+#. module: chantrea_pharmacie_guides
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_guides.page_guides
+msgid "Guide – ខ្មែរ"
+msgstr "សៀវភៅណែនាំ – ខ្មែរ"
+
+#. module: chantrea_pharmacie_guides
+#: model:ir.ui.menu,name:chantrea_pharmacie_guides.menu_guides
+msgid "Guides"
+msgstr "សៀវភៅណែនាំ"
+
+#. module: chantrea_pharmacie_guides
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_guides.page_guides
+msgid "New pharmacy, tills, employees, users, medicines, settings."
+msgstr "ឱសថស្ថានថ្មី បញ្ជរគិតប្រាក់ បុគ្គលិក អ្នកប្រើប្រាស់ ឱសថ និងការកំណត់។"
+
+#. module: chantrea_pharmacie_guides
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_guides.page_guides
+msgid "One-page sheet – English"
+msgstr "សន្លឹកសង្ខេប – English"
+
+#. module: chantrea_pharmacie_guides
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_guides.page_guides
+msgid "One-page sheet – ខ្មែរ"
+msgstr "សន្លឹកសង្ខេប – ខ្មែរ"
+
+#. module: chantrea_pharmacie_guides
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_guides.page_guides
+msgid "Opening the till, selling, prescriptions, payment in dollars and riels, closing."
+msgstr "ការបើកបញ្ជរគិតប្រាក់ ការលក់ វេជ្ជបញ្ជា ការទូទាត់ជាដុល្លារ និងរៀល និងការបិទបញ្ជរ។"
+
+#. module: chantrea_pharmacie_guides
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_guides.page_guides
+msgid "Pharmacies manager"
+msgstr "អ្នកគ្រប់គ្រងឱសថស្ថាន"
+
+#. module: chantrea_pharmacie_guides
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_guides.page_guides
+msgid "Pharmacist"
+msgstr "ឱសថការី"
+
+#. module: chantrea_pharmacie_guides
+#: model:ir.actions.act_url,name:chantrea_pharmacie_guides.action_guides model_terms:ir.ui.view,arch_db:chantrea_pharmacie_guides.page_guides
+msgid "User guides"
+msgstr "សៀវភៅណែនាំអ្នកប្រើប្រាស់"

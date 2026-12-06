@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pharmacist guide</title>
+<link rel="stylesheet" href="../guides.css">
+</head>
+<body>
+
+<div class="couverture">
+  <div class="marque">Pharmacy management · Odoo</div>
+  <h1>Pharmacist guide</h1>
+  <div class="sous-titre">Approving at the till, checking sales, receiving and counting the stock, expiry, recalls and registers.</div>
+  <div class="version">Version 1.0 — December 2026 · Screens from the demonstration database (names ending in “DEMO”).</div>
+</div>
+
+<div class="sommaire">
+  <h2>Contents</h2>
+  <ol>
+    <li>Logging in</li>
+    <li>Your day</li>
+    <li>At the till</li>
+    <li>The dashboard</li>
+    <li>Sales to check, prescriptions and exceptions</li>
+    <li>Patients</li>
+    <li>Receiving a supplier delivery</li>
+    <li>Stock cover and ordering</li>
+    <li>Expiry and quarantine</li>
+    <li>Lot recalls and adverse reactions</li>
+    <li>Destruction reports</li>
+    <li>Narcotics register</li>
+    <li>Stock counts</li>
+    <li>Remote orders</li>
+    <li>Bank deposits</li>
+    <li>Staff schedule</li>
+  </ol>
+  <p>For selling at the till, see the <strong>cashier guide</strong>.</p>
+</div>
+
+<h2 class="chapitre">1. Logging in</h2>
+<p>Open the address of the pharmacy system in the browser, type your <strong>email</strong> and your <strong>password</strong>,
+then <span class="bouton">Log in</span>.</p>
+<figure class="petite"><img src="../captures/en/connexion.jpg"><figcaption>Email and password.</figcaption></figure>
+<p>A six-digit code is sent to your email: type it and tap <span class="bouton">Log in</span>. On your own computer you can
+tick <em>Don't ask again on this device</em>.</p>
+<figure class="petite"><img src="../captures/en/connexion_code.jpg"><figcaption>The code received by email.</figcaption></figure>
+<div class="attention"><strong class="titre">Your codes</strong>
+Your password logs you in to the back office. At the till you use your <strong>PIN</strong>; to approve a prescription,
+a discount or a refund you use your <strong>validation code</strong>. Never give them to anyone. Change your language and
+password in <em>My Preferences</em> (your picture, top right).</div>
+
+<h2 class="chapitre">2. Your day</h2>
+<table class="tableau">
+  <tr><th>When</th><th>What</th><th>Where</th></tr>
+  <tr><td>Arriving</td><td>Check in (attendance kiosk or till)</td><td>Kiosk tablet / till</td></tr>
+  <tr><td>Morning</td><td>Read your activities (expiry, recalls, sales to check, licence)</td><td>Clock icon, top right; <em>Pharmacies › Dashboard</em></td></tr>
+  <tr><td>All day</td><td>Approve prescriptions, discounts and refunds at the till</td><td>Till</td></tr>
+  <tr><td>Deliveries</td><td>Receive with lots and expiry dates</td><td><em>Inventory › Operations › Transfers › Receipts</em></td></tr>
+  <tr><td>Every week</td><td>Expiry list, quarantine, stock count of the products due</td><td><em>Pharmacies › Stock and registers</em>, <em>Stock counts</em></td></tr>
+  <tr><td>Every month</td><td>Narcotics count and register</td><td><em>Stock counts</em>, <em>Narcotics register</em></td></tr>
+  <tr><td>Evening</td><td>Close the till (count dollars and riels); bank deposit when needed</td><td>Till; <em>Bank deposits</em></td></tr>
+</table>
+<p>The system sends you <strong>activities</strong> (clock icon): lots expiring in 90 and 30 days, recalls, licence to
+renew, cash differences, sales reported at the till, supplier credits to chase. Open each one and mark it done.</p>
+
+<h2 class="chapitre">3. At the till</h2>
+<ul>
+  <li><strong>Check in</strong> when you arrive: without a checked-in pharmacist, prescription and advice medicines
+    cannot be sold.</li>
+  <li><strong>Prescriptions</strong>: choose your name and type your validation code, then <span class="bouton">Approve</span>.
+    You are responsible for the dispensing. “Same prescription” applies to the next medicines of the sale.</li>
+  <li><strong>Exceptions</strong> (sale without prescription when the rules allow it): you write the reason; narcotics never.</li>
+  <li><strong>Warnings</strong> (allergy, interaction, contra-indication): read them, then “Checked, sell” or cancel.</li>
+  <li><strong>Equivalents</strong>: when a medicine has no lot left, the till proposes equivalents; you choose.</li>
+  <li><strong>Posology</strong>: change the dosage of a line; it is printed in Khmer and English on the receipt and labels.</li>
+  <li><strong>Discounts above the limit and refunds</strong>: your approval with your code, before the payment.</li>
+  <li><strong>Closing</strong>: you count the drawer in dollars and riels and close the till (cashier guide, chapter 9).</li>
+</ul>
+<div class="attention"><strong class="titre">Offline approvals</strong>
+When the internet is down, you approve with your till PIN. These sales are reported to you when they reach the server:
+check them in <em>Sales to check</em>.</div>
+
+<h2 class="chapitre">4. The dashboard</h2>
+<p><em>Pharmacies › Dashboard</em> shows the pharmacy you are responsible for: sales, margin, number of sales, average
+basket, stock variances, losses and cash differences, compared with the same days of the previous month and of last
+year. Below: today's figures and the points to look at (expired lots in stock, recalls, licence, stock-outs,
+counts to approve, narcotics not counted for 31 days, closings to explain, cash to deposit).</p>
+<figure><img src="../captures/en/pharmacien_tableau.jpg"><figcaption>Dashboard of Phnom Penh Central Pharmacy, month in progress.</figcaption></figure>
+<p>Use <span class="bouton">Day</span>, <span class="bouton">Week</span>, <span class="bouton">Month</span>,
+<span class="bouton">Year</span> and the arrows to change the period; tap a tile to open the detailed list.</p>
+
+<h2 class="chapitre">5. Sales to check, prescriptions and exceptions</h2>
+<p>A sale is <strong>never refused</strong> by the server once it is paid, but when it breaks a pharmacy rule
+(prescription medicine without prescription, narcotic on an exception, expired, recalled or unknown lot, approval not
+checked, discount or refund without approval…) it is <strong>reported</strong>: <em>Pharmacies › Prescriptions › Sales to check</em>.</p>
+<figure><img src="../captures/en/pharmacien_ventes_a_verifier.jpg"><figcaption>Sales to check, in red.</figcaption></figure>
+<p>Open the sale: the reason is in the red banner; the <em>Pharmacy check</em> tab shows the prescriptions and exceptions
+of the sale. Talk with the cashier, call the patient if needed, and write what you did in the chatter (<span class="bouton">Log note</span>).</p>
+<figure><img src="../captures/en/pharmacien_vente_a_verifier.jpg"><figcaption>A reported sale: unknown lot.</figcaption></figure>
+<p><em>Prescriptions</em> lists the prescriptions recorded at the till (one per prescription number, prescriber and date,
+with all the medicines dispensed); <em>Dispensings</em> lists every approval; <em>Exceptions journal</em> the sales without
+prescription with their reason.</p>
+<figure><img src="../captures/en/pharmacien_ordonnance.jpg"><figcaption>A prescription and the medicines dispensed.</figcaption></figure>
+
+<h2 class="chapitre">6. Patients</h2>
+<p>The <em>Health</em> tab of a customer (pharmacists only) keeps the <strong>consent</strong> of the patient (required before
+any health data), the <strong>allergies</strong> (therapeutic classes or generic names, checked by the till) and health
+notes. Keep only what is needed for safe dispensing. The <em>Third-party payers</em> tab holds the insurance or employer
+cards of the patient.</p>
+<figure><img src="../captures/en/pharmacien_patient.jpg"><figcaption>Health tab: consent and allergies.</figcaption></figure>
+
+<h2 class="chapitre">7. Receiving a supplier delivery</h2>
+<ol class="etapes">
+  <li>Open the receipt (<em>Inventory › Operations › Transfers › Receipts</em>, or from the purchase order).</li>
+  <li>For each medicine, enter the <strong>lot</strong> and the <strong>expiry date printed on the box</strong>
+    (<span class="bouton">Details</span> on the line), or use <span class="bouton">Scan boxes</span> to read the GS1 codes
+    of the boxes with the scanner.</li>
+  <li>A lot that expires within 180 days needs your approval: <span class="bouton">Accept short-dated lots</span>
+    (recorded on the receipt). An expired lot, or a lot without a date, blocks the receipt.</li>
+  <li><span class="bouton">Validate</span>.</li>
+</ol>
+<figure><img src="../captures/en/pharmacien_reception.jpg"><figcaption>A receipt with a short-dated lot waiting for the pharmacist.</figcaption></figure>
+<div class="astuce"><strong class="titre">Returning to the supplier</strong>
+From the expiry lists, <span class="bouton">Return to supplier</span> prepares the return of the lots, with the reason;
+the supplier credit is then followed in <em>Purchases › Supplier credits</em>.</div>
+
+<h2 class="chapitre">8. Stock cover and ordering</h2>
+<p><em>Stock and registers › Stock cover</em>: for each medicine, sellable stock, incoming, sales of the last 30 and 90
+days, expected sales (season included) and <strong>days of cover</strong>. Filters: <em>To order</em> (in red),
+<em>Dormant stock</em> (no sale in 90 days), <em>Expired in stock</em>.</p>
+<figure><img src="../captures/en/pharmacien_couverture.jpg"><figcaption>Stock cover of the pharmacy.</figcaption></figure>
+<p>You prepare the requests for quotation (<em>Purchase › Orders › Requests for Quotation</em>); a pharmacies manager confirms them.
+The order shows when another supplier sold the same medicine cheaper.</p>
+
+<h2 class="chapitre">9. Expiry and quarantine</h2>
+<p><em>Expiring soon</em> and <em>Expired</em> list the lots in stock by pharmacy. Select the lines and
+<span class="bouton">Move to quarantine</span>: the boxes go to the quarantine location, which the tills never sell.
+Put the boxes physically aside at the same time.</p>
+<figure><img src="../captures/en/pharmacien_bientot_perimes.jpg"><figcaption>Lots expiring within 90 days.</figcaption></figure>
+<p><em>Expiry risk</em> shows the lots that will expire before being sold at the current pace, their value, and the
+pharmacy that sells the product faster (a transfer can save the lot).</p>
+
+<h2 class="chapitre">10. Lot recalls and adverse reactions</h2>
+<p><strong>Recall</strong> (<em>Stock and registers › Lot recalls</em>): you record the notice (manufacturer, Ministry of
+Health, supplier or internal decision), the medicine and the lots. A pharmacies manager launches it: the lots are
+refused by every till and their stock goes to quarantine. In the <em>Sales</em> tab, call each patient who bought the lot
+and tick <strong>Told</strong>. Then <span class="bouton">Return to supplier</span> or <span class="bouton">Destroy</span>.</p>
+<figure><img src="../captures/en/pharmacien_rappel.jpg"><figcaption>A recall in draft, waiting for the manager.</figcaption></figure>
+<p><strong>Adverse reaction</strong> (<em>Prescriptions › Adverse reactions</em>): patient (initials allowed), medicine and lot,
+dates, description, seriousness, outcome. <span class="bouton">Print</span> gives the report in Khmer and English for the
+Ministry of Health; then <span class="bouton">Mark as sent to the Ministry</span>. Several reports on the same lot: the
+system suggests a recall.</p>
+<figure><img src="../captures/en/pharmacien_effet_indesirable.jpg"><figcaption>Adverse reaction report.</figcaption></figure>
+
+<h2 class="chapitre">11. Destruction reports</h2>
+<p><em>Stock and registers › Destruction reports</em>: date, method, place, witness, and a representative of the
+authorities when narcotics are destroyed. <span class="bouton">Add quarantine stock</span> fills the lots; your validation
+takes them out of the stock and numbers the report, which can no longer be changed. Print it for the signatures.</p>
+<figure><img src="../captures/en/pharmacien_destruction.jpg"><figcaption>A validated destruction report.</figcaption></figure>
+
+<h2 class="chapitre">12. Narcotics register</h2>
+<p>The register is built from the stock moves: receipts, sales with the prescription number, transfers, destructions,
+count differences, with the running balance by lot. Nothing to type twice. <em>Print the narcotics register</em> gives
+the PDF (Khmer and English) for a pharmacy and a period, with your signature.</p>
+<figure><img src="../captures/en/pharmacien_registre_stupefiants.jpg"><figcaption>Narcotics register of the pharmacy.</figcaption></figure>
+
+<h2 class="chapitre">13. Stock counts</h2>
+<ol class="etapes">
+  <li><em>Stock counts › New</em>: pharmacy, scope (all stock, narcotics, a location, chosen products, or
+    <strong>products due</strong> for the rotating count), and who counts (an assistant can count).</li>
+  <li><span class="bouton">Start</span>. The counter types what is on the shelf for each lot, <strong>without seeing the
+    expected stock</strong>, and adds a lot found on the shelf. The pharmacy stays open during the count.</li>
+  <li><span class="bouton">Counting finished</span>: the differences appear. Recount the lines with a difference, give a
+    reason (required for a narcotic), and validate. Above 20 dollars of difference, or any narcotic difference, a
+    pharmacies manager approves.</li>
+</ol>
+<figure><img src="../captures/en/pharmacien_comptage.jpg"><figcaption>A count in progress (blind count).</figcaption></figure>
+<p>Narcotics are counted every month: the sheet is prepared on the 1st with a reminder.</p>
+
+<h2 class="chapitre">14. Remote orders</h2>
+<p><em>Pharmacies › Remote orders</em>: orders received by Telegram, or typed by the staff for a phone call. The till
+prepares them (<span class="bouton">Prepare</span>, then <span class="bouton">Order ready</span>) with every control of the
+counter. For a prescription medicine, check the photo of the prescription and tick <strong>Prescription checked</strong>;
+the original is shown at hand-over. Without the Bakong check, confirm a KHQR payment seen in the bank app.</p>
+<figure><img src="../captures/en/pharmacien_commandes_distance.jpg"><figcaption>Remote orders by state.</figcaption></figure>
+
+<h2 class="chapitre">15. Bank deposits</h2>
+<p>The pharmacy record shows the <strong>cash to deposit</strong> (counted at each closing, minus the float and the deposits).
+When you take the cash to the bank: <em>Bank deposits › New</em>, date, dollars, riels, bank, deposit slip, and validate.</p>
+<figure><img src="../captures/en/pharmacien_depot_banque.jpg"><figcaption>A validated bank deposit.</figcaption></figure>
+
+<h2 class="chapitre">16. Staff schedule</h2>
+<p><em>Staff › Shifts</em> shows the schedule of your pharmacy; <em>Pharmacist coverage</em> the opening hours without a
+pharmacist planned; <em>Periods without a pharmacist</em> the times a till was open with no pharmacist checked in.</p>
+<figure><img src="../captures/en/pharmacien_planning.jpg"><figcaption>Shifts of the week.</figcaption></figure>
+
+</body>
+</html>

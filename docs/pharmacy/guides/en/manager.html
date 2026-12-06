@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Manager guide</title>
+<link rel="stylesheet" href="../guides.css">
+</head>
+<body>
+
+<div class="couverture">
+  <div class="marque">Pharmacy management · Odoo</div>
+  <h1>Pharmacies manager guide</h1>
+  <div class="sous-titre">Following the pharmacies, buying, planning the staff, controlling the cash, third-party payers and taxes.</div>
+  <div class="version">Version 1.0 — December 2026 · Screens from the demonstration database (names ending in “DEMO”).</div>
+</div>
+
+<div class="sommaire">
+  <h2>Contents</h2>
+  <ol>
+    <li>Your role</li>
+    <li>The dashboard and the weekly summary</li>
+    <li>Reports</li>
+    <li>Cash: closings, differences, discounts and refunds</li>
+    <li>Buying</li>
+    <li>Expiry risk and recalls</li>
+    <li>Staff: shifts, attendance, hours statement</li>
+    <li>Selling without a pharmacist</li>
+    <li>Third-party payers</li>
+    <li>Professional customers and loyalty</li>
+    <li>Exchange rate and tax returns</li>
+    <li>What only you can do</li>
+  </ol>
+  <p>Logging in and the pharmacist's daily work are explained in the <strong>pharmacist guide</strong>; selling in the
+  <strong>cashier guide</strong>.</p>
+</div>
+
+<h2 class="chapitre">1. Your role</h2>
+<p>A pharmacies manager sees <strong>every pharmacy</strong> of the company (each pharmacy is a branch). Use the company
+selector at the top right to tick the pharmacies shown in the lists and reports; on the dashboard, the button
+<span class="bouton">Tick my pharmacies</span> does it for you.</p>
+<p>You confirm purchases, launch recalls, approve stock counts with large differences, plan the staff, follow the cash
+and the third-party payers, and you can allow a sale when no pharmacist is checked in.</p>
+
+<h2 class="chapitre">2. The dashboard and the weekly summary</h2>
+<p><em>Pharmacies › Dashboard</em>: all pharmacies together or one by one. Sales excluding tax, margin, number of sales,
+average basket, stock variances, losses and cash differences, compared with the same days of last month and last year;
+sales of the last 13 months by pharmacy; a table by pharmacy; today's figures and the points to look at.</p>
+<figure><img src="../captures/en/manager_tableau.jpg"><figcaption>Dashboard of all pharmacies.</figcaption></figure>
+<p>Every Monday at 7:00 you receive the summary of the past week by email (setting in <em>Pharmacies › Configuration › Settings</em>).</p>
+
+<h2 class="chapitre">3. Reports</h2>
+<p><em>Pharmacies › Reporting</em> (each report can be shown as a list, a pivot table or a graph, and exported to Excel):</p>
+<table class="tableau">
+  <tr><th>Report</th><th>Shows</th></tr>
+  <tr><td>Sales by pharmacy</td><td>Sales, margin and quantities by pharmacy, till, cashier, month, therapeutic class…</td></tr>
+  <tr><td>Medicines dispensed</td><td>By class and dispensing mode; antibiotics sold without prescription</td></tr>
+  <tr><td>Busy hours</td><td>Sales by hour and day of the week, to plan the staff</td></tr>
+  <tr><td>Stock value by pharmacy</td><td>Quantity × cost of each product in each pharmacy</td></tr>
+  <tr><td>Prescriptions and exceptions</td><td>By pharmacy and month</td></tr>
+  <tr><td>Expired, Losses</td><td>Expired lots; value of the medicines destroyed</td></tr>
+  <tr><td>Stock variances</td><td>Differences found by the stock counts</td></tr>
+  <tr><td>Cash differences, KHQR payments, Discounts and refunds</td><td>See chapter 4</td></tr>
+</table>
+<figure><img src="../captures/en/manager_ventes.jpg"><figcaption>Sales by pharmacy and month (pivot table).</figcaption></figure>
+<figure><img src="../captures/en/manager_heures_affluence.jpg"><figcaption>Busy hours.</figcaption></figure>
+
+<h2 class="chapitre">4. Cash: closings, differences, discounts and refunds</h2>
+<p><em>Point of Sale › Orders › Sessions</em> lists the till sessions, open and closed, with the cash difference.</p>
+<figure><img src="../captures/en/manager_sessions.jpg"><figcaption>Till sessions.</figcaption></figure>
+<p><em>Reporting › Cash differences</em>: every closing counted in dollars and riels, the difference in each currency, who
+closed and whether they confirmed it with their code. A difference above the limit must be explained in the closing note.</p>
+<figure><img src="../captures/en/manager_ecarts_caisse.jpg"><figcaption>Cash differences by pharmacy and month.</figcaption></figure>
+<p><em>Reporting › Discounts and refunds</em>: discounts, refunds and deleted lines by employee, with the approving pharmacist;
+filter <em>Without approval</em>. Every Monday, an employee whose refunds are above 5 % of their sales is reported to you.</p>
+<figure><img src="../captures/en/manager_remises_retours.jpg"><figcaption>Discounts and refunds.</figcaption></figure>
+<p>Cash to take to the bank: on each pharmacy record (<em>Cash to deposit</em>), and in <em>Bank deposits</em>.</p>
+
+<h2 class="chapitre">5. Buying</h2>
+<p>Pharmacists prepare the requests for quotation; <strong>only a manager confirms</strong> an order of a pharmacy
+(<span class="bouton">Confirm Order</span>). On the order, a banner and the <em>Cheaper supplier</em> column show when
+another supplier sold the medicine cheaper in the last 12 months; a price that leaves a margin below the minimum is in
+red, and you tick <em>I accept these purchase prices</em> before confirming.</p>
+<figure><img src="../captures/en/manager_commande.jpg"><figcaption>A purchase order of a pharmacy.</figcaption></figure>
+<p><strong>Grouped purchase</strong> (<em>Purchases › Grouped purchases</em>): one supplier for several pharmacies, to get
+the price of the total quantity.</p>
+<ol class="etapes">
+  <li>Supplier, pharmacies, delivery: <em>One pharmacy receives and distributes</em> (one order, the pharmacy that
+    receives sends their share to the others by transfer) or <em>One order per pharmacy</em>.</li>
+  <li><span class="bouton">Fill from needs</span>: the medicines to order in each pharmacy, in whole packs. Change the
+    quantities if needed.</li>
+  <li><span class="bouton">Create the requests for quotation</span>, then confirm the orders.</li>
+</ol>
+<figure><img src="../captures/en/manager_achat_groupe.jpg"><figcaption>A grouped purchase for two pharmacies.</figcaption></figure>
+<p><em>Supplier prices</em> compares, for each medicine, the last price, the average price and the price list of each
+supplier (best price in green). <em>Low margin medicines</em> lists the medicines whose purchase price leaves too little
+margin. <em>Supplier credits</em> follows the credit notes expected after a return to a supplier; you can abandon one
+with a reason.</p>
+<figure><img src="../captures/en/manager_prix_fournisseurs.jpg"><figcaption>Supplier prices by pharmacy.</figcaption></figure>
+
+<h2 class="chapitre">6. Expiry risk and recalls</h2>
+<p><em>Stock and registers › Expiry risk</em>: the lots that will expire before being sold, their value at cost, and the
+pharmacy that sells the product faster — a transfer (<span class="bouton">Request stock</span> on the pharmacy record)
+can save the lot.</p>
+<figure><img src="../captures/en/manager_risque_peremption.jpg"><figcaption>Value at risk of expiry by pharmacy.</figcaption></figure>
+<p><strong>Recalls</strong>: a pharmacist records the notice; <strong>you launch it</strong>
+(<span class="bouton">Launch the recall</span>): the lots are refused by every till and their stock goes to quarantine in
+every pharmacy. When no stock is left (returned or destroyed), close the recall.</p>
+<figure><img src="../captures/en/manager_rappel.jpg"><figcaption>A recall waiting to be launched.</figcaption></figure>
+<p>Stock counts with a difference above 20 dollars, or any narcotic difference, wait for your approval in <em>Stock counts</em>.</p>
+
+<h2 class="chapitre">7. Staff: shifts, attendance, hours statement</h2>
+<p><em>Pharmacies › Staff › Shifts</em>: one shift = a pharmacy, an employee, a day, from… to… (time of the pharmacy).
+Create the shifts in the calendar or the list.</p>
+<figure><img src="../captures/en/manager_planning.jpg"><figcaption>The week of both pharmacies.</figcaption></figure>
+<ul>
+  <li><strong>Copy a week</strong>: copies the shifts of a week to another one (a shift that would overlap is skipped).</li>
+  <li><strong>Pharmacist coverage</strong>: opening hours of a week with no pharmacist planned. Every Thursday you receive
+    the gaps of the next week.</li>
+  <li><strong>Attendances</strong>: check-ins and check-outs (kiosk or till); correct a forgotten check-out here.</li>
+  <li><strong>Attendance kiosk</strong>: opens the kiosk on the pharmacy tablet (employees type their PIN).</li>
+  <li><strong>Periods without a pharmacist</strong>: times when a till was open without a pharmacist checked in; write
+    your explanation.</li>
+</ul>
+<figure class="petite"><img src="../captures/en/manager_recopie.jpg"><figcaption>Copy a week.</figcaption></figure>
+<figure><img src="../captures/en/manager_pointages.jpg"><figcaption>Attendances.</figcaption></figure>
+<p><strong>Hours statement</strong>: choose the month and the pharmacy, <span class="bouton">Compute</span>: days worked,
+hours worked and planned, extra hours, late arrivals, missed shifts. <span class="bouton">Print (PDF)</span> gives one page
+per employee to sign; <span class="bouton">Excel</span> the table. There is no payroll in the system.</p>
+<figure class="petite"><img src="../captures/en/manager_releve.jpg"><figcaption>Hours statement.</figcaption></figure>
+
+<h2 class="chapitre">8. Selling without a pharmacist</h2>
+<p>When no pharmacist is checked in, the till blocks the medicines that need one. In an emergency, you can allow one
+sale at the till: reason, your name and your <strong>validation code</strong> (cashier guide, chapter 5). Every such
+sale is reported to the responsible pharmacist with your name and reason, and the period appears in
+<em>Periods without a pharmacist</em>.</p>
+<div class="attention"><strong class="titre">Your validation code</strong>
+It is the same code that confirms a cash difference. Keep it secret; after 5 wrong codes it is blocked for 15 minutes.</div>
+
+<h2 class="chapitre">9. Third-party payers</h2>
+<p><em>Third-party payers › Third-party payers</em>: one record per contract (insurer, employer, NGO): invoiced partner,
+coverage %, limit per sale and per year, medicines only, prescription required, excluded classes, payment term.</p>
+<figure><img src="../captures/en/manager_organisme.jpg"><figcaption>A third-party payer contract.</figcaption></figure>
+<p><em>Third-party sales</em>: the share of each sale paid by the organisation. Sales <strong>to check</strong> (share higher
+than the server's calculation, card of another patient…) stay out of the statement until you <span class="bouton">Mark as
+checked</span>.</p>
+<figure><img src="../captures/en/manager_prises_en_charge.jpg"><figcaption>Third-party sales.</figcaption></figure>
+<p><em>Statements</em>: on the 1st of the month, one statement per organisation and pharmacy for the closed sessions of the
+past month. <span class="bouton">Print</span> (Khmer and English) and <span class="bouton">Send</span> by email. When the
+organisation refuses a sale: <span class="bouton">Refused sales</span>, then charge it to the patient or write it off.</p>
+<figure><img src="../captures/en/manager_bordereau.jpg"><figcaption>A monthly statement.</figcaption></figure>
+
+<h2 class="chapitre">10. Professional customers and loyalty</h2>
+<p><em>Pharmacies › Professional customers</em>: clinics, NGOs, hotels… with their pricelist, credit limit and payment
+delay. Sales on credit are invoiced per sale or each month; reminders are sent at 15, 30 and 60 days.</p>
+<figure><img src="../captures/en/manager_clients_pros.jpg"><figcaption>Professional customers and their balance.</figcaption></figure>
+<p><em>Configuration › Loyalty programs</em>: points earned at the till and the rewards.</p>
+
+<h2 class="chapitre">11. Exchange rate and tax returns</h2>
+<p><em>Invoicing › Configuration › Invoicing › USD/KHR rates</em>: the official rate is fetched every day from the General Department of
+Taxation; the tills use it (or the fixed rate of the pharmacy).</p>
+<figure><img src="../captures/en/manager_taux.jpg"><figcaption>Rates of the last days.</figcaption></figure>
+<p><em>Invoicing › Reporting › Tax returns (Cambodia)</em>: the monthly tax return and the withholding tax, prepared from the
+accounting; check them, then validate and file them on the tax portal.</p>
+<figure><img src="../captures/en/manager_declarations.jpg"><figcaption>Tax returns of the month.</figcaption></figure>
+
+<h2 class="chapitre">12. What only you can do</h2>
+<table class="tableau">
+  <tr><th>Action</th><th>Where</th></tr>
+  <tr><td>Confirm a purchase order of a pharmacy, accept low-margin prices</td><td>Purchases</td></tr>
+  <tr><td>Launch and close a recall</td><td>Stock and registers › Lot recalls</td></tr>
+  <tr><td>Approve a stock count with large or narcotic differences</td><td>Stock counts</td></tr>
+  <tr><td>Create and change shifts; correct attendances; hours statement</td><td>Staff</td></tr>
+  <tr><td>Allow a sale without a pharmacist</td><td>Till</td></tr>
+  <tr><td>Third-party payer contracts, statements, refused sales</td><td>Third-party payers</td></tr>
+  <tr><td>Create a pharmacy, a till, the opening stock</td><td>Pharmacies (see the administrator guide)</td></tr>
+  <tr><td>Validation codes and PINs of the employees</td><td>Employee record</td></tr>
+</table>
+
+</body>
+</html>

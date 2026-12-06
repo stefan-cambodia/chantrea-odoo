@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_guides" model="ir.actions.act_url">
+        <field name="name">User guides</field>
+        <field name="url">/chantrea_pharmacie/guides</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_guides" name="Guides" parent="chantrea_pharmacie.menu_racine" sequence="95"
+              action="action_guides"
+              groups="chantrea_pharmacie.groupe_assistant,base.group_system"/>
+</odoo>

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Administrator guide</title>
+<link rel="stylesheet" href="../guides.css">
+</head>
+<body>
+
+<div class="couverture">
+  <div class="marque">Pharmacy management · Odoo</div>
+  <h1>Administrator guide</h1>
+  <div class="sous-titre">Setting up a pharmacy, its tills, staff and medicines; users and access; settings.</div>
+  <div class="version">Version 1.0 — December 2026 · Screens from the demonstration database (names ending in “DEMO”).</div>
+</div>
+
+<div class="sommaire">
+  <h2>Contents</h2>
+  <ol>
+    <li>Your role</li>
+    <li>Opening a new pharmacy: checklist</li>
+    <li>The pharmacy record</li>
+    <li>Licences</li>
+    <li>Employees: pharmacist, PIN, validation code</li>
+    <li>Users and access</li>
+    <li>Medicines and catalogue</li>
+    <li>Opening stock</li>
+    <li>Tills</li>
+    <li>Pharmacy settings</li>
+    <li>Remote orders: delivery zones</li>
+    <li>Languages</li>
+    <li>Security</li>
+  </ol>
+</div>
+
+<h2 class="chapitre">1. Your role</h2>
+<p>The administrator prepares the system: pharmacies, tills, employees, users, medicines and settings. You log in like
+the other users, with your password and a code received by email (pharmacist guide, chapter 1). Daily work (sales,
+stock, purchases) is explained in the other guides.</p>
+<div class="attention"><strong class="titre">One administrator account per person</strong>
+Do not share the administrator account. Give each person their own user with the right profile; keep the administrator
+for settings only.</div>
+
+<h2 class="chapitre">2. Opening a new pharmacy: checklist</h2>
+<ol class="etapes">
+  <li><em>Pharmacies › Pharmacies › New</em>: name in English and Khmer, short code, address, phone, opening hours.
+    Saving creates the branch, the warehouse and the quarantine location.</li>
+  <li>The <strong>employees</strong> of the pharmacy, with the responsible pharmacist (chapter 5).</li>
+  <li>The <strong>licence</strong> of the pharmacy (chapter 4).</li>
+  <li>A <strong>till</strong>: <span class="bouton">New till</span> on the pharmacy record (chapter 9).</li>
+  <li>The <strong>opening stock</strong> (chapter 8).</li>
+  <li>The <strong>users</strong> who log in to the back office, with the branch of the pharmacy (chapter 6).</li>
+</ol>
+<p>As long as something is missing, the pharmacy record shows <strong>To do before opening</strong> with the list.</p>
+
+<h2 class="chapitre">3. The pharmacy record</h2>
+<figure><img src="../captures/en/admin_pharmacie.jpg"><figcaption>Record of Phnom Penh Central Pharmacy.</figcaption></figure>
+<ul>
+  <li><strong>Organisation</strong>: code, branch, warehouse, quarantine location, responsible pharmacist (receives the
+    reminders), opening hours, pricelist of the tills, pharmacy that supplies it.</li>
+  <li><strong>Riels at the till</strong> and <strong>KHQR (Bakong)</strong>: rate, rounding, Bakong account of the
+    pharmacy.</li>
+  <li>Buttons: <em>Tills</em>, <em>Open sessions</em>, <em>Sales today</em>, <em>Stock</em>, <em>Licences</em>,
+    <em>Staff</em>, <em>Expiring soon</em>; <span class="bouton">New till</span>, <span class="bouton">Request stock</span>
+    (transfer from another pharmacy), <span class="bouton">Reorder from sales</span>,
+    <span class="bouton">Import opening stock</span>.</li>
+  <li>The activities of the pharmacy (sales to check, reminders) are on the right.</li>
+</ul>
+
+<h2 class="chapitre">4. Licences</h2>
+<p><em>Pharmacies › Licences</em>: type (Pharmacy, Depot A, Depot B), number, issue and expiry dates, scan of the licence.
+The status turns to <strong>To renew</strong> 60 days before the expiry (setting), and the responsible pharmacist receives
+an activity.</p>
+<figure><img src="../captures/en/admin_licences.jpg"><figcaption>Licences of both pharmacies.</figcaption></figure>
+
+<h2 class="chapitre">5. Employees: pharmacist, PIN, validation code</h2>
+<p><em>Employees › New</em> (or <em>Staff</em> on the pharmacy record). The <strong>company</strong> is the branch of the
+pharmacy.</p>
+<figure><img src="../captures/en/admin_employe.jpg"><figcaption>Work tab: pharmacist, registration number, validation code.</figcaption></figure>
+<ul>
+  <li><strong>Pharmacist</strong> box and <strong>pharmacist registration No.</strong>: only these employees approve
+    prescriptions, discounts and refunds.</li>
+  <li><strong>Validation code</strong> (6 to 12 digits): typed here, stored encrypted, never sent to the till. It approves
+    at the till and confirms cash differences. To change it, type a new one; give it to the employee in person.</li>
+  <li>Settings tab: <strong>PIN Code</strong> (logging in at the till and at the attendance kiosk) and the
+    <strong>user</strong> linked to the employee, if they log in to the back office.</li>
+</ul>
+<figure><img src="../captures/en/admin_employe_reglages.jpg"><figcaption>Settings tab: user and PIN code.</figcaption></figure>
+
+<h2 class="chapitre">6. Users and access</h2>
+<p><em>Settings › Users &amp; Companies › Users</em>. A user is needed only to log in to the back office (pharmacists,
+managers); cashiers need only an employee with a PIN.</p>
+<figure><img src="../captures/en/admin_utilisateur.jpg"><figcaption>A pharmacist: profile Pharmacist, one branch.</figcaption></figure>
+<table class="tableau">
+  <tr><th>Pharmacy profile</th><th>Can</th></tr>
+  <tr><td>Assistant / Cashier</td><td>Sell at the till; see the pharmacies they are assigned to</td></tr>
+  <tr><td>Pharmacist</td><td>+ stock, lots, receipts, registers, counts, recalls, prescriptions and patients of their pharmacies</td></tr>
+  <tr><td>Pharmacies Manager</td><td>+ pharmacies, licences, medicines, tills, purchases, staff, reports of all their pharmacies</td></tr>
+</table>
+<p><strong>Companies</strong>: tick the branch of each pharmacy the user works in (the parent company only for managers who
+see all pharmacies). A user sees only the pharmacies of their companies.</p>
+<p>When a person leaves: archive their user and their employee, and change the codes they knew (shared tablet, till).</p>
+
+<h2 class="chapitre">7. Medicines and catalogue</h2>
+<p><em>Pharmacies › Medicines</em>: a medicine is always tracked by <strong>lot with expiry date</strong>. On the
+<em>Medicine</em> tab: generic name, strength, form, route, therapeutic class, manufacturer, Ministry registration (visa),
+dispensing (free, pharmacist advice, prescription, narcotic), usual dosage, contra-indications, generic key (equivalents).</p>
+<figure><img src="../captures/en/admin_medicament.jpg"><figcaption>A medicine.</figcaption></figure>
+<ul>
+  <li>The unit of the product is the smallest unit sold (tablet…); boxes and blisters are <em>packagings</em> with their
+    barcode and their price (pricelist rule with a minimum quantity).</li>
+  <li><strong>Import</strong>: <em>Medicines › ⚙ › Import records</em> offers the template file (generic name, strength,
+    form, class, dispensing, prices, supplier).</li>
+  <li><em>Drug interactions</em> is kept by the pharmacists; no clinical data is provided with the system.</li>
+</ul>
+
+<h2 class="chapitre">8. Opening stock</h2>
+<ol class="etapes">
+  <li>Count the stock of the new pharmacy, lot by lot, with the expiry date of each lot.</li>
+  <li>Fill the CSV template (one line per lot: product, lot, expiry date, quantity in the unit of the product, unit cost).</li>
+  <li>Pharmacy record › <span class="bouton">Import opening stock</span>: the preview shows errors in red and expired lots in
+    orange. Validate: the stock and the registers start from this count; expired lots go to quarantine.</li>
+</ol>
+
+<h2 class="chapitre">9. Tills</h2>
+<p><span class="bouton">New till</span> on the pharmacy record creates the till with its payment methods (cash, card, KHQR,
+third-party payer, customer account). <em>Point of Sale › Configuration › Point of Sales</em> lists them.</p>
+<figure class="petite"><img src="../captures/en/admin_caisses.jpg"><figcaption>The three tills.</figcaption></figure>
+<p><em>Point of Sale › Configuration › Settings</em>, choose the till at the top:</p>
+<ul>
+  <li><strong>Log in with employees</strong>: employees with basic access (cashiers) and with <strong>manager access</strong>
+    (pharmacists who close the till, managers).</li>
+  <li><strong>Riels at the till</strong>: official rate of the day or fixed rate, rounding of the riels, cash difference to
+    explain.</li>
+  <li><strong>Pharmacist approval</strong>: verified by the server when online (recommended), always by the server, or till
+    PIN only.</li>
+  <li><strong>Dispensing labels</strong>, receipt font, KHQR checked with Bakong, remote orders.</li>
+</ul>
+<figure><img src="../captures/en/admin_reglages_caisse.jpg"><figcaption>Settings of the till PNH – Till 1.</figcaption></figure>
+<div class="astuce"><strong class="titre">After a change of settings</strong>
+The till takes the new settings at its next opening (or reload the till page).</div>
+
+<h2 class="chapitre">10. Pharmacy settings</h2>
+<p><em>Pharmacies › Configuration › Settings</em> (shared by all pharmacies): Ministry registration check (none, warning,
+blocking), prescriptions (required, optional, not asked; narcotics always with a prescription), licence reminder, expiry
+thresholds, short-dated receipts, discount limit, refund alert, minimum margin, stock count approval, cash differences,
+weekly summary, loyalty, third-party payers.</p>
+<figure><img src="../captures/en/admin_reglages.jpg"><figcaption>Pharmacy settings.</figcaption></figure>
+<div class="attention"><strong class="titre">Rules of the pharmacy</strong>
+These settings change what the tills allow. Decide them with the responsible pharmacists, following the rules of the
+Ministry of Health.</div>
+
+<h2 class="chapitre">11. Remote orders: delivery zones</h2>
+<p><em>Pharmacies › Configuration › Delivery zones</em>: the zones of each pharmacy and their delivery fee; the Telegram
+bot and the remote order rules are in the settings.</p>
+<figure><img src="../captures/en/admin_zones.jpg"><figcaption>Delivery zones and fees.</figcaption></figure>
+
+<h2 class="chapitre">12. Languages</h2>
+<p>Khmer and English are installed (French, Chinese and Russian for customers). Each user chooses their language in
+<em>My Preferences</em>; you can set it on the user (<em>Preferences</em> tab). Receipts and reports are printed in Khmer and
+English.</p>
+<figure class="petite"><img src="../captures/en/admin_langues.jpg"><figcaption>Installed languages.</figcaption></figure>
+
+<h2 class="chapitre">13. Security</h2>
+<ul>
+  <li>Every user logs in with a password and a code sent by email; on a shared computer, never tick
+    <em>Don't ask again on this device</em>.</li>
+  <li>The PIN and the validation code of each employee are personal; change them when a person leaves or when a code
+    may be known.</li>
+  <li>Health data (patients, allergies) is visible only to pharmacists, and only with the consent of the patient.</li>
+  <li>Backups and updates of the server are handled by your service provider (Chantrea Systems).</li>
+</ul>
+
+</body>
+</html>

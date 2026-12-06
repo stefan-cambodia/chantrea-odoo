@@ -25,3 +25,6 @@ __pycache__/
 *.swp
 demo-pdf/
 essai-clients/
+
+# Captures des guides des pharmacies (refaites par scripts/guides_pharmacie.sh --captures, D109)
+docs/pharmacy/guides/captures/

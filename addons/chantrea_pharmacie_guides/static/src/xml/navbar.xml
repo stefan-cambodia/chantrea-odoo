@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <!-- Lien vers le guide du caissier dans le menu ☰ de la caisse (D110), dans la langue de l'utilisateur. -->
+    <t t-name="chantrea_pharmacie_guides.Navbar" t-inherit="point_of_sale.Navbar" t-inherit-mode="extension">
+        <xpath expr="//DropdownItem[@onSelected='() => pos.closePos()']" position="before">
+            <DropdownItem t-if="!this.pos.data.network.offline"
+                          onSelected="() => window.open('/chantrea_pharmacie/guide/caissier', '_blank')">
+                <span class="chantrea-guide-caisse">Cashier guide</span>
+            </DropdownItem>
+        </xpath>
+    </t>
+</templates>

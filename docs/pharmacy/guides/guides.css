@@ -1,0 +1,60 @@
+/* Guides utilisateur des pharmacies (lot 22, D108-D111) : impression A4 par wkhtmltopdf (image Odoo).
+   wkhtmltopdf utilise un vieux WebKit : pas de grille ni de variables CSS, flottants et tableaux seulement. */
+@page { size: A4; margin: 16mm 15mm 18mm 15mm; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: "Noto Sans", "Noto Sans Khmer", sans-serif;
+  font-size: 10.5pt; line-height: 1.5; color: #17302b;
+}
+body.km { font-family: "Noto Sans Khmer", "Noto Sans", sans-serif; font-size: 10.5pt; line-height: 1.75; }
+
+/* Page de titre */
+.couverture { page-break-after: always; padding-top: 55mm; }
+.couverture .marque { color: #0f7a66; font-size: 12pt; letter-spacing: 0.05em; text-transform: uppercase; }
+.couverture h1 { font-size: 28pt; line-height: 1.2; margin: 4mm 0 6mm; color: #0f3d34; }
+.couverture .sous-titre { font-size: 13pt; color: #5a716b; }
+.couverture .version { margin-top: 70mm; color: #5a716b; font-size: 9.5pt; border-top: 1px solid #d5e1dd; padding-top: 3mm; }
+
+/* Sommaire */
+.sommaire { page-break-after: always; }
+.sommaire ol { padding-left: 6mm; }
+.sommaire li { margin: 1.5mm 0; }
+
+h2 { font-size: 16pt; color: #0f3d34; margin: 0 0 3mm; padding-bottom: 1.5mm; border-bottom: 2px solid #0f7a66;
+     page-break-after: avoid; }
+h2.chapitre { page-break-before: always; }
+h3 { font-size: 12pt; color: #0f7a66; margin: 6mm 0 2mm; page-break-after: avoid; }
+p { margin: 0 0 2.5mm; }
+ol.etapes { padding-left: 6mm; margin: 0 0 3mm; }
+ol.etapes > li { margin: 0 0 1.8mm; }
+ul { padding-left: 6mm; margin: 0 0 3mm; }
+
+.bouton { font-weight: bold; color: #0f3d34; background: #e0f1ec; border-radius: 2px; padding: 0 1.2mm; }
+.menu { font-style: italic; }
+code { font-family: "Noto Sans Mono", monospace; font-size: 9.5pt; background: #eef3f1; padding: 0 1mm; }
+
+figure { margin: 3mm 0 4mm; page-break-inside: avoid; text-align: center; }
+figure img { max-width: 100%; max-height: 105mm; border: 1px solid #c9d6d2; }
+figure.petite img { max-height: 70mm; }
+figcaption { font-size: 9pt; color: #5a716b; margin-top: 1mm; }
+
+.attention, .astuce { page-break-inside: avoid; border-left: 4px solid; padding: 2mm 3mm; margin: 3mm 0 4mm; }
+.attention { border-color: #b4441b; background: #fbece5; }
+.astuce { border-color: #0f7a66; background: #e0f1ec; }
+.attention strong.titre, .astuce strong.titre { display: block; margin-bottom: 0.5mm; }
+
+table.tableau { width: 100%; border-collapse: collapse; margin: 2mm 0 4mm; page-break-inside: avoid; }
+table.tableau th, table.tableau td { border: 1px solid #d5e1dd; padding: 1.2mm 2mm; text-align: left; vertical-align: top; }
+table.tableau th { background: #eef3f1; }
+
+/* Fiches d'une page */
+body.fiche { font-size: 13.5pt; line-height: 1.4; }
+body.fiche.km { line-height: 1.6; }
+.fiche h1 { font-size: 23pt; color: #0f3d34; margin: 0 0 1mm; }
+.fiche .sous-titre { color: #5a716b; margin-bottom: 3mm; }
+.fiche .colonne { float: left; width: 48.5%; }
+.fiche .colonne + .colonne { margin-left: 3%; }
+.fiche .bloc { border: 1px solid #d5e1dd; border-radius: 2px; padding: 2mm 3mm; margin-bottom: 3mm; page-break-inside: avoid; }
+.fiche .bloc h3 { margin: 0 0 1mm; font-size: 14.5pt; }
+.fiche ol, .fiche ul { margin: 0; padding-left: 5mm; }
+.fin { clear: both; }
