@@ -30,7 +30,12 @@ if [ "$PROFIL" != pharmacie ]; then
   exit 1
 fi
 
-shell() { docker compose run --rm -T -e DEMO_JOURS odoo odoo shell -d "${ODOO_DB_NAME}" --no-http --log-level=warn; }
+# Données en anglais, comme les utilisateurs de démo (messages de l'historique, noms créés par le code), quelle
+# que soit la langue de l'administrateur.
+shell() {
+  { echo 'env = env(context=dict(env.context, lang="en_US"))'; cat; } |
+    docker compose run --rm -T -e DEMO_JOURS odoo odoo shell -d "${ODOO_DB_NAME}" --no-http --log-level=warn
+}
 export DEMO_JOURS="${DEMO_JOURS:-42}"
 if [ "${1:-}" = "--receptions" ]; then
   shell < scripts/lib/donnees_demo_pharmacie_receptions.py
@@ -66,8 +71,10 @@ if [ "${1:-}" = "--fiscal" ]; then
 fi
 if [ "${1:-}" = "--distance" ]; then
   shell < scripts/lib/donnees_demo_pharmacie_distance.py
-echo "Équipes et pharmacien présent (lot 21)…"
-shell < scripts/lib/donnees_demo_pharmacie_equipes.py
+  exit 0
+fi
+if [ "${1:-}" = "--equipes" ]; then
+  shell < scripts/lib/donnees_demo_pharmacie_equipes.py
   exit 0
 fi
 if [ "${1:-}" = "--equipes" ]; then

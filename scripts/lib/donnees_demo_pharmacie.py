@@ -42,7 +42,8 @@ env.user.company_ids |= branches
 caisses = env["pos.config"]
 for pharmacie, nombre in ((pp, 2), (sr, 1)):
     for _ in range(nombre):
-        caisses |= env["pos.config"].browse(pharmacie.action_nouvelle_caisse()["res_id"])
+        # Noms des caisses en anglais (non traduisibles), comme les utilisateurs de démo et les guides.
+        caisses |= env["pos.config"].browse(pharmacie.with_context(lang="en_US").action_nouvelle_caisse()["res_id"])
         pharmacie.invalidate_recordset(["nb_caisses"])
 
 # --- Licences ---------------------------------------------------------------------------------
@@ -83,6 +84,9 @@ Employe.create({"name": "Sreymom Ouk (DEMO)", "company_id": sr.company_id.id, "j
                 "chantrea_code_validation": "444444"})  # code de validation : confirmer une clôture avec écart (R9)
 pp.pharmacien_responsable_id = sokha
 sr.pharmacien_responsable_id = vanna
+# Les pharmaciens clôturent les caisses de leur pharmacie (« Employees with manager access » de la caisse).
+for caisse in caisses:
+    caisse.advanced_employee_ids |= sokha if caisse.company_id == pp.company_id else vanna
 
 # --- Unités et conditionnements ----------------------------------------------------------------
 unite = env.ref("uom.product_uom_unit")
