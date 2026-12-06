@@ -14,18 +14,21 @@ MODULES="${1:-all}"
 git submodule update --init
 docker compose build odoo
 
-# Modules de la liste du profil pas encore installés dans la base (nouveau module livré avec le code) :
-# -u ne les installe pas, il faut -i.
+# Modules pas encore installés dans la base (nouveau module livré avec le code) : -u ne les installe pas,
+# il faut -i. Sans argument : ceux de la liste du profil ; sinon : ceux qui sont nommés.
 A_INSTALLER=""
+docker compose up -d --wait db >/dev/null
+INSTALLES=$(docker compose exec -T db psql -U "${POSTGRES_USER:-odoo}" -d "$DB" -tA \
+  -c "SELECT name FROM ir_module_module WHERE state = 'installed'")
 if [ "$MODULES" = all ]; then
-  docker compose up -d --wait db >/dev/null
-  INSTALLES=$(docker compose exec -T db psql -U "${POSTGRES_USER:-odoo}" -d "$DB" -tA \
-    -c "SELECT name FROM ir_module_module WHERE state = 'installed'")
-  for module in $(modules_du_profil | tr , ' '); do
-    grep -qx "$module" <<<"$INSTALLES" || A_INSTALLER="${A_INSTALLER:+$A_INSTALLER,}$module"
-  done
-  [ -z "$A_INSTALLER" ] || echo "Modules à installer (nouveaux dans $MODULES_FICHIER) : $A_INSTALLER"
+  DEMANDES=$(modules_du_profil)
+else
+  DEMANDES="$MODULES"
 fi
+for module in $(tr , ' ' <<<"$DEMANDES"); do
+  grep -qx "$module" <<<"$INSTALLES" || A_INSTALLER="${A_INSTALLER:+$A_INSTALLER,}$module"
+done
+[ -z "$A_INSTALLER" ] || echo "Modules à installer (pas encore dans la base) : $A_INSTALLER"
 
 docker compose stop odoo
 docker compose run --rm -T odoo odoo -d "$DB" ${A_INSTALLER:+-i "$A_INSTALLER"} -u "$MODULES" \
