@@ -65,8 +65,8 @@ Vérifié le 22/11/2026 avec `scripts/verifier_modules.sh` : tous à l'état *in
 
 | Module | Licence | Étape | État |
 |---|---|---|---|
-| chantrea_kh | LGPL-3 | lot 0 pharmacies | socle commun à toutes les bases au Cambodge (USD + KHR, langues, chiffres et dates khmers, libellés bilingues, correctif KHQR, expéditeur des courriels) : installé, testé |
-| chantrea_pharmacie | LGPL-3 | lot 1 pharmacies | pharmacies (branches, entrepôts FEFO, quarantaine), licences, médicaments, liaison caisses, profils d'accès : installé dans les bases pharmacie, testé |
+| chantrea_kh | LGPL-3 | lot 0 pharmacies | socle commun à toutes les bases au Cambodge (USD + KHR, langues, chiffres et dates khmers, libellés bilingues, correctif KHQR, expéditeur des courriels, traductions des textes d'Odoo qui manquent) : installé, testé |
+| chantrea_pharmacie | LGPL-3 | lot 1 pharmacies | pharmacies (branches, entrepôts FEFO, quarantaine), licences, médicaments, liaison caisses, profils d'accès, textes d'Odoo vus par le personnel traduits en khmer : installé dans les bases pharmacie, testé |
 | chantrea_pharmacie_pos | LGPL-3 | lot 2 pharmacies | caisse de pharmacie : lots FEFO, ordonnances et dérogations validées par PIN, contrôles à la réception des ventes, taux des riels par pharmacie, ticket et polices khmères : installé dans les bases pharmacie, testé (tours compris) |
 | chantrea_pharmacie_registres | LGPL-3 | lot 3 pharmacies | ordonnances, journal des dérogations, registre des stupéfiants (PDF), péremptions et quarantaine, transferts entre pharmacies, rapports : installé dans les bases pharmacie, testé |
 | chantrea_base | LGPL-3 | 2 | propre à Chantrea Systems (société, logo, groupes, double authentification, portail sur invitation) : installé, testé |

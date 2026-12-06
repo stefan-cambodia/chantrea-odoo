@@ -565,7 +565,7 @@ msgstr "គ្រាប់ថ្នាំពុះ"
 #. module: chantrea_pharmacie
 #: model:ir.model.fields,field_description:chantrea_pharmacie.field_chantrea_pharmacie__email
 msgid "Email"
-msgstr "អុីម៉ែល"
+msgstr "អ៊ីមែល"
 
 #. module: chantrea_pharmacie
 #: model:ir.model,name:chantrea_pharmacie.model_hr_employee

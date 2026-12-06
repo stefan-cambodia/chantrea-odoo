@@ -2510,7 +2510,7 @@ msgstr "បរិមាណដែលនៅសល់ក្នុងស្តុក
 #. module: chantrea_pharmacie_registres
 #: model:ir.model,name:chantrea_pharmacie_registres.model_stock_quant
 msgid "Quants"
-msgstr "ចំនួនប៉ុន្មាន"
+msgstr "បរិមាណស្តុកតាមទីតាំង"
 
 #. module: chantrea_pharmacie_registres
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.effet_indesirable_view_form

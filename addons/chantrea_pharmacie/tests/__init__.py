@@ -6,3 +6,4 @@ from . import test_caisse
 from . import test_cloisonnement
 from . import test_imports
 from . import test_menus
+from . import test_traductions_odoo

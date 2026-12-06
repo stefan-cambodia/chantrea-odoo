@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Importe i18n_clients/km*.po (textes d'Odoo vus par le personnel, en khmer) à chaque installation ou
+         mise à jour du module. Mécanisme : chantrea_kh (traductions_odoo.py, models/traductions_odoo.py). -->
+    <function model="chantrea.traductions.odoo" name="_charger"/>
+</odoo>

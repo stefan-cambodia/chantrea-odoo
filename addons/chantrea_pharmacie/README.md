@@ -44,6 +44,15 @@ avant l'expiration, une seule fois par date.
 **Caisses** : la pharmacie d'une caisse est celle de sa branche ; une caisse doit vendre depuis
 l'entrepôt de sa pharmacie.
 
+**Écrans d'Odoo en khmer** (lot 22) : Odoo ne traduit en khmer que quelques pour cent de ses textes. Les
+quelque 4 600 textes que voit le personnel (caisse, listes, formulaires, recherche, messagerie, stock, achats,
+employés, présences, connexion) sont traduits dans `i18n_clients/km.po` (et `km_contexte.po` quand un même texte
+anglais a un autre sens sur certains écrans : *State*, province ou état), chargés par le mécanisme de
+`chantrea_kh`. Quelques traductions d'Odoo fausses y sont corrigées (*Duplicate*, *Archive*, *Tags*…). Après
+une mise à jour d'Odoo, `scripts/lib/textes_odoo_pharmacie.py` (sur la démo) refait la liste en gardant nos
+traductions et donne les nouveaux textes à traduire. Traduction par Claude, à faire relire
+(`docs/RELECTURE_KM.md`, partie 4).
+
 ## Droits d'accès
 
 | Profil (Paramètres › Utilisateurs › Pharmacy) | Peut |

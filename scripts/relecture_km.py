@@ -6,7 +6,9 @@ Sources, dans l'ordre du fichier produit :
    (<span class="km">…</span><span class="en">…</span>, et km-inline / en-inline) ;
 2. les traductions des modules maison : addons/*/i18n/km.po ;
 3. les traductions des textes d'Odoo et de l'OCA vus par les clients :
-   addons/*/i18n_clients/km.po.
+   addons/chantrea_portail/i18n_clients/km.po ;
+4. les traductions des textes d'Odoo vus par le personnel des pharmacies :
+   addons/chantrea_pharmacie/i18n_clients/km*.po.
 Les noms de pays (i18n_clients/km_pays.po) viennent du référentiel Unicode CLDR
 et ne sont pas à relire.
 
@@ -129,7 +131,13 @@ PARTIES = (
     ("3. Textes d'Odoo et de l'OCA vus par les clients",
      "Pages standard de l'espace client, fenêtres et courriels d'Odoo et des modules OCA. "
      "À corriger dans `addons/chantrea_portail/i18n_clients/km.po` (la colonne indique le module d'origine).",
-     lambda: textes_des_po("addons/*/i18n_clients/km.po")),
+     lambda: textes_des_po("addons/chantrea_portail/i18n_clients/km.po")),
+    ("4. Textes d'Odoo vus par le personnel des pharmacies",
+     "Caisse, listes, formulaires, recherche, messagerie, stock, achats, employés et présences, connexion. "
+     "À corriger dans `addons/chantrea_pharmacie/i18n_clients/km.po` ou `km_contexte.po` (même texte anglais "
+     "traduit autrement sur certains écrans) ; la colonne indique le module d'origine. "
+     "Liste refaite par `scripts/lib/textes_odoo_pharmacie.py` après une mise à jour d'Odoo.",
+     lambda: textes_des_po("addons/chantrea_pharmacie/i18n_clients/km*.po")),
 )
 
 
@@ -165,7 +173,7 @@ def main():
         "(`addons/chantrea_portail/i18n_clients/km_pays.po`).",
         "",
         "Ordre conseillé : parties 1 et 2 d'abord (ce que chaque client voit sur ses documents",
-        "et sur l'accueil), puis la partie 3.",
+        "et sur l'accueil), puis la partie 3 ; pour les pharmacies, la partie 4 (écrans du personnel).",
         "",
         f"**{nb_relus} / {total} textes relus.**",
     ]

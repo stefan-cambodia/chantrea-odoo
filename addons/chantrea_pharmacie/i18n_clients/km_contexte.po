@@ -1,0 +1,40 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Chantrea Systems – traductions khmères des textes Odoo vus par le personnel des pharmacies (sens propres à un module ou à un écran)\n"
+"Language: km\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. module: account, base, mail, payment
+#: model:ir.model.fields,field_description:account.field_account_lock_exception__state model:ir.model.fields,field_description:account.field_account_payment__state model:ir.model.fields,field_description:base.field_base_language_export__state model:ir.model.fields,field_description:base.field_base_partner_merge_automatic_wizard__state model:ir.model.fields,field_description:base.field_res_users_deletion__state model:ir.model.fields,field_description:mail.field_mail_activity__state model_terms:ir.ui.view,arch_db:mail.discuss_channel_rtc_session_view_form model:ir.model.fields,field_description:payment.field_payment_provider__state model_terms:ir.ui.view,arch_db:payment.payment_provider_search model_terms:ir.ui.view,arch_db:payment.payment_transaction_form
+msgid "State"
+msgstr "ស្ថានភាព"
+
+#. module: mail
+#: model:ir.model.fields,field_description:mail.field_mail_activity_type__delay_count model_terms:ir.ui.view,arch_db:mail.email_compose_message_wizard_form model_terms:ir.ui.view,arch_db:mail.mail_activity_schedule_view_form model_terms:ir.ui.view,arch_db:mail.mail_activity_view_form_popup
+msgid "Schedule"
+msgstr "កំណត់ពេល"
+
+#. module: point_of_sale
+#. odoo-javascript
+#: code:addons/point_of_sale/static/src/app/screens/receipt_screen/receipt_screen.xml:0
+msgid "Sending"
+msgstr "ការផ្ញើ"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/views/kanban/progress_bar_hook.js:0 code:addons/web/static/src/views/utils.js:0
+msgid "Count"
+msgstr "ចំនួន"
+
+#. module: web
+#: model_terms:ir.ui.view,arch_db:web.view_base_document_layout
+msgid "Footer"
+msgstr "បាតកថា"
+
+#. module: point_of_sale, product
+#. odoo-javascript
+#: model_terms:ir.ui.view,arch_db:point_of_sale.res_config_settings_view_form code:addons/point_of_sale/static/src/app/components/popups/product_info_popup/product_info_popup.xml:0 code:addons/point_of_sale/static/src/app/components/product_info_banner/product_info_banner.xml:0 model_terms:ir.ui.view,arch_db:product.product_template_form_view
+msgid "Inventory"
+msgstr "ស្តុក"

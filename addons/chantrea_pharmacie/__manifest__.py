@@ -4,7 +4,7 @@
                "médicaments, lots et péremption (FEFO), liaison avec les caisses, droits d'accès",
     # Odoo lit le README comme du reStructuredText : description courte à la place.
     "description": "Pharmacies au Cambodge. Documentation : README.md du module et docs/pharmacy/.",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.0.1",
     "category": "Sales/Point of Sale",
     "author": "Chantrea Systems",
     "license": "LGPL-3",
@@ -34,6 +34,7 @@
         "views/hr_employee_views.xml",
         "views/menus.xml",
         "wizard/stock_ouverture_views.xml",
+        "data/traductions_odoo.xml",
     ],
     "installable": True,
     "application": True,
