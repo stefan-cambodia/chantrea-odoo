@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 17:21+0000\n"
-"PO-Revision-Date: 2026-12-05 17:21+0000\n"
+"POT-Creation-Date: 2026-12-06 06:09+0000\n"
+"PO-Revision-Date: 2026-12-06 06:09+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -122,6 +122,11 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/chantrea_pharmacie_distance/static/src/js/distance.js:0
 msgid "%s photo(s) or document(s): see the order."
+msgstr ""
+
+#. module: chantrea_pharmacie_distance
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_distance.vue_commande_kanban
+msgid "<i class=\"fa fa-paperclip\" title=\"Attachments\"/>"
 msgstr ""
 
 #. module: chantrea_pharmacie_distance
@@ -287,6 +292,7 @@ msgid ""
 msgstr ""
 
 #. module: chantrea_pharmacie_distance
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_distance.selection__pos_config__chantrea_distance_regle__photo
 #: model:ir.model.fields.selection,name:chantrea_pharmacie_distance.selection__res_company__chantrea_distance_regle__photo
 msgid "Checked prescription photo, no narcotics"
 msgstr ""
@@ -768,6 +774,7 @@ msgid "Next Activity Type"
 msgstr ""
 
 #. module: chantrea_pharmacie_distance
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_distance.selection__pos_config__chantrea_distance_regle__aucune
 #: model:ir.model.fields.selection,name:chantrea_pharmacie_distance.selection__res_company__chantrea_distance_regle__aucune
 msgid "No prescription-only medicines"
 msgstr ""
@@ -1234,6 +1241,7 @@ msgid "Sale"
 msgstr ""
 
 #. module: chantrea_pharmacie_distance
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_distance.selection__pos_config__chantrea_distance_regle__comptoir
 #: model:ir.model.fields.selection,name:chantrea_pharmacie_distance.selection__res_company__chantrea_distance_regle__comptoir
 msgid "Same rules as at the counter"
 msgstr ""

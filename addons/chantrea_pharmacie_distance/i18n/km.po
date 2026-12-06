@@ -116,6 +116,11 @@ msgstr "រូបថត ឬឯកសារ %s៖ សូមមើលការប�
 
 #. module: chantrea_pharmacie_distance
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_distance.vue_commande_kanban
+msgid "<i class=\"fa fa-paperclip\" title=\"Attachments\"/>"
+msgstr "<i class=\"fa fa-paperclip\" title=\"ឯកសារភ្ជាប់\"/>"
+
+#. module: chantrea_pharmacie_distance
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_distance.vue_commande_kanban
 msgid "<span invisible=\"not paye\" class=\"text-success\"><i class=\"fa fa-check\"/> KHQR</span>"
 msgstr "<span invisible=\"not paye\" class=\"text-success\"><i class=\"fa fa-check\"/> KHQR</span>"
 
@@ -266,7 +271,7 @@ msgid "Checked photo: a pharmacist checks the prescription photo before the orde
 msgstr "រូបថតដែលបានពិនិត្យ៖ ឱសថការីពិនិត្យរូបថតវេជ្ជបញ្ជា មុនពេលការបញ្ជាទិញរួចរាល់ វេជ្ជបញ្ជាច្បាប់ដើមត្រូវបង្ហាញពេលប្រគល់ ហើយសារធាតុញៀនមិនលក់ពីចម្ងាយឡើយ។"
 
 #. module: chantrea_pharmacie_distance
-#: model:ir.model.fields.selection,name:chantrea_pharmacie_distance.selection__res_company__chantrea_distance_regle__photo
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_distance.selection__pos_config__chantrea_distance_regle__photo model:ir.model.fields.selection,name:chantrea_pharmacie_distance.selection__res_company__chantrea_distance_regle__photo
 msgid "Checked prescription photo, no narcotics"
 msgstr "រូបថតវេជ្ជបញ្ជាដែលបានពិនិត្យ គ្មានសារធាតុញៀន"
 
@@ -681,7 +686,7 @@ msgid "Next Activity Type"
 msgstr "ប្រភេទសកម្មភាពបន្ទាប់"
 
 #. module: chantrea_pharmacie_distance
-#: model:ir.model.fields.selection,name:chantrea_pharmacie_distance.selection__res_company__chantrea_distance_regle__aucune
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_distance.selection__pos_config__chantrea_distance_regle__aucune model:ir.model.fields.selection,name:chantrea_pharmacie_distance.selection__res_company__chantrea_distance_regle__aucune
 msgid "No prescription-only medicines"
 msgstr "គ្មានឱសថតាមវេជ្ជបញ្ជា"
 
@@ -1115,7 +1120,7 @@ msgid "Sale"
 msgstr "ការលក់"
 
 #. module: chantrea_pharmacie_distance
-#: model:ir.model.fields.selection,name:chantrea_pharmacie_distance.selection__res_company__chantrea_distance_regle__comptoir
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_distance.selection__pos_config__chantrea_distance_regle__comptoir model:ir.model.fields.selection,name:chantrea_pharmacie_distance.selection__res_company__chantrea_distance_regle__comptoir
 msgid "Same rules as at the counter"
 msgstr "ច្បាប់ដូចនៅបញ្ជរ"
 

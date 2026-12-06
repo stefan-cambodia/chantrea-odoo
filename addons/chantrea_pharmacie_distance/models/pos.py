@@ -3,14 +3,23 @@ from collections import defaultdict
 
 from odoo import api, fields, models
 
+from .res_company import REGLES
+
 
 class PosConfig(models.Model):
     _inherit = "pos.config"
 
-    # Lus par la caisse (pos.config est chargé en entier).
-    chantrea_distance_regle = fields.Selection(related="company_id.root_id.chantrea_distance_regle")
+    # Lus par la caisse (pos.config est chargé en entier). Calcul et non champ lié : root_id n'est pas
+    # cherchable, un champ lié à travers lui fait avertir Odoo à chaque démarrage.
+    chantrea_distance_regle = fields.Selection(REGLES, string="Prescription-only medicines ordered remotely",
+                                               compute="_compute_chantrea_distance_regle")
     chantrea_frais_livraison_id = fields.Many2one(
         "product.product", string="Delivery fee product", compute="_compute_chantrea_frais_livraison_id")
+
+    @api.depends("company_id")
+    def _compute_chantrea_distance_regle(self):
+        for config in self:
+            config.chantrea_distance_regle = config.company_id.sudo().root_id.chantrea_distance_regle
 
     def _compute_chantrea_frais_livraison_id(self):
         produit = self.env.ref("chantrea_pharmacie_distance.produit_frais_livraison", raise_if_not_found=False)

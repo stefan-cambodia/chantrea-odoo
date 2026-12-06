@@ -116,6 +116,11 @@ msgstr "%s photo(s) ou document(s) : voir la commande."
 
 #. module: chantrea_pharmacie_distance
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_distance.vue_commande_kanban
+msgid "<i class=\"fa fa-paperclip\" title=\"Attachments\"/>"
+msgstr "<i class=\"fa fa-paperclip\" title=\"Pièces jointes\"/>"
+
+#. module: chantrea_pharmacie_distance
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_distance.vue_commande_kanban
 msgid "<span invisible=\"not paye\" class=\"text-success\"><i class=\"fa fa-check\"/> KHQR</span>"
 msgstr "<span invisible=\"not paye\" class=\"text-success\"><i class=\"fa fa-check\"/> KHQR</span>"
 
@@ -266,7 +271,7 @@ msgid "Checked photo: a pharmacist checks the prescription photo before the orde
 msgstr "Photo vérifiée : un pharmacien vérifie la photo de l'ordonnance avant que la commande soit prête, l'original est présenté à la remise, les stupéfiants ne sont jamais vendus à distance."
 
 #. module: chantrea_pharmacie_distance
-#: model:ir.model.fields.selection,name:chantrea_pharmacie_distance.selection__res_company__chantrea_distance_regle__photo
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_distance.selection__pos_config__chantrea_distance_regle__photo model:ir.model.fields.selection,name:chantrea_pharmacie_distance.selection__res_company__chantrea_distance_regle__photo
 msgid "Checked prescription photo, no narcotics"
 msgstr "Photo d'ordonnance vérifiée, pas de stupéfiants"
 
@@ -681,7 +686,7 @@ msgid "Next Activity Type"
 msgstr "Type d'activités à venir"
 
 #. module: chantrea_pharmacie_distance
-#: model:ir.model.fields.selection,name:chantrea_pharmacie_distance.selection__res_company__chantrea_distance_regle__aucune
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_distance.selection__pos_config__chantrea_distance_regle__aucune model:ir.model.fields.selection,name:chantrea_pharmacie_distance.selection__res_company__chantrea_distance_regle__aucune
 msgid "No prescription-only medicines"
 msgstr "Aucun médicament sur ordonnance"
 
@@ -1115,7 +1120,7 @@ msgid "Sale"
 msgstr "Vente"
 
 #. module: chantrea_pharmacie_distance
-#: model:ir.model.fields.selection,name:chantrea_pharmacie_distance.selection__res_company__chantrea_distance_regle__comptoir
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_distance.selection__pos_config__chantrea_distance_regle__comptoir model:ir.model.fields.selection,name:chantrea_pharmacie_distance.selection__res_company__chantrea_distance_regle__comptoir
 msgid "Same rules as at the counter"
 msgstr "Mêmes règles qu'au comptoir"
 

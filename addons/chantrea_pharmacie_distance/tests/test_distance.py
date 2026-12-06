@@ -179,6 +179,9 @@ class TestDistance(DistanceCase):
         self.assertEqual(commande.state, "prete")
         self.assertAlmostEqual(commande.montant, 10 * 0.05 + 10 * 0.10)
         racine.chantrea_distance_regle = "aucune"
+        # Règle lue par la caisse sur sa configuration (société mère, même pour le caissier d'une branche).
+        caisse = self.en_tant_que(self.caissier_pp)["pos.config"].browse(self.caisse.id)
+        self.assertEqual(caisse.chantrea_distance_regle, "aucune")
         autre = self.commande_saisie()
         with self.assertRaisesRegex(UserError, "not sold remotely"):
             self.preparer(autre, self.amoxicilline)
