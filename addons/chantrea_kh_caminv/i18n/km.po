@@ -264,7 +264,7 @@ msgstr "លេខសម្គាល់អតិថិជននៅលើ CamInv (
 #. module: chantrea_kh_caminv
 #: model:ir.model,name:chantrea_kh_caminv.model_account_move
 msgid "Journal Entry"
-msgstr "ការចុះទិន្នានុប្បរត្ត"
+msgstr "ការចុះទិន្នានុប្បវត្តិ"
 
 #. module: chantrea_kh_caminv
 #. odoo-python

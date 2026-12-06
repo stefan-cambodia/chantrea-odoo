@@ -88,7 +88,7 @@ msgstr ""
 #. module: chantrea_portail
 #: model:ir.model,name:chantrea_portail.model_account_move
 msgid "Journal Entry"
-msgstr "ការចុះទិន្នានុប្បរត្ត"
+msgstr "ការចុះទិន្នានុប្បវត្តិ"
 
 #. module: chantrea_portail
 #: model:product.template,name:chantrea_portail.produit_maintenance_mensuelle_product_template

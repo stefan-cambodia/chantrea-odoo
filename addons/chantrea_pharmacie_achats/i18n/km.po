@@ -589,7 +589,7 @@ msgstr "ជាឱសថ"
 #. module: chantrea_pharmacie_achats
 #: model:ir.model,name:chantrea_pharmacie_achats.model_account_move
 msgid "Journal Entry"
-msgstr "ការចុះទិន្នានុប្បរត្ត"
+msgstr "ការចុះទិន្នានុប្បវត្តិ"
 
 #. module: chantrea_pharmacie_achats
 #: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_achat_groupe__write_uid model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_achat_groupe_ligne__write_uid model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur__write_uid model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur_ligne__write_uid model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_confirmation_prix__write_uid
