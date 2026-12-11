@@ -16,6 +16,7 @@
 #         CHANTREA_ENV=.env.pharmacie scripts/donnees_demo_pharmacie.sh --distance     # lot 19 seul
 #         CHANTREA_ENV=.env.pharmacie scripts/donnees_demo_pharmacie.sh --equipes      # lot 21 seul
 #         CHANTREA_ENV=.env.pharmacie scripts/donnees_demo_pharmacie.sh --alertes      # lot 23 seul
+#         CHANTREA_ENV=.env.pharmacie scripts/donnees_demo_pharmacie.sh --verifications # lot 25 seul
 #         DEMO_JOURS=60 … (nombre de jours d'historique, 42 par défaut)
 # Ne jamais lancer sur un serveur.
 set -euo pipefail
@@ -78,6 +79,10 @@ if [ "${1:-}" = "--equipes" ]; then
   shell < scripts/lib/donnees_demo_pharmacie_equipes.py
   exit 0
 fi
+if [ "${1:-}" = "--verifications" ]; then
+  shell < scripts/lib/donnees_demo_pharmacie_verifications.py
+  exit 0
+fi
 if [ "${1:-}" = "--alertes" ]; then
   shell < scripts/lib/donnees_demo_pharmacie_alertes.py
   exit 0
@@ -113,5 +118,7 @@ echo "Commandes à distance (lot 19)…"
 shell < scripts/lib/donnees_demo_pharmacie_distance.py
 echo "Équipes et pharmacien présent (lot 21)…"
 shell < scripts/lib/donnees_demo_pharmacie_equipes.py
+echo "Ventes à vérifier : historique ancien vérifié (lot 25)…"
+shell < scripts/lib/donnees_demo_pharmacie_verifications.py
 echo "Alertes poussées (lot 23)…"
 shell < scripts/lib/donnees_demo_pharmacie_alertes.py

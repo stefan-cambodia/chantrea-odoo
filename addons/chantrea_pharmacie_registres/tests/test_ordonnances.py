@@ -58,7 +58,8 @@ class TestOrdonnances(VenteCaisseCase):
         self.assertEqual(commande.chantrea_delivrance_ids.sudo().ordonnance_id.numero, "RX-300")
 
     def test_menu_des_ventes_a_verifier(self):
-        """Prescriptions › Sales to check : la vente signalée, filtrée d'office, pour le pharmacien."""
+        """Prescriptions › Sales to check : les écarts de la vente signalée, à vérifier et groupés par cause
+        (lot 25, D119), pour le pharmacien."""
         commande = self.commande([self.ligne(self.diazepam, self.lots[(self.diazepam, "LOIN")])])
         sans_ecart = self.commande([self.ligne(self.paracetamol, self.lots[(self.paracetamol, "PROCHE")])])
         menu = self.env.ref("chantrea_pharmacie_registres.menu_ventes_a_verifier")
@@ -67,8 +68,10 @@ class TestOrdonnances(VenteCaisseCase):
         self.assertLessEqual(chemin, Menu.with_user(self.pharmacien_pp)._visible_menu_ids(), "menu du pharmacien")
         self.assertFalse(chemin <= Menu.with_user(self.caissier_pp)._visible_menu_ids(), "pas du caissier")
         action = menu.action
-        self.assertEqual(action.res_model, "pos.order")
-        self.assertIn("search_default_chantrea_a_verifier", action.context)
-        trouvees = self.env["pos.order"].with_user(self.pharmacien_pp).search([("chantrea_a_verifier", "=", True)])
+        self.assertEqual(action.res_model, "chantrea.vente.ecart")
+        self.assertIn("search_default_a_verifier", action.context)
+        self.assertIn("search_default_par_cause", action.context)
+        trouvees = self.env["chantrea.vente.ecart"].with_user(self.pharmacien_pp).search(
+            [("verifiee", "=", False)]).order_id
         self.assertIn(commande, trouvees)
         self.assertNotIn(sans_ecart, trouvees)
