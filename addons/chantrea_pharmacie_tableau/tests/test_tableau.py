@@ -107,6 +107,34 @@ class TestTableau(VenteCaisseCase):
         self.assertEqual([ligne["id"] for ligne in donnees["par_pharmacie"]], [self.pp.id, self.sr.id])
         self.assertTrue(any("cash closing" in point["texte"] for point in donnees["attention"]))
 
+    def test_gains_de_l_equilibrage(self):
+        """Lot 26 (D127) : péremption évitée à la pharmacie source, achat évité à celle qui reçoit ; propositions
+        à décider dans les points d'attention de la pharmacie qui recevrait."""
+        Equilibrage = self.env["chantrea.equilibrage"].sudo()
+        recue = Equilibrage.create({
+            "source_id": self.pp.id, "destination_id": self.sr.id, "state": "recue",
+            "date_recue": fields.Datetime.now(),
+            "ligne_ids": [(0, 0, {"motif": "peremption", "product_id": self.paracetamol.id, "quantite": 10,
+                                  "quantite_proposee": 10, "cout": 0.5, "quantite_recue": 10, "perte_evitee": 3.0}),
+                          (0, 0, {"motif": "surstock", "product_id": self.amoxicilline.id, "quantite": 20,
+                                  "quantite_proposee": 20, "cout": 0.5, "quantite_recue": 20, "achat_evite": 10.0})]})
+        self.assertEqual(recue.ligne_ids.mapped("gain"), [3.0, 10.0])
+        Equilibrage.create({"source_id": self.pp.id, "destination_id": self.sr.id, "ligne_ids": [
+            (0, 0, {"motif": "surstock", "product_id": self.amoxicilline.id, "quantite": 50, "quantite_proposee": 50,
+                    "cout": 0.5})]})
+        donnees = self.tableau(self.manager)
+        tuile = self.tuile(donnees, "equilibrage")
+        self.assertAlmostEqual(tuile["valeur"], 13.0)
+        self.assertEqual(tuile["action"]["res_model"], "chantrea.equilibrage.ligne")
+        self.assertIn("saved from expiry", tuile["detail"])
+        self.assertTrue(any("stock transfer(s) from another pharmacy to decide" in p["texte"] and p["pharmacie"]
+                            == self.sr.name for p in donnees["attention"]))
+        # Par pharmacie : la péremption évitée revient à Phnom Penh, l'achat évité à Siem Reap.
+        self.assertAlmostEqual(self.tuile(self.tableau(self.manager, pharmacie_id=self.pp.id), "equilibrage")["valeur"],
+                               3.0)
+        self.assertAlmostEqual(self.tuile(self.tableau(self.manager, pharmacie_id=self.sr.id), "equilibrage")["valeur"],
+                               10.0)
+
     def test_valeur_du_stock_avec_un_produit_fifo(self):
         """Lot 20 : valeur lue dans la vue « Stock value by pharmacy », sauf les produits au coût FIFO (calcul
         d'Odoo) ; le total reste celui d'Odoo, quant par quant."""

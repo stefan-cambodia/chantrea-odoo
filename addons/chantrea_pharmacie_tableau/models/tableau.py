@@ -157,6 +157,20 @@ class ChantreaPharmacie(models.Model):
             resultat[pharmacie.id]["ecart_caisse"] += valeur or 0.0
             if signale:
                 resultat[pharmacie.id]["clotures_signalees"] += nombre
+        # Gains de l'équilibrage du stock (lot 26, D127), à la date de réception : la péremption évitée revient à la
+        # pharmacie qui aurait perdu le lot, l'achat évité à celle qui a reçu.
+        Gain = self.env["chantrea.equilibrage.ligne"].sudo()
+        dates_reception = [("date_recue", ">=", debut_utc), ("date_recue", "<", fin_utc)]
+        for pharmacie, valeur in Gain._read_group(
+                [("source_id", "in", pharmacies.ids), ("perte_evitee", ">", 0)] + dates_reception,
+                ["source_id"], ["perte_evitee:sum"]):
+            resultat[pharmacie.id]["perte_evitee"] += valeur or 0.0
+        for pharmacie, valeur in Gain._read_group(
+                [("destination_id", "in", pharmacies.ids), ("achat_evite", ">", 0)] + dates_reception,
+                ["destination_id"], ["achat_evite:sum"]):
+            resultat[pharmacie.id]["achat_evite"] += valeur or 0.0
+        for valeurs in resultat.values():
+            valeurs["equilibrage"] = valeurs["perte_evitee"] + valeurs["achat_evite"]
         return resultat
 
     @staticmethod
@@ -283,6 +297,10 @@ class ChantreaPharmacie(models.Model):
         # Textes d'aide calculés à part : un appel _() en fin de tuple trompe l'extraction des termes à traduire.
         aide_ventes = _("Paid tickets, refunds excluded")
         aide_inventaire = _("Validated stock counts, at cost")
+        devise = self.env.company.sudo().root_id.currency_id
+        aide_equilibrage = _("%(expiry)s saved from expiry, %(purchase)s purchases avoided",
+                             expiry=format_amount(self.env, totaux["perte_evitee"], devise),
+                             purchase=format_amount(self.env, totaux["achat_evite"], devise))
         if totaux["clotures_signalees"]:
             aide_caisse = _("%s closing(s) to explain", int(totaux["clotures_signalees"]))
         else:
@@ -304,6 +322,11 @@ class ChantreaPharmacie(models.Model):
                           [("chantrea_pharmacie_id", "in", pharmacies.ids),
                            ("stop_at", ">=", fields.Datetime.to_string(debut_utc)),
                            ("stop_at", "<", fields.Datetime.to_string(fin_utc))]), aide_caisse),
+            ("equilibrage", _("Stock balancing gains"), "monetaire", 1,
+             self._action("chantrea_pharmacie_registres.action_equilibrage_gains",
+                          ["|", ("source_id", "in", pharmacies.ids), ("destination_id", "in", pharmacies.ids),
+                           ("date_recue", ">=", fields.Datetime.to_string(debut_utc)),
+                           ("date_recue", "<", fields.Datetime.to_string(fin_utc))]), aide_equilibrage),
         ]
         return [{
             "cle": cle, "libelle": libelle, "format": format_, "sens": sens, "action": action, "detail": detail,
@@ -428,6 +451,9 @@ class ChantreaPharmacie(models.Model):
         a_verifier = dict(Vente._read_group(domaine, ["chantrea_pharmacie_id"], ["__count"]))
         en_retard = dict(Vente._read_group(domaine + [("chantrea_en_retard", "=", True)], ["chantrea_pharmacie_id"],
                                            ["__count"]))
+        # Transferts proposés en attente d'un manager (lot 26, D125), comptés chez la pharmacie qui recevrait.
+        a_decider = dict(self.env["chantrea.equilibrage"].sudo()._read_group(
+            [("destination_id", "in", pharmacies.ids), ("state", "=", "proposee")], ["destination_id"], ["__count"]))
         for pharmacie in pharmacies:
             jour, periode = instantanes[pharmacie.id], courant[pharmacie.id]
             messages = []
@@ -453,6 +479,9 @@ class ChantreaPharmacie(models.Model):
             if periode["clotures_signalees"]:
                 messages.append(("warning", _("%s cash closing(s) with a difference to explain",
                                               int(periode["clotures_signalees"]))))
+            if a_decider.get(pharmacie):
+                messages.append(("warning", _("%s stock transfer(s) from another pharmacy to decide",
+                                              a_decider[pharmacie])))
             if seuil_depot and jour["a_deposer"] > seuil_depot:
                 messages.append(("warning", _("Cash to deposit at the bank: %s",
                                               format_amount(self.env, jour["a_deposer"], pharmacie.currency_id))))
