@@ -71,6 +71,11 @@ class PosOrder(models.Model):
     chantrea_lignes_effacees = fields.Text(
         string="Lines deleted", readonly=True, copy=False,
         help="Lines entered then deleted before payment (product, quantity, price, time, employee).")
+    # Ticket supprimé à la caisse avec des articles (lot 25, D123) : vente annulée gardée.
+    chantrea_abandon = fields.Boolean(
+        string="Abandoned ticket", readonly=True, copy=False, index="btree_not_null",
+        help="Ticket deleted at the till with products on it (or lines already deleted): kept as a cancelled sale.")
+    chantrea_abandon_le = fields.Datetime(string="Abandoned on", readonly=True, copy=False)
     chantrea_nb_lignes_effacees = fields.Integer(string="Deleted lines", compute="_compute_chantrea_lignes_effacees",
                                                  store=True)
 
@@ -105,10 +110,16 @@ class PosOrder(models.Model):
                                 "chantrea_verifie_le", "chantrea_verifie_par_id", "chantrea_conclusion",
                                 "chantrea_verification_note")
 
-    def _chantrea_ignorer_champs_serveur(self, vals):
+    def _chantrea_ignorer_champs_serveur(self, vals, commandes=None):
         if not self.env.su:
             for champ in self._CHANTREA_CHAMPS_SERVEUR:
                 vals.pop(champ, None)
+        # « Ticket abandonné » seulement sur une vente annulée (D123) : jamais pour cacher une vente payée.
+        if vals.get("chantrea_abandon"):
+            etats = {vals["state"]} if "state" in vals else set((commandes or self.browse()).mapped("state")) or {"draft"}
+            if etats != {"cancel"}:
+                vals.pop("chantrea_abandon")
+                vals.pop("chantrea_abandon_le", None)
 
     @api.model_create_multi
     def create(self, vals_list):
@@ -123,7 +134,7 @@ class PosOrder(models.Model):
 
     def write(self, vals):
         vals = dict(vals)
-        self._chantrea_ignorer_champs_serveur(vals)
+        self._chantrea_ignorer_champs_serveur(vals, self)
         jetons = {}
         for employe, plafond, champ_jeton, verifie, objet in self._CHANTREA_ACCORDS:
             vals.pop(verifie, None)
@@ -348,7 +359,8 @@ class PosOrder(models.Model):
     def _compute_chantrea_en_retard(self):
         maintenant = fields.Datetime.now()
         for commande in self:
-            delai = commande.company_id.root_id.chantrea_verification_delai
+            # sudo : la caisse relit la vente à la synchronisation, son utilisateur ne lit pas forcément la société mère.
+            delai = commande.company_id.sudo().root_id.chantrea_verification_delai
             commande.chantrea_en_retard = bool(
                 commande.chantrea_a_verifier and not commande.chantrea_verifiee and delai and commande.date_order
                 and commande.date_order < maintenant - timedelta(days=delai))
@@ -356,7 +368,7 @@ class PosOrder(models.Model):
     def _search_chantrea_en_retard(self, operator, value):
         if operator not in ("=", "!=") or not isinstance(value, bool):
             return NotImplemented
-        delai = self.env.company.root_id.chantrea_verification_delai
+        delai = self.env.company.sudo().root_id.chantrea_verification_delai
         domaine = Domain.FALSE if not delai else Domain([
             ("chantrea_a_verifier", "=", True), ("chantrea_verifiee", "=", False),
             ("date_order", "<", fields.Datetime.now() - timedelta(days=delai))])

@@ -505,3 +505,23 @@ registry.category("web_tour.tours").add("ChantreaPharmacieStupefiantHorsLigne", 
             attendreLaSynchronisation("chantrea.delivrance", [["numero_ordonnance", "=", "RX-OFF-STUP"]]),
         ].flat(),
 });
+
+// --- Tickets abandonnés (lot 25, D123) ------------------------------------------------------------------
+/** Ticket supprimé avec un article pendant une coupure : il quitte l'écran et arrive au serveur au retour du
+ *  réseau, comme vente annulée. */
+registry.category("web_tour.tours").add("ChantreaPharmacieTicketAbandonne", {
+    steps: () =>
+        [
+            ouvrir(),
+            OfflineUtil.setOfflineMode(),
+            ProductScreen.clickDisplayedProduct("Thermometer (test)"),
+            ProductScreen.clickControlButton("Cancel Order"),
+            Dialog.confirm(),
+            ProductScreen.orderIsEmpty(),
+            OfflineUtil.setOnlineMode(),
+            attendreLaSynchronisation("pos.order", [
+                ["chantrea_abandon", "=", true],
+                ["state", "=", "cancel"],
+            ]),
+        ].flat(),
+});

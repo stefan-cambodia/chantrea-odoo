@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <!-- Remises, retours et lignes effacées par employé (lot 11, D61). -->
+    <!-- Remises, retours, lignes effacées (lot 11, D61) et tickets abandonnés (lot 25, D123) par employé. -->
     <record id="remises_retours_view_pivot" model="ir.ui.view">
         <field name="name">pos.order.pivot.chantrea.remises</field>
         <field name="model">pos.order</field>
@@ -35,6 +35,8 @@
                 <field name="chantrea_accord_verifie" optional="hide"/>
                 <field name="chantrea_nb_lignes_effacees" sum="Total" optional="show"/>
                 <field name="chantrea_lignes_effacees" optional="hide"/>
+                <field name="chantrea_abandon" optional="show"/>
+                <field name="chantrea_abandon_le" optional="hide"/>
                 <field name="chantrea_a_verifier" column_invisible="1"/>
             </list>
         </field>
@@ -53,6 +55,7 @@
                 <filter string="Discounts" name="remises" domain="[('chantrea_remise_montant', '>', 0)]"/>
                 <filter string="Refunds" name="retours" domain="[('chantrea_est_retour', '=', True)]"/>
                 <filter string="Deleted lines" name="effacees" domain="[('chantrea_nb_lignes_effacees', '>', 0)]"/>
+                <filter string="Abandoned tickets" name="abandons" domain="[('chantrea_abandon', '=', True)]"/>
                 <separator/>
                 <filter string="Without approval" name="sans_accord" domain="[('chantrea_a_verifier', '=', True)]"/>
                 <separator/>
@@ -75,11 +78,14 @@
             (0, 0, {'view_mode': 'list', 'view_id': ref('remises_retours_view_list')}),
             (0, 0, {'view_mode': 'pivot', 'view_id': ref('remises_retours_view_pivot')})]"/>
         <field name="search_view_id" ref="remises_retours_view_search"/>
-        <field name="domain">[('chantrea_pharmacie_id', '!=', False), ('state', 'in', ('paid', 'done', 'invoiced')),
-            '|', '|', ('chantrea_remise_montant', '>', 0), ('chantrea_est_retour', '=', True), ('chantrea_nb_lignes_effacees', '>', 0)]</field>
+        <field name="domain">[('chantrea_pharmacie_id', '!=', False), '|',
+            '&amp;', ('state', 'in', ('paid', 'done', 'invoiced')),
+            '|', '|', ('chantrea_remise_montant', '>', 0), ('chantrea_est_retour', '=', True), ('chantrea_nb_lignes_effacees', '>', 0),
+            '&amp;', ('state', '=', 'cancel'), ('chantrea_abandon', '=', True)]</field>
         <field name="help" type="html">
-            <p class="o_view_nocontent_smiling_face">No discount, refund or deleted line</p>
-            <p>Sales with a discount, refunds and lines deleted before payment, by employee. Above the limit of
+            <p class="o_view_nocontent_smiling_face">No discount, refund, deleted line or abandoned ticket</p>
+            <p>Sales with a discount, refunds, lines deleted before payment and tickets deleted at the till with
+               products on them (abandoned tickets), by employee. Above the limit of
                the settings, a pharmacist approves at the till; otherwise the sale is flagged « To check ».</p>
         </field>
     </record>

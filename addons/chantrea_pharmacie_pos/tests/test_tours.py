@@ -204,3 +204,15 @@ class TestToursCaisse(CaissePharmacieCase, HttpCase):
         lignes = {ligne.product_id: ligne for ligne in commandes.lines}
         self.assertIn("not for children under 12 years", lignes[self.paracetamol].chantrea_alertes)
         self.assertIn("Test advice: not together", lignes[ibuprofene].chantrea_alertes)
+
+    def test_ticket_abandonne_hors_ligne(self):
+        """D123 : ticket supprimé avec un article pendant une coupure ; il arrive au serveur, annulé, avec son
+        article et la caissière."""
+        self.start_tour(f"/pos/ui/{self.caisse.id}", "ChantreaPharmacieTicketAbandonne", login="tour_pharmacie")
+        abandon = self.caisse.current_session_id.order_ids.filtered("chantrea_abandon")
+        self.assertEqual(len(abandon), 1)
+        self.assertEqual(abandon.state, "cancel")
+        self.assertEqual(abandon.lines.product_id, self.thermometre)
+        self.assertEqual(abandon.employee_id, self.dara)
+        self.assertTrue(abandon.chantrea_abandon_le)
+        self.assertFalse(abandon.picking_ids, "aucun mouvement de stock")

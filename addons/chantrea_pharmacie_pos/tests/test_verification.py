@@ -4,6 +4,7 @@ from datetime import timedelta
 from odoo import fields
 from odoo.exceptions import AccessError, UserError
 from odoo.tests import new_test_user, tagged
+from odoo.tools.safe_eval import safe_eval
 
 from .common import VenteCaisseCase
 
@@ -112,3 +113,25 @@ class TestVerification(VenteCaisseCase):
         self.assertTrue(Ecart.with_env(self.en_tant_que(self.pharmacien_pp)).search([("order_id", "=", commande.id)]))
         self.assertFalse(Ecart.with_env(self.en_tant_que(self.pharmacien_sr)).search([("order_id", "=", commande.id)]),
                          "pharmacie d'une autre branche")
+
+    # ------------------------------------------------------------------
+    # D123 : tickets abandonnés
+    # ------------------------------------------------------------------
+    def test_ticket_abandonne_garde_et_compte(self):
+        abandon = self.commande([self.ligne(self.paracetamol, self.lots[(self.paracetamol, "LOIN")], 3)],
+                                etat="cancel", employee_id=self.dara.id, chantrea_abandon=True,
+                                chantrea_abandon_le=fields.Datetime.to_string(fields.Datetime.now()))
+        self.assertEqual(abandon.state, "cancel")
+        self.assertTrue(abandon.chantrea_abandon)
+        self.assertFalse(abandon.picking_ids)
+        self.assertFalse(abandon.chantrea_a_verifier, "pas de contrôle d'une vente annulée")
+        action = self.env.ref("chantrea_pharmacie_registres.action_remises_retours", raise_if_not_found=False)
+        if action:  # analyse « Discounts and refunds » (chantrea_pharmacie_registres)
+            self.assertIn(abandon, self.env["pos.order"].search(safe_eval(action.domain)))
+
+    def test_vente_payee_jamais_marquee_abandonnee(self):
+        """« Ticket abandonné » ne cache pas une vente payée."""
+        payee = self.commande([self.ligne(self.paracetamol, self.lots[(self.paracetamol, "LOIN")])],
+                              chantrea_abandon=True)
+        self.assertEqual(payee.state, "paid")
+        self.assertFalse(payee.chantrea_abandon)
