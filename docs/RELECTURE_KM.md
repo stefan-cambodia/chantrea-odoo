@@ -13,7 +13,7 @@ Les noms de pays ne sont pas listés : ils viennent du référentiel Unicode CLD
 Ordre conseillé : parties 1 et 2 d'abord (ce que chaque client voit sur ses documents
 et sur l'accueil), puis la partie 3 ; pour les pharmacies, la partie 4 (écrans du personnel).
 
-**0 / 7340 textes relus.**
+**0 / 7343 textes relus.**
 
 ## 1. Documents imprimés et pages Chantrea
 
@@ -132,7 +132,7 @@ Libellés des devis, factures, rapports d'intervention, tickets de caisse et pag
 
 Catégories de tickets, courriels, accueil de l'espace client… À corriger dans `addons/<module>/i18n/km.po`.
 
-0 / 2496 textes relus.
+0 / 2499 textes relus.
 
 | Statut | Khmer | Anglais | Module(s) |
 |---|---|---|---|
@@ -1097,13 +1097,16 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | បានចាប់ផ្តើមការហៅឡូត៍មកវិញ %s ៖ ស្តុកដែលពាក់ព័ន្ធត្រូវបានដាក់ដាច់ដោយឡែក | Lot recall %s launched: affected stock is in quarantine | home |
 | ⏳ à relire | បានចាប់ផ្តើមការហៅឡូត៍មកវិញ | Lot recall launched | home |
 | ⏳ à relire | ថ្នាំត្រូវបានចែកតាមការលើកលែង (ការលក់ %s) | Medicine dispensed on an exception (sale %s) | home |
+| ⏳ à relire | ឱសថដែលត្រូវការឱសថការី បានលក់ដោយគ្មានឱសថការីចុះវត្តមាន នៅថ្ងៃ %s (ការលក់ដែលម៉ាស៊ីនគិតលុយផ្ញើមកយឺត) | Medicines that need a pharmacist sold while none was checked in, on %s (sales sent late by a till) | home |
+| ⏳ à relire | ឱសថដែលត្រូវការឱសថការី បានលក់ដោយគ្មានឱសថការីចុះវត្តមាន ចាប់ពី %s | Medicines that need a pharmacist sold while none was checked in, since %s | home |
 | ⏳ à relire | សារធាតុញៀន ឬថ្នាំសកម្មលើប្រសាទត្រូវបានចែក | Narcotic or psychotropic dispensed | home |
 | ⏳ à relire | សារធាតុញៀន ឬថ្នាំសកម្មលើប្រសាទត្រូវបានចែក (ការលក់ %s) | Narcotic or psychotropic dispensed (sale %s) | home |
 | ⏳ à relire | មិនទាន់មានអ្នកទទួលការជូនដំណឹងនៅឡើយទេ។ | No one receives alerts yet. | home |
 | ⏳ à relire | គ្មានអ្វីត្រូវរាយការណ៍ថ្ងៃនេះទេ។ | Nothing to report today. | home |
-| ⏳ à relire | លេខនៃការលក់ ឬនៃការហៅមកវិញ។ | Number of the sale or of the recall. | home |
+| ⏳ à relire | លេខនៃការលក់ ឬនៃការហៅឡូត៍មកវិញ ៖ ការចាប់ផ្តើមនៃរយៈពេលគ្មានឱសថការី។ | Number of the sale or of the recall; start of the period without a pharmacist. | home |
 | ⏳ à relire | លេខការជជែករបស់អ្នកប្រើប្រាស់ជាមួយរ៉ូបូតរបស់ឱសថស្ថាន (រ៉ូបូតនៃការបញ្ជាទិញពីចម្ងាយ)។ ទទេ ៖ គ្មាន Telegram។ | Number of the user's chat with the pharmacy bot (the bot of remote orders). Empty: no Telegram. | home |
 | ⏳ à relire | ម្តងក្នុងមួយថ្ងៃ ចាប់ពីម៉ោងនេះ (ម៉ោងកម្ពុជា) អ្នកទទួលនីមួយៗក្នុងបញ្ជីទទួលបានចំណុចត្រូវយកចិត្តទុកដាក់នៃឱសថស្ថានរបស់ខ្លួន។ | Once a day, from this time (Cambodia time), each listed recipient receives the points to watch of their pharmacy. | home |
+| ⏳ à relire | រយៈពេលគ្មានឱសថការី | Period without a pharmacist | home |
 | ⏳ à relire | ឱសថស្ថាន ៖ សេចក្តីសង្ខេបប្រចាំថ្ងៃជូនអ្នកទទួល | Pharmacies: daily summary to the recipients | home |
 | ⏳ à relire | ឱសថស្ថាន ៖ ការជូនដំណឹងភ្លាមៗជូនអ្នកទទួល | Pharmacies: instant alerts to the recipients | home |
 | ⏳ à relire | ឱសថស្ថាន ៖ %s | Pharmacy: %s | home |
@@ -1111,6 +1114,7 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | យោង | Reference | home |
 | ⏳ à relire | ការលក់ %s ត្រូវពិនិត្យបន្ទាប់ពីការធ្វើសមកាលកម្ម | Sale %s to check after synchronisation | home |
 | ⏳ à relire | ការលក់ត្រូវពិនិត្យបន្ទាប់ពីការធ្វើសមកាលកម្ម | Sale to check after synchronisation | home |
+| ⏳ à relire | ការលក់ដោយគ្មានឱសថការីចុះវត្តមាន | Sales without a pharmacist checked in | home |
 | ⏳ à relire | បានផ្ញើនៅ | Sent on | home |
 | ⏳ à relire | ការជជែក Telegram | Telegram chat | home |
 | ⏳ à relire | រយៈពេលដាក់ជាក្រុមត្រូវនៅចន្លោះពី ១ ដល់ ១២០ នាទី។ | The grouping window must be between 1 and 120 minutes. | home |
@@ -1468,7 +1472,6 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | ម៉ោងបើកដោយគ្មានឱសថការី | Opening hours without a pharmacist | home |
 | ⏳ à relire | ម៉ោងបើកដោយគ្មានឱសថការីនៅសប្តាហ៍ក្រោយ | Opening hours without a pharmacist next week | home |
 | ⏳ à relire | ម៉ោងបើកដោយគ្មានឱសថការីតាមផែនការ | Opening hours without a pharmacist planned | home |
-| ⏳ à relire | រយៈពេលគ្មានឱសថការី | Period without a pharmacist | home |
 | ⏳ à relire | រយៈពេលគ្មានឱសថការី | Periods without a pharmacist | home |
 | ⏳ à relire | អ្នកគ្រប់គ្រងឱសថស្ថាន | Pharmacies manager | home |
 | ⏳ à relire | អ្នកគ្រប់គ្រងឱសថស្ថានដែលបានអនុញ្ញាតដោយលេខកូដផ្ទៀងផ្ទាត់របស់ខ្លួន នូវការលក់ឱសថដែលត្រូវការឱសថការី ខណៈគ្មានឱសថការីណាចុះវត្តមាន។ | Pharmacies manager who allowed, with their validation code, this sale of medicines that need a pharmacist while none was checked in. | home |

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 13:14+0000\n"
+"POT-Creation-Date: 2026-12-11 12:03+0000\n"
 "PO-Revision-Date: 2026-12-06 13:14+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -230,6 +230,25 @@ msgid "Medicine dispensed on an exception (sale %s)"
 msgstr "Médicament délivré sur dérogation (vente %s)"
 
 #. module: chantrea_pharmacie_alertes
+#. odoo-python
+#: code:addons/chantrea_pharmacie_alertes/models/alerte.py:0
+msgid ""
+"Medicines that need a pharmacist sold while none was checked in, on %s "
+"(sales sent late by a till)"
+msgstr ""
+"Médicaments réservés au pharmacien vendus sans pharmacien pointé, le %s "
+"(ventes envoyées en retard par une caisse)"
+
+#. module: chantrea_pharmacie_alertes
+#. odoo-python
+#: code:addons/chantrea_pharmacie_alertes/models/alerte.py:0
+msgid ""
+"Medicines that need a pharmacist sold while none was checked in, since %s"
+msgstr ""
+"Médicaments réservés au pharmacien vendus sans pharmacien pointé, depuis le "
+"%s"
+
+#. module: chantrea_pharmacie_alertes
 #: model:ir.model.fields.selection,name:chantrea_pharmacie_alertes.selection__chantrea_alerte__type__stupefiant
 msgid "Narcotic or psychotropic dispensed"
 msgstr "Stupéfiant ou psychotrope délivré"
@@ -253,8 +272,11 @@ msgstr "Rien à signaler aujourd'hui."
 
 #. module: chantrea_pharmacie_alertes
 #: model:ir.model.fields,help:chantrea_pharmacie_alertes.field_chantrea_alerte__reference
-msgid "Number of the sale or of the recall."
-msgstr "Numéro de la vente ou du rappel."
+msgid ""
+"Number of the sale or of the recall; start of the period without a "
+"pharmacist."
+msgstr ""
+"Numéro de la vente ou du rappel ; début de la période sans pharmacien."
 
 #. module: chantrea_pharmacie_alertes
 #: model:ir.model.fields,help:chantrea_pharmacie_alertes.field_chantrea_alerte_destinataire__telegram_chat_id
@@ -273,6 +295,11 @@ msgid ""
 msgstr ""
 "Une fois par jour, à partir de cette heure (heure du Cambodge), chaque "
 "destinataire listé reçoit les points d'attention de sa pharmacie."
+
+#. module: chantrea_pharmacie_alertes
+#: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_chantrea_alerte__periode_id
+msgid "Period without a pharmacist"
+msgstr "Période sans pharmacien"
 
 #. module: chantrea_pharmacie_alertes
 #: model:ir.actions.server,name:chantrea_pharmacie_alertes.cron_resume_quotidien_ir_actions_server
@@ -322,6 +349,11 @@ msgstr "Vente %s à vérifier après la synchronisation"
 #: model:ir.model.fields.selection,name:chantrea_pharmacie_alertes.selection__chantrea_alerte__type__anomalie
 msgid "Sale to check after synchronisation"
 msgstr "Vente à vérifier après la synchronisation"
+
+#. module: chantrea_pharmacie_alertes
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_alertes.selection__chantrea_alerte__type__sans_pharmacien
+msgid "Sales without a pharmacist checked in"
+msgstr "Ventes sans pharmacien pointé"
 
 #. module: chantrea_pharmacie_alertes
 #: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_chantrea_alerte__envoyee_le

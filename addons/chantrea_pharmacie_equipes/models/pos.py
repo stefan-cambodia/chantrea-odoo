@@ -71,14 +71,23 @@ class PosOrder(models.Model):
             return self.date_order
         return maintenant
 
-    def _chantrea_anomalies(self):
-        anomalies = super()._chantrea_anomalies()
+    def _chantrea_lignes_sans_pharmacien(self):
+        """Lignes de médicaments qui demandent un pharmacien, vendues alors qu'aucun n'était pointé (D104) ;
+        vide si un pharmacien était là."""
+        self.ensure_one()
         pharmacie = self.config_id.chantrea_pharmacie_id
         lignes = self.lines.filtered(lambda l: l.qty > 0 and l.product_id.chantrea_medicament
                                      and l.product_id.chantrea_delivrance in DELIVRANCES_PHARMACIEN)
         if not (pharmacie and lignes):
-            return anomalies
+            return self.lines.browse()
         if self.env["hr.employee"]._chantrea_pharmacien_present(pharmacie, self._chantrea_moment_presence()):
+            return self.lines.browse()
+        return lignes
+
+    def _chantrea_anomalies(self):
+        anomalies = super()._chantrea_anomalies()
+        lignes = self._chantrea_lignes_sans_pharmacien()
+        if not lignes:
             return anomalies
         produits = ", ".join(lignes.product_id.mapped("display_name"))
         manager = self.chantrea_sans_pharmacien_employe_id.sudo()

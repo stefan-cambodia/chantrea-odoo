@@ -56,6 +56,62 @@ class TestAlertes(VenteCaisseCase):
         for interdit in ("Sok (test)", "Amoxicillin", "Dr Chan", "Patient connu", "RX-1"):
             self.assertNotIn(interdit, corps)
 
+    # ------------------------------------------------------------------
+    # Ventes sans pharmacien pointé : une alerte par période, pas une par vente
+    # ------------------------------------------------------------------
+    def vente_amoxicilline(self, delivrance=None):
+        delivrance = delivrance or self.delivrance()
+        return self.commande([self.ligne(self.amoxicilline, self.lots[(self.amoxicilline, "LOIN")], 1,
+                                         delivrance["uuid"])], [delivrance])
+
+    def test_sans_pharmacien_une_alerte_par_periode(self):
+        self.pointage_sokha.check_out = fields.Datetime.now() - timedelta(minutes=1)
+        ventes = self.vente_amoxicilline() | self.vente_amoxicilline() | self.vente_amoxicilline()
+        self.assertTrue(all(ventes.mapped("chantrea_a_verifier")))
+        alertes = self.Alerte.search([("pharmacie_id", "=", self.pp.id)])
+        self.assertEqual(alertes.mapped("type"), ["sans_pharmacien"], "ni une alerte par vente, ni « anomalie »")
+        periode = alertes.periode_id
+        self.assertTrue(periode.en_cours, "période ouverte dès la première vente, sans attendre le relevé")
+        self.assertEqual(alertes.reference, periode.debut_local())
+        self.env["chantrea.equipe.periode"]._cron_releve()
+        self.assertEqual(self.env["chantrea.equipe.periode"].search_count([("pharmacie_id", "=", self.pp.id)]), 1,
+                         "le relevé reprend la période ouverte par la vente")
+        self.Alerte._cron_chantrea_envoyer()
+        envoyes = self.courriels().filtered(lambda m: m.subject == "Alert")
+        self.assertEqual(len(envoyes), 1)
+        corps = envoyes.body_html
+        self.assertIn("since", corps)
+        for vente in ventes:
+            self.assertNotIn(vente.name, corps)
+        # Pharmacien de retour, puis de nouveau absent : nouvelle période, nouvelle alerte.
+        self.env["hr.attendance"].create({"employee_id": self.sokha.id,
+                                          "check_in": fields.Datetime.now() - timedelta(seconds=30)})
+        self.env["chantrea.equipe.periode"]._cron_releve()
+        self.assertFalse(periode.en_cours)
+
+    def test_sans_pharmacien_et_autre_ecart(self):
+        self.pointage_sokha.check_out = fields.Datetime.now() - timedelta(minutes=1)
+        vente = self.vente_amoxicilline(self.delivrance(verifiee=False))
+        types = set(self.Alerte.search([("pharmacie_id", "=", self.pp.id)]).mapped("type"))
+        self.assertEqual(types, {"sans_pharmacien", "anomalie"}, "l'autre écart garde son alerte")
+        self.assertEqual(self.Alerte.search([("type", "=", "anomalie")]).reference, vente.name)
+
+    def test_sans_pharmacien_vente_en_retard(self):
+        """Vente reçue en retard hors de toute période relevée : une alerte pour sa journée."""
+        Periode = self.env["chantrea.equipe.periode"]
+        maintenant = fields.Datetime.now()
+        ancienne = Periode.sudo().create({"pharmacie_id": self.pp.id, "debut": maintenant - timedelta(hours=3),
+                                          "fin": maintenant - timedelta(hours=2)})
+        self.assertEqual(Periode._chantrea_periode_de(self.pp, maintenant - timedelta(hours=2, minutes=30)), ancienne)
+        self.assertEqual(Periode._chantrea_periode_de(self.pp, maintenant - timedelta(hours=3, minutes=10)), ancienne,
+                         "le relevé passe toutes les 15 minutes : la période commence un peu après la vente")
+        self.assertFalse(Periode._chantrea_periode_de(self.pp, maintenant - timedelta(hours=1)))
+        moment = maintenant.replace(hour=3, minute=0) - timedelta(days=1)  # 10 h à Phnom Penh
+        une = self.Alerte._declarer_sans_pharmacien(self.pp, Periode.browse(), moment)
+        autre = self.Alerte._declarer_sans_pharmacien(self.pp, Periode.browse(), moment + timedelta(minutes=5))
+        self.assertEqual(une, autre, "une seule alerte pour la journée")
+        self.assertIn("sent late", une.with_context(lang="en_US").texte())
+
     def test_alertes_regroupees_par_fenetre(self):
         self.Alerte._declarer(self.pp, "rappel", "R-1")
         self.Alerte._declarer(self.pp, "anomalie", "S-1")

@@ -1,6 +1,8 @@
 """Alertes immédiates (D118) : file par pharmacie, envoyée groupée."""
 from datetime import timedelta
 
+import pytz
+
 from odoo import api, fields, models
 
 TYPES = [
@@ -8,6 +10,7 @@ TYPES = [
     ("stupefiant", "Narcotic or psychotropic dispensed"),
     ("rappel", "Lot recall launched"),
     ("anomalie", "Sale to check after synchronisation"),
+    ("sans_pharmacien", "Sales without a pharmacist checked in"),
 ]
 
 
@@ -22,7 +25,10 @@ class ChantreaAlerte(models.Model):
                                    index=True)
     company_id = fields.Many2one(related="pharmacie_id.company_id", store=True, index=True)
     type = fields.Selection(TYPES, string="Type", required=True)
-    reference = fields.Char(string="Reference", help="Number of the sale or of the recall.")
+    reference = fields.Char(string="Reference",
+                            help="Number of the sale or of the recall; start of the period without a pharmacist.")
+    periode_id = fields.Many2one("chantrea.equipe.periode", string="Period without a pharmacist", readonly=True,
+                                 ondelete="set null")
     date = fields.Datetime(string="Date", default=fields.Datetime.now, required=True)
     envoyee_le = fields.Datetime(string="Sent on", readonly=True)
 
@@ -37,16 +43,38 @@ class ChantreaAlerte(models.Model):
             "stupefiant": _("Narcotic or psychotropic dispensed (sale %s)", self.reference),
             "rappel": _("Lot recall %s launched: affected stock is in quarantine", self.reference),
             "anomalie": _("Sale %s to check after synchronisation", self.reference),
+            "sans_pharmacien": (
+                _("Medicines that need a pharmacist sold while none was checked in, since %s", self.reference)
+                if self.periode_id else
+                _("Medicines that need a pharmacist sold while none was checked in, on %s (sales sent late by a till)",
+                  self.reference)),
         }[self.type]
 
     @api.model
-    def _declarer(self, pharmacie, type_, reference):
+    def _declarer(self, pharmacie, type_, reference, date=None, periode=None):
         """Idempotent : la même vente rejouée par la caisse ne prévient pas deux fois."""
         if not pharmacie or not reference:
             return self.browse()
         existante = self.sudo().search([("pharmacie_id", "=", pharmacie.id), ("type", "=", type_),
                                         ("reference", "=", reference)], limit=1)
-        return existante or self.sudo().create({"pharmacie_id": pharmacie.id, "type": type_, "reference": reference})
+        if existante:
+            return existante
+        valeurs = {"pharmacie_id": pharmacie.id, "type": type_, "reference": reference}
+        if date:
+            valeurs["date"] = date
+        if periode:
+            valeurs["periode_id"] = periode.id
+        return self.sudo().create(valeurs)
+
+    @api.model
+    def _declarer_sans_pharmacien(self, pharmacie, periode, moment):
+        """Une seule alerte par période sans pharmacien (et non une par vente) ; une vente reçue en retard, hors de
+        toute période relevée, compte pour sa journée."""
+        if periode:
+            return self._declarer(pharmacie, "sans_pharmacien", periode.debut_local(), date=moment, periode=periode)
+        fuseau = pytz.timezone(pharmacie._chantrea_fuseau())
+        jour = pytz.utc.localize(moment).astimezone(fuseau).strftime("%d/%m/%Y")
+        return self._declarer(pharmacie, "sans_pharmacien", jour, date=moment)
 
     @api.model
     def _cron_chantrea_envoyer(self):

@@ -9,6 +9,7 @@
                 <field name="pharmacie_id"/>
                 <field name="type"/>
                 <field name="reference"/>
+                <field name="periode_id" optional="hide"/>
                 <field name="envoyee_le"/>
             </list>
         </field>
