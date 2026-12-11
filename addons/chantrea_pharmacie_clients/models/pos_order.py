@@ -2,6 +2,7 @@
 from odoo import api, fields, models
 
 from odoo.addons.chantrea_pharmacie_pos.models.pos_order import PosOrder as PosOrderPharmacie
+from odoo.addons.chantrea_pharmacie_pos.models.ecart import ajouter_ecart
 
 
 class PosOrder(models.Model):
@@ -63,27 +64,30 @@ class PosOrder(models.Model):
             motifs.append(self.env._("Invoice overdue by %s days.", retard))
         return motifs
 
+    def _chantrea_utilisateurs_impliques(self):
+        return super()._chantrea_utilisateurs_impliques() | self.sudo().chantrea_credit_employe_id.user_id
+
     def _chantrea_anomalies(self):
         anomalies = super()._chantrea_anomalies()
         # Tarif pro appliqué à un autre client que celui qui l'a (D67, audit du lot 16).
         if self.pricelist_id.chantrea_tarif_pro and \
                 self.pricelist_id != self.partner_id.commercial_partner_id.sudo().chantrea_tarif_id:
-            anomalies.append(self.env._("Professional pricelist %(pricelist)s used for %(customer)s, who does not have it.",
+            ajouter_ecart(anomalies, "tarif", self.env._("Professional pricelist %(pricelist)s used for %(customer)s, who does not have it.",
                                         pricelist=self.pricelist_id.name,
                                         customer=self.partner_id.display_name or self.env._("a walk-in customer")))
         if self.chantrea_credit <= 0:
             return anomalies
         client = self.partner_id.commercial_partner_id
         if not (client.chantrea_client_pro and client.chantrea_plafond_credit > 0):
-            anomalies.append(self.env._("Sale on credit to %s, who is not allowed credit.",
+            ajouter_ecart(anomalies, "credit", self.env._("Sale on credit to %s, who is not allowed credit.",
                                         self.partner_id.display_name or "?"))
             return anomalies
         motifs = self._chantrea_motifs_credit()
         if motifs and not self.chantrea_credit_employe_id.chantrea_pharmacien:
-            anomalies.append(self.env._("Credit sale without a pharmacist's approval: %s", " ".join(motifs)))
+            ajouter_ecart(anomalies, "credit", self.env._("Credit sale without a pharmacist's approval: %s", " ".join(motifs)))
         if (self.chantrea_credit_employe_id and self.company_id.chantrea_validation_serveur != "non"
                 and not self.chantrea_credit_verifie):
-            anomalies.append(self.env._("Credit approved by %s without the server checking their validation code "
+            ajouter_ecart(anomalies, "credit", self.env._("Credit approved by %s without the server checking their validation code "
                                         "(offline, or no code).", self.chantrea_credit_employe_id.name))
         if self.chantrea_credit_employe_id:
             try:
@@ -91,7 +95,7 @@ class PosOrder(models.Model):
             except ValueError:
                 approuve = -1.0
             if self.chantrea_credit > approuve + 0.01:
-                anomalies.append(self.env._("%(amount)s on credit, more than what %(name)s approved (%(approved)s).",
+                ajouter_ecart(anomalies, "credit", self.env._("%(amount)s on credit, more than what %(name)s approved (%(approved)s).",
                                             amount=self.chantrea_credit, name=self.chantrea_credit_employe_id.name,
                                             approved=self.chantrea_credit_plafond or "?"))
         return anomalies

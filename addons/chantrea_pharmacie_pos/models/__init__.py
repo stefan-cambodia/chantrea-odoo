@@ -1,5 +1,6 @@
 from . import res_company
 from . import chantrea_delivrance
+from . import ecart
 from . import pos_order
 from . import pos_session
 from . import pos_config

@@ -4,7 +4,7 @@
     "description": "Caisse des pharmacies. Documentation : README.md du module et docs/pharmacy/.",
     "summary": "Caisse de pharmacie : ordonnances validées par le PIN d'un pharmacien, dérogations, "
                "lots FEFO et péremption, taux des riels par pharmacie, ticket khmer/anglais",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.0.1",
     "category": "Sales/Point of Sale",
     "author": "Chantrea Systems",
     "license": "LGPL-3",

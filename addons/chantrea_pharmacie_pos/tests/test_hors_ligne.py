@@ -73,7 +73,7 @@ class TestHorsLigne(VenteCaisseCase):
         self.assertEqual(commande.state, "paid")
         self.assertFalse(commande.chantrea_delivrance_ids.validation_verifiee)
         self.assertTrue(commande.chantrea_a_verifier)
-        self.assertTrue(self.activites(commande))
+        self.assertIn("delivrance", commande.chantrea_ecart_ids.mapped("cause"))
 
     def test_longue_file(self):
         """Une caisse revient avec 60 ventes d'un coup (D115) : aucune perdue, aucune en double, stock juste."""

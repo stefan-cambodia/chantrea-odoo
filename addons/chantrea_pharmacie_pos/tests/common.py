@@ -114,7 +114,7 @@ class VenteCaisseCase(CaissePharmacieCase):
         return self.env["pos.order"].browse(resultat["pos.order"][0]["id"])
 
     def activites(self, commande):
-        """Rappels « vérifier la vente » sur la fiche de la pharmacie."""
+        """Rappels « vérifier la vente » sur la fiche de la pharmacie : il n'y en a plus depuis le lot 25 (D121)."""
         return self.env["mail.activity"].search([
             ("res_model", "=", "chantrea.pharmacie"), ("res_id", "=", self.pp.id),
             ("summary", "ilike", commande.name)])

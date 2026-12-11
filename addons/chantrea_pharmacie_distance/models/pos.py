@@ -3,6 +3,8 @@ from collections import defaultdict
 
 from odoo import api, fields, models
 
+from odoo.addons.chantrea_pharmacie_pos.models.ecart import ajouter_ecart
+
 from .res_company import REGLES
 
 
@@ -56,7 +58,7 @@ class PosOrder(models.Model):
         if not commande:
             return anomalies
         if self.currency_id.compare_amounts(self.amount_total, commande.montant) < 0:
-            anomalies.append(self.env._(
+            ajouter_ecart(anomalies, "distance", self.env._(
                 "Remote order %(name)s: ticket total %(total)s below the prepared amount %(amount)s.",
                 name=commande.name, total=self.amount_total, amount=commande.montant))
         vendues = defaultdict(float)
@@ -64,7 +66,7 @@ class PosOrder(models.Model):
             vendues[ligne.product_id] += ligne.qty
         manquants = commande.ligne_ids.filtered(lambda l: vendues[l.product_id] < l.quantite)
         if manquants:
-            anomalies.append(self.env._(
+            ajouter_ecart(anomalies, "distance", self.env._(
                 "Remote order %(name)s: prepared medicines missing from the ticket: %(products)s.",
                 name=commande.name, products=", ".join(manquants.product_id.mapped("display_name"))))
         return anomalies

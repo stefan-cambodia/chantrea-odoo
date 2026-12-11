@@ -23,12 +23,11 @@ class PosOrder(models.Model):
         if any(ligne.product_id.product_tmpl_id.chantrea_delivrance == "stupefiant" for ligne in self.lines):
             Alerte._declarer(pharmacie, "stupefiant", self.name)
         # Vente sans pharmacien pointé : une alerte pour toute la période, pas une par vente. La vente n'a sa propre
-        # alerte « à vérifier » que si elle a aussi un autre écart (une ligne de chantrea_anomalie par écart).
-        sans_pharmacien = bool(self.sudo()._chantrea_lignes_sans_pharmacien())
-        if sans_pharmacien:
+        # alerte « à vérifier » que si elle a un écart d'une autre cause (D119).
+        causes = set(self.sudo().chantrea_ecart_ids.mapped("cause"))
+        if "pharmacien" in causes:
             self._chantrea_alerter_sans_pharmacien(pharmacie)
-        ecarts = [ligne for ligne in (self.chantrea_anomalie or "").split("\n") if ligne.strip()]
-        if self.chantrea_a_verifier and len(ecarts) > (1 if sans_pharmacien else 0):
+        if self.chantrea_a_verifier and causes - {"pharmacien"}:
             Alerte._declarer(pharmacie, "anomalie", self.name)
 
     def _chantrea_alerter_sans_pharmacien(self, pharmacie):

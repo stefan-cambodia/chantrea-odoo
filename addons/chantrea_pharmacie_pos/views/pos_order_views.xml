@@ -8,17 +8,39 @@
         <field name="arch" type="xml">
             <xpath expr="//sheet" position="before">
                 <field name="chantrea_a_verifier" invisible="1"/>
-                <div class="alert alert-danger mb-0 chantrea-anomalie" role="alert" invisible="not chantrea_a_verifier">
+                <field name="chantrea_verifiee" invisible="1"/>
+                <div class="alert alert-danger mb-0 chantrea-anomalie" role="alert"
+                     invisible="not chantrea_a_verifier or chantrea_verifiee">
                     <strong>To check: </strong>
                     <field name="chantrea_anomalie" class="d-inline" readonly="1"/>
                 </div>
+                <div class="alert alert-success mb-0" role="status" invisible="not chantrea_verifiee">
+                    <strong>Checked: </strong>
+                    <field name="chantrea_conclusion" class="d-inline" readonly="1"/>,
+                    <field name="chantrea_verifie_par_id" class="d-inline" readonly="1"/>,
+                    <field name="chantrea_verifie_le" class="d-inline" readonly="1"/>
+                </div>
+            </xpath>
+            <xpath expr="//header" position="inside">
+                <button name="action_chantrea_verifier" type="object" string="Mark as checked" class="btn-primary"
+                        invisible="not chantrea_a_verifier or chantrea_verifiee"
+                        groups="chantrea_pharmacie.groupe_pharmacien"/>
             </xpath>
             <xpath expr="//notebook/page[@name='payments']" position="after">
                 <page string="Pharmacy check" name="chantrea_pharmacie"
                       invisible="not chantrea_a_verifier and not chantrea_delivrance_ids"
                       groups="chantrea_pharmacie.groupe_pharmacien,chantrea_pharmacie.groupe_manager">
-                    <group invisible="not chantrea_a_verifier">
-                        <field name="chantrea_anomalie" readonly="1"/>
+                    <field name="chantrea_ecart_ids" invisible="not chantrea_a_verifier" readonly="1">
+                        <list>
+                            <field name="cause"/>
+                            <field name="texte"/>
+                        </list>
+                    </field>
+                    <group invisible="not chantrea_verifiee">
+                        <field name="chantrea_conclusion"/>
+                        <field name="chantrea_verifie_par_id"/>
+                        <field name="chantrea_verifie_le"/>
+                        <field name="chantrea_verification_note"/>
                     </group>
                     <field name="chantrea_delivrance_ids" readonly="1">
                         <list>
@@ -43,10 +65,11 @@
         <field name="inherit_id" ref="point_of_sale.view_pos_order_tree"/>
         <field name="arch" type="xml">
             <xpath expr="//list" position="attributes">
-                <attribute name="decoration-danger">chantrea_a_verifier</attribute>
+                <attribute name="decoration-danger">chantrea_a_verifier and not chantrea_verifiee</attribute>
             </xpath>
             <xpath expr="//field[@name='state']" position="before">
                 <field name="chantrea_a_verifier" optional="show"/>
+                <field name="chantrea_verifiee" optional="hide"/>
             </xpath>
         </field>
     </record>
@@ -57,9 +80,89 @@
         <field name="inherit_id" ref="point_of_sale.view_pos_order_filter"/>
         <field name="arch" type="xml">
             <xpath expr="//filter[@name='invoiced']" position="before">
-                <filter string="To check" name="chantrea_a_verifier" domain="[('chantrea_a_verifier', '=', True)]"/>
+                <filter string="To check" name="chantrea_a_verifier"
+                        domain="[('chantrea_a_verifier', '=', True), ('chantrea_verifiee', '=', False)]"/>
+                <filter string="Late" name="chantrea_en_retard" domain="[('chantrea_en_retard', '=', True)]"/>
+                <filter string="Checked" name="chantrea_verifiee" domain="[('chantrea_verifiee', '=', True)]"/>
                 <separator/>
             </xpath>
         </field>
+    </record>
+
+    <!-- Liste de contrôle : un écart par ligne, regroupés par cause (lot 25, D119). -->
+    <record id="vente_ecart_view_list" model="ir.ui.view">
+        <field name="name">chantrea.vente.ecart.list</field>
+        <field name="model">chantrea.vente.ecart</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0" decoration-danger="en_retard" decoration-muted="verifiee">
+                <header>
+                    <button name="action_verifier" type="object" string="Mark as checked" class="btn-primary"
+                            groups="chantrea_pharmacie.groupe_pharmacien"/>
+                </header>
+                <field name="date"/>
+                <field name="order_id"/>
+                <field name="pharmacie_id"/>
+                <field name="employe_id" optional="show"/>
+                <field name="cause"/>
+                <field name="texte"/>
+                <field name="montant" optional="hide"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="en_retard" optional="show"/>
+                <field name="verifiee" optional="hide"/>
+                <field name="conclusion" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="vente_ecart_view_search" model="ir.ui.view">
+        <field name="name">chantrea.vente.ecart.search</field>
+        <field name="model">chantrea.vente.ecart</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="order_id"/>
+                <field name="pharmacie_id"/>
+                <field name="employe_id"/>
+                <field name="texte"/>
+                <filter string="To check" name="a_verifier" domain="[('verifiee', '=', False)]"/>
+                <filter string="Late" name="en_retard" domain="[('en_retard', '=', True)]"/>
+                <filter string="Checked" name="verifiees" domain="[('verifiee', '=', True)]"/>
+                <separator/>
+                <filter string="Date" name="date" date="date"/>
+                <group>
+                    <filter string="Reason" name="par_cause" context="{'group_by': 'cause'}"/>
+                    <filter string="Pharmacy" name="par_pharmacie" context="{'group_by': 'pharmacie_id'}"/>
+                    <filter string="Employee" name="par_employe" context="{'group_by': 'employe_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="verification_vente_view_form" model="ir.ui.view">
+        <field name="name">chantrea.verification.vente.form</field>
+        <field name="model">chantrea.verification.vente</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="nombre"/>
+                    <field name="conclusion" widget="radio"/>
+                    <field name="note" placeholder="What was found, what was done"/>
+                    <field name="order_ids" invisible="1"/>
+                </group>
+                <footer>
+                    <button name="action_valider" type="object" string="Mark as checked" class="btn-primary"/>
+                    <button special="cancel" string="Cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_verifier_ventes" model="ir.actions.server">
+        <field name="name">Mark as checked</field>
+        <field name="model_id" ref="point_of_sale.model_pos_order"/>
+        <field name="binding_model_id" ref="point_of_sale.model_pos_order"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="group_ids" eval="[(4, ref('chantrea_pharmacie.groupe_pharmacien'))]"/>
+        <field name="state">code</field>
+        <field name="code">action = records.action_chantrea_verifier()</field>
     </record>
 </odoo>

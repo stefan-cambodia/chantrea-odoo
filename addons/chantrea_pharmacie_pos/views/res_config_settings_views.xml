@@ -46,6 +46,10 @@
                             </div>
                         </div>
                     </setting>
+                    <setting id="chantrea_verification_delai" string="Sales to check"
+                             help="A pharmacist or a manager checks each sale flagged by the server (Pharmacies › Prescriptions › Sales to check). Not checked after this many days: reported to the managers in the daily summary.">
+                        <field name="chantrea_verification_delai"/>
+                    </setting>
                 </block>
             </xpath>
         </field>

@@ -54,6 +54,11 @@ class ResCompany(models.Model):
         string="Refunds alert above (% of sales)", default=5.0, digits=(5, 2),
         help="Each week, an employee whose refunds are above this share of their sales is reported to the "
              "pharmacies managers. 0: no alert.")
+    # Ventes à vérifier (lot 25, D122).
+    chantrea_verification_delai = fields.Integer(
+        string="Sales to check: late after (days)", default=3,
+        help="A sale to check that nobody has checked after this many days is late: it is reported to the "
+             "pharmacies managers in the daily summary. 0: never late.")
 
     def _get_company_root_delegated_field_names(self):
         return super()._get_company_root_delegated_field_names() + [
@@ -65,4 +70,5 @@ class ResCompany(models.Model):
             "chantrea_remise_max",
             "chantrea_retour_accord",
             "chantrea_retours_alerte",
+            "chantrea_verification_delai",
         ]

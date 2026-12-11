@@ -6,16 +6,24 @@ from datetime import timedelta
 from markupsafe import Markup
 
 from odoo import api, fields, models
-from odoo.fields import Command
+from odoo.exceptions import AccessError, UserError
+from odoo.fields import Command, Domain
 
 from odoo.addons.chantrea_pharmacie.models.posologie import CHAMPS_POSOLOGIE
 
 from .chantrea_delivrance import SYNCHRONISATION_CAISSE
+from .ecart import ecart
 from .hr_employee import jeton_validation
 
 _logger = logging.getLogger(__name__)
 
 DELIVRANCES_CONTROLEES = ("ordonnance", "stupefiant")
+# Conclusion de la vérification d'une vente (D120).
+CONCLUSIONS = [
+    ("justifiee", "Justified"),
+    ("corrigee", "Corrected"),
+    ("signalee", "Reported"),
+]
 
 
 
@@ -29,6 +37,17 @@ class PosOrder(models.Model):
         help="Pharmacy rules not met by this sale, found when it reached the server (for instance a "
              "sale made offline). The sale is kept; the responsible pharmacist is notified.")
     chantrea_a_verifier = fields.Boolean(string="To check", readonly=True, copy=False, index=True)
+    # Vérification par le pharmacien responsable ou un manager (lot 25, D119 à D122).
+    chantrea_ecart_ids = fields.One2many("chantrea.vente.ecart", "order_id", string="Reasons to check",
+                                         readonly=True)
+    chantrea_verifiee = fields.Boolean(string="Checked", readonly=True, copy=False, index=True)
+    chantrea_verifie_le = fields.Datetime(string="Checked on", readonly=True, copy=False)
+    chantrea_verifie_par_id = fields.Many2one("res.users", string="Checked by", readonly=True, copy=False)
+    chantrea_conclusion = fields.Selection(CONCLUSIONS, string="Conclusion", readonly=True, copy=False)
+    chantrea_verification_note = fields.Text(string="Check comment", readonly=True, copy=False)
+    chantrea_en_retard = fields.Boolean(
+        string="Late", compute="_compute_chantrea_en_retard", search="_search_chantrea_en_retard",
+        help="To check, and not checked after the number of days set in the settings.")
     chantrea_pharmacie_id = fields.Many2one(related="config_id.chantrea_pharmacie_id", store=True, index=True,
                                             string="Pharmacy")
     # Remises et retours approuvés par un pharmacien, lignes effacées (D61).
@@ -82,7 +101,9 @@ class PosOrder(models.Model):
                           "chantrea_accord_verifie", "accord")]
     # Écrits seulement par le contrôle du serveur (audit du lot 16). La caisse renvoie tous les champs de la
     # vente, ceux-ci compris : leur valeur venue d'ailleurs que du serveur est ignorée.
-    _CHANTREA_CHAMPS_SERVEUR = ("chantrea_anomalie", "chantrea_a_verifier")
+    _CHANTREA_CHAMPS_SERVEUR = ("chantrea_anomalie", "chantrea_a_verifier", "chantrea_ecart_ids", "chantrea_verifiee",
+                                "chantrea_verifie_le", "chantrea_verifie_par_id", "chantrea_conclusion",
+                                "chantrea_verification_note")
 
     def _chantrea_ignorer_champs_serveur(self, vals):
         if not self.env.su:
@@ -166,9 +187,13 @@ class PosOrder(models.Model):
         return societe.chantrea_ordonnance_mode
 
     def _chantrea_anomalies(self):
-        """Règles de la pharmacie que la vente ne respecte pas (textes à afficher)."""
+        """Règles de la pharmacie que la vente ne respecte pas : textes à afficher, chacun avec sa cause (D119)."""
         self.ensure_one()
         anomalies = []
+
+        def ajouter(cause, texte):
+            anomalies.append(ecart(cause, texte))
+
         controle_visa = self.company_id.chantrea_controle_visa
         for ligne in self.lines.filtered(lambda l: l.product_id.chantrea_medicament and l.qty > 0):
             produit = ligne.product_id
@@ -176,59 +201,59 @@ class PosOrder(models.Model):
             delivrance = ligne.chantrea_delivrance_id
             exigence = self._chantrea_exigence(produit)
             if exigence == "obligatoire" and not delivrance:
-                anomalies.append(self.env._("%s: prescription medicine sold without a prescription "
+                ajouter("delivrance", self.env._("%s: prescription medicine sold without a prescription "
                                             "or an approved exception.", nom))
             if (delivrance.type == "derogation" and produit.chantrea_delivrance == "stupefiant"
                     and self.company_id.chantrea_stupefiant_ordonnance):
-                anomalies.append(self.env._("%s: narcotic or psychotropic sold on an exception.", nom))
+                ajouter("delivrance", self.env._("%s: narcotic or psychotropic sold on an exception.", nom))
             if delivrance:
                 if not delivrance.employe_validateur_id.chantrea_pharmacien:
-                    anomalies.append(self.env._("%s: dispensing not approved by a pharmacist.", nom))
+                    ajouter("delivrance", self.env._("%s: dispensing not approved by a pharmacist.", nom))
                 elif (self.company_id.chantrea_validation_serveur != "non"
                       and not delivrance.sudo().validation_verifiee):
-                    anomalies.append(self.env._("%(product)s: approved by %(pharmacist)s without the server checking "
+                    ajouter("delivrance", self.env._("%(product)s: approved by %(pharmacist)s without the server checking "
                                                 "their validation code (offline, or no code).", product=nom,
                                                 pharmacist=delivrance.employe_validateur_id.name))
                 if delivrance.type == "ordonnance" and not (
                         delivrance.numero_ordonnance and delivrance.prescripteur_nom and delivrance.date_ordonnance):
-                    anomalies.append(self.env._("%s: incomplete prescription.", nom))
+                    ajouter("delivrance", self.env._("%s: incomplete prescription.", nom))
                 if delivrance.type == "derogation" and not delivrance.motif_derogation:
-                    anomalies.append(self.env._("%s: exception without a reason.", nom))
+                    ajouter("delivrance", self.env._("%s: exception without a reason.", nom))
             if controle_visa == "blocage" and produit.chantrea_etat_visa != "valide":
-                anomalies.append(self.env._("%s: sold without a valid Ministry registration (visa).", nom))
+                ajouter("delivrance", self.env._("%s: sold without a valid Ministry registration (visa).", nom))
             noms_lots = [nom_lot for nom_lot in ligne.pack_lot_ids.mapped("lot_name") if nom_lot]
             if produit.tracking == "lot" and not noms_lots:
                 # Médicament suivi par lot vendu sans lot (aucun lot vendable à la caisse, saisie vide) : le
                 # registre et un rappel ne peuvent retrouver la boîte.
-                anomalies.append(self.env._("%s: sold without a lot number.", nom))
+                ajouter("lot", self.env._("%s: sold without a lot number.", nom))
             for nom_lot in noms_lots:
                 lot = self.env["stock.lot"].search(
                     [("product_id", "=", produit.id), ("name", "=", nom_lot)], limit=1)
                 if not lot:
-                    anomalies.append(self.env._("%(product)s: unknown lot %(lot)s.", product=nom, lot=nom_lot))
+                    ajouter("lot", self.env._("%(product)s: unknown lot %(lot)s.", product=nom, lot=nom_lot))
                 elif lot.expiration_date and lot.expiration_date < self.date_order:
-                    anomalies.append(self.env._("%(product)s: lot %(lot)s was expired when sold.",
+                    ajouter("lot", self.env._("%(product)s: lot %(lot)s was expired when sold.",
                                                 product=nom, lot=nom_lot))
                 if lot.chantrea_rappele:
-                    anomalies.append(self.env._("%(product)s: lot %(lot)s is recalled. Tell the customer to bring "
+                    ajouter("lot", self.env._("%(product)s: lot %(lot)s is recalled. Tell the customer to bring "
                                                 "it back.", product=nom, lot=nom_lot))
         remise_max = self.company_id.chantrea_remise_max
         if remise_max and self.chantrea_remise_max_ligne > remise_max and not self._chantrea_accord_pharmacien():
-            anomalies.append(self.env._("Discount of %(discount)s %% without a pharmacist's approval (limit %(limit)s %%).",
+            ajouter("remise", self.env._("Discount of %(discount)s %% without a pharmacist's approval (limit %(limit)s %%).",
                                         discount=self.chantrea_remise_max_ligne, limit=remise_max))
         if self.chantrea_est_retour and self.company_id.chantrea_retour_accord and not self._chantrea_accord_pharmacien():
-            anomalies.append(self.env._("Refund without a pharmacist's approval."))
+            ajouter("remise", self.env._("Refund without a pharmacist's approval."))
         if (self.chantrea_accord_employe_id and self.company_id.chantrea_validation_serveur != "non"
                 and not self.chantrea_accord_verifie):
-            anomalies.append(self.env._("Discount or refund approved by %s without the server checking their "
+            ajouter("remise", self.env._("Discount or refund approved by %s without the server checking their "
                                         "validation code (offline, or no code).", self.chantrea_accord_employe_id.name))
         baisses = self._chantrea_prix_baisses()
         if baisses:
             # Prix baissé à la main au lieu d'une remise (R10, audit du lot 16) : la remise demande un accord.
-            anomalies.append(self.env._("Price lowered at the till instead of a discount: %s.", ", ".join(
+            ajouter("remise", self.env._("Price lowered at the till instead of a discount: %s.", ", ".join(
                 f"{ligne.product_id.display_name} ({ligne.price_unit:g} < {prix:g})" for ligne, prix in baisses)))
         if self.chantrea_accord_employe_id and self._chantrea_au_dela_de_l_accord():
-            anomalies.append(self.env._("Discount or refund larger than what %(name)s approved (%(approved)s).",
+            ajouter("remise", self.env._("Discount or refund larger than what %(name)s approved (%(approved)s).",
                                         name=self.chantrea_accord_employe_id.name,
                                         approved=self.chantrea_accord_plafond or "?"))
         return anomalies
@@ -296,7 +321,8 @@ class PosOrder(models.Model):
                          employe.name, montant, ventes)
 
     def _chantrea_controler(self):
-        """Signale les écarts sur la commande et au pharmacien responsable."""
+        """Signale les écarts sur la commande, chacun avec sa cause (D119). Plus d'activité par vente (D121) : la
+        liste « Sales to check », le tableau de bord et le résumé quotidien les montrent."""
         # Textes dans la langue de celui qui les lira (le pharmacien responsable), pas dans celle de la
         # caisse qui a enregistré la vente.
         pharmacie = self.sudo().config_id.chantrea_pharmacie_id
@@ -305,18 +331,86 @@ class PosOrder(models.Model):
         anomalies = commande._chantrea_anomalies()
         if not anomalies:
             return
-        commande.write({"chantrea_anomalie": "\n".join(anomalies), "chantrea_a_verifier": True})
+        commande.write({
+            "chantrea_anomalie": "\n".join(anomalies), "chantrea_a_verifier": True,
+            "chantrea_ecart_ids": [Command.clear()] + [
+                Command.create({"cause": getattr(texte, "cause", "autre"), "texte": texte}) for texte in anomalies],
+        })
         liste = Markup("<ul>%s</ul>") % Markup().join(Markup("<li>%s</li>") % a for a in anomalies)
         commande.message_post(body=Markup("%s%s") % (commande.env._("Pharmacy rules not met:"), liste))
-        # Les commandes de caisse n'ont pas d'activités : rappel sur la fiche de la pharmacie.
-        pharmacie.with_env(commande.env).activity_schedule(
-            "mail.mail_activity_data_todo",
-            summary=commande.env._("Check the sale %s", commande.name),
-            note=Markup("%s%s") % (commande._get_html_link(), liste),
-            user_id=destinataire.id,
-        )
         _logger.info("Vente %s (%s) : %d écart(s) aux règles de la pharmacie.",
                      commande.name, pharmacie.name, len(anomalies))
+
+    # ------------------------------------------------------------------
+    # Vérification (D120, D122)
+    # ------------------------------------------------------------------
+    @api.depends("chantrea_a_verifier", "chantrea_verifiee", "date_order")
+    def _compute_chantrea_en_retard(self):
+        maintenant = fields.Datetime.now()
+        for commande in self:
+            delai = commande.company_id.root_id.chantrea_verification_delai
+            commande.chantrea_en_retard = bool(
+                commande.chantrea_a_verifier and not commande.chantrea_verifiee and delai and commande.date_order
+                and commande.date_order < maintenant - timedelta(days=delai))
+
+    def _search_chantrea_en_retard(self, operator, value):
+        if operator not in ("=", "!=") or not isinstance(value, bool):
+            return NotImplemented
+        delai = self.env.company.root_id.chantrea_verification_delai
+        domaine = Domain.FALSE if not delai else Domain([
+            ("chantrea_a_verifier", "=", True), ("chantrea_verifiee", "=", False),
+            ("date_order", "<", fields.Datetime.now() - timedelta(days=delai))])
+        return domaine if (operator == "=") == value else ~domaine
+
+    def _chantrea_utilisateurs_impliques(self):
+        """Utilisateurs qui ont fait la vente ou donné un accord : ils ne la vérifient pas (D120)."""
+        self.ensure_one()
+        commande = self.sudo()
+        employes = (commande.employee_id | commande.chantrea_accord_employe_id
+                    | commande.chantrea_delivrance_ids.employe_validateur_id)
+        return commande.user_id | employes.user_id
+
+    def _chantrea_peut_verifier(self, utilisateur):
+        """Pharmacien responsable de la pharmacie de la vente, ou manager des pharmacies ; jamais celui qui a fait
+        la vente ou donné un accord. Rend un message d'erreur, ou False si la vérification est permise."""
+        self.ensure_one()
+        _ = self.env._
+        if utilisateur in self._chantrea_utilisateurs_impliques():
+            return _("You made the sale %s or approved part of it: another manager checks it.", self.name)
+        if utilisateur.has_group("chantrea_pharmacie.groupe_manager"):
+            return False
+        pharmacie = self.sudo().chantrea_pharmacie_id
+        if pharmacie.pharmacien_responsable_id.user_id == utilisateur:
+            return False
+        return _("Only the responsible pharmacist of %(pharmacy)s or a manager checks the sale %(sale)s.",
+                 pharmacy=pharmacie.name, sale=self.name)
+
+    def action_chantrea_verifier(self):
+        commandes = self.filtered(lambda c: c.chantrea_a_verifier and not c.chantrea_verifiee)
+        if not commandes:
+            raise UserError(self.env._("None of these sales is waiting to be checked."))
+        return {
+            "type": "ir.actions.act_window", "res_model": "chantrea.verification.vente", "view_mode": "form",
+            "target": "new", "name": self.env._("Mark as checked"),
+            "context": {"default_order_ids": [Command.set(commandes.ids)]},
+        }
+
+    def _chantrea_marquer_verifiees(self, conclusion, note):
+        """Vérification enregistrée par le serveur, après contrôle des droits sur chaque vente."""
+        utilisateur = self.env.user
+        for commande in self:
+            refus = commande._chantrea_peut_verifier(utilisateur)
+            if refus:
+                raise AccessError(refus)
+        maintenant = fields.Datetime.now()
+        self.sudo().write({"chantrea_verifiee": True, "chantrea_verifie_le": maintenant,
+                           "chantrea_verifie_par_id": utilisateur.id, "chantrea_conclusion": conclusion,
+                           "chantrea_verification_note": note})
+        for commande in self.sudo():
+            commande.message_post(body=self.env._(
+                "Checked by %(user)s: %(conclusion)s. %(note)s", user=utilisateur.name,
+                conclusion=dict(commande._fields["chantrea_conclusion"]._description_selection(self.env))[conclusion],
+                note=note or ""))
 
 
 class PosOrderLine(models.Model):

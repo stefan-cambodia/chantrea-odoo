@@ -3,6 +3,8 @@ import hmac
 
 from odoo import api, fields, models
 
+from odoo.addons.chantrea_pharmacie_pos.models.ecart import ajouter_ecart
+
 from .hr_employee import jeton_sans_pharmacien
 
 # Classes de délivrance qui demandent un pharmacien dans la pharmacie (chantrea_pharmacie, DELIVRANCES).
@@ -84,6 +86,9 @@ class PosOrder(models.Model):
             return self.lines.browse()
         return lignes
 
+    def _chantrea_utilisateurs_impliques(self):
+        return super()._chantrea_utilisateurs_impliques() | self.sudo().chantrea_sans_pharmacien_employe_id.user_id
+
     def _chantrea_anomalies(self):
         anomalies = super()._chantrea_anomalies()
         lignes = self._chantrea_lignes_sans_pharmacien()
@@ -92,13 +97,13 @@ class PosOrder(models.Model):
         produits = ", ".join(lignes.product_id.mapped("display_name"))
         manager = self.chantrea_sans_pharmacien_employe_id.sudo()
         if manager and self.chantrea_sans_pharmacien_verifie and manager.chantrea_manager_pharmacies:
-            anomalies.append(self.env._(
+            ajouter_ecart(anomalies, "pharmacien", self.env._(
                 "Sold without a pharmacist checked in, allowed by %(manager)s (%(reason)s): %(products)s.",
                 manager=manager.name, reason=self.chantrea_sans_pharmacien_motif or "?", products=produits))
         elif manager:
-            anomalies.append(self.env._(
+            ajouter_ecart(anomalies, "pharmacien", self.env._(
                 "Sold without a pharmacist checked in, allowed by %(manager)s without the server checking their "
                 "validation code (offline): %(products)s.", manager=manager.name, products=produits))
         else:
-            anomalies.append(self.env._("Sold without a pharmacist checked in: %s.", produits))
+            ajouter_ecart(anomalies, "pharmacien", self.env._("Sold without a pharmacist checked in: %s.", produits))
         return anomalies

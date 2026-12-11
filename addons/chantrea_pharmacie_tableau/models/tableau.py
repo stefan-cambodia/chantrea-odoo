@@ -421,9 +421,21 @@ class ChantreaPharmacie(models.Model):
         plusieurs = len(pharmacies) > 1
         seuil_depot = self.env.company.sudo().root_id.chantrea_depot_seuil
         points = []
+        # Ventes à vérifier pas encore vérifiées, et en retard (lot 25, D121, D122).
+        Vente = self.env["pos.order"].sudo()
+        domaine = [("chantrea_pharmacie_id", "in", pharmacies.ids), ("chantrea_a_verifier", "=", True),
+                   ("chantrea_verifiee", "=", False)]
+        a_verifier = dict(Vente._read_group(domaine, ["chantrea_pharmacie_id"], ["__count"]))
+        en_retard = dict(Vente._read_group(domaine + [("chantrea_en_retard", "=", True)], ["chantrea_pharmacie_id"],
+                                           ["__count"]))
         for pharmacie in pharmacies:
             jour, periode = instantanes[pharmacie.id], courant[pharmacie.id]
             messages = []
+            ventes, retard = a_verifier.get(pharmacie, 0), en_retard.get(pharmacie, 0)
+            if retard:
+                messages.append(("danger", _("%(count)s sale(s) to check, %(late)s late", count=ventes, late=retard)))
+            elif ventes:
+                messages.append(("warning", _("%s sale(s) to check", ventes)))
             if jour["perimes"]:
                 messages.append(("danger", _("%s expired lot(s) still in stock, outside quarantine", int(jour["perimes"]))))
             if jour["rappels"]:

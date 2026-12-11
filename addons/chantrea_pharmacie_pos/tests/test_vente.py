@@ -53,8 +53,8 @@ class TestVente(VenteCaisseCase):
         self.assertEqual(commande.state, "paid")
         self.assertTrue(commande.chantrea_a_verifier)
         self.assertIn("without a prescription", commande.chantrea_anomalie)
-        activite = self.activites(commande)
-        self.assertEqual(activite.user_id, self.pharmacien_pp, "pour le pharmacien responsable")
+        self.assertFalse(self.activites(commande), "plus d'activité par vente (D121)")
+        self.assertEqual(commande.chantrea_ecart_ids.mapped("cause"), ["delivrance"])
         self.assertIn("without a prescription", commande.message_ids[:1].body)
 
     def test_vente_signalee_visible_du_pharmacien(self):
@@ -102,9 +102,8 @@ class TestVente(VenteCaisseCase):
             [self.ligne(self.diazepam, self.lots[(self.diazepam, "LOIN")], delivrance_uuid=delivrance["uuid"])],
             [delivrance])
         self.assertIn("stupéfiant ou psychotrope vendu par dérogation", commande.chantrea_anomalie)
-        activite = self.activites(commande)
-        self.assertEqual(activite.user_id, self.pharmacien_pp)
-        self.assertIn("Vérifier la vente", activite.summary)
+        self.assertIn("stupéfiant ou psychotrope vendu par dérogation", " ".join(commande.chantrea_ecart_ids.mapped("texte")))
+        self.assertIn("delivrance", commande.chantrea_ecart_ids.mapped("cause"))
 
     def test_validation_par_un_non_pharmacien(self):
         delivrance = self.delivrance(employe_validateur_id=self.dara.id)
@@ -130,7 +129,7 @@ class TestVente(VenteCaisseCase):
         commande = self.commande([self.ligne(self.paracetamol, lot)])
         self.assertEqual(commande.state, "paid")
         self.assertIn("is recalled", commande.chantrea_anomalie)
-        self.assertTrue(self.activites(commande))
+        self.assertEqual(commande.chantrea_ecart_ids.mapped("cause"), ["lot"])
 
     def test_ecart_de_caisse_signale_au_pharmacien(self):
         """D58 : un écart de caisse au-delà du seuil arrive au pharmacien responsable."""

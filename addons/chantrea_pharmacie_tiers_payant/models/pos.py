@@ -9,6 +9,7 @@ from odoo.exceptions import AccessError, UserError
 
 from odoo.addons.chantrea_pharmacie.models.outils import nommer_dans_les_langues
 from odoo.addons.chantrea_pharmacie_pos.models.chantrea_delivrance import SYNCHRONISATION_CAISSE
+from odoo.addons.chantrea_pharmacie_pos.models.ecart import ajouter_ecart, ecart
 
 _logger = logging.getLogger(__name__)
 
@@ -194,7 +195,7 @@ class PosOrder(models.Model):
     def _chantrea_anomalies(self):
         anomalies = super()._chantrea_anomalies()
         for vente in self._chantrea_ventes_tiers_rendues():
-            anomalies.append(self.env._("Refund of third-party sale %s: its claim is held until it is corrected.",
+            ajouter_ecart(anomalies, "tiers", self.env._("Refund of third-party sale %s: its claim is held until it is corrected.",
                                         vente.name))
         paiements = self._chantrea_paiements_tiers()
         if not paiements:
@@ -202,12 +203,12 @@ class PosOrder(models.Model):
         montant = sum(paiements.mapped("amount"))
         adhesion = self.chantrea_adhesion_id.sudo()
         if not adhesion:
-            anomalies.append(self.env._("Third-party payment of %s without a card.", montant))
+            ajouter_ecart(anomalies, "tiers", self.env._("Third-party payment of %s without a card.", montant))
             return anomalies
         attendu = self._chantrea_part_attendue()
-        anomalies += attendu["alertes"]
+        anomalies += [ecart("tiers", alerte) for alerte in attendu["alertes"]]
         if montant > attendu["montant"] + 0.009:
-            anomalies.append(self.env._(
+            ajouter_ecart(anomalies, "tiers", self.env._(
                 "Third-party part of %(paid)s, more than the %(covered)s covered by %(payer)s. %(reasons)s",
                 paid=montant, covered=attendu["montant"], payer=adhesion.tiers_id.name,
                 reasons=" ".join(attendu["motifs"])))

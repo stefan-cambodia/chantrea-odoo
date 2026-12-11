@@ -101,13 +101,16 @@
     <!-- Ventes de caisse signalées par le contrôle du serveur (règle de la pharmacie non respectée). -->
     <record id="action_ventes_a_verifier" model="ir.actions.act_window">
         <field name="name">Sales to check</field>
-        <field name="res_model">pos.order</field>
-        <field name="view_mode">list,form</field>
-        <field name="context">{'search_default_chantrea_a_verifier': 1}</field>
+        <field name="res_model">chantrea.vente.ecart</field>
+        <field name="view_mode">list</field>
+        <field name="search_view_id" ref="chantrea_pharmacie_pos.vente_ecart_view_search"/>
+        <field name="context">{'search_default_a_verifier': 1, 'search_default_par_cause': 1}</field>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">No sale to check</p>
             <p>A till sale that breaks a pharmacy rule (prescription medicine without a prescription, expired or
-               recalled lot, unchecked approval…) is kept and appears here, with the reason on the sale.</p>
+               recalled lot, unchecked approval…) is kept and appears here, grouped by reason. Select sales and
+               « Mark as checked » with a conclusion: the responsible pharmacist or a manager checks them, never
+               the person who made or approved the sale.</p>
         </field>
     </record>
 </odoo>

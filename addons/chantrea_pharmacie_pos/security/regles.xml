@@ -5,4 +5,9 @@
         <field name="model_id" ref="model_chantrea_delivrance"/>
         <field name="domain_force">[('company_id', 'in', company_ids)]</field>
     </record>
+    <record id="regle_vente_ecart_societes" model="ir.rule">
+        <field name="name">Sales to check: allowed companies</field>
+        <field name="model_id" ref="model_chantrea_vente_ecart"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
 </odoo>
