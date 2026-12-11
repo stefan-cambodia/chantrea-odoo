@@ -37,6 +37,13 @@ aussitôt ; sinon cela attend la fin de la fenêtre. **Le message ne contient ni
 - Pas de confirmation de lecture ni de relance si personne ne réagit.
 - Échec d'envoi Telegram : journalisé, pas de nouvel essai.
 
+## Démo
+
+`CHANTREA_ENV=.env.pharmacie scripts/donnees_demo_pharmacie.sh --alertes` : le manager reçoit tout pour les deux
+pharmacies, Sokha (pharmacien responsable) pour Phnom Penh ; alertes des trois derniers jours de l'historique (déjà
+marquées envoyées), rappels actifs envoyés groupés dans la minute, résumé quotidien envoyé tout de suite (Mailpit de la
+démo).
+
 ## Tests
 
 `scripts/tests.sh --profil pharmacie --rapide` (`tests/test_alertes.py`).
