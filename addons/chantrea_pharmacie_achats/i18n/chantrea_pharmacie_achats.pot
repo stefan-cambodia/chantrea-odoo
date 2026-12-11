@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 07:08+0000\n"
-"PO-Revision-Date: 2026-12-05 07:08+0000\n"
+"POT-Creation-Date: 2026-12-11 23:33+0000\n"
+"PO-Revision-Date: 2026-12-11 23:33+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -79,12 +79,26 @@ msgid "<span class=\"o_stat_text\">Supplier prices</span>"
 msgstr ""
 
 #. module: chantrea_pharmacie_achats
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_achats.purchase_order_form
+msgid ""
+"<span>Another pharmacy has more than it needs of some medicines (column \"Another pharmacy\"):\n"
+"                        ask it instead of buying. A pharmacies manager validates the transfer.</span>"
+msgstr ""
+
+#. module: chantrea_pharmacie_achats
 #: model:ir.model.fields,help:chantrea_pharmacie_achats.field_res_company__chantrea_avoir_relance_jours
 #: model:ir.model.fields,help:chantrea_pharmacie_achats.field_res_config_settings__chantrea_avoir_relance_jours
 msgid ""
 "A credit still expected this many days after the goods went back to the "
 "supplier is reminded to the buyer of the original order (or the responsible "
 "pharmacist). 0: no reminder."
+msgstr ""
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,help:chantrea_pharmacie_achats.field_purchase_order_line__chantrea_transfert_source_id
+msgid ""
+"A linked pharmacy (« Resupplied by ») has more than it needs of this "
+"medicine."
 msgstr ""
 
 #. module: chantrea_pharmacie_achats
@@ -202,6 +216,11 @@ msgid "An expected supplier credit is created when a return is validated."
 msgstr ""
 
 #. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_purchase_order_line__chantrea_transfert_source_id
+msgid "Another pharmacy"
+msgstr ""
+
+#. module: chantrea_pharmacie_achats
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_achats.purchase_order_form
 msgid ""
 "Another supplier is cheaper for some medicines (column \"Cheaper "
@@ -217,6 +236,14 @@ msgid ""
 msgstr ""
 
 #. module: chantrea_pharmacie_achats
+#. odoo-python
+#: code:addons/chantrea_pharmacie_achats/models/equilibrage.py:0
+msgid ""
+"Asked to another pharmacy instead of buying: %s. A pharmacies manager "
+"validates the transfer."
+msgstr ""
+
+#. module: chantrea_pharmacie_achats
 #: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur_ligne__au_cout
 msgid "At cost"
 msgstr ""
@@ -225,6 +252,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_achat_groupe__message_attachment_count
 #: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur__message_attachment_count
 msgid "Attachment Count"
+msgstr ""
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_purchase_order__chantrea_transfert_possible
+msgid "Available in another pharmacy"
 msgstr ""
 
 #. module: chantrea_pharmacie_achats
@@ -485,6 +517,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur__display_name
 #: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur_ligne__display_name
 #: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_confirmation_prix__display_name
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_equilibrage__display_name
 #: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_prix_fournisseur__display_name
 #: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_retour_fournisseur__display_name
 #: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_product_product__display_name
@@ -640,6 +673,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur__id
 #: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur_ligne__id
 #: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_confirmation_prix__id
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_equilibrage__id
 #: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_prix_fournisseur__id
 #: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_retour_fournisseur__id
 #: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_product_product__id
@@ -691,6 +725,13 @@ msgid "In the unit of the medicine."
 msgstr ""
 
 #. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,help:chantrea_pharmacie_achats.field_purchase_order_line__chantrea_transfert_quantite
+msgid ""
+"In the unit of the medicine: what it can send while keeping its days of "
+"sales (stock balancing settings)."
+msgstr ""
+
+#. module: chantrea_pharmacie_achats
 #: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_achat_groupe__message_is_follower
 #: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur__message_is_follower
 msgid "Is Follower"
@@ -699,6 +740,11 @@ msgstr ""
 #. module: chantrea_pharmacie_achats
 #: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_prix_fournisseur__medicament
 msgid "Is a medicine"
+msgstr ""
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_purchase_order_line__chantrea_transfert_quantite
+msgid "It can send"
 msgstr ""
 
 #. module: chantrea_pharmacie_achats
@@ -905,6 +951,12 @@ msgid "No medicine below the minimum margin"
 msgstr ""
 
 #. module: chantrea_pharmacie_achats
+#. odoo-python
+#: code:addons/chantrea_pharmacie_achats/models/equilibrage.py:0
+msgid "No other pharmacy can send these medicines."
+msgstr ""
+
+#. module: chantrea_pharmacie_achats
 #: model:ir.model.fields,help:chantrea_pharmacie_achats.field_chantrea_avoir_fournisseur_ligne__au_cout
 msgid "No purchase order found for this lot: valued at cost."
 msgstr ""
@@ -1000,6 +1052,13 @@ msgstr ""
 #. odoo-python
 #: code:addons/chantrea_pharmacie_achats/models/avoir.py:0
 msgid "Only a pharmacist can follow supplier credits."
+msgstr ""
+
+#. module: chantrea_pharmacie_achats
+#. odoo-python
+#: code:addons/chantrea_pharmacie_achats/models/equilibrage.py:0
+msgid ""
+"Only a request for quotation of one pharmacy can be replaced by a transfer."
 msgstr ""
 
 #. module: chantrea_pharmacie_achats
@@ -1229,6 +1288,11 @@ msgid ""
 msgstr ""
 
 #. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_equilibrage__purchase_order_id
+msgid "Request for quotation"
+msgstr ""
+
+#. module: chantrea_pharmacie_achats
 #. odoo-python
 #: code:addons/chantrea_pharmacie_achats/models/achat_groupe.py:0
 msgid "Requests for quotation created: %s"
@@ -1363,6 +1427,11 @@ msgstr ""
 #. module: chantrea_pharmacie_achats
 #: model:ir.model,name:chantrea_pharmacie_achats.model_stock_move
 msgid "Stock Move"
+msgstr ""
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model,name:chantrea_pharmacie_achats.model_chantrea_equilibrage
+msgid "Stock balancing proposal"
 msgstr ""
 
 #. module: chantrea_pharmacie_achats
@@ -1509,10 +1578,34 @@ msgstr ""
 
 #. module: chantrea_pharmacie_achats
 #. odoo-python
+#: code:addons/chantrea_pharmacie_achats/models/equilibrage.py:0
+msgid ""
+"Transfer %(ref)s refused by %(user)s (%(reason)s): these medicines must be "
+"bought again."
+msgstr ""
+
+#. module: chantrea_pharmacie_achats
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_achats.purchase_order_form
+msgid "Transfer instead"
+msgstr ""
+
+#. module: chantrea_pharmacie_achats
+#. odoo-python
 #: code:addons/chantrea_pharmacie_achats/models/achat_groupe.py:0
 #: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_chantrea_achat_groupe__transfert_ids
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_achats.achat_groupe_view_form
 msgid "Transfers"
+msgstr ""
+
+#. module: chantrea_pharmacie_achats
+#: model:ir.model.fields,field_description:chantrea_pharmacie_achats.field_purchase_order__chantrea_equilibrage_ids
+msgid "Transfers instead"
+msgstr ""
+
+#. module: chantrea_pharmacie_achats
+#. odoo-python
+#: code:addons/chantrea_pharmacie_achats/models/equilibrage.py:0
+msgid "Transfers instead of buying"
 msgstr ""
 
 #. module: chantrea_pharmacie_achats
@@ -1577,5 +1670,6 @@ msgstr ""
 #. odoo-python
 #: code:addons/chantrea_pharmacie_achats/models/achat_groupe.py:0
 #: code:addons/chantrea_pharmacie_achats/models/avoir.py:0
+#: code:addons/chantrea_pharmacie_achats/models/equilibrage.py:0
 msgid "id"
 msgstr ""

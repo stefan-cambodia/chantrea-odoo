@@ -51,6 +51,30 @@ pharmaciens et aux managers ; chacun ne voit que ses pharmacies.
   rythme actuel, le premier à périmer vendu d'abord ; quantité et **valeur au coût**, et la pharmacie qui
   vend ce produit plus vite (« Sells faster » : un transfert peut sauver le lot) (D44).
 
+## Équilibrage du stock entre pharmacies (lot 26, D124 à D127)
+
+- **Stock balancing** (*Stock and registers*) : chaque matin (après le risque de péremption, bouton
+  *Recompute* pour les managers), une proposition de transfert par paire de pharmacies reliées
+  (« Resupplied by » sur la fiche de la pharmacie qui reçoit) :
+  1. **Will expire here** : un lot qui périmera avant d'être vendu ici part, tel quel, vers une pharmacie qui
+     le vendra avant sa date (ventes prévues × jours restants, moins son stock et ce qui lui arrive) ;
+  2. **Overstock** : le stock au-delà de 30 jours de ventes prévues (réglage) part vers une pharmacie
+     « à commander » (lot 7), à hauteur de son besoin (délai fournisseur + stock à garder) ;
+  3. **Dormant stock** : un produit sans vente depuis 90 jours part vers une pharmacie qui le vend.
+- Garde-fous (D126) : pharmacies reliées seulement ; stupéfiants jamais proposés ; proposition gardée
+  seulement si elle vaut au moins 20 $ au coût (réglage) ; un produit refusé n'est pas reproposé à la même
+  pharmacie pendant 30 jours, ni un produit déjà en route ; chaîne du froid signalée en tête.
+- **Validation par un manager des pharmacies** (D125), des deux pharmacies : quantités modifiables (un lot à
+  risque ne peut pas dépasser la quantité proposée), **Validate the transfer** ou **Refuse** avec un motif.
+  La validation prépare le transfert natif (sortie chez la source, réception chez la destination, routes du
+  lot 3), réserve les lots à risque puis le reste en FEFO, et donne une activité au pharmacien responsable
+  de la pharmacie qui envoie. Un pharmacien voit les propositions sans pouvoir décider.
+- **Stock balancing gains** (*Reporting*, D127), par ligne reçue : **Purchases avoided** (surstock, dormant,
+  achat remplacé : quantité reçue × coût de la source) et **Saved from expiry** (quantité du lot à risque
+  vendue par la pharmacie qui reçoit après la réception, suivie six mois). Tuile du tableau de bord.
+- L'état, les pharmacies, le validateur et le coût ne s'écrivent pas à la main, même par un manager
+  (audit du lot 16) ; les lignes sont créées par l'application.
+
 ## Réceptions, retours et destructions (lot 8)
 
 - **Réception d'un fournisseur** (transfert natif d'Odoo, dans une pharmacie) : chaque médicament doit
@@ -166,7 +190,8 @@ pharmaciens et aux managers ; chacun ne voit que ses pharmacies.
 *Pharmacies › Configuration › Settings* (administrateur) : seuils des rappels de péremption, quarantaine
 automatique, délai fournisseur et stock à garder (réapprovisionnement), durée de vie minimale d'un lot à
 la réception, seuil d'approbation des écarts de comptage, fréquences du comptage tournant par classe
-et nombre de produits par feuille. Fiche pharmacie : « Resupplied by ».
+et nombre de produits par feuille, jours de ventes gardés et valeur minimale de l'équilibrage du stock
+(lot 26). Fiche pharmacie : « Resupplied by ».
 
 ## Tests
 
@@ -178,7 +203,9 @@ destructions (rebuts, valeur, stupéfiants devant les autorités, droits), compt
 l'instant du comptage, écarts appliqués en différence, approbation, comptage mensuel des stupéfiants,
 classes ABC et produits dus, droits du compteur), rappels (lancement par un manager, quarantaine dans
 toutes les pharmacies, ventes et patients prévenus, retours, destructions, clôture, cloisonnement),
-effets indésirables (droits, signalement d'un lot, envoi, rappel préparé). `tests/test_audit_lot16.py` : une
+effets indésirables (droits, signalement d'un lot, envoi, rappel préparé), équilibrage du stock
+(`tests/test_equilibrage.py` : péremption puis surstock, stock dormant, garde-fous, refus, validation par
+un manager des deux pharmacies, lot réservé, réception et gains, champs tenus par l'application). `tests/test_audit_lot16.py` : une
 attaque par appel direct par test (second audit de sécurité, `docs/pharmacy/AUDIT_SECURITE.md`).
 
 ## Données des autres pharmacies (lot 16, R6)

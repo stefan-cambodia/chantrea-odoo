@@ -90,6 +90,16 @@ credits*) : assistant de retour du lot 8, retours de fin de rappel du lot 10, re
   l'avoir est attendu depuis N jours (réglage *Remind of a supplier credit after*, 30 ; tâche planifiée
   quotidienne).
 
+## Transférer plutôt qu'acheter (lot 26, D124)
+
+Sur une demande de prix d'une pharmacie (hors achat groupé), la colonne **Another pharmacy** montre la
+pharmacie reliée (« Resupplied by ») qui a ce médicament en trop et **It can send** la quantité qu'elle peut
+céder en gardant ses jours de ventes (réglages de l'équilibrage du stock, moins ce qui est déjà promis à un
+transfert validé). Le bandeau propose **Transfer instead** : une proposition d'équilibrage (motif *Instead
+of a purchase*) par pharmacie source, la ligne de la demande de prix réduite d'autant (unités converties)
+ou retirée. Un pharmacien la prépare et un manager des pharmacies la valide ; demandée par un manager, elle
+est validée aussitôt. Refusée, la demande de prix est prévenue dans sa discussion.
+
 ## Réglages
 
 *Pharmacies › Configuration › Settings › Purchases* (société mère, recopiés sur les branches) : marge
@@ -123,4 +133,6 @@ Second audit (`docs/pharmacy/AUDIT_SECURITE.md`, S15 à S20, `tests/test_audit_l
 `tests/test_commandes.py` (droits, prix à l'unité, marge, moins cher ailleurs, tarifs, comparaison),
 `tests/test_achat_groupe.py` (besoins, droits, répartition à la réception avec prorata et valorisation,
 une commande par pharmacie, marge), `tests/test_avoirs.py` (retour après et avant la facture, avoir depuis
-la commande, lot sans commande, relance et abandon).
+la commande, lot sans commande, relance et abandon), `tests/test_equilibrage.py` (transférer plutôt
+qu'acheter : pharmacien puis manager, validation immédiate par un manager, quantité déjà promise, pharmacies
+non reliées).

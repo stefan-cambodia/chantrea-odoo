@@ -30,13 +30,15 @@ n'a que l'an dernier.
 | Stock variances | valeur nette des feuilles de comptage validées (lot 9) | *Stock variances* |
 | Losses destroyed | procès-verbaux de destruction validés (lot 8) | *Losses* |
 | Cash differences | écarts nets des clôtures, nombre à expliquer (lot 11) | *Cash differences* |
+| Stock balancing gains | péremption évitée (à la pharmacie qui envoie) + achats évités (à celle qui reçoit), par date de réception (lot 26) | *Stock balancing gains* |
 
 **Au jour** (sans comparaison) : valeur du stock, ruptures (médicament vendu en 90 jours sans stock
 vendable), à commander (lot 7), lots périmés hors quarantaine, lots bientôt périmés, valeur à risque
 de péremption, rappels en cours, espèces à déposer. **Points d'attention** : lots périmés en stock,
 rappels, licence à renouveler ou expirée, ruptures, comptages à approuver, stupéfiants pas comptés
 depuis plus de 31 jours, clôtures à expliquer, espèces au-delà du seuil de dépôt, ventes à vérifier (en rouge
-s'il y en a en retard, lot 25, D122) — repris dans le résumé quotidien des alertes.
+s'il y en a en retard, lot 25, D122), transferts proposés à décider (chez la pharmacie qui recevrait, lot 26)
+— repris dans le résumé quotidien des alertes.
 
 Graphique : chiffre d'affaires hors taxes des 13 mois qui finissent avec la période, par pharmacie.
 Les mois finis depuis plus d'un mois sont gardés (`chantrea.tableau.mois`, écrit par la page en sudo) :
@@ -59,7 +61,7 @@ Configuration › Settings › Dashboard* pour l'arrêter.
 ## Tests
 
 Python : accès, chiffre d'affaires / marge / panier et comparaisons, pertes, écarts de caisse,
-consolidé, chiffres du jour, ruptures, points d'attention, résumé hebdomadaire ; périodes (mois
+consolidé, chiffres du jour, ruptures, points d'attention, gains de l'équilibrage du stock, résumé hebdomadaire ; périodes (mois
 courts, 29 février). Node (`tests/calculs.test.mjs`) : évolutions et couleurs. Tour dans Chrome : page,
 choix de la pharmacie et de la période, ouverture de l'analyse des ventes.
 

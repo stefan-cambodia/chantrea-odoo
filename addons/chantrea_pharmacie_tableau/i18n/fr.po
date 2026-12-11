@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 22:44+0000\n"
+"POT-Creation-Date: 2026-12-11 23:33+0000\n"
 "PO-Revision-Date: 2026-12-04 12:35+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -20,6 +20,12 @@ msgstr ""
 #: code:addons/chantrea_pharmacie_tableau/models/tableau.py:0
 msgid "%(count)s sale(s) to check, %(late)s late"
 msgstr "%(count)s vente(s) à vérifier, dont %(late)s en retard"
+
+#. module: chantrea_pharmacie_tableau
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tableau/models/tableau.py:0
+msgid "%(expiry)s saved from expiry, %(purchase)s purchases avoided"
+msgstr "%(expiry)s sauvés de la péremption, %(purchase)s d'achats évités"
 
 #. module: chantrea_pharmacie_tableau
 #. odoo-python
@@ -62,6 +68,12 @@ msgstr "%s vente(s) à vérifier"
 #: code:addons/chantrea_pharmacie_tableau/models/tableau.py:0
 msgid "%s stock count(s) to approve"
 msgstr "%s comptage(s) à approuver"
+
+#. module: chantrea_pharmacie_tableau
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tableau/models/tableau.py:0
+msgid "%s stock transfer(s) from another pharmacy to decide"
+msgstr "%s transfert(s) de stock depuis une autre pharmacie à décider"
 
 #. module: chantrea_pharmacie_tableau
 #. odoo-javascript
@@ -413,8 +425,13 @@ msgstr "Ventes hors taxes"
 #. odoo-python
 #: code:addons/chantrea_pharmacie_tableau/models/tableau.py:0
 msgid "Stock and incoming last less than the supplier lead time"
-msgstr ""
-"Stock et commandes en cours tiennent moins que le délai du fournisseur"
+msgstr "Stock et commandes en cours tiennent moins que le délai du fournisseur"
+
+#. module: chantrea_pharmacie_tableau
+#. odoo-python
+#: code:addons/chantrea_pharmacie_tableau/models/tableau.py:0
+msgid "Stock balancing gains"
+msgstr "Gains de l'équilibrage du stock"
 
 #. module: chantrea_pharmacie_tableau
 #. odoo-python
