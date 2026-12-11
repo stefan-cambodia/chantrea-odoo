@@ -7,3 +7,4 @@ from . import achat_groupe
 from . import stock
 from . import avoir
 from . import account_move
+from . import equilibrage
