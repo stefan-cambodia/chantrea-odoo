@@ -111,4 +111,17 @@
         <field name="model_id" ref="model_chantrea_valeur_stock"/>
         <field name="domain_force">[('company_id', 'in', company_ids)]</field>
     </record>
+
+    <!-- Équilibrage du stock (lot 26) : propositions dont l'une des deux pharmacies est à l'utilisateur. -->
+    <record id="regle_equilibrage_societes" model="ir.rule">
+        <field name="name">Stock balancing: own pharmacies</field>
+        <field name="model_id" ref="model_chantrea_equilibrage"/>
+        <field name="domain_force">['|', ('source_company_id', 'in', company_ids), ('destination_company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="regle_equilibrage_ligne_societes" model="ir.rule">
+        <field name="name">Stock balancing lines: own pharmacies</field>
+        <field name="model_id" ref="model_chantrea_equilibrage_ligne"/>
+        <field name="domain_force">['|', ('source_company_id', 'in', company_ids), ('destination_company_id', 'in', company_ids)]</field>
+    </record>
 </odoo>

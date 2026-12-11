@@ -184,3 +184,4 @@ class ChantreaPharmacie(models.Model):
                 if perimes:
                     pharmacie._chantrea_mettre_en_quarantaine(perimes)
         self.env["chantrea.risque.peremption"]._chantrea_recalculer()
+        self.env["chantrea.equilibrage"]._chantrea_recalculer()  # lot 26 : d'après le risque tout juste calculé

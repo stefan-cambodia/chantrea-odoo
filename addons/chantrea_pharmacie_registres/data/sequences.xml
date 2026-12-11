@@ -10,6 +10,15 @@
         <field name="company_id" eval="False"/>
     </record>
 
+    <!-- Numéro des propositions d'équilibrage du stock : EQ/<année>/<numéro> (lot 26). -->
+    <record id="sequence_equilibrage" model="ir.sequence">
+        <field name="name">Stock balancing proposals</field>
+        <field name="code">chantrea.equilibrage</field>
+        <field name="prefix">EQ/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
     <!-- Numéro des feuilles de comptage : INV/<pharmacie>/<année>/<numéro> (lot 9), pris à l'ouverture. -->
     <record id="sequence_inventaire" model="ir.sequence">
         <field name="name">Stock counts</field>

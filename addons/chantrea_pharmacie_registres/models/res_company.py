@@ -59,6 +59,14 @@ class ResCompany(models.Model):
         help="A count of the products due for counting takes this many products, the most overdue first. "
              "0: all the products due.")
 
+    # Équilibrage du stock entre pharmacies (lot 26, D126).
+    chantrea_equilibrage_garde = fields.Integer(
+        string="Stock balancing: days of sales kept", default=30,
+        help="A pharmacy sends only the stock above this many days of its expected sales (dormant stock: all).")
+    chantrea_equilibrage_seuil = fields.Float(
+        string="Stock balancing: minimum value", default=20.0, digits=(12, 2),
+        help="A transfer between two pharmacies is proposed only if it is worth at least this, at cost.")
+
     _check_chantrea_seuils = models.Constraint(
         "CHECK(chantrea_peremption_seuil_1 >= 0 AND chantrea_peremption_seuil_2 >= 0)",
         "Expiry alerts cannot be negative.")
@@ -70,4 +78,5 @@ class ResCompany(models.Model):
             "chantrea_inventaire_seuil", "chantrea_inventaire_frequence_a", "chantrea_inventaire_frequence_b",
             "chantrea_inventaire_frequence_c", "chantrea_inventaire_produits_par_feuille",
             "chantrea_depots_depuis", "chantrea_depot_seuil",
+            "chantrea_equilibrage_garde", "chantrea_equilibrage_seuil",
         ]

@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Équilibrage du stock entre pharmacies (lot 26, D124 à D127). -->
+    <record id="equilibrage_view_list" model="ir.ui.view">
+        <field name="name">chantrea.equilibrage.list</field>
+        <field name="model">chantrea.equilibrage</field>
+        <field name="arch" type="xml">
+            <list string="Stock balancing" create="0" decoration-muted="state in ('refusee', 'annulee')"
+                  decoration-success="state == 'recue'">
+                <header>
+                    <button name="action_recalculer" type="object" string="Recompute" display="always"
+                            groups="chantrea_pharmacie.groupe_manager"/>
+                </header>
+                <field name="name"/>
+                <field name="source_id"/>
+                <field name="destination_id"/>
+                <field name="origine" optional="hide"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="valeur" sum="Total"/>
+                <field name="chaine_froid" optional="show"/>
+                <field name="validee_par_id" optional="hide"/>
+                <field name="date_recue" optional="hide"/>
+                <field name="perte_evitee" sum="Total" optional="show"/>
+                <field name="achat_evite" sum="Total" optional="show"/>
+                <field name="state" widget="badge" decoration-info="state == 'proposee'"
+                       decoration-warning="state == 'validee'" decoration-success="state == 'recue'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="equilibrage_view_form" model="ir.ui.view">
+        <field name="name">chantrea.equilibrage.form</field>
+        <field name="model">chantrea.equilibrage</field>
+        <field name="arch" type="xml">
+            <form string="Stock balancing proposal" create="0">
+                <header>
+                    <field name="peut_decider" invisible="1"/>
+                    <button name="action_valider" type="object" string="Validate the transfer" class="btn-primary"
+                            invisible="state != 'proposee' or not peut_decider"/>
+                    <button name="action_refuser" type="object" string="Refuse"
+                            invisible="state != 'proposee' or not peut_decider"/>
+                    <field name="state" widget="statusbar" statusbar_visible="proposee,validee,recue"/>
+                </header>
+                <sheet>
+                    <div class="alert alert-info" role="alert" invisible="not chaine_froid">
+                        Cold chain: keep these medicines between 2 and 8 °C during the transport.
+                    </div>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_voir_transferts" type="object" class="oe_stat_button"
+                                icon="fa-truck" invisible="not picking_ids">
+                            <span>Transfers</span>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="source_id"/>
+                            <field name="destination_id"/>
+                            <field name="origine"/>
+                        </group>
+                        <group>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="valeur"/>
+                            <field name="chaine_froid" invisible="1"/>
+                            <field name="validee_par_id" invisible="not validee_par_id"/>
+                            <field name="validee_le" invisible="not validee_le"/>
+                            <field name="date_recue" invisible="not date_recue"/>
+                            <field name="motif_refus" invisible="state not in ('proposee', 'refusee')"
+                                   readonly="state != 'proposee' or not peut_decider"
+                                   placeholder="Required to refuse"/>
+                        </group>
+                    </group>
+                    <field name="ligne_ids" readonly="state != 'proposee' or not peut_decider">
+                        <list editable="bottom" create="0" delete="0" decoration-muted="quantite == 0">
+                            <field name="motif"/>
+                            <field name="product_id"/>
+                            <field name="lot_id" optional="show"/>
+                            <field name="expiration_date" optional="show" widget="date"/>
+                            <field name="chaine_froid" optional="hide"/>
+                            <field name="stock_source" optional="show"/>
+                            <field name="vendu_jour_source" optional="show"/>
+                            <field name="stock_destination" optional="show"/>
+                            <field name="vendu_jour_destination" optional="show"/>
+                            <field name="quantite_proposee" optional="hide"/>
+                            <field name="quantite"/>
+                            <field name="uom_id" optional="hide"/>
+                            <field name="currency_id" column_invisible="1"/>
+                            <field name="valeur" sum="Total"/>
+                            <field name="quantite_recue" column_invisible="parent.state not in ('validee', 'recue')"/>
+                            <field name="gain" sum="Total" column_invisible="parent.state != 'recue'"/>
+                        </list>
+                    </field>
+                    <group invisible="state != 'recue'">
+                        <group>
+                            <field name="perte_evitee"/>
+                            <field name="achat_evite"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="equilibrage_view_search" model="ir.ui.view">
+        <field name="name">chantrea.equilibrage.search</field>
+        <field name="model">chantrea.equilibrage</field>
+        <field name="arch" type="xml">
+            <search string="Stock balancing">
+                <field name="name"/>
+                <field name="source_id"/>
+                <field name="destination_id"/>
+                <field name="ligne_ids" string="Medicine" filter_domain="[('ligne_ids.product_id', 'ilike', self)]"/>
+                <filter string="To decide" name="a_decider" domain="[('state', '=', 'proposee')]"/>
+                <filter string="On the way" name="en_route" domain="[('state', '=', 'validee')]"/>
+                <filter string="Received" name="recues" domain="[('state', '=', 'recue')]"/>
+                <filter string="Refused" name="refusees" domain="[('state', '=', 'refusee')]"/>
+                <separator/>
+                <filter string="Cold chain" name="froid" domain="[('chaine_froid', '=', True)]"/>
+                <group>
+                    <filter string="From pharmacy" name="par_source" context="{'group_by': 'source_id'}"/>
+                    <filter string="To pharmacy" name="par_destination" context="{'group_by': 'destination_id'}"/>
+                    <filter string="Status" name="par_etat" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_equilibrage" model="ir.actions.act_window">
+        <field name="name">Stock balancing</field>
+        <field name="res_model">chantrea.equilibrage</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="equilibrage_view_search"/>
+        <field name="context">{'search_default_a_decider': 1, 'search_default_en_route': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No transfer to propose</p>
+            <p>Each morning, transfers between linked pharmacies (« Resupplied by ») are proposed: lots that would
+               expire unsold here while another pharmacy sells them in time, overstock towards a pharmacy that must
+               order, dormant stock towards a pharmacy that sells it. A pharmacies manager validates them (quantities
+               can change) or refuses them with a reason; the sending pharmacy prepares the transfer, first-expiring
+               lots first. Narcotics are never proposed.</p>
+        </field>
+    </record>
+
+    <!-- Gains de l'équilibrage (D127) : une ligne par médicament transféré. -->
+    <record id="equilibrage_ligne_view_list" model="ir.ui.view">
+        <field name="name">chantrea.equilibrage.ligne.list</field>
+        <field name="model">chantrea.equilibrage.ligne</field>
+        <field name="arch" type="xml">
+            <list string="Stock balancing gains" create="0" edit="0">
+                <field name="equilibrage_id"/>
+                <field name="date_recue"/>
+                <field name="source_id"/>
+                <field name="destination_id"/>
+                <field name="motif"/>
+                <field name="product_id"/>
+                <field name="lot_id" optional="show"/>
+                <field name="quantite_recue"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="perte_evitee" sum="Total"/>
+                <field name="achat_evite" sum="Total"/>
+                <field name="gain" sum="Total"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="equilibrage_ligne_view_pivot" model="ir.ui.view">
+        <field name="name">chantrea.equilibrage.ligne.pivot</field>
+        <field name="model">chantrea.equilibrage.ligne</field>
+        <field name="arch" type="xml">
+            <pivot string="Stock balancing gains" sample="1">
+                <field name="date_recue" interval="month" type="row"/>
+                <field name="motif" type="col"/>
+                <field name="gain" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="equilibrage_ligne_view_search" model="ir.ui.view">
+        <field name="name">chantrea.equilibrage.ligne.search</field>
+        <field name="model">chantrea.equilibrage.ligne</field>
+        <field name="arch" type="xml">
+            <search string="Stock balancing gains">
+                <field name="product_id"/>
+                <field name="source_id"/>
+                <field name="destination_id"/>
+                <filter string="Saved from expiry" name="perte" domain="[('perte_evitee', '>', 0)]"/>
+                <filter string="Purchases avoided" name="achat" domain="[('achat_evite', '>', 0)]"/>
+                <separator/>
+                <filter string="Received on" name="date_recue" date="date_recue"/>
+                <group>
+                    <filter string="Reason" name="par_motif" context="{'group_by': 'motif'}"/>
+                    <filter string="From pharmacy" name="par_source" context="{'group_by': 'source_id'}"/>
+                    <filter string="To pharmacy" name="par_destination" context="{'group_by': 'destination_id'}"/>
+                    <filter string="Month" name="par_mois" context="{'group_by': 'date_recue:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_equilibrage_gains" model="ir.actions.act_window">
+        <field name="name">Stock balancing gains</field>
+        <field name="res_model">chantrea.equilibrage.ligne</field>
+        <field name="view_mode">pivot,list</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'pivot', 'view_id': ref('equilibrage_ligne_view_pivot')}),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('equilibrage_ligne_view_list')})]"/>
+        <field name="search_view_id" ref="equilibrage_ligne_view_search"/>
+        <field name="domain">[('state', '=', 'recue')]</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No stock transfer received yet</p>
+            <p>Value at cost of the medicines received from another pharmacy: lots sold in time there instead of
+               expiring (« Saved from expiry », followed for six months), and medicines received instead of being
+               bought (« Purchases avoided »).</p>
+        </field>
+    </record>
+
+    <!-- Transferts d'une proposition : filtre de la liste des transferts. -->
+    <record id="stock_picking_view_search_equilibrage" model="ir.ui.view">
+        <field name="name">stock.picking.search.chantrea.equilibrage</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_internal_search"/>
+        <field name="arch" type="xml">
+            <field name="origin" position="after">
+                <field name="chantrea_equilibrage_id"/>
+            </field>
+        </field>
+    </record>
+</odoo>

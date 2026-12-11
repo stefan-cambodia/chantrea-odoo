@@ -23,6 +23,8 @@
               action="action_couverture_stock"/>
     <menuitem id="menu_risque_peremption" name="Expiry risk" parent="menu_registres_racine" sequence="6"
               action="action_risque_peremption"/>
+    <menuitem id="menu_equilibrage" name="Stock balancing" parent="menu_registres_racine" sequence="6"
+              action="action_equilibrage"/>
     <menuitem id="menu_destructions" name="Destruction reports" parent="menu_registres_racine" sequence="8"
               action="action_destructions"/>
     <menuitem id="menu_rappels" name="Lot recalls" parent="menu_registres_racine" sequence="7"
@@ -50,6 +52,8 @@
               action="action_valeur_stock" groups="stock.group_stock_manager"/>
     <menuitem id="menu_rapport_delivrances" name="Prescriptions and exceptions" parent="menu_rapports_racine"
               sequence="30" action="action_rapport_delivrances"/>
+    <menuitem id="menu_equilibrage_gains" name="Stock balancing gains" parent="menu_rapports_racine" sequence="43"
+              action="action_equilibrage_gains"/>
     <menuitem id="menu_pertes" name="Losses" parent="menu_rapports_racine" sequence="42"
               action="action_pertes"/>
     <menuitem id="menu_ecarts_inventaire" name="Stock variances" parent="menu_rapports_racine" sequence="44"

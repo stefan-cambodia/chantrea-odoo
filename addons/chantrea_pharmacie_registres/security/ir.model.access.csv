@@ -24,3 +24,7 @@ access_rappel_vente_pharmacien,chantrea.rappel.vente pharmacien,model_chantrea_r
 access_effet_indesirable_pharmacien,chantrea.effet.indesirable pharmacien,model_chantrea_effet_indesirable,chantrea_pharmacie.groupe_pharmacien,1,1,1,1
 access_depot_banque_pharmacien,chantrea.depot.banque pharmacien,model_chantrea_depot_banque,chantrea_pharmacie.groupe_pharmacien,1,1,1,1
 access_valeur_stock_manager,chantrea.valeur.stock manager du stock,model_chantrea_valeur_stock,stock.group_stock_manager,1,0,0,0
+access_equilibrage_pharmacien,chantrea.equilibrage pharmacien,model_chantrea_equilibrage,chantrea_pharmacie.groupe_pharmacien,1,0,0,0
+access_equilibrage_manager,chantrea.equilibrage manager,model_chantrea_equilibrage,chantrea_pharmacie.groupe_manager,1,1,0,0
+access_equilibrage_ligne_pharmacien,chantrea.equilibrage.ligne pharmacien,model_chantrea_equilibrage_ligne,chantrea_pharmacie.groupe_pharmacien,1,0,0,0
+access_equilibrage_ligne_manager,chantrea.equilibrage.ligne manager,model_chantrea_equilibrage_ligne,chantrea_pharmacie.groupe_manager,1,1,0,0

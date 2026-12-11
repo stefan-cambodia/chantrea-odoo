@@ -26,3 +26,7 @@ class ResConfigSettings(models.TransientModel):
                                                readonly=False)
     chantrea_depots_depuis = fields.Date(related="company_id.root_id.chantrea_depots_depuis", readonly=False)
     chantrea_depot_seuil = fields.Float(related="company_id.root_id.chantrea_depot_seuil", readonly=False)
+    chantrea_equilibrage_garde = fields.Integer(related="company_id.root_id.chantrea_equilibrage_garde",
+                                                readonly=False)
+    chantrea_equilibrage_seuil = fields.Float(related="company_id.root_id.chantrea_equilibrage_seuil",
+                                              readonly=False)
