@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 02:50+0000\n"
-"PO-Revision-Date: 2026-12-06 02:50+0000\n"
+"POT-Creation-Date: 2026-12-11 22:44+0000\n"
+"PO-Revision-Date: 2026-12-11 22:44+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -296,7 +296,9 @@ msgstr ""
 #: model_terms:ir.actions.act_window,help:chantrea_pharmacie_registres.action_ventes_a_verifier
 msgid ""
 "A till sale that breaks a pharmacy rule (prescription medicine without a prescription, expired or\n"
-"               recalled lot, unchecked approval…) is kept and appears here, with the reason on the sale."
+"               recalled lot, unchecked approval…) is kept and appears here, grouped by reason. Select sales and\n"
+"               « Mark as checked » with a conclusion: the responsible pharmacist or a manager checks them, never\n"
+"               the person who made or approved the sale."
 msgstr ""
 
 #. module: chantrea_pharmacie_registres
@@ -352,6 +354,11 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.inventaire_ligne_view_search
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.inventaire_ligne_view_search_analyse
 msgid "ABC class"
+msgstr ""
+
+#. module: chantrea_pharmacie_registres
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.remises_retours_view_search
+msgid "Abandoned tickets"
 msgstr ""
 
 #. module: chantrea_pharmacie_registres
@@ -2333,7 +2340,7 @@ msgstr ""
 
 #. module: chantrea_pharmacie_registres
 #: model_terms:ir.actions.act_window,help:chantrea_pharmacie_registres.action_remises_retours
-msgid "No discount, refund or deleted line"
+msgid "No discount, refund, deleted line or abandoned ticket"
 msgstr ""
 
 #. module: chantrea_pharmacie_registres
@@ -3584,7 +3591,8 @@ msgstr ""
 #. module: chantrea_pharmacie_registres
 #: model_terms:ir.actions.act_window,help:chantrea_pharmacie_registres.action_remises_retours
 msgid ""
-"Sales with a discount, refunds and lines deleted before payment, by employee. Above the limit of\n"
+"Sales with a discount, refunds, lines deleted before payment and tickets deleted at the till with\n"
+"               products on them (abandoned tickets), by employee. Above the limit of\n"
 "               the settings, a pharmacist approves at the till; otherwise the sale is flagged « To check »."
 msgstr ""
 

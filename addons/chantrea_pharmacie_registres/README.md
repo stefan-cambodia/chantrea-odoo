@@ -11,6 +11,8 @@ pharmaciens et aux managers ; chacun ne voit que ses pharmacies.
   la caisse est retrouvée (même pharmacie, n°, prescripteur — casse et espaces près — et date) ou créée :
   patient, prescripteur, établissement, photo, pharmacien, médicaments délivrés (lots, posologie) et ventes.
   Une ordonnance peut aussi être saisie au back-office.
+- *Sales to check* (lot 25, D119) : un écart par ligne (`chantrea.vente.ecart`), groupé par cause ; filtres
+  « To check », « Late », « Checked » ; sélection puis « Mark as checked » (voir `chantrea_pharmacie_pos`).
 - *Dispensings* : toutes les délivrances (ordonnances et dérogations) ; *Exceptions journal* : les
   dérogations, avec leur motif et le pharmacien qui les a validées.
 
@@ -155,7 +157,7 @@ pharmaciens et aux managers ; chacun ne voit que ses pharmacies.
 - **Stock variances** : démarque constatée aux comptages (voir ci-dessus).
 - **Cash differences** : écarts de caisse des sessions clôturées, par pharmacie, caisse, mois,
   responsable ; **KHQR payments** : paiements KHQR à vérifier ; **Discounts and refunds** : remises,
-  retours et lignes effacées par employé, accord du pharmacien (lot 11).
+  retours, lignes effacées et tickets abandonnés (lot 25, D123) par employé, accord du pharmacien (lot 11).
 - Tableau de bord : cartes des pharmacies (caisses, ventes du jour, sessions ouvertes, lots bientôt périmés,
   lots périmés en stock, licence).
 

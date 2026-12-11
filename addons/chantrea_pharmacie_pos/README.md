@@ -86,6 +86,10 @@ allergies sont lues par la caisse pour l'alerte ; rien d'autre n'y est chargé.
   validation vérifié par le serveur, jeton lié à la vente ; hors ligne, son PIN, signalé. Une ligne
   saisie puis effacée avant le paiement est journalisée avec la vente. Chaque lundi, un employé dont
   les retours dépassent 5 % de ses ventes (réglage) est signalé aux managers.
+- **Tickets abandonnés** (lot 25, D123) : un ticket supprimé avec des articles (ou des lignes déjà effacées)
+  devient une vente **annulée** marquée « Abandoned ticket » (heure, employé, articles, montant), envoyée par la
+  file de la caisse : tout de suite en ligne, au retour du réseau hors ligne (`static/src/js/tickets_abandonnes.js`).
+  Pas de stock ni de contrôle ; elle apparaît dans *Discounts and refunds* (filtre « Abandoned tickets »).
 - **KHQR** (D60) : un paiement confirmé à la main que Bakong ne connaît pas la nuit suivante arrive
   au pharmacien responsable.
 
@@ -93,12 +97,24 @@ allergies sont lues par la caisse pour l'alerte ; rien d'autre n'y est chargé.
 
 La vente n'est **jamais refusée** (elle est payée). Les écarts aux règles **en vigueur** (selon les
 réglages ci-dessous) sont notés sur la commande (bandeau rouge et onglet « Pharmacy check » avec les
-délivrances ; colonne et filtre « To check » de la liste ; menu *Pharmacies › Prescriptions › Sales to check*
-de `chantrea_pharmacie_registres`), dans son historique, et une activité est créée pour le pharmacien
-responsable sur la fiche de la pharmacie : médicament sur ordonnance sans délivrance, stupéfiant sur
+délivrances ; colonne et filtres « To check », « Late », « Checked » de la liste), dans son historique, et
+**une ligne par écart, avec sa cause** (`chantrea.vente.ecart`, lot 25, D119 : ordonnance, lot, remise ou
+retour, tarif pro, crédit, pharmacien pointé, tiers payant, commande à distance, fidélité, autre) : menu
+*Pharmacies › Prescriptions › Sales to check* de `chantrea_pharmacie_registres`, groupé par cause. Plus
+d'activité par vente (D121) : le nombre de ventes à vérifier est sur le tableau de bord et dans le résumé
+quotidien. Écarts relevés : médicament sur ordonnance sans délivrance, stupéfiant sur
 dérogation, validation par un non-pharmacien, ordonnance incomplète, dérogation sans motif, lot périmé,
 rappelé ou inconnu, visa invalide en mode « blocage », remise au-delà du plafond ou retour sans accord d'un
 pharmacien, accord non vérifié par le serveur.
+
+**Vérification** (lot 25, D120-D122) : bouton « Mark as checked » de la vente, ou plusieurs ventes de la liste
+(action « Mark sales as checked ») ; conclusion (justifiée, corrigée, signalée) et commentaire, notés dans
+l'historique. La vérifient le **pharmacien responsable** de la pharmacie ou un **manager**, jamais un utilisateur
+impliqué (vendeur, approbateur d'une remise, d'un crédit, d'une délivrance, employé de la période sans
+pharmacien) : `_chantrea_peut_verifier`. Non vérifiée après 3 jours (réglage « Sales to check: late after »),
+la vente est **en retard** : signalée aux managers dans le résumé quotidien. Les champs de vérification ne
+viennent jamais de la caisse. Migration `19.0.1.0.1` : écarts repris des ventes déjà signalées (cause retrouvée
+en refaisant le contrôle), activités « Check the sale » closes.
 
 ## Configuration
 
@@ -129,7 +145,8 @@ Second audit (`docs/pharmacy/AUDIT_SECURITE.md`) :
 `scripts/tests.sh --profil pharmacie` : chargement des données, ventes reçues (délivrances, écarts,
 brouillon renvoyé), règles JavaScript (Node), et quatre **tours** dans Chrome (image de test) : vente
 libre, vente sur ordonnance validée par PIN, vente sans ordonnance et par boîte, paiement mixte
-dollars + riels.
+dollars + riels. `test_verification.py` (lot 25) : causes, droits de vérification, retards, tickets abandonnés ;
+tour `ChantreaPharmacieTicketAbandonne` (ticket supprimé hors ligne, reçu au retour du réseau).
 
 ## Limites connues
 

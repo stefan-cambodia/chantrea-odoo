@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 03:20+0000\n"
-"PO-Revision-Date: 2026-12-06 03:20+0000\n"
+"POT-Creation-Date: 2026-12-11 22:44+0000\n"
+"PO-Revision-Date: 2026-12-11 22:44+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -192,6 +192,11 @@ msgstr ""
 
 #. module: chantrea_pharmacie_pos
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_pos.pos_order_view_form
+msgid "<strong>Checked: </strong>"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_pos.pos_order_view_form
 msgid "<strong>To check: </strong>"
 msgstr ""
 
@@ -224,6 +229,32 @@ msgid ""
 "A pharmacist must approve this medicine, but no pharmacist is set up on this"
 " till (employees with « Pharmacist » ticked, and « Log in with Employees » "
 "enabled)."
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_pos.res_config_settings_view_form
+msgid ""
+"A pharmacist or a manager checks each sale flagged by the server (Pharmacies"
+" › Prescriptions › Sales to check). Not checked after this many days: "
+"reported to the managers in the daily summary."
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,help:chantrea_pharmacie_pos.field_res_company__chantrea_verification_delai
+#: model:ir.model.fields,help:chantrea_pharmacie_pos.field_res_config_settings__chantrea_verification_delai
+msgid ""
+"A sale to check that nobody has checked after this many days is late: it is "
+"reported to the pharmacies managers in the daily summary. 0: never late."
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_order__chantrea_abandon_le
+msgid "Abandoned on"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_order__chantrea_abandon
+msgid "Abandoned ticket"
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
@@ -375,6 +406,7 @@ msgstr ""
 #: code:addons/chantrea_pharmacie_pos/static/src/xml/cloture.xml:0
 #: code:addons/chantrea_pharmacie_pos/static/src/xml/conditionnements.xml:0
 #: code:addons/chantrea_pharmacie_pos/static/src/xml/delivrance.xml:0
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_pos.verification_vente_view_form
 msgid "Cancel"
 msgstr ""
 
@@ -402,9 +434,32 @@ msgid "Check before selling"
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_order__chantrea_verification_note
+msgid "Check comment"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_vente_ecart__verifiee
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_order__chantrea_verifiee
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_pos.pos_order_view_search
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_pos.vente_ecart_view_search
+msgid "Checked"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_order__chantrea_verifie_par_id
+msgid "Checked by"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
 #. odoo-python
 #: code:addons/chantrea_pharmacie_pos/models/pos_order.py:0
-msgid "Check the sale %s"
+msgid "Checked by %(user)s: %(conclusion)s. %(note)s"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_order__chantrea_verifie_le
+msgid "Checked on"
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
@@ -466,13 +521,26 @@ msgid ""
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_verification_vente__note
+msgid "Comment"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
 #: model:ir.model,name:chantrea_pharmacie_pos.model_res_company
 msgid "Companies"
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_delivrance__company_id
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_vente_ecart__company_id
 msgid "Company"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_vente_ecart__conclusion
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_verification_vente__conclusion
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_order__chantrea_conclusion
+msgid "Conclusion"
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
@@ -524,13 +592,28 @@ msgid ""
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_pos.selection__chantrea_verification_vente__conclusion__corrigee
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_pos.selection__pos_order__chantrea_conclusion__corrigee
+msgid "Corrected"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_delivrance__create_uid
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_vente_ecart__create_uid
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_verification_vente__create_uid
 msgid "Created by"
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_delivrance__create_date
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_vente_ecart__create_date
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_verification_vente__create_date
 msgid "Created on"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_vente_ecart__currency_id
+msgid "Currency"
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
@@ -539,8 +622,24 @@ msgid "Customer"
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_pos.selection__chantrea_vente_ecart__cause__credit
+msgid "Customer credit"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_vente_ecart__date
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_pos.vente_ecart_view_search
+msgid "Date"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_order__chantrea_nb_lignes_effacees
 msgid "Deleted lines"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_vente_ecart__texte
+msgid "Detail"
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
@@ -568,6 +667,11 @@ msgid ""
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_pos.selection__chantrea_vente_ecart__cause__remise
+msgid "Discount or refund"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
 #. odoo-python
 #: code:addons/chantrea_pharmacie_pos/models/pos_order.py:0
 msgid ""
@@ -591,6 +695,11 @@ msgstr ""
 #. module: chantrea_pharmacie_pos
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_pos.res_config_settings_view_form
 msgid "Discounts and refunds"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_pos.selection__chantrea_vente_ecart__cause__delivrance
+msgid "Dispensing"
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
@@ -627,6 +736,8 @@ msgstr ""
 #. module: chantrea_pharmacie_pos
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_delivrance__display_name
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_pharmacie__display_name
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_vente_ecart__display_name
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_verification_vente__display_name
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_hr_employee__display_name
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_hr_employee_public__display_name
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_config__display_name
@@ -687,6 +798,8 @@ msgstr ""
 
 #. module: chantrea_pharmacie_pos
 #: model:ir.model,name:chantrea_pharmacie_pos.model_hr_employee
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_vente_ecart__employe_id
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_pos.vente_ecart_view_search
 msgid "Employee"
 msgstr ""
 
@@ -852,6 +965,8 @@ msgstr ""
 #. module: chantrea_pharmacie_pos
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_delivrance__id
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_pharmacie__id
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_vente_ecart__id
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_verification_vente__id
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_hr_employee__id
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_hr_employee_public__id
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_config__id
@@ -872,6 +987,20 @@ msgstr ""
 msgid ""
 "In Cambodia prescriptions are often not presented: by default the till "
 "offers to record one, without blocking the sale."
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_pos.selection__chantrea_verification_vente__conclusion__justifiee
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_pos.selection__pos_order__chantrea_conclusion__justifiee
+msgid "Justified"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,help:chantrea_pharmacie_pos.field_chantrea_verification_vente__conclusion
+msgid ""
+"Justified: the sale was right (emergency, known patient…). Corrected: the "
+"error was put right (stock, refund, prescription added…). Reported: passed "
+"on to the manager or the authorities."
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
@@ -943,12 +1072,24 @@ msgstr ""
 
 #. module: chantrea_pharmacie_pos
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_delivrance__write_uid
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_vente_ecart__write_uid
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_verification_vente__write_uid
 msgid "Last Updated by"
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_delivrance__write_date
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_vente_ecart__write_date
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_verification_vente__write_date
 msgid "Last Updated on"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_vente_ecart__en_retard
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_order__chantrea_en_retard
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_pos.pos_order_view_search
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_pos.vente_ecart_view_search
+msgid "Late"
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
@@ -971,6 +1112,7 @@ msgstr ""
 #. module: chantrea_pharmacie_pos
 #. odoo-javascript
 #: code:addons/chantrea_pharmacie_pos/static/src/xml/etiquettes.xml:0
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_pos.selection__chantrea_vente_ecart__cause__lot
 msgid "Lot"
 msgstr ""
 
@@ -1003,6 +1145,26 @@ msgstr ""
 #. module: chantrea_pharmacie_pos
 #: model:ir.model,name:chantrea_pharmacie_pos.model_stock_lot
 msgid "Lot/Serial"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_pos.selection__chantrea_vente_ecart__cause__fidelite
+msgid "Loyalty"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#. odoo-python
+#: code:addons/chantrea_pharmacie_pos/models/pos_order.py:0
+#: model:ir.actions.server,name:chantrea_pharmacie_pos.action_verifier_ventes
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_pos.pos_order_view_form
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_pos.vente_ecart_view_list
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_pos.verification_vente_view_form
+msgid "Mark as checked"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model,name:chantrea_pharmacie_pos.model_chantrea_verification_vente
+msgid "Mark sales as checked"
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
@@ -1126,6 +1288,17 @@ msgid "No pharmacist"
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_pos.selection__chantrea_vente_ecart__cause__pharmacien
+msgid "No pharmacist checked in"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#. odoo-python
+#: code:addons/chantrea_pharmacie_pos/models/pos_order.py:0
+msgid "None of these sales is waiting to be checked."
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_order_line__chantrea_poso_midi
 msgid "Noon"
 msgstr ""
@@ -1157,6 +1330,11 @@ msgstr ""
 #. module: chantrea_pharmacie_pos
 #: model:ir.model.fields.selection,name:chantrea_pharmacie_pos.selection__res_company__chantrea_police_ticket__serif
 msgid "Noto Serif Khmer"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_verification_vente__nombre
+msgid "Number of sales"
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
@@ -1226,6 +1404,14 @@ msgstr ""
 
 #. module: chantrea_pharmacie_pos
 #. odoo-python
+#: code:addons/chantrea_pharmacie_pos/models/pos_order.py:0
+msgid ""
+"Only the responsible pharmacist of %(pharmacy)s or a manager checks the sale"
+" %(sale)s."
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#. odoo-python
 #: code:addons/chantrea_pharmacie_pos/models/hr_employee.py:0
 msgid "Only till users can check a pharmacist's code."
 msgstr ""
@@ -1243,6 +1429,11 @@ msgstr ""
 #. module: chantrea_pharmacie_pos
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_delivrance__line_ids
 msgid "Order lines"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_pos.selection__chantrea_vente_ecart__cause__autre
+msgid "Other"
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
@@ -1304,8 +1495,10 @@ msgstr ""
 #. module: chantrea_pharmacie_pos
 #: model:ir.model,name:chantrea_pharmacie_pos.model_chantrea_pharmacie
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_delivrance__pharmacie_id
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_vente_ecart__pharmacie_id
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_order__chantrea_pharmacie_id
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_session__chantrea_pharmacie_id
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_pos.vente_ecart_view_search
 msgid "Pharmacy"
 msgstr ""
 
@@ -1327,6 +1520,7 @@ msgstr ""
 
 #. module: chantrea_pharmacie_pos
 #: model:ir.model.fields,help:chantrea_pharmacie_pos.field_chantrea_delivrance__pharmacie_id
+#: model:ir.model.fields,help:chantrea_pharmacie_pos.field_chantrea_vente_ecart__pharmacie_id
 #: model:ir.model.fields,help:chantrea_pharmacie_pos.field_pos_order__chantrea_pharmacie_id
 #: model:ir.model.fields,help:chantrea_pharmacie_pos.field_pos_session__chantrea_pharmacie_id
 msgid "Pharmacy of the branch this till belongs to."
@@ -1520,6 +1714,11 @@ msgid "Product"
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_pos.selection__chantrea_vente_ecart__cause__tarif
+msgid "Professional pricelist"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
 #: model:ir.model,name:chantrea_pharmacie_pos.model_hr_employee_public
 msgid "Public Employee"
 msgstr ""
@@ -1532,6 +1731,8 @@ msgstr ""
 #. module: chantrea_pharmacie_pos
 #. odoo-javascript
 #: code:addons/chantrea_pharmacie_pos/static/src/xml/delivrance.xml:0
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_vente_ecart__cause
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_pos.vente_ecart_view_search
 msgid "Reason"
 msgstr ""
 
@@ -1545,6 +1746,11 @@ msgstr ""
 #: code:addons/chantrea_pharmacie_pos/static/src/xml/delivrance.xml:0
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_delivrance__motif_derogation
 msgid "Reason for the exception"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_order__chantrea_ecart_ids
+msgid "Reasons to check"
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
@@ -1598,6 +1804,17 @@ msgid "Refunds of %(employee)s: %(share)s %% of their sales"
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_pos.selection__chantrea_vente_ecart__cause__distance
+msgid "Remote order"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_pos.selection__chantrea_verification_vente__conclusion__signalee
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_pos.selection__pos_order__chantrea_conclusion__signalee
+msgid "Reported"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
 #: model:ir.model.fields.selection,name:chantrea_pharmacie_pos.selection__res_company__chantrea_ordonnance_mode__obligatoire
 msgid "Required"
 msgstr ""
@@ -1646,9 +1863,35 @@ msgid "Riels for 1 US dollar, used when the till rate is fixed."
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_vente_ecart__order_id
+msgid "Sale"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
 #. odoo-javascript
 #: code:addons/chantrea_pharmacie_pos/static/src/js/caisse_pharmacie.js:0
 msgid "Sale refused"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model,name:chantrea_pharmacie_pos.model_chantrea_vente_ecart
+msgid "Sale to check: reason"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_verification_vente__order_ids
+msgid "Sales"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_pos.res_config_settings_view_form
+msgid "Sales to check"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_res_company__chantrea_verification_delai
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_res_config_settings__chantrea_verification_delai
+msgid "Sales to check: late after (days)"
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
@@ -1713,6 +1956,11 @@ msgid ""
 "The employee who closed the till confirmed with their validation code "
 "(checked by the server). Otherwise: the employee logged in at the till, with"
 " the till PIN only."
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,help:chantrea_pharmacie_pos.field_chantrea_vente_ecart__employe_id
+msgid "The employee who uses the cash register."
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
@@ -1781,6 +2029,11 @@ msgid ""
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_pos.selection__chantrea_vente_ecart__cause__tiers
+msgid "Third-party payer"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
 #. odoo-python
 #: code:addons/chantrea_pharmacie_pos/models/hr_employee.py:0
 msgid "This employee cannot approve dispensings here."
@@ -1817,6 +2070,13 @@ msgid "This session is already closed."
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,help:chantrea_pharmacie_pos.field_pos_order__chantrea_abandon
+msgid ""
+"Ticket deleted at the till with products on it (or lines already deleted): "
+"kept as a cancelled sale."
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
 #: model:ir.model.fields.selection,name:chantrea_pharmacie_pos.selection__res_company__chantrea_validation_serveur__non
 msgid "Till PIN only (not recommended)"
 msgstr ""
@@ -1829,7 +2089,15 @@ msgstr ""
 #. module: chantrea_pharmacie_pos
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_order__chantrea_a_verifier
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_pos.pos_order_view_search
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_pos.vente_ecart_view_search
 msgid "To check"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,help:chantrea_pharmacie_pos.field_chantrea_vente_ecart__en_retard
+#: model:ir.model.fields,help:chantrea_pharmacie_pos.field_pos_order__chantrea_en_retard
+msgid ""
+"To check, and not checked after the number of days set in the settings."
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
@@ -1842,6 +2110,11 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/chantrea_pharmacie_pos/static/src/js/delivrance_dialog.js:0
 msgid "Too many wrong codes: this pharmacist is blocked for 15 minutes."
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_vente_ecart__montant
+msgid "Total"
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
@@ -1920,6 +2193,11 @@ msgid ""
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_pos.verification_vente_view_form
+msgid "What was found, what was done"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
 #. odoo-javascript
 #: code:addons/chantrea_pharmacie_pos/static/src/js/cloture_dialog.js:0
 msgid "Who closes the till?"
@@ -1941,6 +2219,13 @@ msgstr ""
 #. module: chantrea_pharmacie_pos
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_hr_employee__chantrea_validation_echecs
 msgid "Wrong validation codes"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#. odoo-python
+#: code:addons/chantrea_pharmacie_pos/models/pos_order.py:0
+msgid ""
+"You made the sale %s or approved part of it: another manager checks it."
 msgstr ""
 
 #. module: chantrea_pharmacie_pos

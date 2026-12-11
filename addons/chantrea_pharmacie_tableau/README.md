@@ -35,7 +35,8 @@ n'a que l'an dernier.
 vendable), à commander (lot 7), lots périmés hors quarantaine, lots bientôt périmés, valeur à risque
 de péremption, rappels en cours, espèces à déposer. **Points d'attention** : lots périmés en stock,
 rappels, licence à renouveler ou expirée, ruptures, comptages à approuver, stupéfiants pas comptés
-depuis plus de 31 jours, clôtures à expliquer, espèces au-delà du seuil de dépôt.
+depuis plus de 31 jours, clôtures à expliquer, espèces au-delà du seuil de dépôt, ventes à vérifier (en rouge
+s'il y en a en retard, lot 25, D122) — repris dans le résumé quotidien des alertes.
 
 Graphique : chiffre d'affaires hors taxes des 13 mois qui finissent avec la période, par pharmacie.
 Les mois finis depuis plus d'un mois sont gardés (`chantrea.tableau.mois`, écrit par la page en sudo) :
