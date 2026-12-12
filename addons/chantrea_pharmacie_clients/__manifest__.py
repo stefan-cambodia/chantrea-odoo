@@ -12,9 +12,11 @@
     "depends": ["chantrea_pharmacie_pos", "mail"],
     "data": [
         "report/releve.xml",
+        "report/rapport_cloture.xml",
         "data/mail_template.xml",
         "data/ir_cron.xml",
         "views/res_partner_views.xml",
+        "views/pos_order_views.xml",
         "views/product_pricelist_views.xml",
         "views/res_config_settings_views.xml",
         "views/menus.xml",
@@ -22,6 +24,7 @@
     "assets": {
         "point_of_sale._assets_pos": [
             "chantrea_pharmacie_clients/static/src/js/**/*",
+            "chantrea_pharmacie_clients/static/src/xml/**/*",
         ],
         "web.assets_tests": [
             "chantrea_pharmacie_clients/static/tests/tours/**/*",

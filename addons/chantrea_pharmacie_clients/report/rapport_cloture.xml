@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Rapport de clôture (D58) : règlements de dettes à part des ventes (lot 30, D137). -->
+    <template id="rapport_cloture" inherit_id="chantrea_caisse.rapport_cloture">
+        <xpath expr="//tr[td[contains(., 'Discounts given')]]" position="after">
+            <tr t-if="d.get('nb_reglements')"><td>ការទូទាត់បំណុល / Debt payments (<span t-out="d['nb_reglements']"/>)</td>
+                <td class="text-end" t-out="d['total_reglements']" t-options="usd"/></tr>
+        </xpath>
+    </template>
+</odoo>

@@ -75,6 +75,29 @@
                                 </tbody>
                             </table>
                         </t>
+                        <t t-if="r['reglements']">
+                            <h5>ការទូទាត់ដែលបានទទួល (60 ថ្ងៃចុងក្រោយ) / Payments received (last 60 days)</h5>
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr>
+                                        <th>លេខ / Number</th>
+                                        <th>កាលបរិច្ឆេទ / Date</th>
+                                        <th>ឱសថស្ថាន / Pharmacy</th>
+                                        <th>វិក្កយបត្រដែលបានបង់ / Invoices paid</th>
+                                        <th class="text-end">ចំនួនទឹកប្រាក់ / Amount</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="r['reglements']" t-as="p">
+                                        <td t-out="p['numero']"/>
+                                        <td t-out="p['date'].strftime('%d/%m/%Y')"/>
+                                        <td t-out="p['pharmacie']"/>
+                                        <td t-out="p['factures'] or '—'"/>
+                                        <td class="text-end" t-out="p['montant']" t-options="{'widget': 'monetary', 'display_currency': devise}"/>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </t>
                         <table class="table table-sm table-borderless w-auto ms-auto">
                             <tr>
                                 <td>ត្រូវបង់សរុប / Total owed</td>

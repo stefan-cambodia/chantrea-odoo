@@ -46,6 +46,8 @@ class PosOrder(models.Model):
                     note=Markup("<p>%s</p>") % str(erreur))
                 _logger.warning("Pharmacie %s : ventes à crédit de %s non facturées : %s",
                                 caisse.chantrea_pharmacie_id.name, client.display_name, erreur)
+        # Ventes réglées à la caisse avant d'être facturées : le crédit du règlement est lettré sur la facture (D136).
+        self.env["account.move.line"]._chantrea_lettrer_credits_reglements(factures)
         return factures
 
     @api.model
@@ -96,11 +98,20 @@ class ResPartner(models.Model):
                            "montant": signe * facture.amount_total, "reste": signe * facture.amount_residual,
                            "retard": max((aujourdhui - echeance).days, 0) if echeance else 0})
         ventes = self.env["pos.order"]._chantrea_credits_a_facturer(partenaires=client)
+        # Règlements reçus aux caisses ces 60 derniers jours (D137) ; le total dû en tient compte, lettrés ou non.
+        reglements = self.env["pos.order"].sudo().search([
+            ("chantrea_reglement", "=", True), ("partner_id", "child_of", client.id),
+            ("state", "in", ("paid", "done", "invoiced")),
+            ("date_order", ">=", fields.Datetime.subtract(fields.Datetime.now(), days=60))], order="date_order")
         return {
             "client": client, "date": aujourdhui, "factures": lignes,
             "ventes": [{"numero": v.pos_reference or v.name, "date": v.date_order, "pharmacie": v.chantrea_pharmacie_id.name,
                         "montant": v.chantrea_credit} for v in ventes],
-            "total": round(sum(l["reste"] for l in lignes) + sum(ventes.mapped("chantrea_credit")), 2),
+            "reglements": [{"numero": r.pos_reference or r.name, "date": r.date_order,
+                            "pharmacie": r.chantrea_pharmacie_id.name, "montant": r.chantrea_reglement_montant,
+                            "factures": ", ".join(r.chantrea_reglement_facture_ids.mapped("name"))}
+                           for r in reglements],
+            "total": client._chantrea_dettes()["total"],
             "en_retard": round(sum(l["reste"] for l in lignes if l["retard"] > 0), 2),
             "devise": self.env.company.currency_id,
         }

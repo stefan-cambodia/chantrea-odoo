@@ -140,6 +140,13 @@ LIBELLES = {
     "Pharmacist": {"fr": "Pharmacien", "ru": "Фармацевт", "zh": "药剂师"},
     "Dispensed without prescription": {"fr": "Délivré sans ordonnance", "ru": "Отпущено без рецепта",
                                        "zh": "无处方发药"},
+    # Reçu d'un règlement de dette (chantrea_pharmacie_clients, lot 30)
+    "Debt payment": {"fr": "Règlement de dette", "ru": "Погашение долга", "zh": "还款"},
+    "Credit sales not yet invoiced": {"fr": "Ventes à crédit pas encore facturées",
+                                      "ru": "Продажи в кредит, ещё не выставленные в счёт", "zh": "尚未开票的赊销"},
+    "paid": {"fr": "payé", "ru": "оплачено", "zh": "已付"},
+    "still due": {"fr": "reste dû", "ru": "остаток", "zh": "尚欠"},
+    "Still owed in total": {"fr": "Reste dû au total", "ru": "Общий остаток долга", "zh": "总计尚欠"},
     # Noms de taxes du plan comptable cambodgien (l10n_kh) qu'Odoo ne traduit pas dans toutes ces langues.
     "VAT 10%": {"fr": "TVA 10 %", "ru": "НДС 10%", "zh": "增值税 10%"},
 }

@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="chantrea_pharmacie_clients.ReglementDialog">
+        <Dialog title.translate="Settle a debt" size="'lg'">
+            <p class="mb-2"><strong t-esc="props.client.name"/> — <t t-esc="format(props.dettes.total)"/> owed in all pharmacies</p>
+            <table class="table table-sm align-middle chantrea-reglement">
+                <thead>
+                    <tr>
+                        <th/>
+                        <th>Invoice</th>
+                        <th>Pharmacy</th>
+                        <th>Due</th>
+                        <th class="text-end">Still due</th>
+                        <th class="text-end">Paid now</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr t-foreach="lignes" t-as="dette" t-key="dette.id" role="button" t-on-click="() => this.basculer(dette)">
+                        <td><input type="checkbox" class="form-check-input" t-att-checked="etat.choisies[dette.id]"/></td>
+                        <td t-esc="dette.nom"/>
+                        <td t-esc="dette.pharmacie"/>
+                        <td>
+                            <t t-esc="dette.echeance or ''"/>
+                            <span t-if="dette.retard" class="badge text-bg-danger ms-1"><t t-esc="dette.retard"/> d</span>
+                        </td>
+                        <td class="text-end" t-esc="format(dette.reste)"/>
+                        <td class="text-end fw-bold" t-esc="repartition[dette.id] ? format(repartition[dette.id].paye) : ''"/>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="d-flex align-items-center gap-2">
+                <label for="chantrea_reglement_montant" class="fw-bold">Amount paid</label>
+                <input id="chantrea_reglement_montant" type="text" inputmode="decimal" class="form-control w-auto"
+                       t-model="etat.montant"/>
+                <span class="text-muted">at most <t t-esc="format(maximum)"/></span>
+            </div>
+            <div t-if="erreur" class="text-danger mt-2" t-esc="erreur"/>
+            <p class="small text-muted mt-2 mb-0">Next screen: take the money (cash or KHQR). The invoices are marked paid when the till is closed.</p>
+            <t t-set-slot="footer">
+                <button class="btn btn-primary" t-att-disabled="erreur" t-on-click="() => this.confirmer()">Take the payment</button>
+                <button class="btn btn-secondary" t-on-click="props.close">Cancel</button>
+            </t>
+        </Dialog>
+    </t>
+
+    <t t-name="chantrea_pharmacie_clients.ControlButtons" t-inherit="point_of_sale.ControlButtons" t-inherit-mode="extension">
+        <xpath expr="//SelectPartnerButton" position="after">
+            <button t-if="!props.showRemainingButtons and chantreaReglementPossible"
+                    class="btn btn-secondary btn-lg chantrea-reglement-bouton text-truncate"
+                    t-on-click="() => this.pos.chantreaReglerDette()">
+                <i class="fa fa-money me-1"/>Settle debt
+            </button>
+        </xpath>
+    </t>
+
+    <t t-name="chantrea_pharmacie_clients.OrderReceipt" t-inherit="point_of_sale.OrderReceipt" t-inherit-mode="extension">
+        <xpath expr="//OrderDisplay" position="after">
+            <div t-if="chantreaReglement" class="chantrea-ticket-reglement mt-2 pt-1" t-translation="off">
+                <div class="fw-bold"><span class="km-inline">ការទូទាត់បំណុល</span> / <span class="en-inline" t-esc="chantreaTr('Debt payment')"/></div>
+                <div t-foreach="chantreaReglement.lignes" t-as="ligne" t-key="ligne_index">
+                    <t t-esc="chantreaNomDette(ligne)"/>:
+                    <span class="km-inline">បានបង់</span> / <span class="en-inline" t-esc="chantreaTr('paid')"/> <t t-esc="formatCurrency(ligne.paye)"/>,
+                    <span class="km-inline">នៅសល់</span> / <span class="en-inline" t-esc="chantreaTr('still due')"/> <t t-esc="formatCurrency(ligne.reste)"/>
+                </div>
+                <div class="fw-bold">
+                    <span class="km-inline">នៅជំពាក់សរុប</span> / <span class="en-inline" t-esc="chantreaTr('Still owed in total')"/>:
+                    <t t-esc="formatCurrency(chantreaReglement.reste_total)"/>
+                </div>
+            </div>
+        </xpath>
+    </t>
+</templates>

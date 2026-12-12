@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Règlement d'une dette à la caisse (lot 30, D134) : factures choisies et montant. -->
+    <record id="pos_order_view_form" model="ir.ui.view">
+        <field name="name">pos.order.form.inherit.chantrea.pharmacie.clients</field>
+        <field name="model">pos.order</field>
+        <field name="inherit_id" ref="point_of_sale.view_pos_pos_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='payments']" position="before">
+                <page string="Debt payment" name="chantrea_reglement" invisible="not chantrea_reglement">
+                    <group>
+                        <field name="chantrea_reglement" invisible="1"/>
+                        <field name="chantrea_reglement_montant"/>
+                        <field name="chantrea_reglement_facture_ids" widget="many2many_tags"/>
+                        <field name="chantrea_reglement_factures" groups="base.group_no_one"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="pos_order_view_search" model="ir.ui.view">
+        <field name="name">pos.order.search.inherit.chantrea.pharmacie.clients</field>
+        <field name="model">pos.order</field>
+        <field name="inherit_id" ref="point_of_sale.view_pos_order_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='invoiced']" position="before">
+                <filter string="Debt payments" name="chantrea_reglements" domain="[('chantrea_reglement', '=', True)]"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

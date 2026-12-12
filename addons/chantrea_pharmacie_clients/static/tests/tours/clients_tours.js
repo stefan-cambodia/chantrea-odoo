@@ -48,3 +48,30 @@ registry.category("web_tour.tours").add("ChantreaClientsCredit", {
             ReceiptScreen.isShown(),
         ].flat(),
 });
+
+// Règlement d'une dette à la caisse (lot 30, D134) : facture de la clinique payée en partie, en espèces.
+registry.category("web_tour.tours").add("ChantreaClientsReglement", {
+    steps: () =>
+        [
+            Chrome.clickBtn("Open Register"),
+            PosHr.loginScreenIsShown(),
+            PosHr.login("Dara (caissier test)", "2222"),
+            Dialog.confirm("Open Register"),
+            ProductScreen.isShown(),
+            ProductScreen.clickPartnerButton(),
+            ProductScreen.clickCustomer("Clinique Sokha (test)"),
+            { content: "régler une dette", trigger: ".chantrea-reglement-bouton", run: "click" },
+            { content: "facture listée", trigger: ".modal .chantrea-reglement td:contains(INV/)" },
+            { content: "montant", trigger: ".modal #chantrea_reglement_montant", run: "edit 0.60" },
+            { content: "payé maintenant", trigger: ".modal .chantrea-reglement td.fw-bold:contains(0.60)" },
+            { content: "encaisser", trigger: ".modal-footer .btn-primary:contains(Take the payment)", run: "click" },
+            {
+                content: "espèces en dollars",
+                trigger: ".paymentmethods .button.paymentmethod:not(.chantrea-especes-riels) .payment-name:contains(Cash)",
+                run: "click",
+            },
+            PaymentScreen.clickValidate(),
+            ReceiptScreen.isShown(),
+            { content: "reçu du règlement", trigger: ".pos-receipt .chantrea-ticket-reglement:contains(Debt payment)" },
+        ].flat(),
+});

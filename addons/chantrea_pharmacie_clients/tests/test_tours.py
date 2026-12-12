@@ -41,3 +41,22 @@ class TestToursClients(CaissePharmacieCase, HttpCase):
         self.assertTrue(commande.chantrea_credit_verifie)
         self.assertFalse(commande.chantrea_a_verifier)
         self.assertFalse(commande.account_move, "facturation mensuelle par défaut : pas de facture à la vente")
+
+    def test_reglement_d_une_dette(self):
+        self.clinique.chantrea_plafond_credit = 100
+        societe = self.pp.company_id
+        facture = self.env["account.move"].with_company(societe).create({
+            "move_type": "out_invoice", "partner_id": self.clinique.id, "company_id": societe.id,
+            "invoice_line_ids": [(0, 0, {"product_id": self.paracetamol.id, "quantity": 20, "price_unit": 0.05,
+                                         "tax_ids": []})]})
+        facture.action_post()
+        self.start_tour(f"/pos/ui/{self.caisse.id}", "ChantreaClientsReglement", login="tour_clients")
+        self.env.invalidate_all()  # écrit par le navigateur
+        reglement = self.caisse.current_session_id.order_ids.filtered("chantrea_reglement")
+        self.assertEqual(reglement.partner_id, self.clinique)
+        self.assertEqual(reglement.chantrea_reglement_montant, 0.6)
+        self.assertEqual(reglement.chantrea_reglement_facture_ids, facture)
+        self.assertFalse(reglement.lines)
+        self.assertFalse(reglement.chantrea_a_verifier, reglement.chantrea_anomalie)
+        self.assertEqual(sum(reglement.payment_ids.filtered(lambda p: p.payment_method_id.is_cash_count).mapped(
+            "amount")), 0.6)

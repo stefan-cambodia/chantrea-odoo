@@ -6,3 +6,4 @@ from . import pos_config
 from . import pos_order
 from . import chantrea_pharmacie
 from . import facturation
+from . import reglement
