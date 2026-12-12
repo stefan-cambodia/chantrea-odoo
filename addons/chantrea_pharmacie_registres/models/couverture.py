@@ -144,37 +144,51 @@ class ChantreaCouvertureStock(models.Model):
              LEFT JOIN lieux depuis ON depuis.location_id = m.location_id AND depuis.pharmacie_id = li.pharmacie_id
                  WHERE m.state IN ('waiting', 'confirmed', 'partially_available', 'assigned') AND depuis.location_id IS NULL
                  GROUP BY li.pharmacie_id, m.product_id
+            ), valeurs AS (
+                -- Une ligne par source, regroupées ensuite : pas de jointure entre les CTE (dont PostgreSQL estime
+                -- mal la taille : une pharmacie seule relisait ventes et saisons pour chaque produit, lot 31).
+                SELECT pharmacie_id, product_id, vendable > 0 OR perime > 0 AS cle, vendable, perime,
+                       NULL::numeric AS en_commande, NULL::numeric AS vendu_30, NULL::numeric AS vendu_90,
+                       NULL::numeric AS facteur, NULL::timestamp AS derniere_vente
+                  FROM stock
+                UNION ALL
+                SELECT pharmacie_id, product_id, vendu_90 IS NOT NULL, NULL, NULL, NULL, vendu_30, vendu_90, NULL,
+                       derniere_vente
+                  FROM ventes
+                UNION ALL
+                SELECT pharmacie_id, product_id, FALSE, NULL, NULL, NULL, NULL, NULL, facteur, NULL FROM saisons
+                UNION ALL
+                SELECT pharmacie_id, product_id, TRUE, NULL, NULL, en_commande, NULL, NULL, NULL, NULL FROM entrees
             ), cles AS (
-                SELECT pharmacie_id, product_id FROM stock WHERE vendable > 0 OR perime > 0
-                UNION SELECT pharmacie_id, product_id FROM ventes WHERE vendu_90 IS NOT NULL
-                UNION SELECT pharmacie_id, product_id FROM entrees
+                SELECT pharmacie_id, product_id, MAX(vendable) AS vendable, MAX(perime) AS perime,
+                       MAX(en_commande) AS en_commande, MAX(vendu_30) AS vendu_30, MAX(vendu_90) AS vendu_90,
+                       MAX(facteur) AS facteur, MAX(derniere_vente) AS derniere_vente
+                  FROM valeurs
+                 GROUP BY pharmacie_id, product_id
+                HAVING BOOL_OR(cle)
             ), lignes AS (
                 SELECT c.pharmacie_id::bigint * 1000000 + c.product_id AS id,
                        c.pharmacie_id, ph.company_id, c.product_id,
                        COALESCE(pt.chantrea_medicament, FALSE) AS medicament,
-                       COALESCE(s.vendable, 0) AS stock_vendable,
-                       COALESCE(s.perime, 0) AS stock_perime,
-                       COALESCE(e.en_commande, 0) AS en_commande,
-                       COALESCE(v.vendu_30, 0) AS vendu_30,
-                       COALESCE(v.vendu_90, 0) AS vendu_90,
-                       GREATEST(COALESCE(v.vendu_30, 0), 0) / {JOURS_MOYENNE}.0 AS moyenne_jour,
-                       COALESCE(sa.facteur, 1.0) AS facteur_saison,
-                       GREATEST(COALESCE(v.vendu_30, 0), 0) / {JOURS_MOYENNE}.0 * COALESCE(sa.facteur, 1.0) AS moyenne_prevue,
-                       CASE WHEN COALESCE(v.vendu_30, 0) > 0
-                            THEN COALESCE(s.vendable, 0) / (v.vendu_30 / {JOURS_MOYENNE}.0 * COALESCE(sa.facteur, 1.0))
+                       COALESCE(c.vendable, 0) AS stock_vendable,
+                       COALESCE(c.perime, 0) AS stock_perime,
+                       COALESCE(c.en_commande, 0) AS en_commande,
+                       COALESCE(c.vendu_30, 0) AS vendu_30,
+                       COALESCE(c.vendu_90, 0) AS vendu_90,
+                       GREATEST(COALESCE(c.vendu_30, 0), 0) / {JOURS_MOYENNE}.0 AS moyenne_jour,
+                       COALESCE(c.facteur, 1.0) AS facteur_saison,
+                       GREATEST(COALESCE(c.vendu_30, 0), 0) / {JOURS_MOYENNE}.0 * COALESCE(c.facteur, 1.0) AS moyenne_prevue,
+                       CASE WHEN COALESCE(c.vendu_30, 0) > 0
+                            THEN COALESCE(c.vendable, 0) / (c.vendu_30 / {JOURS_MOYENNE}.0 * COALESCE(c.facteur, 1.0))
                        END AS couverture_jours,
-                       v.derniere_vente,
-                       (COALESCE(s.vendable, 0) > 0 AND COALESCE(v.vendu_90, 0) <= 0) AS dormant,
+                       c.derniere_vente,
+                       (COALESCE(c.vendable, 0) > 0 AND COALESCE(c.vendu_90, 0) <= 0) AS dormant,
                        COALESCE(co.chantrea_reappro_delai, 0) AS delai
                   FROM cles c
                   JOIN pharmacies ph ON ph.pharmacie_id = c.pharmacie_id
                   JOIN res_company co ON co.id = ph.company_id
                   JOIN product_product pp ON pp.id = c.product_id
                   JOIN product_template pt ON pt.id = pp.product_tmpl_id
-             LEFT JOIN stock s ON s.pharmacie_id = c.pharmacie_id AND s.product_id = c.product_id
-             LEFT JOIN ventes v ON v.pharmacie_id = c.pharmacie_id AND v.product_id = c.product_id
-             LEFT JOIN saisons sa ON sa.pharmacie_id = c.pharmacie_id AND sa.product_id = c.product_id
-             LEFT JOIN entrees e ON e.pharmacie_id = c.pharmacie_id AND e.product_id = c.product_id
             )
             -- « à commander » : vendu, et le stock (avec ce qui arrive) dure moins que le délai du fournisseur
             SELECT id, pharmacie_id, company_id, product_id, medicament, stock_vendable, stock_perime, en_commande,
