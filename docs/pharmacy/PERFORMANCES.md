@@ -203,4 +203,56 @@ sans historique ; à refaire sur la base de charge avant la mise en service.
 temps** (trois processus, un seul lot en stock, paquets de 10 ventes) sur une copie jetable de `pharmacie_test`.
 Essai du 06/12/2026, 40 ventes par caisse : **120 ventes, aucune perdue ni en double, stock exact** ; les conflits
 de transactions font rejouer des paquets entiers (9 sur 12 au total, la caisse renvoie le paquet) ; 12 à 30 s par
-caisse, soit 0,3 à 0,75 s par vente. Même base de test sans historique : à refaire sur la base de charge.
+caisse, soit 0,3 à 0,75 s par vente. Même base de test sans historique : à refaire sur la base de charge. **Refait sur la base de charge au lot 31** (ci-dessous).
+
+## Lot 31 : lots 21 à 27 sur la base de charge (12/12/2026, D133)
+
+**Base complétée** (`scripts/charge_pharmacie.sh --lots-21-27`, reprenable étape par étape) : modules des lots 21 à 27
+installés sur la base existante, puis 13 semaines d'activité : 4 100 créneaux, 3 507 pointages (un créneau sur 60
+manqué : 38 périodes sans pharmacien), ventes « conseil » de la semaine dont certaines sans pharmacien avec l'accord
+d'un manager, 15 888 ventes vérifiées par le manager (1 113 restent à vérifier), 147 propositions d'équilibrage (50
+transferts reçus, 8 refusés), politique de prix de démonstration, 1 301 prix changés et 1 269 lignes d'historique,
+une commande fournisseur de 60 lignes tous les 14 jours. Volumes : 111 048 ventes, 149 761 mouvements de stock,
+16 462 délivrances ; base de 1,8 Go. Durée : 25 minutes.
+
+**Mise à jour** des modules sur cette base : 12 min 38 s, dont **11 min 44 s pour la migration du lot 25**
+(`chantrea_pharmacie_pos` 19.0.1.0.1 : 17 237 écarts repris sur 16 465 ventes signalées, autant d'activités
+closes), soit 43 ms par vente. À prévoir dans la fenêtre de mise à jour d'un client (D88) : quelques minutes pour une
+pharmacie, une dizaine pour dix. La migration du lot 31 (`chantrea_pharmacie_equipes` 19.0.1.0.1) est instantanée.
+
+**Mesures** (`scripts/mesures_pharmacie.sh`, 2 passages, objectifs de D81) : tout est dans les objectifs.
+
+| Mesure (lots 21 à 27) | À froid | À chaud | Objectif |
+|---|---|---|---|
+| Ventes à vérifier (liste, 1 113) / groupées par cause et pharmacie | 0,06 s / 0,04 s | 0,04 s / 0,01 s | 2 s |
+| Ventes vérifiées (historique, 15 888) | 0,04 s | 0,03 s | 2 s |
+| Mark as checked, 100 ventes | 1,39 s | 1,11 s | 10 s |
+| Planning d'une semaine, toutes les pharmacies (260 créneaux) | 0,04 s | 0,02 s | 2 s |
+| Pointages (liste, 3 507) / périodes sans pharmacien | 0,02 s / 0,01 s | 0,01 s / 0,01 s | 2 s |
+| Relevé des heures d'un mois : calcul / Excel / PDF | 0,06 / 0,07 / 3,15 s | 0,05 / 0,06 / 2,96 s | 2 / 10 / 10 s |
+| Caisse : employés pointés (toutes les 5 minutes) | 0,03 s | 0,03 s | 0,5 s |
+| Équilibrage : propositions / analyse des transferts (9 658 lignes) | 0,02 s / 0,10 s | 0,01 s / 0,07 s | 2 s |
+| Demande de prix de 60 lignes : ce qu'une autre pharmacie peut fournir | 2,09 s | 1,59 s | 2 s |
+| Prix changés / historique des prix | 0,02 s / 0,02 s | 0,01 s / 0,02 s | 2 s |
+| Étiquettes de rayon : 4 planches (96) en PDF | 4,86 s | 4,82 s | 10 s |
+| Tâche : prix de vente (nuit) / équilibrage du stock (nuit) | 0,64 s / 7,62 s | | 60 s |
+| Tâches : périodes sans pharmacien, trous du planning, résumé et alertes | ≤ 0,07 s | | 60 s |
+| Couverture du stock, une pharmacie | **0,86 s** (7,45 s avant correction) | 0,65 s | 2 s |
+| Tableau de bord, une pharmacie, mois | **0,69 s** (3,40 s avant correction) | 0,59 s | 2 s |
+| Tableau de bord, toutes les pharmacies, mois / année | 2,16 s / 2,08 s | 1,61 s / 2,07 s | 2 s |
+| Chargement de la caisse (7 863 enregistrements) | 3,33 s | 2,67 s | 10 s |
+| Renvoi de 20 ventes par une caisse | 5,97 s (0,28 s par vente) | 5,78 s | 10 s |
+
+**Correction** : la **couverture du stock d'une seule pharmacie** (et le tableau de bord d'une pharmacie, qui la lit)
+avait régressé avec le volume (7,45 s, 3,40 s) : PostgreSQL estimait une ligne pour les ventes et les saisons
+filtrées sur la pharmacie (14 000 en réalité) et les relisait pour chacun des 1 467 produits. La vue regroupe
+maintenant ses sources (`UNION ALL` puis `GROUP BY`) au lieu de les joindre : coût linéaire, résultats identiques sur
+les 13 807 lignes de la base. Le tableau de bord de toutes les pharmacies sur l'année reste à la limite (2,07 s à
+chaud, 2,1 s au lot 20).
+
+**Trois caisses hors ligne en parallèle sur la base de charge**
+(`CHANTREA_ENV=.env.charge scripts/essai_caisses_paralleles.sh --base charge 40`, copie jetable de la base, serveur
+arrêté le temps de la copie : 10 s) : **120 ventes, aucune perdue ni en double, stock exact** ; 13,1 s, 22,6 s et
+30,4 s par caisse (0,33 à 0,76 s par vente), 9 paquets sur 12 rejoués après un conflit de transactions, 35 s pour les
+trois files. Mêmes chiffres que sur la base de test vide (lot 23) : l'historique ne ralentit pas la synchronisation.
+
