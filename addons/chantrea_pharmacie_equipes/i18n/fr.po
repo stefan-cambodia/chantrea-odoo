@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 20:17+0000\n"
+"POT-Creation-Date: 2026-12-12 07:59+0000\n"
 "PO-Revision-Date: 2026-12-05 20:17+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -216,6 +216,11 @@ msgid "Checked in"
 msgstr "Pointé"
 
 #. module: chantrea_pharmacie_equipes
+#: model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_hr_attendance__chantrea_controle
+msgid "Checked in with the employee's code"
+msgstr "Pointé avec le code de l'employé"
+
+#. module: chantrea_pharmacie_equipes
 #. odoo-python
 #: code:addons/chantrea_pharmacie_equipes/wizard/recopie.py:0
 msgid "Choose two different weeks."
@@ -278,6 +283,12 @@ msgstr "Créé le"
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_equipes.vue_periode_recherche
 msgid "Date"
 msgstr "Date"
+
+#. module: chantrea_pharmacie_equipes
+#. odoo-python
+#: code:addons/chantrea_pharmacie_equipes/models/pos.py:0
+msgid "Dated %(time)s, when a pharmacist was checked in, but received later when none was: sold offline or backdated, to confirm (%(products)s)."
+msgstr "Datée de %(time)s, quand un pharmacien était pointé, mais reçue plus tard alors qu'aucun ne l'était : vendue hors ligne ou antidatée, à confirmer (%(products)s)."
 
 #. module: chantrea_pharmacie_equipes
 #: model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_chantrea_equipe_creneau__date model_terms:ir.ui.view,arch_db:chantrea_pharmacie_equipes.vue_creneau_recherche
@@ -374,6 +385,12 @@ msgid "ID"
 msgstr "ID"
 
 #. module: chantrea_pharmacie_equipes
+#. odoo-python
+#: code:addons/chantrea_pharmacie_equipes/controllers/kiosque.py:0
+msgid "In a pharmacy, check in at the attendance kiosk or at the till."
+msgstr "Dans une pharmacie, pointez à la borne de pointage ou à la caisse."
+
+#. module: chantrea_pharmacie_equipes
 #: model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_hr_employee__chantrea_pin_bloque_jusqu
 msgid "Kiosk blocked until"
 msgstr "Borne bloquée jusqu'au"
@@ -393,6 +410,11 @@ msgstr "Dernière mise à jour le"
 #: code:addons/chantrea_pharmacie_equipes/wizard/releve.py:0 model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_chantrea_equipe_releve_ligne__retards
 msgid "Late arrivals"
 msgstr "Retards"
+
+#. module: chantrea_pharmacie_equipes
+#: model:ir.model.fields,help:chantrea_pharmacie_equipes.field_hr_attendance__chantrea_controle
+msgid "Made at the attendance kiosk or at the till with the employee's validation code. Only these attendances make a pharmacist present for the till; attendances entered or changed by hand count for the hours."
+msgstr "Fait à la borne de pointage ou à la caisse avec le code de validation de l'employé. Seuls ces pointages rendent un pharmacien présent pour la caisse ; les pointages saisis ou modifiés à la main comptent pour les heures."
 
 #. module: chantrea_pharmacie_equipes
 #: model:ir.model.fields,field_description:chantrea_pharmacie_equipes.field_pos_order__chantrea_sans_pharmacien_manager
@@ -677,7 +699,7 @@ msgstr "Relevé"
 #. module: chantrea_pharmacie_equipes
 #. odoo-python
 #: code:addons/chantrea_pharmacie_equipes/models/res_company.py:0
-msgid "The attendance kiosk of a pharmacy always asks for the employee's PIN."
+msgid "The attendance kiosk of a pharmacy always asks for the employee's validation code."
 msgstr "La borne de pointage d'une pharmacie demande toujours le PIN de l'employé."
 
 #. module: chantrea_pharmacie_equipes

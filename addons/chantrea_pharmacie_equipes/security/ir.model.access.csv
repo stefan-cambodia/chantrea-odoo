@@ -6,4 +6,4 @@ access_periode_manager,chantrea.equipe.periode manager,model_chantrea_equipe_per
 access_recopie_manager,chantrea.equipe.recopie manager,model_chantrea_equipe_recopie,chantrea_pharmacie.groupe_manager,1,1,1,1
 access_couverture_pharmacien,chantrea.equipe.couverture pharmacien,model_chantrea_equipe_couverture,chantrea_pharmacie.groupe_pharmacien,1,1,1,1
 access_releve_manager,chantrea.equipe.releve manager,model_chantrea_equipe_releve,chantrea_pharmacie.groupe_manager,1,1,1,1
-access_releve_ligne_manager,chantrea.equipe.releve.ligne manager,model_chantrea_equipe_releve_ligne,chantrea_pharmacie.groupe_manager,1,1,1,1
+access_releve_ligne_manager,chantrea.equipe.releve.ligne manager,model_chantrea_equipe_releve_ligne,chantrea_pharmacie.groupe_manager,1,0,0,0

@@ -72,9 +72,9 @@ class TestEquipes(VenteCaisseCase):
         for _essai in range(4):
             self.assertEqual(self.dara._chantrea_essai_pin("9999"), "faux")
         self.assertEqual(self.dara._chantrea_essai_pin("9999"), "bloque")
-        self.assertEqual(self.dara._chantrea_essai_pin("2222"), "bloque", "bloqué même avec le bon PIN")
+        self.assertEqual(self.dara._chantrea_essai_pin("112233"), "bloque", "bloqué même avec le bon code")
         self.dara.sudo().chantrea_pin_bloque_jusqu = fields.Datetime.now() - timedelta(seconds=1)
-        self.assertEqual(self.dara._chantrea_essai_pin("2222"), "ok")
+        self.assertEqual(self.dara._chantrea_essai_pin("112233"), "ok", "code de validation (audit du lot 31)")
 
     # ------------------------------------------------------------------
     # D104 : pharmacien présent

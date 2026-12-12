@@ -10,6 +10,8 @@ from odoo import api, fields, models
 from odoo.exceptions import ValidationError
 from odoo.tools.intervals import Intervals
 
+from odoo.addons.chantrea_pharmacie.models.outils import verifier_pharmacie_accessible
+
 _logger = logging.getLogger(__name__)
 
 FUSEAU_DEFAUT = "Asia/Phnom_Penh"
@@ -106,6 +108,18 @@ class ChantreaEquipeCreneau(models.Model):
         for creneau in self:
             creneau.display_name = (f"{creneau.employee_id.name or ''} "
                                     f"{heure_texte(creneau.heure_debut)}–{heure_texte(creneau.heure_fin)}").strip()
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            verifier_pharmacie_accessible(self, vals)
+        return super().create(vals_list)
+
+    def write(self, vals):
+        # Odoo ne revérifie pas les règles après une écriture : un créneau « déplacé » vers une pharmacie que le manager
+        # n'a pas changeait sa couverture et son relevé (audit du lot 31).
+        verifier_pharmacie_accessible(self, vals)
+        return super().write(vals)
 
     @api.constrains("heure_debut", "heure_fin", "employee_id", "pharmacie_id", "debut", "fin")
     def _check_creneau(self):

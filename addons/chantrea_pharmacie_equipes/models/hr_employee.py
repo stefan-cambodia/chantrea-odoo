@@ -54,7 +54,7 @@ class HrEmployee(models.Model):
         """{pharmacie: employés pointés à cet instant (maintenant par défaut)}, lu sans droits."""
         moment = moment or fields.Datetime.now()
         pointages = self.env["hr.attendance"].sudo().search([
-            ("employee_id.company_id", "in", pharmacies.company_id.ids),
+            ("employee_id.company_id", "in", pharmacies.company_id.ids), ("chantrea_controle", "=", True),
             ("check_in", "<=", moment), ("check_in", ">", moment - timedelta(hours=HEURES_MAX)),
             "|", ("check_out", "=", False), ("check_out", ">=", moment)])
         resultat = {pharmacie: self.browse() for pharmacie in pharmacies}
@@ -123,11 +123,11 @@ class HrEmployee(models.Model):
             ouvert.write({"check_out": fields.Datetime.now(), "out_mode": "kiosk", "out_location": lieu})
             _logger.info("Départ de %s pointé à la caisse %s.", employe.name, config.name)
             return {"ok": True, "present": False}
-        if ouvert:  # départ oublié la veille : fermé à l'arrivée, à corriger par un manager
-            ouvert.write({"check_out": max(ouvert.check_in, fields.Datetime.now() - timedelta(seconds=1)),
-                          "out_mode": "technical"})
+        if ouvert:  # départ oublié la veille : fermé à l'arrivée, sans heures (audit du lot 31), à corriger par un manager
+            ouvert.write({"check_out": ouvert.check_in, "out_mode": "technical"})
         self.env["hr.attendance"].sudo().create({
-            "employee_id": employe.id, "check_in": fields.Datetime.now(), "in_mode": "kiosk", "in_location": lieu})
+            "employee_id": employe.id, "check_in": fields.Datetime.now(), "in_mode": "kiosk", "in_location": lieu,
+            "chantrea_controle": True})
         _logger.info("Arrivée de %s pointée à la caisse %s.", employe.name, config.name)
         return {"ok": True, "present": True}
 
@@ -151,19 +151,22 @@ class HrEmployee(models.Model):
     # Borne de pointage (contrôleur hérité)
     # ------------------------------------------------------------------
     def _chantrea_essai_pin(self, pin):
-        """« ok », « faux » ou « bloque » : PIN tapé à la borne d'une pharmacie (D103)."""
+        """« ok », « faux » ou « bloque » : code tapé à la borne d'une pharmacie (D103). C'est le code de validation,
+        haché sur le serveur, et non le PIN de la caisse, dont chaque caisse reçoit l'empreinte (audit du lot 31).
+        Compteur propre à la borne : des essais à la borne ne bloquent pas les accords à la caisse."""
         self.ensure_one()
         employe = self.sudo()
         maintenant = fields.Datetime.now()
         if employe.chantrea_pin_bloque_jusqu and employe.chantrea_pin_bloque_jusqu > maintenant:
             return "bloque"
-        if employe.pin and pin and tools.consteq(str(employe.pin), str(pin)):
+        if employe.chantrea_code_validation_hash and pin and self.env["res.users"]._crypt_context().verify(
+                str(pin), employe.chantrea_code_validation_hash):
             employe.write({"chantrea_pin_echecs": 0, "chantrea_pin_bloque_jusqu": False})
             return "ok"
         echecs = employe.chantrea_pin_echecs + 1
         if echecs >= ESSAIS_PIN:
             employe.write({"chantrea_pin_echecs": 0, "chantrea_pin_bloque_jusqu": maintenant + BLOCAGE_PIN})
-            _logger.warning("Borne de pointage : %d PIN faux pour %s, bloqué 15 minutes.", ESSAIS_PIN, employe.name)
+            _logger.warning("Borne de pointage : %d codes faux pour %s, bloqué 15 minutes.", ESSAIS_PIN, employe.name)
             return "bloque"
         employe.chantrea_pin_echecs = echecs
         return "faux"

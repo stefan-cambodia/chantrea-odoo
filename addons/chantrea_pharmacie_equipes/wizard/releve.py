@@ -49,7 +49,8 @@ class ChantreaEquipeReleve(models.TransientModel):
         self._verifier_manager()
         premier, dernier = self._bornes()
         self.mois = premier
-        self.ligne_ids = [(5, 0, 0)] + [(0, 0, valeurs) for valeurs in self._calculer(premier, dernier).values()]
+        # Lignes écrites par le calcul seulement (audit du lot 31 : des heures saisies à la main s'imprimaient).
+        self.sudo().ligne_ids = [(5, 0, 0)] + [(0, 0, valeurs) for valeurs in self._calculer(premier, dernier).values()]
         return {"type": "ir.actions.act_window", "res_model": self._name, "res_id": self.id, "view_mode": "form",
                 "target": "new", "name": self.env._("Hours statement")}
 
@@ -122,8 +123,7 @@ class ChantreaEquipeReleve(models.TransientModel):
     def action_imprimer(self):
         self.ensure_one()
         self._verifier_manager()
-        if not self.ligne_ids:
-            self.action_calculer()
+        self.action_calculer()  # toujours d'après les pointages
         return self.env.ref("chantrea_pharmacie_equipes.action_rapport_releve").report_action(self)
 
     def _fichier_excel(self):
@@ -157,8 +157,7 @@ class ChantreaEquipeReleve(models.TransientModel):
     def action_excel(self):
         self.ensure_one()
         self._verifier_manager()
-        if not self.ligne_ids:
-            self.action_calculer()
+        self.action_calculer()  # toujours d'après les pointages
         piece = self.env["ir.attachment"].create({
             "name": f"Hours {self.pharmacie_id.name} {self.mois.strftime('%Y-%m')}.xlsx",
             "datas": base64.b64encode(self._fichier_excel()),

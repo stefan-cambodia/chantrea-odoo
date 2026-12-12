@@ -3,7 +3,7 @@
     "summary": "Pharmacies : pointage (borne et caisse), médicaments réservés à la présence d'un pharmacien pointé, "
                "planning des équipes, périodes sans pharmacien, relevé mensuel des heures pour la paie",
     "description": "Équipes des pharmacies (lot 21). Documentation : README.md du module et docs/pharmacy/.",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.0.1",
     "category": "Human Resources/Attendances",
     "author": "Chantrea Systems",
     "license": "LGPL-3",

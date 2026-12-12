@@ -50,7 +50,8 @@ class TestToursEquipes(CaissePharmacieCase, HttpCase):
         self.assertTrue(vente.chantrea_a_verifier)
 
     def test_borne_de_pointage(self):
-        """Borne d'une pharmacie : PIN exigé même si la borne était réglée sans, 5 PIN faux bloquent 15 minutes."""
+        """Borne d'une pharmacie : code de validation exigé même si la borne était réglée sans PIN (pas le PIN de la
+        caisse, audit du lot 31), 5 codes faux bloquent 15 minutes."""
         societe = self.pp.company_id
         # Réglage écrit en SQL : la société d'une pharmacie le refuse (UserError), une base ancienne a pu l'avoir.
         self.env.cr.execute("UPDATE res_company SET attendance_kiosk_use_pin = FALSE WHERE id = %s", [societe.id])
@@ -63,8 +64,9 @@ class TestToursEquipes(CaissePharmacieCase, HttpCase):
         Pointage = self.env["hr.attendance"]
         for _essai in range(5):
             self.assertFalse(pointer("9999"))
-        self.assertFalse(pointer("2222"), "bloqué 15 minutes, même avec le bon PIN")
+        self.assertFalse(pointer("112233"), "bloqué 15 minutes, même avec le bon code")
         self.assertFalse(Pointage.search([("employee_id", "=", self.dara.id)]))
         self.dara.sudo().chantrea_pin_bloque_jusqu = fields.Datetime.now() - timedelta(seconds=1)
-        self.assertTrue(pointer("2222"))
+        self.assertFalse(pointer("2222"), "le PIN de la caisse ne pointe pas")
+        self.assertTrue(pointer("112233"))
         self.assertTrue(Pointage.search([("employee_id", "=", self.dara.id), ("check_out", "=", False)]))

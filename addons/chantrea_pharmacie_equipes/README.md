@@ -9,9 +9,11 @@ d'Odoo est Enterprise : le planning est fait ici. Menu *Pharmacies › Staff*.
 
 Deux façons de pointer, qui créent les pointages natifs d'Odoo (`hr.attendance`) :
 
-- **borne de pointage** d'Odoo (*Staff › Attendance kiosk*, une tablette dans la pharmacie) : le PIN de
-  l'employé est **toujours** demandé dans une pharmacie (réglage forcé sur la société) ; 5 PIN faux bloquent
-  l'employé 15 minutes ;
+- **borne de pointage** d'Odoo (*Staff › Attendance kiosk*, une tablette dans la pharmacie) : le **code de
+  validation** de l'employé est toujours demandé dans une pharmacie (pas le PIN de la caisse, dont chaque caisse
+  reçoit l'empreinte : audit du lot 31) ; 5 codes faux bloquent l'employé 15 minutes. Le badge seul et le bouton de
+  pointage d'Odoo (barre du haut) sont refusés aux employés d'une pharmacie ; seuls les pointages de la borne et de
+  la caisse font un « présent » (un pointage saisi ou corrigé à la main ne compte pas) ;
 - **à la caisse** : bouton *Attendance* (dans *Actions*) ou proposition à la connexion d'un employé pas
   pointé ; code de validation de l'employé vérifié par le serveur (5 codes faux : 15 minutes de blocage). Hors
   ligne, pointer à la borne.
