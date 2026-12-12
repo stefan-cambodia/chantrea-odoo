@@ -24,17 +24,19 @@ class ChantreaPharmacie(models.Model):
     # ------------------------------------------------------------------
     def _alertes_envoyer(self, destinataires, fabrique):
         """`fabrique(env)` rend (sujet, lignes) dans la langue de `env`. Rien n'est envoyé sans destinataire."""
+        destinataires = destinataires.filtered(lambda d: d._peut_recevoir())
         if not destinataires:
             return 0
         societe = self.env.company.sudo().root_id
         telegram = ClientTelegram(self.env)
         envoyes = 0
+        messages = []
         for destinataire in destinataires:
             moi = self.with_context(lang=destinataire.user_id.lang or "en_US")
             sujet, lignes = fabrique(moi)
             if destinataire.par_courriel and destinataire.user_id.email:
                 corps = Markup("<p>%s</p><ul>%s</ul>") % (
-                    self.env._("Pharmacy: %s", self.name),
+                    moi.env._("Pharmacy: %s", self.name),
                     Markup("").join(Markup("<li>%s</li>") % ligne for ligne in lignes))
                 self.env["mail.mail"].sudo().create({
                     "subject": sujet, "body_html": corps, "auto_delete": True,
@@ -42,12 +44,22 @@ class ChantreaPharmacie(models.Model):
                     "recipient_ids": [(4, destinataire.user_id.partner_id.id)]})
                 envoyes += 1
             if destinataire.telegram_chat_id and telegram.actif:
-                try:
-                    telegram.envoyer(destinataire.telegram_chat_id,
-                                     "%s – %s\n%s" % (sujet, self.name, "\n".join("• " + l for l in lignes)))
-                    envoyes += 1
-                except ErreurTelegram as erreur:
-                    _logger.warning("Alerte Telegram non envoyée (%s) : %s", self.name, erreur)
+                messages.append((destinataire.telegram_chat_id,
+                                 "%s – %s\n%s" % (sujet, self.name, "\n".join("• " + l for l in lignes))))
+                envoyes += 1
+        if messages:
+            # Après l'enregistrement seulement (audit du lot 31) : un message Telegram ne s'annule pas ; envoyé avant
+            # un échec de la tâche, il repartait à chaque passage.
+            nom = self.name
+
+            def envoyer_telegram():
+                for chat, texte in messages:
+                    try:
+                        telegram.envoyer(chat, texte)
+                    except ErreurTelegram as erreur:
+                        _logger.warning("Alerte Telegram non envoyée (%s) : %s", nom, erreur)
+
+            self.env.cr.postcommit.add(envoyer_telegram)
         return envoyes
 
     # ------------------------------------------------------------------
@@ -89,8 +101,12 @@ class ChantreaPharmacie(models.Model):
                 [("pharmacie_id", "=", pharmacie.id), ("resume", "=", True)])
             if not destinataires:
                 continue
-            pharmacie.chantrea_resume_envoye = aujourd_hui
-            pharmacie.sudo()._alertes_envoyer(destinataires, pharmacie._alertes_fabrique_resume)
+            try:  # une pharmacie en échec n'empêche pas les autres (audit du lot 31)
+                with self.env.cr.savepoint():
+                    pharmacie.chantrea_resume_envoye = aujourd_hui
+                    pharmacie.sudo()._alertes_envoyer(destinataires, pharmacie._alertes_fabrique_resume)
+            except Exception:  # noqa: BLE001
+                _logger.exception("Résumé quotidien de %s non envoyé.", pharmacie.name)
 
     def _alertes_fabrique_resume(self, moi):
         lignes = moi._alertes_lignes_resume() or [moi.env._("Nothing to report today.")]

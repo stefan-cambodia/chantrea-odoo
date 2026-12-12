@@ -10,8 +10,8 @@ from odoo.addons.chantrea_pharmacie_pos.tests.common import VenteCaisseCase
 SEND = "odoo.addons.chantrea_pharmacie_distance.models.client_telegram.ClientTelegram.envoyer"
 
 
-@tagged("post_install", "-at_install", "chantrea")
-class TestAlertes(VenteCaisseCase):
+class AlertesCase(VenteCaisseCase):
+    """Un pharmacien de Phnom Penh destinataire des alertes (repris par l'audit du lot 31)."""
 
     @classmethod
     def setUpClass(cls):
@@ -29,7 +29,10 @@ class TestAlertes(VenteCaisseCase):
         return self.commande([self.ligne(self.amoxicilline, self.lots[(self.amoxicilline, "LOIN")], 1,
                                          delivrance["uuid"])], [delivrance])
 
-    # ------------------------------------------------------------------
+
+@tagged("post_install", "-at_install", "chantrea")
+class TestAlertes(AlertesCase):
+
     def test_derogation_declare_une_alerte_sans_doublon(self):
         commande = self.vente_derogation()
         alerte = self.Alerte.search([("pharmacie_id", "=", self.pp.id), ("type", "=", "derogation")])
@@ -144,6 +147,8 @@ class TestAlertes(VenteCaisseCase):
                 "odoo.addons.chantrea_pharmacie_distance.models.client_telegram.ClientTelegram.actif",
                 new=True):
             self.Alerte._cron_chantrea_envoyer()
+            envoyer.assert_not_called()  # après l'enregistrement seulement (audit du lot 31)
+            self.env.cr.postcommit.run()
         envoyer.assert_called_once()
         self.assertEqual(envoyer.call_args.args[0], "12345")
         self.assertIn("R-4", envoyer.call_args.args[1])

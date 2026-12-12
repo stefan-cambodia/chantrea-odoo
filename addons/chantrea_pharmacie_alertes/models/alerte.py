@@ -1,9 +1,12 @@
 """Alertes immédiates (D118) : file par pharmacie, envoyée groupée."""
+import logging
 from datetime import timedelta
 
 import pytz
 
 from odoo import api, fields, models
+
+_logger = logging.getLogger(__name__)
 
 TYPES = [
     ("derogation", "Dispensing on an exception"),
@@ -88,9 +91,13 @@ class ChantreaAlerte(models.Model):
                 continue
             destinataires = self.env["chantrea.alerte.destinataire"].sudo().search(
                 [("pharmacie_id", "=", pharmacie.id), ("immediat", "=", True)])
-            alertes.envoyee_le = maintenant
-            if not destinataires:
-                continue
-            pharmacie.chantrea_alerte_envoyee = maintenant
-            pharmacie._alertes_envoyer(destinataires, lambda moi, alertes=alertes: (
-                moi.env._("Alert"), [a.with_env(moi.env).texte() for a in alertes]))
+            try:  # une pharmacie en échec n'empêche pas les autres (audit du lot 31)
+                with self.env.cr.savepoint():
+                    alertes.envoyee_le = maintenant
+                    if not destinataires:
+                        continue
+                    pharmacie.chantrea_alerte_envoyee = maintenant
+                    pharmacie._alertes_envoyer(destinataires, lambda moi, alertes=alertes: (
+                        moi.env._("Alert"), [a.with_env(moi.env).texte() for a in alertes]))
+            except Exception:  # noqa: BLE001
+                _logger.exception("Alertes de %s non envoyées.", pharmacie.name)

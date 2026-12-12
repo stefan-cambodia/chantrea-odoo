@@ -9,6 +9,11 @@ numéro de chat de la personne avec le bot des commandes à distance (lot 19) es
 alertes immédiates. **Rien n'est envoyé à qui n'est pas listé.** Les messages partent dans la langue de chaque
 destinataire. Réservé aux managers pour l'écriture ; le pharmacien lit.
 
+Seul un pharmacien ou un manager actif qui a la pharmacie s'inscrit, et chaque destinataire est revu à chaque envoi :
+un employé archivé, parti de la pharmacie ou qui n'est plus pharmacien ne reçoit plus rien (audit du lot 31). Une
+pharmacie en échec n'empêche pas les autres ; les messages Telegram partent après l'enregistrement seulement (jamais
+deux fois pour le même passage).
+
 ## Résumé quotidien (D117)
 
 Une fois par jour et par pharmacie, à partir de l'heure réglée (8 h, fuseau de la société mère ; *Settings › Pharmacies

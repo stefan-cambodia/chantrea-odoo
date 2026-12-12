@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 12:03+0000\n"
+"POT-Creation-Date: 2026-12-12 07:59+0000\n"
 "PO-Revision-Date: 2026-12-06 13:14+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -15,6 +15,16 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
+
+#. module: chantrea_pharmacie_alertes
+#. odoo-python
+#: code:addons/chantrea_pharmacie_alertes/models/destinataire.py:0
+msgid ""
+"%(user)s cannot receive the alerts of %(pharmacy)s: only an active "
+"pharmacist or manager of this pharmacy can."
+msgstr ""
+"%(user)s មិនអាចទទួលការជូនដំណឹងរបស់ %(pharmacy)s បានទេ៖ មានតែឱសថការី "
+"ឬអ្នកគ្រប់គ្រងសកម្មនៃឱសថស្ថាននេះទេដែលអាចទទួល។"
 
 #. module: chantrea_pharmacie_alertes
 #. odoo-python
@@ -31,13 +41,13 @@ msgstr "ការជជែក Telegram គឺជាលេខ។"
 #. module: chantrea_pharmacie_alertes
 #: model_terms:ir.actions.act_window,help:chantrea_pharmacie_alertes.action_destinataires
 msgid ""
-"Add the managers and pharmacists who must be told: the daily summary and the"
-" instant alerts of their pharmacy, by email and, with the Telegram chat "
+"Add the managers and pharmacists who must be told: the daily summary and the "
+"instant alerts of their pharmacy, by email and, with the Telegram chat "
 "number, on Telegram. Nothing is sent to anyone who is not listed."
 msgstr ""
 "បន្ថែមអ្នកគ្រប់គ្រង និងឱសថការីដែលត្រូវជូនដំណឹង ៖ សេចក្តីសង្ខេបប្រចាំថ្ងៃ "
-"និងការជូនដំណឹងភ្លាមៗនៃឱសថស្ថានរបស់ពួកគេ តាមអ៊ីមែល និងតាម Telegram "
-"ដោយប្រើលេខការជជែក។ គ្មានអ្វីត្រូវបានផ្ញើទៅអ្នកដែលមិនមានក្នុងបញ្ជីទេ។"
+"និងការជូនដំណឹងភ្លាមៗនៃឱសថស្ថានរបស់ពួកគេ តាមអ៊ីមែល និងតាម Telegram ដោយប្រើលេខការជជែក។ "
+"គ្មានអ្វីត្រូវបានផ្ញើទៅអ្នកដែលមិនមានក្នុងបញ្ជីទេ។"
 
 #. module: chantrea_pharmacie_alertes
 #. odoo-python
@@ -141,8 +151,7 @@ msgid ""
 "Exceptions, narcotics, lot recalls and sales to check are sent at once; the "
 "next ones of the same pharmacy are grouped for this many minutes."
 msgstr ""
-"ការលើកលែង សារធាតុញៀន ការហៅឡូត៍មកវិញ និងការលក់ដែលត្រូវពិនិត្យ "
-"ត្រូវបានផ្ញើភ្លាមៗ "
+"ការលើកលែង សារធាតុញៀន ការហៅឡូត៍មកវិញ និងការលក់ដែលត្រូវពិនិត្យ ត្រូវបានផ្ញើភ្លាមៗ "
 "ហើយដែលបន្ទាប់របស់ឱសថស្ថានដដែលត្រូវដាក់ជាក្រុមក្នុងរយៈពេលចំនួននាទីនេះ។"
 
 #. module: chantrea_pharmacie_alertes
@@ -181,8 +190,8 @@ msgid ""
 "Instant alerts of a pharmacy are grouped: after one message, the next ones "
 "wait for this many minutes and leave together."
 msgstr ""
-"ការជូនដំណឹងភ្លាមៗរបស់ឱសថស្ថានត្រូវបានដាក់ជាក្រុម ៖ បន្ទាប់ពីសារមួយ "
-"សារបន្ទាប់រង់ចាំចំនួននាទីនេះ ហើយចេញទៅជាមួយគ្នា។"
+"ការជូនដំណឹងភ្លាមៗរបស់ឱសថស្ថានត្រូវបានដាក់ជាក្រុម ៖ បន្ទាប់ពីសារមួយ សារបន្ទាប់រង់ចាំចំនួននាទីនេះ "
+"ហើយចេញទៅជាមួយគ្នា។"
 
 #. module: chantrea_pharmacie_alertes
 #: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_chantrea_alerte__write_uid
@@ -215,8 +224,7 @@ msgstr "ការហៅឡូត៍មកវិញ"
 #. odoo-python
 #: code:addons/chantrea_pharmacie_alertes/models/alerte.py:0
 msgid "Lot recall %s launched: affected stock is in quarantine"
-msgstr ""
-"បានចាប់ផ្តើមការហៅឡូត៍មកវិញ %s ៖ ស្តុកដែលពាក់ព័ន្ធត្រូវបានដាក់ដាច់ដោយឡែក"
+msgstr "បានចាប់ផ្តើមការហៅឡូត៍មកវិញ %s ៖ ស្តុកដែលពាក់ព័ន្ធត្រូវបានដាក់ដាច់ដោយឡែក"
 
 #. module: chantrea_pharmacie_alertes
 #: model:ir.model.fields.selection,name:chantrea_pharmacie_alertes.selection__chantrea_alerte__type__rappel
@@ -281,8 +289,8 @@ msgid ""
 "Number of the user's chat with the pharmacy bot (the bot of remote orders). "
 "Empty: no Telegram."
 msgstr ""
-"លេខការជជែករបស់អ្នកប្រើប្រាស់ជាមួយរ៉ូបូតរបស់ឱសថស្ថាន "
-"(រ៉ូបូតនៃការបញ្ជាទិញពីចម្ងាយ)។ ទទេ ៖ គ្មាន Telegram។"
+"លេខការជជែករបស់អ្នកប្រើប្រាស់ជាមួយរ៉ូបូតរបស់ឱសថស្ថាន (រ៉ូបូតនៃការបញ្ជាទិញពីចម្ងាយ)។ ទទេ ៖ គ្មាន "
+"Telegram។"
 
 #. module: chantrea_pharmacie_alertes
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_alertes.res_config_settings_view_form
@@ -391,8 +399,7 @@ msgid ""
 "Time of day (pharmacy time zone) from which the daily summary is sent, once "
 "a day."
 msgstr ""
-"ម៉ោង (ល្វែងម៉ោងរបស់ឱសថស្ថាន) ដែលចាប់ពីនោះសេចក្តីសង្ខេបប្រចាំថ្ងៃត្រូវបានផ្ញើ"
-" ម្តងក្នុងមួយថ្ងៃ។"
+"ម៉ោង (ល្វែងម៉ោងរបស់ឱសថស្ថាន) ដែលចាប់ពីនោះសេចក្តីសង្ខេបប្រចាំថ្ងៃត្រូវបានផ្ញើ ម្តងក្នុងមួយថ្ងៃ។"
 
 #. module: chantrea_pharmacie_alertes
 #: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_chantrea_alerte__type
