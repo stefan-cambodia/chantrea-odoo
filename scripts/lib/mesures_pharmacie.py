@@ -245,9 +245,116 @@ if "chantrea.commande.distance" in env:
 
     mesurer("Tâche : relevé du bot Telegram (100 messages)", releve_du_bot, objectif=60.0, fois=1)
 
+# --- Lots 21 à 27 (lot 31, D133), si leurs modules sont installés -------------------------------------------------
+if "chantrea.vente.ecart" in env:
+    a_verifier = [("chantrea_a_verifier", "=", True), ("chantrea_verifiee", "=", False)]
+    mesurer("Ventes à vérifier (liste)", lambda: liste(
+        "pos.order", a_verifier, ["name", "date_order", "chantrea_pharmacie_id", "amount_total", "chantrea_en_retard"], ordre="date_order desc"))
+    mesurer("Ventes à vérifier groupées par cause et pharmacie", lambda: "{} groupes".format(len(
+        env["chantrea.vente.ecart"].read_group([("verifiee", "=", False)],
+                                               ["cause", "pharmacie_id"], ["cause", "pharmacie_id"], lazy=False))))
+    mesurer("Ventes vérifiées (historique)", lambda: liste(
+        "pos.order", [("chantrea_verifiee", "=", True)], ["name", "date_order", "chantrea_verifie_par_id",
+                                                          "chantrea_conclusion"], ordre="chantrea_verifie_le desc"))
+
+    def verifier_ventes(nombre=100):
+        # Celles que le manager peut vérifier (pas celles où il est impliqué, audit du lot 31).
+        ventes = env["pos.order"].search(a_verifier, limit=nombre * 3, order="date_order")
+        ventes = ventes.filtered(lambda vente: not vente._chantrea_peut_verifier(env.user))[:nombre]
+        assistant = env["chantrea.verification.vente"].create({"order_ids": [(6, 0, ventes.ids)],
+                                                               "conclusion": "justifiee", "note": "Mesure"})
+        assistant.action_valider()
+        return f"{len(ventes)} ventes"
+
+    mesurer("Mark as checked, 100 ventes", verifier_ventes, objectif=10.0)
+    mesurer("Caisse : compteur des ventes à vérifier (tableau de bord, une pharmacie)", lambda: "{}".format(
+        env["pos.order"].search_count(a_verifier + [("chantrea_pharmacie_id", "=", pp.id)])))
+
+if "chantrea.equipe.creneau" in env:
+    lundi_dernier = aujourd_hui - timedelta(days=aujourd_hui.weekday() + 7)
+    mesurer("Planning d'une semaine, toutes les pharmacies", lambda: liste(
+        "chantrea.equipe.creneau", [("date", ">=", lundi_dernier), ("date", "<", lundi_dernier + timedelta(days=7))],
+        ["pharmacie_id", "employee_id", "date", "heure_debut", "heure_fin", "pharmacien"], limite=500))
+    mesurer("Couverture du planning d'une semaine (une pharmacie)", lambda: "{} caractères".format(len(
+        env["chantrea.equipe.couverture"].create({"pharmacie_id": pp.id, "semaine": lundi_dernier}).resultat or "")))
+    mesurer("Pointages (liste)", lambda: liste(
+        "hr.attendance", [], ["employee_id", "check_in", "check_out", "worked_hours"], ordre="check_in desc"))
+    mesurer("Périodes sans pharmacien (liste)", lambda: liste(
+        "chantrea.equipe.periode", [], ["pharmacie_id", "debut", "fin", "duree"]))
+    mois_dernier = (aujourd_hui.replace(day=1) - timedelta(days=1)).replace(day=1)
+
+    def releve(sortie):
+        assistant = env["chantrea.equipe.releve"].create({"pharmacie_id": pp.id, "mois": mois_dernier})
+        assistant.action_calculer()
+        if sortie == "excel":
+            return f"{len(assistant._fichier_excel())} octets"
+        if sortie == "pdf":
+            contenu, _type = env["ir.actions.report"]._render_qweb_pdf(
+                "chantrea_pharmacie_equipes.action_rapport_releve", assistant.ids)
+            return f"{len(contenu)} octets"
+        return f"{len(assistant.ligne_ids)} employés"
+
+    mesurer("Relevé des heures d'un mois, une pharmacie", lambda: releve("calcul"))
+    mesurer("Relevé des heures d'un mois en Excel", lambda: releve("excel"), objectif=10.0)
+    mesurer("Relevé des heures d'un mois en PDF", lambda: releve("pdf"), objectif=10.0)
+    mesurer("Caisse : employés pointés (toutes les 5 minutes)", lambda: "{} pointés".format(
+        len(env["hr.employee"].chantrea_presents(caisse.id)["employes"])), objectif=0.5)
+
+if "chantrea.equilibrage" in env:
+    mesurer("Équilibrage : propositions (liste)", lambda: liste(
+        "chantrea.equilibrage", [], ["name", "source_id", "destination_id", "valeur", "state"]))
+    mesurer("Équilibrage : analyse des transferts", lambda: liste(
+        "chantrea.equilibrage.ligne", [], ["equilibrage_id", "product_id", "quantite", "quantite_recue", "gain"]))
+
+    def demande_de_prix():
+        """Demande de prix d'une pharmacie avec 60 médicaments : colonne « Another pharmacy » (lot 26)."""
+        quants = env["stock.quant"].sudo().search([("location_id.warehouse_id", "!=", pp.warehouse_id.id),
+                                                   ("location_id.usage", "=", "internal"), ("quantity", ">", 200)],
+                                                  limit=60)
+        fournisseur = env["purchase.order"].search([("state", "=", "purchase")], limit=1).partner_id
+        demande = env["purchase.order"].with_company(pp.company_id).create({
+            "partner_id": fournisseur.id, "company_id": pp.company_id.id,
+            "picking_type_id": pp.warehouse_id.in_type_id.id,
+            "order_line": [(0, 0, {"product_id": p.id, "product_qty": 10}) for p in quants.product_id]})
+        env.invalidate_all()
+        lignes = demande.order_line.read(["product_id", "chantrea_transfert_source_id", "chantrea_transfert_quantite"])
+        return f"{len(lignes)} lignes, {sum(1 for l in lignes if l['chantrea_transfert_quantite'])} transférables"
+
+    mesurer("Demande de prix (60 lignes) : ce qu'une autre pharmacie peut fournir", demande_de_prix)
+
+if "chantrea.prix.changement" in env:
+    mesurer("Prix changés à valider (liste)", lambda: liste(
+        "chantrea.prix.changement", [("state", "=", "proposee")],
+        ["product_tmpl_id", "ancien_prix", "nouveau_prix", "ecart", "marge", "origine"]))
+    mesurer("Historique des prix (liste)", lambda: liste(
+        "chantrea.prix.historique", [], ["product_tmpl_id", "ancien_prix", "nouveau_prix", "origine", "user_id"]))
+
+    def appliquer_prix(nombre=100):
+        changements = env["chantrea.prix.changement"].search([("state", "=", "proposee")], limit=nombre)
+        changements.action_appliquer()
+        return f"{len(changements)} prix"
+
+    mesurer("Appliquer 100 prix changés", appliquer_prix, objectif=10.0)
+
+    def etiquettes(nombre=96):
+        modeles = env["product.template"].search([("chantrea_medicament", "=", True)], limit=nombre)
+        assistant = env["product.label.layout"].create({"product_tmpl_ids": [(6, 0, modeles.ids)],
+                                                        "print_format": "chantrea_3x8", "custom_quantity": 1})
+        rapport, donnees = assistant._prepare_report_data()
+        contenu, _type = env["ir.actions.report"]._render_qweb_pdf(rapport, modeles.ids, data=donnees)
+        return f"{nombre} étiquettes, {len(contenu)} octets"
+
+    mesurer("Étiquettes de rayon : 4 planches (96) en PDF", etiquettes, objectif=10.0)
+
 # --- Tâches planifiées (avec les droits du système, comme la planification) --------------------------------
 racine = env(su=True)
 for nom, modele, methode in [
+        ("Tâche : prix de vente (calcul de la nuit)", "product.template", "_cron_prix"),
+        ("Tâche : équilibrage du stock (calcul de la nuit)", "chantrea.equilibrage", "_chantrea_recalculer"),
+        ("Tâche : périodes sans pharmacien (toutes les 15 minutes)", "chantrea.equipe.periode", "_cron_releve"),
+        ("Tâche : trous du planning (jeudi)", "chantrea.pharmacie", "_cron_chantrea_couverture"),
+        ("Tâche : résumé quotidien des alertes", "chantrea.pharmacie", "_cron_chantrea_resume_quotidien"),
+        ("Tâche : alertes immédiates (chaque minute)", "chantrea.alerte", "_cron_chantrea_envoyer"),
         ("Tâche : péremptions, quarantaine, risque", "chantrea.pharmacie", "_cron_peremptions"),
         ("Tâche : règles de réapprovisionnement", "chantrea.pharmacie", "_cron_regles_reappro"),
         ("Tâche : rappel des dépôts en banque", "chantrea.pharmacie", "_cron_rappel_depots"),

@@ -9,6 +9,8 @@
 #   CHARGE_PROFIL=1 … : profil d'une journée de la première pharmacie (rien n'est gardé)
 #   CHANTREA_ENV=.env.charge scripts/charge_pharmacie.sh --lots-17-19   # lot 20 : tiers payant, commandes à
 #                                                                        # distance, factures (environ 3 mois)
+#   CHANTREA_ENV=.env.charge scripts/charge_pharmacie.sh --lots-21-27   # lot 31 : équipes, ventes à vérifier,
+#                                                                        # équilibrage, prix (environ 3 mois)
 # Ne jamais lancer sur un serveur.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -39,6 +41,13 @@ if [ "${1:-}" = "--lots-17-19" ]; then
   # un seul processus. Relançable (reprend après la dernière semaine faite).
   docker compose run --rm -T -e CHARGE_JOURS -e CHARGE_TIERS -e CHARGE_DISTANCE -e CHARGE_RATTRAPAGE odoo \
     odoo shell -d charge --no-http --log-level=warn < scripts/lib/charge_pharmacie_lots17_19.py
+  exit 0
+fi
+if [ "${1:-}" = "--lots-21-27" ]; then
+  # Lot 31 (D133) : trois mois d'équipes et pointages, ventes à vérifier, équilibrage, prix, sur la base existante
+  # (modules installés avant par scripts/mettre_a_jour.sh), un seul processus. Relançable (étapes notées).
+  docker compose run --rm -T -e CHARGE_JOURS -e CHARGE_VENTES_CONSEIL odoo \
+    odoo shell -d charge --no-http --log-level=warn < scripts/lib/charge_pharmacie_lots21_27.py
   exit 0
 fi
 if [ -n "${CHARGE_PROFIL:-}" ]; then
