@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Historique des règles de liste de prix (R14) : celles des sociétés de l'utilisateur et les listes communes. -->
+    <record id="regle_historique_regles_societe" model="ir.rule">
+        <field name="name">Pricelist rule history: own companies</field>
+        <field name="model_id" ref="model_chantrea_prix_regle_historique"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

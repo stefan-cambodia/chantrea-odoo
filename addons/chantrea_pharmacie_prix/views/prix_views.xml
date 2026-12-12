@@ -152,4 +152,51 @@
         <field name="state">code</field>
         <field name="code">action = records.action_chantrea_imprimer_etiquettes()</field>
     </record>
+
+    <!-- Historique des règles de liste de prix (audit du lot 31, R14). -->
+    <record id="regle_historique_view_list" model="ir.ui.view">
+        <field name="name">chantrea.prix.regle.historique.list</field>
+        <field name="model">chantrea.prix.regle.historique</field>
+        <field name="arch" type="xml">
+            <list string="Pricelist rule history" create="0" edit="0" delete="0">
+                <field name="create_date"/>
+                <field name="liste"/>
+                <field name="action"/>
+                <field name="regle"/>
+                <field name="avant"/>
+                <field name="apres"/>
+                <field name="user_id"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="regle_historique_view_search" model="ir.ui.view">
+        <field name="name">chantrea.prix.regle.historique.search</field>
+        <field name="model">chantrea.prix.regle.historique</field>
+        <field name="arch" type="xml">
+            <search string="Pricelist rule history">
+                <field name="liste"/>
+                <field name="regle"/>
+                <field name="user_id"/>
+                <filter string="Date" name="date" date="create_date"/>
+                <group>
+                    <filter string="Pricelist" name="par_liste" context="{'group_by': 'pricelist_id'}"/>
+                    <filter string="Changed by" name="par_auteur" context="{'group_by': 'user_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_regle_historique" model="ir.actions.act_window">
+        <field name="name">Pricelist rule history</field>
+        <field name="res_model">chantrea.prix.regle.historique</field>
+        <field name="view_mode">list</field>
+        <field name="search_view_id" ref="regle_historique_view_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No pricelist rule changed yet</p>
+            <p>Discounts and prices of the pricelists (pharmacy pricelists, professional pricelists) change the price
+               paid without changing the sale price: every rule created, changed or deleted is kept here.</p>
+        </field>
+    </record>
 </odoo>

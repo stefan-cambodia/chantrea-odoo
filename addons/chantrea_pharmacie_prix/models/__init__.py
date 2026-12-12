@@ -6,3 +6,4 @@ from . import changement
 from . import purchase_order
 from . import tableau
 from . import etiquettes
+from . import liste_prix

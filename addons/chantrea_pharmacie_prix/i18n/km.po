@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 08:00+0000\n"
+"POT-Creation-Date: 2026-12-12 15:32+0000\n"
 "PO-Revision-Date: 2026-12-12 03:22+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -55,6 +55,22 @@ msgid "Absolute change (%)"
 msgstr "គម្លាតដាច់ខាត (%)"
 
 #. module: chantrea_pharmacie_prix
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_chantrea_prix_regle_historique__action
+msgid "Action"
+msgstr "សកម្មភាព"
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_chantrea_prix_regle_historique__apres
+msgid "After"
+msgstr "បន្ទាប់"
+
+#. module: chantrea_pharmacie_prix
+#. odoo-python
+#: code:addons/chantrea_pharmacie_prix/models/liste_prix.py:0
+msgid "All rules"
+msgstr "ក្បួនទាំងអស់"
+
+#. module: chantrea_pharmacie_prix
 #: model_terms:ir.actions.act_window,help:chantrea_pharmacie_prix.action_etiquettes_a_imprimer
 msgid "All shelf labels are up to date"
 msgstr "ស្លាកតម្លៃលើធ្នើទាំងអស់ទាន់សម័យ"
@@ -66,6 +82,11 @@ msgid "Applied"
 msgstr "បានអនុវត្ត"
 
 #. module: chantrea_pharmacie_prix
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_chantrea_prix_regle_historique__regle
+msgid "Applies to"
+msgstr "អនុវត្តចំពោះ"
+
+#. module: chantrea_pharmacie_prix
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_prix.changement_view_list
 msgid "Apply the new prices"
 msgstr "អនុវត្តតម្លៃថ្មី"
@@ -75,6 +96,11 @@ msgstr "អនុវត្តតម្លៃថ្មី"
 #: code:addons/chantrea_pharmacie_prix/models/etiquettes.py:0
 msgid "At most %s labels at a time."
 msgstr "អតិបរមា %s ស្លាកក្នុងមួយលើក។"
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_chantrea_prix_regle_historique__avant
+msgid "Before"
+msgstr "មុន"
 
 #. module: chantrea_pharmacie_prix
 #: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_chantrea_prix_changement__peut_decider
@@ -89,7 +115,9 @@ msgstr "គម្លាត (%)"
 
 #. module: chantrea_pharmacie_prix
 #: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_chantrea_prix_historique__user_id
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_chantrea_prix_regle_historique__user_id
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_prix.historique_view_search
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_prix.regle_historique_view_search
 msgid "Changed by"
 msgstr "កែប្រែដោយ"
 
@@ -129,6 +157,11 @@ msgid "Companies"
 msgstr "ក្រុមហ៊ុន"
 
 #. module: chantrea_pharmacie_prix
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_chantrea_prix_regle_historique__company_id
+msgid "Company"
+msgstr "ក្រុមហ៊ុន"
+
+#. module: chantrea_pharmacie_prix
 #: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_chantrea_prix_changement__prix_calcule
 msgid "Computed price"
 msgstr "តម្លៃគណនា"
@@ -162,6 +195,7 @@ msgstr "កំណត់រចនាសម្ព័ន្ធ"
 #. module: chantrea_pharmacie_prix
 #: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_chantrea_prix_changement__create_uid
 #: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_chantrea_prix_historique__create_uid
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_chantrea_prix_regle_historique__create_uid
 msgid "Created by"
 msgstr "បង្កើតដោយ"
 
@@ -183,7 +217,9 @@ msgstr "តម្លៃបច្ចុប្បន្ន"
 
 #. module: chantrea_pharmacie_prix
 #: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_chantrea_prix_historique__create_date
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_chantrea_prix_regle_historique__create_date
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_prix.historique_view_search
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_prix.regle_historique_view_search
 msgid "Date"
 msgstr "កាលបរិច្ឆេទ"
 
@@ -215,12 +251,22 @@ msgid "Default unit of measure used for all stock operations."
 msgstr "ឯកតារង្វាស់លំនាំដើមសម្រាប់ប្រតិបត្តិការស្តុកទាំងអស់។"
 
 #. module: chantrea_pharmacie_prix
+#: model_terms:ir.actions.act_window,help:chantrea_pharmacie_prix.action_regle_historique
+msgid ""
+"Discounts and prices of the pricelists (pharmacy pricelists, professional pricelists) change the price\n"
+"               paid without changing the sale price: every rule created, changed or deleted is kept here."
+msgstr "ការបញ្ចុះតម្លៃ និងតម្លៃនៃបញ្ជីតម្លៃ (បញ្ជីតម្លៃឱសថស្ថាន តារាងតម្លៃអាជីព) ប្តូរតម្លៃដែលត្រូវបង់ ដោយមិនប្តូរតម្លៃលក់៖ រាល់ក្បួនដែលបានបង្កើត កែប្រែ ឬលុប ត្រូវបានរក្សាទុកនៅទីនេះ។"
+
+#. module: chantrea_pharmacie_prix
 #: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_chantrea_pharmacie__display_name
 #: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_chantrea_pharmacie_classe__display_name
 #: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_chantrea_prix_changement__display_name
 #: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_chantrea_prix_historique__display_name
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_chantrea_prix_regle_historique__display_name
 #: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_product_category__display_name
 #: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_product_label_layout__display_name
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_product_pricelist__display_name
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_product_pricelist_item__display_name
 #: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_product_product__display_name
 #: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_product_template__display_name
 #: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_purchase_order__display_name
@@ -257,8 +303,11 @@ msgstr "ទម្រង់"
 #: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_chantrea_pharmacie_classe__id
 #: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_chantrea_prix_changement__id
 #: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_chantrea_prix_historique__id
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_chantrea_prix_regle_historique__id
 #: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_product_category__id
 #: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_product_label_layout__id
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_product_pricelist__id
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_product_pricelist_item__id
 #: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_product_product__id
 #: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_product_template__id
 #: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_purchase_order__id
@@ -276,12 +325,14 @@ msgstr "ជាឱសថ"
 #. module: chantrea_pharmacie_prix
 #: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_chantrea_prix_changement__write_uid
 #: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_chantrea_prix_historique__write_uid
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_chantrea_prix_regle_historique__write_uid
 msgid "Last Updated by"
 msgstr "កែប្រែចុងក្រោយដោយ"
 
 #. module: chantrea_pharmacie_prix
 #: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_chantrea_prix_changement__write_date
 #: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_chantrea_prix_historique__write_date
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_chantrea_prix_regle_historique__write_date
 msgid "Last Updated on"
 msgstr "កែប្រែចុងក្រោយនៅ"
 
@@ -306,6 +357,11 @@ msgid "Medicines are stored, tracked by lot with an expiry date, and sold first-
 msgstr "ឱសថត្រូវបានរក្សាទុកក្នុងស្តុក តាមដានតាមឡូត៍ដែលមានកាលបរិច្ឆេទផុតកំណត់ ហើយលក់តាមលំដាប់ «ផុតកំណត់មុន លក់មុន»។"
 
 #. module: chantrea_pharmacie_prix
+#: model:ir.model.fields,help:chantrea_pharmacie_prix.field_chantrea_prix_regle_historique__liste
+msgid "Name of the pricelist when the rule changed, kept if the pricelist is deleted."
+msgstr "ឈ្មោះបញ្ជីតម្លៃនៅពេលក្បួនត្រូវបានប្តូរ រក្សាទុកទោះបីបញ្ជីតម្លៃត្រូវបានលុបក៏ដោយ។"
+
+#. module: chantrea_pharmacie_prix
 #: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_chantrea_prix_changement__nouveau_prix
 #: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_chantrea_prix_historique__nouveau_prix
 msgid "New price"
@@ -320,6 +376,11 @@ msgstr "ការគណនាពេលយប់"
 #: model_terms:ir.actions.act_window,help:chantrea_pharmacie_prix.action_changements
 msgid "No price to change"
 msgstr "គ្មានតម្លៃត្រូវប្តូរ"
+
+#. module: chantrea_pharmacie_prix
+#: model_terms:ir.actions.act_window,help:chantrea_pharmacie_prix.action_regle_historique
+msgid "No pricelist rule changed yet"
+msgstr "មិនទាន់មានក្បួនបញ្ជីតម្លៃត្រូវបានប្តូរនៅឡើយទេ"
 
 #. module: chantrea_pharmacie_prix
 #. odoo-python
@@ -482,6 +543,42 @@ msgid "Price up"
 msgstr "តម្លៃឡើង"
 
 #. module: chantrea_pharmacie_prix
+#: model:ir.model,name:chantrea_pharmacie_prix.model_product_pricelist
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_chantrea_prix_regle_historique__pricelist_id
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_prix.regle_historique_view_search
+msgid "Pricelist"
+msgstr "បញ្ជីតម្លៃ"
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.model,name:chantrea_pharmacie_prix.model_product_pricelist_item
+msgid "Pricelist Rule"
+msgstr "ក្បួនបញ្ជីតម្លៃ"
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_prix.selection__chantrea_prix_regle_historique__action__archivee
+msgid "Pricelist archived"
+msgstr "បញ្ជីតម្លៃត្រូវបានដាក់ក្នុងបណ្ណសារ"
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_chantrea_prix_regle_historique__liste
+msgid "Pricelist name"
+msgstr "ឈ្មោះបញ្ជីតម្លៃ"
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_prix.selection__chantrea_prix_regle_historique__action__reactivee
+msgid "Pricelist restored"
+msgstr "បញ្ជីតម្លៃត្រូវបានស្ដារឡើងវិញ"
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.actions.act_window,name:chantrea_pharmacie_prix.action_regle_historique
+#: model:ir.model,name:chantrea_pharmacie_prix.model_chantrea_prix_regle_historique
+#: model:ir.ui.menu,name:chantrea_pharmacie_prix.menu_regle_historique
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_prix.regle_historique_view_list
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_prix.regle_historique_view_search
+msgid "Pricelist rule history"
+msgstr "ប្រវត្តិក្បួនបញ្ជីតម្លៃ"
+
+#. module: chantrea_pharmacie_prix
 #: model:ir.actions.server,name:chantrea_pharmacie_prix.action_serveur_imprimer_etiquettes
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_prix.changement_view_list
 msgid "Print shelf labels"
@@ -573,6 +670,21 @@ msgstr "បានបដិសេធ"
 #: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_chantrea_prix_changement__arrondi
 msgid "Rounding"
 msgstr "ការបង្គត់"
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_prix.selection__chantrea_prix_regle_historique__action__modifiee
+msgid "Rule changed"
+msgstr "ក្បួនត្រូវបានកែប្រែ"
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_prix.selection__chantrea_prix_regle_historique__action__creee
+msgid "Rule created"
+msgstr "ក្បួនត្រូវបានបង្កើត"
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_prix.selection__chantrea_prix_regle_historique__action__supprimee
+msgid "Rule deleted"
+msgstr "ក្បួនត្រូវបានលុប"
 
 #. module: chantrea_pharmacie_prix
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_prix.product_category_view_form
@@ -670,6 +782,7 @@ msgstr "តម្លៃថ្មីត្រូវតែធំជាងសូន
 #. module: chantrea_pharmacie_prix
 #. odoo-python
 #: code:addons/chantrea_pharmacie_prix/models/changement.py:0
+#: code:addons/chantrea_pharmacie_prix/models/liste_prix.py:0
 msgid "The price history is written by the application."
 msgstr "ប្រវត្តិតម្លៃត្រូវបានកត់ត្រាដោយកម្មវិធី។"
 
@@ -708,3 +821,9 @@ msgstr "ឯកតា"
 #: code:addons/chantrea_pharmacie_prix/models/etiquettes.py:0
 msgid "You need to set a positive quantity."
 msgstr "អ្នកត្រូវកំណត់បរិមាណវិជ្ជមាន។"
+
+#. module: chantrea_pharmacie_prix
+#. odoo-python
+#: code:addons/chantrea_pharmacie_prix/models/liste_prix.py:0
+msgid "from %s units"
+msgstr "ចាប់ពី %s ឯកតា"

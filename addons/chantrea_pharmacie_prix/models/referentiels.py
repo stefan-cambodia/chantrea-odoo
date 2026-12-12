@@ -20,6 +20,15 @@ def verifier_manager(enregistrements, valeurs):
     return enregistrements.sudo() if set(valeurs) <= politique else enregistrements
 
 
+def verifier_manager_creation(modele, vals_list):
+    """Un produit ou une catégorie créés avec un coefficient, un arrondi ou un prix manuel : par un manager seulement
+    (audit du lot 31, R14). Les valeurs vides envoyées par un formulaire ne comptent pas."""
+    politique = CHAMPS_POLITIQUE + ("chantrea_prix_manuel",)
+    if not modele.env.su and any(vals.get(champ) for vals in vals_list for champ in politique) \
+            and not modele.env.user.has_group(MANAGERS):
+        raise AccessError(modele.env._("Only a pharmacies manager sets the price policy (coefficients, rounding)."))
+
+
 class ChantreaPharmacieClasse(models.Model):
     _inherit = "chantrea.pharmacie.classe"
 
@@ -61,3 +70,8 @@ class ProductCategory(models.Model):
 
     def write(self, vals):
         return super(ProductCategory, verifier_manager(self, vals)).write(vals)
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        verifier_manager_creation(self, vals_list)
+        return super().create(vals_list)

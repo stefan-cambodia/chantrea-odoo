@@ -60,3 +60,59 @@ class TestAuditLot31Prix(PrixCase):
                                             "quantity_by_product": {str(self.modele.id): 10_000_000}})
         self.assertTrue(Rapport._get_report_values([], {"pharmacie_id": self.pp.id,
                                                         "quantity_by_product": {str(self.modele.id): 3}})["pages"])
+
+    def test_r14_regles_de_liste_de_prix_historisees(self):
+        """Les remises et prix d'une liste de prix changeaient le prix payé sans laisser de trace (R14, ton choix :
+        historiser) ; un produit ou une catégorie créés avec un coefficient échappaient au contrôle « manager »."""
+        Historique = self.env["chantrea.prix.regle.historique"]
+        env_manager = self.en_tant_que(self.manager)
+        liste = self.env["product.pricelist"].with_env(env_manager).create(
+            {"name": "Clinic pricelist (test)", "company_id": self.pp.company_id.id})
+        regle = self.env["product.pricelist.item"].with_env(env_manager).create({
+            "pricelist_id": liste.id, "applied_on": "1_product", "product_tmpl_id": self.modele.id,
+            "compute_price": "percentage", "percent_price": 10.0})
+        regle.write({"percent_price": 25.0})
+        regle.write({"min_quantity": 1.0})  # rien ne change : pas de ligne
+        regle.unlink()
+        liste.action_archive()
+        lignes = Historique.search([("pricelist_id", "=", liste.id)], order="id")
+        self.assertEqual(lignes.mapped("action"), ["creee", "modifiee", "supprimee", "archivee"])
+        self.assertEqual(lignes.user_id, self.manager)
+        self.assertIn("10", lignes[1].avant)
+        self.assertIn("25", lignes[1].apres)
+        self.assertTrue(lignes[0].regle)
+        self.assertEqual(lignes.company_id, self.pp.company_id)
+        # Supprimer la liste garde ses règles dans l'historique.
+        liste.action_unarchive()
+        self.env["product.pricelist.item"].with_env(env_manager).create(
+            {"pricelist_id": liste.id, "compute_price": "fixed", "fixed_price": 0.5})
+        liste.with_env(env_manager).unlink()
+        derniere = Historique.search([("liste", "ilike", "Clinic pricelist (test)")], limit=1)
+        self.assertEqual((derniere.action, derniere.pricelist_id.id), ("supprimee", False))
+        # Personne n'écrit l'historique à la main ; un pharmacien d'une autre pharmacie ne le lit pas.
+        with self.assertRaises(AccessError):
+            Historique.with_env(env_manager).create({"action": "creee"})
+        with self.assertRaises(AccessError):
+            lignes[0].with_env(env_manager).write({"apres": "0"})
+        pharmacien_sr = new_test_user(self.env, login="pharmacien_sr_prix_audit",
+                                      groups="chantrea_pharmacie.groupe_pharmacien", company_id=self.sr.company_id.id,
+                                      company_ids=[(6, 0, self.sr.company_id.ids)])
+        self.assertFalse(Historique.with_env(self.en_tant_que(pharmacien_sr)).search([("id", "in", lignes.ids)]))
+        self.assertEqual(Historique.with_env(self.en_tant_que(self.pharmacien_pp)).search_count(
+            [("id", "in", lignes.ids)]), 4)
+        # Création d'un produit ou d'une catégorie avec une politique de prix : manager seulement.
+        createur = new_test_user(self.env, login="createur_prix_audit",
+                                 groups="product.group_product_manager,account.group_account_invoice",
+                                 company_id=self.pp.company_id.id, company_ids=[(6, 0, self.pp.company_id.ids)])
+        env_createur = self.en_tant_que(createur)
+        with self.assertRaises(AccessError):
+            self.env["product.template"].with_env(env_createur).create(
+                {"name": "Coefficient 9 (test)", "chantrea_prix_coefficient": 9.0})
+        with self.assertRaises(AccessError):
+            self.env["product.category"].with_env(env_createur).create(
+                {"name": "Coefficient 9 (test)", "chantrea_prix_coefficient": 9.0})
+        self.assertTrue(self.env["product.template"].with_env(env_createur).create(
+            {"name": "Sans politique (test)", "chantrea_prix_coefficient": 0.0, "chantrea_prix_manuel": False}))
+        createur.write({"group_ids": [(4, self.env.ref("chantrea_pharmacie.groupe_manager").id)]})
+        self.assertTrue(self.env["product.category"].with_env(self.en_tant_que(createur)).create(
+            {"name": "Coefficient 2 (test)", "chantrea_prix_coefficient": 2.0}))

@@ -2,3 +2,4 @@ id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
 access_prix_changement_pharmacien,chantrea.prix.changement pharmacien,model_chantrea_prix_changement,chantrea_pharmacie.groupe_pharmacien,1,0,0,0
 access_prix_changement_manager,chantrea.prix.changement manager,model_chantrea_prix_changement,chantrea_pharmacie.groupe_manager,1,1,0,0
 access_prix_historique_pharmacien,chantrea.prix.historique pharmacien,model_chantrea_prix_historique,chantrea_pharmacie.groupe_pharmacien,1,0,0,0
+access_prix_regle_historique_pharmacien,chantrea.prix.regle.historique pharmacien,model_chantrea_prix_regle_historique,chantrea_pharmacie.groupe_pharmacien,1,0,0,0

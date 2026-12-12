@@ -12,7 +12,7 @@ from contextvars import ContextVar
 
 from odoo import api, fields, models
 
-from .referentiels import verifier_manager
+from .referentiels import verifier_manager, verifier_manager_creation
 
 _logger = logging.getLogger(__name__)
 
@@ -161,6 +161,11 @@ class ProductTemplate(models.Model):
     # ------------------------------------------------------------------
     # Historique du prix public (D130) : toute modification, à la main comprise
     # ------------------------------------------------------------------
+    @api.model_create_multi
+    def create(self, vals_list):
+        verifier_manager_creation(self, vals_list)
+        return super().create(vals_list)
+
     def write(self, vals):
         cible = verifier_manager(self, vals)
         if cible.env.su and not self.env.su:  # politique de prix seule, par un manager

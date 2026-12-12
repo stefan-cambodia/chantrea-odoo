@@ -12,6 +12,7 @@
     "depends": ["chantrea_pharmacie_achats", "chantrea_pharmacie_tableau"],
     "data": [
         "security/ir.model.access.csv",
+        "security/regles.xml",
         "data/ir_cron.xml",
         "report/etiquettes.xml",
         "views/prix_views.xml",

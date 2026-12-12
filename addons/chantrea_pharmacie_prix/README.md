@@ -47,6 +47,12 @@ l'application (création, état, calcul) : seul le nouveau prix et le motif se m
 Chaque changement de `list_price`, appliqué ou fait à la main, est gardé dans *Price history* (et l'onglet
 du même nom de la fiche) : date, ancien et nouveau prix, écart, origine, auteur.
 
+Les règles des listes de prix (liste d'une pharmacie, tarifs pros) changent le prix payé sans toucher au
+prix public : *Pricelist rule history* garde chaque règle créée, modifiée ou supprimée (la suppression
+d'une liste compte pour ses règles) et chaque liste archivée ou restaurée, avec la règle avant et après et
+l'auteur (audit du lot 31, R14). Un produit ou une catégorie ne sont créés avec un coefficient, un arrondi
+ou un prix manuel que par un manager.
+
 ## Étiquettes de rayon (D131)
 
 Un prix changé marque le produit **Shelf label to print** (*Pharmacies › Sale prices › Shelf labels to
