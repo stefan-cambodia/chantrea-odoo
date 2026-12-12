@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 22:44+0000\n"
+"POT-Creation-Date: 2026-12-12 07:59+0000\n"
 "PO-Revision-Date: 2026-11-30 08:06+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -21,6 +21,12 @@ msgstr ""
 #: code:addons/chantrea_pharmacie_pos/models/pos_order.py:0
 msgid "%(count)s refund(s) for %(amount)s in %(days)s days, against %(sales)s of sales (alert above %(limit)s %%). See Reporting › Discounts and refunds."
 msgstr "%(count)s retour(s) pour %(amount)s en %(days)s jours, contre %(sales)s de ventes (alerte au-delà de %(limit)s %%). Voir Analyse › Remises et retours."
+
+#. module: chantrea_pharmacie_pos
+#. odoo-python
+#: code:addons/chantrea_pharmacie_pos/models/pos_order.py:0
+msgid "%(fields)s of a sale are kept as the till sent them."
+msgstr "%(fields)s d'une vente restent tels que la caisse les a envoyés."
 
 #. module: chantrea_pharmacie_pos
 #. odoo-python
@@ -149,6 +155,12 @@ msgid "%s: sold without a valid Ministry registration (visa)."
 msgstr "%s : vendu sans enregistrement valide au Ministère (visa)."
 
 #. module: chantrea_pharmacie_pos
+#. odoo-python
+#: code:addons/chantrea_pharmacie_pos/models/pos_order.py:0
+msgid "%s: the prescription or exception belongs to another sale."
+msgstr "%s : l'ordonnance ou la dérogation appartient à une autre vente."
+
+#. module: chantrea_pharmacie_pos
 #. odoo-javascript
 #: code:addons/chantrea_pharmacie_pos/static/src/js/caisse_pharmacie.js:0
 msgid "(patient, last 30 days)"
@@ -223,6 +235,24 @@ msgid "A pharmacist or a manager checks each sale flagged by the server (Pharmac
 msgstr "Un pharmacien ou un manager vérifie chaque vente signalée par le serveur (Pharmacies › Ordonnances › Ventes à vérifier). Non vérifiée après ce nombre de jours : signalée aux managers dans le résumé quotidien."
 
 #. module: chantrea_pharmacie_pos
+#. odoo-python
+#: code:addons/chantrea_pharmacie_pos/models/chantrea_delivrance.py:0
+msgid "A prescription or exception stays with the sale it was recorded for."
+msgstr "Une ordonnance ou une dérogation reste attachée à la vente pour laquelle elle a été saisie."
+
+#. module: chantrea_pharmacie_pos
+#. odoo-python
+#: code:addons/chantrea_pharmacie_pos/models/pos_order.py:0
+msgid "A sale is paid at the till or with the payment button, not created paid."
+msgstr "Une vente se paie à la caisse ou avec le bouton de paiement, elle n'est pas créée payée."
+
+#. module: chantrea_pharmacie_pos
+#. odoo-python
+#: code:addons/chantrea_pharmacie_pos/models/pos_order.py:0
+msgid "A sale is paid at the till or with the payment button."
+msgstr "Une vente se paie à la caisse ou avec le bouton de paiement."
+
+#. module: chantrea_pharmacie_pos
 #: model:ir.model.fields,help:chantrea_pharmacie_pos.field_res_company__chantrea_verification_delai
 #: model:ir.model.fields,help:chantrea_pharmacie_pos.field_res_config_settings__chantrea_verification_delai
 msgid "A sale to check that nobody has checked after this many days is late: it is reported to the pharmacies managers in the daily summary. 0: never late."
@@ -284,6 +314,12 @@ msgstr "Clés d'allergie (caisse)"
 #: model:ir.model.fields.selection,name:chantrea_pharmacie_pos.selection__res_company__chantrea_validation_serveur__toujours
 msgid "Always verified by the server (no approval offline)"
 msgstr "Toujours vérifiée par le serveur (aucune validation hors ligne)"
+
+#. module: chantrea_pharmacie_pos
+#. odoo-python
+#: code:addons/chantrea_pharmacie_pos/models/pos_order.py:0
+msgid "An abandoned ticket is kept: it shows products removed before payment."
+msgstr "Un ticket abandonné est conservé : il montre les produits retirés avant le paiement."
 
 #. module: chantrea_pharmacie_pos
 #. odoo-javascript
@@ -940,6 +976,11 @@ msgstr "ID"
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_pos.res_config_settings_view_form
 msgid "In Cambodia prescriptions are often not presented: by default the till offers to record one, without blocking the sale."
 msgstr "Au Cambodge, l'ordonnance n'est souvent pas présentée : par défaut, la caisse propose de l'enregistrer, sans bloquer la vente."
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_order__chantrea_impliques_ids
+msgid "Involved users"
+msgstr "Utilisateurs impliqués"
 
 #. module: chantrea_pharmacie_pos
 #: model:ir.model.fields.selection,name:chantrea_pharmacie_pos.selection__chantrea_verification_vente__conclusion__justifiee
@@ -1765,6 +1806,12 @@ msgid "Sale"
 msgstr "Vente"
 
 #. module: chantrea_pharmacie_pos
+#. odoo-python
+#: code:addons/chantrea_pharmacie_pos/models/pos_order.py:0
+msgid "Sale dated after it reached the server (%s): check the till clock."
+msgstr "Vente datée d'après son arrivée sur le serveur (%s) : vérifier l'horloge de la caisse."
+
+#. module: chantrea_pharmacie_pos
 #. odoo-javascript
 #: code:addons/chantrea_pharmacie_pos/static/src/js/caisse_pharmacie.js:0
 msgid "Sale refused"
@@ -1858,6 +1905,12 @@ msgid "The fixed till rate must be greater than zero."
 msgstr "Le taux fixe de la caisse doit être supérieur à zéro."
 
 #. module: chantrea_pharmacie_pos
+#. odoo-python
+#: code:addons/chantrea_pharmacie_pos/models/pos_order.py:0
+msgid "The lines of an abandoned ticket are kept."
+msgstr "Les lignes d'un ticket abandonné sont conservées."
+
+#. module: chantrea_pharmacie_pos
 #: model:ir.model.fields,help:chantrea_pharmacie_pos.field_res_partner__chantrea_consentement_sante
 #: model:ir.model.fields,help:chantrea_pharmacie_pos.field_res_users__chantrea_consentement_sante
 msgid "The patient agrees that the pharmacy keeps their allergies and health notes."
@@ -1874,9 +1927,21 @@ msgid "The pharmacist's validation code was checked by the server. Not checked: 
 msgstr "Le code de validation du pharmacien a été vérifié par le serveur. Non vérifié : approuvé hors ligne avec le PIN de la caisse."
 
 #. module: chantrea_pharmacie_pos
+#. odoo-python
+#: code:addons/chantrea_pharmacie_pos/models/pos_order.py:0
+msgid "The prescription of a sale line is recorded by the till."
+msgstr "L'ordonnance d'une ligne de vente est enregistrée par la caisse."
+
+#. module: chantrea_pharmacie_pos
 #: model:ir.model.constraint,message:chantrea_pharmacie_pos.constraint_chantrea_pharmacie_check_chantrea_arrondi_khr
 msgid "The riel rounding must be greater than zero."
 msgstr "L'arrondi des riels doit être supérieur à zéro."
+
+#. module: chantrea_pharmacie_pos
+#. odoo-python
+#: code:addons/chantrea_pharmacie_pos/models/pos_order.py:0
+msgid "The sale %s is not waiting to be checked."
+msgstr "La vente %s n'attend pas de vérification."
 
 #. module: chantrea_pharmacie_pos
 #. odoo-javascript
@@ -2015,6 +2080,11 @@ msgstr "Unité de la prise"
 #: code:addons/chantrea_pharmacie_pos/models/hr_employee.py:0
 msgid "Unknown approval."
 msgstr "Accord inconnu."
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,help:chantrea_pharmacie_pos.field_pos_order__chantrea_impliques_ids
+msgid "Users who made the sale or approved part of it, as the server saw them when it checked the sale: they do not check it."
+msgstr "Utilisateurs qui ont fait la vente ou en ont approuvé une partie, tels que le serveur les a vus en la contrôlant : ils ne la vérifient pas."
 
 #. module: chantrea_pharmacie_pos
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_delivrance__uuid

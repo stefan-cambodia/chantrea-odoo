@@ -23,7 +23,8 @@ def reprendre_ecarts(env):
         causes = {}
         for langue in langues:
             try:
-                anomalies = commande.with_context(lang=langue)._chantrea_anomalies()
+                with env.cr.savepoint():  # une erreur SQL n'interrompt pas toute la mise à jour
+                    anomalies = commande.with_context(lang=langue)._chantrea_anomalies()
             except Exception:  # noqa: BLE001 — une vente illisible ne bloque pas la mise à jour
                 _logger.warning("Lot 25 : causes de %s non retrouvées.", commande.name, exc_info=True)
                 break
@@ -49,7 +50,7 @@ def migrate(cr, version):
     env = api.Environment(cr, SUPERUSER_ID, {})
     nb_ecarts, nb_commandes = reprendre_ecarts(env)
     activites = env["mail.activity"].search([("res_model", "=", "chantrea.pharmacie"),
-                                             ("note", "like", "data-oe-model"), ("note", "like", "pos.order")])
+                                             ("note", "like", 'data-oe-model="pos.order"')])
     nombre = len(activites)
     activites.unlink()
     _logger.info("Lot 25 : %d écart(s) repris sur %d vente(s), %d activité(s) « Check the sale » closes.",

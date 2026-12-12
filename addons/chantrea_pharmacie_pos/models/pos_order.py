@@ -1,6 +1,7 @@
 import hmac
 import json
 import logging
+from contextvars import ContextVar
 from datetime import timedelta
 
 from markupsafe import Markup
@@ -16,6 +17,16 @@ from .ecart import ecart
 from .hr_employee import jeton_validation
 
 _logger = logging.getLogger(__name__)
+
+# Passage à « payée » par le chemin d'Odoo (action_pos_order_paid : caisse, ou assistant de paiement du back-office),
+# reconnu par une variable du serveur que l'appelant ne fournit pas (audit du lot 31).
+PAIEMENT_ODOO = ContextVar("chantrea_paiement_odoo", default=False)
+# Champs d'une vente qui disent qui l'a faite, quand et ce qui a été effacé : figés une fois la vente sortie du
+# brouillon, hors synchronisation de la caisse (audit du lot 31 : une vente « refaite » au nom d'un autre se
+# vérifiait par celui qui l'avait faite ; un ticket abandonné s'effaçait).
+CHAMPS_FIGES = ("employee_id", "user_id", "date_order", "chantrea_accord_employe_id", "chantrea_accord_plafond",
+                "chantrea_accord_motif", "chantrea_lignes_effacees", "chantrea_abandon", "chantrea_abandon_le")
+ETATS_PAYES = ("paid", "done", "invoiced")
 
 DELIVRANCES_CONTROLEES = ("ordonnance", "stupefiant")
 # Conclusion de la vérification d'une vente (D120).
@@ -45,6 +56,11 @@ class PosOrder(models.Model):
     chantrea_verifie_par_id = fields.Many2one("res.users", string="Checked by", readonly=True, copy=False)
     chantrea_conclusion = fields.Selection(CONCLUSIONS, string="Conclusion", readonly=True, copy=False)
     chantrea_verification_note = fields.Text(string="Check comment", readonly=True, copy=False)
+    chantrea_impliques_ids = fields.Many2many(
+        "res.users", "chantrea_pos_order_impliques_rel", "order_id", "user_id", string="Involved users",
+        readonly=True, copy=False, groups="base.group_system",
+        help="Users who made the sale or approved part of it, as the server saw them when it checked the sale: they "
+             "do not check it.")
     chantrea_en_retard = fields.Boolean(
         string="Late", compute="_compute_chantrea_en_retard", search="_search_chantrea_en_retard",
         help="To check, and not checked after the number of days set in the settings.")
@@ -96,6 +112,12 @@ class PosOrder(models.Model):
                 lignes = []
             commande.chantrea_nb_lignes_effacees = len(lignes) if isinstance(lignes, list) else 0
 
+    @api.ondelete(at_uninstall=False)
+    def _chantrea_garder_tickets_abandonnes(self):
+        # Un ticket abandonné (D123) est la trace d'articles retirés avant paiement : gardé (audit du lot 31).
+        if not self.env.su and self.filtered("chantrea_abandon"):
+            raise UserError(self.env._("An abandoned ticket is kept: it shows products removed before payment."))
+
     def _chantrea_accord_valide(self, jeton, uuid, employe_id, objet, plafond):
         if not (jeton and uuid and employe_id):
             return False
@@ -108,7 +130,7 @@ class PosOrder(models.Model):
     # vente, ceux-ci compris : leur valeur venue d'ailleurs que du serveur est ignorée.
     _CHANTREA_CHAMPS_SERVEUR = ("chantrea_anomalie", "chantrea_a_verifier", "chantrea_ecart_ids", "chantrea_verifiee",
                                 "chantrea_verifie_le", "chantrea_verifie_par_id", "chantrea_conclusion",
-                                "chantrea_verification_note")
+                                "chantrea_verification_note", "chantrea_impliques_ids")
 
     def _chantrea_ignorer_champs_serveur(self, vals, commandes=None):
         if not self.env.su:
@@ -121,9 +143,16 @@ class PosOrder(models.Model):
                 vals.pop("chantrea_abandon")
                 vals.pop("chantrea_abandon_le", None)
 
+    def _chantrea_hors_caisse(self):
+        """Appel direct (RPC, écran) : ni le serveur (sudo), ni la synchronisation de la caisse."""
+        return not (self.env.su or SYNCHRONISATION_CAISSE.get())
+
     @api.model_create_multi
     def create(self, vals_list):
         for vals in vals_list:
+            # Une vente « payée » créée à la main échappait à tous les contrôles (audit du lot 31).
+            if self._chantrea_hors_caisse() and vals.get("state") in ETATS_PAYES:
+                raise AccessError(self.env._("A sale is paid at the till or with the payment button, not created paid."))
             self._chantrea_ignorer_champs_serveur(vals)
             for employe, plafond, champ_jeton, verifie, objet in self._CHANTREA_ACCORDS:
                 jeton = vals.pop(champ_jeton, None)
@@ -134,6 +163,15 @@ class PosOrder(models.Model):
 
     def write(self, vals):
         vals = dict(vals)
+        if self._chantrea_hors_caisse():
+            figes = sorted(set(vals) & set(CHAMPS_FIGES))
+            if figes and any(commande.state != "draft" for commande in self):
+                raise AccessError(self.env._(
+                    "%(fields)s of a sale are kept as the till sent them.",
+                    fields=", ".join(self._fields[nom].string for nom in figes)))
+            if (vals.get("state") in ETATS_PAYES and not PAIEMENT_ODOO.get()
+                    and any(commande.state in ("draft", "cancel") for commande in self)):
+                raise AccessError(self.env._("A sale is paid at the till or with the payment button."))
         self._chantrea_ignorer_champs_serveur(vals, self)
         jetons = {}
         for employe, plafond, champ_jeton, verifie, objet in self._CHANTREA_ACCORDS:
@@ -165,11 +203,60 @@ class PosOrder(models.Model):
                 else commande
                 for commande in order["chantrea_delivrance_ids"]
             ]
+        if order.get("relations_uuid_mapping"):
+            order["relations_uuid_mapping"] = self._chantrea_filtrer_correspondances(
+                order, existing_order, order["relations_uuid_mapping"])
         jeton = SYNCHRONISATION_CAISSE.set(True)
         try:
             return super()._process_order(order, existing_order)
         finally:
             SYNCHRONISATION_CAISSE.reset(jeton)
+
+    @api.model
+    def _chantrea_filtrer_correspondances(self, order, existing_order, correspondances):
+        """Liens par uuid qu'Odoo écrit pendant la synchronisation : une délivrance n'est liée qu'à cette vente.
+        Sans ce filtre, une vente fabriquée rattachait à elle la délivrance d'une autre vente (ordonnance vérifiée
+        réutilisée pour un stupéfiant, registre faussé ; audit du lot 31)."""
+        def uuids(commandes):
+            return {commande[2].get("uuid") for commande in commandes or ()
+                    if len(commande) == 3 and isinstance(commande[2], dict)}
+
+        siennes, lignes = uuids(order.get("chantrea_delivrance_ids")), uuids(order.get("lines"))
+        if existing_order:
+            siennes |= set(existing_order.sudo().chantrea_delivrance_ids.mapped("uuid"))
+            lignes |= set(existing_order.sudo().lines.mapped("uuid"))
+        siennes.discard(None)
+        lignes.discard(None)
+        filtrees = {}
+        for modele, liens in correspondances.items():
+            if modele not in self.env:
+                continue
+            for proprietaire, champs in liens.items():
+                if modele == "chantrea.delivrance" and proprietaire not in siennes:
+                    continue
+                for champ, cibles in champs.items():
+                    definition = self.env[modele]._fields.get(champ)
+                    if definition is not None and definition.comodel_name == "chantrea.delivrance":
+                        if modele == "pos.order.line" and proprietaire not in lignes:
+                            continue  # ligne d'une autre vente, retrouvée par son uuid
+                        cibles = ([c for c in cibles if c in siennes] if isinstance(cibles, list)
+                                  else cibles if cibles in siennes else None)
+                        if not cibles:
+                            continue
+                    filtrees.setdefault(modele, {}).setdefault(proprietaire, {})[champ] = cibles
+        return filtrees
+
+    def action_pos_order_paid(self):
+        jeton = PAIEMENT_ODOO.set(True)
+        try:
+            resultat = super().action_pos_order_paid()
+        finally:
+            PAIEMENT_ODOO.reset(jeton)
+        # Payée hors de la caisse (assistant de paiement du back-office) : contrôlée comme une vente de la caisse.
+        if not SYNCHRONISATION_CAISSE.get():
+            for commande in self.filtered(lambda c: c.config_id.chantrea_pharmacie_id):
+                commande._chantrea_controler()
+        return resultat
 
     def _process_saved_order(self, draft):
         resultat = super()._process_saved_order(draft)
@@ -217,6 +304,8 @@ class PosOrder(models.Model):
             if (delivrance.type == "derogation" and produit.chantrea_delivrance == "stupefiant"
                     and self.company_id.chantrea_stupefiant_ordonnance):
                 ajouter("delivrance", self.env._("%s: narcotic or psychotropic sold on an exception.", nom))
+            if delivrance and delivrance.sudo().order_id != self:
+                ajouter("delivrance", self.env._("%s: the prescription or exception belongs to another sale.", nom))
             if delivrance:
                 if not delivrance.employe_validateur_id.chantrea_pharmacien:
                     ajouter("delivrance", self.env._("%s: dispensing not approved by a pharmacist.", nom))
@@ -248,6 +337,11 @@ class PosOrder(models.Model):
                 if lot.chantrea_rappele:
                     ajouter("lot", self.env._("%(product)s: lot %(lot)s is recalled. Tell the customer to bring "
                                                 "it back.", product=nom, lot=nom_lot))
+        reception = self.create_date or fields.Datetime.now()
+        if self.date_order and self.date_order > reception + timedelta(minutes=5):
+            # Date à venir : la vente ne serait jamais « en retard » (audit du lot 31).
+            ajouter("autre", self.env._("Sale dated after it reached the server (%s): check the till clock.",
+                                        fields.Datetime.to_string(self.date_order)))
         remise_max = self.company_id.chantrea_remise_max
         if remise_max and self.chantrea_remise_max_ligne > remise_max and not self._chantrea_accord_pharmacien():
             ajouter("remise", self.env._("Discount of %(discount)s %% without a pharmacist's approval (limit %(limit)s %%).",
@@ -343,6 +437,7 @@ class PosOrder(models.Model):
         if not anomalies:
             return
         commande.write({
+            "chantrea_impliques_ids": [Command.set(commande._chantrea_utilisateurs_impliques().ids)],
             "chantrea_anomalie": "\n".join(anomalies), "chantrea_a_verifier": True,
             "chantrea_ecart_ids": [Command.clear()] + [
                 Command.create({"cause": getattr(texte, "cause", "autre"), "texte": texte}) for texte in anomalies],
@@ -355,15 +450,17 @@ class PosOrder(models.Model):
     # ------------------------------------------------------------------
     # Vérification (D120, D122)
     # ------------------------------------------------------------------
-    @api.depends("chantrea_a_verifier", "chantrea_verifiee", "date_order")
+    # Retard compté depuis la réception de la vente par le serveur (create_date), pas depuis la date envoyée par la
+    # caisse : une vente datée de 2099 n'était jamais en retard (audit du lot 31).
+    @api.depends("chantrea_a_verifier", "chantrea_verifiee", "create_date")
     def _compute_chantrea_en_retard(self):
         maintenant = fields.Datetime.now()
         for commande in self:
             # sudo : la caisse relit la vente à la synchronisation, son utilisateur ne lit pas forcément la société mère.
             delai = commande.company_id.sudo().root_id.chantrea_verification_delai
             commande.chantrea_en_retard = bool(
-                commande.chantrea_a_verifier and not commande.chantrea_verifiee and delai and commande.date_order
-                and commande.date_order < maintenant - timedelta(days=delai))
+                commande.chantrea_a_verifier and not commande.chantrea_verifiee and delai and commande.create_date
+                and commande.create_date < maintenant - timedelta(days=delai))
 
     def _search_chantrea_en_retard(self, operator, value):
         if operator not in ("=", "!=") or not isinstance(value, bool):
@@ -371,7 +468,7 @@ class PosOrder(models.Model):
         delai = self.env.company.sudo().root_id.chantrea_verification_delai
         domaine = Domain.FALSE if not delai else Domain([
             ("chantrea_a_verifier", "=", True), ("chantrea_verifiee", "=", False),
-            ("date_order", "<", fields.Datetime.now() - timedelta(days=delai))])
+            ("create_date", "<", fields.Datetime.now() - timedelta(days=delai))])
         return domaine if (operator == "=") == value else ~domaine
 
     def _chantrea_utilisateurs_impliques(self):
@@ -380,7 +477,8 @@ class PosOrder(models.Model):
         commande = self.sudo()
         employes = (commande.employee_id | commande.chantrea_accord_employe_id
                     | commande.chantrea_delivrance_ids.employe_validateur_id)
-        return commande.user_id | employes.user_id
+        # Celui qui a envoyé la vente (create_uid, posé par l'ORM) et ceux vus au contrôle (audit du lot 31).
+        return commande.user_id | employes.user_id | commande.create_uid | commande.chantrea_impliques_ids
 
     def _chantrea_peut_verifier(self, utilisateur):
         """Pharmacien responsable de la pharmacie de la vente, ou manager des pharmacies ; jamais celui qui a fait
@@ -411,6 +509,8 @@ class PosOrder(models.Model):
         """Vérification enregistrée par le serveur, après contrôle des droits sur chaque vente."""
         utilisateur = self.env.user
         for commande in self:
+            if not commande.chantrea_a_verifier or commande.chantrea_verifiee:  # pas réécrite (audit du lot 31)
+                raise UserError(self.env._("The sale %s is not waiting to be checked.", commande.name))
             refus = commande._chantrea_peut_verifier(utilisateur)
             if refus:
                 raise AccessError(refus)
@@ -439,6 +539,31 @@ class PosOrderLine(models.Model):
     @api.model
     def _load_pos_data_fields(self, config):
         return super()._load_pos_data_fields(config) + ["chantrea_delivrance_id", "chantrea_alertes", *CHAMPS_POSOLOGIE]
+
+    def _chantrea_verifier_lien_delivrance(self, vals):
+        """La délivrance d'une ligne est posée par la caisse, pendant la synchronisation (qui ne traite qu'une vente
+        nouvelle ou en brouillon ; liens limités aux lignes et délivrances de la vente) : jamais rattachée ni
+        détachée à la main (registre des stupéfiants, audit du lot 31)."""
+        if "chantrea_delivrance_id" not in vals or self.env.su:
+            return
+        if not SYNCHRONISATION_CAISSE.get():
+            raise AccessError(self.env._("The prescription of a sale line is recorded by the till."))
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            if vals.get("chantrea_delivrance_id"):
+                self._chantrea_verifier_lien_delivrance(vals)
+        return super().create(vals_list)
+
+    def write(self, vals):
+        self._chantrea_verifier_lien_delivrance(vals)
+        return super().write(vals)
+
+    @api.ondelete(at_uninstall=False)
+    def _chantrea_garder_lignes_abandonnees(self):
+        if not self.env.su and self.order_id.filtered("chantrea_abandon"):
+            raise UserError(self.env._("The lines of an abandoned ticket are kept."))
 
     @api.model
     def get_existing_lots(self, company_id, config_id, product_id):

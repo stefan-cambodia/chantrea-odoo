@@ -90,6 +90,11 @@ class ChantreaDelivrance(models.Model):
 
     def write(self, vals):
         self._chantrea_verifier_ecriture()
+        # Une délivrance reste à sa vente : rattachée à une autre, elle servait d'ordonnance vérifiée à une vente
+        # qu'aucun pharmacien n'a vue (audit du lot 31).
+        if not self.env.su and "order_id" in vals and any(
+                d.order_id and d.order_id.id != vals["order_id"] for d in self.sudo()):
+            raise AccessError(self.env._("A prescription or exception stays with the sale it was recorded for."))
         vals = dict(vals)
         jeton = vals.pop("jeton_validation", None)
         vals.pop("validation_verifiee", None)

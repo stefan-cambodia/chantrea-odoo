@@ -95,8 +95,11 @@ class TestVerification(VenteCaisseCase):
         commande = self.vente_lot_perime()
         Vente = self.env["pos.order"]
         self.assertFalse(commande.chantrea_en_retard)
-        commande.date_order = fields.Datetime.now() - timedelta(days=4)
-        commande.invalidate_recordset(["chantrea_en_retard"])
+        # Reçue il y a 4 jours (le retard se compte depuis la réception, audit du lot 31).
+        self.env.flush_all()
+        self.env.cr.execute("UPDATE pos_order SET create_date = %s WHERE id = %s",
+                            [fields.Datetime.now() - timedelta(days=4), commande.id])
+        commande.invalidate_recordset(["create_date", "chantrea_en_retard"])
         self.assertTrue(commande.chantrea_en_retard)
         self.assertIn(commande, Vente.search([("chantrea_en_retard", "=", True)]))
         self.assertNotIn(commande, Vente.search([("chantrea_en_retard", "=", False)]))

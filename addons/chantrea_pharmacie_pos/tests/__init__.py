@@ -6,3 +6,4 @@ from . import test_patients
 from . import test_validation
 from . import test_hors_ligne
 from . import test_verification
+from . import test_audit_lot31

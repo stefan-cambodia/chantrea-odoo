@@ -90,6 +90,8 @@ allergies sont lues par la caisse pour l'alerte ; rien d'autre n'y est chargé.
   devient une vente **annulée** marquée « Abandoned ticket » (heure, employé, articles, montant), envoyée par la
   file de la caisse : tout de suite en ligne, au retour du réseau hors ligne (`static/src/js/tickets_abandonnes.js`).
   Pas de stock ni de contrôle ; elle apparaît dans *Discounts and refunds* (filtre « Abandoned tickets »).
+  Ni le ticket, ni ses lignes, ni la liste des lignes effacées d'une vente ne se modifient ou ne se suppriment
+  hors du serveur (audit du lot 31).
 - **KHQR** (D60) : un paiement confirmé à la main que Bakong ne connaît pas la nuit suivante arrive
   au pharmacien responsable.
 
@@ -111,7 +113,9 @@ pharmacien, accord non vérifié par le serveur.
 (action « Mark sales as checked ») ; conclusion (justifiée, corrigée, signalée) et commentaire, notés dans
 l'historique. La vérifient le **pharmacien responsable** de la pharmacie ou un **manager**, jamais un utilisateur
 impliqué (vendeur, approbateur d'une remise, d'un crédit, d'une délivrance, employé de la période sans
-pharmacien) : `_chantrea_peut_verifier`. Non vérifiée après 3 jours (réglage « Sales to check: late after »),
+pharmacien) : `_chantrea_peut_verifier`. Les impliqués sont gardés par le serveur au contrôle ; vendeur,
+utilisateur, approbateurs et date d'une vente payée ne se réécrivent plus (audit du lot 31). Une vente se
+vérifie une fois. Non vérifiée 3 jours après sa **réception** (réglage « Sales to check: late after »),
 la vente est **en retard** : signalée aux managers dans le résumé quotidien. Les champs de vérification ne
 viennent jamais de la caisse. Migration `19.0.1.0.1` : écarts repris des ventes déjà signalées (cause retrouvée
 en refaisant le contrôle), activités « Check the sale » closes.
