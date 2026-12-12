@@ -31,6 +31,7 @@ tourne toutes les 15 minutes : après une panne, le résumé part dès le retour
 | Rappel de lot lancé | `chantrea.rappel.action_lancer` |
 | Vente à vérifier après la synchronisation | `chantrea_a_verifier` (caisse restée hors ligne, code non vérifié…) |
 | Médicaments vendus sans pharmacien pointé (lot 21) | **une alerte par période sans pharmacien**, pas une par vente : la période relevée (`chantrea.equipe.periode`) qui couvre la vente, ouverte tout de suite si le relevé (toutes les 15 minutes) n'est pas encore passé ; une vente reçue en retard hors de toute période compte pour sa journée. La vente n'a sa propre alerte « à vérifier » que si elle a un autre écart |
+| Code de validation bloqué (audit du lot 31, R12) | 5 codes faux à la caisse ou à la borne bloquent l'employé 15 minutes : une alerte (nom, heure) par blocage, pour la pharmacie de l'employé ; un collègue qui bloque exprès le pharmacien se voit |
 
 Une alerte par événement et par vente, une par période pour les ventes sans pharmacien (une caisse qui rejoue sa file ne prévient pas deux fois). Une tâche chaque
 minute envoie tout ce qui attend, **groupé** : si rien n'est parti depuis la fenêtre réglée (5 minutes), tout part

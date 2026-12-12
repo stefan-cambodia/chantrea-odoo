@@ -167,6 +167,7 @@ class HrEmployee(models.Model):
         if echecs >= ESSAIS_PIN:
             employe.write({"chantrea_pin_echecs": 0, "chantrea_pin_bloque_jusqu": maintenant + BLOCAGE_PIN})
             _logger.warning("Borne de pointage : %d codes faux pour %s, bloqué 15 minutes.", ESSAIS_PIN, employe.name)
+            employe._chantrea_code_bloque("borne")
             return "bloque"
         employe.chantrea_pin_echecs = echecs
         return "faux"

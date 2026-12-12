@@ -104,9 +104,14 @@ class HrEmployee(models.Model):
             employe.write({"chantrea_validation_echecs": 0, "chantrea_validation_bloquee_jusqu": maintenant + BLOCAGE})
             _logger.warning("Code de validation de %s : %d essais faux (utilisateur %s), bloqué 15 minutes.",
                             employe.name, ESSAIS_MAX, self.env.user.login)
+            employe._chantrea_code_bloque("caisse")
             return "bloque"
         employe.chantrea_validation_echecs = echecs
         return "code"
+
+    def _chantrea_code_bloque(self, lieu):
+        """Point d'extension : le code de cet employé vient d'être bloqué 15 minutes, à la caisse (« caisse ») ou à
+        la borne de pointage (« borne »). Les alertes préviennent les destinataires de sa pharmacie (R12)."""
 
 
 class HrEmployeePublic(models.Model):

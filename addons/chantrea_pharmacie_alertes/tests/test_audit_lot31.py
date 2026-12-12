@@ -65,3 +65,25 @@ class TestAuditLot31Alertes(AlertesCase):
         self.vente_derogation()
         self.Alerte.with_context(lang="en_US")._cron_chantrea_envoyer()
         self.assertNotIn("Pharmacy:", " ".join(self.courriels().mapped("body_html")))
+
+    def test_r12_code_bloque_previent_la_pharmacie(self):
+        """Un collègue bloque exprès le pharmacien par 5 codes faux (R12, ton choix : garder le blocage et prévenir) :
+        une alerte part aux destinataires de sa pharmacie, à la caisse comme à la borne, une seule par blocage."""
+        for _essai in range(4):
+            self.assertEqual(self.sokha._chantrea_controler_code("000000"), "code")
+        self.assertFalse(self.Alerte.search([("type", "=", "code_bloque")]))
+        self.assertEqual(self.sokha._chantrea_controler_code("000000"), "bloque")
+        alerte = self.Alerte.search([("type", "=", "code_bloque")])
+        self.assertEqual(alerte.pharmacie_id, self.pp)
+        self.assertIn(self.sokha.name, alerte.reference)
+        self.assertIn(self.sokha.name, alerte.texte())
+        self.assertEqual(self.sokha._chantrea_controler_code("000000"), "bloque")
+        self.assertEqual(len(self.Alerte.search([("type", "=", "code_bloque")])), 1, "déjà bloqué : pas d'autre alerte")
+        # À la borne : compteur propre, même alerte (même minute) ou une nouvelle, jamais aucune.
+        self.Alerte.search([("type", "=", "code_bloque")]).unlink()
+        for _essai in range(5):
+            self.sokha._chantrea_essai_pin("000000")
+        self.assertEqual(self.Alerte.search([("type", "=", "code_bloque")]).pharmacie_id, self.pp)
+        with patch(SEND):
+            self.Alerte._cron_chantrea_envoyer()
+        self.assertTrue(self.courriels().filtered(lambda m: self.sokha.name in (m.body_html or "")))

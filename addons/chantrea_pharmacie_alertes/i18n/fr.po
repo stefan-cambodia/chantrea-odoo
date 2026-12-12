@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 07:59+0000\n"
+"POT-Creation-Date: 2026-12-12 15:32+0000\n"
 "PO-Revision-Date: 2026-12-06 13:14+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -140,11 +140,17 @@ msgstr "Délivrance sur dérogation"
 #: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_chantrea_alerte_destinataire__display_name
 #: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_chantrea_pharmacie__display_name
 #: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_chantrea_rappel__display_name
+#: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_hr_employee__display_name
 #: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_pos_order__display_name
 #: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_res_company__display_name
 #: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_res_config_settings__display_name
 msgid "Display Name"
 msgstr "Nom d'affichage"
+
+#. module: chantrea_pharmacie_alertes
+#: model:ir.model,name:chantrea_pharmacie_alertes.model_hr_employee
+msgid "Employee"
+msgstr "Employé"
 
 #. module: chantrea_pharmacie_alertes
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_alertes.res_config_settings_view_form
@@ -167,6 +173,7 @@ msgstr "Fenêtre de regroupement (minutes)"
 #: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_chantrea_alerte_destinataire__id
 #: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_chantrea_pharmacie__id
 #: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_chantrea_rappel__id
+#: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_hr_employee__id
 #: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_pos_order__id
 #: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_res_company__id
 #: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_res_config_settings__id
@@ -284,8 +291,10 @@ msgstr "Rien à signaler aujourd'hui."
 #: model:ir.model.fields,help:chantrea_pharmacie_alertes.field_chantrea_alerte__reference
 msgid ""
 "Number of the sale or of the recall; start of the period without a "
-"pharmacist."
-msgstr "Numéro de la vente ou du rappel ; début de la période sans pharmacien."
+"pharmacist; employee and time of a blocked validation code."
+msgstr ""
+"Numéro de la vente ou du rappel ; début de la période sans pharmacien ; "
+"employé et heure d'un code de validation bloqué."
 
 #. module: chantrea_pharmacie_alertes
 #: model:ir.model.fields,help:chantrea_pharmacie_alertes.field_chantrea_alerte_destinataire__telegram_chat_id
@@ -415,3 +424,18 @@ msgstr "Type"
 #: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_chantrea_alerte_destinataire__user_id
 msgid "User"
 msgstr "Utilisateur"
+
+#. module: chantrea_pharmacie_alertes
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_alertes.selection__chantrea_alerte__type__code_bloque
+msgid "Validation code blocked"
+msgstr "Code de validation bloqué"
+
+#. module: chantrea_pharmacie_alertes
+#. odoo-python
+#: code:addons/chantrea_pharmacie_alertes/models/alerte.py:0
+msgid ""
+"Validation code blocked for 15 minutes after 5 wrong codes: %s. If it was "
+"not them, someone is trying their code."
+msgstr ""
+"Code de validation bloqué 15 minutes après 5 codes faux : %s. Si ce n'était "
+"pas cette personne, quelqu'un essaie son code."

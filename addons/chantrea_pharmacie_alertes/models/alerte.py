@@ -14,6 +14,7 @@ TYPES = [
     ("rappel", "Lot recall launched"),
     ("anomalie", "Sale to check after synchronisation"),
     ("sans_pharmacien", "Sales without a pharmacist checked in"),
+    ("code_bloque", "Validation code blocked"),
 ]
 
 
@@ -29,7 +30,8 @@ class ChantreaAlerte(models.Model):
     company_id = fields.Many2one(related="pharmacie_id.company_id", store=True, index=True)
     type = fields.Selection(TYPES, string="Type", required=True)
     reference = fields.Char(string="Reference",
-                            help="Number of the sale or of the recall; start of the period without a pharmacist.")
+                            help="Number of the sale or of the recall; start of the period without a pharmacist; "
+                                 "employee and time of a blocked validation code.")
     periode_id = fields.Many2one("chantrea.equipe.periode", string="Period without a pharmacist", readonly=True,
                                  ondelete="set null")
     date = fields.Datetime(string="Date", default=fields.Datetime.now, required=True)
@@ -51,6 +53,8 @@ class ChantreaAlerte(models.Model):
                 if self.periode_id else
                 _("Medicines that need a pharmacist sold while none was checked in, on %s (sales sent late by a till)",
                   self.reference)),
+            "code_bloque": _("Validation code blocked for 15 minutes after 5 wrong codes: %s. If it was not "
+                             "them, someone is trying their code.", self.reference),
         }[self.type]
 
     @api.model
