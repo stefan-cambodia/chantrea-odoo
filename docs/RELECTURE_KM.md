@@ -13,7 +13,7 @@ Les noms de pays ne sont pas listés : ils viennent du référentiel Unicode CLD
 Ordre conseillé : parties 1 et 2 d'abord (ce que chaque client voit sur ses documents
 et sur l'accueil), puis la partie 3 ; pour les pharmacies, la partie 4 (écrans du personnel).
 
-**0 / 7561 textes relus.**
+**0 / 7579 textes relus.**
 
 ## 1. Documents imprimés et pages Chantrea
 
@@ -132,7 +132,7 @@ Libellés des devis, factures, rapports d'intervention, tickets de caisse et pag
 
 Catégories de tickets, courriels, accueil de l'espace client… À corriger dans `addons/<module>/i18n/km.po`.
 
-0 / 2722 textes relus.
+0 / 2741 textes relus.
 
 | Statut | Khmer | Anglais | Module(s) |
 |---|---|---|---|
@@ -1119,7 +1119,7 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | សារធាតុញៀន ឬថ្នាំសកម្មលើប្រសាទត្រូវបានចែក (ការលក់ %s) | Narcotic or psychotropic dispensed (sale %s) | home |
 | ⏳ à relire | មិនទាន់មានអ្នកទទួលការជូនដំណឹងនៅឡើយទេ។ | No one receives alerts yet. | home |
 | ⏳ à relire | គ្មានអ្វីត្រូវរាយការណ៍ថ្ងៃនេះទេ។ | Nothing to report today. | home |
-| ⏳ à relire | លេខនៃការលក់ ឬនៃការហៅឡូត៍មកវិញ ៖ ការចាប់ផ្តើមនៃរយៈពេលគ្មានឱសថការី។ | Number of the sale or of the recall; start of the period without a pharmacist. | home |
+| ⏳ à relire | លេខនៃការលក់ ឬនៃការហៅឡូត៍មកវិញ ៖ ការចាប់ផ្តើមនៃរយៈពេលគ្មានឱសថការី ៖ បុគ្គលិក និងម៉ោងនៃលេខកូដផ្ទៀងផ្ទាត់ដែលត្រូវបានរារាំង។ | Number of the sale or of the recall; start of the period without a pharmacist; employee and time of a blocked validation code. | home |
 | ⏳ à relire | លេខការជជែករបស់អ្នកប្រើប្រាស់ជាមួយរ៉ូបូតរបស់ឱសថស្ថាន (រ៉ូបូតនៃការបញ្ជាទិញពីចម្ងាយ)។ ទទេ ៖ គ្មាន Telegram។ | Number of the user's chat with the pharmacy bot (the bot of remote orders). Empty: no Telegram. | home |
 | ⏳ à relire | ម្តងក្នុងមួយថ្ងៃ ចាប់ពីម៉ោងនេះ (ម៉ោងកម្ពុជា) អ្នកទទួលនីមួយៗក្នុងបញ្ជីទទួលបានចំណុចត្រូវយកចិត្តទុកដាក់នៃឱសថស្ថានរបស់ខ្លួន។ | Once a day, from this time (Cambodia time), each listed recipient receives the points to watch of their pharmacy. | home |
 | ⏳ à relire | រយៈពេលគ្មានឱសថការី | Period without a pharmacist | home |
@@ -1139,6 +1139,8 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | អ្នកប្រើប្រាស់នេះជាអ្នកទទួលសម្រាប់ឱសថស្ថាននេះរួចហើយ។ | This user is already a recipient for this pharmacy. | home |
 | ⏳ à relire | ម៉ោង (ល្វែងម៉ោងរបស់ឱសថស្ថាន) ដែលចាប់ពីនោះសេចក្តីសង្ខេបប្រចាំថ្ងៃត្រូវបានផ្ញើ ម្តងក្នុងមួយថ្ងៃ។ | Time of day (pharmacy time zone) from which the daily summary is sent, once a day. | home |
 | ⏳ à relire | អ្នកប្រើប្រាស់ | User | home |
+| ⏳ à relire | លេខកូដផ្ទៀងផ្ទាត់ត្រូវបានរារាំង | Validation code blocked | home |
+| ⏳ à relire | លេខកូដផ្ទៀងផ្ទាត់ត្រូវបានរារាំង 15 នាទី បន្ទាប់ពីលេខកូដខុស 5 ដង៖ %s។ ប្រសិនបើមិនមែនជាគាត់ទេ មាននរណាម្នាក់កំពុងសាកល្បងលេខកូដរបស់គាត់។ | Validation code blocked for 15 minutes after 5 wrong codes: %s. If it was not them, someone is trying their code. | home |
 | ⏳ à relire | %(amount)s ជាឥណទាន ច្រើនជាងអ្វីដែល %(name)s បានយល់ព្រម (%(approved)s)។ | %(amount)s on credit, more than what %(name)s approved (%(approved)s). | home |
 | ⏳ à relire | %s មិនមានសិទ្ធិទិញជាឥណទានទេ៖ មានតែអតិថិជនអាជីព ដែលមានដែនកំណត់ឥណទាន កំណត់ដោយអ្នកគ្រប់គ្រងឱសថស្ថាន។ | %s is not allowed credit: only professional customers with a credit limit, set by a pharmacies manager. | home |
 | ⏳ à relire | ជូនចំពោះអតិថិជន វិក្កយបត្រមួយនៃគណនីរបស់អ្នកនៅឱសថស្ថានរបស់យើងបានហួសកំណត់។ សូមមើលរបាយការណ៍គណនីរបស់អ្នកដែលភ្ជាប់មកជាមួយ។ សូមអរគុណសម្រាប់ការទូទាត់ចំនួនទឹកប្រាក់ដែលហួសកំណត់ ឬទាក់ទងមកយើងខ្ញុំប្រសិនបើមានអ្វីមិនច្បាស់។ — | Dear customer, An invoice of your account with our pharmacies is overdue. Please find your statement of account attached. Thank you for paying the overdue amount, or for contacting us if anything is unclear. — | home |
@@ -1872,10 +1874,15 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | ការប្តូរតម្លៃដែលបានសម្រេចរួច មិនអាចកែប្រែបានទេ។ | A price change already decided cannot be modified. | home |
 | ⏳ à relire | មេគុណតម្លៃ ឬការបង្គត់តម្លៃ មិនអាចអវិជ្ជមានបានទេ។ | A price coefficient or rounding cannot be negative. | home |
 | ⏳ à relire | គម្លាតដាច់ខាត (%) | Absolute change (%) | home |
+| ⏳ à relire | សកម្មភាព | Action | home |
+| ⏳ à relire | បន្ទាប់ | After | home |
+| ⏳ à relire | ក្បួនទាំងអស់ | All rules | home |
 | ⏳ à relire | ស្លាកតម្លៃលើធ្នើទាំងអស់ទាន់សម័យ | All shelf labels are up to date | home |
 | ⏳ à relire | បានអនុវត្ត | Applied | home |
+| ⏳ à relire | អនុវត្តចំពោះ | Applies to | home |
 | ⏳ à relire | អនុវត្តតម្លៃថ្មី | Apply the new prices | home |
 | ⏳ à relire | អតិបរមា %s ស្លាកក្នុងមួយលើក។ | At most %s labels at a time. | home |
+| ⏳ à relire | មុន | Before | account, home |
 | ⏳ à relire | អាចសម្រេចបាន | Can decide | home |
 | ⏳ à relire | គម្លាត (%) | Change (%) | home |
 | ⏳ à relire | កែប្រែដោយ | Changed by | home |
@@ -1894,13 +1901,16 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | សម្រេចនៅថ្ងៃ | Decided on | home |
 | ⏳ à relire | មេគុណតម្លៃលំនាំដើម | Default price coefficient | home |
 | ⏳ à relire | ការបង្គត់តម្លៃលំនាំដើម | Default price rounding | home |
+| ⏳ à relire | ការបញ្ចុះតម្លៃ និងតម្លៃនៃបញ្ជីតម្លៃ (បញ្ជីតម្លៃឱសថស្ថាន តារាងតម្លៃអាជីព) ប្តូរតម្លៃដែលត្រូវបង់ ដោយមិនប្តូរតម្លៃលក់៖ រាល់ក្បួនដែលបានបង្កើត កែប្រែ ឬលុប ត្រូវបានរក្សាទុកនៅទីនេះ។ | Discounts and prices of the pricelists (pharmacy pricelists, professional pricelists) change the price paid without changing the sale price: every rule created, changed or deleted is kept here. | home |
 | ⏳ à relire | រៀងរាល់យប់ និងនៅពេលបញ្ជាក់ការទិញ តម្លៃលក់នៃផលិតផលនីមួយៗត្រូវបានគណនា៖ តម្លៃដើមយោង (តម្លៃទិញចុងក្រោយក្នុងមួយឯកតា គ្រប់ឱសថស្ថាន) × មេគុណរបស់ឱសថ ថ្នាក់ព្យាបាល ឬប្រភេទផលិតផលរបស់វា បង្គត់ឡើង។ នៅពេលវាខុសពីតម្លៃបច្ចុប្បន្នលើសពីកម្រិត (ការកំណត់) វាត្រូវបានស្នើនៅទីនេះ។ អ្នកគ្រប់គ្រងឱសថស្ថានកែតម្លៃថ្មីបើចាំបាច់ រួចអនុវត្ត ឬបដិសេធបន្ទាត់ដែលបានជ្រើស បន្ទាប់មកបោះពុម្ពស្លាកតម្លៃលើធ្នើ។ | Each night and when a purchase is confirmed, the sale price of each product is computed: reference cost (last purchase price per unit, all pharmacies) × coefficient of the medicine, of its therapeutic class or of its product category, rounded up. When it differs from the current price by more than the threshold (settings), it is proposed here. A pharmacies manager changes the new price if needed, then applies or refuses the selected lines; then print the shelf labels. | home |
 | ⏳ à relire | រាល់ការប្តូរតម្លៃលក់ ដោយដៃ ឬដោយការប្តូរតម្លៃដែលបានបញ្ជាក់៖ កាលបរិច្ឆេទ តម្លៃចាស់ និងថ្មី អ្នកដែលបានប្តូរ។ | Every change of a sale price, by hand or by a validated price change: date, old and new price, who changed it. | home |
 | ⏳ à relire | ទម្រង់ | Format | home |
 | ⏳ à relire | ប្រាក់ចំណេញនៃតម្លៃថ្មី (មិនរួមពន្ធ) លើតម្លៃដើមយោង។ | Margin of the new price (excluding taxes) on the reference cost. | home |
+| ⏳ à relire | ឈ្មោះបញ្ជីតម្លៃនៅពេលក្បួនត្រូវបានប្តូរ រក្សាទុកទោះបីបញ្ជីតម្លៃត្រូវបានលុបក៏ដោយ។ | Name of the pricelist when the rule changed, kept if the pricelist is deleted. | home |
 | ⏳ à relire | តម្លៃថ្មី | New price | home |
 | ⏳ à relire | ការគណនាពេលយប់ | Nightly computation | home |
 | ⏳ à relire | គ្មានតម្លៃត្រូវប្តូរ | No price to change | home |
+| ⏳ à relire | មិនទាន់មានក្បួនបញ្ជីតម្លៃត្រូវបានប្តូរនៅឡើយទេ | No pricelist rule changed yet | home |
 | ⏳ à relire | គ្មានផលិតផលត្រូវបោះពុម្ព។ | No product to print. | home |
 | ⏳ à relire | មិនទាន់មានតម្លៃលក់ត្រូវបានប្តូរនៅឡើយ | No sale price changed yet | home |
 | ⏳ à relire | តម្លៃចាស់ | Old price | home |
@@ -1927,6 +1937,11 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | ការបង្គត់តម្លៃ | Price rounding | home |
 | ⏳ à relire | តម្លៃកំណត់ដោយដៃ | Price set by hand | home |
 | ⏳ à relire | តម្លៃឡើង | Price up | home |
+| ⏳ à relire | ក្បួនបញ្ជីតម្លៃ | Pricelist Rule | home |
+| ⏳ à relire | បញ្ជីតម្លៃត្រូវបានដាក់ក្នុងបណ្ណសារ | Pricelist archived | home |
+| ⏳ à relire | ឈ្មោះបញ្ជីតម្លៃ | Pricelist name | home |
+| ⏳ à relire | បញ្ជីតម្លៃត្រូវបានស្ដារឡើងវិញ | Pricelist restored | home |
+| ⏳ à relire | ប្រវត្តិក្បួនបញ្ជីតម្លៃ | Pricelist rule history | home |
 | ⏳ à relire | បោះពុម្ពស្លាកតម្លៃលើធ្នើ | Print shelf labels | home |
 | ⏳ à relire | ប្រភេទផលិតផល | Product Category | account, home |
 | ⏳ à relire | ប្រភេទផលិតផល | Product categories | home |
@@ -1939,6 +1954,9 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | តម្លៃដើមយោង × មេគុណ បង្គត់ឡើង។ | Reference cost × coefficient, rounded up. | home |
 | ⏳ à relire | បដិសេធ | Refuse | home, hr_attendance |
 | ⏳ à relire | បានបដិសេធ | Refused | home, hr_attendance |
+| ⏳ à relire | ក្បួនត្រូវបានកែប្រែ | Rule changed | home |
+| ⏳ à relire | ក្បួនត្រូវបានបង្កើត | Rule created | home |
+| ⏳ à relire | ក្បួនត្រូវបានលុប | Rule deleted | home |
 | ⏳ à relire | តម្លៃលក់ (ឱសថស្ថាន) | Sale price (pharmacies) | home |
 | ⏳ à relire | តម្លៃលក់ = តម្លៃដើមយោង (តម្លៃទិញចុងក្រោយក្នុងមួយឯកតា) × មេគុណ។ កំណត់មេគុណតាមថ្នាក់ព្យាបាល និងតាមប្រភេទផលិតផល មេគុណនេះអនុវត្តចំពោះផលិតផលផ្សេងទៀត។ 0៖ គ្មានតម្លៃគណនាសម្រាប់ពួកវា។ | Sale price = reference cost (last purchase price per unit) × coefficient. Set coefficients by therapeutic class and by product category; this one applies to the others. 0: no computed price for them. | home |
 | ⏳ à relire | តម្លៃលក់ = តម្លៃដើមយោង × មេគុណ នៅពេលឱសថ ថ្នាក់ព្យាបាល និងប្រភេទផលិតផលរបស់វាគ្មានមេគុណ។ 0៖ គ្មានតម្លៃគណនាសម្រាប់ផលិតផលទាំងនេះ។ | Sale price = reference cost × coefficient, when neither the medicine, its therapeutic class nor its product category has one. 0: no computed price for these products. | home |
@@ -1960,6 +1978,7 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | តម្លៃលក់មិនត្រូវគណនាឡើងវិញ ឬស្នើឡើយ៖ វាត្រូវប្តូរដោយដៃប៉ុណ្ណោះ។ | The sale price is never recomputed nor proposed: it is changed by hand only. | home |
 | ⏳ à relire | ត្រូវបញ្ជាក់ | To validate | account, home |
 | ⏳ à relire | អ្នកត្រូវកំណត់បរិមាណវិជ្ជមាន។ | You need to set a positive quantity. | home |
+| ⏳ à relire | ចាប់ពី %s ឯកតា | from %s units | home |
 | ⏳ à relire | — ឡូត៍មានស្រាប់ រក្សាកាលបរិច្ឆេទផុតកំណត់ដដែល៖ %s | — known lot, expiry kept: %s | home |
 | ⏳ à relire | %(count)s នៃ %(pharmacy)s៖ គម្លាត %(nb)s តម្លៃ %(value).2f។ បញ្ជាក់ដោយ %(user)s។ | %(count)s of %(pharmacy)s: %(nb)s variance(s), value %(value).2f. Validated by %(user)s. | home |
 | ⏳ à relire | %(destination)s លែងត្រូវបានបំពេញស្តុកដោយ %(sender)s ទៀតហើយ។ | %(destination)s is no longer resupplied by %(sender)s. | home |
@@ -3407,7 +3426,7 @@ Pages standard de l'espace client, fenêtres et courriels d'Odoo et des modules 
 
 Caisse, listes, formulaires, recherche, messagerie, stock, achats, employés et présences, connexion. À corriger dans `addons/chantrea_pharmacie/i18n_clients/km.po` ou `km_contexte.po` (même texte anglais traduit autrement sur certains écrans) ; la colonne indique le module d'origine. Liste refaite par `scripts/lib/textes_odoo_pharmacie.py` après une mise à jour d'Odoo.
 
-0 / 4200 textes relus.
+0 / 4199 textes relus.
 
 | Statut | Khmer | Anglais | Module(s) |
 |---|---|---|---|
@@ -3498,7 +3517,6 @@ Caisse, listes, formulaires, recherche, messagerie, stock, achats, employés et 
 | ⏳ à relire | ផ្អែកលើវិក្កយបត្រ | Based on Invoice | account |
 | ⏳ à relire | ផ្អែកលើវិក្កយបត្រ៖ ពន្ធត្រូវបង់ភ្លាមៗនៅពេលវិក្កយបត្រត្រូវបានបញ្ជាក់។ ផ្អែកលើការទូទាត់៖ ពន្ធត្រូវបង់ភ្លាមៗនៅពេលទទួលបានការទូទាត់វិក្កយបត្រ។ | Based on Invoice: the tax is due as soon as the invoice is validated. Based on Payment: the tax is due as soon as the payment of the invoice is received. | account |
 | ⏳ à relire | ផ្អែកលើការទូទាត់ | Based on Payment | account |
-| ⏳ à relire | មុន | Before | account |
 | ⏳ à relire | រូបិយប័ណ្ណវិក្កយបត្រទិញ | Bill Currency | account |
 | ⏳ à relire | កាលបរិច្ឆេទវិក្កយបត្រទិញ | Bill Date | account |
 | ⏳ à relire | ឯកសារយោងវិក្កយបត្រទិញ | Bill Reference | account |

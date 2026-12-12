@@ -213,8 +213,8 @@ renvoi d'une vente déjà payée (ignoré par Odoo), taux GDT et réglages (admi
 
 # Quatrième audit — 12/12/2026 (lot 31, D132)
 
-Résultat : 29 failles corrigées (S71 à S99), chacune couverte par un test ; trois risques résiduels (R12 à R14) à
-trancher par l'utilisateur, aucun accepté d'office.
+Résultat : 29 failles corrigées (S71 à S99), chacune couverte par un test ; trois risques résiduels (R12 à R14),
+tranchés par l'utilisateur le 12/12/2026 : R12 gardé et signalé, R13 gardé, R14 historisé.
 
 Périmètre : ce que les lots 21 à 27 ont ajouté : `chantrea_pharmacie_equipes`, `chantrea_pharmacie_alertes`,
 `chantrea_pharmacie_prix`, `chantrea_pharmacie_guides`, et leurs changements dans `chantrea_pharmacie_pos` (ventes à
@@ -281,10 +281,10 @@ politique de prix réservée aux managers, tableau de bord (agrégats filtrés p
 SQL paramétré), migration du lot 25 (point de reprise par vente, 16 465 ventes reprises en 12 minutes sur la base de
 charge).
 
-## Risques résiduels (à trancher)
+## Risques résiduels (tranchés le 12/12/2026)
 
-| # | Gravité | Risque | Proposition |
+| # | Gravité | Risque | Décision |
 |---|---|---|---|
-| R12 | Faible | **Blocage volontaire** : 5 codes faux bloquent un employé 15 minutes, à la borne comme à la caisse. Un collègue malveillant bloque le pharmacien à l'ouverture (ses ventes passent alors « sans pharmacien », signalées). | Garder (le blocage protège le code) et prévenir les managers par une alerte « code bloqué » ; ou blocage par appareil plutôt que par employé. |
-| R13 | Faible | **« It can send »** sur une demande de prix (D124) : le pharmacien de Phnom Penh voit qu'une pharmacie reliée peut lui envoyer N unités d'un produit (pas son stock ni ses ventes). C'est le service voulu, mais c'est une information de l'autre pharmacie (R6). | Garder (les pharmacies reliées l'ont choisi) ; ou n'afficher que « disponible » sans quantité. |
-| R14 | Faible | **Prix hors historique** : les règles de liste de prix (remises par pharmacie) modifiables par les managers ne passent pas par l'historique des prix ; un produit ou une catégorie créés avec un coefficient échappent au contrôle « manager » (création réservée de toute façon aux droits d'Odoo sur les produits). | Garder et le noter au guide du manager ; ou historiser aussi les règles de liste de prix. |
+| R12 | Faible | **Blocage volontaire** : 5 codes faux bloquent un employé 15 minutes, à la borne comme à la caisse. Un collègue malveillant bloque le pharmacien à l'ouverture (ses ventes passent alors « sans pharmacien », signalées). | **Traité (choix de l'utilisateur : garder et alerter).** Le blocage reste par employé. Au blocage, à la caisse comme à la borne, une alerte immédiate « Validation code blocked » (nom de l'employé, heure) part aux destinataires des alertes de sa pharmacie (`chantrea_pharmacie_alertes`), une par blocage ; un employé de la société mère (manager) n'en déclenche pas (test `test_r12_code_bloque_previent_la_pharmacie`). |
+| R13 | Faible | **« It can send »** sur une demande de prix (D124) : le pharmacien de Phnom Penh voit qu'une pharmacie reliée peut lui envoyer N unités d'un produit (pas son stock ni ses ventes). C'est le service voulu, mais c'est une information de l'autre pharmacie (R6). | **Accepté (choix de l'utilisateur : garder).** La quantité reste affichée : c'est l'objet du lien entre deux pharmacies, choisi par un manager des deux. |
+| R14 | Faible | **Prix hors historique** : les règles de liste de prix (remises par pharmacie) modifiables par les managers ne passent pas par l'historique des prix ; un produit ou une catégorie créés avec un coefficient échappent au contrôle « manager » (création réservée de toute façon aux droits d'Odoo sur les produits). | **Traité (choix de l'utilisateur : historiser).** *Sale prices › Pricelist rule history* garde chaque règle de liste de prix créée, modifiée, supprimée (avec la liste) et chaque liste archivée ou restaurée : liste, règle, avant, après, auteur ; écrit par l'application seulement, lu par les pharmaciens des sociétés de la liste. Un produit ou une catégorie créés avec un coefficient, un arrondi ou un prix manuel : par un manager seulement (test `test_r14_regles_de_liste_de_prix_historisees`). |
