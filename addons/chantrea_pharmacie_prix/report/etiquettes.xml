@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Étiquettes de rayon (lot 27, D131) : planche A4 de 3 × 8 étiquettes de 70 × 37 mm, sans marges. -->
+    <record id="action_etiquettes_rayon" model="ir.actions.report">
+        <field name="name">Pharmacy shelf labels</field>
+        <field name="model">product.template</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">chantrea_pharmacie_prix.etiquettes_rayon</field>
+        <field name="report_file">chantrea_pharmacie_prix.etiquettes_rayon</field>
+        <field name="paperformat_id" ref="product.paperformat_label_sheet"/>
+        <field name="print_report_name">'Shelf labels'</field>
+        <field name="binding_model_id" eval="False"/>
+    </record>
+
+    <template id="etiquettes_rayon">
+        <t t-call="web.html_container">
+          <!-- Bloc « article » : Odoo met alors les planches dans sa page minimale (encodage UTF-8, styles) ; sans lui,
+               wkhtmltopdf reçoit le corps seul et lit le khmer comme du Latin-1. -->
+          <div class="article">
+            <style>
+                body.container, .article { padding: 0 !important; margin: 0 !important; max-width: none !important; width: 210mm !important; }
+                .chantrea-planche { width: 210mm; height: 296mm; page-break-after: always; overflow: hidden; }
+                .chantrea-planche:last-child { page-break-after: auto; }
+                .chantrea-planche table { border-collapse: collapse; table-layout: fixed; width: 210mm; }
+                .chantrea-etiquette { width: 70mm; height: 37mm; padding: 0; vertical-align: top;
+                    border: 0.2mm dashed #bbb; font-family: "Noto Sans", "Noto Sans Khmer", sans-serif; }
+                .chantrea-etiquette .contenu { height: 33mm; padding: 2mm 3mm; overflow: hidden; position: relative; }
+                .chantrea-etiquette .bas { position: absolute; left: 3mm; right: 3mm; bottom: 2mm; width: auto; }
+                .chantrea-etiquette .gauche { float: left; width: 34mm; }
+                .chantrea-etiquette .droite { float: right; text-align: right; }
+                .chantrea-etiquette .nom { font-size: 9.5pt; font-weight: bold; line-height: 1.15; max-height: 8.5mm; overflow: hidden; }
+                .chantrea-etiquette .nom-km { font-family: "Noto Sans Khmer", sans-serif; font-size: 8.5pt; line-height: 1.3; max-height: 5.5mm; overflow: hidden; }
+                .chantrea-etiquette .details { font-size: 7pt; color: #444; }
+                .chantrea-etiquette .prix { font-size: 17pt; font-weight: bold; text-align: right; line-height: 1; }
+                .chantrea-etiquette .riels { font-family: "Noto Sans Khmer", sans-serif; font-size: 10pt; text-align: right; }
+                .chantrea-etiquette .code { font-size: 6pt; color: #444; }
+            </style>
+            <div t-foreach="pages" t-as="page" class="chantrea-planche" t-translation="off">
+                <table>
+                    <tr t-foreach="page" t-as="rangee">
+                        <td t-foreach="rangee" t-as="e" class="chantrea-etiquette"><div class="contenu">
+                            <div class="nom" t-out="e['nom']"/>
+                            <div class="nom-km" t-if="e['nom_km']" t-out="e['nom_km']"/>
+                            <div class="details" t-if="e['details']" t-out="e['details']"/>
+                            <div class="bas">
+                                <div class="gauche">
+                                    <t t-if="e['code_barres']">
+                                        <div t-out="e['code_barres']" t-options="{'widget': 'barcode', 'symbology': 'auto', 'img_style': 'width:32mm;height:7mm'}"/>
+                                        <div class="code" t-out="e['code_barres']"/>
+                                    </t>
+                                    <div t-elif="e['reference']" class="code" t-out="e['reference']"/>
+                                </div>
+                                <div class="droite">
+                                    <div class="prix" t-out="e['prix']" t-options="{'widget': 'monetary', 'display_currency': e['devise']}"/>
+                                    <div class="riels" t-if="e['riels']"><t t-out="'{:,.0f}'.format(e['riels'])"/> ៛</div>
+                                </div>
+                            </div>
+                        </div></td>
+                        <t t-foreach="range(3 - len(rangee))" t-as="vide"><td class="chantrea-etiquette" style="border: 0;"/></t>
+                    </tr>
+                </table>
+            </div>
+          </div>
+        </t>
+    </template>
+</odoo>

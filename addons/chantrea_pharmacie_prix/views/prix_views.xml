@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Prix changés à valider (lot 27, D130). -->
+    <record id="changement_view_list" model="ir.ui.view">
+        <field name="name">chantrea.prix.changement.list</field>
+        <field name="model">chantrea.prix.changement</field>
+        <field name="arch" type="xml">
+            <list string="Price changes" create="0" delete="0" editable="bottom"
+                  decoration-muted="state == 'refusee'" decoration-success="state == 'appliquee'">
+                <header>
+                    <button name="action_appliquer" type="object" string="Apply the new prices" class="btn-primary"
+                            groups="chantrea_pharmacie.groupe_manager"/>
+                    <button name="action_refuser" type="object" string="Refuse" groups="chantrea_pharmacie.groupe_manager"/>
+                    <button name="action_imprimer_etiquettes" type="object" string="Print shelf labels"/>
+                    <button name="action_recalculer" type="object" string="Recompute" display="always"
+                            groups="chantrea_pharmacie.groupe_manager"/>
+                </header>
+                <field name="peut_decider" column_invisible="1"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="product_tmpl_id" readonly="1"/>
+                <field name="classe_id" optional="hide"/>
+                <field name="categ_id" optional="hide"/>
+                <field name="origine" optional="show"/>
+                <field name="purchase_order_id" optional="hide"/>
+                <field name="cout_reference"/>
+                <field name="coefficient" optional="show"/>
+                <field name="ancien_prix"/>
+                <field name="prix_calcule" optional="show"/>
+                <field name="nouveau_prix" readonly="state != 'proposee' or not peut_decider"/>
+                <field name="ecart" decoration-danger="ecart &gt; 0" decoration-success="ecart &lt; 0"/>
+                <field name="marge" optional="show"/>
+                <field name="motif_refus" optional="hide" readonly="state != 'proposee' or not peut_decider"/>
+                <field name="decide_par_id" optional="hide"/>
+                <field name="decide_le" optional="hide"/>
+                <field name="state" widget="badge" decoration-info="state == 'proposee'"
+                       decoration-success="state == 'appliquee'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="changement_view_search" model="ir.ui.view">
+        <field name="name">chantrea.prix.changement.search</field>
+        <field name="model">chantrea.prix.changement</field>
+        <field name="arch" type="xml">
+            <search string="Price changes">
+                <field name="product_tmpl_id"/>
+                <field name="classe_id"/>
+                <field name="purchase_order_id"/>
+                <filter string="To validate" name="a_valider" domain="[('state', '=', 'proposee')]"/>
+                <filter string="Applied" name="appliquees" domain="[('state', '=', 'appliquee')]"/>
+                <filter string="Refused" name="refusees" domain="[('state', '=', 'refusee')]"/>
+                <separator/>
+                <filter string="Price up" name="hausse" domain="[('ecart', '&gt;', 0)]"/>
+                <filter string="Price down" name="baisse" domain="[('ecart', '&lt;', 0)]"/>
+                <filter string="Medicines" name="medicaments" domain="[('medicament', '=', True)]"/>
+                <group>
+                    <filter string="Therapeutic class" name="par_classe" context="{'group_by': 'classe_id'}"/>
+                    <filter string="Product category" name="par_categorie" context="{'group_by': 'categ_id'}"/>
+                    <filter string="Origin" name="par_origine" context="{'group_by': 'origine'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_changements" model="ir.actions.act_window">
+        <field name="name">Price changes</field>
+        <field name="res_model">chantrea.prix.changement</field>
+        <field name="view_mode">list</field>
+        <field name="search_view_id" ref="changement_view_search"/>
+        <field name="context">{'search_default_a_valider': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No price to change</p>
+            <p>Each night and when a purchase is confirmed, the sale price of each product is computed: reference
+               cost (last purchase price per unit, all pharmacies) × coefficient of the medicine, of its therapeutic
+               class or of its product category, rounded up. When it differs from the current price by more than the
+               threshold (settings), it is proposed here. A pharmacies manager changes the new price if needed, then
+               applies or refuses the selected lines; then print the shelf labels.</p>
+        </field>
+    </record>
+
+    <!-- Historique des prix publics (D130). -->
+    <record id="historique_view_list" model="ir.ui.view">
+        <field name="name">chantrea.prix.historique.list</field>
+        <field name="model">chantrea.prix.historique</field>
+        <field name="arch" type="xml">
+            <list string="Price history" create="0" edit="0" delete="0">
+                <field name="currency_id" column_invisible="1"/>
+                <field name="create_date"/>
+                <field name="product_tmpl_id"/>
+                <field name="ancien_prix"/>
+                <field name="nouveau_prix"/>
+                <field name="ecart"/>
+                <field name="origine"/>
+                <field name="changement_id" optional="hide"/>
+                <field name="user_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="historique_view_search" model="ir.ui.view">
+        <field name="name">chantrea.prix.historique.search</field>
+        <field name="model">chantrea.prix.historique</field>
+        <field name="arch" type="xml">
+            <search string="Price history">
+                <field name="product_tmpl_id"/>
+                <field name="user_id"/>
+                <filter string="Changed by hand" name="manuel" domain="[('origine', '=', 'manuel')]"/>
+                <filter string="Date" name="date" date="create_date"/>
+                <group>
+                    <filter string="Product" name="par_produit" context="{'group_by': 'product_tmpl_id'}"/>
+                    <filter string="Changed by" name="par_auteur" context="{'group_by': 'user_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_historique" model="ir.actions.act_window">
+        <field name="name">Price history</field>
+        <field name="res_model">chantrea.prix.historique</field>
+        <field name="view_mode">list</field>
+        <field name="search_view_id" ref="historique_view_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No sale price changed yet</p>
+            <p>Every change of a sale price, by hand or by a validated price change: date, old and new price,
+               who changed it.</p>
+        </field>
+    </record>
+
+    <!-- Étiquettes à réimprimer : prix changé depuis la dernière étiquette au format des pharmacies (D131). -->
+    <record id="action_etiquettes_a_imprimer" model="ir.actions.act_window">
+        <field name="name">Shelf labels to print</field>
+        <field name="res_model">product.template</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="chantrea_pharmacie.medicament_view_list"/>
+        <field name="domain">[('chantrea_etiquette_a_imprimer', '=', True)]</field>
+        <field name="context">{'create': False}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">All shelf labels are up to date</p>
+            <p>Products whose sale price changed since their last shelf label: select them, then Actions ›
+               Print shelf labels.</p>
+        </field>
+    </record>
+
+    <record id="action_serveur_imprimer_etiquettes" model="ir.actions.server">
+        <field name="name">Print shelf labels</field>
+        <field name="model_id" ref="product.model_product_template"/>
+        <field name="binding_model_id" ref="product.model_product_template"/>
+        <field name="binding_view_types">list,form</field>
+        <!-- Sans groupe, Odoo exige le droit d'écrire sur les produits ; imprimer n'écrit rien d'autre que la marque
+             « à réimprimer » (en sudo). -->
+        <field name="group_ids" eval="[(6, 0, [ref('chantrea_pharmacie.groupe_pharmacien')])]"/>
+        <field name="state">code</field>
+        <field name="code">action = records.action_chantrea_imprimer_etiquettes()</field>
+    </record>
+</odoo>

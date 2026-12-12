@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Coefficient et arrondi par classe thérapeutique et par catégorie (lot 27, D128, D129). -->
+    <record id="classe_view_list" model="ir.ui.view">
+        <field name="name">chantrea.pharmacie.classe.list.inherit.chantrea.pharmacie.prix</field>
+        <field name="model">chantrea.pharmacie.classe</field>
+        <field name="inherit_id" ref="chantrea_pharmacie.classe_view_list"/>
+        <field name="arch" type="xml">
+            <field name="parent_id" position="after">
+                <field name="chantrea_prix_coefficient" optional="show"/>
+                <field name="chantrea_prix_arrondi" optional="show"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="product_category_view_form" model="ir.ui.view">
+        <field name="name">product.category.form.inherit.chantrea.pharmacie.prix</field>
+        <field name="model">product.category</field>
+        <field name="inherit_id" ref="product.product_category_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <group string="Sale price (pharmacies)" name="chantrea_prix">
+                    <field name="chantrea_prix_coefficient"/>
+                    <field name="chantrea_prix_arrondi"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="product_category_view_list" model="ir.ui.view">
+        <field name="name">chantrea.product.category.list.prix</field>
+        <field name="model">product.category</field>
+        <field name="mode">primary</field>
+        <field name="priority">50</field>
+        <field name="arch" type="xml">
+            <list string="Product categories" editable="bottom" create="0">
+                <field name="complete_name" readonly="1"/>
+                <field name="chantrea_prix_coefficient"/>
+                <field name="chantrea_prix_arrondi"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_categories_prix" model="ir.actions.act_window">
+        <field name="name">Price coefficients by category</field>
+        <field name="res_model">product.category</field>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="product_category_view_list"/>
+        <field name="help" type="html">
+            <p>Coefficient and rounding of the products of each category, used when the medicine and its
+               therapeutic class have none (parapharmacy, for instance). 0: the parent category's, then the
+               settings.</p>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_prix_racine" name="Sale prices" parent="chantrea_pharmacie.menu_racine" sequence="43"
+              groups="chantrea_pharmacie.groupe_pharmacien"/>
+    <menuitem id="menu_changements" name="Price changes" parent="menu_prix_racine" sequence="10"
+              action="action_changements"/>
+    <menuitem id="menu_etiquettes" name="Shelf labels to print" parent="menu_prix_racine" sequence="20"
+              action="action_etiquettes_a_imprimer"/>
+    <menuitem id="menu_historique" name="Price history" parent="menu_prix_racine" sequence="30"
+              action="action_historique"/>
+    <menuitem id="menu_categories_prix" name="Price coefficients by category" parent="chantrea_pharmacie.menu_configuration"
+              sequence="55" action="action_categories_prix" groups="chantrea_pharmacie.groupe_manager"/>
+</odoo>
