@@ -1,0 +1,692 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* chantrea_pharmacie_prix
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20261112\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-12 03:22+0000\n"
+"PO-Revision-Date: 2026-12-12 03:22+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+
+#. module: chantrea_pharmacie_prix
+#. odoo-python
+#: code:addons/chantrea_pharmacie_prix/models/tableau.py:0
+msgid "%s sale price change(s) to validate"
+msgstr "%s changement(s) de prix de vente à valider"
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.actions.report,print_report_name:chantrea_pharmacie_prix.action_etiquettes_rayon
+msgid "'Shelf labels'"
+msgstr "'Étiquettes de rayon'"
+
+#. module: chantrea_pharmacie_prix
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_prix.res_config_settings_view_form
+msgid "A new computed price is proposed to a pharmacies manager when it differs from the current price by more than this percentage."
+msgstr "Un nouveau prix calculé est proposé à un manager des pharmacies quand il s'écarte du prix actuel de plus de ce pourcentage."
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.model.fields,help:chantrea_pharmacie_prix.field_res_company__chantrea_prix_seuil
+#: model:ir.model.fields,help:chantrea_pharmacie_prix.field_res_config_settings__chantrea_prix_seuil
+msgid "A new computed price is proposed to a pharmacies manager when it differs from the current sale price by more than this percentage."
+msgstr "Un nouveau prix calculé est proposé à un manager des pharmacies quand il s'écarte du prix de vente actuel de plus de ce pourcentage."
+
+#. module: chantrea_pharmacie_prix
+#. odoo-python
+#: code:addons/chantrea_pharmacie_prix/models/changement.py:0
+msgid "A price change already decided cannot be modified."
+msgstr "Un changement de prix déjà décidé ne peut plus être modifié."
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_chantrea_prix_changement__ecart_absolu
+msgid "Absolute change (%)"
+msgstr "Écart absolu (%)"
+
+#. module: chantrea_pharmacie_prix
+#: model_terms:ir.actions.act_window,help:chantrea_pharmacie_prix.action_etiquettes_a_imprimer
+msgid "All shelf labels are up to date"
+msgstr "Toutes les étiquettes de rayon sont à jour"
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_prix.selection__chantrea_prix_changement__state__appliquee
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_prix.changement_view_search
+msgid "Applied"
+msgstr "Appliqué"
+
+#. module: chantrea_pharmacie_prix
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_prix.changement_view_list
+msgid "Apply the new prices"
+msgstr "Appliquer les nouveaux prix"
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_chantrea_prix_changement__peut_decider
+msgid "Can decide"
+msgstr "Peut décider"
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_chantrea_prix_changement__ecart
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_chantrea_prix_historique__ecart
+msgid "Change (%)"
+msgstr "Écart (%)"
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_chantrea_prix_historique__user_id
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_prix.historique_view_search
+msgid "Changed by"
+msgstr "Modifié par"
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_prix.selection__chantrea_prix_historique__origine__manuel
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_prix.historique_view_search
+msgid "Changed by hand"
+msgstr "Modifié à la main"
+
+#. module: chantrea_pharmacie_prix
+#. odoo-python
+#: code:addons/chantrea_pharmacie_prix/models/etiquettes.py:0
+msgid "Choose the pharmacy whose prices are printed."
+msgstr "Choisissez la pharmacie dont les prix sont imprimés."
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.model,name:chantrea_pharmacie_prix.model_product_label_layout
+msgid "Choose the sheet layout to print the labels"
+msgstr "Choisir le modèle pour imprimer les étiquettes"
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_chantrea_prix_changement__coefficient
+msgid "Coefficient"
+msgstr "Coefficient"
+
+#. module: chantrea_pharmacie_prix
+#: model_terms:ir.actions.act_window,help:chantrea_pharmacie_prix.action_categories_prix
+msgid ""
+"Coefficient and rounding of the products of each category, used when the medicine and its\n"
+"               therapeutic class have none (parapharmacy, for instance). 0: the parent category's, then the\n"
+"               settings."
+msgstr "Coefficient et arrondi des produits de chaque catégorie, utilisés quand le médicament et sa classe thérapeutique n'en ont pas (parapharmacie, par exemple). 0 : ceux de la catégorie parente, puis des paramètres."
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.model,name:chantrea_pharmacie_prix.model_res_company
+msgid "Companies"
+msgstr "Sociétés"
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_chantrea_prix_changement__prix_calcule
+msgid "Computed price"
+msgstr "Prix calculé"
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.model.fields,help:chantrea_pharmacie_prix.field_res_company__chantrea_prix_arrondi
+#: model:ir.model.fields,help:chantrea_pharmacie_prix.field_res_config_settings__chantrea_prix_arrondi
+msgid "Computed prices are rounded up to a multiple of this amount (e.g. 0.05 $), unless the class or the category has its own rounding."
+msgstr "Les prix calculés sont arrondis au multiple supérieur de ce montant (par ex. 0,05 $), sauf si la classe ou la catégorie a son propre arrondi."
+
+#. module: chantrea_pharmacie_prix
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_prix.res_config_settings_view_form
+msgid "Computed prices are rounded up to a multiple of this amount, unless the class or the category has its own rounding."
+msgstr "Les prix calculés sont arrondis au multiple supérieur de ce montant, sauf si la classe ou la catégorie a son propre arrondi."
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.model.fields,help:chantrea_pharmacie_prix.field_product_category__chantrea_prix_arrondi
+msgid "Computed prices rounded up to a multiple of this amount. 0: the parent category's."
+msgstr "Prix calculés arrondis au multiple supérieur de ce montant. 0 : celui de la catégorie parente."
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.model.fields,help:chantrea_pharmacie_prix.field_chantrea_pharmacie_classe__chantrea_prix_arrondi
+msgid "Computed prices rounded up to a multiple of this amount. 0: the parent class's."
+msgstr "Prix calculés arrondis au multiple supérieur de ce montant. 0 : celui de la classe parente."
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.model,name:chantrea_pharmacie_prix.model_res_config_settings
+msgid "Config Settings"
+msgstr "Paramètres de configuration"
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_chantrea_prix_changement__create_uid
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_chantrea_prix_historique__create_uid
+msgid "Created by"
+msgstr "Créé par"
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_chantrea_prix_changement__create_date
+msgid "Created on"
+msgstr "Créé le"
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_chantrea_prix_changement__currency_id
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_chantrea_prix_historique__currency_id
+msgid "Currency"
+msgstr "Devise"
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_chantrea_prix_changement__ancien_prix
+msgid "Current price"
+msgstr "Prix actuel"
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_chantrea_prix_historique__create_date
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_prix.historique_view_search
+msgid "Date"
+msgstr "Date"
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_chantrea_prix_changement__decide_par_id
+msgid "Decided by"
+msgstr "Décidé par"
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_chantrea_prix_changement__decide_le
+msgid "Decided on"
+msgstr "Décidé le"
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_res_company__chantrea_prix_coefficient
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_res_config_settings__chantrea_prix_coefficient
+msgid "Default price coefficient"
+msgstr "Coefficient de prix par défaut"
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_res_company__chantrea_prix_arrondi
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_res_config_settings__chantrea_prix_arrondi
+msgid "Default price rounding"
+msgstr "Arrondi de prix par défaut"
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.model.fields,help:chantrea_pharmacie_prix.field_chantrea_prix_changement__uom_id
+msgid "Default unit of measure used for all stock operations."
+msgstr "Unité de mesure par défaut utilisée pour toutes les opérations de stock."
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_chantrea_pharmacie__display_name
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_chantrea_pharmacie_classe__display_name
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_chantrea_prix_changement__display_name
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_chantrea_prix_historique__display_name
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_product_category__display_name
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_product_label_layout__display_name
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_product_product__display_name
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_product_template__display_name
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_purchase_order__display_name
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_report_chantrea_pharmacie_prix_etiquettes_rayon__display_name
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_res_company__display_name
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr "Nom d'affichage"
+
+#. module: chantrea_pharmacie_prix
+#: model_terms:ir.actions.act_window,help:chantrea_pharmacie_prix.action_changements
+msgid ""
+"Each night and when a purchase is confirmed, the sale price of each product is computed: reference\n"
+"               cost (last purchase price per unit, all pharmacies) × coefficient of the medicine, of its therapeutic\n"
+"               class or of its product category, rounded up. When it differs from the current price by more than the\n"
+"               threshold (settings), it is proposed here. A pharmacies manager changes the new price if needed, then\n"
+"               applies or refuses the selected lines; then print the shelf labels."
+msgstr "Chaque nuit et à la confirmation d'un achat, le prix de vente de chaque produit est calculé : coût de référence (dernier prix d'achat à l'unité, toutes pharmacies) × coefficient du médicament, de sa classe thérapeutique ou de sa catégorie de produits, arrondi au-dessus. Quand il s'écarte du prix actuel de plus du seuil (paramètres), il est proposé ici. Un manager des pharmacies modifie le nouveau prix si besoin, puis applique ou refuse les lignes sélectionnées ; imprimez ensuite les étiquettes de rayon."
+
+#. module: chantrea_pharmacie_prix
+#: model_terms:ir.actions.act_window,help:chantrea_pharmacie_prix.action_historique
+msgid ""
+"Every change of a sale price, by hand or by a validated price change: date, old and new price,\n"
+"               who changed it."
+msgstr "Chaque changement d'un prix de vente, à la main ou par un changement de prix validé : date, ancien et nouveau prix, auteur."
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_product_label_layout__print_format
+msgid "Format"
+msgstr "Format"
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_chantrea_pharmacie__id
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_chantrea_pharmacie_classe__id
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_chantrea_prix_changement__id
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_chantrea_prix_historique__id
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_product_category__id
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_product_label_layout__id
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_product_product__id
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_product_template__id
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_purchase_order__id
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_report_chantrea_pharmacie_prix_etiquettes_rayon__id
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_res_company__id
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_res_config_settings__id
+msgid "ID"
+msgstr "ID"
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_chantrea_prix_changement__medicament
+msgid "Is a medicine"
+msgstr "Est un médicament"
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_chantrea_prix_changement__write_uid
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_chantrea_prix_historique__write_uid
+msgid "Last Updated by"
+msgstr "Dernière mise à jour par"
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_chantrea_prix_changement__write_date
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_chantrea_prix_historique__write_date
+msgid "Last Updated on"
+msgstr "Dernière mise à jour le"
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_chantrea_prix_changement__marge
+msgid "Margin (%)"
+msgstr "Marge (%)"
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.model.fields,help:chantrea_pharmacie_prix.field_chantrea_prix_changement__marge
+msgid "Margin of the new price (excluding taxes) on the reference cost."
+msgstr "Marge du nouveau prix (hors taxes) sur le coût de référence."
+
+#. module: chantrea_pharmacie_prix
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_prix.changement_view_search
+msgid "Medicines"
+msgstr "Médicaments"
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.model.fields,help:chantrea_pharmacie_prix.field_chantrea_prix_changement__medicament
+msgid "Medicines are stored, tracked by lot with an expiry date, and sold first-expiry-first-out."
+msgstr "Les médicaments sont stockés, suivis par lot avec une date de péremption, et vendus selon « premier périmé, premier sorti »."
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_chantrea_prix_changement__nouveau_prix
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_chantrea_prix_historique__nouveau_prix
+msgid "New price"
+msgstr "Nouveau prix"
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_prix.selection__chantrea_prix_changement__origine__calcul
+msgid "Nightly computation"
+msgstr "Calcul de la nuit"
+
+#. module: chantrea_pharmacie_prix
+#: model_terms:ir.actions.act_window,help:chantrea_pharmacie_prix.action_changements
+msgid "No price to change"
+msgstr "Aucun prix à changer"
+
+#. module: chantrea_pharmacie_prix
+#. odoo-python
+#: code:addons/chantrea_pharmacie_prix/models/etiquettes.py:0
+msgid "No product to print."
+msgstr "Aucun produit à imprimer."
+
+#. module: chantrea_pharmacie_prix
+#: model_terms:ir.actions.act_window,help:chantrea_pharmacie_prix.action_historique
+msgid "No sale price changed yet"
+msgstr "Aucun prix de vente changé pour l'instant"
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_chantrea_prix_historique__ancien_prix
+msgid "Old price"
+msgstr "Ancien prix"
+
+#. module: chantrea_pharmacie_prix
+#. odoo-python
+#: code:addons/chantrea_pharmacie_prix/models/referentiels.py:0
+msgid "Only a pharmacies manager sets the price policy (coefficients, rounding)."
+msgstr "Seul un manager des pharmacies règle la politique de prix (coefficients, arrondis)."
+
+#. module: chantrea_pharmacie_prix
+#. odoo-python
+#: code:addons/chantrea_pharmacie_prix/models/changement.py:0
+msgid "Only a pharmacies manager validates or refuses a price change."
+msgstr "Seul un manager des pharmacies valide ou refuse un changement de prix."
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_chantrea_prix_changement__origine
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_chantrea_prix_historique__origine
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_prix.changement_view_search
+msgid "Origin"
+msgstr "Origine"
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_product_product__chantrea_prix_coefficient
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_product_template__chantrea_prix_coefficient
+msgid "Own price coefficient"
+msgstr "Coefficient de prix propre"
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.actions.server,name:chantrea_pharmacie_prix.cron_prix_ir_actions_server
+msgid "Pharmacies: sale prices to validate"
+msgstr "Pharmacies : prix de vente à valider"
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.model,name:chantrea_pharmacie_prix.model_chantrea_pharmacie
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_product_label_layout__chantrea_pharmacie_id
+msgid "Pharmacy"
+msgstr "Pharmacie"
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.actions.report,name:chantrea_pharmacie_prix.action_etiquettes_rayon
+#: model:ir.model,name:chantrea_pharmacie_prix.model_report_chantrea_pharmacie_prix_etiquettes_rayon
+msgid "Pharmacy shelf labels"
+msgstr "Étiquettes de rayon de la pharmacie"
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_prix.selection__product_label_layout__print_format__chantrea_3x8
+msgid "Pharmacy shelf labels 3 x 8 (Khmer and English, $ and ៛)"
+msgstr "Étiquettes de rayon pharmacie 3 x 8 (khmer et anglais, $ et ៛)"
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.model.fields,help:chantrea_pharmacie_prix.field_product_label_layout__chantrea_pharmacie_id
+msgid "Pharmacy whose price list, riel rate and riel rounding are printed."
+msgstr "Pharmacie dont la liste de prix, le taux du riel et l'arrondi en riels sont imprimés."
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.model.fields,help:chantrea_pharmacie_prix.field_chantrea_prix_changement__nouveau_prix
+msgid "Price applied on validation: the computed price, or the one the manager sets."
+msgstr "Prix appliqué à la validation : le prix calculé, ou celui que fixe le manager."
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_chantrea_prix_historique__changement_id
+msgid "Price change"
+msgstr "Changement de prix"
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_res_company__chantrea_prix_seuil
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_res_config_settings__chantrea_prix_seuil
+msgid "Price change to validate above (%)"
+msgstr "Changement de prix à valider au-delà de (%)"
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_prix.selection__chantrea_prix_historique__origine__proposition
+msgid "Price change validated"
+msgstr "Changement de prix validé"
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.actions.act_window,name:chantrea_pharmacie_prix.action_changements
+#: model:ir.ui.menu,name:chantrea_pharmacie_prix.menu_changements
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_prix.changement_view_list
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_prix.changement_view_search
+msgid "Price changes"
+msgstr "Changements de prix"
+
+#. module: chantrea_pharmacie_prix
+#. odoo-python
+#: code:addons/chantrea_pharmacie_prix/models/changement.py:0
+msgid "Price changes are proposed by the application."
+msgstr "Les changements de prix sont proposés par l'application."
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_chantrea_pharmacie_classe__chantrea_prix_coefficient
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_product_category__chantrea_prix_coefficient
+msgid "Price coefficient"
+msgstr "Coefficient de prix"
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.actions.act_window,name:chantrea_pharmacie_prix.action_categories_prix
+#: model:ir.ui.menu,name:chantrea_pharmacie_prix.menu_categories_prix
+msgid "Price coefficients by category"
+msgstr "Coefficients de prix par catégorie"
+
+#. module: chantrea_pharmacie_prix
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_prix.changement_view_search
+msgid "Price down"
+msgstr "Baisse de prix"
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.actions.act_window,name:chantrea_pharmacie_prix.action_historique
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_product_product__chantrea_prix_historique_ids
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_product_template__chantrea_prix_historique_ids
+#: model:ir.ui.menu,name:chantrea_pharmacie_prix.menu_historique
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_prix.historique_view_list
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_prix.historique_view_search
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_prix.product_template_view_form
+msgid "Price history"
+msgstr "Historique des prix"
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.model.fields,help:chantrea_pharmacie_prix.field_chantrea_prix_changement__cout_reference
+msgid "Price per unit of the last confirmed purchase (all pharmacies), else the highest cost of the pharmacies."
+msgstr "Prix à l'unité du dernier achat confirmé (toutes pharmacies), sinon le coût le plus élevé des pharmacies."
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_chantrea_pharmacie_classe__chantrea_prix_arrondi
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_product_category__chantrea_prix_arrondi
+msgid "Price rounding"
+msgstr "Arrondi du prix"
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_product_product__chantrea_prix_manuel
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_product_template__chantrea_prix_manuel
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_prix.product_template_view_search
+msgid "Price set by hand"
+msgstr "Prix fixé à la main"
+
+#. module: chantrea_pharmacie_prix
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_prix.changement_view_search
+msgid "Price up"
+msgstr "Hausse de prix"
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.actions.server,name:chantrea_pharmacie_prix.action_serveur_imprimer_etiquettes
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_prix.changement_view_list
+msgid "Print shelf labels"
+msgstr "Imprimer les étiquettes de rayon"
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.model,name:chantrea_pharmacie_prix.model_product_template
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_chantrea_prix_changement__product_tmpl_id
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_chantrea_prix_historique__product_tmpl_id
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_prix.historique_view_search
+msgid "Product"
+msgstr "Produit"
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.model,name:chantrea_pharmacie_prix.model_product_category
+msgid "Product Category"
+msgstr "Catégorie de produits"
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.model,name:chantrea_pharmacie_prix.model_product_product
+msgid "Product Variant"
+msgstr "Variante de produit"
+
+#. module: chantrea_pharmacie_prix
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_prix.product_category_view_list
+msgid "Product categories"
+msgstr "Catégories de produits"
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_chantrea_prix_changement__categ_id
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_prix.changement_view_search
+msgid "Product category"
+msgstr "Catégorie de produits"
+
+#. module: chantrea_pharmacie_prix
+#: model_terms:ir.actions.act_window,help:chantrea_pharmacie_prix.action_etiquettes_a_imprimer
+msgid ""
+"Products whose sale price changed since their last shelf label: select them, then Actions ›\n"
+"               Print shelf labels."
+msgstr "Produits dont le prix de vente a changé depuis leur dernière étiquette de rayon : sélectionnez-les, puis Actions › Imprimer les étiquettes de rayon."
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.model,name:chantrea_pharmacie_prix.model_purchase_order
+msgid "Purchase Order"
+msgstr "Commande fournisseur"
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_prix.selection__chantrea_prix_changement__origine__achat
+msgid "Purchase confirmed"
+msgstr "Achat confirmé"
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_chantrea_prix_changement__purchase_order_id
+msgid "Purchase order"
+msgstr "Commande fournisseur"
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_chantrea_prix_changement__motif_refus
+msgid "Reason for refusal"
+msgstr "Motif du refus"
+
+#. module: chantrea_pharmacie_prix
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_prix.changement_view_list
+msgid "Recompute"
+msgstr "Recalculer"
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_chantrea_prix_changement__cout_reference
+msgid "Reference cost"
+msgstr "Coût de référence"
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.model.fields,help:chantrea_pharmacie_prix.field_chantrea_prix_changement__prix_calcule
+msgid "Reference cost × coefficient, rounded up."
+msgstr "Coût de référence × coefficient, arrondi au-dessus."
+
+#. module: chantrea_pharmacie_prix
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_prix.changement_view_list
+msgid "Refuse"
+msgstr "Refuser"
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_prix.selection__chantrea_prix_changement__state__refusee
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_prix.changement_view_search
+msgid "Refused"
+msgstr "Refusée"
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_chantrea_prix_changement__arrondi
+msgid "Rounding"
+msgstr "Arrondi"
+
+#. module: chantrea_pharmacie_prix
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_prix.product_category_view_form
+msgid "Sale price (pharmacies)"
+msgstr "Prix de vente (pharmacies)"
+
+#. module: chantrea_pharmacie_prix
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_prix.res_config_settings_view_form
+msgid "Sale price = reference cost (last purchase price per unit) × coefficient. Set coefficients by therapeutic class and by product category; this one applies to the others. 0: no computed price for them."
+msgstr "Prix de vente = coût de référence (dernier prix d'achat à l'unité) × coefficient. Réglez des coefficients par classe thérapeutique et par catégorie de produits ; celui-ci s'applique aux autres. 0 : pas de prix calculé pour eux."
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.model.fields,help:chantrea_pharmacie_prix.field_res_company__chantrea_prix_coefficient
+#: model:ir.model.fields,help:chantrea_pharmacie_prix.field_res_config_settings__chantrea_prix_coefficient
+msgid "Sale price = reference cost × coefficient, when neither the medicine, its therapeutic class nor its product category has one. 0: no computed price for these products."
+msgstr "Prix de vente = coût de référence × coefficient, quand ni le médicament, ni sa classe thérapeutique, ni sa catégorie de produits n'en a. 0 : pas de prix calculé pour ces produits."
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.model.fields,help:chantrea_pharmacie_prix.field_product_product__chantrea_prix_coefficient
+#: model:ir.model.fields,help:chantrea_pharmacie_prix.field_product_template__chantrea_prix_coefficient
+msgid "Sale price = reference cost × this coefficient. 0: the coefficient of the therapeutic class, else of the product category."
+msgstr "Prix de vente = coût de référence × ce coefficient. 0 : le coefficient de la classe thérapeutique, sinon de la catégorie de produits."
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.model,name:chantrea_pharmacie_prix.model_chantrea_prix_changement
+msgid "Sale price change to validate"
+msgstr "Changement de prix de vente à valider"
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.model,name:chantrea_pharmacie_prix.model_chantrea_prix_historique
+msgid "Sale price history"
+msgstr "Historique des prix de vente"
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.model.fields,help:chantrea_pharmacie_prix.field_chantrea_pharmacie_classe__chantrea_prix_coefficient
+msgid "Sale price of the medicines of this class = reference cost × coefficient. 0: the parent class's."
+msgstr "Prix de vente des médicaments de cette classe = coût de référence × coefficient. 0 : celui de la classe parente."
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.model.fields,help:chantrea_pharmacie_prix.field_product_category__chantrea_prix_coefficient
+msgid "Sale price of the products of this category (medicines without a class coefficient included) = reference cost × coefficient. 0: the parent category's."
+msgstr "Prix de vente des produits de cette catégorie (médicaments sans coefficient de classe compris) = coût de référence × coefficient. 0 : celui de la catégorie parente."
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.model.constraint,message:chantrea_pharmacie_prix.constraint_res_company_check_chantrea_prix
+msgid "Sale price settings cannot be negative."
+msgstr "Les réglages des prix de vente ne peuvent pas être négatifs."
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.ui.menu,name:chantrea_pharmacie_prix.menu_prix_racine
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_prix.res_config_settings_view_form
+msgid "Sale prices"
+msgstr "Prix de vente"
+
+#. module: chantrea_pharmacie_prix
+#. odoo-python
+#: code:addons/chantrea_pharmacie_prix/models/changement.py:0
+msgid "Select price changes to refuse."
+msgstr "Sélectionnez des changements de prix à refuser."
+
+#. module: chantrea_pharmacie_prix
+#. odoo-python
+#: code:addons/chantrea_pharmacie_prix/models/changement.py:0
+msgid "Select price changes to validate."
+msgstr "Sélectionnez des changements de prix à valider."
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_product_product__chantrea_etiquette_a_imprimer
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_product_template__chantrea_etiquette_a_imprimer
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_prix.product_template_view_search
+msgid "Shelf label to print"
+msgstr "Étiquette de rayon à imprimer"
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.actions.act_window,name:chantrea_pharmacie_prix.action_etiquettes_a_imprimer
+#: model:ir.ui.menu,name:chantrea_pharmacie_prix.menu_etiquettes
+msgid "Shelf labels to print"
+msgstr "Étiquettes de rayon à imprimer"
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_chantrea_prix_changement__state
+msgid "Status"
+msgstr "Statut"
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_chantrea_prix_changement__state_ordre
+msgid "Status order"
+msgstr "Ordre de l'état"
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.model.constraint,message:chantrea_pharmacie_prix.constraint_chantrea_prix_changement_check_nouveau_prix
+msgid "The new price must be greater than zero."
+msgstr "Le nouveau prix doit être supérieur à zéro."
+
+#. module: chantrea_pharmacie_prix
+#. odoo-python
+#: code:addons/chantrea_pharmacie_prix/models/changement.py:0
+msgid "The price history is written by the application."
+msgstr "L'historique des prix est tenu par l'application."
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.model.fields,help:chantrea_pharmacie_prix.field_product_product__chantrea_etiquette_a_imprimer
+#: model:ir.model.fields,help:chantrea_pharmacie_prix.field_product_template__chantrea_etiquette_a_imprimer
+msgid "The sale price changed since the last shelf label printed in the pharmacy format."
+msgstr "Le prix de vente a changé depuis la dernière étiquette de rayon imprimée au format pharmacie."
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.model.fields,help:chantrea_pharmacie_prix.field_product_product__chantrea_prix_manuel
+#: model:ir.model.fields,help:chantrea_pharmacie_prix.field_product_template__chantrea_prix_manuel
+msgid "The sale price is never recomputed nor proposed: it is changed by hand only."
+msgstr "Le prix de vente n'est jamais recalculé ni proposé : il se change à la main seulement."
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.model,name:chantrea_pharmacie_prix.model_chantrea_pharmacie_classe
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_chantrea_prix_changement__classe_id
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_prix.changement_view_search
+msgid "Therapeutic class"
+msgstr "Classe thérapeutique"
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_prix.selection__chantrea_prix_changement__state__proposee
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_prix.changement_view_search
+msgid "To validate"
+msgstr "À valider"
+
+#. module: chantrea_pharmacie_prix
+#: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_chantrea_prix_changement__uom_id
+msgid "Unit"
+msgstr "Unité"
+
+#. module: chantrea_pharmacie_prix
+#. odoo-python
+#: code:addons/chantrea_pharmacie_prix/models/etiquettes.py:0
+msgid "You need to set a positive quantity."
+msgstr "Vous devez saisir une quantité positive."
