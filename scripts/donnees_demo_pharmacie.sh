@@ -18,6 +18,7 @@
 #         CHANTREA_ENV=.env.pharmacie scripts/donnees_demo_pharmacie.sh --alertes      # lot 23 seul
 #         CHANTREA_ENV=.env.pharmacie scripts/donnees_demo_pharmacie.sh --verifications # lot 25 seul
 #         CHANTREA_ENV=.env.pharmacie scripts/donnees_demo_pharmacie.sh --equilibrage  # lot 26 seul
+#         CHANTREA_ENV=.env.pharmacie scripts/donnees_demo_pharmacie.sh --prix         # lot 27 seul
 #         DEMO_JOURS=60 … (nombre de jours d'historique, 42 par défaut)
 # Ne jamais lancer sur un serveur.
 set -euo pipefail
@@ -88,6 +89,10 @@ if [ "${1:-}" = "--equilibrage" ]; then
   shell < scripts/lib/donnees_demo_pharmacie_equilibrage.py
   exit 0
 fi
+if [ "${1:-}" = "--prix" ]; then
+  shell < scripts/lib/donnees_demo_pharmacie_prix.py
+  exit 0
+fi
 if [ "${1:-}" = "--alertes" ]; then
   shell < scripts/lib/donnees_demo_pharmacie_alertes.py
   exit 0
@@ -127,5 +132,7 @@ echo "Ventes à vérifier : historique ancien vérifié (lot 25)…"
 shell < scripts/lib/donnees_demo_pharmacie_verifications.py
 echo "Équilibrage du stock entre pharmacies (lot 26)…"
 shell < scripts/lib/donnees_demo_pharmacie_equilibrage.py
+echo "Prix de vente et étiquettes (lot 27)…"
+shell < scripts/lib/donnees_demo_pharmacie_prix.py
 echo "Alertes poussées (lot 23)…"
 shell < scripts/lib/donnees_demo_pharmacie_alertes.py
