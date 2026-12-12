@@ -71,10 +71,16 @@ class ChantreaEquilibrage(models.Model):
     @api.depends_context("uid")
     def _compute_peut_decider(self):
         manager = self.env.user.has_group(MANAGERS)
-        societes = self.env.user.company_ids
         for proposition in self:
-            proposition.peut_decider = manager and proposition.source_company_id in societes \
-                and proposition.destination_company_id in societes
+            proposition.peut_decider = manager and proposition._chantrea_les_deux_pharmacies()
+
+    def _chantrea_les_deux_pharmacies(self):
+        """Les deux pharmacies sont à l'utilisateur, lues sur les pharmacies elles-mêmes (audit du lot 31 : jamais sur
+        les sociétés gardées sur la proposition)."""
+        self.ensure_one()
+        societes = self.env.user.company_ids
+        proposition = self.sudo()
+        return proposition.source_id.company_id in societes and proposition.destination_id.company_id in societes
 
     @api.depends("state")
     def _compute_state_ordre(self):
@@ -111,8 +117,11 @@ class ChantreaEquilibrage(models.Model):
     # Calcul des propositions (D124 à D126)
     # ------------------------------------------------------------------
     def write(self, vals):
-        # Lignes : modifiées par leurs propres contrôles (quantité seulement, avant la validation).
-        refuser_champs_serveur(self, vals, self._CHAMPS_SERVEUR)
+        # Hors du serveur, seuls le motif de refus et les quantités des lignes (par leurs propres contrôles) changent :
+        # sociétés, valeur, chaîne du froid, gains et transferts sont tenus par l'application (audit du lot 31).
+        refuser_champs_serveur(self, vals, [nom for nom in vals if nom not in ("motif_refus", "ligne_ids")])
+        if not self.env.su and any(commande[0] != 1 for commande in vals.get("ligne_ids") or ()):
+            raise AccessError(self.env._("Stock balancing lines are computed by the application."))
         if "motif_refus" in vals and not self.env.su:
             self._chantrea_verifier_manager()
         return super().write(vals)
@@ -259,12 +268,16 @@ class ChantreaEquilibrage(models.Model):
         """Propositions calculées refaites (celles d'un achat, validées ou refusées restent) ; une proposition sous
         le seuil de valeur n'est pas gardée (D126)."""
         Pharmacie = self.env["chantrea.pharmacie"].sudo()
-        pharmacies = (pharmacies or Pharmacie.search([])).sudo()
-        self.sudo().search([("state", "=", "proposee"), ("origine", "=", "calcul"), "|",
+        toutes = Pharmacie.search([])
+        pharmacies = toutes if pharmacies is None else pharmacies.sudo()
+        # Seules les paires dont les deux pharmacies sont demandées sont refaites (un manager de certaines pharmacies
+        # ne supprime pas des propositions qu'il ne pourrait pas refaire, audit du lot 31) ; le calcul voit toutes les
+        # pharmacies, comme celui de la nuit.
+        self.sudo().search([("state", "=", "proposee"), ("origine", "=", "calcul"),
                             ("source_id", "in", pharmacies.ids), ("destination_id", "in", pharmacies.ids)]).unlink()
         valeurs = []
-        for (source, destination), lignes in self._chantrea_calculer(pharmacies).items():
-            if not lignes:
+        for (source, destination), lignes in self._chantrea_calculer(toutes).items():
+            if not lignes or source not in pharmacies or destination not in pharmacies:
                 continue
             valeur = sum(l["quantite"] * l["cout"] for l in lignes)
             if valeur < self._chantrea_reglages(source)["seuil"]:
@@ -292,9 +305,8 @@ class ChantreaEquilibrage(models.Model):
             return
         if not self.env.user.has_group(MANAGERS):
             raise AccessError(self.env._("Only a pharmacies manager validates or refuses a stock transfer."))
-        societes = self.env.user.company_ids
         for proposition in self:
-            if not (proposition.source_company_id in societes and proposition.destination_company_id in societes):
+            if not proposition._chantrea_les_deux_pharmacies():
                 raise AccessError(self.env._("You manage only one of the pharmacies of %s.", proposition.name))
 
     def action_valider(self):
@@ -305,6 +317,7 @@ class ChantreaEquilibrage(models.Model):
             lignes = proposition.ligne_ids.filtered(lambda l: l.quantite > 0)
             if not lignes:
                 raise UserError(self.env._("Give a quantity to at least one medicine of %s.", proposition.name))
+            proposition._chantrea_verifier_garde_fous(lignes)
             proposition.sudo()._chantrea_preparer(lignes)
             proposition.sudo().write({"state": "validee", "validee_par_id": self.env.user.id,
                                       "validee_le": fields.Datetime.now()})
@@ -313,6 +326,19 @@ class ChantreaEquilibrage(models.Model):
                 user=self.env.user.name, count=len(lignes),
                 value=format_amount(self.env, proposition.valeur, proposition.currency_id)))
         return True
+
+    def _chantrea_verifier_garde_fous(self, lignes):
+        """Revérifiés à la validation (D126, audit du lot 31) : une proposition peut attendre ; entre-temps un
+        médicament devient stupéfiant ou les pharmacies ne sont plus reliées."""
+        self.ensure_one()
+        proposition = self.sudo()
+        if proposition.source_id not in proposition.destination_id.approvisionnee_par_ids:
+            raise UserError(self.env._("%(destination)s is no longer resupplied by %(sender)s.",
+                                       destination=proposition.destination_id.name, sender=proposition.source_id.name))
+        stupefiants = lignes.sudo().product_id.filtered(lambda p: p.chantrea_delivrance == "stupefiant")
+        if stupefiants:
+            raise UserError(self.env._("Controlled drugs are not transferred on a proposal: %s.",
+                                       ", ".join(stupefiants.mapped("display_name"))))
 
     def action_refuser(self):
         self._chantrea_verifier_manager()
@@ -409,8 +435,9 @@ class ChantreaEquilibrage(models.Model):
     # Suivi : réception et gains (D127)
     # ------------------------------------------------------------------
     def _chantrea_suivre(self):
-        """Quantités reçues, état, péremption évitée (lot vendu là-bas après la réception) et achats évités."""
-        for proposition in self.sudo():
+        """Quantités reçues, état, péremption évitée (lot vendu là-bas après la réception) et achats évités ; seulement
+        pour un transfert validé (une proposition en attente ou refusée n'a pas de transfert à suivre)."""
+        for proposition in self.sudo().filtered(lambda p: p.state in ("validee", "recue")):
             destination = proposition.destination_id
             receptions = proposition.picking_ids.filtered(lambda p: p.company_id == destination.company_id)
             faites = receptions.filtered(lambda p: p.state == "done")
@@ -518,6 +545,11 @@ class ChantreaEquilibrageLigne(models.Model):
                 raise UserError(self.env._("A quantity cannot be negative."))
             if ligne.lot_id and ligne.quantite > ligne.quantite_proposee:
                 raise UserError(self.env._("Lot %s: no more than the quantity at risk can be sent.", ligne.lot_id.name))
+            if ligne.quantite > ligne.quantite_proposee:  # la garde de la source (D126, audit du lot 31)
+                raise UserError(self.env._(
+                    "%(product)s: no more than the proposed quantity (%(quantity)s) can be sent, the sending pharmacy "
+                    "keeps its days of sales.", product=ligne.product_id.display_name,
+                    quantity=ligne.quantite_proposee))
 
     @api.model_create_multi
     def create(self, vals_list):
@@ -538,7 +570,26 @@ class StockPicking(models.Model):
     _inherit = "stock.picking"
 
     chantrea_equilibrage_id = fields.Many2one("chantrea.equilibrage", string="Stock balancing", readonly=True,
-                                              index="btree_not_null", ondelete="set null")
+                                              index="btree_not_null", ondelete="set null", copy=False)
+
+    # Posé par l'application seulement (audit du lot 31) : un transfert rattaché à la main annulait une proposition ou
+    # la faisait passer pour reçue, avec ses gains. Pas recopié (un retour n'est pas une réception), sauf sur un
+    # reliquat.
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            refuser_champs_serveur(self, vals, ("chantrea_equilibrage_id",))
+        return super().create(vals_list)
+
+    def write(self, vals):
+        refuser_champs_serveur(self, vals, ("chantrea_equilibrage_id",))
+        return super().write(vals)
+
+    def _create_backorder(self, backorder_moves=None):
+        reliquats = super()._create_backorder(backorder_moves=backorder_moves)
+        for reliquat in reliquats.sudo().filtered(lambda p: p.backorder_id.chantrea_equilibrage_id):
+            reliquat.chantrea_equilibrage_id = reliquat.backorder_id.chantrea_equilibrage_id
+        return reliquats
 
     def _action_done(self):
         resultat = super()._action_done()

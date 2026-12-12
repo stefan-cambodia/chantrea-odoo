@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 23:40+0000\n"
-"PO-Revision-Date: 2026-12-11 23:40+0000\n"
+"POT-Creation-Date: 2026-12-12 07:59+0000\n"
+"PO-Revision-Date: 2026-12-12 07:59+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -27,6 +27,12 @@ msgstr ""
 msgid ""
 "%(count)s of %(pharmacy)s: %(nb)s variance(s), value %(value).2f. Validated "
 "by %(user)s."
+msgstr ""
+
+#. module: chantrea_pharmacie_registres
+#. odoo-python
+#: code:addons/chantrea_pharmacie_registres/models/equilibrage.py:0
+msgid "%(destination)s is no longer resupplied by %(sender)s."
 msgstr ""
 
 #. module: chantrea_pharmacie_registres
@@ -70,6 +76,14 @@ msgstr ""
 #. odoo-python
 #: code:addons/chantrea_pharmacie_registres/models/destruction.py:0
 msgid "%(product)s, lot %(lot)s: only %(qty)s in %(location)s."
+msgstr ""
+
+#. module: chantrea_pharmacie_registres
+#. odoo-python
+#: code:addons/chantrea_pharmacie_registres/models/equilibrage.py:0
+msgid ""
+"%(product)s: no more than the proposed quantity (%(quantity)s) can be sent, "
+"the sending pharmacy keeps its days of sales."
 msgstr ""
 
 #. module: chantrea_pharmacie_registres
@@ -905,6 +919,12 @@ msgstr ""
 #: model:ir.model.fields,field_description:chantrea_pharmacie_registres.field_chantrea_destruction__contient_stupefiant
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.destruction_view_search
 msgid "Contains narcotics"
+msgstr ""
+
+#. module: chantrea_pharmacie_registres
+#. odoo-python
+#: code:addons/chantrea_pharmacie_registres/models/equilibrage.py:0
+msgid "Controlled drugs are not transferred on a proposal: %s."
 msgstr ""
 
 #. module: chantrea_pharmacie_registres

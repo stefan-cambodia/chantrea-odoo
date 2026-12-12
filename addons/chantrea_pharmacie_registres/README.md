@@ -68,12 +68,16 @@ pharmaciens et aux managers ; chacun ne voit que ses pharmacies.
   risque ne peut pas dépasser la quantité proposée), **Validate the transfer** ou **Refuse** avec un motif.
   La validation prépare le transfert natif (sortie chez la source, réception chez la destination, routes du
   lot 3), réserve les lots à risque puis le reste en FEFO, et donne une activité au pharmacien responsable
-  de la pharmacie qui envoie. Un pharmacien voit les propositions sans pouvoir décider.
+  de la pharmacie qui envoie. Les propositions ne sont visibles que de qui a **les deux** pharmacies (stock,
+  ventes et coût de l'autre, R6 ; audit du lot 31) : un pharmacien des deux les voit sans pouvoir décider. Une
+  ligne ne dépasse jamais la quantité proposée ; la liaison et l'absence de stupéfiants sont revérifiées à la
+  validation.
 - **Stock balancing gains** (*Reporting*, D127), par ligne reçue : **Purchases avoided** (surstock, dormant,
   achat remplacé : quantité reçue × coût de la source) et **Saved from expiry** (quantité du lot à risque
   vendue par la pharmacie qui reçoit après la réception, suivie six mois). Tuile du tableau de bord.
 - L'état, les pharmacies, le validateur et le coût ne s'écrivent pas à la main, même par un manager
-  (audit du lot 16) ; les lignes sont créées par l'application.
+  (audit du lot 16) ; les lignes sont créées par l'application, seule leur quantité change. Le lien d'un
+  transfert vers sa proposition est posé par l'application, jamais recopié (audit du lot 31).
 
 ## Réceptions, retours et destructions (lot 8)
 

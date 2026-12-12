@@ -12,3 +12,4 @@ from . import test_rappel
 from . import test_depot_banque
 from . import test_audit_lot16
 from . import test_equilibrage
+from . import test_audit_lot31

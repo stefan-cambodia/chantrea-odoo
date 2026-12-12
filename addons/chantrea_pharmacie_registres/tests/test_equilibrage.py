@@ -5,8 +5,8 @@ from odoo.tests import tagged
 from odoo.addons.chantrea_pharmacie_pos.tests.common import VenteCaisseCase
 
 
-@tagged("post_install", "-at_install", "chantrea")
-class TestEquilibrage(VenteCaisseCase):
+class EquilibrageCase(VenteCaisseCase):
+    """Deux pharmacies reliées et les outils des tests de l'équilibrage (repris par l'audit du lot 31)."""
 
     def setUp(self):
         super().setUp()
@@ -69,6 +69,10 @@ class TestEquilibrage(VenteCaisseCase):
         deux ventes de la caisse qui servent à l'historique) ; Siem Reap en vend 2 par jour sans stock : à commander."""
         self.historique(self.amoxicilline, 30, self.pp)
         self.historique(self.amoxicilline, 60, self.sr)
+
+
+@tagged("post_install", "-at_install", "chantrea")
+class TestEquilibrage(EquilibrageCase):
 
     # ------------------------------------------------------------------
     # Propositions (D124, D126)
@@ -152,13 +156,14 @@ class TestEquilibrage(VenteCaisseCase):
         self.amoxicilline_a_equilibrer()
         self.recalculer()
         proposition = self.proposition()
-        # Le pharmacien voit la proposition, mais ne la valide pas et n'en change pas les quantités.
+        # Le pharmacien de Phnom Penh seulement ne voit pas la proposition (stock et ventes de Siem Reap, R6, audit
+        # du lot 31) ; il ne la valide pas et n'en change pas les quantités.
         du_pharmacien = proposition.with_env(self.en_tant_que(self.pharmacien_pp))
-        self.assertTrue(du_pharmacien.name)
+        self.assertFalse(self.Equilibrage.with_env(du_pharmacien.env).search([("id", "=", proposition.id)]))
         with self.assertRaises(AccessError):
             du_pharmacien.action_valider()
         with self.assertRaises(AccessError):
-            du_pharmacien.ligne_ids[0].quantite = 1
+            proposition.ligne_ids[0].with_env(du_pharmacien.env).quantite = 1
         with self.assertRaises(AccessError):
             self.env(user=self.caissier_pp)["chantrea.equilibrage"].search([])
         # Le manager réduit le surstock à 40 puis valide.
@@ -214,7 +219,6 @@ class TestEquilibrage(VenteCaisseCase):
         self.recalculer()
         proposition = self.proposition().with_env(self.en_tant_que(self.manager))
         self.assertTrue(proposition.peut_decider)
-        self.assertFalse(proposition.with_env(self.en_tant_que(self.pharmacien_pp)).peut_decider)
         for valeurs in ({"state": "recue"}, {"destination_id": self.pp.id}, {"validee_par_id": self.manager.id}):
             with self.assertRaises(AccessError):
                 proposition.write(valeurs)

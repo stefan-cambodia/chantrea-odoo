@@ -184,4 +184,8 @@ class ChantreaPharmacie(models.Model):
                 if perimes:
                     pharmacie._chantrea_mettre_en_quarantaine(perimes)
         self.env["chantrea.risque.peremption"]._chantrea_recalculer()
-        self.env["chantrea.equilibrage"]._chantrea_recalculer()  # lot 26 : d'après le risque tout juste calculé
+        try:  # lot 26 : d'après le risque tout juste calculé ; un échec n'annule pas les péremptions (audit du lot 31)
+            with self.env.cr.savepoint():
+                self.env["chantrea.equilibrage"]._chantrea_recalculer()
+        except Exception:  # noqa: BLE001
+            _logger.exception("Équilibrage du stock : calcul de la nuit en échec.")

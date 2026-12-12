@@ -28,7 +28,10 @@ class TestTransfertPlutotQuAchat(AchatsCase):
         self.assertEqual(ligne.chantrea_transfert_quantite, 200)
         self.assertTrue(commande.chantrea_transfert_possible)
         action = commande.with_env(self.en_tant_que(self.pharmacien_pp)).action_chantrea_transferer()
-        proposition = self.env["chantrea.equilibrage"].browse(action["domain"][0][2])
+        # Le pharmacien de Phnom Penh ne voit pas la proposition (stock et ventes de Siem Reap, R6) : la demande de
+        # prix se recharge, réduite.
+        self.assertEqual(action["tag"], "soft_reload")
+        proposition = commande.chantrea_equilibrage_ids
         self.assertEqual((proposition.source_id, proposition.destination_id), (self.sr, self.pp))
         self.assertEqual(proposition.state, "proposee", "le pharmacien demande, un manager valide")
         self.assertEqual(proposition.origine, "achat")

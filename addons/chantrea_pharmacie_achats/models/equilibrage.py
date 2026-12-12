@@ -50,14 +50,16 @@ class PurchaseOrder(models.Model):
         destination = self.chantrea_pharmacie_id.sudo()
         situation = Equilibrage._chantrea_situation(destination | destination.approvisionnee_par_ids)
         par_source = defaultdict(list)
+        demande = defaultdict(float)  # (source, produit) → déjà demandé par cette demande de prix (audit du lot 31)
         for ligne in lignes:
             produit = ligne.product_id
-            quantite = min(ligne.chantrea_transfert_quantite, ligne.product_uom_id._compute_quantity(
-                ligne.product_qty, produit.uom_id))
+            source = ligne.chantrea_transfert_source_id.sudo()
+            quantite = min(ligne.chantrea_transfert_quantite - demande[(source, produit)],
+                           ligne.product_uom_id._compute_quantity(ligne.product_qty, produit.uom_id))
             quantite = math.floor(quantite + 1e-6)
             if quantite <= 0:
                 continue
-            source = ligne.chantrea_transfert_source_id.sudo()
+            demande[(source, produit)] += quantite
             par_source[source].append(Equilibrage._chantrea_ligne(
                 "achat", source, destination, produit, quantite, situation))
             reste = ligne.product_qty - produit.uom_id._compute_quantity(quantite, ligne.product_uom_id)
@@ -72,8 +74,12 @@ class PurchaseOrder(models.Model):
         self.message_post(body=self.env._(
             "Asked to another pharmacy instead of buying: %s. A pharmacies manager validates the transfer.",
             ", ".join(propositions.mapped("name"))))
-        if self.env.user.has_group("chantrea_pharmacie.groupe_manager"):
-            propositions.with_env(self.env).action_valider()
+        # Validées aussitôt par un manager des deux pharmacies ; sinon, elles attendent un tel manager (D125).
+        a_valider = propositions.with_env(self.env).filtered("peut_decider")
+        if a_valider:
+            a_valider.action_valider()
+        if a_valider != propositions:  # une proposition attend : l'utilisateur ne la voit pas forcément (R6)
+            return {"type": "ir.actions.client", "tag": "soft_reload"}
         return {
             "type": "ir.actions.act_window", "name": self.env._("Transfers instead of buying"),
             "res_model": "chantrea.equilibrage", "view_mode": "list,form",
@@ -109,9 +115,10 @@ class PurchaseOrderLine(models.Model):
         situation = Equilibrage._chantrea_situation(sources)
         excedents = Equilibrage._chantrea_excedents(
             situation, {p: Equilibrage._chantrea_reglages(p) for p in sources})
-        # Déjà promis par un transfert validé, pas encore parti.
+        # Déjà promis par un transfert validé, pas encore parti, ou proposé et en attente (le même excédent n'est pas
+        # demandé deux fois, audit du lot 31).
         for ligne in self.env["chantrea.equilibrage.ligne"].sudo().search(
-                [("state", "=", "validee"), ("source_id", "in", sources.ids)]):
+                [("state", "in", ("proposee", "validee")), ("source_id", "in", sources.ids)]):
             cle = (ligne.source_id, ligne.product_id)
             if cle in excedents:
                 excedents[cle] -= ligne.quantite

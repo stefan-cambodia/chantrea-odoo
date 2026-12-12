@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 23:40+0000\n"
+"POT-Creation-Date: 2026-12-12 07:59+0000\n"
 "PO-Revision-Date: 2026-11-30 10:57+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -27,6 +27,12 @@ msgstr " — ឡូត៍មានស្រាប់ រក្សាកាលប
 #: code:addons/chantrea_pharmacie_registres/models/inventaire.py:0
 msgid "%(count)s of %(pharmacy)s: %(nb)s variance(s), value %(value).2f. Validated by %(user)s."
 msgstr "%(count)s នៃ %(pharmacy)s៖ គម្លាត %(nb)s តម្លៃ %(value).2f។ បញ្ជាក់ដោយ %(user)s។"
+
+#. module: chantrea_pharmacie_registres
+#. odoo-python
+#: code:addons/chantrea_pharmacie_registres/models/equilibrage.py:0
+msgid "%(destination)s is no longer resupplied by %(sender)s."
+msgstr "%(destination)s លែងត្រូវបានបំពេញស្តុកដោយ %(sender)s ទៀតហើយ។"
 
 #. module: chantrea_pharmacie_registres
 #. odoo-python
@@ -63,6 +69,12 @@ msgstr "%(picking)s៖ ឡូត៍ទាំងនេះនឹងផុតកំ
 #: code:addons/chantrea_pharmacie_registres/models/destruction.py:0
 msgid "%(product)s, lot %(lot)s: only %(qty)s in %(location)s."
 msgstr "%(product)s ឡូត៍ %(lot)s៖ មានតែ %(qty)s ប៉ុណ្ណោះនៅ %(location)s។"
+
+#. module: chantrea_pharmacie_registres
+#. odoo-python
+#: code:addons/chantrea_pharmacie_registres/models/equilibrage.py:0
+msgid "%(product)s: no more than the proposed quantity (%(quantity)s) can be sent, the sending pharmacy keeps its days of sales."
+msgstr "%(product)s៖ មិនអាចផ្ញើលើសពីបរិមាណដែលបានស្នើ (%(quantity)s) បានទេ ឱសថស្ថានដែលផ្ញើរក្សាចំនួនថ្ងៃនៃការលក់របស់វា។"
 
 #. module: chantrea_pharmacie_registres
 #. odoo-python
@@ -867,6 +879,12 @@ msgstr "កំណត់រចនាសម្ព័ន្ធ"
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_registres.destruction_view_search
 msgid "Contains narcotics"
 msgstr "មានសារធាតុញៀន"
+
+#. module: chantrea_pharmacie_registres
+#. odoo-python
+#: code:addons/chantrea_pharmacie_registres/models/equilibrage.py:0
+msgid "Controlled drugs are not transferred on a proposal: %s."
+msgstr "សារធាតុញៀនមិនត្រូវបានផ្ទេរតាមសំណើទេ៖ %s។"
 
 #. module: chantrea_pharmacie_registres
 #: model:ir.model.fields,help:chantrea_pharmacie_registres.field_chantrea_equilibrage_ligne__cout

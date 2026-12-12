@@ -112,16 +112,18 @@
         <field name="domain_force">[('company_id', 'in', company_ids)]</field>
     </record>
 
-    <!-- Équilibrage du stock (lot 26) : propositions dont l'une des deux pharmacies est à l'utilisateur. -->
+    <!-- Équilibrage du stock (lot 26) : propositions dont les deux pharmacies sont à l'utilisateur. Une proposition
+         montre le stock, le rythme des ventes et le coût de chaque pharmacie (R6, audit du lot 31) : le pharmacien
+         d'une seule des deux prépare ou reçoit le transfert, sans voir la proposition. -->
     <record id="regle_equilibrage_societes" model="ir.rule">
         <field name="name">Stock balancing: own pharmacies</field>
         <field name="model_id" ref="model_chantrea_equilibrage"/>
-        <field name="domain_force">['|', ('source_company_id', 'in', company_ids), ('destination_company_id', 'in', company_ids)]</field>
+        <field name="domain_force">[('source_company_id', 'in', company_ids), ('destination_company_id', 'in', company_ids)]</field>
     </record>
 
     <record id="regle_equilibrage_ligne_societes" model="ir.rule">
         <field name="name">Stock balancing lines: own pharmacies</field>
         <field name="model_id" ref="model_chantrea_equilibrage_ligne"/>
-        <field name="domain_force">['|', ('source_company_id', 'in', company_ids), ('destination_company_id', 'in', company_ids)]</field>
+        <field name="domain_force">[('source_company_id', 'in', company_ids), ('destination_company_id', 'in', company_ids)]</field>
     </record>
 </odoo>
