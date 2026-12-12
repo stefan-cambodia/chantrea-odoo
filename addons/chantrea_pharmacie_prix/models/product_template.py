@@ -105,8 +105,11 @@ class ProductTemplate(models.Model):
             cout = couts[modele]
             if coefficient <= 0 or cout <= 0:
                 continue
+            prix = arrondi_haut(cout * coefficient, max(pas, 0.0))
+            if prix <= 0:  # coût minuscule sans pas d'arrondi : rien à proposer (audit du lot 31)
+                continue
             resultat[modele] = {"cout_reference": cout, "coefficient": coefficient, "arrondi": pas,
-                                "prix_calcule": arrondi_haut(cout * coefficient, pas)}
+                                "prix_calcule": prix}
         return resultat
 
     def _chantrea_proposer_prix(self, origine="calcul", commande=None):

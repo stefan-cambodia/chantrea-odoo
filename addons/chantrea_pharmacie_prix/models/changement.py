@@ -31,15 +31,18 @@ class ChantreaPrixChangement(models.Model):
                              string="Status", default="proposee", required=True, readonly=True, index=True)
     state_ordre = fields.Integer(string="Status order", compute="_compute_state_ordre", store=True)
     origine = fields.Selection(ORIGINES[:2], string="Origin", default="calcul", required=True, readonly=True)
+    # Coût, coefficient et marge : achats de toutes les pharmacies (R6, audit du lot 31), pour les managers seulement.
     purchase_order_id = fields.Many2one("purchase.order", string="Purchase order", readonly=True,
-                                        ondelete="set null")
+                                        ondelete="set null", groups="chantrea_pharmacie.groupe_manager")
     cout_reference = fields.Float(string="Reference cost", digits="Product Price", readonly=True,
+                                  groups="chantrea_pharmacie.groupe_manager",
                                   help="Price per unit of the last confirmed purchase (all pharmacies), else the "
                                        "highest cost of the pharmacies.")
-    coefficient = fields.Float(string="Coefficient", digits=(6, 3), readonly=True)
+    coefficient = fields.Float(string="Coefficient", digits=(6, 3), readonly=True,
+                               groups="chantrea_pharmacie.groupe_manager")
     arrondi = fields.Float(string="Rounding", digits="Product Price", readonly=True)
     ancien_prix = fields.Monetary(string="Current price", readonly=True)
-    prix_calcule = fields.Monetary(string="Computed price", readonly=True,
+    prix_calcule = fields.Monetary(string="Computed price", readonly=True, groups="chantrea_pharmacie.groupe_manager",
                                    help="Reference cost × coefficient, rounded up.")
     nouveau_prix = fields.Monetary(string="New price", required=True,
                                    help="Price applied on validation: the computed price, or the one the manager "
@@ -47,6 +50,7 @@ class ChantreaPrixChangement(models.Model):
     ecart = fields.Float(string="Change (%)", digits=(16, 1), compute="_compute_ecart", store=True)
     ecart_absolu = fields.Float("Absolute change (%)", compute="_compute_ecart", store=True)
     marge = fields.Float(string="Margin (%)", digits=(16, 1), compute="_compute_ecart", store=True,
+                         groups="chantrea_pharmacie.groupe_manager",
                          help="Margin of the new price (excluding taxes) on the reference cost.")
     decide_par_id = fields.Many2one("res.users", string="Decided by", readonly=True)
     decide_le = fields.Datetime(string="Decided on", readonly=True)

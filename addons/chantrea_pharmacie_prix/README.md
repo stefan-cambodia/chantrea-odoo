@@ -38,7 +38,9 @@ taxes. Une seule proposition ouverte par produit, mise à jour ; elle disparaît
 seuil. Un prix refusé n'est pas reproposé tant que le calcul donne le même prix.
 
 Le manager sélectionne des lignes, ajuste le nouveau prix s'il veut, puis **Apply the new prices** ou
-**Refuse** (motif facultatif). Les pharmaciens voient la liste sans décider. Un point d'attention du
+**Refuse** (motif facultatif). Les pharmaciens voient la liste sans décider, et sans le coût de référence,
+le coefficient, le prix calculé, la marge ni la commande d'origine (achats de toutes les pharmacies, R6 ;
+audit du lot 31). Un point d'attention du
 tableau de bord (managers) compte les prix à valider. Les champs de la proposition sont tenus par
 l'application (création, état, calcul) : seul le nouveau prix et le motif se modifient.
 
@@ -56,7 +58,7 @@ Planche A4 de 3 × 8 étiquettes de 70 × 37 mm (feuilles autocollantes courante
 (traduction du nom du produit, s'il y en a une), dosage et forme, code-barres (ou référence), prix
 **toutes taxes** en dollars (liste de prix de la pharmacie, sinon prix public) et **en riels** au taux de
 la pharmacie (fixe ou officiel du jour, lot 4) arrondi au-dessus au pas de la caisse. Imprimer efface
-la marque. Les autres formats d'étiquettes d'Odoo restent disponibles.
+la marque. Réservé aux pharmaciens, pour une pharmacie qu'ils ont ; 1 000 étiquettes au plus par impression. Les autres formats d'étiquettes d'Odoo restent disponibles.
 
 ## Limites
 

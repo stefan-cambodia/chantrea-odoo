@@ -2,12 +2,14 @@
 et en khmer, dosage et forme, prix payé par le client en dollars et en riels (taux et arrondi de la pharmacie),
 code-barres. Format ajouté à l'assistant natif « Print Labels »."""
 from odoo import api, fields, models
-from odoo.exceptions import UserError
+from odoo.exceptions import AccessError, UserError
 
 from odoo.addons.chantrea_caisse.models.pos_config import arrondir_riels
 
 FORMAT = "chantrea_3x8"
 PAR_PAGE = 24
+ETIQUETTES_MAX = 1000  # par impression (mémoire du serveur, audit du lot 31)
+PHARMACIENS = "chantrea_pharmacie.groupe_pharmacien"
 
 
 class ProductLabelLayout(models.TransientModel):
@@ -45,9 +47,16 @@ class ProductLabelLayout(models.TransientModel):
         }
 
     def process(self):
+        if self.print_format == FORMAT:
+            # Audit du lot 31 : la marque « à imprimer » s'effaçait sur tout produit, par tout utilisateur, sans rien
+            # imprimer ; et les prix d'une autre pharmacie s'imprimaient.
+            if not self.env.su and not self.env.user.has_group(PHARMACIENS):
+                raise AccessError(self.env._("Only a pharmacist prints the pharmacy shelf labels."))
+            modeles = self.product_tmpl_ids | self.product_ids.product_tmpl_id
+            modeles.check_access("read")
+            self.chantrea_pharmacie_id.check_access("read")
         action = super().process()
         if self.print_format == FORMAT:
-            modeles = self.product_tmpl_ids | self.product_ids.product_tmpl_id
             modeles.sudo().write({"chantrea_etiquette_a_imprimer": False})
         return action
 
@@ -99,6 +108,9 @@ class RapportEtiquettesRayon(models.AbstractModel):
             [int(i) for i in quantites]).exists()
         pharmacie = self.env["chantrea.pharmacie"].browse(data.get("pharmacie_id")).exists() \
             or self.env["product.label.layout"]._chantrea_pharmacie_defaut()
+        pharmacie.check_access("read")  # prix et taux d'une pharmacie de l'utilisateur seulement (audit du lot 31)
+        if sum(int(q) for q in quantites.values()) > ETIQUETTES_MAX:
+            raise UserError(self.env._("At most %s labels at a time.", ETIQUETTES_MAX))
         etiquettes = self._chantrea_etiquettes(produits, quantites, pharmacie)
         pages = [etiquettes[i:i + PAR_PAGE] for i in range(0, len(etiquettes), PAR_PAGE)]
         return {"pages": [[page[i:i + 3] for i in range(0, len(page), 3)] for page in pages],

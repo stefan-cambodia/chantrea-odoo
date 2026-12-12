@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 03:22+0000\n"
-"PO-Revision-Date: 2026-12-12 03:22+0000\n"
+"POT-Creation-Date: 2026-12-12 08:00+0000\n"
+"PO-Revision-Date: 2026-12-12 08:00+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -48,6 +48,12 @@ msgid "A price change already decided cannot be modified."
 msgstr ""
 
 #. module: chantrea_pharmacie_prix
+#: model:ir.model.constraint,message:chantrea_pharmacie_prix.constraint_chantrea_pharmacie_classe_chantrea_prix_positifs
+#: model:ir.model.constraint,message:chantrea_pharmacie_prix.constraint_product_category_chantrea_prix_positifs
+msgid "A price coefficient or rounding cannot be negative."
+msgstr ""
+
+#. module: chantrea_pharmacie_prix
 #: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_chantrea_prix_changement__ecart_absolu
 msgid "Absolute change (%)"
 msgstr ""
@@ -66,6 +72,12 @@ msgstr ""
 #. module: chantrea_pharmacie_prix
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_prix.changement_view_list
 msgid "Apply the new prices"
+msgstr ""
+
+#. module: chantrea_pharmacie_prix
+#. odoo-python
+#: code:addons/chantrea_pharmacie_prix/models/etiquettes.py:0
+msgid "At most %s labels at a time."
 msgstr ""
 
 #. module: chantrea_pharmacie_prix
@@ -350,6 +362,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/chantrea_pharmacie_prix/models/changement.py:0
 msgid "Only a pharmacies manager validates or refuses a price change."
+msgstr ""
+
+#. module: chantrea_pharmacie_prix
+#. odoo-python
+#: code:addons/chantrea_pharmacie_prix/models/etiquettes.py:0
+msgid "Only a pharmacist prints the pharmacy shelf labels."
 msgstr ""
 
 #. module: chantrea_pharmacie_prix

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 03:22+0000\n"
+"POT-Creation-Date: 2026-12-12 08:00+0000\n"
 "PO-Revision-Date: 2026-12-12 03:22+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -44,6 +44,12 @@ msgid "A price change already decided cannot be modified."
 msgstr "Un changement de prix déjà décidé ne peut plus être modifié."
 
 #. module: chantrea_pharmacie_prix
+#: model:ir.model.constraint,message:chantrea_pharmacie_prix.constraint_chantrea_pharmacie_classe_chantrea_prix_positifs
+#: model:ir.model.constraint,message:chantrea_pharmacie_prix.constraint_product_category_chantrea_prix_positifs
+msgid "A price coefficient or rounding cannot be negative."
+msgstr "Un coefficient ou un arrondi de prix ne peut pas être négatif."
+
+#. module: chantrea_pharmacie_prix
 #: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_chantrea_prix_changement__ecart_absolu
 msgid "Absolute change (%)"
 msgstr "Écart absolu (%)"
@@ -63,6 +69,12 @@ msgstr "Appliqué"
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_prix.changement_view_list
 msgid "Apply the new prices"
 msgstr "Appliquer les nouveaux prix"
+
+#. module: chantrea_pharmacie_prix
+#. odoo-python
+#: code:addons/chantrea_pharmacie_prix/models/etiquettes.py:0
+msgid "At most %s labels at a time."
+msgstr "Au plus %s étiquettes à la fois."
 
 #. module: chantrea_pharmacie_prix
 #: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_chantrea_prix_changement__peut_decider
@@ -336,6 +348,12 @@ msgstr "Seul un manager des pharmacies règle la politique de prix (coefficients
 #: code:addons/chantrea_pharmacie_prix/models/changement.py:0
 msgid "Only a pharmacies manager validates or refuses a price change."
 msgstr "Seul un manager des pharmacies valide ou refuse un changement de prix."
+
+#. module: chantrea_pharmacie_prix
+#. odoo-python
+#: code:addons/chantrea_pharmacie_prix/models/etiquettes.py:0
+msgid "Only a pharmacist prints the pharmacy shelf labels."
+msgstr "Seul un pharmacien imprime les étiquettes de rayon de la pharmacie."
 
 #. module: chantrea_pharmacie_prix
 #: model:ir.model.fields,field_description:chantrea_pharmacie_prix.field_chantrea_prix_changement__origine

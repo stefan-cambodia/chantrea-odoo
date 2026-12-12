@@ -30,6 +30,10 @@ class ChantreaPharmacieClasse(models.Model):
         string="Price rounding", digits="Product Price",
         help="Computed prices rounded up to a multiple of this amount. 0: the parent class's.")
 
+    _chantrea_prix_positifs = models.Constraint(
+        "CHECK(chantrea_prix_coefficient >= 0 AND chantrea_prix_arrondi >= 0)",
+        "A price coefficient or rounding cannot be negative.")
+
     def write(self, vals):
         return super(ChantreaPharmacieClasse, verifier_manager(self, vals)).write(vals)
 
@@ -50,6 +54,10 @@ class ProductCategory(models.Model):
     chantrea_prix_arrondi = fields.Float(
         string="Price rounding", digits="Product Price",
         help="Computed prices rounded up to a multiple of this amount. 0: the parent category's.")
+
+    _chantrea_prix_positifs = models.Constraint(
+        "CHECK(chantrea_prix_coefficient >= 0 AND chantrea_prix_arrondi >= 0)",
+        "A price coefficient or rounding cannot be negative.")
 
     def write(self, vals):
         return super(ProductCategory, verifier_manager(self, vals)).write(vals)

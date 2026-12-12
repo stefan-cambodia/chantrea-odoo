@@ -10,8 +10,8 @@ from odoo.addons.chantrea_pharmacie_achats.tests.common import AchatsCase
 from ..models.product_template import arrondi_haut
 
 
-@tagged("post_install", "-at_install", "chantrea")
-class TestPrix(AchatsCase):
+class PrixCase(AchatsCase):
+    """Politique de prix de démonstration (repris par l'audit du lot 31)."""
 
     @classmethod
     def setUpClass(cls):
@@ -30,6 +30,11 @@ class TestPrix(AchatsCase):
 
     def proposition(self):
         return self.Changement.search([("product_tmpl_id", "=", self.modele.id), ("state", "=", "proposee")])
+
+
+
+@tagged("post_install", "-at_install", "chantrea")
+class TestPrix(PrixCase):
 
     # ------------------------------------------------------------------
     # Calcul (D128, D129)
