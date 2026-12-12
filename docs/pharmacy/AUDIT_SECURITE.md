@@ -210,3 +210,81 @@ renvoi d'une vente déjà payée (ignoré par Odoo), taux GDT et réglages (admi
 | # | Gravité | Risque | Proposition |
 |---|---|---|---|
 | R11 | Faible | Les **cartes de tiers payant** sont celles du patient, communes à toutes les pharmacies (D84) : un pharmacien de n'importe quelle pharmacie change le numéro ou les dates d'une carte dont une autre pharmacie se sert. Changements suivis dans l'historique de la carte. | **Traité (06/12/2026, choix de l'utilisateur : garder et signaler).** La carte reste modifiable dans toutes les pharmacies ; un changement du patient, de l'organisme, du numéro, de l'assuré principal ou des dates d'une carte dont une autre pharmacie s'est servie est noté sur la carte (bandeau), une activité va aux managers de ces pharmacies, et la vente suivante avec la carte passe « à vérifier » (test `test_r11_carte_changee_par_une_autre_pharmacie`). |
+
+# Quatrième audit — 12/12/2026 (lot 31, D132)
+
+Résultat : 29 failles corrigées (S71 à S99), chacune couverte par un test ; trois risques résiduels (R12 à R14) à
+trancher par l'utilisateur, aucun accepté d'office.
+
+Périmètre : ce que les lots 21 à 27 ont ajouté : `chantrea_pharmacie_equipes`, `chantrea_pharmacie_alertes`,
+`chantrea_pharmacie_prix`, `chantrea_pharmacie_guides`, et leurs changements dans `chantrea_pharmacie_pos` (ventes à
+vérifier, tickets abandonnés, caisse hors ligne), `chantrea_pharmacie_registres` (équilibrage des stocks),
+`chantrea_pharmacie_achats` (« Transfer instead ») et `chantrea_pharmacie_tableau`.
+
+## Méthode
+
+Même modèle d'attaque qu'aux audits précédents : un utilisateur connecté qui appelle n'importe quelle méthode
+publique (ou route), ou une caisse qui envoie une vente fabriquée ou rejouée à `sync_from_ui` ; plus les **données de
+santé dans les alertes** poussées (courriel, Telegram) et la **borne de pointage** d'Odoo (routes publiques).
+
+1. **Lecture du code** par Claude seul, en quatre relectures indépendantes (équilibrage et achats ; prix et
+   alertes ; équipes et guides ; caisse et ventes à vérifier), vérifiée contre le source d'Odoo 19.
+2. **Un test par attaque** : `tests/test_audit_lot31.py` de `chantrea_pharmacie_registres`,
+   `chantrea_pharmacie_achats`, `chantrea_pharmacie_pos`, `chantrea_pharmacie_equipes`,
+   `chantrea_pharmacie_alertes` et `chantrea_pharmacie_prix` (tests `test_sNN_…`).
+
+Causes les plus fréquentes : des **champs gardés** (related stockés, liens, marques) encore écrivables à la main,
+qu'un contrôle relisait ensuite comme une vérité ; des **règles d'accès vérifiées avant l'écriture seulement** (une
+ligne « déplacée » vers une pharmacie qu'on n'a pas) ; un **secret faible réutilisé** (le PIN de la caisse, dont
+chaque caisse reçoit l'empreinte SHA-1, servait aussi à la borne) ; et des **tâches planifiées** qu'une pharmacie en
+échec arrêtait pour toutes.
+
+## Constats
+
+| # | Gravité | Constat | État |
+|---|---|---|---|
+| S71 | Haute | **Équilibrage** : les sociétés gardées sur une proposition (champs liés stockés) s'écrivaient : un manager de Phnom Penh seulement réécrivait la destination puis validait, et le stock d'une pharmacie qu'il n'a pas sortait (en sudo). Valeur, chaîne du froid, gains et transferts s'écrivaient aussi ; les lignes s'ajoutaient et se supprimaient. | Corrigé : écriture en liste blanche (motif de refus, quantité d'une ligne existante) ; validation et « peut décider » lisent les pharmacies elles-mêmes. |
+| S72 | Moyenne | N'importe quel transfert (caissier, pharmacien) se rattachait à une proposition : annulé, la proposition passait « annulée » ; validé, « reçue » avec ses gains. | Corrigé : lien posé par le serveur seulement, reliquats rattachés par lui ; suivi des propositions validées ou reçues seulement. |
+| S73 | Faible | Le lien était recopié avec le transfert : un retour comptait comme reçu. | Corrigé : jamais recopié. |
+| S74 | Moyenne | R6 : un pharmacien d'une des deux pharmacies lisait le stock, les ventes par jour et le coût de l'autre sur les propositions. | Corrigé : propositions visibles de qui a les deux pharmacies ; le pharmacien qui demande un transfert ne voit que sa demande de prix réduite. |
+| S75 | Faible | « Recompute » d'un manager de certaines pharmacies supprimait les propositions vers les autres sans les refaire. | Corrigé : calcul sur toutes les pharmacies ; seules les paires entièrement accessibles sont refaites. |
+| S76 | Faible | Ligne sans lot : quantité sans plafond (sous la garde des 30 jours de la source) ; la validation ne revérifiait ni la liaison des pharmacies ni les stupéfiants. | Corrigé : quantité ≤ proposée ; liaison et stupéfiants revérifiés à la validation. |
+| S77 | Faible | Le calcul de l'équilibrage tournait dans la tâche des péremptions : un échec annulait alertes et quarantaine de toutes les pharmacies. | Corrigé : point de reprise, échec journalisé. |
+| S78 | Haute | **Caisse** : une vente fabriquée réutilisait l'ordonnance vérifiée d'une autre vente pour un stupéfiant (par identifiant ou par les correspondances d'uuid de la synchronisation, qui réécrivaient la vente de la délivrance) ; la délivrance d'une vente payée se détachait par un appel direct (registre des stupéfiants faussé). | Corrigé : délivrance d'une autre vente signalée ; correspondances limitées aux délivrances de la vente ; lien posé à la synchronisation d'une vente en brouillon seulement, jamais déplacé. |
+| S79 | Moyenne | « Personne ne vérifie sa propre vente » contourné : vendeur, utilisateur, approbateur ou date réécrits avant la vérification. | Corrigé : figés hors brouillon ; les impliqués vus au contrôle sont gardés par le serveur (créateur compris). |
+| S80 | Moyenne | **Tickets abandonnés** supprimés, démarqués, ou liste des lignes effacées d'une vente payée vidée. | Corrigé : figés ; ni le ticket ni ses lignes ne se suppriment hors du serveur. |
+| S81 | Faible | Vente datée de 2099 : jamais « en retard », jamais dans le résumé des managers. | Corrigé : retard compté depuis la réception ; date à venir signalée. |
+| S82 | Faible | Vente déjà vérifiée revérifiée (une conclusion « signalée » écrasée). | Corrigé : refusé. |
+| S83 | Moyenne | Vente créée « payée » par un appel direct, ou passée de brouillon à payée : aucun contrôle. | Corrigé : refusé hors de la caisse ; payée par le bouton d'Odoo, contrôlée comme une vente de la caisse. |
+| S84 | Haute | **Borne de pointage** : elle demandait le PIN de la caisse, dont chaque caisse reçoit l'empreinte SHA-1 non salée (pos_hr), retrouvée en moins d'une seconde : un caissier pointait le pharmacien et vendait des médicaments « en sa présence ». | Corrigé : la borne d'une pharmacie demande le code de validation (chiffré, jamais envoyé à la caisse), mêmes 5 essais. Guides et README mis à jour. |
+| S85 | Moyenne | Un manager (droits de pointage d'Odoo) créait un pointage du pharmacien, ou en avançait l'arrivée. | Corrigé : seuls les pointages du serveur (borne, caisse) font un « présent » ; un pointage saisi ou corrigé à la main ne compte plus. Migration : pointages existants de la borne repris. |
+| S86 | Moyenne | Pharmacien parti, la caisse envoyait une vente datée de sa présence : aucun écart. | Corrigé : vente reçue plus de 15 minutes après sa date, sans pharmacien présent à la réception, à confirmer. |
+| S87 | Faible | Départ oublié fermé à l'arrivée suivante : jusqu'à 16 heures de plus au relevé. | Corrigé : fermé sans heures. |
+| S88 | Faible | Créneau déplacé vers une pharmacie qu'on n'a pas. | Corrigé : refusé. |
+| S89 | Faible | La caisse nommait n'importe quel employé « manager qui a autorisé » la vente sans pharmacien : il ne pouvait plus la vérifier. | Corrigé : seul un manager des pharmacies qui a la pharmacie est gardé. |
+| S90 | Moyenne | Lignes du relevé des heures écrites à la main avant l'impression ou l'export (paie). | Corrigé : lecture seule ; toujours recalculées avant l'impression et l'export. |
+| S91 | Moyenne | Le badge seul (route publique de la borne) pointait sans code ; le bouton de pointage d'Odoo pointait de n'importe où. | Corrigé : refusés aux employés d'une pharmacie. |
+| S92 | Moyenne | **Alertes** : un manager d'une pharmacie déplaçait sa ligne de destinataire (avec son Telegram) vers une autre : il en recevait le résumé et les alertes. | Corrigé : refusé. |
+| S93 | Moyenne | Un employé archivé, parti de la pharmacie ou non pharmacien recevait encore tout (sur son Telegram personnel). | Corrigé : destinataire revu à chaque envoi ; seul un pharmacien ou manager actif de la pharmacie s'inscrit. |
+| S94 | Moyenne | Une pharmacie en échec annulait tout le passage : les messages Telegram déjà partis repartaient toutes les 15 minutes, aucun courriel ne partait. | Corrigé : point de reprise par pharmacie ; Telegram après l'enregistrement seulement. |
+| S95 | Faible | En-tête du courriel dans la langue de la tâche, pas du destinataire. | Corrigé. |
+| S96 | Faible | **Prix** : R6 : un pharmacien lisait le coût de référence (achats de toutes les pharmacies), le coefficient, la marge et la commande d'origine des propositions. | Corrigé : réservés aux managers. |
+| S97 | Faible | Pas d'arrondi ou coefficient négatif, ou coût minuscule : prix proposé à 0 (refusé par la base), confirmation d'achat et tâche du soir bloquées. | Corrigé : négatifs refusés ; rien proposé à 0 ; une proposition impossible ne bloque pas l'achat. |
+| S98 | Faible | **Étiquettes** : tout utilisateur effaçait la marque « à imprimer » de tout le catalogue sans rien imprimer ; un pharmacien imprimait les prix et le taux d'une autre pharmacie ; 10 millions d'étiquettes occupaient le serveur. | Corrigé : pharmaciens seulement, produits et pharmacie lisibles, 1 000 étiquettes au plus. |
+| S99 | Faible | **« Transfer instead »** : deux demandes de prix (ou deux lignes) réclamaient le même surplus ; la validation aussitôt par un manager d'une seule des deux pharmacies échouait et annulait la demande. | Corrigé : surplus déjà demandé déduit ; la proposition attend un manager des deux pharmacies. |
+
+Vérifié sans faille : contrôleur des guides (PDF hors de `static/`, rôles et langues en liste blanche, chaque guide réservé à son groupe),
+accord du manager « sans pharmacien » (jeton lié à la vente et au manager, jamais conservé), pointage à la caisse
+(code de validation vérifié par le serveur, compteur d'essais), alertes sans donnée de santé (ni patient, ni
+produit, ni prescripteur, ni motif), chat Telegram numérique, historique des prix écrit par le serveur seulement,
+politique de prix réservée aux managers, tableau de bord (agrégats filtrés par les pharmacies de l'utilisateur,
+SQL paramétré), migration du lot 25 (point de reprise par vente, 16 465 ventes reprises en 12 minutes sur la base de
+charge).
+
+## Risques résiduels (à trancher)
+
+| # | Gravité | Risque | Proposition |
+|---|---|---|---|
+| R12 | Faible | **Blocage volontaire** : 5 codes faux bloquent un employé 15 minutes, à la borne comme à la caisse. Un collègue malveillant bloque le pharmacien à l'ouverture (ses ventes passent alors « sans pharmacien », signalées). | Garder (le blocage protège le code) et prévenir les managers par une alerte « code bloqué » ; ou blocage par appareil plutôt que par employé. |
+| R13 | Faible | **« It can send »** sur une demande de prix (D124) : le pharmacien de Phnom Penh voit qu'une pharmacie reliée peut lui envoyer N unités d'un produit (pas son stock ni ses ventes). C'est le service voulu, mais c'est une information de l'autre pharmacie (R6). | Garder (les pharmacies reliées l'ont choisi) ; ou n'afficher que « disponible » sans quantité. |
+| R14 | Faible | **Prix hors historique** : les règles de liste de prix (remises par pharmacie) modifiables par les managers ne passent pas par l'historique des prix ; un produit ou une catégorie créés avec un coefficient échappent au contrôle « manager » (création réservée de toute façon aux droits d'Odoo sur les produits). | Garder et le noter au guide du manager ; ou historiser aussi les règles de liste de prix. |
