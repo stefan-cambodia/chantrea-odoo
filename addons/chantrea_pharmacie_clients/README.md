@@ -41,7 +41,29 @@ crédit au compte client, facturation par vente ou mensuelle, relevé de compte 
 - **Relances** chaque jour à 15, 30 et 60 jours de retard (réglages) : courriel avec le relevé si le client
   a une adresse, activité au pharmacien responsable de la pharmacie de la facture ; niveau sur la fiche,
   remis à 0 une fois tout payé.
-- Le paiement s'enregistre sur la facture (natif : *Register Payment*), en espèces ou par virement.
+- Le paiement s'enregistre sur la facture (natif : *Register Payment*), en espèces ou par virement, ou à la
+  caisse (ci-dessous).
+
+## Règlement des dettes à la caisse (lot 30, D134 à D137)
+
+- Bouton **Settle debt** de la caisse, client pro choisi, ticket vide, en ligne seulement : la caisse demande au
+  serveur (`chantrea_dettes_a_regler`) les factures impayées du client **dans toutes les pharmacies** et ses ventes
+  à crédit pas encore facturées (une ligne), plus anciennes d'abord. Toutes cochées ; le montant proposé est le total
+  coché, modifiable : réparti des plus anciennes aux plus récentes, la dernière payée en partie. Jamais plus que le
+  dû coché (pas d'acompte). Tout caissier, sans accord.
+- Le ticket reste **sans article** : l'argent reçu (espèces, KHQR) et un paiement négatif du même montant sur
+  « Customer Account » (le principe du module Enterprise `pos_settle_due`). Pas de facture, pas de stock, hors du
+  nombre de ventes du tableau de bord et du rapport de clôture (ligne à part *Debt payments*).
+- À la **clôture de la session**, la ligne de crédit du compte client de chaque règlement est lettrée sur les
+  factures choisies, plus anciennes d'abord (factures d'une autre pharmacie comprises : même société mère). Un
+  règlement de ventes pas encore facturées reste ouvert et est lettré sur leur facture mensuelle quand elle est
+  faite. D'ici là, la dette, le relevé et la caisse comptent déjà les règlements des sessions ouvertes.
+- Reçu bilingue (factures payées, reste dû, total encore dû), onglet *Debt payment* et filtre *Debt payments* sur
+  les ventes, section *Payments received (last 60 days)* sur le relevé de compte.
+- Contrôles du serveur à la synchronisation (vente à vérifier, cause « crédit ») : règlement pour un client non pro,
+  factures qui ne sont pas des impayés du client, montant au-delà du dû, règlement avec article, compte client
+  négatif dans une vente ordinaire. Les champs du règlement ne changent plus après la caisse.
+
 
 ## Sécurité (lot 16)
 
@@ -50,7 +72,9 @@ crédit au compte client, facturation par vente ou mensuelle, relevé de compte 
 - Un tarif pro utilisé pour un client qui ne l'a pas est signalé.
 - La dette et le retard d'un client pro ne sont plus chargés dans la caisse : elle demande au serveur si le crédit
   de la vente passe (`chantrea_situation_credit`), qui ne donne les montants qu'à un pharmacien ; hors ligne,
-  l'accord d'un pharmacien est demandé (R8).
+  l'accord d'un pharmacien est demandé (R8). Assoupli au lot 30 : pour régler une dette, tout caissier voit les
+  factures impayées du client choisi (numéro, pharmacie, échéance, reste) ; plafond et retard restent aux
+  pharmaciens.
 - Le relevé de compte est réservé aux pharmaciens ; le niveau de relance n'est écrit que par la tâche planifiée.
 
 ## Tests
@@ -58,11 +82,13 @@ crédit au compte client, facturation par vente ou mensuelle, relevé de compte 
 `scripts/tests.sh --profil pharmacie` : droits, compte client sur chaque caisse, dette, plafond, retard,
 tarif (Python) ; facture mensuelle, à chaque
 vente, relevé, relances ; tour dans Chrome (crédit refusé à un patient, tarif de la clinique, accord du
-pharmacien au-delà du plafond).
+pharmacien au-delà du plafond) ; règlements de dettes (lettrage à la clôture, facture d'une autre pharmacie,
+ventes pas encore facturées, droits, attaques signalées) et leur tour dans Chrome ; répartition du montant
+(`tests/reglement.test.mjs`, Node).
 
 ## Limites connues
 
-- Pas de règlement des dettes à la caisse (fonction Enterprise d'Odoo) : le paiement se saisit sur la
-  facture, dans le back-office.
+- Pas de règlement de dette hors ligne (les dettes sont lues au serveur) ni d'acompte au-delà du dû.
+- Un règlement annulé après la clôture (remboursement) se défait à la main dans la comptabilité.
 - Hors ligne, la dette est celle du chargement de la caisse.
 - Dans une base existante, `scripts/mettre_a_jour.sh` (sans argument) installe ces modules s'ils sont dans la liste du profil.
