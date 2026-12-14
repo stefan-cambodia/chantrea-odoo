@@ -130,6 +130,15 @@ class PosOrder(models.Model):
     chantrea_reglement_montant = fields.Float(
         string="Amount paid on the debt", compute="_compute_chantrea_reglement", store=True, digits=(12, 2))
 
+    @api.model
+    def _load_pos_data_fields(self, config):
+        """La caisse charge tous les champs d'une vente ; pas les factures réglées, qu'elle chercherait à lire (factures
+        d'autres pharmacies, caissier sans droit sur la comptabilité) : le serveur seul s'en sert."""
+        # Sans liste, la caisse lit tous les champs que l'utilisateur peut lire (comme ``read()`` sans champs).
+        champs = super()._load_pos_data_fields(config) or [
+            nom for nom in self.fields_get(attributes=()) if not self._fields[nom].manual]
+        return [champ for champ in champs if champ != "chantrea_reglement_facture_ids"]
+
     def _chantrea_choix(self):
         """Identifiants choisis à la caisse, dans leur ordre (0 : ventes pas encore facturées)."""
         self.ensure_one()

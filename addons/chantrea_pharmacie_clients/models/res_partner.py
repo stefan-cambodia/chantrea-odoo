@@ -70,6 +70,11 @@ class ResPartner(models.Model):
                          if l.move_id.move_type == "out_invoice" and l.amount_residual > 0 and l.date_maturity]
             plus_ancienne = min(echeances, default=None)
             retard = (aujourdhui - plus_ancienne).days if plus_ancienne and plus_ancienne < aujourdhui else 0
+            if paiements.filtered("pos_order_id.chantrea_reglement"):
+                # Règlement de dette d'une session ouverte (lot 30, D136) : les factures ne sont lettrées qu'à la
+                # clôture ; le retard (accord du pharmacien, relances) tient déjà compte de ce qui est réglé.
+                retard = max((ligne["retard"] for ligne in client._chantrea_dettes(sauf_commandes)["lignes"]),
+                             default=0)
             situations[client] = (round(dette, 2), retard)
         return situations
 

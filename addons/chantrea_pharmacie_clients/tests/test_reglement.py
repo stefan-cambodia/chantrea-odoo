@@ -67,6 +67,8 @@ class TestReglement(ClientsCase):
         dettes = self.dettes()
         self.assertEqual([(d["id"], d["reste"]) for d in dettes["lignes"]], [(recente.id, 0.3)])
         self.assertEqual(self.clinique.chantrea_situation_credit()["dette"], 0.3)
+        self.assertEqual(self.clinique.chantrea_situation_credit()["retard"], 0,
+                         "la facture en retard est réglée : plus de retard ni de relance avant la clôture")
         self.cloturer()
         self.assertIn(ancienne.payment_state, ("paid", "in_payment"))
         self.assertAlmostEqual(ancienne.amount_residual, 0.0)
