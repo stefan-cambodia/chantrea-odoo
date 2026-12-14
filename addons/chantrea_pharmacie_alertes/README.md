@@ -20,7 +20,9 @@ Une fois par jour et par pharmacie, à partir de l'heure réglée (8 h, fuseau d
 › Alerts*). Même contenu que les points d'attention du tableau de bord (lots périmés, rappels, ruptures, comptages à
 approuver, stupéfiants pas comptés, écarts de caisse de la veille, caisse ouverte sans pharmacien…) plus les commandes
 à distance pas encore remises. Sans rien à signaler : « Nothing to report today. » plutôt que le silence. La tâche
-tourne toutes les 15 minutes : après une panne, le résumé part dès le retour.
+tourne toutes les 15 minutes : après une panne, le résumé part dès le retour. Il est construit avec les droits et
+dans la langue de chaque destinataire : un pharmacien n'y voit pas les points réservés aux managers (audit du
+lot 33, S111).
 
 ## Alertes immédiates (D118)
 

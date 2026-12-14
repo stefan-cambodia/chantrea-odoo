@@ -102,6 +102,6 @@ class ChantreaAlerte(models.Model):
                         continue
                     pharmacie.chantrea_alerte_envoyee = maintenant
                     pharmacie._alertes_envoyer(destinataires, lambda moi, alertes=alertes: (
-                        moi.env._("Alert"), [a.with_env(moi.env).texte() for a in alertes]))
+                        moi.env._("Alert"), [a.with_env(moi.env).sudo().texte() for a in alertes]))
             except Exception:  # noqa: BLE001
                 _logger.exception("Alertes de %s non envoyées.", pharmacie.name)

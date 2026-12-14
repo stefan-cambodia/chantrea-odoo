@@ -32,7 +32,13 @@ class ChantreaPharmacie(models.Model):
         envoyes = 0
         messages = []
         for destinataire in destinataires:
-            moi = self.with_context(lang=destinataire.user_id.lang or "en_US")
+            # Avec les droits du destinataire (audit du lot 33) : construit avec l'utilisateur de la tâche planifiée,
+            # le résumé ne suivait pas son rôle (points réservés aux managers : prix et déstockage à valider).
+            utilisateur = destinataire.sudo().user_id
+            moi = self.with_user(utilisateur).with_context(
+                lang=utilisateur.lang or "en_US",
+                allowed_company_ids=(self.company_id | utilisateur.company_ids).filtered(
+                    lambda s: s in utilisateur.company_ids).ids)
             sujet, lignes = fabrique(moi)
             if destinataire.par_courriel and destinataire.user_id.email:
                 corps = Markup("<p>%s</p><ul>%s</ul>") % (
