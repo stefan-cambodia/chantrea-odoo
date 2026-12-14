@@ -608,7 +608,7 @@ patch(OrderPaymentValidation.prototype, {
         if (this.pos.chantreaPharmacie) {
             const lignes = this.order.getOrderlines().map((line) => ({
                 qty: line.qty,
-                discount: line.discount,
+                discount: line.chantreaRemiseSoumiseAccord,
                 price_unit: line.price_unit,
                 nom: line.product_id.display_name,
             }));
@@ -650,6 +650,12 @@ patch(PosOrder.prototype, {
 });
 
 patch(PosOrderline.prototype, {
+    /** Part de la remise donnée à la caisse, soumise au plafond et à l'accord d'un pharmacien (D61) ;
+     *  prolongé par le déstockage (lot 32), dont la remise est validée par un manager. */
+    get chantreaRemiseSoumiseAccord() {
+        return this.discount;
+    },
+
     /** Posologie de la ligne en khmer et en anglais (D63), pour l'écran de vente et le ticket. */
     get chantreaPhrasesPosologie() {
         return this.product_id?.product_tmpl_id?.chantrea_medicament ? phrasesLigne(this) : null;

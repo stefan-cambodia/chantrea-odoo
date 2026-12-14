@@ -97,10 +97,13 @@ class PosOrder(models.Model):
 
     @api.depends("lines.discount", "lines.qty", "lines.price_unit", "amount_total")
     def _compute_chantrea_remises(self):
+        # Remises données à la caisse (D61) : sans la part décidée ailleurs (déstockage du lot 32, validé par un
+        # manager), voir pos.order.line._chantrea_remise_soumise_accord.
         for commande in self:
-            lignes = commande.lines.filtered(lambda l: l.qty > 0 and l.discount)
-            commande.chantrea_remise_montant = sum(l.price_unit * l.qty * l.discount / 100 for l in lignes)
-            commande.chantrea_remise_max_ligne = max(lignes.mapped("discount"), default=0.0)
+            remises = {ligne: ligne._chantrea_remise_soumise_accord()
+                       for ligne in commande.lines.filtered(lambda l: l.qty > 0 and l.discount)}
+            commande.chantrea_remise_montant = sum(l.price_unit * l.qty * r / 100 for l, r in remises.items())
+            commande.chantrea_remise_max_ligne = max(remises.values(), default=0.0)
             commande.chantrea_est_retour = bool(commande.lines.filtered(lambda l: l.qty < 0)) or commande.amount_total < 0
 
     @api.depends("chantrea_lignes_effacees")
@@ -539,6 +542,12 @@ class PosOrderLine(models.Model):
     @api.model
     def _load_pos_data_fields(self, config):
         return super()._load_pos_data_fields(config) + ["chantrea_delivrance_id", "chantrea_alertes", *CHAMPS_POSOLOGIE]
+
+    def _chantrea_remise_soumise_accord(self):
+        """Part de la remise de la ligne donnée à la caisse, soumise au plafond et à l'accord d'un pharmacien
+        (D61) ; prolongé par le déstockage (lot 32)."""
+        self.ensure_one()
+        return self.discount
 
     def _chantrea_verifier_lien_delivrance(self, vals):
         """La délivrance d'une ligne est posée par la caisse, pendant la synchronisation (qui ne traite qu'une vente
