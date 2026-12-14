@@ -10,3 +10,4 @@ from . import stock_lot
 from . import chantrea_pharmacie
 from . import res_config_settings
 from . import res_partner
+from . import vente_figee

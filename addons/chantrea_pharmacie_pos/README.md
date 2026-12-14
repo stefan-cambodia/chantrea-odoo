@@ -114,7 +114,9 @@ pharmacien, accord non vérifié par le serveur.
 l'historique. La vérifient le **pharmacien responsable** de la pharmacie ou un **manager**, jamais un utilisateur
 impliqué (vendeur, approbateur d'une remise, d'un crédit, d'une délivrance, employé de la période sans
 pharmacien) : `_chantrea_peut_verifier`. Les impliqués sont gardés par le serveur au contrôle ; vendeur,
-utilisateur, approbateurs et date d'une vente payée ne se réécrivent plus (audit du lot 31). Une vente se
+utilisateur, approbateurs et date d'une vente payée ne se réécrivent plus (audit du lot 31) ; ni ses paiements,
+lignes et lots, ni sa session et ses montants, ni son client une fois choisi (audit du lot 33, S100, S101, S114 :
+`models/vente_figee.py`, « faites un remboursement »). Une vente se
 vérifie une fois. Non vérifiée 3 jours après sa **réception** (réglage « Sales to check: late after »),
 la vente est **en retard** : signalée aux managers dans le résumé quotidien. Les champs de vérification ne
 viennent jamais de la caisse. Migration `19.0.1.0.1` : écarts repris des ventes déjà signalées (cause retrouvée

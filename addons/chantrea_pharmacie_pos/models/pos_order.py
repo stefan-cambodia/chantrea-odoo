@@ -25,7 +25,10 @@ PAIEMENT_ODOO = ContextVar("chantrea_paiement_odoo", default=False)
 # brouillon, hors synchronisation de la caisse (audit du lot 31 : une vente « refaite » au nom d'un autre se
 # vérifiait par celui qui l'avait faite ; un ticket abandonné s'effaçait).
 CHAMPS_FIGES = ("employee_id", "user_id", "date_order", "chantrea_accord_employe_id", "chantrea_accord_plafond",
-                "chantrea_accord_motif", "chantrea_lignes_effacees", "chantrea_abandon", "chantrea_abandon_le")
+                "chantrea_accord_motif", "chantrea_lignes_effacees", "chantrea_abandon", "chantrea_abandon_le",
+                # Audit du lot 33 : une vente payée changée de session (d'une caisse à l'autre) ou de montants.
+                "session_id", "amount_total", "amount_paid", "amount_tax", "amount_return", "pricelist_id",
+                "fiscal_position_id")
 ETATS_PAYES = ("paid", "done", "invoiced")
 
 DELIVRANCES_CONTROLEES = ("ordonnance", "stupefiant")
@@ -172,6 +175,11 @@ class PosOrder(models.Model):
                 raise AccessError(self.env._(
                     "%(fields)s of a sale are kept as the till sent them.",
                     fields=", ".join(self._fields[nom].string for nom in figes)))
+            # Client d'une vente payée : il peut être ajouté (pour la facturer), pas changé ; changé, une vente à
+            # crédit (sa dette), un règlement ou des points passaient à un autre client (audit du lot 33).
+            if "partner_id" in vals and any(commande.state != "draft" and commande.partner_id
+                                            and commande.partner_id.id != vals["partner_id"] for commande in self):
+                raise AccessError(self.env._("The customer of a paid sale cannot be changed: make a refund instead."))
             if (vals.get("state") in ETATS_PAYES and not PAIEMENT_ODOO.get()
                     and any(commande.state in ("draft", "cancel") for commande in self)):
                 raise AccessError(self.env._("A sale is paid at the till or with the payment button."))

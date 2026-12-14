@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 07:59+0000\n"
+"POT-Creation-Date: 2026-12-14 11:55+0000\n"
 "PO-Revision-Date: 2026-11-30 08:06+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -216,6 +216,12 @@ msgstr "ការផ្តល់ឱសថដែលមាន uuid នេះមា
 #: model:ir.model.fields,help:chantrea_pharmacie_pos.field_res_config_settings__chantrea_remise_max
 msgid "A larger discount on a line needs the approval of a pharmacist at the till. 0: no control."
 msgstr "ការបញ្ចុះតម្លៃច្រើនជាងនេះលើជួរមួយ ត្រូវការការយល់ព្រមពីឱសថការីនៅម៉ាស៊ីនគិតលុយ។ 0៖ គ្មានការត្រួតពិនិត្យ។"
+
+#. module: chantrea_pharmacie_pos
+#. odoo-python
+#: code:addons/chantrea_pharmacie_pos/models/vente_figee.py:0
+msgid "A paid sale is kept as the till sent it: make a refund instead."
+msgstr "ការលក់ដែលបានបង់ប្រាក់រួច ត្រូវរក្សាទុកដូចដែលបេឡាបានផ្ញើមក៖ សូមធ្វើការសងប្រាក់វិញជំនួសវិញ។"
 
 #. module: chantrea_pharmacie_pos
 #. odoo-javascript
@@ -739,6 +745,7 @@ msgstr "ការផ្តល់ឱសថរបស់ %s"
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_config__display_name
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_order__display_name
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_order_line__display_name
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_pack_operation_lot__display_name
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_payment__display_name
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_session__display_name
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_product_template__display_name
@@ -962,6 +969,7 @@ msgstr "មន្ទីរពេទ្យ / គ្លីនិក"
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_config__id
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_order__id
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_order_line__id
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_pack_operation_lot__id
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_payment__id
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_session__id
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_product_template__id
@@ -1882,6 +1890,17 @@ msgstr "ក្រដាសប្រាក់រៀលតូចបំផុតដ
 #: model:ir.model.fields,help:chantrea_pharmacie_pos.field_chantrea_pharmacie__chantrea_arrondi_khr
 msgid "Smallest riel note given back: amounts to pay in riels are rounded up to it."
 msgstr "ក្រដាសប្រាក់រៀលតូចបំផុតដែលអាប់ឱ្យ៖ ចំនួនត្រូវបង់ជារៀលត្រូវបង្គត់ឡើង។"
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model,name:chantrea_pharmacie_pos.model_pos_pack_operation_lot
+msgid "Specify product lot/serial number in pos order line"
+msgstr "លេខឡូត៍ ឬលេខសៀរៀលនៃផលិតផល នៅលើបន្ទាត់លក់របស់បេឡា"
+
+#. module: chantrea_pharmacie_pos
+#. odoo-python
+#: code:addons/chantrea_pharmacie_pos/models/pos_order.py:0
+msgid "The customer of a paid sale cannot be changed: make a refund instead."
+msgstr "អតិថិជននៃការលក់ដែលបានបង់ប្រាក់រួច មិនអាចប្ដូរបានទេ៖ សូមធ្វើការសងប្រាក់វិញជំនួសវិញ។"
 
 #. module: chantrea_pharmacie_pos
 #. odoo-javascript
