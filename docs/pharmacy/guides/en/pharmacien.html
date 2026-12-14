@@ -61,7 +61,9 @@ password in <em>My Preferences</em> (your picture, top right).</div>
   <tr><td>Evening</td><td>Close the till (count dollars and riels); bank deposit when needed</td><td>Till; <em>Bank deposits</em></td></tr>
 </table>
 <p>The system sends you <strong>activities</strong> (clock icon): lots expiring in 90 and 30 days, recalls, licence to
-renew, cash differences, sales reported at the till, supplier credits to chase. Open each one and mark it done.</p>
+renew, cash differences, sales reported at the till, supplier credits to chase. Open each one and mark it done.
+If you are a recipient of the pharmacy alerts, <span class="bouton">Link Telegram</span> in your preferences sends them to
+your Telegram too (open the link on your phone within 15 minutes, press <em>Start</em>; <em>/stop</em> stops them).</p>
 
 <h2 class="chapitre">3. At the till</h2>
 <ul>
@@ -70,7 +72,10 @@ renew, cash differences, sales reported at the till, supplier credits to chase. 
   <li><strong>Prescriptions</strong>: choose your name and type your validation code, then <span class="bouton">Approve</span>.
     You are responsible for the dispensing. “Same prescription” applies to the next medicines of the sale.</li>
   <li><strong>Exceptions</strong> (sale without prescription when the rules allow it): you write the reason; narcotics never.</li>
-  <li><strong>Warnings</strong> (allergy, interaction, contra-indication): read them, then “Checked, sell” or cancel.</li>
+  <li><strong>Warnings</strong> (allergy, interaction, contra-indication): read them, then “Checked, sell” or cancel.
+    They are checked again when the patient is chosen after the medicines, and before the payment. “Not recommended”
+    (age, pregnancy, breastfeeding) is confirmed; “contraindicated” needs your code and a reason. A sale received with a
+    warning that was not confirmed comes to check (<em>Counter advice</em>).</li>
   <li><strong>Equivalents</strong>: when a medicine has no lot left, the till proposes equivalents; you choose.</li>
   <li><strong>Posology</strong>: change the dosage of a line; it is printed in Khmer and English on the receipt and labels.</li>
   <li><strong>Discounts above the limit and refunds</strong>: your approval with your code, before the payment.</li>
@@ -105,7 +110,9 @@ prescription with their reason.</p>
 <h2 class="chapitre">6. Patients</h2>
 <p>The <em>Health</em> tab of a customer (pharmacists only) keeps the <strong>consent</strong> of the patient (required before
 any health data), the <strong>allergies</strong> (therapeutic classes or generic names, checked by the till) and health
-notes. Keep only what is needed for safe dispensing. The <em>Third-party payers</em> tab holds the insurance or employer
+notes. With the consent, it also keeps the <strong>date of birth</strong>, the <strong>expected due date</strong> of a
+pregnancy and <strong>breastfeeding</strong> (to review after 6 months): the till only receives the age and yes/no, and the
+dates are cleared once past. Answers given at the till are recorded there. Keep only what is needed for safe dispensing. The <em>Third-party payers</em> tab holds the insurance or employer
 cards of the patient.</p>
 <figure><img src="../captures/en/pharmacien_patient.jpg"><figcaption>Health tab: consent and allergies.</figcaption></figure>
 
@@ -188,7 +195,10 @@ the PDF (Khmer and English) for a pharmacy and a period, with your signature.</p
 <p><em>Pharmacies › Remote orders</em>: orders received by Telegram, or typed by the staff for a phone call. The till
 prepares them (<span class="bouton">Prepare</span>, then <span class="bouton">Order ready</span>) with every control of the
 counter. For a prescription medicine, check the photo of the prescription and tick <strong>Prescription checked</strong>;
-the original is shown at hand-over. Without the Bakong check, confirm a KHQR payment seen in the bank app.</p>
+the original is shown at hand-over. Without the Bakong check, confirm a KHQR payment seen in the bank app.
+From <span class="bouton">Order ready</span>, the lots of the order are <strong>set aside</strong>: the till no longer
+offers them to other sales, until the hand-over or the cancellation. If a sale made offline took one, the order gets an
+activity “Prepare … again”.</p>
 <figure><img src="../captures/en/pharmacien_commandes_distance.jpg"><figcaption>Remote orders by state.</figcaption></figure>
 
 <h2 class="chapitre">15. Bank deposits</h2>

@@ -13,7 +13,7 @@ Les noms de pays ne sont pas listés : ils viennent du référentiel Unicode CLD
 Ordre conseillé : parties 1 et 2 d'abord (ce que chaque client voit sur ses documents
 et sur l'accueil), puis la partie 3 ; pour les pharmacies, la partie 4 (écrans du personnel).
 
-**0 / 7824 textes relus.**
+**0 / 7904 textes relus.**
 
 ## 1. Documents imprimés et pages Chantrea
 
@@ -139,7 +139,7 @@ Libellés des devis, factures, rapports d'intervention, tickets de caisse et pag
 
 Catégories de tickets, courriels, accueil de l'espace client… À corriger dans `addons/<module>/i18n/km.po`.
 
-0 / 2986 textes relus.
+0 / 3069 textes relus.
 
 | Statut | Khmer | Anglais | Module(s) |
 |---|---|---|---|
@@ -1099,13 +1099,16 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | អ្នកមិនមានសិទ្ធិចូលប្រើ %s ទេ។ | You have no access to %s. | home |
 | ⏳ à relire | %(user)s មិនអាចទទួលការជូនដំណឹងរបស់ %(pharmacy)s បានទេ៖ មានតែឱសថការី ឬអ្នកគ្រប់គ្រងសកម្មនៃឱសថស្ថាននេះទេដែលអាចទទួល។ | %(user)s cannot receive the alerts of %(pharmacy)s: only an active pharmacist or manager of this pharmacy can. | home |
 | ⏳ à relire | ការបញ្ជាទិញពីចម្ងាយ %s មិនទាន់ប្រគល់ជូននៅឡើយ | %s remote order(s) not handed over yet | home |
+| ⏳ à relire | Telegram បានភ្ជាប់៖ ការជូនដំណឹងរបស់ឱសថស្ថានក៏មកដល់ទីនោះដែរ។ | Telegram linked: the pharmacy alerts also come there. | home |
 | ⏳ à relire | ការជជែក Telegram គឺជាលេខ។ | A Telegram chat is a number. | home |
-| ⏳ à relire | បន្ថែមអ្នកគ្រប់គ្រង និងឱសថការីដែលត្រូវជូនដំណឹង ៖ សេចក្តីសង្ខេបប្រចាំថ្ងៃ និងការជូនដំណឹងភ្លាមៗនៃឱសថស្ថានរបស់ពួកគេ តាមអ៊ីមែល និងតាម Telegram ដោយប្រើលេខការជជែក។ គ្មានអ្វីត្រូវបានផ្ញើទៅអ្នកដែលមិនមានក្នុងបញ្ជីទេ។ | Add the managers and pharmacists who must be told: the daily summary and the instant alerts of their pharmacy, by email and, with the Telegram chat number, on Telegram. Nothing is sent to anyone who is not listed. | home |
+| ⏳ à relire | តំណភ្ជាប់មានសុពលភាព ១៥ នាទី៖ សូមផ្ញើទៅបុគ្គលនេះ ដែលនឹងបើកវានៅលើទូរស័ព្ទរបស់គាត់។ | A link valid 15 minutes: send it to this person, who opens it on their phone. | home |
+| ⏳ à relire | បន្ថែមអ្នកគ្រប់គ្រង និងឱសថការីដែលត្រូវជូនដំណឹង៖ សេចក្ដីសង្ខេបប្រចាំថ្ងៃ និងការជូនដំណឹងភ្លាមៗរបស់ឱសថស្ថានរបស់ពួកគេ តាមអ៊ីមែល ហើយនៅពេលពួកគេបានភ្ជាប់ Telegram រួច («Link Telegram» ក្នុងចំណូលចិត្តរបស់ពួកគេ ឬនៅទីនេះ) តាម Telegram។ គ្មានអ្វីត្រូវបានផ្ញើទៅអ្នកដែលមិនមានក្នុងបញ្ជីទេ។ | Add the managers and pharmacists who must be told: the daily summary and the instant alerts of their pharmacy, by email and, once they have linked their Telegram (« Link Telegram » in their preferences, or here), on Telegram. Nothing is sent to anyone who is not listed. | home |
 | ⏳ à relire | ការជូនដំណឹង | Alert | home, mail, web |
 | ⏳ à relire | អ្នកទទួលការជូនដំណឹង | Alert recipient | home |
 | ⏳ à relire | អ្នកទទួលការជូនដំណឹង | Alert recipients | home |
 | ⏳ à relire | ការជូនដំណឹង | Alerts | account, home |
 | ⏳ à relire | តាមអ៊ីមែល | By email | home |
+| ⏳ à relire | បិទ | Close | account, account_payment, home, portal, sale, web |
 | ⏳ à relire | សេចក្តីសង្ខេបប្រចាំថ្ងៃ | Daily summary | home |
 | ⏳ à relire | សេចក្តីសង្ខេបប្រចាំថ្ងៃនៅម៉ោង | Daily summary at | home |
 | ⏳ à relire | ការចែកចាយតាមការលើកលែង | Dispensing on an exception | home |
@@ -1116,6 +1119,10 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | ការជូនដំណឹងភ្លាមៗរបស់ឱសថស្ថានត្រូវបានដាក់ជាក្រុម ៖ បន្ទាប់ពីសារមួយ សារបន្ទាប់រង់ចាំចំនួននាទីនេះ ហើយចេញទៅជាមួយគ្នា។ | Instant alerts of a pharmacy are grouped: after one message, the next ones wait for this many minutes and leave together. | home |
 | ⏳ à relire | សេចក្តីសង្ខេបប្រចាំថ្ងៃចុងក្រោយ | Last daily summary | home |
 | ⏳ à relire | ការជូនដំណឹងភ្លាមៗចុងក្រោយ | Last instant alert | home |
+| ⏳ à relire | តំណភ្ជាប់ | Link | home |
+| ⏳ à relire | ភ្ជាប់ Telegram | Link Telegram | home |
+| ⏳ à relire | សូមភ្ជាប់ Telegram ផ្ទាល់ខ្លួនរបស់អ្នកពីចំណូលចិត្តរបស់អ្នក។ | Link your own Telegram from your preferences. | home |
+| ⏳ à relire | បានភ្ជាប់ទៅ %(user)s៖ ការជូនដំណឹងរបស់ឱសថស្ថាននឹងមកដល់ទីនេះ។ ផ្ញើ /stop ដើម្បីបញ្ឈប់។ | Linked to %(user)s: the pharmacy alerts will come here. Send /stop to stop them. | home |
 | ⏳ à relire | ការហៅឡូត៍មកវិញ | Lot recall | home |
 | ⏳ à relire | បានចាប់ផ្តើមការហៅឡូត៍មកវិញ %s ៖ ស្តុកដែលពាក់ព័ន្ធត្រូវបានដាក់ដាច់ដោយឡែក | Lot recall %s launched: affected stock is in quarantine | home |
 | ⏳ à relire | បានចាប់ផ្តើមការហៅឡូត៍មកវិញ | Lot recall launched | home |
@@ -1127,8 +1134,11 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | មិនទាន់មានអ្នកទទួលការជូនដំណឹងនៅឡើយទេ។ | No one receives alerts yet. | home |
 | ⏳ à relire | គ្មានអ្វីត្រូវរាយការណ៍ថ្ងៃនេះទេ។ | Nothing to report today. | home |
 | ⏳ à relire | លេខនៃការលក់ ឬនៃការហៅឡូត៍មកវិញ ៖ ការចាប់ផ្តើមនៃរយៈពេលគ្មានឱសថការី ៖ បុគ្គលិក និងម៉ោងនៃលេខកូដផ្ទៀងផ្ទាត់ដែលត្រូវបានរារាំង។ | Number of the sale or of the recall; start of the period without a pharmacist; employee and time of a blocked validation code. | home |
-| ⏳ à relire | លេខការជជែករបស់អ្នកប្រើប្រាស់ជាមួយរ៉ូបូតរបស់ឱសថស្ថាន (រ៉ូបូតនៃការបញ្ជាទិញពីចម្ងាយ)។ ទទេ ៖ គ្មាន Telegram។ | Number of the user's chat with the pharmacy bot (the bot of remote orders). Empty: no Telegram. | home |
+| ⏳ à relire | លេខនៃការជជែករបស់អ្នកប្រើជាមួយបូតឱសថស្ថាន ដែលបានបញ្ចូលមុនពេលមានប៊ូតុង «Link Telegram»។ | Number of the user's chat with the pharmacy bot, entered before the « Link Telegram » button. | home |
 | ⏳ à relire | ម្តងក្នុងមួយថ្ងៃ ចាប់ពីម៉ោងនេះ (ម៉ោងកម្ពុជា) អ្នកទទួលនីមួយៗក្នុងបញ្ជីទទួលបានចំណុចត្រូវយកចិត្តទុកដាក់នៃឱសថស្ថានរបស់ខ្លួន។ | Once a day, from this time (Cambodia time), each listed recipient receives the points to watch of their pharmacy. | home |
+| ⏳ à relire | មានតែអ្នកគ្រប់គ្រងប៉ុណ្ណោះ ដែលរៀបចំតំណភ្ជាប់ Telegram របស់អ្នកដទៃ។ | Only a manager prepares the Telegram link of someone else. | home |
+| ⏳ à relire | មានតែឱសថការី និងអ្នកគ្រប់គ្រងប៉ុណ្ណោះ ដែលទទួលការជូនដំណឹងរបស់ឱសថស្ថាន។ | Only pharmacists and managers receive the pharmacy alerts. | home |
+| ⏳ à relire | បើកតំណភ្ជាប់នេះនៅលើទូរស័ព្ទដែលបានដំឡើង Telegram រួចចុច Start ក្នុងបូតឱសថស្ថាន។ វាប្រើបានតែម្ដង ក្នុងរយៈពេល ១៥ នាទី។ | Open this link on the phone where Telegram is installed, then press Start in the pharmacy bot. It works once, for 15 minutes. | home |
 | ⏳ à relire | រយៈពេលគ្មានឱសថការី | Period without a pharmacist | home |
 | ⏳ à relire | ឱសថស្ថាន ៖ សេចក្តីសង្ខេបប្រចាំថ្ងៃជូនអ្នកទទួល | Pharmacies: daily summary to the recipients | home |
 | ⏳ à relire | ឱសថស្ថាន ៖ ការជូនដំណឹងភ្លាមៗជូនអ្នកទទួល | Pharmacies: instant alerts to the recipients | home |
@@ -1139,15 +1149,30 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | ការលក់ត្រូវពិនិត្យបន្ទាប់ពីការធ្វើសមកាលកម្ម | Sale to check after synchronisation | home |
 | ⏳ à relire | ការលក់ដោយគ្មានឱសថការីចុះវត្តមាន | Sales without a pharmacist checked in | home |
 | ⏳ à relire | បានផ្ញើនៅ | Sent on | home |
-| ⏳ à relire | ការជជែក Telegram | Telegram chat | home |
+| ⏳ à relire | សូមកំណត់បូតឱសថស្ថានជាមុនសិន (Settings › Remote orders › Telegram)។ | Set up the pharmacy bot first (Settings › Remote orders › Telegram). | home |
+| ⏳ à relire | មិនអាចភ្ជាប់ទៅ Telegram បានទេ៖ សូមព្យាយាមម្ដងទៀតពេលក្រោយ។ (%s) | Telegram cannot be reached: try again later. (%s) | home |
+| ⏳ à relire | ការជជែក Telegram (ការជូនដំណឹង) | Telegram chat (alerts) | home |
+| ⏳ à relire | ការជជែក Telegram (បញ្ចូលដោយដៃ) | Telegram chat (entered by hand) | home |
+| ⏳ à relire | ការសន្ទនា Telegram | Telegram conversation | home |
+| ⏳ à relire | Telegram មិនបានផ្ដល់ឈ្មោះបូតទេ៖ សូមព្យាយាមម្ដងទៀតពេលក្រោយ។ | Telegram did not give the bot's name: try again later. | home |
+| ⏳ à relire | លេខកូដតំណភ្ជាប់ Telegram (បានបំប្លែង) | Telegram link code (hashed) | home |
+| ⏳ à relire | តំណភ្ជាប់ Telegram មានសុពលភាពរហូតដល់ | Telegram link valid until | home |
+| ⏳ à relire | Telegram បានភ្ជាប់ | Telegram linked | home |
 | ⏳ à relire | រយៈពេលដាក់ជាក្រុមត្រូវនៅចន្លោះពី ១ ដល់ ១២០ នាទី។ | The grouping window must be between 1 and 120 minutes. | home |
 | ⏳ à relire | ម៉ោងនៃសេចក្តីសង្ខេបប្រចាំថ្ងៃត្រូវនៅចន្លោះពី ០:០០ ដល់ ២៣:៥៩។ | The hour of the daily summary must be between 0:00 and 23:59. | home |
+| ⏳ à relire | បូតឱសថស្ថានផ្ញើការជូនដំណឹងរបស់អ្នកប្រើនេះតាម Telegram។ | The pharmacy bot sends this user's alerts on Telegram. | home |
+| ⏳ à relire | អ្នកប្រើបានភ្ជាប់ Telegram របស់ខ្លួនទៅបូតឱសថស្ថាន៖ ការជូនដំណឹងក៏ទៅទីនោះដែរ។ | The user linked their Telegram to the pharmacy bot: alerts also go there. | home |
 | ⏳ à relire | ការជូនដំណឹងនេះមានរួចហើយ។ | This alert already exists. | home |
+| ⏳ à relire | តំណភ្ជាប់នេះលែងមានសុពលភាពហើយ៖ សូមស្នើសុំថ្មីក្នុង Odoo (ចំណូលចិត្ត › Link Telegram)។ | This link is no longer valid: ask for a new one in Odoo (Preferences › Link Telegram). | home |
 | ⏳ à relire | អ្នកប្រើប្រាស់នេះជាអ្នកទទួលសម្រាប់ឱសថស្ថាននេះរួចហើយ។ | This user is already a recipient for this pharmacy. | home |
 | ⏳ à relire | ម៉ោង (ល្វែងម៉ោងរបស់ឱសថស្ថាន) ដែលចាប់ពីនោះសេចក្តីសង្ខេបប្រចាំថ្ងៃត្រូវបានផ្ញើ ម្តងក្នុងមួយថ្ងៃ។ | Time of day (pharmacy time zone) from which the daily summary is sent, once a day. | home |
+| ⏳ à relire | ផ្ដាច់ Telegram | Unlink Telegram | home |
+| ⏳ à relire | បានផ្ដាច់៖ ការជូនដំណឹងរបស់ឱសថស្ថាននឹងលែងមកដល់ទីនេះទៀតហើយ។ | Unlinked: the pharmacy alerts will no longer come here. | home |
+| ⏳ à relire | សូមប្រើ «Link Telegram»៖ ការជជែក Telegram លែងបញ្ចូលដោយដៃទៀតហើយ។ | Use « Link Telegram »: a Telegram chat is no longer entered by hand. | home |
 | ⏳ à relire | អ្នកប្រើប្រាស់ | User | home |
 | ⏳ à relire | លេខកូដផ្ទៀងផ្ទាត់ត្រូវបានរារាំង | Validation code blocked | home |
 | ⏳ à relire | លេខកូដផ្ទៀងផ្ទាត់ត្រូវបានរារាំង 15 នាទី បន្ទាប់ពីលេខកូដខុស 5 ដង៖ %s។ ប្រសិនបើមិនមែនជាគាត់ទេ មាននរណាម្នាក់កំពុងសាកល្បងលេខកូដរបស់គាត់។ | Validation code blocked for 15 minutes after 5 wrong codes: %s. If it was not them, someone is trying their code. | home |
+| ⏳ à relire | គណនី Odoo របស់អ្នកត្រូវបានភ្ជាប់ទៅការជជែក Telegram មួយ៖ ការជូនដំណឹងរបស់ឱសថស្ថានទៅទីនោះ។ បើមិនមែនជាអ្នកទេ សូមចុច «Unlink Telegram» ក្នុងចំណូលចិត្តរបស់អ្នក។ | Your Odoo account was linked to a Telegram chat: the pharmacy alerts go there. If it was not you, press « Unlink Telegram » in your preferences. | home |
 | ⏳ à relire | បន្ទាត់ធនាគារ %(count)s ត្រូវបាននាំចូលពី %(file)s (SHA-256 %(hash)s)។ | %(count)s bank line(s) imported from %(file)s (SHA-256 %(hash)s). | home |
 | ⏳ à relire | %(methods)s៖ មិនមែនជាវិធីបង់ប្រាក់ KHQR នៃម៉ាស៊ីនគិតលុយរបស់ %(pharmacy)s ទេ។ | %(methods)s: not a KHQR payment method of a till of %(pharmacy)s. | home |
 | ⏳ à relire | %(what)s ការពន្យល់ដោយ %(user)s៖ « %(old)s » → « %(new)s »។ | %(what)s, explanation by %(user)s: « %(old)s » → « %(new)s ». | home |
@@ -1507,6 +1532,7 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | %(name)s រួចរាល់ហើយ៖ %(amount)s និងកូដ KHQR ត្រូវបានផ្ញើទៅអ្នកជំងឺ។ | %(name)s is ready: %(amount)s and the KHQR code are sent to the patient. | home |
 | ⏳ à relire | %(name)s រួចរាល់ហើយ៖ %(amount)s ត្រូវបង់ពេលប្រគល់។ | %(name)s is ready: %(amount)s to pay at handover. | home |
 | ⏳ à relire | %(patient)s មានការបញ្ជាទិញពីចម្ងាយកំពុងដំណើរការ %(count)s រួចហើយ។ | %(patient)s already has %(count)s remote orders under way. | home |
+| ⏳ à relire | %(product)s៖ ឡូត៍ %(lot)s ត្រូវបានទុកដាក់ដោយឡែកសម្រាប់ការបញ្ជាទិញពីចម្ងាយ %(orders)s ហើយត្រូវបានលក់នៅទីនេះ៖ សូមរៀបចំការបញ្ជាទិញនោះម្ដងទៀត។ | %(product)s: lot %(lot)s was set aside for remote order %(orders)s and sold here: prepare that order again. | home |
 | ⏳ à relire | %s មិនមានការបង់ប្រាក់ KHQR កំពុងរង់ចាំទេ។ | %s has no KHQR payment waiting. | home |
 | ⏳ à relire | %s មិនមានរូបថតវេជ្ជបញ្ជាទេ។ | %s has no prescription photo. | home |
 | ⏳ à relire | %s ជាសារធាតុញៀន៖ មិនលក់ពីចម្ងាយទេ អ្នកជំងឺត្រូវមកផ្ទាល់។ | %s is a narcotic: never sold remotely, the patient must come in person. | home |
@@ -1538,7 +1564,6 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | រូបថតវេជ្ជបញ្ជាដែលបានពិនិត្យ គ្មានសារធាតុញៀន | Checked prescription photo, no narcotics | home |
 | ⏳ à relire | ការព្រមានដែលបានបញ្ជាក់ | Checked warnings | home |
 | ⏳ à relire | ជម្រើសដែលផ្តល់ដោយបូត Telegram និងនៅលើការបញ្ជាទិញដែលបញ្ចូលដោយបុគ្គលិក។ | Choices offered by the Telegram bot and on the orders entered by the staff. | home |
-| ⏳ à relire | បិទ | Close | account, account_payment, home, portal, sale, web |
 | ⏳ à relire | ការកក់អ្នកដឹកជញ្ជូន | Courier booking | home |
 | ⏳ à relire | សេវាដឹកជញ្ជូន | Courier service | home |
 | ⏳ à relire | បង្កើតបូតជាមួយ @BotFather ក្នុង Telegram ហើយបិទភ្ជាប់ token របស់វានៅទីនេះ។ សារត្រូវបានអានរៀងរាល់នាទី។ | Create the bot with @BotFather in Telegram and paste its token here. Messages are read every minute. | home |
@@ -1612,6 +1637,7 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | របៀបប្រើ | Posology | home |
 | ⏳ à relire | ការរៀបចំ | Preparation | home, point_of_sale |
 | ⏳ à relire | រៀបចំ | Prepare | home |
+| ⏳ à relire | រៀបចំ %(order)s ម្ដងទៀត៖ ឡូត៍ %(lot)s ត្រូវបានលក់ | Prepare %(order)s again: lot %(lot)s sold | home |
 | ⏳ à relire | រៀបចំ %s | Prepare %s | home |
 | ⏳ à relire | រៀបចំម្តងទៀត | Prepare again | home |
 | ⏳ à relire | រៀបចំនៅម៉ាស៊ីនគិតលុយ | Prepare at the till | home |
@@ -1643,6 +1669,7 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | ការបញ្ជាទិញពីចម្ងាយ៖ សារ Telegram និងការបង់ប្រាក់ KHQR | Remote orders: Telegram messages and KHQR payments | home |
 | ⏳ à relire | ការបញ្ជាទិញពីចម្ងាយ៖ ការរំលឹក | Remote orders: reminders | home |
 | ⏳ à relire | ស្នើសុំ | Request | home |
+| ⏳ à relire | ការលក់ %(sale)s បានយកឡូត៍ %(lot)s នៃ %(product)s ដែលទុកដាក់ដោយឡែកសម្រាប់ការបញ្ជាទិញនេះ។ | Sale %(sale)s took lot %(lot)s of %(product)s set aside for this order. | home |
 | ⏳ à relire | ច្បាប់ដូចនៅបញ្ជរ | Same rules as at the counter | home |
 | ⏳ à relire | រក្សាទុកការរៀបចំនៃ %s ហើយផ្ញើចំនួនទឹកប្រាក់ទៅអ្នកជំងឺឬ? | Save the preparation of %s and send the amount to the patient? | home |
 | ⏳ à relire | ផ្ញើ | Send | account, home, mail, portal, sale |
@@ -1657,7 +1684,7 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | បូត Telegram | Telegram bot | home |
 | ⏳ à relire | Token របស់បូត Telegram | Telegram bot token | home |
 | ⏳ à relire | មិនអាចភ្ជាប់ទៅ Telegram បានទេ៖ %s | Telegram cannot be reached: %s | home |
-| ⏳ à relire | ការសន្ទនា Telegram | Telegram conversation | home |
+| ⏳ à relire | ការជជែក Telegram | Telegram chat | home |
 | ⏳ à relire | ការសន្ទនា Telegram | Telegram conversations | home |
 | ⏳ à relire | ឈ្មោះ Telegram | Telegram name | home |
 | ⏳ à relire | Telegram បានបដិសេធ %(method)s៖ %(message)s | Telegram refused %(method)s: %(message)s | home |
@@ -1812,6 +1839,9 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | បាទ/ចាស | Yes | home, mail |
 | ⏳ à relire | ឧ. ករណីបន្ទាន់ ឱសថការីកំពុងធ្វើដំណើរមក | e.g. emergency, the pharmacist is on the way | home |
 | ⏳ à relire | ឱសថមិនអាចផ្តល់ជារង្វាន់ភក្ដីភាពបានទេ (%s)។ | A medicine cannot be given as a loyalty reward (%s). | home |
+| ⏳ à relire | កែដោយដៃដោយ %s | Changed by hand by %s | home |
+| ⏳ à relire | ប្រវត្តិនៃកាតភក្ដីភាព និងកាបូបអេឡិចត្រូនិក | History for Loyalty cards and Ewallets | home |
+| ⏳ à relire | គូប៉ុងភក្ដីភាព | Loyalty Coupon | home |
 | ⏳ à relire | រង្វាន់ភក្ដីភាព | Loyalty Reward | home |
 | ⏳ à relire | ច្បាប់ភក្ដីភាព | Loyalty Rule | home |
 | ⏳ à relire | ការបញ្ចុះតម្លៃភក្ដីភាព %(discount)s លើផលិតផលមិនមែនឱសថ %(other)s៖ ឱសថ ឬផលិតផលជិតផុតកំណត់ត្រូវបានបញ្ចុះតម្លៃ។ | Loyalty discount of %(discount)s on %(other)s of products that are not medicines: medicines or short-expiry products were discounted. | home |
@@ -1819,7 +1849,9 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | កម្មវិធីភក្ដីភាព | Loyalty programs | home |
 | ⏳ à relire | ឱសថត្រូវបានផ្ដល់ជារង្វាន់ភក្ដីភាព៖ %s។ | Medicine given as a loyalty reward: %s. | home |
 | ⏳ à relire | មិនទាន់មានកម្មវិធីភក្ដីភាពនៅឡើយ | No loyalty program yet | home |
+| ⏳ à relire | មានតែអ្នកគ្រប់គ្រងឱសថស្ថានប៉ុណ្ណោះ ដែលអាចកែពិន្ទុនៃកាតភក្ដីភាពដោយដៃបាន។ | Only a pharmacies manager changes the points of a loyalty card by hand. | home |
 | ⏳ à relire | ពិន្ទុ និងរង្វាន់នៅម៉ាស៊ីនគិតលុយនៃឱសថស្ថាន។ ឱសថមិនដែលទទួលបានពិន្ទុ មិនដែលបញ្ចុះតម្លៃដោយ រង្វាន់ ហើយមិនដែលផ្តល់ឱ្យដោយឥតគិតថ្លៃទេ។ អតិថិជនអាជីពមិនសន្សំពិន្ទុទេ។ | Points and rewards at the pharmacy tills. Medicines never earn points, are never discounted by a reward and are never given away; professional customers do not earn points. | home |
+| ⏳ à relire | កែប្រែពិន្ទុនៃកាតភក្ដីភាព | Update Loyalty Card Points | home |
 | ⏳ à relire | អ្នកគ្រប់គ្រងប្រព័ន្ធ | Administrator | base, home |
 | ⏳ à relire | ការអនុម័ត ការលក់ត្រូវពិនិត្យ ការទទួលទំនិញ ការផុតកំណត់ ការប្រមូលឡូត៍មកវិញ បញ្ជី និងការរាប់ស្តុក។ | Approvals, sales to check, receipts, expiry, recalls, registers, stock counts. | home |
 | ⏳ à relire | សៀវភៅណែនាំអ្នកគិតលុយ | Cashier guide | home |
@@ -1838,10 +1870,13 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | %(order)s៖ %(amount)s, %(state)s | %(order)s: %(amount)s, %(state)s | home |
 | ⏳ à relire | %(patient)s មានប្រតិកម្មអាឡែស៊ីនឹង %(allergies)s។ នៅតែលក់ %(product)s ឬ? | %(patient)s is allergic to %(allergies)s. Sell %(product)s anyway? | home |
 | ⏳ à relire | %(patient)s មានប្រតិកម្មអាឡែស៊ីនឹង៖ %(details)s។ នៅតែបញ្ជាក់ការលក់ឬ? | %(patient)s is allergic to: %(details)s. Validate the sale anyway? | home |
+| ⏳ à relire | %(product)s + %(other)s (អ្នកជំងឺ ៣០ ថ្ងៃចុងក្រោយ)៖ អន្តរកម្មមិនទាន់បានបញ្ជាក់នៅបេឡាទេ។ | %(product)s + %(other)s (patient, last 30 days): interaction not confirmed at the till. | home |
 | ⏳ à relire | %(product)s — %(price)s — មានក្នុងស្តុក %(stock)s | %(product)s — %(price)s — %(stock)s in stock | home |
 | ⏳ à relire | %(product)s ៖ បានអនុម័តដោយ %(pharmacist)s ដោយម៉ាស៊ីនមេមិនបានពិនិត្យលេខកូដផ្ទៀងផ្ទាត់របស់គាត់ (គ្មានអ៊ីនធឺណិត ឬគ្មានលេខកូដ)។ | %(product)s: approved by %(pharmacist)s without the server checking their validation code (offline, or no code). | home |
+| ⏳ à relire | %(product)s៖ ហាមប្រើសម្រាប់អ្នកជំងឺនេះ (%(what)s) ត្រូវបានលក់ដោយគ្មានការយល់ព្រមពីឱសថការី ដែលម៉ាស៊ីនមេបានផ្ទៀងផ្ទាត់។ | %(product)s: contraindicated for this patient (%(what)s), sold without a pharmacist's approval checked by the server. | home |
 | ⏳ à relire | %(product)s៖ ឡូត៍ %(lot)s ត្រូវបានប្រមូលមកវិញ។ សូមប្រាប់អតិថិជនឱ្យយកវាមកវិញ។ | %(product)s: lot %(lot)s is recalled. Tell the customer to bring it back. | home |
 | ⏳ à relire | %(product)s៖ ឡូត៍ %(lot)s បានផុតកំណត់នៅពេលលក់។ | %(product)s: lot %(lot)s was expired when sold. | home |
+| ⏳ à relire | %(product)s៖ មិនទាន់បានបញ្ជាក់នៅបេឡាសម្រាប់អ្នកជំងឺនេះទេ (%(what)s)។ | %(product)s: not confirmed at the till for this patient (%(what)s). | home |
 | ⏳ à relire | %(product)s៖ មិនស្គាល់ឡូត៍ %(lot)s។ | %(product)s: unknown lot %(lot)s. | home |
 | ⏳ à relire | %(usd)s ជាដុល្លារ %(khr)s រៀល។ កំណត់ចំណាំពេលបិទ៖ %(note)s | %(usd)s in dollars, %(khr)s riels. Closing note: %(note)s | home |
 | ⏳ à relire | ការទូទាត់ KHQR %s រកមិនឃើញនៅ Bakong | %s KHQR payment(s) not found at Bakong | home |
@@ -1866,16 +1901,21 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | ការផ្តល់ឱសថដែលមាន uuid នេះមានរួចហើយ។ | A dispensing with this uuid already exists. | home |
 | ⏳ à relire | ការបញ្ចុះតម្លៃច្រើនជាងនេះលើជួរមួយ ត្រូវការការយល់ព្រមពីឱសថការីនៅម៉ាស៊ីនគិតលុយ។ 0៖ គ្មានការត្រួតពិនិត្យ។ | A larger discount on a line needs the approval of a pharmacist at the till. 0: no control. | home |
 | ⏳ à relire | ការលក់ដែលបានបង់ប្រាក់រួច ត្រូវរក្សាទុកដូចដែលបេឡាបានផ្ញើមក៖ សូមធ្វើការសងប្រាក់វិញជំនួសវិញ។ | A paid sale is kept as the till sent it: make a refund instead. | home |
+| ⏳ à relire | ឱសថការីត្រូវយល់ព្រមលើឱសថដែលហាមប្រើសម្រាប់អ្នកជំងឺនេះ ប៉ុន្តែមិនមានឱសថការីណាម្នាក់ត្រូវបានកំណត់នៅបេឡានេះទេ។ | A pharmacist must approve a medicine contraindicated for this patient, but no pharmacist is set up on this till. | home |
 | ⏳ à relire | ឱសថការីត្រូវយល់ព្រមលើការបញ្ចុះតម្លៃ ឬការសងប្រាក់វិញនេះ ប៉ុន្តែគ្មានឱសថការីត្រូវបានកំណត់នៅម៉ាស៊ីនគិតលុយនេះទេ។ | A pharmacist must approve this discount or refund, but no pharmacist is set up on this till. | home |
 | ⏳ à relire | ឱសថការីត្រូវអនុម័តឱសថនេះ ប៉ុន្តែគ្មានឱសថការីត្រូវបានកំណត់នៅបញ្ជរគិតប្រាក់នេះទេ (បុគ្គលិកដែលធីក «ឱសថការី» ហើយបើក «ចូលដោយបុគ្គលិក»)។ | A pharmacist must approve this medicine, but no pharmacist is set up on this till (employees with « Pharmacist » ticked, and « Log in with Employees » enabled). | home |
 | ⏳ à relire | ឱសថការី ឬអ្នកគ្រប់គ្រង ពិនិត្យការលក់នីមួយៗដែលម៉ាស៊ីនមេបានរាយការណ៍ (ឱសថស្ថាន › វេជ្ជបញ្ជា › ការលក់ត្រូវពិនិត្យ)។ បើមិនទាន់ពិនិត្យក្រោយចំនួនថ្ងៃនេះ៖ រាយការណ៍ទៅអ្នកគ្រប់គ្រងក្នុងសេចក្តីសង្ខេបប្រចាំថ្ងៃ។ | A pharmacist or a manager checks each sale flagged by the server (Pharmacies › Prescriptions › Sales to check). Not checked after this many days: reported to the managers in the daily summary. | home |
 | ⏳ à relire | វេជ្ជបញ្ជា ឬការលើកលែង នៅជាប់នឹងការលក់ដែលវាត្រូវបានកត់ត្រាសម្រាប់។ | A prescription or exception stays with the sale it was recorded for. | home |
+| ⏳ à relire | បរិមាណដែលទុកដាក់ដោយឡែក ត្រូវតែជាចំនួនវិជ្ជមាន។ | A quantity set aside must be positive. | home |
 | ⏳ à relire | ការលក់ត្រូវបង់ប្រាក់នៅម៉ាស៊ីនគិតលុយ ឬដោយប៊ូតុងបង់ប្រាក់ មិនមែនបង្កើតជាបានបង់រួចទេ។ | A sale is paid at the till or with the payment button, not created paid. | home |
 | ⏳ à relire | ការលក់ត្រូវបង់ប្រាក់នៅម៉ាស៊ីនគិតលុយ ឬដោយប៊ូតុងបង់ប្រាក់។ | A sale is paid at the till or with the payment button. | home |
 | ⏳ à relire | ការលក់ត្រូវពិនិត្យ ដែលគ្មាននរណាពិនិត្យក្រោយចំនួនថ្ងៃនេះ គឺយឺត៖ វាត្រូវបានរាយការណ៍ទៅអ្នកគ្រប់គ្រងឱសថស្ថានក្នុងសេចក្តីសង្ខេបប្រចាំថ្ងៃ។ 0៖ មិនដែលយឺត។ | A sale to check that nobody has checked after this many days is late: it is reported to the pharmacies managers in the daily summary. 0: never late. | home |
 | ⏳ à relire | បោះបង់នៅ | Abandoned on | home |
 | ⏳ à relire | សំបុត្រដែលបានបោះបង់ | Abandoned ticket | home |
 | ⏳ à relire | អាយុ | Age | home |
+| ⏳ à relire | អាយុជាឆ្នាំ មានផ្ទៃពោះ បំបៅដោះកូន៖ ផ្ញើទៅបេឡាតែពេលមានការយល់ព្រមពីអ្នកជំងឺប៉ុណ្ណោះ។ | Age in years, pregnant, breastfeeding: sent to the till only with the patient's consent. | home |
+| ⏳ à relire | អាយុ ការមានផ្ទៃពោះ ការបំបៅដោះកូន (ពិនិត្យនៅបេឡា) | Age, pregnancy, breastfeeding (checked at the till) | home |
+| ⏳ à relire | អាយុ ការមានផ្ទៃពោះ ការបំបៅដោះកូន (បេឡា) | Age, pregnancy, breastfeeding (till) | home |
 | ⏳ à relire | ការជូនដំណឹងដែលបានបញ្ជាក់ | Alerts confirmed | home |
 | ⏳ à relire | អាឡែស៊ី (ឈ្មោះទូទៅ) | Allergies (generic names) | home |
 | ⏳ à relire | អាឡែស៊ី (ថ្នាក់ព្យាបាល) | Allergies (therapeutic classes) | home |
@@ -1894,10 +1934,16 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | អនុម័តនៅ | Approved on | home |
 | ⏳ à relire | បានយល់ព្រមរហូតដល់ | Approved up to | home |
 | ⏳ à relire | ទាមទារលេខ PIN របស់ឱសថការីដើម្បីអនុម័តវេជ្ជបញ្ជា ទោះបីបុគ្គលិកដែលចូលបញ្ជរគិតប្រាក់ជាឱសថការីក៏ដោយ។ | Ask for a pharmacist's PIN to approve a prescription even when the employee logged in at the till is a pharmacist. | home |
+| ⏳ à relire | សួរអ្នកជំងឺ | Ask the patient | home |
 | ⏳ à relire | លេខសម្គាល់គណនី Bakong | Bakong account ID | home |
 | ⏳ à relire | គណនី Bakong របស់ឱសថស្ថាននេះ (ឧ. pharmacy@aclb)។ «កំណត់ KHQR» បង្កើតទិនានុប្បវត្តិធនាគារ និងមធ្យោបាយទូទាត់ KHQR (ដុល្លារ និងរៀល) សម្រាប់បញ្ជរគិតប្រាក់របស់វា។ | Bakong account of this pharmacy (e.g. pharmacy@aclb). « Set up KHQR » creates its bank journal and the KHQR payment methods (dollars and riels) of its tills. | home |
 | ⏳ à relire | ពុម្ពអក្សរទាំងពីរត្រូវបានបញ្ចូលក្នុងបញ្ជរគិតប្រាក់ ដូច្នេះបង្កាន់ដៃបោះពុម្ពដូចគ្នានៅលើគ្រប់ឧបករណ៍។ | Both fonts are embedded in the till, so receipts print the same on every device. | home |
 | ⏳ à relire | ប្រអប់ / បន្ទះ | Box / blister | home |
+| ⏳ à relire | ការបំបៅដោះកូនដែលបានឆ្លើយនៅបេឡា ត្រូវពិនិត្យម្ដងទៀតបន្ទាប់ពីចំនួនខែនេះ។ | Breastfeeding answered at the till is checked again after this many months. | home |
+| ⏳ à relire | ការបំបៅដោះកូនដែលបានឆ្លើយនៅបេឡា ត្រូវរក្សាទុកក្នុងឯកសារអ្នកជំងឺ ហើយពិនិត្យម្ដងទៀតបន្ទាប់ពីចំនួនខែនេះ។ | Breastfeeding answered at the till is kept on the patient's form and checked again after this many months. | home |
+| ⏳ à relire | ការបំបៅដោះកូន៖ ពិនិត្យឡើងវិញបន្ទាប់ពី (ខែ) | Breastfeeding: review after (months) | home |
+| ⏳ à relire | ការបំបៅដោះកូន៖ ពិនិត្យឡើងវិញនៅថ្ងៃ | Breastfeeding: review on | home |
+| ⏳ à relire | កំពុងបំបៅដោះកូនឬទេ? | Breastfeeding? | home |
 | ⏳ à relire | តាមលំនាំដើម ឱសថការីដែលបានចូលបញ្ជរគិតប្រាក់ អនុម័តវេជ្ជបញ្ជាដោយមិនចាំបាច់វាយលេខ PIN ម្តងទៀត។ | By default, a pharmacist logged in at the till approves prescriptions without typing their PIN again. | home |
 | ⏳ à relire | គម្លាតសាច់ប្រាក់ | Cash difference of | home |
 | ⏳ à relire | គម្លាតសាច់ប្រាក់ %(value)s នៅ %(session)s | Cash difference of %(value)s at %(session)s | home |
@@ -1909,6 +1955,7 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | ពិនិត្យដោយ %(user)s៖ %(conclusion)s។ %(note)s | Checked by %(user)s: %(conclusion)s. %(note)s | home |
 | ⏳ à relire | ពិនិត្យនៅ | Checked on | home |
 | ⏳ à relire | បានពិនិត្យ លក់ | Checked, sell | home |
+| ⏳ à relire | ការត្រួតពិនិត្យដែលបានបញ្ជាក់ (កូនសោ) | Checks confirmed (keys) | home |
 | ⏳ à relire | សូមជ្រើសរើសឱសថការីដែលអនុម័ត។ | Choose the pharmacist who approves. | home |
 | ⏳ à relire | សូមជ្រើសរើសអ្នកបិទម៉ាស៊ីនគិតលុយ ហើយវាយលេខកូដផ្ទៀងផ្ទាត់របស់គាត់។ | Choose who closes the till and type their validation code. | home |
 | ⏳ à relire | ជំងឺរ៉ាំរ៉ៃ ការមានផ្ទៃពោះ ការព្យាបាលបច្ចុប្បន្ន… | Chronic conditions, pregnancy, current treatments… | home |
@@ -1923,9 +1970,16 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | បានបញ្ជាក់ដោយអ្នកគិតលុយ ប៉ុន្តែ Bakong មិនបង្ហាញទេ៖ សូមពិនិត្យក្នុងកម្មវិធីធនាគារ។ | Confirmed by the cashier, but Bakong does not show them: check them in the banking app. | home |
 | ⏳ à relire | បានយល់ព្រមនៅ | Consent given on | home |
 | ⏳ à relire | យល់ព្រមឱ្យរក្សាទុកទិន្នន័យសុខភាព | Consent to keep health data | home |
+| ⏳ à relire | បន្ត | Continue | home, point_of_sale |
+| ⏳ à relire | ឱសថហាមប្រើដែលបានយល់ព្រម | Contraindicated medicines approved | home |
+| ⏳ à relire | ការយល់ព្រមលើការហាមប្រើ ត្រូវបានម៉ាស៊ីនមេផ្ទៀងផ្ទាត់ | Contraindication approval checked by the server | home |
+| ⏳ à relire | និមិត្តសញ្ញានៃការយល់ព្រមលើការហាមប្រើ | Contraindication approval token | home |
+| ⏳ à relire | ការហាមប្រើ យល់ព្រមដោយ | Contraindication approved by | home |
 | ⏳ à relire | ករណីហាមប្រើ និងអន្តរកម្មឱសថ ដែលបង្ហាញនៅម៉ាស៊ីនគិតលុយ ហើយបានបញ្ជាក់មុនពេលលក់។ | Contraindications and drug interactions shown at the till and confirmed before the sale. | home |
 | ⏳ à relire | បានកែតម្រូវ | Corrected | home |
+| ⏳ à relire | ការណែនាំនៅតុលក់ | Counter advice | home |
 | ⏳ à relire | ឥណទានអតិថិជន | Customer credit | home |
+| ⏳ à relire | ថ្ងៃខែឆ្នាំកំណើត | Date of birth | home |
 | ⏳ à relire | ជួរដែលបានលុប | Deleted lines | home |
 | ⏳ à relire | ព័ត៌មានលម្អិត | Detail | home |
 | ⏳ à relire | ការបញ្ចុះតម្លៃ / ការសងប្រាក់វិញ យល់ព្រមដោយ | Discount / refund approved by | home |
@@ -1943,6 +1997,8 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | ការផ្តល់ឱសថ | Dispensings | home |
 | ⏳ à relire | ការផ្តល់ឱសថរបស់ %s | Dispensings of %s | home |
 | ⏳ à relire | កុំលក់ | Do not sell | home |
+| ⏳ à relire | ឯកសារ | Document | home, hr |
+| ⏳ à relire | ម៉ូដែលឯកសារ | Document model | home |
 | ⏳ à relire | វេជ្ជ. … | Dr … | home |
 | ⏳ à relire | រៀងរាល់សប្តាហ៍ បុគ្គលិកដែលការសងប្រាក់វិញលើសពីភាគរយនេះនៃការលក់របស់ខ្លួន ត្រូវបានរាយការណ៍ទៅអ្នកគ្រប់គ្រងឱសថស្ថាន។ 0៖ គ្មានការជូនដំណឹង។ | Each week, an employee whose refunds are above this share of their sales is reported to the pharmacies managers. 0: no alert. | home |
 | ⏳ à relire | បុគ្គលិកដែលបានចូលម៉ាស៊ីនគិតលុយនៅពេលបិទ៖ ទទួលខុសត្រូវចំពោះគម្លាតសាច់ប្រាក់។ | Employee logged in at the till when it was closed: responsible for the cash difference. | home |
@@ -1950,6 +2006,7 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | បើក « Log in with Employees » នៅលើ %s ៖ ឱសថការីអនុម័តវេជ្ជបញ្ជាដោយប្រើលេខ PIN របស់ពួកគេ។ | Enable « Log in with Employees » on %s: the pharmacists approve prescriptions with their PIN. | home |
 | ⏳ à relire | សូមបញ្ចូលលេខសម្គាល់ Bakong របស់ឱសថស្ថាន ឧ. pharmacy@aclb។ | Enter the Bakong account ID of the pharmacy, e.g. pharmacy@aclb. | home |
 | ⏳ à relire | សូមបញ្ចូលទីក្រុងរបស់ឱសថស្ថាន៖ កូដ KHQR បង្ហាញវាដល់អតិថិជន។ | Enter the city of the pharmacy: KHQR codes show it to the customer. | home |
+| ⏳ à relire | សូមបញ្ចូលថ្ងៃខែឆ្នាំកំណើតរបស់អ្នកជំងឺ។ | Enter the patient's date of birth. | home |
 | ⏳ à relire | សូមបញ្ចូលឈ្មោះអ្នកជំងឺ។ | Enter the patient's name. | home |
 | ⏳ à relire | សូមបញ្ចូលវេជ្ជបណ្ឌិតដែលចេញវេជ្ជបញ្ជា។ | Enter the prescriber. | home |
 | ⏳ à relire | សូមបញ្ចូលកាលបរិច្ឆេទវេជ្ជបញ្ជា។ | Enter the prescription date. | home |
@@ -1960,6 +2017,7 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | ការលើកលែង | Exception | home, mail |
 | ⏳ à relire | ការលើកលែងដោយគ្មានវេជ្ជបញ្ជា | Exception without prescription | home |
 | ⏳ à relire | ការលើកលែង – %s | Exception – %s | home |
+| ⏳ à relire | ថ្ងៃគ្រប់ខែរំពឹងទុក (បើដឹង) | Expected due date (if known) | home |
 | ⏳ à relire | ឱសថផុតកំណត់ | Expired medicine | home |
 | ⏳ à relire | អត្រាថេររបស់បញ្ជរគិតប្រាក់ | Fixed till rate | home |
 | ⏳ à relire | ពុម្ពអក្សរដែលបញ្ចូលក្នុងបញ្ជរគិតប្រាក់សម្រាប់អក្សរខ្មែរលើបង្កាន់ដៃ (D14)។ | Font embedded in the till for the Khmer text of receipts (D14). | home |
@@ -1967,10 +2025,13 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | សូមផ្តល់មូលហេតុ។ | Give the reason. | home |
 | ⏳ à relire | មានលេខកូដផ្ទៀងផ្ទាត់ | Has a validation code | home |
 | ⏳ à relire | សុខភាព | Health | home |
+| ⏳ à relire | ទិន្នន័យសុខភាពត្រូវបានកត់ត្រានៅបេឡាដោយ %s (អាយុ ការមានផ្ទៃពោះ ឬការបំបៅដោះកូន)។ | Health data recorded at the till by %s (age, pregnancy or breastfeeding). | home |
 | ⏳ à relire | កំណត់ចំណាំសុខភាព | Health notes | home |
 | ⏳ à relire | មន្ទីរពេទ្យ / គ្លីនិក | Hospital / clinic | home |
 | ⏳ à relire | នៅកម្ពុជា ជាញឹកញាប់គេមិនបង្ហាញវេជ្ជបញ្ជាទេ៖ តាមលំនាំដើម បញ្ជរគិតប្រាក់ស្នើឱ្យកត់ត្រាវេជ្ជបញ្ជា ដោយមិនរារាំងការលក់។ | In Cambodia prescriptions are often not presented: by default the till offers to record one, without blocking the sale. | home |
 | ⏳ à relire | អ្នកប្រើប្រាស់ដែលពាក់ព័ន្ធ | Involved users | home |
+| ⏳ à relire | តើអ្នកជំងឺកំពុងបំបៅដោះកូនឬទេ? | Is the patient breastfeeding? | home |
+| ⏳ à relire | តើអ្នកជំងឺមានផ្ទៃពោះឬទេ? | Is the patient pregnant? | home |
 | ⏳ à relire | មានហេតុផល | Justified | home |
 | ⏳ à relire | មានហេតុផល៖ ការលក់ត្រឹមត្រូវ (បន្ទាន់ អ្នកជំងឺស្គាល់…)។ បានកែតម្រូវ៖ កំហុសត្រូវបានកែ (ស្តុក ការសងប្រាក់វិញ បន្ថែមវេជ្ជបញ្ជា…)។ បានរាយការណ៍៖ បញ្ជូនទៅអ្នកគ្រប់គ្រង ឬអាជ្ញាធរ។ | Justified: the sale was right (emergency, known patient…). Corrected: the error was put right (stock, refund, prescription added…). Reported: passed on to the manager or the authorities. | home |
 | ⏳ à relire | KHQR ជាដុល្លារ | KHQR in dollars | home |
@@ -1999,6 +2060,8 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | សារធាតុញៀន និងចិត្តសាស្ត្រ៖ វេជ្ជបញ្ជាដែលឱសថការីអនុម័ត គ្មានការលើកលែង។ | Narcotics and psychotropics: prescription approved by a pharmacist, no exception. | home |
 | ⏳ à relire | សារធាតុញៀន៖ ត្រូវមានវេជ្ជបញ្ជាជានិច្ច | Narcotics: prescription always required | home |
 | ⏳ à relire | លេខកូដថ្មី (6 ដល់ 12 ខ្ទង់) | New code (6 to 12 digits) | home |
+| ⏳ à relire | ទេ | No | account, home, mail |
+| ⏳ à relire | គ្មានការយល់ព្រមក្នុងឯកសារអ្នកជំងឺ៖ ចម្លើយប្រើសម្រាប់ការលក់នេះតែប៉ុណ្ណោះ។ | No consent on the patient's form: the answer is used for this sale only. | home |
 | ⏳ à relire | គ្មានបុគ្គលិកណាម្នាក់នៃម៉ាស៊ីនគិតលុយនេះមានលេខកូដផ្ទៀងផ្ទាត់ទេ៖ គម្លាតនឹងត្រូវរាយការណ៍ថាមិនទាន់បញ្ជាក់។ | No employee of this till has a validation code: the difference will be reported as not confirmed. | home |
 | ⏳ à relire | គ្មានឱសថស្មើនឹង %s ក្នុងស្តុកទេ។ | No equivalent of %s in stock. | home |
 | ⏳ à relire | មិនអនុញ្ញាតការលើកលែងសម្រាប់សារធាតុញៀន ឬចិត្តសាស្ត្រទេ៖ ត្រូវមានវេជ្ជបញ្ជា។ | No exception is allowed for a narcotic or psychotropic: a prescription is required. | home |
@@ -2021,10 +2084,12 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | មានតែអ្នកគ្រប់គ្រងឱសថស្ថានប៉ុណ្ណោះដែលអាចរៀបចំការទូទាត់ KHQR បាន។ | Only a pharmacies manager can set up KHQR payments. | home |
 | ⏳ à relire | មានតែឱសថការីទទួលខុសត្រូវនៃ %(pharmacy)s ឬអ្នកគ្រប់គ្រងប៉ុណ្ណោះ ដែលពិនិត្យការលក់ %(sale)s។ | Only the responsible pharmacist of %(pharmacy)s or a manager checks the sale %(sale)s. | home |
 | ⏳ à relire | មានតែអ្នកប្រើប្រាស់បេឡាប៉ុណ្ណោះដែលអាចពិនិត្យលេខកូដរបស់ឱសថការីបាន។ | Only till users can check a pharmacist's code. | home |
+| ⏳ à relire | មានតែអ្នកប្រើបេឡាប៉ុណ្ណោះ ដែលកត់ត្រាចម្លើយរបស់អ្នកជំងឺនៅបេឡា។ | Only till users record a patient's answers at the till. | home |
 | ⏳ à relire | ស្រេចចិត្ត | Optional | home |
 | ⏳ à relire | បន្ទាត់ការបញ្ជាទិញ | Order lines | home, point_of_sale |
 | ⏳ à relire | PIN សូម្បីតែឱសថការីដែលបានចូល | PIN even for the logged-in pharmacist | home |
 | ⏳ à relire | ទូរស័ព្ទអ្នកជំងឺ | Patient phone | home |
+| ⏳ à relire | ឱសថស្ថាន៖ លុបការមានផ្ទៃពោះ និងការបំបៅដោះកូនដែលបានកន្លងផុត | Pharmacies: clear past pregnancies and breastfeeding | home |
 | ⏳ à relire | ឱសថស្ថាន៖ ការសងប្រាក់វិញលើសកម្រិតជូនដំណឹង | Pharmacies: refunds above the alert threshold | home |
 | ⏳ à relire | ការអនុម័តដោយឱសថការី | Pharmacist approval | home |
 | ⏳ à relire | ឱសថការីបានចូលបញ្ជរគិតប្រាក់ | Pharmacist logged in at the till | home |
@@ -2042,6 +2107,8 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | រូបថតវេជ្ជបញ្ជា (ស្រេចចិត្ត) | Photo of the prescription (optional) | home |
 | ⏳ à relire | ការបញ្ជាទិញនៃផ្ទាំងលក់ | Point of Sale Orders | home |
 | ⏳ à relire | វគ្គនៃផ្ទាំងលក់ | Point of Sale Session | home |
+| ⏳ à relire | មានផ្ទៃពោះ៖ ថ្ងៃគ្រប់ខែរំពឹងទុក | Pregnant: expected due date | home |
+| ⏳ à relire | មានផ្ទៃពោះឬទេ? | Pregnant? | home |
 | ⏳ à relire | វេជ្ជបណ្ឌិតចេញវេជ្ជបញ្ជា | Prescriber | home |
 | ⏳ à relire | វេជ្ជបញ្ជា %s | Prescription %s | home |
 | ⏳ à relire | វេជ្ជបញ្ជា / ការលើកលែង | Prescription / exception | home |
@@ -2056,6 +2123,8 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | តម្លៃត្រូវបានបញ្ចុះនៅម៉ាស៊ីនគិតលុយ ជំនួសឱ្យការបញ្ចុះតម្លៃ៖ %s។ | Price lowered at the till instead of a discount: %s. | home |
 | ⏳ à relire | តម្លៃនៃជួរដែលបានបញ្ចុះមុនការបញ្ចុះ ដក តម្លៃក្រោយការបញ្ចុះ (មិនរួមពន្ធ)។ | Price of the discounted lines before the discount, minus their price after it (without taxes). | home |
 | ⏳ à relire | បោះពុម្ពស្លាក | Print labels | home |
+| ⏳ à relire | ឱសថដែលឱសថការីបានយល់ព្រម ទោះបីអាយុ ការមានផ្ទៃពោះ ឬការបំបៅដោះកូនរបស់អ្នកជំងឺក៏ដោយ។ | Product templates the pharmacist approved despite the patient's age, pregnancy or breastfeeding. | home |
+| ⏳ à relire | មូលហេតុនៃការលក់ ទោះបីមានការហាមប្រើ | Reason for selling despite the contraindication | home |
 | ⏳ à relire | មូលហេតុនៃការបញ្ចុះតម្លៃ / ការសងប្រាក់វិញ | Reason for the discount / refund | home |
 | ⏳ à relire | មូលហេតុនៃការលើកលែង | Reason for the exception | home |
 | ⏳ à relire | មូលហេតុត្រូវពិនិត្យ | Reasons to check | home |
@@ -2085,13 +2154,20 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | លក់តាម | Sell by | home |
 | ⏳ à relire | លក់ដោយគ្មានវេជ្ជបញ្ជា | Sell without prescription | home |
 | ⏳ à relire | កំណត់លេខកូដផ្ទៀងផ្ទាត់សម្រាប់ %s (ទម្រង់បុគ្គលិក) ៖ ការអនុម័តនៅបេឡាត្រូវបានពិនិត្យដោយម៉ាស៊ីនមេ។ | Set a validation code for %s (employee form): approvals at the till are checked by the server. | home |
+| ⏳ à relire | ទុកដាក់ដោយឡែកសម្រាប់ | Set aside for | home |
 | ⏳ à relire | កំណត់ KHQR | Set up KHQR | home |
 | ⏳ à relire | ក្រដាសប្រាក់រៀលតូចបំផុតដែលអាប់ឱ្យ។ ចំនួនត្រូវបង់ជារៀលត្រូវបង្គត់ឡើង ប្រាក់អាប់ជារៀលត្រូវបង្គត់ទៅជិតបំផុត។ | Smallest riel note given back. Amounts to pay in riels are rounded up to it, change in riels to the nearest. | home |
 | ⏳ à relire | ក្រដាសប្រាក់រៀលតូចបំផុតដែលអាប់ឱ្យ៖ ចំនួនត្រូវបង់ជារៀលត្រូវបង្គត់ឡើង។ | Smallest riel note given back: amounts to pay in riels are rounded up to it. | home |
 | ⏳ à relire | លេខឡូត៍ ឬលេខសៀរៀលនៃផលិតផល នៅលើបន្ទាត់លក់របស់បេឡា | Specify product lot/serial number in pos order line | home |
+| ⏳ à relire | ស្តុកដែលទុកដាក់ដោយឡែក | Stock set aside | home |
+| ⏳ à relire | មិនអាចរក្សាទុកចម្លើយក្នុងឯកសារអ្នកជំងឺបានទេ (គ្មានអ៊ីនធឺណិត)៖ វាត្រូវបានប្រើសម្រាប់ការលក់នេះ។ | The answer could not be saved on the patient's form (offline): it is used for this sale. | home |
+| ⏳ à relire | ចម្លើយត្រូវរក្សាទុកក្នុងឯកសារអ្នកជំងឺ។ | The answer is kept on the patient's form. | home |
 | ⏳ à relire | អតិថិជននៃការលក់ដែលបានបង់ប្រាក់រួច មិនអាចប្ដូរបានទេ៖ សូមធ្វើការសងប្រាក់វិញជំនួសវិញ។ | The customer of a paid sale cannot be changed: make a refund instead. | home |
+| ⏳ à relire | ថ្ងៃខែឆ្នាំកំណើតមិនអាចនៅថ្ងៃអនាគតបានទេ។ | The date of birth cannot be in the future. | home |
 | ⏳ à relire | មិនអាចបោះពុម្ពស្លាកចេញឱសថបានទេ៖ %s | The dispensing labels could not be printed: %s | home |
 | ⏳ à relire | បុគ្គលិកដែលបានបិទម៉ាស៊ីនគិតលុយបានបញ្ជាក់ដោយលេខកូដផ្ទៀងផ្ទាត់របស់គាត់ (ផ្ទៀងផ្ទាត់ដោយម៉ាស៊ីនមេ)។ បើមិនដូច្នោះទេ៖ បុគ្គលិកដែលបានចូលម៉ាស៊ីនគិតលុយ ដោយប្រើតែលេខ PIN ប៉ុណ្ណោះ។ | The employee who closed the till confirmed with their validation code (checked by the server). Otherwise: the employee logged in at the till, with the till PIN only. | home |
+| ⏳ à relire | ថ្ងៃគ្រប់ខែរំពឹងទុកមិនអាចជាថ្ងៃកន្លងផុតបានទេ។ | The expected due date cannot be in the past. | home |
+| ⏳ à relire | ថ្ងៃគ្រប់ខែរំពឹងទុកត្រូវស្ថិតក្នុងរយៈពេលប្រាំបួនខែខាងមុខ។ | The expected due date must be within the next nine months. | home |
 | ⏳ à relire | អត្រាថេររបស់បញ្ជរគិតប្រាក់ត្រូវធំជាងសូន្យ។ | The fixed till rate must be greater than zero. | home |
 | ⏳ à relire | ជួរនៃសំបុត្រដែលបានបោះបង់ត្រូវរក្សាទុក។ | The lines of an abandoned ticket are kept. | home |
 | ⏳ à relire | អ្នកជំងឺយល់ព្រមឱ្យឱសថស្ថានរក្សាទុកអាឡែស៊ី និងកំណត់ចំណាំសុខភាពរបស់ខ្លួន។ | The patient agrees that the pharmacy keeps their allergies and health notes. | home |
@@ -2102,10 +2178,14 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | ការលក់ %s មិនកំពុងរង់ចាំការត្រួតពិនិត្យទេ។ | The sale %s is not waiting to be checked. | home |
 | ⏳ à relire | ប្រអប់ដែលបានស្កេនបានផុតកំណត់នៅ %s៖ មិនអាចលក់បានទេ។ | The scanned box expired on %s: it cannot be sold. | home |
 | ⏳ à relire | មិនអាចភ្ជាប់ទៅម៉ាស៊ីនមេបានទេ ៖ ការអនុម័តត្រូវការម៉ាស៊ីនមេ (ការកំណត់)។ | The server cannot be reached: approvals need the server (setting). | home |
+| ⏳ à relire | បេឡាពិនិត្យឱសថដែលមិនណែនាំ ឬហាមប្រើពេលមានផ្ទៃពោះ រហូតដល់ថ្ងៃនេះ ហើយលុបដោយស្វ័យប្រវត្តិបន្ទាប់ពីនោះ។ | The till checks medicines not recommended or contraindicated in pregnancy until this date; cleared automatically after it. | home |
+| ⏳ à relire | បេឡាពិនិត្យឱសថដែលមិនណែនាំ ឬហាមប្រើពេលបំបៅដោះកូន រហូតដល់ថ្ងៃនេះ ហើយលុបដោយស្វ័យប្រវត្តិបន្ទាប់ពីនោះ។ | The till checks medicines not recommended or contraindicated when breastfeeding until this date; cleared automatically after it. | home |
+| ⏳ à relire | បេឡាពិនិត្យអាយុអប្បបរមានៃឱសថ។ | The till checks the minimum age of medicines. | home |
 | ⏳ à relire | បញ្ជរគិតប្រាក់ព្រមានមុនលក់ឱសថនៃថ្នាក់ទាំងនេះ (ឬថ្នាក់រង) ដល់អ្នកជំងឺនេះ។ | The till warns before selling a medicine of these classes (or their sub-classes) to this patient. | home |
 | ⏳ à relire | លេខកូដផ្ទៀងផ្ទាត់ត្រូវមានពី 6 ដល់ 12 ខ្ទង់។ | The validation code must have 6 to 12 digits. | home |
 | ⏳ à relire | ឱសថទាំងនេះត្រូវការវេជ្ជបញ្ជា ឬការលើកលែងដែលឱសថការីអនុម័ត៖ %s។ សូមដកចេញ ហើយបន្ថែមម្តងទៀតដើម្បីបញ្ចូល។ | These medicines need a prescription or an exception approved by a pharmacist: %s. Remove them and add them again to enter it. | home |
 | ⏳ à relire | ភាគីទីបីដែលបង់ថ្លៃ | Third-party payer | home |
+| ⏳ à relire | ថ្ងៃខែឆ្នាំកំណើតនេះមិនអាចទៅរួចទេ។ | This date of birth is not possible. | home |
 | ⏳ à relire | បុគ្គលិកនេះមិនអាចអនុម័តការចែកចាយនៅទីនេះបានទេ។ | This employee cannot approve dispensings here. | home |
 | ⏳ à relire | បុគ្គលិកនេះមិនមានលេខកូដផ្ទៀងផ្ទាត់ទេ។ | This employee has no validation code. | home |
 | ⏳ à relire | ឱសថការីនេះគ្មានលេខ PIN ទេ៖ សូមកំណត់នៅលើបុគ្គលិក (ផ្ទាំងការកំណត់ធនធានមនុស្ស)។ | This pharmacist has no PIN: set it on the employee (HR Settings tab). | home |
@@ -2129,9 +2209,12 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | លេខ PIN មិនត្រឹមត្រូវ។ | Wrong PIN. | home |
 | ⏳ à relire | លេខកូដផ្ទៀងផ្ទាត់ខុស | Wrong validation codes | home |
 | ⏳ à relire | អ្នកបានធ្វើការលក់ %s ឬបានអនុម័តផ្នែកណាមួយរបស់វា៖ អ្នកគ្រប់គ្រងម្នាក់ទៀតនឹងពិនិត្យវា។ | You made the sale %s or approved part of it: another manager checks it. | home |
+| ⏳ à relire | អាយុ %(age)s អប្បបរមា %(min)s ឆ្នាំ | age %(age)s, minimum %(min)s years | home |
+| ⏳ à relire | ការបំបៅដោះកូន | breastfeeding | home |
 | ⏳ à relire | ឧ. amoxicillin, aspirin | e.g. amoxicillin, aspirin | home |
 | ⏳ à relire | ឧ. អតិថិជនប្រចាំ ប្រអប់ខូច លក់ឱសថខុស | e.g. regular customer, damaged box, wrong medicine sold | home |
 | ⏳ à relire | ឧ. បន្តការព្យាបាលរយៈពេលវែង ភ្លេចយកវេជ្ជបញ្ជាមក | e.g. renewal of a long-term treatment, prescription forgotten | home |
+| ⏳ à relire | ការមានផ្ទៃពោះ | pregnancy | home |
 | ⏳ à relire | · ផុតកំណត់ | · Exp. | home |
 | ⏳ à relire | ក្រោយបាយ | ក្រោយបាយ | home |
 | ⏳ à relire | ពេលបាយ | ពេលបាយ | home |
@@ -3134,7 +3217,7 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 
 Pages standard de l'espace client, fenêtres et courriels d'Odoo et des modules OCA. À corriger dans `addons/chantrea_portail/i18n_clients/km.po` (la colonne indique le module d'origine).
 
-0 / 532 textes relus.
+0 / 531 textes relus.
 
 | Statut | Khmer | Anglais | Module(s) |
 |---|---|---|---|
@@ -3488,7 +3571,6 @@ Pages standard de l'espace client, fenêtres et courriels d'Odoo et des modules 
 | ⏳ à relire | ដោយក្តីគោរព | Kind Regards | mail |
 | ⏳ à relire | បង្ហាញបន្ថែម | Load More | mail |
 | ⏳ à relire | បានចម្លងតំណសារ! | Message Link Copied! | mail |
-| ⏳ à relire | ទេ | No | account, mail |
 | ⏳ à relire | បើកតំណ | Open Link | mail |
 | ⏳ à relire | សូមរង់ចាំ ឯកសារកំពុងផ្ទុកឡើង។ | Please wait while the file is uploading. | mail |
 | ⏳ à relire | មើលជាមុន | Preview | account, mail |
@@ -3675,7 +3757,7 @@ Pages standard de l'espace client, fenêtres et courriels d'Odoo et des modules 
 
 Caisse, listes, formulaires, recherche, messagerie, stock, achats, employés et présences, connexion. À corriger dans `addons/chantrea_pharmacie/i18n_clients/km.po` ou `km_contexte.po` (même texte anglais traduit autrement sur certains écrans) ; la colonne indique le module d'origine. Liste refaite par `scripts/lib/textes_odoo_pharmacie.py` après une mise à jour d'Odoo.
 
-0 / 4195 textes relus.
+0 / 4193 textes relus.
 
 | Statut | Khmer | Anglais | Module(s) |
 |---|---|---|---|
@@ -4694,7 +4776,6 @@ Caisse, listes, formulaires, recherche, messagerie, stock, achats, employés et 
 | ⏳ à relire | អ្នកក្រោមបង្គាប់ផ្ទាល់ | Direct subordinates | hr |
 | ⏳ à relire | បញ្ជីបុគ្គលិក | Directory | hr |
 | ⏳ à relire | បង្ហាញឈ្មោះជាមួយរូបតំណាង | Display avatar name | hr |
-| ⏳ à relire | ឯកសារ | Document | hr |
 | ⏳ à relire | ប័ណ្ណបើកបរ | Driving License | hr |
 | ⏳ à relire | ការសិក្សា | Education | hr |
 | ⏳ à relire | កាលបរិច្ឆេទមានប្រសិទ្ធភាព | Effective Date | hr |
@@ -5693,7 +5774,6 @@ Caisse, listes, formulaires, recherche, messagerie, stock, achats, employés et 
 | ⏳ à relire | ការតភ្ជាប់ទៅ IoT Box បរាជ័យ | Connection to IoT Box failed | point_of_sale |
 | ⏳ à relire | ការតភ្ជាប់ទៅម៉ាស៊ីនបោះពុម្ពបរាជ័យ | Connection to the printer failed | point_of_sale |
 | ⏳ à relire | ព័ត៌មានទំនាក់ទំនង | Contact Info | point_of_sale |
-| ⏳ à relire | បន្ត | Continue | point_of_sale |
 | ⏳ à relire | បន្តលក់ | Continue Selling | point_of_sale |
 | ⏳ à relire | បន្តដោយមានមុខងារមានកម្រិត | Continue with limited functionality | point_of_sale |
 | ⏳ à relire | ថ្លៃដើម៖ | Cost: | point_of_sale |
