@@ -77,4 +77,4 @@ class TestAuditFidelite(ClientsCase):
                       reward_id=recompense.id, pack_lot_ids=[])
         commande = self.commande([self.ligne(self.paracetamol, self.lots[(self.paracetamol, "LOIN")], 100),
                                   (remise, None)])
-        self.assertIn("medicines were discounted", commande.chantrea_anomalie or "")
+        self.assertIn("medicines or short-expiry products were discounted", commande.chantrea_anomalie or "")
