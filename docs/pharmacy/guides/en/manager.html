@@ -109,6 +109,17 @@ with a reason.</p>
 pharmacy that sells the product faster — a transfer (<span class="bouton">Request stock</span> on the pharmacy record)
 can save the lot.</p>
 <figure><img src="../captures/en/manager_risque_peremption.jpg"><figcaption>Value at risk of expiry by pharmacy.</figcaption></figure>
+<p><strong>Short-expiry discounts:</strong> each night, after the stock balancing, a lot that will still expire unsold
+and that no transfer saves is proposed in <em>Stock and registers › Short-expiry discounts</em>, with the discount of the
+step it reached (20 % at 120 days before expiry, 35 % at 90 days, 50 % at 60 days; <em>Settings</em>). Only
+non-prescription medicines and products that are not medicines; you can exclude a therapeutic class. The short-expiry
+price is rounded like the sale prices and <strong>never below cost</strong>: to go lower, change the price and give the
+reason (kept in the history). Select lines, then <span class="bouton">Validate</span> or
+<span class="bouton">Refuse</span> (with a reason; proposed again only at the next step). The tills then lower the price
+of this lot by themselves. The pharmacist prints one sticker per box (<em>Short-expiry stickers to print</em>) and puts
+the boxes aside. At 30 days before expiry the discount stops, the rest goes to quarantine and the responsible pharmacist
+returns it or destroys it. The dashboard shows the value <em>Saved by short-expiry sales</em>; details in
+<em>Reporting › Short-expiry sales</em>.</p>
 <p><strong>Recalls</strong>: a pharmacist records the notice; <strong>you launch it</strong>
 (<span class="bouton">Launch the recall</span>): the lots are refused by every till and their stock goes to quarantine in
 every pharmacy. When no stock is left (returned or destroyed), close the recall.</p>

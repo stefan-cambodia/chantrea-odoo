@@ -13,13 +13,13 @@ Les noms de pays ne sont pas listés : ils viennent du référentiel Unicode CLD
 Ordre conseillé : parties 1 et 2 d'abord (ce que chaque client voit sur ses documents
 et sur l'accueil), puis la partie 3 ; pour les pharmacies, la partie 4 (écrans du personnel).
 
-**0 / 7698 textes relus.**
+**0 / 7812 textes relus.**
 
 ## 1. Documents imprimés et pages Chantrea
 
 Libellés des devis, factures, rapports d'intervention, tickets de caisse et pages du parc matériel ; mois et format des dates écrites en khmer. À corriger dans le gabarit XML du module indiqué (les mois : `chantrea_kh/outils_km.py` ; « Free » du ticket de caisse : `chantrea_caisse/static/src/js/caisse.js`).
 
-0 / 108 textes relus.
+0 / 111 textes relus.
 
 | Statut | Khmer | Anglais | Module(s) |
 |---|---|---|---|
@@ -109,6 +109,9 @@ Libellés des devis, factures, rapports d'intervention, tickets de caisse et pag
 | ⏳ à relire | បានបង់ | (valeur variable : chantreaTr('paid')) | chantrea_pharmacie_clients |
 | ⏳ à relire | នៅសល់ | (valeur variable : chantreaTr('still due')) | chantrea_pharmacie_clients |
 | ⏳ à relire | នៅជំពាក់សរុប | (valeur variable : chantreaTr('Still owed in total')) | chantrea_pharmacie_clients |
+| ⏳ à relire | ជិតផុតកំណត់ | · SHORT EXPIRY | chantrea_pharmacie_destockage |
+| ⏳ à relire | ផុតកំណត់ | Exp. | chantrea_pharmacie_destockage |
+| ⏳ à relire | ជិតផុតកំណត់ | Short expiry − | chantrea_pharmacie_destockage |
 | ⏳ à relire | លេខអាជ្ញាប័ណ្ណ | Licence No. | chantrea_pharmacie_pos, home |
 | ⏳ à relire | ការលើកលែង | Dispensed without prescription | chantrea_pharmacie_pos |
 | ⏳ à relire | វេជ្ជបញ្ជា | Prescription | chantrea_pharmacie_pos, home |
@@ -136,7 +139,7 @@ Libellés des devis, factures, rapports d'intervention, tickets de caisse et pag
 
 Catégories de tickets, courriels, accueil de l'espace client… À corriger dans `addons/<module>/i18n/km.po`.
 
-0 / 2861 textes relus.
+0 / 2974 textes relus.
 
 | Statut | Khmer | Anglais | Module(s) |
 |---|---|---|---|
@@ -1359,6 +1362,139 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | មិនបានផ្ញើ (គ្មានអ៊ីមែល) | not sent (no email) | home |
 | ⏳ à relire | ជំពាក់នៅគ្រប់ឱសថស្ថាន | owed in all pharmacies | home |
 | ⏳ à relire | បានផ្ញើតាមអ៊ីមែល | sent by email | home |
+| ⏳ à relire | %(product)s៖ ការបញ្ចុះតម្លៃជិតផុតកំណត់លើសពីការអនុម័តលើឡូត៍ %(lot)s (%(paid)s ជំនួសឱ្យ %(price)s, %(reference)s)។ | %(product)s: short-expiry discount larger than validated on lot %(lot)s (%(paid)s instead of %(price)s, %(reference)s). | home |
+| ⏳ à relire | %(product)s៖ ការបញ្ចុះតម្លៃជិតផុតកំណត់លើឡូត៍ %(lot)s ដែលគ្មានការបញ្ចុះតម្លៃជិតផុតកំណត់បានអនុម័តនៅឱសថស្ថាននេះ នៅពេលលក់។ | %(product)s: short-expiry discount on lot %(lot)s, which had no validated short-expiry discount in this pharmacy when sold. | home |
+| ⏳ à relire | %(qty)s ត្រូវបានដាក់ដាច់ដោយឡែក (%(reference)s)៖ ឡូត៍ផុតកំណត់នៅថ្ងៃ %(date)s។ សូមប្រគល់ទៅអ្នកផ្គត់ផ្គង់វិញ ឬបំផ្លាញវា (កំណត់ហេតុនៃការបំផ្លាញ)។ | %(qty)s moved to quarantine (%(reference)s): the lot expires on %(date)s. Return it to the supplier (Return to supplier) or destroy it (Destruction report). | home |
+| ⏳ à relire | %(reference)s៖ %(price)s ទាបជាងតម្លៃដើម។ សូមផ្ដល់មូលហេតុនៃការលក់ក្រោមតម្លៃដើមជាមុនសិន ឬដំឡើងតម្លៃ។ | %(reference)s: %(price)s is below cost. Give the reason for selling below cost first, or raise the price. | home |
+| ⏳ à relire | %s មិនអាចទទួលការបញ្ចុះតម្លៃជិតផុតកំណត់ទៀតទេ (ឱសថតាមវេជ្ជបញ្ជា សារធាតុញៀន ឬថ្នាក់ដែលបានដកចេញ)។ | %s can no longer get a short-expiry discount (prescription medicine, narcotic or excluded class). | home |
+| ⏳ à relire | ឡូត៍ %s កំពុងបញ្ចុះតម្លៃជិតផុតកំណត់ | %s lot(s) on short-expiry discount | home |
+| ⏳ à relire | ឡូត៍ %s កំពុងបញ្ចុះតម្លៃជិតផុតកំណត់៖ សូមបោះពុម្ពស្ទីគ័ររបស់វា | %s lot(s) on short-expiry discount: print their stickers | home |
+| ⏳ à relire | ការបញ្ចុះតម្លៃជិតផុតកំណត់បានផ្ដល់ %s | %s of short-expiry discounts given | home |
+| ⏳ à relire | ការបញ្ចុះតម្លៃជិតផុតកំណត់ %s ត្រូវអនុម័ត | %s short-expiry discount(s) to validate | home |
+| ⏳ à relire | %s៖ តម្លៃជិតផុតកំណត់មិនអាចលើសតម្លៃធម្មតាបានទេ។ | %s: the short-expiry price cannot be above the normal price. | home |
+| ⏳ à relire | 'ស្ទីគ័រជិតផុតកំណត់' | 'Short-expiry stickers' | home |
+| ⏳ à relire | 0៖ មួយសម្រាប់ប្រអប់នីមួយៗនៃឡូត៍ក្នុងស្តុកដែលអាចលក់បាននៃឱសថស្ថាន (តាមការវេចខ្ចប់ធំបំផុតរបស់វា)។ | 0: one per box of the lot in the sellable stock of the pharmacy (in its largest packaging). | home |
+| ⏳ à relire | 1៖ ដំណាក់កាលទីមួយ (ឆ្ងាយបំផុតពីថ្ងៃផុតកំណត់) បន្ទាប់មក 2, 3។ | 1: first step (furthest from expiry), then 2, 3. | home |
+| ⏳ à relire | ឡូត៍ដែលនឹងផុតកំណត់មុនពេលលក់អស់ (ហើយគ្មានការផ្ទេរណាជួយសង្គ្រោះ) ទទួលសំណើបញ្ចុះតម្លៃនៅដំណាក់កាលនីមួយៗ គិតជាថ្ងៃមុនថ្ងៃផុតកំណត់។ សម្រាប់តែឱសថមិនតាមវេជ្ជបញ្ជា និងផលិតផលមិនមែនឱសថ។ 0 ថ្ងៃ៖ មិនប្រើដំណាក់កាលនេះ។ | A lot that will expire before it is sold (and that no transfer saves) gets a discount proposal at each step, counted in days before its expiry date. Non-prescription medicines and products that are not medicines only. 0 days: step not used. | home |
+| ⏳ à relire | ឡូត៍ដែលនឹងផុតកំណត់មុនលក់អស់ ទទួលសំណើបញ្ចុះតម្លៃជិតផុតកំណត់ ចាប់ពីចំនួនថ្ងៃនេះមុនថ្ងៃផុតកំណត់។ 0៖ គ្មានការបញ្ចុះតម្លៃជិតផុតកំណត់។ | A lot that will expire unsold gets a short-expiry discount proposal from this many days before its expiry date. 0: no short-expiry discount. | home |
+| ⏳ à relire | ការបញ្ចុះតម្លៃជិតផុតកំណត់ដែលបានសម្រេចរួច មិនអាចកែប្រែបានទេ។ | A short-expiry discount already decided cannot be modified. | home |
+| ⏳ à relire | សន្លឹក A4 ស្ទីគ័រ 3 × 8 | A4 sheet, 3 × 8 stickers | home |
+| ⏳ à relire | យ៉ាងច្រើនស្ទីគ័រ %s ក្នុងមួយលើក។ | At most %s stickers at a time. | home |
+| ⏳ à relire | ក្រោមតម្លៃដើម | Below cost | home |
+| ⏳ à relire | ក្រោមតម្លៃដើម ដោយបង្ខំ៖ %s | Below cost, forced: %s | home |
+| ⏳ à relire | អាចសម្រេចបាន | Can decide | home |
+| ⏳ à relire | តម្លៃដើមនៃផលិតផលនៅឱសថស្ថាន (មិនរួមពន្ធ) នៅពេលស្នើ។ | Cost of the product in the pharmacy (excluding taxes) when proposed. | home |
+| ⏳ à relire | ថ្ងៃនៅសល់ | Days left | home |
+| ⏳ à relire | សម្រេចដោយ | Decided by | home |
+| ⏳ à relire | សម្រេចនៅថ្ងៃ | Decided on | home |
+| ⏳ à relire | ការសម្រេច | Decision | home |
+| ⏳ à relire | បញ្ចុះតម្លៃ (%) | Discount (%) | account, contract, home |
+| ⏳ à relire | បញ្ចុះតម្លៃចាប់ពី | Discount from | home |
+| ⏳ à relire | កំពុងបញ្ចុះតម្លៃ | Discount in progress | home |
+| ⏳ à relire | បញ្ចុះតម្លៃរហូតដល់ | Discount until | home |
+| ⏳ à relire | ការបញ្ចុះតម្លៃបានផ្ដល់ | Discounts given | home |
+| ⏳ à relire | រៀងរាល់យប់ បន្ទាប់ពីការធ្វើតុល្យភាពស្តុក ឡូត៍ដែលនឹងផុតកំណត់មុនលក់អស់ ហើយគ្មានការផ្ទេរណាជួយសង្គ្រោះ ត្រូវបានស្នើនៅទីនេះ ជាមួយការបញ្ចុះតម្លៃនៃដំណាក់កាលដែលវាបានដល់ (ថ្ងៃមុនផុតកំណត់ ការកំណត់)។ សម្រាប់តែឱសថមិនតាមវេជ្ជបញ្ជា និងផលិតផលមិនមែនឱសថ។ អ្នកគ្រប់គ្រងឱសថស្ថានកែតម្លៃជិតផុតកំណត់បើចាំបាច់ (មិនដែលក្រោមតម្លៃដើមដោយគ្មានមូលហេតុ) រួចអនុម័ត ឬបដិសេធជួរដែលបានជ្រើស បន្ទាប់មកម៉ាស៊ីនគិតលុយអនុវត្តតម្លៃនេះលើឡូត៍នេះ។ សូមបោះពុម្ពស្ទីគ័រ ហើយដាក់ប្រអប់ដោយឡែក។ | Each night, after the stock balancing, a lot that will expire before it is sold and that no transfer saves is proposed here with the discount of the step it reached (days before expiry, settings). Only non-prescription medicines and products that are not medicines. A pharmacies manager changes the short-expiry price if needed (never below cost without a reason), then validates or refuses the selected lines; the till then applies the price to this lot. Print the stickers and put the boxes aside. | home |
+| ⏳ à relire | ថ្ងៃផុតកំណត់ (ជិតផុតកំណត់) | Expiry date (short expiry) | home |
+| ⏳ à relire | ថ្ងៃផុតកំណត់នៃឡូត៍ ដែលបោះពុម្ពលើបង្កាន់ដៃ។ | Expiry date of the lot, printed on the receipt. | home |
+| ⏳ à relire | បានបញ្ចប់ | Finished | home |
+| ⏳ à relire | ដំណាក់កាលទីមួយ (ថ្ងៃមុនផុតកំណត់) | First step (days before expiry) | home |
+| ⏳ à relire | ការបញ្ចុះតម្លៃដំណាក់កាលទីមួយ (%) | First step discount (%) | home |
+| ⏳ à relire | ដំណាក់កាលទីមួយ៖ ថ្ងៃ | First step: days | home |
+| ⏳ à relire | ទម្រង់ | Format | home |
+| ⏳ à relire | សូមផ្ដល់មូលហេតុនៃការបដិសេធជាមុនសិន (ជួរឈរ « មូលហេតុនៃការបដិសេធ »)៖ %s។ | Give the reason for the refusal first (column « Reason for refusal »): %s. | home |
+| ⏳ à relire | ប្រវត្តិ | History | base, fieldservice_portal, home |
+| ⏳ à relire | ក្នុងស្តុក | In stock | home |
+| ⏳ à relire | ក្នុងស្តុកនៅពេលស្នើ | In stock when proposed | home |
+| ⏳ à relire | ម៉ាស៊ីនបោះពុម្ពស្លាក មួយក្នុងមួយស្លាក | Label printer, one per label | home |
+| ⏳ à relire | កំណត់ដោយតម្លៃដើម | Limited by the cost | home |
+| ⏳ à relire | ឡូត៍ %s ជិតថ្ងៃផុតកំណត់ពេក៖ វាត្រូវដាក់ដាច់ដោយឡែក។ | Lot %s is too close to its expiry date: it goes to quarantine. | home |
+| ⏳ à relire | លេខឡូត៍ | Lot number | home |
+| ⏳ à relire | ឡូត៍ដែលការបញ្ចុះតម្លៃជិតផុតកំណត់ត្រូវបានអនុម័ត (ឬដល់ដំណាក់កាលថ្មី) តាំងពីស្ទីគ័ររបស់វាត្រូវបានបោះពុម្ព។ សូមជ្រើសរើស រួច « បោះពុម្ពស្ទីគ័រ »៖ មួយក្នុងមួយប្រអប់ លើសន្លឹក A4 ឬម៉ាស៊ីនបោះពុម្ពស្លាក។ | Lots whose short-expiry discount was validated (or reached a new step) since their stickers were printed. Select them, then « Print stickers »: one per box, on the A4 sheet or the label printer. | home |
+| ⏳ à relire | តម្លៃទាបបំផុតស្មើតម្លៃដើម | Lowest price at cost | home |
+| ⏳ à relire | តម្លៃបង្គត់ទាបបំផុត ដែលចំនួនមិនរួមពន្ធគ្របដណ្ដប់តម្លៃដើម។ | Lowest rounded price whose amount excluding taxes covers the cost. | home |
+| ⏳ à relire | គ្មានប្រអប់នៃឡូត៍ទាំងនេះនៅសល់ក្នុងស្តុកដែលអាចលក់បានទេ។ | No box of these lots is left in the sellable stock. | home |
+| ⏳ à relire | គ្មានឡូត៍ត្រូវលក់បញ្ចុះតម្លៃទេ | No lot to sell at a discount | home |
+| ⏳ à relire | គ្មានការបញ្ចុះតម្លៃជិតផុតកំណត់ | No short-expiry discount | home |
+| ⏳ à relire | គ្មានស្ទីគ័រត្រូវបោះពុម្ពទេ | No sticker to print | home |
+| ⏳ à relire | តម្លៃធម្មតា | Normal price | home |
+| ⏳ à relire | ស្ទីគ័រមួយក្នុងមួយប្រអប់៖ បិទលើប្រអប់នីមួយៗនៃឡូត៍ ហើយដាក់ប្រអប់ដោយឡែក (ថាស « តម្លៃបញ្ចុះ »)។ សូមបោះពុម្ពម្ដងទៀតនៅដំណាក់កាលថ្មីនីមួយៗ។ | One sticker per box: stick it on each box of the lot and put the boxes aside (« reduced price » tray). Print them again at each new step. | home |
+| ⏳ à relire | មានតែអ្នកគ្រប់គ្រងឱសថស្ថានប៉ុណ្ណោះ ដែលអាចគណនាការបញ្ចុះតម្លៃជិតផុតកំណត់ឡើងវិញ។ | Only a pharmacies manager can recompute the short-expiry discounts. | home |
+| ⏳ à relire | មានតែអ្នកគ្រប់គ្រងឱសថស្ថានប៉ុណ្ណោះ ដែលដកថ្នាក់មួយចេញពីការបញ្ចុះតម្លៃជិតផុតកំណត់។ | Only a pharmacies manager excludes a class from short-expiry discounts. | home |
+| ⏳ à relire | មានតែអ្នកគ្រប់គ្រងឱសថស្ថានប៉ុណ្ណោះ ដែលអនុម័ត ឬបដិសេធការបញ្ចុះតម្លៃជិតផុតកំណត់។ | Only a pharmacies manager validates or refuses a short-expiry discount. | home |
+| ⏳ à relire | មានតែឱសថការីប៉ុណ្ណោះ ដែលបោះពុម្ពស្ទីគ័រជិតផុតកំណត់។ | Only a pharmacist prints the short-expiry stickers. | home |
+| ⏳ à relire | មានតែស្ទីគ័រនៃការបញ្ចុះតម្លៃជិតផុតកំណត់ដែលកំពុងដំណើរការប៉ុណ្ណោះ ដែលត្រូវបោះពុម្ព។ | Only the stickers of a short-expiry discount in progress are printed. | home |
+| ⏳ à relire | ផ្នែកនៃការបញ្ចុះតម្លៃដែលម៉ាស៊ីនគិតលុយអនុវត្ត ព្រោះឡូត៍កំពុងបញ្ចុះតម្លៃជិតផុតកំណត់។ | Part of the discount applied by the till because the lot is on a short-expiry discount. | home |
+| ⏳ à relire | បន្ទាត់ការបញ្ជាទិញនៃផ្ទាំងលក់ | Point of Sale Order Lines | home |
+| ⏳ à relire | ដំណាក់កាលមុន | Previous step | home |
+| ⏳ à relire | តម្លៃ | Price | account, home |
+| ⏳ à relire | តម្លៃដែលម៉ាស៊ីនគិតលុយអនុវត្តលើឡូត៍នេះ៖ តម្លៃធម្មតាដកការបញ្ចុះតម្លៃនៃដំណាក់កាល បង្គត់ឡើងដូចតម្លៃលក់ មិនដែលក្រោមតម្លៃដើម លើកលែងតែបង្ខំ។ | Price applied by the till to this lot: the normal price less the step discount, rounded up like the sale prices, never below cost unless forced. | home |
+| ⏳ à relire | តម្លៃផលិតផលនៅឱសថស្ថាន (បញ្ជីតម្លៃរបស់វា) នៅពេលស្នើ។ | Price of the product in the pharmacy (its pricelist) when proposed. | home |
+| ⏳ à relire | បោះពុម្ពស្ទីគ័រជិតផុតកំណត់ | Print short-expiry stickers | home |
+| ⏳ à relire | បោះពុម្ពស្ទីគ័រ | Print stickers | home |
+| ⏳ à relire | ប្រភេទផលិតផល | Product category | home |
+| ⏳ à relire | គំរូផលិតផល | Product template | home |
+| ⏳ à relire | បរិមាណនៃឡូត៍ក្នុងស្តុកដែលអាចលក់បាននៃឱសថស្ថាន (មិនរាប់ការដាក់ដាច់ដោយឡែក)។ | Quantity of the lot in the sellable stock of the pharmacy (quarantine excluded). | home |
+| ⏳ à relire | បរិមាណនៃឡូត៍ដែលនៅសល់ក្នុងស្តុកនៅថ្ងៃផុតកំណត់ តាមល្បឿនលក់បច្ចុប្បន្ន នៅពេលស្នើ។ | Quantity of the lot still in stock at its expiry date at the current pace of sales, when proposed. | home |
+| ⏳ à relire | មូលហេតុនៃការបដិសេធ | Reason for refusal | home |
+| ⏳ à relire | មូលហេតុនៃការលក់ក្រោមតម្លៃដើម | Reason for selling below cost | home |
+| ⏳ à relire | គណនាឡើងវិញ | Recompute | home |
+| ⏳ à relire | បដិសេធ | Refuse | home, hr_attendance |
+| ⏳ à relire | បានបដិសេធ | Refused | home, hr_attendance |
+| ⏳ à relire | ជំនួសដោយដំណាក់កាលបន្ទាប់ | Replaced by the next step | home |
+| ⏳ à relire | ចាំបាច់ដើម្បីអនុម័តតម្លៃក្រោមតម្លៃដើម។ | Required to validate a price below cost. | home |
+| ⏳ à relire | ការលក់ត្រូវពិនិត្យ៖ មូលហេតុ | Sale to check: reason | home |
+| ⏳ à relire | ការលក់ | Sales | account, home, sale_stock |
+| ⏳ à relire | រក្សាទុកបានដោយការលក់ជិតផុតកំណត់ | Saved by short-expiry sales | home |
+| ⏳ à relire | បានសង្គ្រោះពីការផុតកំណត់ | Saved from expiry | home |
+| ⏳ à relire | ដំណាក់កាលទីពីរ (ថ្ងៃមុនផុតកំណត់) | Second step (days before expiry) | home |
+| ⏳ à relire | ការបញ្ចុះតម្លៃដំណាក់កាលទីពីរ (%) | Second step discount (%) | home |
+| ⏳ à relire | ដំណាក់កាលទីពីរ៖ ថ្ងៃ | Second step: days | home |
+| ⏳ à relire | សូមជ្រើសការបញ្ចុះតម្លៃជិតផុតកំណត់ដែលកំពុងដំណើរការ ដើម្បីបោះពុម្ពស្ទីគ័ររបស់វា។ | Select short-expiry discounts in progress to print their stickers. | home |
+| ⏳ à relire | សូមជ្រើសការបញ្ចុះតម្លៃជិតផុតកំណត់ដែលត្រូវបដិសេធ។ | Select short-expiry discounts to refuse. | home |
+| ⏳ à relire | សូមជ្រើសការបញ្ចុះតម្លៃជិតផុតកំណត់ដែលត្រូវអនុម័ត។ | Select short-expiry discounts to validate. | home |
+| ⏳ à relire | ការបញ្ចុះតម្លៃជិតផុតកំណត់ | Short-expiry discount | home |
+| ⏳ à relire | ការបញ្ចុះតម្លៃជិតផុតកំណត់ (%) | Short-expiry discount (%) | home |
+| ⏳ à relire | ការបញ្ចុះតម្លៃជិតផុតកំណត់បានផ្ដល់ | Short-expiry discount given | home |
+| ⏳ à relire | ការបញ្ចុះតម្លៃជិតផុតកំណត់ | Short-expiry discounts | home |
+| ⏳ à relire | ការបញ្ចុះតម្លៃជិតផុតកំណត់ត្រូវបានស្នើដោយកម្មវិធី។ | Short-expiry discounts are proposed by the application. | home |
+| ⏳ à relire | ការបញ្ចុះតម្លៃជិតផុតកំណត់លើការលក់នៃឡូត៍នេះ។ | Short-expiry discounts on the sales of this lot. | home |
+| ⏳ à relire | តម្លៃជិតផុតកំណត់ | Short-expiry price | home |
+| ⏳ à relire | ការលក់ជិតផុតកំណត់បានបញ្ឈប់៖ ប្រគល់វិញ ឬបំផ្លាញ %(product)s ឡូត៍ %(lot)s (%(pharmacy)s) | Short-expiry sale stopped: return or destroy %(product)s, lot %(lot)s (%(pharmacy)s) | home |
+| ⏳ à relire | ការលក់ជិតផុតកំណត់ | Short-expiry sales | home |
+| ⏳ à relire | ដំណាក់កាលជិតផុតកំណត់៖ ចំនួនថ្ងៃមិនអាចអវិជ្ជមាន ហើយការបញ្ចុះតម្លៃស្ថិតនៅចន្លោះ 0 និង 100 %។ | Short-expiry steps: days cannot be negative and discounts are between 0 and 100 %. | home |
+| ⏳ à relire | ស្ទីគ័រជិតផុតកំណត់ | Short-expiry stickers | home |
+| ⏳ à relire | ស្ទីគ័រជិតផុតកំណត់ (សន្លឹក A4) | Short-expiry stickers (A4 sheet) | home |
+| ⏳ à relire | ស្ទីគ័រជិតផុតកំណត់ (ម៉ាស៊ីនបោះពុម្ពស្លាក) | Short-expiry stickers (label printer) | home |
+| ⏳ à relire | ស្ទីគ័រជិតផុតកំណត់ត្រូវបោះពុម្ព | Short-expiry stickers to print | home |
+| ⏳ à relire | លក់ដោយបញ្ចុះតម្លៃ | Sold at a discount | home |
+| ⏳ à relire | លក់អស់ | Sold out | home |
+| ⏳ à relire | លំដាប់ស្ថានភាព | Status order | home |
+| ⏳ à relire | ជំហាន | Step | home, web |
+| ⏳ à relire | ការបញ្ចុះតម្លៃនៃដំណាក់កាល (%) | Step discount (%) | home |
+| ⏳ à relire | ស្ទីគ័រក្នុងមួយឡូត៍ | Stickers per lot | home |
+| ⏳ à relire | ស្ទីគ័របានបោះពុម្ព | Stickers printed | home |
+| ⏳ à relire | ស្ទីគ័រត្រូវបោះពុម្ព | Stickers to print | home |
+| ⏳ à relire | បញ្ឈប់ការលក់ជិតផុតកំណត់ (ថ្ងៃមុនផុតកំណត់) | Stop short-expiry sales (days before expiry) | home |
+| ⏳ à relire | បានបញ្ឈប់ ដាក់ដាច់ដោយឡែក | Stopped, in quarantine | home |
+| ⏳ à relire | ការបញ្ចុះតម្លៃឈប់ចំនួនថ្ងៃនេះមុនថ្ងៃផុតកំណត់៖ ឡូត៍ដែលនៅសល់ត្រូវដាក់ដាច់ដោយឡែក ហើយឱសថការីទទួលខុសត្រូវប្រគល់ទៅអ្នកផ្គត់ផ្គង់វិញ ឬបំផ្លាញវា។ | The discount stops this many days before the expiry date: the rest of the lot goes to quarantine and the responsible pharmacist returns it to the supplier or destroys it. | home |
+| ⏳ à relire | ការបញ្ចុះតម្លៃឈប់ចំនួនថ្ងៃនេះមុនថ្ងៃផុតកំណត់៖ ឡូត៍ដែលនៅសល់ត្រូវដាក់ដាច់ដោយឡែក ដើម្បីប្រគល់ទៅអ្នកផ្គត់ផ្គង់វិញ ឬបំផ្លាញ។ អ្នកជំងឺមានពេលគ្រប់គ្រាន់ដើម្បីប្រើថ្នាំឱ្យចប់។ | The discount stops this many days before the expiry date: the rest of the lot goes to quarantine, to be returned to the supplier or destroyed. The patient has time to finish the treatment. | home |
+| ⏳ à relire | ឱសថនៃថ្នាក់នេះ (និងថ្នាក់រងរបស់វា) មិនដែលទទួលការបញ្ចុះតម្លៃជិតផុតកំណត់ទេ។ | The medicines of this class (and of its sub-classes) never get a short-expiry discount. | home |
+| ⏳ à relire | ចំនួនស្ទីគ័រមិនអាចអវិជ្ជមានបានទេ។ | The number of stickers cannot be negative. | home |
+| ⏳ à relire | ការបញ្ចុះតម្លៃជិតផុតកំណត់នៃជួរលក់ ត្រូវបានពិនិត្យដោយម៉ាស៊ីនមេ។ | The short-expiry discount of a sale line is checked by the server. | home |
+| ⏳ à relire | តម្លៃជិតផុតកំណត់មិនអាចអវិជ្ជមានបានទេ។ | The short-expiry price cannot be negative. | home |
+| ⏳ à relire | ស្ទីគ័រជិតផុតកំណត់នៃដំណាក់កាលនេះត្រូវបានបោះពុម្ព។ | The short-expiry stickers of this step were printed. | home |
+| ⏳ à relire | ការបញ្ចុះតម្លៃនៃដំណាក់កាលនឹងធ្វើឱ្យលក់ក្រោមតម្លៃដើម៖ តម្លៃត្រូវរក្សានៅតម្លៃដើម។ | The step discount would sell below cost: the price is kept at cost. | home |
+| ⏳ à relire | ដំណាក់កាលទីបី (ថ្ងៃមុនផុតកំណត់) | Third step (days before expiry) | home |
+| ⏳ à relire | ការបញ្ចុះតម្លៃដំណាក់កាលទីបី (%) | Third step discount (%) | home |
+| ⏳ à relire | ដំណាក់កាលទីបី៖ ថ្ងៃ | Third step: days | home |
+| ⏳ à relire | នេះជាកាលបរិច្ឆេទដែលទំនិញមានលេខស៊េរីនេះអាចក្លាយជាគ្រោះថ្នាក់ ហើយមិនត្រូវប្រើប្រាស់ទៀតទេ។ | This is the date on which the goods with this Serial Number may become dangerous and must not be consumed. | home, product_expiry |
+| ⏳ à relire | ត្រូវបញ្ជាក់ | To validate | account, home |
+| ⏳ à relire | លេខឡូត៍/លេខស៊េរីតែមួយ | Unique Lot/Serial Number | home |
+| ⏳ à relire | អនុម័តដោយ %(user)s៖ %(price)s ជំនួសឱ្យ %(normal)s (−%(discount)s %%)។ | Validated by %(user)s: %(price)s instead of %(normal)s (−%(discount)s %%). | home |
+| ⏳ à relire | តម្លៃតាមតម្លៃដើមនៃបរិមាណដែលបានលក់តាមតម្លៃជិតផុតកំណត់។ | Value at cost of the quantities sold at the short-expiry price. | home |
+| ⏳ à relire | នឹងផុតកំណត់មុនលក់អស់ | Would expire unsold | home |
+| ⏳ à relire | អ្នកមិនគ្រប់គ្រងឱសថស្ថាននៃ %s ទេ។ | You do not manage the pharmacy of %s. | home |
+| ⏳ à relire | ការបញ្ចុះតម្លៃ (%) | discount (%) | home |
 | ⏳ à relire | %(file)s ជារបស់ឯកសារផ្សេង៖ សូមផ្ទុកឯកសារនេះឡើងម្ដងទៀតនៅលើ %(name)s។ | %(file)s belongs to another document: upload the file again on %(name)s. | home |
 | ⏳ à relire | %(name)s រួចរាល់ហើយ៖ %(amount)s និងកូដ KHQR ត្រូវបានផ្ញើទៅអ្នកជំងឺ។ | %(name)s is ready: %(amount)s and the KHQR code are sent to the patient. | home |
 | ⏳ à relire | %(name)s រួចរាល់ហើយ៖ %(amount)s ត្រូវបង់ពេលប្រគល់។ | %(name)s is ready: %(amount)s to pay at handover. | home |
@@ -1411,7 +1547,6 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | តំបន់ដឹកជញ្ជូន? | Delivery zone? | home |
 | ⏳ à relire | តំបន់ដឹកជញ្ជូន | Delivery zones | home |
 | ⏳ à relire | តើអ្នកបានឃើញការបង់ប្រាក់ KHQR នេះក្នុងកម្មវិធីធនាគាររបស់ឱសថស្ថានដែរឬទេ? | Did you see this KHQR payment in the banking app of the pharmacy? | home |
-| ⏳ à relire | បញ្ចុះតម្លៃ (%) | Discount (%) | account, contract, home |
 | ⏳ à relire | ឯកសារដែលអ្នកជំងឺបានផ្ញើ៖ %s | Document sent by the patient: %s | home |
 | ⏳ à relire | ឯកសារ | Documents | home, hr, sale |
 | ⏳ à relire | បញ្ចូលដោយបុគ្គលិក | Entered by the staff | home |
@@ -1511,7 +1646,6 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | មានប័ណ្ណអ្នកជំងឺច្រើនដែលមានលេខទូរស័ព្ទនេះ៖ សូមពិនិត្យថា %s ជាអ្នកជំងឺត្រឹមត្រូវ។ | Several patient records have this phone number: check that %s is the right patient. | home |
 | ⏳ à relire | ចែករំលែកលេខទូរស័ព្ទរបស់ខ្ញុំ | Share my phone number | home |
 | ⏳ à relire | បង្ហាញដល់អ្នកជំងឺ ឧ. « ក្រុងកំពត », « រហូតដល់ 5 គីឡូម៉ែត្រ »។ | Shown to the patient, e.g. « Kampot town », « Up to 5 km ». | home |
-| ⏳ à relire | ជំហាន | Step | home, web |
 | ⏳ à relire | បូត Telegram | Telegram bot | home |
 | ⏳ à relire | Token របស់បូត Telegram | Telegram bot token | home |
 | ⏳ à relire | មិនអាចភ្ជាប់ទៅ Telegram បានទេ៖ %s | Telegram cannot be reached: %s | home |
@@ -1672,7 +1806,7 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | ឱសថមិនអាចផ្តល់ជារង្វាន់ភក្ដីភាពបានទេ (%s)។ | A medicine cannot be given as a loyalty reward (%s). | home |
 | ⏳ à relire | រង្វាន់ភក្ដីភាព | Loyalty Reward | home |
 | ⏳ à relire | ច្បាប់ភក្ដីភាព | Loyalty Rule | home |
-| ⏳ à relire | ការបញ្ចុះតម្លៃភក្ដីភាព %(discount)s លើផលិតផលមិនមែនឱសថ %(other)s៖ ឱសថត្រូវបានបញ្ចុះតម្លៃ។ | Loyalty discount of %(discount)s on %(other)s of products that are not medicines: medicines were discounted. | home |
+| ⏳ à relire | ការបញ្ចុះតម្លៃភក្ដីភាព %(discount)s លើផលិតផលមិនមែនឱសថ %(other)s៖ ឱសថ ឬផលិតផលជិតផុតកំណត់ត្រូវបានបញ្ចុះតម្លៃ។ | Loyalty discount of %(discount)s on %(other)s of products that are not medicines: medicines or short-expiry products were discounted. | home |
 | ⏳ à relire | កម្មវិធីភក្ដីភាព | Loyalty programs | home |
 | ⏳ à relire | ឱសថត្រូវបានផ្ដល់ជារង្វាន់ភក្ដីភាព៖ %s។ | Medicine given as a loyalty reward: %s. | home |
 | ⏳ à relire | មិនទាន់មានកម្មវិធីភក្ដីភាពនៅឡើយ | No loyalty program yet | home |
@@ -1896,7 +2030,6 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | បានភ្ជាប់រូបថត | Photo attached | home |
 | ⏳ à relire | រូបថតវេជ្ជបញ្ជា | Photo of the prescription | home |
 | ⏳ à relire | រូបថតវេជ្ជបញ្ជា (ស្រេចចិត្ត) | Photo of the prescription (optional) | home |
-| ⏳ à relire | បន្ទាត់ការបញ្ជាទិញនៃផ្ទាំងលក់ | Point of Sale Order Lines | home |
 | ⏳ à relire | ការបញ្ជាទិញនៃផ្ទាំងលក់ | Point of Sale Orders | home |
 | ⏳ à relire | វគ្គនៃផ្ទាំងលក់ | Point of Sale Session | home |
 | ⏳ à relire | វេជ្ជបណ្ឌិតចេញវេជ្ជបញ្ជា | Prescriber | home |
@@ -1935,8 +2068,6 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | ចំនួនរៀលក្នុង 1 ដុល្លារអាមេរិក ប្រើពេលអត្រាបញ្ជរគិតប្រាក់ថេរ។ | Riels for 1 US dollar, used when the till rate is fixed. | home |
 | ⏳ à relire | ការលក់មានកាលបរិច្ឆេទក្រោយពេលវាមកដល់ម៉ាស៊ីនមេ (%s)៖ សូមពិនិត្យនាឡិកានៃម៉ាស៊ីនគិតលុយ។ | Sale dated after it reached the server (%s): check the till clock. | home |
 | ⏳ à relire | ការលក់ត្រូវបានបដិសេធ | Sale refused | home |
-| ⏳ à relire | ការលក់ត្រូវពិនិត្យ៖ មូលហេតុ | Sale to check: reason | home |
-| ⏳ à relire | ការលក់ | Sales | account, home, sale_stock |
 | ⏳ à relire | ការលក់ត្រូវពិនិត្យ | Sales to check | home |
 | ⏳ à relire | ការលក់ត្រូវពិនិត្យ៖ យឺតក្រោយ (ថ្ងៃ) | Sales to check: late after (days) | home |
 | ⏳ à relire | វេជ្ជបញ្ជាដដែល៖ | Same prescription: | home |
@@ -2013,7 +2144,6 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | អនុវត្តតម្លៃថ្មី | Apply the new prices | home |
 | ⏳ à relire | អតិបរមា %s ស្លាកក្នុងមួយលើក។ | At most %s labels at a time. | home |
 | ⏳ à relire | មុន | Before | account, home |
-| ⏳ à relire | អាចសម្រេចបាន | Can decide | home |
 | ⏳ à relire | គម្លាត (%) | Change (%) | home |
 | ⏳ à relire | កែប្រែដោយ | Changed by | home |
 | ⏳ à relire | កែប្រែដោយដៃ | Changed by hand | home |
@@ -2027,14 +2157,11 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | តម្លៃគណនាបង្គត់ឡើងទៅពហុគុណនៃចំនួននេះ។ 0៖ របស់ប្រភេទមេ។ | Computed prices rounded up to a multiple of this amount. 0: the parent category's. | home |
 | ⏳ à relire | តម្លៃគណនាបង្គត់ឡើងទៅពហុគុណនៃចំនួននេះ។ 0៖ របស់ថ្នាក់មេ។ | Computed prices rounded up to a multiple of this amount. 0: the parent class's. | home |
 | ⏳ à relire | តម្លៃបច្ចុប្បន្ន | Current price | home |
-| ⏳ à relire | សម្រេចដោយ | Decided by | home |
-| ⏳ à relire | សម្រេចនៅថ្ងៃ | Decided on | home |
 | ⏳ à relire | មេគុណតម្លៃលំនាំដើម | Default price coefficient | home |
 | ⏳ à relire | ការបង្គត់តម្លៃលំនាំដើម | Default price rounding | home |
 | ⏳ à relire | ការបញ្ចុះតម្លៃ និងតម្លៃនៃបញ្ជីតម្លៃ (បញ្ជីតម្លៃឱសថស្ថាន តារាងតម្លៃអាជីព) ប្តូរតម្លៃដែលត្រូវបង់ ដោយមិនប្តូរតម្លៃលក់៖ រាល់ក្បួនដែលបានបង្កើត កែប្រែ ឬលុប ត្រូវបានរក្សាទុកនៅទីនេះ។ | Discounts and prices of the pricelists (pharmacy pricelists, professional pricelists) change the price paid without changing the sale price: every rule created, changed or deleted is kept here. | home |
 | ⏳ à relire | រៀងរាល់យប់ និងនៅពេលបញ្ជាក់ការទិញ តម្លៃលក់នៃផលិតផលនីមួយៗត្រូវបានគណនា៖ តម្លៃដើមយោង (តម្លៃទិញចុងក្រោយក្នុងមួយឯកតា គ្រប់ឱសថស្ថាន) × មេគុណរបស់ឱសថ ថ្នាក់ព្យាបាល ឬប្រភេទផលិតផលរបស់វា បង្គត់ឡើង។ នៅពេលវាខុសពីតម្លៃបច្ចុប្បន្នលើសពីកម្រិត (ការកំណត់) វាត្រូវបានស្នើនៅទីនេះ។ អ្នកគ្រប់គ្រងឱសថស្ថានកែតម្លៃថ្មីបើចាំបាច់ រួចអនុវត្ត ឬបដិសេធបន្ទាត់ដែលបានជ្រើស បន្ទាប់មកបោះពុម្ពស្លាកតម្លៃលើធ្នើ។ | Each night and when a purchase is confirmed, the sale price of each product is computed: reference cost (last purchase price per unit, all pharmacies) × coefficient of the medicine, of its therapeutic class or of its product category, rounded up. When it differs from the current price by more than the threshold (settings), it is proposed here. A pharmacies manager changes the new price if needed, then applies or refuses the selected lines; then print the shelf labels. | home |
 | ⏳ à relire | រាល់ការប្តូរតម្លៃលក់ ដោយដៃ ឬដោយការប្តូរតម្លៃដែលបានបញ្ជាក់៖ កាលបរិច្ឆេទ តម្លៃចាស់ និងថ្មី អ្នកដែលបានប្តូរ។ | Every change of a sale price, by hand or by a validated price change: date, old and new price, who changed it. | home |
-| ⏳ à relire | ទម្រង់ | Format | home |
 | ⏳ à relire | ប្រាក់ចំណេញនៃតម្លៃថ្មី (មិនរួមពន្ធ) លើតម្លៃដើមយោង។ | Margin of the new price (excluding taxes) on the reference cost. | home |
 | ⏳ à relire | ឈ្មោះបញ្ជីតម្លៃនៅពេលក្បួនត្រូវបានប្តូរ រក្សាទុកទោះបីបញ្ជីតម្លៃត្រូវបានលុបក៏ដោយ។ | Name of the pricelist when the rule changed, kept if the pricelist is deleted. | home |
 | ⏳ à relire | តម្លៃថ្មី | New price | home |
@@ -2075,15 +2202,10 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | បោះពុម្ពស្លាកតម្លៃលើធ្នើ | Print shelf labels | home |
 | ⏳ à relire | ប្រភេទផលិតផល | Product Category | account, home |
 | ⏳ à relire | ប្រភេទផលិតផល | Product categories | home |
-| ⏳ à relire | ប្រភេទផលិតផល | Product category | home |
 | ⏳ à relire | ផលិតផលដែលតម្លៃលក់បានប្តូរតាំងពីស្លាកចុងក្រោយ៖ ជ្រើសរើសពួកវា រួច សកម្មភាព › បោះពុម្ពស្លាកតម្លៃលើធ្នើ។ | Products whose sale price changed since their last shelf label: select them, then Actions › Print shelf labels. | home |
 | ⏳ à relire | ការទិញបានបញ្ជាក់ | Purchase confirmed | home |
-| ⏳ à relire | មូលហេតុនៃការបដិសេធ | Reason for refusal | home |
-| ⏳ à relire | គណនាឡើងវិញ | Recompute | home |
 | ⏳ à relire | តម្លៃដើមយោង | Reference cost | home |
 | ⏳ à relire | តម្លៃដើមយោង × មេគុណ បង្គត់ឡើង។ | Reference cost × coefficient, rounded up. | home |
-| ⏳ à relire | បដិសេធ | Refuse | home, hr_attendance |
-| ⏳ à relire | បានបដិសេធ | Refused | home, hr_attendance |
 | ⏳ à relire | ក្បួនត្រូវបានកែប្រែ | Rule changed | home |
 | ⏳ à relire | ក្បួនត្រូវបានបង្កើត | Rule created | home |
 | ⏳ à relire | ក្បួនត្រូវបានលុប | Rule deleted | home |
@@ -2101,12 +2223,10 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | ជ្រើសរើសការប្តូរតម្លៃដើម្បីបញ្ជាក់។ | Select price changes to validate. | home |
 | ⏳ à relire | ស្លាកតម្លៃលើធ្នើត្រូវបោះពុម្ព | Shelf label to print | home |
 | ⏳ à relire | ស្លាកតម្លៃលើធ្នើត្រូវបោះពុម្ព | Shelf labels to print | home |
-| ⏳ à relire | លំដាប់ស្ថានភាព | Status order | home |
 | ⏳ à relire | តម្លៃថ្មីត្រូវតែធំជាងសូន្យ។ | The new price must be greater than zero. | home |
 | ⏳ à relire | ប្រវត្តិតម្លៃត្រូវបានកត់ត្រាដោយកម្មវិធី។ | The price history is written by the application. | home |
 | ⏳ à relire | តម្លៃលក់បានប្តូរតាំងពីស្លាកតម្លៃលើធ្នើចុងក្រោយដែលបានបោះពុម្ពក្នុងទម្រង់ឱសថស្ថាន។ | The sale price changed since the last shelf label printed in the pharmacy format. | home |
 | ⏳ à relire | តម្លៃលក់មិនត្រូវគណនាឡើងវិញ ឬស្នើឡើយ៖ វាត្រូវប្តូរដោយដៃប៉ុណ្ណោះ។ | The sale price is never recomputed nor proposed: it is changed by hand only. | home |
-| ⏳ à relire | ត្រូវបញ្ជាក់ | To validate | account, home |
 | ⏳ à relire | អ្នកត្រូវកំណត់បរិមាណវិជ្ជមាន។ | You need to set a positive quantity. | home |
 | ⏳ à relire | ចាប់ពី %s ឯកតា | from %s units | home |
 | ⏳ à relire | — ឡូត៍មានស្រាប់ រក្សាកាលបរិច្ឆេទផុតកំណត់ដដែល៖ %s | — known lot, expiry kept: %s | home |
@@ -2240,7 +2360,6 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | កាលបរិច្ឆេទនៃការរាប់ស្តុកចុងក្រោយដែលបានបញ្ជាក់ ដែលបានរាប់សារធាតុញៀន ឬចិត្តសាស្ត្រ។ | Date of the last validated stock count on which narcotics or psychotropics were counted. | home |
 | ⏳ à relire | ចំនួនថ្ងៃមុនផុតកំណត់ | Days before expiry | home |
 | ⏳ à relire | ចំនួនថ្ងៃរវាងការបញ្ជាទិញ និងការទទួល ៖ ស្តុកអប្បបរមាគ្របដណ្តប់ការលក់ក្នុងអំឡុងពេលនេះ។ | Days between an order and its reception: the minimum stock covers sales during this time. | home |
-| ⏳ à relire | ថ្ងៃនៅសល់ | Days left | home |
 | ⏳ à relire | ចំនួនថ្ងៃគ្រប់គ្រាន់ | Days of cover | home |
 | ⏳ à relire | ការស្លាប់ | Death | home |
 | ⏳ à relire | បណ្ណដាក់ប្រាក់ | Deposit slip | home |
@@ -2324,7 +2443,6 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | របៀបទាក់ទងអ្នកជំងឺ អ្វីដែលបានព្រមព្រៀង (យកប្រអប់មកវិញ…)។ | How the patient was reached, what was agreed (bring the box back…). | home |
 | ⏳ à relire | ចូល | In | home, point_of_sale |
 | ⏳ à relire | ដាក់ដាច់ដោយឡែក | In quarantine | home |
-| ⏳ à relire | ក្នុងស្តុក | In stock | home |
 | ⏳ à relire | ក្នុងស្តុក គ្មានការលក់ក្នុងរយៈពេល 90 ថ្ងៃ។ | In stock, no sale in 90 days. | home |
 | ⏳ à relire | ក្នុងស្តុករបស់ឱសថស្ថាន មិនទាន់ផុតកំណត់ (មិនរាប់កន្លែងដាច់ដោយឡែក)។ | In the stock of the pharmacy, not expired (quarantine excluded). | home |
 | ⏳ à relire | ជាឯកតារបស់ឱសថ (គ្រាប់ កន្សោម…)។ | In the unit of the medicine (tablets, capsules…). | home |
@@ -2574,7 +2692,6 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | ការលក់ដែលមានការបញ្ចុះតម្លៃ ការសងប្រាក់វិញ ជួរដែលបានលុបមុនការទូទាត់ និងសំបុត្រដែលបានលុបនៅម៉ាស៊ីនគិតលុយ ខណៈមាន ទំនិញ (សំបុត្រដែលបានបោះបង់) តាមបុគ្គលិក។ លើសពីដែនកំណត់នៃ ការកំណត់ ឱសថការីអនុម័តនៅម៉ាស៊ីនគិតលុយ បើមិនដូច្នោះទេ ការលក់ត្រូវបានសម្គាល់ « ត្រូវពិនិត្យ »។ | Sales with a discount, refunds, lines deleted before payment and tickets deleted at the till with products on them (abandoned tickets), by employee. Above the limit of the settings, a pharmacist approves at the till; otherwise the sale is flagged « To check ». | home |
 | ⏳ à relire | ការលក់ដែលគ្មានអ្នកជំងឺ | Sales without a patient | home |
 | ⏳ à relire | ថ្ងៃសៅរ៍ | Saturday | home, hr_homeworking |
-| ⏳ à relire | បានសង្គ្រោះពីការផុតកំណត់ | Saved from expiry | home |
 | ⏳ à relire | ស្កេនប្រអប់ | Scan boxes | home |
 | ⏳ à relire | ស្កេនប្រអប់ចូលក្នុងការទទួល | Scan boxes into a reception | home |
 | ⏳ à relire | ស្កេនប្រអប់នីមួយៗ (កូដ GS1 DataMatrix ឬ GS1-128 ដែលមានផលិតផល ឡូត៍ និងកាលបរិច្ឆេទផុតកំណត់)៖ មួយកូដក្នុងមួយបន្ទាត់។ ប្រអប់ត្រូវបានបន្ថែមទៅក្នុងការទទួល ដោយដាក់ជាក្រុមតាមផលិតផល និងឡូត៍។ | Scan each box (GS1 DataMatrix or GS1-128 code with product, lot and expiry date): one code per line. Boxes are added to the reception, grouped by product and lot. | home |
@@ -2679,7 +2796,6 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | ការរាប់នេះបានចាប់ផ្តើមរួចហើយ។ | This count has already been started. | home |
 | ⏳ à relire | ការរាប់នេះមិនកំពុងដំណើរការទេ។ | This count is not in progress. | home |
 | ⏳ à relire | ការរាប់នេះមិនកំពុងរង់ចាំការអនុម័តទេ។ | This count is not waiting for approval. | home |
-| ⏳ à relire | នេះជាកាលបរិច្ឆេទដែលទំនិញមានលេខស៊េរីនេះអាចក្លាយជាគ្រោះថ្នាក់ ហើយមិនត្រូវប្រើប្រាស់ទៀតទេ។ | This is the date on which the goods with this Serial Number may become dangerous and must not be consumed. | home, product_expiry |
 | ⏳ à relire | ការប្រមូលមកវិញនេះបានចាប់ផ្តើមរួចហើយ។ | This recall has already been launched. | home |
 | ⏳ à relire | ការប្រមូលមកវិញនេះមិនកំពុងដំណើរការទេ។ | This recall is not in progress. | home |
 | ⏳ à relire | របាយការណ៍នេះបានផ្ញើ ឬបោះបង់រួចហើយ។ | This report has already been sent or cancelled. | home |
@@ -3006,7 +3122,7 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 
 Pages standard de l'espace client, fenêtres et courriels d'Odoo et des modules OCA. À corriger dans `addons/chantrea_portail/i18n_clients/km.po` (la colonne indique le module d'origine).
 
-0 / 533 textes relus.
+0 / 532 textes relus.
 
 | Statut | Khmer | Anglais | Module(s) |
 |---|---|---|---|
@@ -3078,7 +3194,6 @@ Pages standard de l'espace client, fenêtres et courriels d'Odoo et des modules 
 | ⏳ à relire | កាលបរិច្ឆេទបង្កើត | Create Date | base, helpdesk_mgmt |
 | ⏳ à relire | បញ្ចូលពាក្យសម្ងាត់របស់លោកអ្នក | Enter your password | base, web |
 | ⏳ à relire | កាលបរិច្ឆេទផុតកំណត់ | Expiration Date | base, portal |
-| ⏳ à relire | ប្រវត្តិ | History | base, fieldservice_portal |
 | ⏳ à relire | ចាកចេញពីឧបករណ៍ទាំងអស់ | Log out from all devices | base, portal |
 | ⏳ à relire | ឈ្មោះ៖ | Name: | base, web |
 | ⏳ à relire | ពាក្យសម្ងាត់ថ្មី | New Password | base |
@@ -3548,7 +3663,7 @@ Pages standard de l'espace client, fenêtres et courriels d'Odoo et des modules 
 
 Caisse, listes, formulaires, recherche, messagerie, stock, achats, employés et présences, connexion. À corriger dans `addons/chantrea_pharmacie/i18n_clients/km.po` ou `km_contexte.po` (même texte anglais traduit autrement sur certains écrans) ; la colonne indique le module d'origine. Liste refaite par `scripts/lib/textes_odoo_pharmacie.py` après une mise à jour d'Odoo.
 
-0 / 4196 textes relus.
+0 / 4195 textes relus.
 
 | Statut | Khmer | Anglais | Module(s) |
 |---|---|---|---|
@@ -3900,7 +4015,6 @@ Caisse, listes, formulaires, recherche, messagerie, stock, achats, employés et 
 | ⏳ à relire | ចុះបញ្ជីការទូទាត់ | Post Payments | account |
 | ⏳ à relire | ជួរវិធីទូទាត់ដែលពេញចិត្ត | Preferred Payment Method Line | account |
 | ⏳ à relire | មើលវិក្កយបត្រជាមុន | Preview invoice | account |
-| ⏳ à relire | តម្លៃ | Price | account |
 | ⏳ à relire | តម្លៃ | Prices | account |
 | ⏳ à relire | ប្រភេទផលិតផល | Product Categories | account |
 | ⏳ à relire | បរិមាណផលិតផល | Product Quantity | account |
