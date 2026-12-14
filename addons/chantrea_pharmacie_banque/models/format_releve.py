@@ -2,13 +2,25 @@
 banque (ABA, ACLEDA, Wing…) ; un format type est fourni."""
 import csv
 import io
+import math
 from datetime import datetime
 
 from odoo import api, fields, models
-from odoo.exceptions import UserError, ValidationError
+from odoo.exceptions import AccessError, UserError, ValidationError
 
 TAILLE_MAX = 5 * 1024 * 1024  # 5 Mo
 LIGNES_MAX = 20000
+DEBUTS_DE_FORMULE = ("=", "+", "-", "@", "\t", "\r")
+
+
+def sans_formule(texte):
+    """Texte venu du fichier de la banque : exporté vers Excel par Odoo, « =… » deviendrait une formule (audit du
+    lot 33). Une apostrophe en tête le garde en texte."""
+    return "'" + texte if texte.startswith(DEBUTS_DE_FORMULE) else texte
+
+
+MONTANT_MAX = 1e12  # au-delà : pas un montant (riels compris)
+TOLERANCE_MAX = 24 * 60  # minutes
 
 
 class ChantreaReleveFormat(models.Model):
@@ -49,6 +61,29 @@ class ChantreaReleveFormat(models.Model):
         for format_ in self:
             if format_.tolerance_minutes < 0 or format_.lignes_ignorees < 0:
                 raise ValidationError(self.env._("These numbers cannot be negative."))
+            if format_.tolerance_minutes > TOLERANCE_MAX:
+                # Une tolérance de plusieurs jours apparierait n'importe quel paiement du même montant (audit du
+                # lot 33) : un paiement absent du relevé ne serait plus signalé.
+                raise ValidationError(self.env._("The time difference allowed is at most %s minutes (one day).",
+                                                 TOLERANCE_MAX))
+
+    def write(self, vals):
+        self._chantrea_verifier_pharmacies()
+        return super().write(vals)
+
+    def unlink(self):
+        self._chantrea_verifier_pharmacies()
+        return super().unlink()
+
+    def _chantrea_verifier_pharmacies(self):
+        """Un format sert aux relevés de plusieurs pharmacies : seul un manager qui les a toutes le change (audit du
+        lot 33 ; un manager d'une pharmacie élargissait la tolérance et cachait les absents d'une autre)."""
+        if self.env.su:
+            return
+        societes = self.env["chantrea.releve"].sudo().search([("format_id", "in", self.ids)]).company_id
+        if societes - self.env.user.company_ids:
+            raise AccessError(self.env._("This bank format is used by the statements of pharmacies you do not "
+                                         "manage: create your own format instead."))
 
     # ------------------------------------------------------------------
     # Lecture
@@ -63,7 +98,11 @@ class ChantreaReleveFormat(models.Model):
             texte = texte.replace(",", "")
         if texte.startswith("(") and texte.endswith(")"):
             texte = "-" + texte[1:-1]
-        return float(texte) if texte not in ("", "-", "+") else 0.0
+        montant = float(texte) if texte not in ("", "-", "+") else 0.0
+        # « nan », « inf », 1e400 : float() les accepte (audit du lot 33).
+        if not math.isfinite(montant) or abs(montant) > MONTANT_MAX:
+            raise ValueError(texte)
+        return montant
 
     def _date(self, texte):
         """(datetime naïf, a_heure) d'après les formats essayés tour à tour."""
@@ -134,5 +173,6 @@ class ChantreaReleveFormat(models.Model):
                 raise UserError(_("Line %(line)s: currency « %(value)s » unknown (USD or KHR).", line=numero,
                                   value=code or "-"))
             resultat.append({"date": date, "a_heure": a_heure, "montant": montant, "devise": devise,
-                             "reference": cellule(i_ref)[:200], "libelle": cellule(i_libelle)[:500]})
+                             "reference": sans_formule(cellule(i_ref)[:200]),
+                             "libelle": sans_formule(cellule(i_libelle)[:500])})
         return resultat

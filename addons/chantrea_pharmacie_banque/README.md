@@ -44,6 +44,11 @@ sans paiement de caisse (orange), tant qu'ils ne sont ni retrouvés ni expliqué
 - Import, rapprochement, explications : managers des pharmacies seulement ; pharmaciens en lecture.
 - Relevés, lignes et absents limités aux sociétés de l'utilisateur.
 - Lien ligne ↔ paiement, état, numéro, période : écrits par le rapprochement seulement (pas par un appel direct).
+- Audit du lot 33 : boutons refusés sur le relevé d'une pharmacie qu'on n'a pas (S102) ; un format servant aux
+  relevés de pharmacies qu'on ne gère pas ne se modifie ni ne se supprime, tolérance d'un jour au plus (S103) ;
+  montants non finis refusés (S104) ; chaque fichier importé reste joint à l'historique avec son empreinte SHA-256
+  (S105) ; un relevé importé ne se supprime plus (S112) ; chaque explication est notée dans l'historique, avec son
+  auteur (S113) ; libellé et référence qui commencent par « = », « + », « - », « @ » gardés en texte (S115).
 
 ## Tests
 

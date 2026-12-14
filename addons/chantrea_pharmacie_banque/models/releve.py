@@ -6,6 +6,7 @@ sinon par le montant, la devise et l'heure (ou le jour) ; les paiements absents 
 paiement de caisse sont signalés. Aucune écriture comptable : le rapprochement bancaire d'Odoo reste natif.
 """
 import base64
+import hashlib
 import logging
 from datetime import datetime, time, timedelta
 
@@ -98,6 +99,10 @@ class ChantreaReleve(models.Model):
 
     def unlink(self):
         verifier_manager(self.env)
+        # Un relevé importé garde ses fichiers, ses paiements absents et son historique (audit du lot 33).
+        if not self.env.su and self.filtered(lambda r: r.date_debut or r.ligne_ids or r.manquant_ids):
+            raise UserError(self.env._("An imported statement cannot be deleted: it keeps the bank files and the "
+                                       "payments missing from them."))
         return super().unlink()
 
     def _chantrea_verifier_methodes(self):
@@ -111,15 +116,27 @@ class ChantreaReleve(models.Model):
     # ------------------------------------------------------------------
     # Import et rapprochement
     # ------------------------------------------------------------------
+    def _chantrea_verifier_acces(self):
+        """Les actions écrivent en sudo : relevés des pharmacies de l'utilisateur seulement (audit du lot 33)."""
+        verifier_manager(self.env)
+        self.check_access("write")
+
     def action_importer(self):
         """Lit le fichier (les lignes précédentes sont remplacées) puis rapproche."""
-        verifier_manager(self.env)
+        self._chantrea_verifier_acces()
         for releve in self:
             if not releve.fichier:
                 raise UserError(self.env._("Choose the CSV file of the bank statement first."))
-            lignes = releve.format_id._lire(base64.b64decode(releve.fichier))
+            contenu = base64.b64decode(releve.fichier)
+            lignes = releve.format_id._lire(contenu)
             if not lignes:
                 raise UserError(self.env._("No money received in this file."))
+            # Chaque fichier importé est gardé dans l'historique avec son empreinte : un relevé remplacé après coup
+            # (fichier retouché pour cacher un paiement absent) reste visible (audit du lot 33).
+            empreinte = hashlib.sha256(contenu).hexdigest()
+            piece = self.env["ir.attachment"].sudo().create({
+                "name": releve.nom_fichier or "releve.csv", "raw": contenu, "res_model": releve._name,
+                "res_id": releve.id, "mimetype": "text/csv"})
             fuseau = fuseau_de(releve.pharmacie_id)
             sudo = releve.sudo()
             sudo.manquant_ids.unlink()
@@ -136,18 +153,19 @@ class ChantreaReleve(models.Model):
             self.env["chantrea.releve.ligne"].sudo().create(valeurs)
             sudo.write({"date_debut": min(l["date"] for l in lignes).date(),
                         "date_fin": max(l["date"] for l in lignes).date()})
-            releve.message_post(body=self.env._("%(count)s bank line(s) imported from %(file)s.", count=len(lignes),
-                                                file=releve.nom_fichier or "CSV"))
+            releve.message_post(body=self.env._("%(count)s bank line(s) imported from %(file)s (SHA-256 %(hash)s).",
+                                                count=len(lignes), file=releve.nom_fichier or "CSV",
+                                                hash=empreinte), attachment_ids=piece.ids)
         return self.action_rapprocher()
 
     def action_rapprocher(self):
-        verifier_manager(self.env)
+        self._chantrea_verifier_acces()
         for releve in self:
             releve.sudo()._rapprocher()
         return True
 
     def action_brouillon(self):
-        verifier_manager(self.env)
+        self._chantrea_verifier_acces()
         self.sudo().write({"state": "brouillon"})
         return True
 
@@ -256,7 +274,23 @@ class ChantreaReleveLigne(models.Model):
         if not self.env.su:
             verifier_manager(self.env)
             refuser_champs_serveur(self, vals, [champ for champ in vals if champ != "explication"])
-        return super().write(vals)
+        avant = {ligne.id: ligne.explication for ligne in self} if "explication" in vals else {}
+        resultat = super().write(vals)
+        _noter_explications(self, avant, lambda ligne: self.env._(
+            "Bank line of %(amount)s %(currency)s on %(day)s", amount=ligne.montant, currency=ligne.devise_id.name,
+            day=ligne.jour))
+        return resultat
+
+
+def _noter_explications(enregistrements, avant, quoi):
+    """Une explication change ce qui reste à voir sur le relevé : qui l'a écrite, et quand, reste dans son historique
+    (audit du lot 33)."""
+    for enregistrement in enregistrements:
+        if enregistrement.id in avant and avant[enregistrement.id] != enregistrement.explication:
+            enregistrement.releve_id.sudo().message_post(body=enregistrement.env._(
+                "%(what)s, explanation by %(user)s: « %(old)s » → « %(new)s ».", what=quoi(enregistrement),
+                user=enregistrement.env.user.name, old=avant[enregistrement.id] or "",
+                new=enregistrement.explication or ""))
 
 
 class ChantreaReleveManquant(models.Model):
@@ -289,7 +323,12 @@ class ChantreaReleveManquant(models.Model):
         if not self.env.su:
             verifier_manager(self.env)
             refuser_champs_serveur(self, vals, [champ for champ in vals if champ != "explication"])
-        return super().write(vals)
+        avant = {manquant.id: manquant.explication for manquant in self} if "explication" in vals else {}
+        resultat = super().write(vals)
+        _noter_explications(self, avant, lambda manquant: self.env._(
+            "Missing payment of %(amount)s %(currency)s (%(sale)s)", amount=manquant.montant,
+            currency=manquant.devise_id.name, sale=manquant.sudo().commande_id.name or ""))
+        return resultat
 
 
 class PosPayment(models.Model):

@@ -14,8 +14,8 @@ from odoo.addons.chantrea_pharmacie_banque.models.releve import fuseau_de
 from odoo.addons.chantrea_pharmacie_pos.tests.common import VenteCaisseCase
 
 
-@tagged("post_install", "-at_install", "chantrea")
-class TestReleve(VenteCaisseCase):
+class ReleveCase(VenteCaisseCase):
+    """Moyens KHQR de Phnom Penh, ventes payées par KHQR et relevé importé par un manager."""
 
     @classmethod
     def setUpClass(cls):
@@ -51,6 +51,11 @@ class TestReleve(VenteCaisseCase):
             "fichier": base64.b64encode(texte.encode()), "nom_fichier": "aba.csv"})
         releve.action_importer()
         return releve
+
+
+
+@tagged("post_install", "-at_install", "chantrea")
+class TestReleve(ReleveCase):
 
     def test_paiements_retrouves_et_manquants(self):
         par_reference = self.vente_khqr(10, reference="a1b2c3d4e5f6a7b8c9d0", il_y_a=timedelta(hours=5))

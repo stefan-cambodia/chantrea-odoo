@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 17:13+0000\n"
+"POT-Creation-Date: 2026-12-14 11:55+0000\n"
 "PO-Revision-Date: 2026-12-12 17:13+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -19,15 +19,20 @@ msgstr ""
 #. module: chantrea_pharmacie_banque
 #. odoo-python
 #: code:addons/chantrea_pharmacie_banque/models/releve.py:0
-msgid "%(count)s bank line(s) imported from %(file)s."
-msgstr "បន្ទាត់ធនាគារ %(count)s ត្រូវបាននាំចូលពី %(file)s។"
+msgid "%(count)s bank line(s) imported from %(file)s (SHA-256 %(hash)s)."
+msgstr "បន្ទាត់ធនាគារ %(count)s ត្រូវបាននាំចូលពី %(file)s (SHA-256 %(hash)s)។"
 
 #. module: chantrea_pharmacie_banque
 #. odoo-python
 #: code:addons/chantrea_pharmacie_banque/models/releve.py:0
 msgid "%(methods)s: not a KHQR payment method of a till of %(pharmacy)s."
-msgstr ""
-"%(methods)s៖ មិនមែនជាវិធីបង់ប្រាក់ KHQR នៃម៉ាស៊ីនគិតលុយរបស់ %(pharmacy)s ទេ។"
+msgstr "%(methods)s៖ មិនមែនជាវិធីបង់ប្រាក់ KHQR នៃម៉ាស៊ីនគិតលុយរបស់ %(pharmacy)s ទេ។"
+
+#. module: chantrea_pharmacie_banque
+#. odoo-python
+#: code:addons/chantrea_pharmacie_banque/models/releve.py:0
+msgid "%(what)s, explanation by %(user)s: « %(old)s » → « %(new)s »."
+msgstr "%(what)s ការពន្យល់ដោយ %(user)s៖ « %(old)s » → « %(new)s »។"
 
 #. module: chantrea_pharmacie_banque
 #. odoo-python
@@ -44,8 +49,7 @@ msgstr "ប្រាក់ចូលធនាគារ %s គ្មានកា�
 #. module: chantrea_pharmacie_banque
 #: model:ir.model.fields,help:chantrea_pharmacie_banque.field_chantrea_releve_format__tolerance_minutes
 msgid "A payment and a bank line of the same amount match within this time."
-msgstr ""
-"ការបង់ប្រាក់ និងបន្ទាត់ធនាគារដែលមានចំនួនដូចគ្នា ត្រូវគ្នាក្នុងរយៈពេលនេះ។"
+msgstr "ការបង់ប្រាក់ និងបន្ទាត់ធនាគារដែលមានចំនួនដូចគ្នា ត្រូវគ្នាក្នុងរយៈពេលនេះ។"
 
 #. module: chantrea_pharmacie_banque
 #: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve__message_needaction
@@ -74,6 +78,12 @@ msgid "Amount column"
 msgstr "ជួរឈរចំនួនទឹកប្រាក់"
 
 #. module: chantrea_pharmacie_banque
+#. odoo-python
+#: code:addons/chantrea_pharmacie_banque/models/releve.py:0
+msgid "An imported statement cannot be deleted: it keeps the bank files and the payments missing from them."
+msgstr "របាយការណ៍ធនាគារដែលបាននាំចូលរួច មិនអាចលុបបានទេ៖ វារក្សាទុកឯកសាររបស់ធនាគារ និងការបង់ប្រាក់ដែលខ្វះពីឯកសារទាំងនោះ។"
+
+#. module: chantrea_pharmacie_banque
 #: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve__message_attachment_count
 msgid "Attachment Count"
 msgstr "ចំនួនឯកសារភ្ជាប់"
@@ -92,6 +102,12 @@ msgstr "ធនាគារ"
 #: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve__format_id
 msgid "Bank format"
 msgstr "ទម្រង់ធនាគារ"
+
+#. module: chantrea_pharmacie_banque
+#. odoo-python
+#: code:addons/chantrea_pharmacie_banque/models/releve.py:0
+msgid "Bank line of %(amount)s %(currency)s on %(day)s"
+msgstr "បន្ទាត់ធនាគារ %(amount)s %(currency)s ថ្ងៃ %(day)s"
 
 #. module: chantrea_pharmacie_banque
 #: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve__ligne_ids
@@ -128,8 +144,7 @@ msgstr "សាខា"
 #: model:ir.model.fields,help:chantrea_pharmacie_banque.field_chantrea_releve__company_id
 #: model:ir.model.fields,help:chantrea_pharmacie_banque.field_chantrea_releve_ligne__company_id
 #: model:ir.model.fields,help:chantrea_pharmacie_banque.field_chantrea_releve_manquant__company_id
-msgid ""
-"Branch of the company that runs this pharmacy. Created with the pharmacy."
+msgid "Branch of the company that runs this pharmacy. Created with the pharmacy."
 msgstr "សាខារបស់ក្រុមហ៊ុនដែលដំណើរការឱសថស្ថាននេះ។ បង្កើតជាមួយឱសថស្ថាន។"
 
 #. module: chantrea_pharmacie_banque
@@ -270,13 +285,7 @@ msgid ""
 "               KHQR payment of the tills is looked for on it, by its Bakong reference, else by amount and time.\n"
 "               Payments missing from the statement, and money received without a till payment, are shown here and\n"
 "               on the dashboard."
-msgstr ""
-"នាំចេញរបាយការណ៍នៃគណនី Bakong របស់ឱសថស្ថានពីធនាគារជា CSV រួចនាំចូលនៅទីនេះ៖ "
-"ការបង់ប្រាក់ KHQR នីមួយៗនៃម៉ាស៊ីនគិតលុយត្រូវស្វែងរកនៅលើវា តាមលេខយោង Bakong "
-"បើមិនដូច្នោះទេ តាមចំនួនទឹកប្រាក់ និងម៉ោង។ "
-"ការបង់ប្រាក់ដែលមិនមាននៅក្នុងរបាយការណ៍ "
-"និងប្រាក់ទទួលបានដោយគ្មានការបង់ប្រាក់នៅម៉ាស៊ីនគិតលុយ ត្រូវបង្ហាញនៅទីនេះ "
-"និងនៅលើផ្ទាំងគ្រប់គ្រង។"
+msgstr "នាំចេញរបាយការណ៍នៃគណនី Bakong របស់ឱសថស្ថានពីធនាគារជា CSV រួចនាំចូលនៅទីនេះ៖ ការបង់ប្រាក់ KHQR នីមួយៗនៃម៉ាស៊ីនគិតលុយត្រូវស្វែងរកនៅលើវា តាមលេខយោង Bakong បើមិនដូច្នោះទេ តាមចំនួនទឹកប្រាក់ និងម៉ោង។ ការបង់ប្រាក់ដែលមិនមាននៅក្នុងរបាយការណ៍ និងប្រាក់ទទួលបានដោយគ្មានការបង់ប្រាក់នៅម៉ាស៊ីនគិតលុយ ត្រូវបង្ហាញនៅទីនេះ និងនៅលើផ្ទាំងគ្រប់គ្រង។"
 
 #. module: chantrea_pharmacie_banque
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_banque.format_view_form
@@ -390,11 +399,8 @@ msgstr "វិធីបង់ប្រាក់ KHQR"
 
 #. module: chantrea_pharmacie_banque
 #: model:ir.model.fields,help:chantrea_pharmacie_banque.field_chantrea_releve__methode_ids
-msgid ""
-"KHQR payment methods of the tills of this pharmacy paid into this bank "
-"account."
-msgstr ""
-"វិធីបង់ប្រាក់ KHQR នៃម៉ាស៊ីនគិតលុយរបស់ឱសថស្ថាននេះ ដែលចូលគណនីធនាគារនេះ។"
+msgid "KHQR payment methods of the tills of this pharmacy paid into this bank account."
+msgstr "វិធីបង់ប្រាក់ KHQR នៃម៉ាស៊ីនគិតលុយរបស់ឱសថស្ថាននេះ ដែលចូលគណនីធនាគារនេះ។"
 
 #. module: chantrea_pharmacie_banque
 #: model:ir.model,name:chantrea_pharmacie_banque.model_chantrea_releve_manquant
@@ -442,10 +448,8 @@ msgstr "បន្ទាត់ %(line)s៖ មិនស្គាល់រូប�
 #. module: chantrea_pharmacie_banque
 #. odoo-python
 #: code:addons/chantrea_pharmacie_banque/models/format_releve.py:0
-msgid ""
-"Line %(line)s: date « %(value)s » not understood (formats: %(formats)s)."
-msgstr ""
-"បន្ទាត់ %(line)s៖ មិនយល់កាលបរិច្ឆេទ « %(value)s » (ទម្រង់៖ %(formats)s)។"
+msgid "Line %(line)s: date « %(value)s » not understood (formats: %(formats)s)."
+msgstr "បន្ទាត់ %(line)s៖ មិនយល់កាលបរិច្ឆេទ « %(value)s » (ទម្រង់៖ %(formats)s)។"
 
 #. module: chantrea_pharmacie_banque
 #: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve_format__lignes_ignorees
@@ -483,12 +487,15 @@ msgid "Messages"
 msgstr "សារ"
 
 #. module: chantrea_pharmacie_banque
+#. odoo-python
+#: code:addons/chantrea_pharmacie_banque/models/releve.py:0
+msgid "Missing payment of %(amount)s %(currency)s (%(sale)s)"
+msgstr "ការបង់ប្រាក់ដែលខ្វះ %(amount)s %(currency)s (%(sale)s)"
+
+#. module: chantrea_pharmacie_banque
 #: model:ir.model.fields,help:chantrea_pharmacie_banque.field_chantrea_releve_format__col_montant
-msgid ""
-"Money received. Lines with no amount, or a negative one (money out), are "
-"skipped."
-msgstr ""
-"ប្រាក់ទទួលបាន។ បន្ទាត់គ្មានចំនួនទឹកប្រាក់ ឬអវិជ្ជមាន (ប្រាក់ចេញ) ត្រូវរំលង។"
+msgid "Money received. Lines with no amount, or a negative one (money out), are skipped."
+msgstr "ប្រាក់ទទួលបាន។ បន្ទាត់គ្មានចំនួនទឹកប្រាក់ ឬអវិជ្ជមាន (ប្រាក់ចេញ) ត្រូវរំលង។"
 
 #. module: chantrea_pharmacie_banque
 #. odoo-python
@@ -567,12 +574,8 @@ msgstr "ការទូទាត់នៅចំណុចលក់"
 
 #. module: chantrea_pharmacie_banque
 #: model:ir.model.fields,help:chantrea_pharmacie_banque.field_chantrea_releve_format__formats_date
-msgid ""
-"Python formats tried in turn, separated by |. A format with an hour lets a "
-"payment be found by its time; without one, by its day."
-msgstr ""
-"ទម្រង់ Python សាកល្បងម្តងមួយៗ បំបែកដោយ |។ ទម្រង់ដែលមានម៉ោង "
-"អាចរកការបង់ប្រាក់តាមម៉ោង បើគ្មានម៉ោង តាមថ្ងៃ។"
+msgid "Python formats tried in turn, separated by |. A format with an hour lets a payment be found by its time; without one, by its day."
+msgstr "ទម្រង់ Python សាកល្បងម្តងមួយៗ បំបែកដោយ |។ ទម្រង់ដែលមានម៉ោង អាចរកការបង់ប្រាក់តាមម៉ោង បើគ្មានម៉ោង តាមថ្ងៃ។"
 
 #. module: chantrea_pharmacie_banque
 #: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve_ligne__reference
@@ -652,8 +655,20 @@ msgstr "ឯកសារធំពេក (យ៉ាងច្រើន 5 MB)។"
 #. module: chantrea_pharmacie_banque
 #. odoo-python
 #: code:addons/chantrea_pharmacie_banque/models/format_releve.py:0
+msgid "The time difference allowed is at most %s minutes (one day)."
+msgstr "គម្លាតពេលវេលាដែលអនុញ្ញាត យ៉ាងច្រើន %s នាទី (មួយថ្ងៃ)។"
+
+#. module: chantrea_pharmacie_banque
+#. odoo-python
+#: code:addons/chantrea_pharmacie_banque/models/format_releve.py:0
 msgid "These numbers cannot be negative."
 msgstr "លេខទាំងនេះមិនអាចអវិជ្ជមានបានទេ។"
+
+#. module: chantrea_pharmacie_banque
+#. odoo-python
+#: code:addons/chantrea_pharmacie_banque/models/format_releve.py:0
+msgid "This bank format is used by the statements of pharmacies you do not manage: create your own format instead."
+msgstr "ទម្រង់ធនាគារនេះ ត្រូវបានប្រើដោយរបាយការណ៍របស់ឱសថស្ថានដែលអ្នកមិនបានគ្រប់គ្រង៖ សូមបង្កើតទម្រង់ផ្ទាល់ខ្លួនរបស់អ្នកជំនួសវិញ។"
 
 #. module: chantrea_pharmacie_banque
 #: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve_manquant__caisse_id
@@ -684,12 +699,8 @@ msgstr "បន្ទាត់ច្រើនពេក (យ៉ាងច្រើ�
 
 #. module: chantrea_pharmacie_banque
 #: model:ir.model.fields,help:chantrea_pharmacie_banque.field_chantrea_releve_format__col_reference
-msgid ""
-"Transaction reference: the Bakong reference (hash), or its first 8 "
-"characters, finds the payment for sure."
-msgstr ""
-"លេខយោងប្រតិបត្តិការ៖ លេខយោង Bakong (hash) ឬតួអក្សរ 8 ដំបូងរបស់វា "
-"រកឃើញការបង់ប្រាក់ច្បាស់លាស់។"
+msgid "Transaction reference: the Bakong reference (hash), or its first 8 characters, finds the payment for sure."
+msgstr "លេខយោងប្រតិបត្តិការ៖ លេខយោង Bakong (hash) ឬតួអក្សរ 8 ដំបូងរបស់វា រកឃើញការបង់ប្រាក់ច្បាស់លាស់។"
 
 #. module: chantrea_pharmacie_banque
 #: model:ir.model.fields,help:chantrea_pharmacie_banque.field_chantrea_releve_format__col_devise
@@ -718,11 +729,8 @@ msgstr "អ្វីដែលបានរកឃើញ៖ បង់តាមវ�
 
 #. module: chantrea_pharmacie_banque
 #: model:ir.model.fields,help:chantrea_pharmacie_banque.field_chantrea_releve_ligne__explication
-msgid ""
-"Why this money has no till payment (bank transfer of a customer, refund…)."
-msgstr ""
-"ហេតុអ្វីប្រាក់នេះគ្មានការបង់ប្រាក់នៅម៉ាស៊ីនគិតលុយ (ការផ្ទេរប្រាក់របស់អតិថិជន"
-" ការសងប្រាក់វិញ…)។"
+msgid "Why this money has no till payment (bank transfer of a customer, refund…)."
+msgstr "ហេតុអ្វីប្រាក់នេះគ្មានការបង់ប្រាក់នៅម៉ាស៊ីនគិតលុយ (ការផ្ទេរប្រាក់របស់អតិថិជន ការសងប្រាក់វិញ…)។"
 
 #. module: chantrea_pharmacie_banque
 #: model:ir.model.fields.selection,name:chantrea_pharmacie_banque.selection__chantrea_releve_format__encodage__cp1252
