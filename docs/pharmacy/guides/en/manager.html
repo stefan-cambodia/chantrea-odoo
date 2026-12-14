@@ -74,6 +74,13 @@ closed and whether they confirmed it with their code. A difference above the lim
 filter <em>Without approval</em>. Every Monday, an employee whose refunds are above 5 % of their sales is reported to you.</p>
 <figure><img src="../captures/en/manager_remises_retours.jpg"><figcaption>Discounts and refunds.</figcaption></figure>
 <p>Cash to take to the bank: on each pharmacy record (<em>Cash to deposit</em>), and in <em>Bank deposits</em>.</p>
+<p><strong>KHQR and the bank statement:</strong> each month (or week), export from the bank, as CSV, the statement of
+each pharmacy's Bakong account. In <em>Reporting › KHQR bank statements</em>, create a statement: pharmacy, bank format,
+file, then <span class="bouton">Import and match</span>. Every KHQR payment of the tills is looked for on the statement
+(by its Bakong reference, else by amount and time). Check the two lists: <strong>Payments missing</strong> (paid at the
+till but not received by the bank: ask the cashier) and the <strong>bank lines without a till payment</strong> (a
+transfer from a customer…). Write an explanation on each one; until then they are shown on the dashboard. The columns of
+each bank are set once in <em>Configuration › Bank statement formats</em>.</p>
 
 <h2 class="chapitre">5. Buying</h2>
 <p>Pharmacists prepare the requests for quotation; <strong>only a manager confirms</strong> an order of a pharmacy
@@ -153,6 +160,9 @@ organisation refuses a sale: <span class="bouton">Refused sales</span>, then cha
 <p><em>Pharmacies › Professional customers</em>: clinics, NGOs, hotels… with their pricelist, credit limit and payment
 delay. Sales on credit are invoiced per sale or each month; reminders are sent at 15, 30 and 60 days.</p>
 <figure><img src="../captures/en/manager_clients_pros.jpg"><figcaption>Professional customers and their balance.</figcaption></figure>
+<p>Professional customers can pay their debts at any till (<span class="bouton">Settle debt</span>): the invoices
+chosen are marked paid when the till is closed, even those of another pharmacy. The payments of the last 60 days are
+on the statement of account.</p>
 <p><em>Configuration › Loyalty programs</em>: points earned at the till and the rewards.</p>
 
 <h2 class="chapitre">11. Exchange rate and tax returns</h2>

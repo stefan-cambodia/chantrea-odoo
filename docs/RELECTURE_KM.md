@@ -13,13 +13,13 @@ Les noms de pays ne sont pas listés : ils viennent du référentiel Unicode CLD
 Ordre conseillé : parties 1 et 2 d'abord (ce que chaque client voit sur ses documents
 et sur l'accueil), puis la partie 3 ; pour les pharmacies, la partie 4 (écrans du personnel).
 
-**0 / 7579 textes relus.**
+**0 / 7698 textes relus.**
 
 ## 1. Documents imprimés et pages Chantrea
 
 Libellés des devis, factures, rapports d'intervention, tickets de caisse et pages du parc matériel ; mois et format des dates écrites en khmer. À corriger dans le gabarit XML du module indiqué (les mois : `chantrea_kh/outils_km.py` ; « Free » du ticket de caisse : `chantrea_caisse/static/src/js/caisse.js`).
 
-0 / 104 textes relus.
+0 / 108 textes relus.
 
 | Statut | Khmer | Anglais | Module(s) |
 |---|---|---|---|
@@ -105,6 +105,10 @@ Libellés des devis, factures, rapports d'intervention, tickets de caisse et pag
 | ⏳ à relire | ការងារដែលបានធ្វើ | Work done | chantrea_parc, home |
 | ⏳ à relire | ហត្ថលេខាអតិថិជន | Customer's signature | chantrea_parc |
 | ⏳ à relire | មិនទាន់ចុះហត្ថលេខា | Not signed yet | chantrea_parc |
+| ⏳ à relire | ការទូទាត់បំណុល | (valeur variable : chantreaTr('Debt payment')) | chantrea_pharmacie_clients |
+| ⏳ à relire | បានបង់ | (valeur variable : chantreaTr('paid')) | chantrea_pharmacie_clients |
+| ⏳ à relire | នៅសល់ | (valeur variable : chantreaTr('still due')) | chantrea_pharmacie_clients |
+| ⏳ à relire | នៅជំពាក់សរុប | (valeur variable : chantreaTr('Still owed in total')) | chantrea_pharmacie_clients |
 | ⏳ à relire | លេខអាជ្ញាប័ណ្ណ | Licence No. | chantrea_pharmacie_pos, home |
 | ⏳ à relire | ការលើកលែង | Dispensed without prescription | chantrea_pharmacie_pos |
 | ⏳ à relire | វេជ្ជបញ្ជា | Prescription | chantrea_pharmacie_pos, home |
@@ -132,7 +136,7 @@ Libellés des devis, factures, rapports d'intervention, tickets de caisse et pag
 
 Catégories de tickets, courriels, accueil de l'espace client… À corriger dans `addons/<module>/i18n/km.po`.
 
-0 / 2741 textes relus.
+0 / 2861 textes relus.
 
 | Statut | Khmer | Anglais | Module(s) |
 |---|---|---|---|
@@ -1141,16 +1145,114 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | អ្នកប្រើប្រាស់ | User | home |
 | ⏳ à relire | លេខកូដផ្ទៀងផ្ទាត់ត្រូវបានរារាំង | Validation code blocked | home |
 | ⏳ à relire | លេខកូដផ្ទៀងផ្ទាត់ត្រូវបានរារាំង 15 នាទី បន្ទាប់ពីលេខកូដខុស 5 ដង៖ %s។ ប្រសិនបើមិនមែនជាគាត់ទេ មាននរណាម្នាក់កំពុងសាកល្បងលេខកូដរបស់គាត់។ | Validation code blocked for 15 minutes after 5 wrong codes: %s. If it was not them, someone is trying their code. | home |
+| ⏳ à relire | បន្ទាត់ធនាគារ %(count)s ត្រូវបាននាំចូលពី %(file)s។ | %(count)s bank line(s) imported from %(file)s. | home |
+| ⏳ à relire | %(methods)s៖ មិនមែនជាវិធីបង់ប្រាក់ KHQR នៃម៉ាស៊ីនគិតលុយរបស់ %(pharmacy)s ទេ។ | %(methods)s: not a KHQR payment method of a till of %(pharmacy)s. | home |
+| ⏳ à relire | ការបង់ប្រាក់ KHQR %s មិនមាននៅក្នុងរបាយការណ៍ធនាគារ | %s KHQR payment(s) not found on the bank statement | home |
+| ⏳ à relire | ប្រាក់ចូលធនាគារ %s គ្មានការបង់ប្រាក់នៅម៉ាស៊ីនគិតលុយ | %s bank receipt(s) without a till payment | home |
+| ⏳ à relire | ការបង់ប្រាក់ និងបន្ទាត់ធនាគារដែលមានចំនួនដូចគ្នា ត្រូវគ្នាក្នុងរយៈពេលនេះ។ | A payment and a bank line of the same amount match within this time. | home |
+| ⏳ à relire | ចំនួនទឹកប្រាក់ និងម៉ោង | Amount and time | home |
+| ⏳ à relire | ជួរឈរចំនួនទឹកប្រាក់ | Amount column | home |
+| ⏳ à relire | ធនាគារ | Bank | home |
+| ⏳ à relire | ទម្រង់ធនាគារ | Bank format | home |
+| ⏳ à relire | បន្ទាត់ធនាគារ | Bank lines | home |
+| ⏳ à relire | បន្ទាត់ធនាគារគ្មានការបង់ប្រាក់ | Bank lines without a payment | home |
+| ⏳ à relire | ទម្រង់របាយការណ៍ធនាគារ | Bank statement format | home |
+| ⏳ à relire | ទម្រង់របាយការណ៍ធនាគារ | Bank statement formats | home |
+| ⏳ à relire | ឯកសារ CSV | CSV file | home |
+| ⏳ à relire | អ្នកគិតលុយ | Cashier | home, pos_hr |
+| ⏳ à relire | ជ្រើសរើសឯកសារ CSV នៃរបាយការណ៍ធនាគារជាមុនសិន។ | Choose the CSV file of the bank statement first. | home |
+| ⏳ à relire | រកមិនឃើញជួរឈរ « %(column)s »។ ជួរឈរនៃឯកសារ៖ %(columns)s។ | Column « %(column)s » not found. Columns of the file: %(columns)s. | home |
+| ⏳ à relire | ជួរឈរ (ឈ្មោះដូចក្នុងឯកសារ) | Columns (names as in the file) | home |
+| ⏳ à relire | សញ្ញាក្បៀស | Comma | base_import, home |
+| ⏳ à relire | ជួរឈររូបិយប័ណ្ណ | Currency column | home |
+| ⏳ à relire | រូបិយប័ណ្ណនៃគណនី នៅពេលឯកសារគ្មានជួរឈររូបិយប័ណ្ណ។ | Currency of the account when the file has no currency column. | home |
+| ⏳ à relire | កាលបរិច្ឆេទ និងម៉ោង | Date and time | home |
+| ⏳ à relire | ជួរឈរកាលបរិច្ឆេទ | Date column | home |
+| ⏳ à relire | ទម្រង់កាលបរិច្ឆេទ | Date formats | home |
+| ⏳ à relire | ថ្ងៃ | Day | home, web |
+| ⏳ à relire | ការពិពណ៌នា | Description | account, contract, fieldservice_portal, helpdesk_mgmt, helpdesk_mgmt_timesheet, home, portal |
+| ⏳ à relire | ជួរឈរការពិពណ៌នា | Description column | home |
+| ⏳ à relire | ទទេ នៅពេលធនាគារផ្តល់តែថ្ងៃ។ | Empty when the bank gives only the day. | home |
+| ⏳ à relire | ការអ៊ិនកូដ | Encoding | home |
+| ⏳ à relire | ការពន្យល់ | Explanation | home |
+| ⏳ à relire | នាំចេញរបាយការណ៍នៃគណនី Bakong របស់ឱសថស្ថានពីធនាគារជា CSV រួចនាំចូលនៅទីនេះ៖ ការបង់ប្រាក់ KHQR នីមួយៗនៃម៉ាស៊ីនគិតលុយត្រូវស្វែងរកនៅលើវា តាមលេខយោង Bakong បើមិនដូច្នោះទេ តាមចំនួនទឹកប្រាក់ និងម៉ោង។ ការបង់ប្រាក់ដែលមិនមាននៅក្នុងរបាយការណ៍ និងប្រាក់ទទួលបានដោយគ្មានការបង់ប្រាក់នៅម៉ាស៊ីនគិតលុយ ត្រូវបង្ហាញនៅទីនេះ និងនៅលើផ្ទាំងគ្រប់គ្រង។ | Export the statement of the pharmacy's Bakong account from the bank as CSV, then import it here: every KHQR payment of the tills is looked for on it, by its Bakong reference, else by amount and time. Payments missing from the statement, and money received without a till payment, are shown here and on the dashboard. | home |
+| ⏳ à relire | ឯកសារ | File | home, web |
+| ⏳ à relire | បានរកឃើញ | Found | home |
+| ⏳ à relire | រកឃើញតាម | Found by | home |
+| ⏳ à relire | បានរកឃើញនៅលើរបាយការណ៍ក្រោយ | Found on a later statement | home |
+| ⏳ à relire | នាំចូលរបាយការណ៍ធនាគារ | Import a bank statement | home |
+| ⏳ à relire | នាំចូល និងផ្ទៀងផ្ទាត់ | Import and match | home |
+| ⏳ à relire | របាយការណ៍ធនាគារ KHQR | KHQR bank statement | home |
+| ⏳ à relire | បន្ទាត់របាយការណ៍ធនាគារ KHQR | KHQR bank statement line | home |
+| ⏳ à relire | របាយការណ៍ធនាគារ KHQR | KHQR bank statements | home |
+| ⏳ à relire | វិធីបង់ប្រាក់ KHQR | KHQR payment methods | home |
+| ⏳ à relire | វិធីបង់ប្រាក់ KHQR នៃម៉ាស៊ីនគិតលុយរបស់ឱសថស្ថាននេះ ដែលចូលគណនីធនាគារនេះ។ | KHQR payment methods of the tills of this pharmacy paid into this bank account. | home |
+| ⏳ à relire | ការបង់ប្រាក់ KHQR មិនមាននៅក្នុងរបាយការណ៍ធនាគារ | KHQR payment missing from the bank statement | home |
+| ⏳ à relire | ការបង់ប្រាក់ KHQR មិនមាននៅក្នុងរបាយការណ៍ | KHQR payment(s) missing from the statement | home |
+| ⏳ à relire | បន្ទាត់ %(line)s៖ មិនយល់ចំនួនទឹកប្រាក់ « %(value)s »។ | Line %(line)s: amount « %(value)s » not understood. | home |
+| ⏳ à relire | បន្ទាត់ %(line)s៖ មិនស្គាល់រូបិយប័ណ្ណ « %(value)s » (USD ឬ KHR)។ | Line %(line)s: currency « %(value)s » unknown (USD or KHR). | home |
+| ⏳ à relire | បន្ទាត់ %(line)s៖ មិនយល់កាលបរិច្ឆេទ « %(value)s » (ទម្រង់៖ %(formats)s)។ | Line %(line)s: date « %(value)s » not understood (formats: %(formats)s). | home |
+| ⏳ à relire | បន្ទាត់មុនក្បាល | Lines before the header | home |
+| ⏳ à relire | បន្ទាត់នៃឯកសារត្រូវរំលង មុនបន្ទាត់ដែលមានឈ្មោះជួរឈរ។ | Lines of the file to skip before the line with the column names. | home |
+| ⏳ à relire | ផ្ទៀងផ្ទាត់ម្តងទៀត | Match again | home |
+| ⏳ à relire | បានផ្ទៀងផ្ទាត់ | Matched | home |
+| ⏳ à relire | ការផ្ទៀងផ្ទាត់ | Matching | home |
+| ⏳ à relire | ប្រាក់ទទួលបាន។ បន្ទាត់គ្មានចំនួនទឹកប្រាក់ ឬអវិជ្ជមាន (ប្រាក់ចេញ) ត្រូវរំលង។ | Money received. Lines with no amount, or a negative one (money out), are skipped. | home |
+| ⏳ à relire | គ្មានប្រាក់ទទួលបាននៅក្នុងឯកសារនេះទេ។ | No money received in this file. | home |
+| ⏳ à relire | ចំនួនបន្ទាត់ធនាគារ | Number of bank lines | home |
+| ⏳ à relire | ចំនួនការបង់ប្រាក់ដែលបាត់ | Number of payments missing | home |
+| ⏳ à relire | លេខ | Numbers | home |
+| ⏳ à relire | មានតែអ្នកគ្រប់គ្រងឱសថស្ថានទេ ដែលនាំចូល និងផ្ទៀងផ្ទាត់របាយការណ៍ធនាគារ។ | Only a pharmacies manager imports and matches bank statements. | home |
+| ⏳ à relire | ការបង់ប្រាក់ដែលបាត់ | Payments missing | home |
+| ⏳ à relire | រយៈពេល | Period | account, home |
+| ⏳ à relire | ទម្រង់ Python សាកល្បងម្តងមួយៗ បំបែកដោយ /។ ទម្រង់ដែលមានម៉ោង អាចរកការបង់ប្រាក់តាមម៉ោង បើគ្មានម៉ោង តាមថ្ងៃ។ | Python formats tried in turn, separated by /. A format with an hour lets a payment be found by its time; without one, by its day. | home |
+| ⏳ à relire | លេខយោង | Reference | home |
+| ⏳ à relire | ជួរឈរលេខយោង | Reference column | home |
+| ⏳ à relire | ដាក់របាយការណ៍ជាសេចក្តីព្រាងវិញ មុនពេលកែប្រែ។ | Reset the statement to draft before changing it. | home |
+| ⏳ à relire | ដាក់ជាសេចក្តីព្រាងវិញ | Reset to draft | home |
+| ⏳ à relire | ការលក់ | Sale | account, home |
+| ⏳ à relire | សញ្ញាចុចក្បៀស | Semicolon | base_import, home |
+| ⏳ à relire | សញ្ញាបំបែក | Separator | home |
+| ⏳ à relire | របាយការណ៍ | Statement | home |
+| ⏳ à relire | បុគ្គលិកដែលប្រើម៉ាស៊ីនគិតលុយ។ | The employee who uses the cash register. | home, pos_hr |
+| ⏳ à relire | ឯកសារទទេ។ | The file is empty. | home |
+| ⏳ à relire | ឯកសារធំពេក (យ៉ាងច្រើន 5 MB)។ | The file is too big (5 MB at most). | home |
+| ⏳ à relire | លេខទាំងនេះមិនអាចអវិជ្ជមានបានទេ។ | These numbers cannot be negative. | home |
+| ⏳ à relire | ម៉ាស៊ីនគិតលុយ | Till | home |
+| ⏳ à relire | ការបង់ប្រាក់នៅម៉ាស៊ីនគិតលុយ | Till payment | home |
+| ⏳ à relire | គម្លាតម៉ោងដែលអនុញ្ញាត (នាទី) | Time difference allowed (minutes) | home |
+| ⏳ à relire | ដល់ | To | home |
+| ⏳ à relire | បន្ទាត់ច្រើនពេក (យ៉ាងច្រើន %s)៖ នាំចូលរបាយការណ៍ម្តងមួយខែ។ | Too many lines (%s at most): import the statement month by month. | home |
+| ⏳ à relire | លេខយោងប្រតិបត្តិការ៖ លេខយោង Bakong (hash) ឬតួអក្សរ 8 ដំបូងរបស់វា រកឃើញការបង់ប្រាក់ច្បាស់លាស់។ | Transaction reference: the Bakong reference (hash), or its first 8 characters, finds the payment for sure. | home |
+| ⏳ à relire | USD ឬ KHR។ ទទេ៖ បន្ទាត់នីមួយៗជារូបិយប័ណ្ណខាងក្រោម។ | USD or KHR. Empty: every line is in the currency below. | home |
+| ⏳ à relire | សារពីគេហទំព័រ | Website Messages | home |
+| ⏳ à relire | ប្រវត្តិទំនាក់ទំនងតាមគេហទំព័រ | Website communication history | home |
+| ⏳ à relire | អ្វីដែលបានរកឃើញ៖ បង់តាមវិធីផ្សេង សងប្រាក់អតិថិជនវិញ កំហុសធនាគារ… | What was found: paid another way, customer refunded, bank error… | home |
+| ⏳ à relire | ហេតុអ្វីប្រាក់នេះគ្មានការបង់ប្រាក់នៅម៉ាស៊ីនគិតលុយ (ការផ្ទេរប្រាក់របស់អតិថិជន ការសងប្រាក់វិញ…)។ | Why this money has no till payment (bank transfer of a customer, refund…). | home |
+| ⏳ à relire | មានការបង់ប្រាក់ដែលបាត់ | With payments missing | home |
+| ⏳ à relire | មានម៉ោង | With time | home |
+| ⏳ à relire | បន្ទាត់ធនាគារគ្មានការបង់ប្រាក់នៅម៉ាស៊ីនគិតលុយ | bank line(s) without a till payment | home |
+| ⏳ à relire | បន្ទាត់ធនាគារបានរកឃើញនៅម៉ាស៊ីនគិតលុយ | bank lines found at the tills | home |
+| ⏳ à relire | ក្នុងចំណោម | of | home |
 | ⏳ à relire | %(amount)s ជាឥណទាន ច្រើនជាងអ្វីដែល %(name)s បានយល់ព្រម (%(approved)s)។ | %(amount)s on credit, more than what %(name)s approved (%(approved)s). | home |
+| ⏳ à relire | %(amount)s ត្រូវបានដកចេញពីគណនីរបស់ %(customer)s ក្នុងការលក់ដែលមិនមែនជាការទូទាត់បំណុល។ | %(amount)s taken off the account of %(customer)s in a sale that is not a debt payment. | home |
+| ⏳ à relire | %s មិនមែនជាអតិថិជនអាជីពទេ៖ គ្មានបំណុលត្រូវទូទាត់នៅម៉ាស៊ីនគិតលុយទេ។ | %s is not a professional customer: there is no debt to settle at the till. | home |
 | ⏳ à relire | %s មិនមានសិទ្ធិទិញជាឥណទានទេ៖ មានតែអតិថិជនអាជីព ដែលមានដែនកំណត់ឥណទាន កំណត់ដោយអ្នកគ្រប់គ្រងឱសថស្ថាន។ | %s is not allowed credit: only professional customers with a credit limit, set by a pharmacies manager. | home |
+| ⏳ à relire | %s មិនជំពាក់អ្វីទេ។ | %s owes nothing. | home |
 | ⏳ à relire | ជូនចំពោះអតិថិជន វិក្កយបត្រមួយនៃគណនីរបស់អ្នកនៅឱសថស្ថានរបស់យើងបានហួសកំណត់។ សូមមើលរបាយការណ៍គណនីរបស់អ្នកដែលភ្ជាប់មកជាមួយ។ សូមអរគុណសម្រាប់ការទូទាត់ចំនួនទឹកប្រាក់ដែលហួសកំណត់ ឬទាក់ទងមកយើងខ្ញុំប្រសិនបើមានអ្វីមិនច្បាស់។ — | Dear customer, An invoice of your account with our pharmacies is overdue. Please find your statement of account attached. Thank you for paying the overdue amount, or for contacting us if anything is unclear. — | home |
 | ⏳ à relire | ការលក់ជាឥណទានឱ្យអតិថិជនដែលមានវិក្កយបត្រយឺតលើសពីនេះ ត្រូវការការយល់ព្រមពីឱសថការី (0៖ មិនពិនិត្យ)។ | A credit sale to a customer with an invoice overdue by more than this needs a pharmacist's approval (0: no check). | home |
+| ⏳ à relire | ការទូទាត់បំណុលត្រូវរក្សាទុកដូចដែលម៉ាស៊ីនគិតលុយបានផ្ញើ។ | A debt payment is kept as the till sent it. | home |
+| ⏳ à relire | ការទូទាត់បំណុលមិនលក់អ្វីទេ៖ បញ្ចប់វាសិន រួចលក់នៅលើវិក្កយបត្រថ្មី។ | A debt payment sells nothing: finish it, then sell on a new ticket. | home |
 | ⏳ à relire | ចំនួនទឹកប្រាក់ជាឥណទានដែលឱសថការីបានយល់ព្រម (ចុះហត្ថលេខាដោយសញ្ញាសម្គាល់)។ | Amount on credit approved by the pharmacist (signed by the token). | home |
 | ⏳ à relire | ចំនួនទឹកប្រាក់ជំពាក់ | Amount owed | home |
+| ⏳ à relire | ចំនួនទឹកប្រាក់បានបង់ | Amount paid | home |
+| ⏳ à relire | ចំនួនទឹកប្រាក់បានបង់លើបំណុល | Amount paid on the debt | home |
 | ⏳ à relire | វិក្កយបត្រមួយរបស់អតិថិជននេះហួសកាលកំណត់។ | An invoice of this customer is overdue. | home |
 | ⏳ à relire | អនុវត្តនៅម៉ាស៊ីនគិតលុយនៃឱសថស្ថាននីមួយៗ នៅពេលជ្រើសរើសអតិថិជននេះ (ដូចគ្នាគ្រប់សាខា)។ | Applied at the till of every pharmacy when this customer is chosen (the same in all branches). | home |
 | ⏳ à relire | យល់ព្រមបន្ទាប់ពី | Approval after | home |
+| ⏳ à relire | យ៉ាងច្រើន %s សម្រាប់វិក្កយបត្រដែលបានគូសធីក៖ មិនទទួលប្រាក់កក់ទុកមុនទេ។ | At most %s for the invoices ticked: no advance payment. | home |
 | ⏳ à relire | ជ្រើសរើសអតិថិជនអាជីពដែលទិញជាឥណទាន។ | Choose the professional customer who buys on credit. | home |
+| ⏳ à relire | ជ្រើសរើសអតិថិជនអាជីពដែលបង់ប្រាក់ជាមុនសិន (ប៊ូតុងអតិថិជន)។ | Choose the professional customer who pays first (Customer button). | home |
 | ⏳ à relire | គ្លីនិក | Clinic | home |
 | ⏳ à relire | គ្លីនិក អង្គការក្រៅរដ្ឋាភិបាល ក្រុមហ៊ុន និងឱសថស្ថានផ្សេងទៀត។ ផ្តល់ឱ្យពួកគេនូវតារាងតម្លៃអាជីព ដែលអនុវត្តនៅម៉ាស៊ីនគិតលុយ នៅពេលជ្រើសរើស និងដែនកំណត់ឥណទាន ដើម្បីឱ្យពួកគេទិញលើគណនីអតិថិជន។ | Clinics, NGOs, companies and other pharmacies. Give them a professional pricelist, applied at the till when they are chosen, and a credit limit to let them buy on the customer account. | home |
 | ⏳ à relire | គ្លីនិក អង្គការក្រៅរដ្ឋាភិបាល ក្រុមហ៊ុន និងឱសថស្ថានផ្សេងទៀត៖ តារាងតម្លៃផ្ទាល់ខ្លួននៅម៉ាស៊ីនគិតលុយ ហើយបើមានដែនកំណត់ឥណទាន ការលក់ជាឥណទានលើគណនីអតិថិជន។ កំណត់ដោយអ្នកគ្រប់គ្រងឱសថស្ថាន។ | Clinics, NGOs, companies and other pharmacies: their own pricelist at the till and, with a credit limit, credit sales on the customer account. Set by a pharmacies manager. | home |
@@ -1166,42 +1268,64 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | ការលក់ជាឥណទាន ដោយគ្មានការយល់ព្រមពីឱសថការី៖ %s | Credit sale without a pharmacist's approval: %s | home |
 | ⏳ à relire | ការលក់ជាឥណទាន | Credit sales | home |
 | ⏳ à relire | ការលក់ជាឥណទានសម្រាប់តែអតិថិជនអាជីពដែលមានដែនកំណត់ឥណទាន។ លើសដែនកំណត់ ឬមានវិក្កយបត្រយឺតលើសពីនេះ ឱសថការីយល់ព្រមដោយលេខកូដផ្ទៀងផ្ទាត់ (0៖ មិនពិនិត្យវិក្កយបត្រយឺត)។ | Credit sales are for professional customers with a credit limit. Above the limit, or with an invoice overdue for longer than this, a pharmacist approves with their validation code (0: no check on overdue invoices). | home |
+| ⏳ à relire | ការលក់ជាឥណទានមិនទាន់ចេញវិក្កយបត្រ | Credit sales not yet invoiced | home |
 | ⏳ à relire | ការលក់ជាឥណទានរបស់ %s មិនទាន់ចេញវិក្កយបត្រ | Credit sales of %s not invoiced | home |
 | ⏳ à relire | ចំនួនថ្ងៃយឺត | Days overdue | home |
 | ⏳ à relire | ចំនួនថ្ងៃចាប់ពីថ្ងៃផុតកំណត់នៃវិក្កយបត្រមិនទាន់បង់ចាស់ជាងគេ (0៖ គ្មានការយឺត)។ | Days since the due date of the oldest unpaid invoice (0: none overdue). | home |
+| ⏳ à relire | ការទូទាត់បំណុល | Debt payment | home |
+| ⏳ à relire | ការទូទាត់បំណុលនៅម៉ាស៊ីនគិតលុយ | Debt payment at the till | home |
+| ⏳ à relire | ការទូទាត់បំណុលសម្រាប់ %s ដែលមិនមែនជាអតិថិជនអាជីព។ | Debt payment for %s, who is not a professional customer. | home |
+| ⏳ à relire | ការទូទាត់បំណុលដែលដាក់ឈ្មោះវិក្កយបត្រ ដែលមិនមែនជាវិក្កយបត្រមិនទាន់បង់របស់ %s។ | Debt payment naming invoices that are not unpaid invoices of %s. | home |
+| ⏳ à relire | ការទូទាត់បំណុល %(amount)s ខណៈដែល %(customer)s ជំពាក់ %(owed)s៖ ប្រាក់លើសនៅសល់លើគណនីរបស់គេ។ | Debt payment of %(amount)s while %(customer)s owed %(owed)s: the rest stays on their account. | home |
+| ⏳ à relire | ការទូទាត់បំណុលគ្មានចំនួនទឹកប្រាក់។ | Debt payment of no amount. | home |
+| ⏳ à relire | បង្កាន់ដៃទូទាត់បំណុល | Debt payment receipt | home |
+| ⏳ à relire | ការទូទាត់បំណុលមានទំនិញលក់៖ ការទូទាត់បំណុលមិនលក់អ្វីទេ។ | Debt payment with items sold: a debt payment sells nothing. | home |
+| ⏳ à relire | ការទូទាត់បំណុល | Debt payments | home |
+| ⏳ à relire | បំណុលដែលបានជ្រើសរើសនៅម៉ាស៊ីនគិតលុយ | Debts chosen at the till | home |
+| ⏳ à relire | ថ្ងៃផុតកំណត់ | Due | home |
 | ⏳ à relire | រាល់ការលក់ជាឥណទាន | Each credit sale | home |
 | ⏳ à relire | រាល់ការលក់ជាឥណទាន៖ ចេញវិក្កយបត្រភ្លាម។ ប្រចាំខែ៖ នៅថ្ងៃទី១ វិក្កយបត្រមួយសម្រាប់អតិថិជន និងម៉ាស៊ីនគិតលុយនីមួយៗ សម្រាប់ការលក់ជាឥណទាននៃខែមុន។ | Each credit sale: invoiced at once. Monthly: on the 1st, one invoice per customer and till for the credit sales of the past month. | home |
 | ⏳ à relire | រាល់ការលក់ជាឥណទាន៖ វិក្កយបត្រចេញភ្លាម តាមលក្ខខណ្ឌទូទាត់របស់អតិថិជន។ ប្រចាំខែ៖ នៅថ្ងៃទី១ វិក្កយបត្រមួយសម្រាប់អតិថិជន និងម៉ាស៊ីនគិតលុយនីមួយៗ ប្រមូលការលក់ជាឥណទាននៃខែមុន។ | Each credit sale: the invoice is made at once, on the customer's payment terms. Monthly: on the 1st, one invoice per customer and till groups the credit sales of the past month. | home |
 | ⏳ à relire | រៀងរាល់ថ្ងៃ អតិថិជនអាជីពដែលមានវិក្កយបត្រយឺតតាមចំនួនថ្ងៃទាំងនេះ ទទួលបានរបាយការណ៍គណនីតាមអ៊ីមែល (បើមានអាសយដ្ឋាន) ហើយឱសថការីទទួលខុសត្រូវទទួលបានសកម្មភាព (0៖ គ្មានការរំលឹកនៅកម្រិតនេះ)។ | Each day, a professional customer with an invoice overdue by these numbers of days receives their statement of account by email (if they have an address) and the responsible pharmacist an activity (0: no reminder at this level). | home |
 | ⏳ à relire | ការរំលឹកលើកទី១ (ថ្ងៃយឺត) | First reminder (days overdue) | home |
 | ⏳ à relire | ជារូបិយប័ណ្ណរបស់ឱសថស្ថាន។ 0៖ មិនលក់ជាឥណទាន។ លើសពីនេះ ឬមានវិក្កយបត្រយឺតយូរ ការលក់ជាឥណទានត្រូវការការយល់ព្រមពីឱសថការី។ | In the currency of the pharmacies. 0: no credit sales. Above it, or with an invoice long overdue, a credit sale needs a pharmacist's approval. | home |
+| ⏳ à relire | វិក្កយបត្រ | Invoice | account, home |
 | ⏳ à relire | ចេញវិក្កយបត្រការលក់ជាឥណទាន | Invoice credit sales | home |
 | ⏳ à relire | ចេញវិក្កយបត្រឥឡូវនេះ សម្រាប់ការលក់ជាឥណទានទាំងអស់របស់អតិថិជននេះ ដែលមិនទាន់ចេញវិក្កយបត្រ? | Invoice now all the credit sales of this customer not yet invoiced? | home |
 | ⏳ à relire | វិក្កយបត្រយឺត %(days)s ថ្ងៃ។ របាយការណ៍ %(sent)s ។ ទូរស័ព្ទទៅអតិថិជន។ | Invoice overdue by %(days)s days. Statement %(sent)s; call the customer. | home |
 | ⏳ à relire | វិក្កយបត្រយឺត %s ថ្ងៃ។ | Invoice overdue by %s days. | home |
 | ⏳ à relire | វិក្កយបត្រ | Invoices | account, home |
+| ⏳ à relire | វិក្កយបត្របានជ្រើសរើសនៅម៉ាស៊ីនគិតលុយ ចាស់ជាងគេមុន (0៖ ការលក់ជាឥណទានមិនទាន់ចេញវិក្កយបត្រ)។ | Invoices chosen at the till, oldest first (0: credit sales not yet invoiced). | home |
+| ⏳ à relire | វិក្កយបត្របានបង់ | Invoices paid | home |
 | ⏳ à relire | ការចេញវិក្កយបត្រការលក់ជាឥណទាន | Invoicing of credit sales | home |
+| ⏳ à relire | បន្ទាត់ទិន្នានុប្បវត្តិ | Journal Item | home |
 | ⏳ à relire | ការរំលឹកចុងក្រោយ | Last reminder | home |
 | ⏳ à relire | ការរំលឹកចុងក្រោយ (ថ្ងៃយឺត) | Last reminder (days overdue) | home |
 | ⏳ à relire | ផ្ទុកដោយម៉ាស៊ីនគិតលុយនៃឱសថស្ថាន ហើយអនុវត្តនៅពេលជ្រើសរើសអតិថិជនអាជីពដែលមានវា (ផ្ទាំងលក់ និងទិញ របស់អតិថិជន តារាងតម្លៃអាជីព)។ មិនផ្តល់ជូនអតិថិជនផ្សេងទៀតទេ។ | Loaded by the pharmacy tills and applied when a professional customer who has it (Sales & Purchase tab of the customer, Professional pricelist) is chosen. Not offered to other customers. | home |
 | ⏳ à relire | ប្រចាំខែ វិក្កយបត្រមួយក្នុងមួយអតិថិជន | Monthly, one invoice per customer | home |
 | ⏳ à relire | អង្គការក្រៅរដ្ឋាភិបាល | NGO | home |
+| ⏳ à relire | អេក្រង់បន្ទាប់៖ ទទួលប្រាក់ (សាច់ប្រាក់ ឬ KHQR)។ វិក្កយបត្រត្រូវបានកត់ថាបានបង់ នៅពេលបិទម៉ាស៊ីនគិតលុយ។ | Next screen: take the money (cash or KHQR). The invoices are marked paid when the till is closed. | home |
 | ⏳ à relire | គ្មានការលក់ជាឥណទានត្រូវចេញវិក្កយបត្រទេ។ | No credit sale to invoice. | home |
 | ⏳ à relire | មិនទាន់មានអតិថិជនអាជីពនៅឡើយ | No professional customer yet | home |
 | ⏳ à relire | ជាឥណទាន | On credit | home |
 | ⏳ à relire | មានតែអ្នកគ្រប់គ្រងឱសថស្ថានទេ ដែលអាចចេញវិក្កយបត្រការលក់ជាឥណទាន។ | Only a pharmacies manager can invoice the credit sales. | home |
 | ⏳ à relire | មានតែអ្នកគ្រប់គ្រងឱសថស្ថានទេ ដែលអាចកំណត់អតិថិជនអាជីព ឬដែនកំណត់ឥណទានរបស់វា។ | Only a pharmacies manager can set a professional customer or its credit limit. | home |
+| ⏳ à relire | មានតែអ្នកប្រើម៉ាស៊ីនគិតលុយទេ ដែលអាចទូទាត់បំណុលរបស់អតិថិជន។ | Only till users can settle a customer's debt. | home |
 | ⏳ à relire | ផ្សេងៗ | Other | account, home |
 | ⏳ à relire | វិក្កយបត្រយឺត៖ យល់ព្រមបន្ទាប់ពី (ថ្ងៃ) | Overdue invoices: approval after (days) | home |
+| ⏳ à relire | បង់ឥឡូវនេះ | Paid now | home |
 | ⏳ à relire | ផ្នែកនៃការលក់ដែលបង់លើគណនីអតិថិជន។ | Part of the sale paid on the customer account. | home |
 | ⏳ à relire | ការរំលឹកការទូទាត់ %(level)s៖ %(customer)s | Payment reminder %(level)s: %(customer)s | home |
 | ⏳ à relire | ការរំលឹកការទូទាត់ | Payment reminders | home |
 | ⏳ à relire | ការរំលឹកដែលបានផ្ញើសម្រាប់វិក្កយបត្រយឺតបច្ចុប្បន្ន (0៖ គ្មាន)។ | Payment reminders sent for the current overdue invoices (0: none). | home |
+| ⏳ à relire | ការបង់ប្រាក់ នៅម៉ាស៊ីនគិតលុយ នូវវិក្កយបត្រ ឬការលក់ជាឥណទានរបស់អតិថិជនអាជីព៖ គ្មានទំនិញលក់ទេ។ | Payment, at the till, of invoices or credit sales of a professional customer: no item sold. | home |
 | ⏳ à relire | ឱសថស្ថាន៖ វិក្កយបត្រប្រចាំខែនៃការលក់ជាឥណទាន | Pharmacies: monthly invoices of credit sales | home |
 | ⏳ à relire | ឱសថស្ថាន៖ ការរំលឹកការទូទាត់របស់អតិថិជនអាជីព | Pharmacies: payment reminders of professional customers | home |
 | ⏳ à relire | ឱសថការីដែលបានយល់ព្រមការលក់ជាឥណទានលើសដែនកំណត់របស់អតិថិជន ឬមានវិក្កយបត្រយឺតយូរ។ | Pharmacist who approved a credit sale above the customer's limit or with an invoice long overdue. | home |
 | ⏳ à relire | ការកំណត់រចនាសម្ព័ន្ធម៉ាស៊ីនគិតលុយ | Point of Sale Configuration | home |
 | ⏳ à relire | ការបញ្ជាទិញនៅម៉ាស៊ីនគិតលុយ | Point of Sale Orders | home |
+| ⏳ à relire | វិធីបង់ប្រាក់នៃចំណុចលក់ | Point of Sale Payment Methods | home |
+| ⏳ à relire | វគ្គនៃចំណុចលក់ | Point of Sale Session | home |
 | ⏳ à relire | តារាងតម្លៃ | Pricelist | home, loyalty |
 | ⏳ à relire | អតិថិជនអាជីព | Professional customer | home |
 | ⏳ à relire | អតិថិជនអាជីពដែលមានដែនកំណត់ឥណទាន (លើក្រុមហ៊ុននៃទំនាក់ទំនង)។ | Professional customer with a credit limit (on the company of a contact). | home |
@@ -1213,14 +1337,27 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | កម្រិតការរំលឹក | Reminder level | home |
 | ⏳ à relire | ការលក់ជាឥណទានឱ្យ %s ដែលមិនមានសិទ្ធិទិញជាឥណទាន។ | Sale on credit to %s, who is not allowed credit. | home |
 | ⏳ à relire | ការរំលឹកលើកទី២ (ថ្ងៃយឺត) | Second reminder (days overdue) | home |
+| ⏳ à relire | ទូទាត់បំណុល | Settle a debt | home |
+| ⏳ à relire | ទូទាត់បំណុលលើវិក្កយបត្រទទេ៖ បើកវិក្កយបត្រថ្មីជាមុនសិន។ | Settle a debt on an empty ticket: open a new ticket first. | home |
+| ⏳ à relire | ទូទាត់បំណុល | Settle debt | home |
 | ⏳ à relire | របាយការណ៍គណនី | Statement of account | home |
 | ⏳ à relire | របាយការណ៍គណនី – {{ object.name }} | Statement of account – {{ object.name }} | home |
+| ⏳ à relire | នៅជំពាក់ | Still due | home |
+| ⏳ à relire | ទទួលប្រាក់ | Take the payment | home |
+| ⏳ à relire | ម៉ាស៊ីនគិតលុយគ្មានអ៊ីនធឺណិត៖ បំណុលត្រូវអានពីម៉ាស៊ីនមេ ទូទាត់វានៅពេលបណ្តាញមកវិញ។ | The till is offline: debts are read on the server, settle them once the network is back. | home |
 | ⏳ à relire | ម៉ាស៊ីនគិតលុយគ្មានអ៊ីនធឺណិត៖ មិនអាចពិនិត្យបំណុលរបស់អតិថិជនបានទេ។ | The till is offline: the customer's debt cannot be checked. | home |
 | ⏳ à relire | ការលក់នេះលើសដែនកំណត់ឥណទានរបស់អតិថិជន។ | This sale goes over the customer's credit limit. | home |
+| ⏳ à relire | ម៉ាស៊ីនគិតលុយនេះគ្មានវិធីបង់ប្រាក់ « គណនីអតិថិជន » ទេ។ | This till has no « Customer Account » payment method. | home |
+| ⏳ à relire | ម៉ាស៊ីនគិតលុយនេះមិនមែនជារបស់ឱសថស្ថានរបស់អ្នកទេ។ | This till is not one of your pharmacies. | home |
+| ⏳ à relire | គូសធីកវិក្កយបត្រយ៉ាងហោចណាស់មួយ។ | Tick at least one invoice. | home |
+| ⏳ à relire | វាយបញ្ចូលចំនួនទឹកប្រាក់ដែលអតិថិជនបង់។ | Type the amount the customer pays. | home |
 | ⏳ à relire | សមតុល្យមិនទាន់បង់នៃគណនីអតិថិជននៅគ្រប់ឱសថស្ថាន បូកការលក់ជាឥណទាននៃវគ្គដែលមិនទាន់បិទ។ | Unpaid balance of the customer account in every pharmacy, plus the credit sales of sessions not yet closed. | home |
 | ⏳ à relire | អតិថិជនដើរចូល | a walk-in customer | home |
+| ⏳ à relire | យ៉ាងច្រើន | at most | home |
+| ⏳ à relire | ថ្ងៃ | d | home |
 | ⏳ à relire | ថ្ងៃយឺត | days overdue | home |
 | ⏳ à relire | មិនបានផ្ញើ (គ្មានអ៊ីមែល) | not sent (no email) | home |
+| ⏳ à relire | ជំពាក់នៅគ្រប់ឱសថស្ថាន | owed in all pharmacies | home |
 | ⏳ à relire | បានផ្ញើតាមអ៊ីមែល | sent by email | home |
 | ⏳ à relire | %(file)s ជារបស់ឯកសារផ្សេង៖ សូមផ្ទុកឯកសារនេះឡើងម្ដងទៀតនៅលើ %(name)s។ | %(file)s belongs to another document: upload the file again on %(name)s. | home |
 | ⏳ à relire | %(name)s រួចរាល់ហើយ៖ %(amount)s និងកូដ KHQR ត្រូវបានផ្ញើទៅអ្នកជំងឺ។ | %(name)s is ready: %(amount)s and the KHQR code are sent to the patient. | home |
@@ -1363,7 +1500,6 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | ការបញ្ជាទិញពីចម្ងាយ៖ សារ Telegram និងការបង់ប្រាក់ KHQR | Remote orders: Telegram messages and KHQR payments | home |
 | ⏳ à relire | ការបញ្ជាទិញពីចម្ងាយ៖ ការរំលឹក | Remote orders: reminders | home |
 | ⏳ à relire | ស្នើសុំ | Request | home |
-| ⏳ à relire | ការលក់ | Sale | account, home |
 | ⏳ à relire | ច្បាប់ដូចនៅបញ្ជរ | Same rules as at the counter | home |
 | ⏳ à relire | រក្សាទុកការរៀបចំនៃ %s ហើយផ្ញើចំនួនទឹកប្រាក់ទៅអ្នកជំងឺឬ? | Save the preparation of %s and send the amount to the patient? | home |
 | ⏳ à relire | ផ្ញើ | Send | account, home, mail, portal, sale |
@@ -1454,11 +1590,9 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | ចម្លងសប្តាហ៍មួយទៅសប្តាហ៍បន្ទាប់ដោយ « ចម្លងសប្តាហ៍មួយ » រួចពិនិត្យថាមានឱសថការីតាមផែនការពេញម៉ោងបើក ដោយ « ការគ្របដណ្តប់ដោយឱសថការី »។ | Copy a week to the next one with « Copy a week », then check that a pharmacist is planned during all the opening hours with « Pharmacist coverage ». | home |
 | ⏳ à relire | ចម្លងសប្តាហ៍នៃ | Copy the week of | home |
 | ⏳ à relire | មានកាលបរិច្ឆេទ %(time)s នៅពេលមានឱសថការីចុះវត្តមាន ប៉ុន្តែបានទទួលនៅពេលក្រោយ នៅពេលគ្មានឱសថការីណាម្នាក់ចុះវត្តមាន៖ បានលក់ពេលគ្មានអ៊ីនធឺណិត ឬដាក់កាលបរិច្ឆេទថយក្រោយ ត្រូវបញ្ជាក់ (%(products)s)។ | Dated %(time)s, when a pharmacist was checked in, but received later when none was: sold offline or backdated, to confirm (%(products)s). | home |
-| ⏳ à relire | ថ្ងៃ | Day | home, web |
 | ⏳ à relire | ថ្ងៃធ្វើការ | Days worked | home |
 | ⏳ à relire | បុគ្គលិក | Employees | home, hr |
 | ⏳ à relire | ទទេ៖ នៅតែគ្មានឱសថការី។ | Empty: still without a pharmacist. | home |
-| ⏳ à relire | ការពន្យល់ | Explanation | home |
 | ⏳ à relire | ម៉ោងបន្ថែម | Extra hours | home, hr_attendance |
 | ⏳ à relire | ផ្អែកលើវត្តមាន និងវេនប្រចាំខែ។ មិនគណនាប្រាក់ខែទេ (Odoo Payroll ជាកម្មវិធី Enterprise)៖ សូមផ្តល់របាយការណ៍នេះទៅអ្នកបើកប្រាក់ខែ។ | From the attendances and the shifts of the month. No payroll is computed (Odoo Payroll is an Enterprise app): give this statement to whoever pays the salaries. | home |
 | ⏳ à relire | ម៉ោង | Hours | base, home, uom |
@@ -1516,7 +1650,6 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | បានលក់ដោយគ្មានឱសថការីចុះវត្តមាន អនុញ្ញាតដោយ %(manager)s ដោយម៉ាស៊ីនមេមិនបានផ្ទៀងផ្ទាត់លេខកូដរបស់គាត់ (គ្មានអ៊ីនធឺណិត)៖ %(products)s។ | Sold without a pharmacist checked in, allowed by %(manager)s without the server checking their validation code (offline): %(products)s. | home |
 | ⏳ à relire | បានលក់ដោយគ្មានឱសថការីចុះវត្តមាន៖ %s។ | Sold without a pharmacist checked in: %s. | home |
 | ⏳ à relire | ចាប់ផ្តើម | Start | home |
-| ⏳ à relire | របាយការណ៍ | Statement | home |
 | ⏳ à relire | ម៉ាស៊ីនចុះវត្តមាននៃឱសថស្ថានតែងតែសួរលេខ PIN របស់បុគ្គលិក។ | The attendance kiosk of a pharmacy always asks for the employee's validation code. | home |
 | ⏳ à relire | វេននៃសប្តាហ៍ទីមួយត្រូវបានចម្លងទៅថ្ងៃដូចគ្នានៃសប្តាហ៍ទីពីរ ហើយវេនដែលជាន់វេនផ្សេងទៀតរបស់បុគ្គលិកត្រូវបានរំលង។ | The shifts of the first week are copied to the same days of the second one; a shift that would overlap another shift of the employee is skipped. | home |
 | ⏳ à relire | អ្នកប្រើរបស់បុគ្គលិកនេះជាអ្នកគ្រប់គ្រងឱសថស្ថាន៖ គាត់អាចអនុញ្ញាតដោយលេខកូដផ្ទៀងផ្ទាត់ នូវការលក់ដែលត្រូវការឱសថការី នៅពេលគ្មានឱសថការីចុះវត្តមាន។ | The user of this employee is a pharmacies manager: they can allow, with their validation code, a sale that needs a pharmacist when none is checked in. | home |
@@ -1525,7 +1658,6 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | បុគ្គលិកនេះគ្មានលេខកូដផ្ទៀងផ្ទាត់ទេ៖ សូមចុះវត្តមាននៅម៉ាស៊ីនចុះវត្តមាន។ | This employee has no validation code: check in at the attendance kiosk. | home |
 | ⏳ à relire | បេឡានេះមិនមែនជាបេឡារបស់ឱសថស្ថានទេ។ | This till is not a pharmacy till. | home |
 | ⏳ à relire | បេឡា %s | Till %s | home |
-| ⏳ à relire | ដល់ | To | home |
 | ⏳ à relire | ទៅសប្តាហ៍នៃ | To the week of | home |
 | ⏳ à relire | លេខកូដខុសច្រើនពេក៖ បុគ្គលិកនេះត្រូវបានរារាំងរយៈពេល 15 នាទី។ | Too many wrong codes: this employee is blocked for 15 minutes. | home |
 | ⏳ à relire | សកម្មភាពវត្តមានមិនស្គាល់។ | Unknown attendance action. | home |
@@ -1547,7 +1679,6 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | ពិន្ទុ និងរង្វាន់នៅម៉ាស៊ីនគិតលុយនៃឱសថស្ថាន។ ឱសថមិនដែលទទួលបានពិន្ទុ មិនដែលបញ្ចុះតម្លៃដោយ រង្វាន់ ហើយមិនដែលផ្តល់ឱ្យដោយឥតគិតថ្លៃទេ។ អតិថិជនអាជីពមិនសន្សំពិន្ទុទេ។ | Points and rewards at the pharmacy tills. Medicines never earn points, are never discounted by a reward and are never given away; professional customers do not earn points. | home |
 | ⏳ à relire | អ្នកគ្រប់គ្រងប្រព័ន្ធ | Administrator | base, home |
 | ⏳ à relire | ការអនុម័ត ការលក់ត្រូវពិនិត្យ ការទទួលទំនិញ ការផុតកំណត់ ការប្រមូលឡូត៍មកវិញ បញ្ជី និងការរាប់ស្តុក។ | Approvals, sales to check, receipts, expiry, recalls, registers, stock counts. | home |
-| ⏳ à relire | អ្នកគិតលុយ | Cashier | home, pos_hr |
 | ⏳ à relire | សៀវភៅណែនាំអ្នកគិតលុយ | Cashier guide | home |
 | ⏳ à relire | ផ្ទាំងគ្រប់គ្រង របាយការណ៍ សាច់ប្រាក់ ការទិញ បុគ្គលិក ភាគីទីបីដែលបង់ថ្លៃ និងពន្ធ។ | Dashboard, reports, cash, buying, staff, third-party payers, taxes. | home |
 | ⏳ à relire | សៀវភៅណែនាំពេញលេញ (មានរូបអេក្រង់) និងសន្លឹកសង្ខេបមួយទំព័រ ជាភាសាខ្មែរ និងភាសាអង់គ្លេស។ | Full guide (with screens) and one-page sheet, in Khmer and in English. | home |
@@ -1818,7 +1949,6 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | ក្រដាសប្រាក់រៀលតូចបំផុតដែលអាប់ឱ្យ៖ ចំនួនត្រូវបង់ជារៀលត្រូវបង្គត់ឡើង។ | Smallest riel note given back: amounts to pay in riels are rounded up to it. | home |
 | ⏳ à relire | មិនអាចបោះពុម្ពស្លាកចេញឱសថបានទេ៖ %s | The dispensing labels could not be printed: %s | home |
 | ⏳ à relire | បុគ្គលិកដែលបានបិទម៉ាស៊ីនគិតលុយបានបញ្ជាក់ដោយលេខកូដផ្ទៀងផ្ទាត់របស់គាត់ (ផ្ទៀងផ្ទាត់ដោយម៉ាស៊ីនមេ)។ បើមិនដូច្នោះទេ៖ បុគ្គលិកដែលបានចូលម៉ាស៊ីនគិតលុយ ដោយប្រើតែលេខ PIN ប៉ុណ្ណោះ។ | The employee who closed the till confirmed with their validation code (checked by the server). Otherwise: the employee logged in at the till, with the till PIN only. | home |
-| ⏳ à relire | បុគ្គលិកដែលប្រើម៉ាស៊ីនគិតលុយ។ | The employee who uses the cash register. | home, pos_hr |
 | ⏳ à relire | អត្រាថេររបស់បញ្ជរគិតប្រាក់ត្រូវធំជាងសូន្យ។ | The fixed till rate must be greater than zero. | home |
 | ⏳ à relire | ជួរនៃសំបុត្រដែលបានបោះបង់ត្រូវរក្សាទុក។ | The lines of an abandoned ticket are kept. | home |
 | ⏳ à relire | អ្នកជំងឺយល់ព្រមឱ្យឱសថស្ថានរក្សាទុកអាឡែស៊ី និងកំណត់ចំណាំសុខភាពរបស់ខ្លួន។ | The patient agrees that the pharmacy keeps their allergies and health notes. | home |
@@ -2056,7 +2186,6 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | មាននៅប្រភព | Available at the source | home |
 | ⏳ à relire | មធ្យមភាគនៃ 30 ថ្ងៃចុងក្រោយ ដកការប្រគល់មកវិញ។ | Average of the last 30 days, returns deducted. | home |
 | ⏳ à relire | សមតុល្យ | Balance | account, analytic, home |
-| ⏳ à relire | ធនាគារ | Bank | home |
 | ⏳ à relire | ការដាក់ប្រាក់នៅធនាគារ | Bank deposit | home |
 | ⏳ à relire | ការដាក់ប្រាក់នៅធនាគារ | Bank deposits | home |
 | ⏳ à relire | ពិការភាពពីកំណើត | Birth defect | home |
@@ -2557,7 +2686,6 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | ការលក់នេះមាននៅលើការប្រមូលមកវិញរួចហើយ។ | This sale is already on the recall. | home |
 | ⏳ à relire | ថ្ងៃព្រហស្បតិ៍ | Thursday | home, hr_homeworking |
 | ⏳ à relire | គូសសម្រាប់ឡូត៍ដែលលែងមាននៅលើធ្នើ (បរិមាណ 0)។ | Tick it for a lot that is no longer on the shelf (quantity 0). | home |
-| ⏳ à relire | ម៉ាស៊ីនគិតលុយ | Till | home |
 | ⏳ à relire | ត្រូវអនុម័ត | To approve | home |
 | ⏳ à relire | ទៅសាខា | To branch | home |
 | ⏳ à relire | ត្រូវរាប់ | To count | home |
@@ -2593,8 +2721,6 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | គម្លាត | Variance | home |
 | ⏳ à relire | តម្លៃគម្លាត | Variance value | home |
 | ⏳ à relire | គម្លាត | Variances | home |
-| ⏳ à relire | សារពីគេហទំព័រ | Website Messages | home |
-| ⏳ à relire | ប្រវត្តិទំនាក់ទំនងតាមគេហទំព័រ | Website communication history | home |
 | ⏳ à relire | ថ្ងៃពុធ | Wednesday | home, hr_homeworking |
 | ⏳ à relire | ថ្ងៃនៃសប្តាហ៍ | Weekday | home |
 | ⏳ à relire | ទម្ងន់ (គីឡូក្រាម) | Weight (kg) | home |
@@ -2667,7 +2793,6 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | បើកផ្ទាំងគ្រប់គ្រង | Open the dashboard | home |
 | ⏳ à relire | អស់ស្តុក | Out of stock | home |
 | ⏳ à relire | បង្កាន់ដៃដែលបានបង់ មិនរាប់ការសងប្រាក់វិញ | Paid tickets, refunds excluded | home |
-| ⏳ à relire | រយៈពេល | Period | account, home |
 | ⏳ à relire | រយៈពេលកំពុងដំណើរការ ធៀបនឹងចំនួនថ្ងៃដូចគ្នា៖ | Period in progress, compared with the same number of days: | home |
 | ⏳ à relire | ឱសថស្ថាន៖ %s | Pharmacies: %s | home |
 | ⏳ à relire | ឱសថស្ថាន៖ សេចក្តីសង្ខេបប្រចាំសប្តាហ៍តាមអ៊ីមែល | Pharmacies: weekly summary by email | home |
@@ -2806,7 +2931,6 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | តារាងទូទាត់ត្រូវបានផ្ញើទៅ %s។ | Statement sent to %s. | home |
 | ⏳ à relire | តារាងទូទាត់ | Statements | account, home |
 | ⏳ à relire | តារាងទូទាត់ផ្ញើទៅ | Statements sent to | home |
-| ⏳ à relire | នៅជំពាក់ | Still due | home |
 | ⏳ à relire | កាតផុតកំណត់មុនពេលចាប់ផ្តើម។ | The card ends before it starts. | home |
 | ⏳ à relire | ការធានារ៉ាប់រងនឹងត្រូវដាក់ក្នុងបញ្ជីបន្ទាប់។ បានពិនិត្យហើយឬ? | The claim will go on the next statement. Checked? | home |
 | ⏳ à relire | ក្រុមហ៊ុនដែលបង់៖ គណនីអតិថិជនរបស់វាទទួលចំណែកភាគីទីបីនៃការលក់នីមួយៗ។ | The company that pays: its customer account receives the third-party part of each sale. | home |
@@ -2882,7 +3006,7 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 
 Pages standard de l'espace client, fenêtres et courriels d'Odoo et des modules OCA. À corriger dans `addons/chantrea_portail/i18n_clients/km.po` (la colonne indique le module d'origine).
 
-0 / 535 textes relus.
+0 / 533 textes relus.
 
 | Statut | Khmer | Anglais | Module(s) |
 |---|---|---|---|
@@ -2894,7 +3018,6 @@ Pages standard de l'espace client, fenêtres et courriels d'Odoo et des modules 
 | ⏳ à relire | បានលុបចោល | Cancelled | account, fieldservice, helpdesk_mgmt, sale, sale_stock |
 | ⏳ à relire | ឬ | or | account, portal |
 | ⏳ à relire | ពន្ធ | Taxes | account, sale |
-| ⏳ à relire | ការពិពណ៌នា | Description | account, contract, fieldservice_portal, helpdesk_mgmt, helpdesk_mgmt_timesheet, portal |
 | ⏳ à relire | កាលបរិច្ឆេទវិក្កយបត្រ | Invoice Date | account |
 | ⏳ à relire | តម្លៃឯកតា | Unit Price | account, contract, sale |
 | ⏳ à relire | ថ្ងៃផុតកំណត់៖ | Due Date: | account |
@@ -3409,7 +3532,6 @@ Pages standard de l'espace client, fenêtres et courriels d'Odoo et des modules 
 | ⏳ à relire | កំពុងទាញយក... | downloading... | web |
 | ⏳ à relire | លិខិតឥណទាន | Credit Note | account |
 | ⏳ à relire | លិខិតឥណទានព្រាង | Draft Credit Note | account |
-| ⏳ à relire | វិក្កយបត្រ | Invoice | account |
 | ⏳ à relire | ប្រសិនបើលោកអ្នកគិតថានេះជាកំហុស សូមទាក់ទងអ្នកគ្រប់គ្រងគេហទំព័រ។ | If you believe that it is an error, please contact the website administrator. | payment |
 | ⏳ à relire | មើល %s | View %s | mail |
 | ⏳ à relire | មើល | View | account, mail |
@@ -3426,7 +3548,7 @@ Pages standard de l'espace client, fenêtres et courriels d'Odoo et des modules 
 
 Caisse, listes, formulaires, recherche, messagerie, stock, achats, employés et présences, connexion. À corriger dans `addons/chantrea_pharmacie/i18n_clients/km.po` ou `km_contexte.po` (même texte anglais traduit autrement sur certains écrans) ; la colonne indique le module d'origine. Liste refaite par `scripts/lib/textes_odoo_pharmacie.py` après une mise à jour d'Odoo.
 
-0 / 4199 textes relus.
+0 / 4196 textes relus.
 
 | Statut | Khmer | Anglais | Module(s) |
 |---|---|---|---|
@@ -4291,7 +4413,6 @@ Caisse, listes, formulaires, recherche, messagerie, stock, achats, employés et 
 | ⏳ à relire | ដែនកំណត់បាច់ | Batch limit | base_import |
 | ⏳ à relire | ប៉ុន្តែ អ្នកក៏អាចប្រើឯកសារ .csv បានដែរ | But, you can also use .csv files | base_import |
 | ⏳ à relire | ចុច 'បន្ត' ដើម្បីបន្តការនាំចូល ដោយចាប់ផ្តើមពីជួរទី %s។ | Click 'Resume' to proceed with the import, resuming at line %s. | base_import |
-| ⏳ à relire | សញ្ញាក្បៀស | Comma | base_import |
 | ⏳ à relire | មតិយោបល់ | Comments | base_import |
 | ⏳ à relire | បង្កើតតម្លៃថ្មី | Create new values | base_import |
 | ⏳ à relire | ទិន្នន័យដែលត្រូវនាំចូល | Data to import | base_import |
@@ -4344,7 +4465,6 @@ Caisse, listes, formulaires, recherche, messagerie, stock, achats, employés et 
 | ⏳ à relire | ស្វែងរកវាល... | Search a field... | base_import |
 | ⏳ à relire | មើលតម្លៃដែលអាចប្រើបាន | See possible values | base_import |
 | ⏳ à relire | សន្លឹកដែលបានជ្រើសរើស៖ | Selected Sheet: | base_import |
-| ⏳ à relire | សញ្ញាចុចក្បៀស | Semicolon | base_import |
 | ⏳ à relire | សញ្ញាបំបែក៖ | Separator: | base_import |
 | ⏳ à relire | កំណត់ជា៖ %s | Set to: %s | base_import |
 | ⏳ à relire | កំណត់ជា៖ មិនពិត | Set to: False | base_import |
@@ -7276,7 +7396,6 @@ Caisse, listes, formulaires, recherche, messagerie, stock, achats, employés et 
 | ⏳ à relire | វាលដែលផ្ទុកតម្លៃអតិបរមានៃរបារវឌ្ឍនភាព។ ប្រសិនបើកំណត់ វានឹងបង្ហាញនៅជាប់របារវឌ្ឍនភាព (ឧ. 10 / 200)។ | Field that holds the maximum value of the progress bar. If set, will be displayed next to the progress bar (e.g. 10 / 200). | web |
 | ⏳ à relire | វាល៖ | Field: | web |
 | ⏳ à relire | វាលដែលត្រូវនាំចេញ | Fields to export | web |
-| ⏳ à relire | ឯកសារ | File | web |
 | ⏳ à relire | តម្រង | Filters | web |
 | ⏳ à relire | ប្ដូរអ័ក្ស | Flip axis | web |
 | ⏳ à relire | ចំនួនទសភាគ | Float | web |
