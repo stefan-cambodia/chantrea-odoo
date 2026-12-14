@@ -81,6 +81,8 @@ arrondi de la pharmacie). Ranger les boîtes à part (bac « prix réduit ») ; 
 ## Limites
 
 - Le coût est celui du produit dans la pharmacie (coût standard ou moyen), pas celui du lot.
+- Les quantités mises de côté pour une commande à distance prête (lot 34, D150) ne sont pas proposées au
+  déstockage ; elles comptent encore pour juger qu'une remise est épuisée.
 - Les quantités se lisent dans le stock de la pharmacie : une boîte rangée dans un sous-emplacement de la
   quarantaine n'est pas comptée.
 - Une vente faite hors ligne après l'arrêt d'une remise (caisse restée hors ligne) arrive signalée.

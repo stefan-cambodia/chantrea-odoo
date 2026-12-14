@@ -3,7 +3,7 @@ manager, préparés par les routes du lot 3, suivis jusqu'aux gains (péremption
 import logging
 import math
 from collections import defaultdict
-from datetime import timedelta
+from datetime import datetime, timedelta
 
 from odoo import api, fields, models
 from odoo.tools import format_amount
@@ -400,36 +400,55 @@ class ChantreaEquilibrage(models.Model):
                                     destination.name))
 
     def _chantrea_reserver_lots(self, sortie, lignes_lot):
-        """Lots imposés sur la sortie de la source ; le reste du mouvement est réservé en FEFO."""
-        if not sortie or not lignes_lot:
+        """Lots imposés sur la sortie de la source, puis le reste du mouvement en FEFO ; jamais le stock mis de côté
+        pour une commande à distance prête (lot 34, D150), que la réservation d'Odoo ne connaît pas."""
+        if not sortie:
             return
         sortie = sortie.with_context(allowed_company_ids=sortie.company_id.ids)
         sortie.action_assign()
         stock = self.source_id.sudo().warehouse_id.lot_stock_id
-        for produit, lignes in lignes_lot.grouped("product_id").items():
-            mouvement = sortie.move_ids.filtered(lambda m: m.product_id == produit)[:1]
-            if not mouvement:
-                continue
+        mis_de_cote = dict(self.env["chantrea.stock.reserve"]._par_lot(self.source_id))
+        for mouvement in sortie.move_ids:
+            produit = mouvement.product_id
+            lignes = lignes_lot.filtered(lambda l: l.product_id == produit)
+            if not lignes and not any(mis_de_cote.get(ml.lot_id.id) for ml in mouvement.move_line_ids):
+                continue  # réservé par Odoo en FEFO, sans lot mis de côté
             mouvement._do_unreserve()
+            # Jamais un lot périmé (la réservation d'Odoo les écarte aussi).
+            quants = self.env["stock.quant"].sudo().search(
+                [("product_id", "=", produit.id), ("location_id", "child_of", stock.id), ("quantity", ">", 0),
+                 ("lot_id", "!=", False), "|", ("lot_id.expiration_date", "=", False),
+                 ("lot_id.expiration_date", ">", fields.Datetime.now())]).sorted(
+                lambda q: (q.lot_id.expiration_date or datetime.max, q.lot_id.id, q.id))
+            libre = {quant: quant.quantity - quant.reserved_quantity for quant in quants}
+            for quant in quants:
+                pris = min(max(libre[quant], 0.0), mis_de_cote.get(quant.lot_id.id, 0.0))
+                if pris > 0:
+                    libre[quant] -= pris
+                    mis_de_cote[quant.lot_id.id] -= pris
             valeurs = []
-            for ligne in lignes:
-                reste = ligne.quantite
-                quants = self.env["stock.quant"].sudo().search(
-                    [("product_id", "=", produit.id), ("lot_id", "=", ligne.lot_id.id),
-                     ("location_id", "child_of", stock.id), ("quantity", ">", 0)])
-                for quant in quants:
-                    prise = min(reste, quant.quantity - quant.reserved_quantity)
+
+            def prendre(choix, quantite):
+                for quant in choix:
+                    prise = min(quantite, libre[quant])
                     if prise <= 0:
                         continue
                     valeurs.append({"move_id": mouvement.id, "picking_id": mouvement.picking_id.id,
                                     "product_id": produit.id, "product_uom_id": produit.uom_id.id,
-                                    "lot_id": ligne.lot_id.id, "location_id": quant.location_id.id,
+                                    "lot_id": quant.lot_id.id, "location_id": quant.location_id.id,
                                     "location_dest_id": mouvement.location_dest_id.id, "quantity": prise})
-                    reste -= prise
-                    if reste <= 0:
+                    libre[quant] -= prise
+                    quantite -= prise
+                    if quantite <= 0:
                         break
+                return quantite
+
+            demande = mouvement.product_qty
+            for ligne in lignes:
+                demande -= ligne.quantite - prendre(quants.filtered(lambda q: q.lot_id == ligne.lot_id), ligne.quantite)
+            if demande > 0:
+                prendre(quants, demande)  # le reste en FEFO
             self.env["stock.move.line"].sudo().create(valeurs)
-            mouvement._action_assign()  # le reste en FEFO
 
     # ------------------------------------------------------------------
     # Suivi : réception et gains (D127)

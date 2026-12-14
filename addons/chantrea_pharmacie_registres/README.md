@@ -67,7 +67,8 @@ pharmaciens et aux managers ; chacun ne voit que ses pharmacies.
 - **Validation par un manager des pharmacies** (D125), des deux pharmacies : quantités modifiables (un lot à
   risque ne peut pas dépasser la quantité proposée), **Validate the transfer** ou **Refuse** avec un motif.
   La validation prépare le transfert natif (sortie chez la source, réception chez la destination, routes du
-  lot 3), réserve les lots à risque puis le reste en FEFO, et donne une activité au pharmacien responsable
+  lot 3), réserve les lots à risque puis le reste en FEFO (jamais les lots mis de côté pour une commande à
+  distance prête, lot 34), et donne une activité au pharmacien responsable
   de la pharmacie qui envoie. Les propositions ne sont visibles que de qui a **les deux** pharmacies (stock,
   ventes et coût de l'autre, R6 ; audit du lot 31) : un pharmacien des deux les voit sans pouvoir décider. Une
   ligne ne dépasse jamais la quantité proposée ; la liaison et l'absence de stupéfiants sont revérifiées à la

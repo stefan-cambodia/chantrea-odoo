@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 17:21+0000\n"
+"POT-Creation-Date: 2026-12-14 22:28+0000\n"
 "PO-Revision-Date: 2026-12-05 14:03+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -39,6 +39,12 @@ msgstr "%(name)s est prête : %(amount)s à payer à la remise."
 #: code:addons/chantrea_pharmacie_distance/models/commande.py:0
 msgid "%(patient)s already has %(count)s remote orders under way."
 msgstr "%(patient)s a déjà %(count)s commandes à distance en cours."
+
+#. module: chantrea_pharmacie_distance
+#. odoo-python
+#: code:addons/chantrea_pharmacie_distance/models/pos.py:0
+msgid "%(product)s: lot %(lot)s was set aside for remote order %(orders)s and sold here: prepare that order again."
+msgstr "%(product)s : le lot %(lot)s était mis de côté pour la commande à distance %(orders)s et a été vendu ici : préparez de nouveau cette commande."
 
 #. module: chantrea_pharmacie_distance
 #. odoo-python
@@ -922,6 +928,12 @@ msgid "Prepare"
 msgstr "Préparer"
 
 #. module: chantrea_pharmacie_distance
+#. odoo-python
+#: code:addons/chantrea_pharmacie_distance/models/pos.py:0
+msgid "Prepare %(order)s again: lot %(lot)s sold"
+msgstr "Préparer de nouveau %(order)s : lot %(lot)s vendu"
+
+#. module: chantrea_pharmacie_distance
 #. odoo-javascript
 #: code:addons/chantrea_pharmacie_distance/static/src/js/distance.js:0
 msgid "Prepare %s"
@@ -1118,6 +1130,12 @@ msgstr "Erreur d'envoi SMS"
 #: model:ir.model.fields,field_description:chantrea_pharmacie_distance.field_chantrea_commande_distance__pos_order_id
 msgid "Sale"
 msgstr "Vente"
+
+#. module: chantrea_pharmacie_distance
+#. odoo-python
+#: code:addons/chantrea_pharmacie_distance/models/pos.py:0
+msgid "Sale %(sale)s took lot %(lot)s of %(product)s set aside for this order."
+msgstr "La vente %(sale)s a pris le lot %(lot)s de %(product)s mis de côté pour cette commande."
 
 #. module: chantrea_pharmacie_distance
 #: model:ir.model.fields.selection,name:chantrea_pharmacie_distance.selection__pos_config__chantrea_distance_regle__comptoir model:ir.model.fields.selection,name:chantrea_pharmacie_distance.selection__res_company__chantrea_distance_regle__comptoir

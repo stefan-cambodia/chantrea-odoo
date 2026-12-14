@@ -152,6 +152,25 @@ class TestEquilibrage(EquilibrageCase):
     # ------------------------------------------------------------------
     # Validation par un manager (D125), transfert et gains (D127)
     # ------------------------------------------------------------------
+    def test_lots_mis_de_cote_pas_envoyes(self):
+        """Lot 34 (D150) : 25 boîtes du lot PROCHE mises de côté pour une commande à distance prête ne partent pas
+        avec le transfert ; le lot périmé non plus."""
+        self.amoxicilline_a_equilibrer()
+        self.recalculer()
+        proposition = self.proposition()
+        proche = self.lots[(self.amoxicilline, "PROCHE")]
+        self.env["chantrea.stock.reserve"]._reserver(proposition, self.pp, [(self.amoxicilline, proche, 25)])
+        du_manager = proposition.with_env(self.en_tant_que(self.manager))
+        du_manager.ligne_ids.filtered(lambda l: l.motif == "surstock").quantite = 40
+        du_manager.action_valider()
+        sortie = proposition.picking_ids.filtered(lambda p: p.company_id == self.pp.company_id)
+        lots = {}
+        for ligne in sortie.move_line_ids:
+            lots[ligne.lot_id.name] = lots.get(ligne.lot_id.name, 0) + ligne.quantity
+        self.assertEqual(lots.get(proche.name), 5, lots)
+        self.assertNotIn("PERIME", " ".join(lots), lots)
+        self.assertEqual(sum(lots.values()), 50)
+
     def test_validation_transfert_et_gains(self):
         self.amoxicilline_a_equilibrer()
         self.recalculer()

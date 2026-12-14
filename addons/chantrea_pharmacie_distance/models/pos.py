@@ -54,6 +54,7 @@ class PosOrder(models.Model):
         """Ticket d'une commande à distance moins cher que la préparation, ou sans tous ses médicaments (audit du
         lot 20, D5) : signalé comme les autres écarts aux règles de la pharmacie."""
         anomalies = super()._chantrea_anomalies()
+        self._chantrea_lots_mis_de_cote(anomalies)
         commande = self.chantrea_commande_distance_id.sudo()
         if not commande:
             return anomalies
@@ -70,6 +71,54 @@ class PosOrder(models.Model):
                 "Remote order %(name)s: prepared medicines missing from the ticket: %(products)s.",
                 name=commande.name, products=", ".join(manquants.product_id.mapped("display_name"))))
         return anomalies
+
+    def _chantrea_lots_mis_de_cote(self, anomalies):
+        """Vente qui a pris un lot mis de côté pour une autre commande à distance (caisse hors ligne, ou ouverte avant
+        la préparation, lot 34, D150) : la vente payée passe, elle est à vérifier, et la commande est avertie."""
+        pharmacie = self.config_id.chantrea_pharmacie_id
+        lignes = self.lines.filtered(lambda l: l.qty > 0 and l.pack_lot_ids)
+        if not pharmacie or not lignes or self.amount_total < 0:
+            return
+        propre = ("chantrea.commande.distance", self.chantrea_commande_distance_id.id)
+        Lot = self.env["stock.lot"].sudo()
+        vendus = defaultdict(float)
+        for ligne in lignes:
+            for nom in set(ligne.pack_lot_ids.mapped("lot_name")):
+                lot = Lot.search([("product_id", "=", ligne.product_id.id), ("name", "=", nom)], limit=1)
+                if lot:
+                    vendus[lot] += ligne.qty / max(len(ligne.pack_lot_ids), 1)
+        if not vendus:
+            return
+        mis_de_cote = self.env["chantrea.stock.reserve"]._quantites(pharmacie, Lot.browse([l.id for l in vendus]),
+                                                                    sauf=propre)
+        if not mis_de_cote:
+            return
+        stock = pharmacie.sudo().warehouse_id.lot_stock_id
+        sortie_faite = any(p.state == "done" for p in self.picking_ids)
+        for lot, quantite in vendus.items():
+            reserve = mis_de_cote.get((pharmacie.id, lot.id), 0.0)
+            if not reserve:
+                continue
+            en_stock = sum(self.env["stock.quant"].sudo().search([
+                ("lot_id", "=", lot.id), ("location_id", "child_of", stock.id)]).mapped("quantity"))
+            reste = en_stock if sortie_faite else en_stock - quantite
+            if reste >= reserve - 1e-6:
+                continue
+            commandes = self.env["chantrea.commande.distance"].sudo().browse(self.env["chantrea.stock.reserve"].sudo().search([
+                ("pharmacie_id", "=", pharmacie.id), ("lot_id", "=", lot.id),
+                ("res_model", "=", "chantrea.commande.distance"), ("res_id", "!=", propre[1] or 0)]).mapped("res_id"))
+            noms = ", ".join(commandes.mapped("name"))
+            ajouter_ecart(anomalies, "distance", self.env._(
+                "%(product)s: lot %(lot)s was set aside for remote order %(orders)s and sold here: prepare that order "
+                "again.", product=lot.product_id.display_name, lot=lot.name, orders=noms))
+            for commande in commandes:
+                if not commande.activity_ids.filtered(lambda a: lot.name in (a.summary or "")):
+                    commande.activity_schedule(
+                        "mail.mail_activity_data_todo", user_id=commande._responsable().id or self.env.uid,
+                        summary=self.env._("Prepare %(order)s again: lot %(lot)s sold", order=commande.name,
+                                           lot=lot.name),
+                        note=self.env._("Sale %(sale)s took lot %(lot)s of %(product)s set aside for this order.",
+                                        sale=self.name, lot=lot.name, product=lot.product_id.display_name))
 
     def _process_saved_order(self, draft):
         resultat = super()._process_saved_order(draft)

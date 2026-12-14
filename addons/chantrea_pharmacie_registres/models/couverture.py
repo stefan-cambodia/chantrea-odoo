@@ -85,15 +85,26 @@ class ChantreaCouvertureStock(models.Model):
                   FROM stock_location l
                   JOIN pharmacies ph ON l.parent_path LIKE ph.chemin || '%%'
             ), stock AS (
-                SELECT li.pharmacie_id, q.product_id,
-                       SUM(q.quantity) FILTER (WHERE lot.expiration_date IS NULL
-                                                  OR lot.expiration_date > (now() AT TIME ZONE 'UTC')) AS vendable,
-                       SUM(q.quantity) FILTER (WHERE lot.expiration_date <= (now() AT TIME ZONE 'UTC')) AS perime
-                  FROM stock_quant q
-                  JOIN lieux li ON li.location_id = q.location_id
-             LEFT JOIN stock_lot lot ON lot.id = q.lot_id
-                 WHERE q.quantity <> 0
-                 GROUP BY li.pharmacie_id, q.product_id
+                -- stock mis de côté (commande à distance prête, lot 34, D150) : déduit du vendable
+                SELECT pharmacie_id, product_id, SUM(vendable) AS vendable, SUM(perime) AS perime
+                  FROM (
+                    SELECT li.pharmacie_id, q.product_id,
+                           SUM(q.quantity) FILTER (WHERE lot.expiration_date IS NULL
+                                                      OR lot.expiration_date > (now() AT TIME ZONE 'UTC')) AS vendable,
+                           SUM(q.quantity) FILTER (WHERE lot.expiration_date <= (now() AT TIME ZONE 'UTC')) AS perime
+                      FROM stock_quant q
+                      JOIN lieux li ON li.location_id = q.location_id
+                 LEFT JOIN stock_lot lot ON lot.id = q.lot_id
+                     WHERE q.quantity <> 0
+                     GROUP BY li.pharmacie_id, q.product_id
+                     UNION ALL
+                    SELECT r.pharmacie_id, r.product_id, -SUM(r.quantite) AS vendable, NULL AS perime
+                      FROM chantrea_stock_reserve r
+                 LEFT JOIN stock_lot lot ON lot.id = r.lot_id
+                     WHERE lot.expiration_date IS NULL OR lot.expiration_date > (now() AT TIME ZONE 'UTC')
+                     GROUP BY r.pharmacie_id, r.product_id
+                  ) s
+                 GROUP BY pharmacie_id, product_id
             ), mouvements AS (
                 -- ventes (quantité positive) et retours (négative), sur 13 mois
                 SELECT li.pharmacie_id, m.product_id, m.date, TRUE AS sortie, m.product_qty AS q

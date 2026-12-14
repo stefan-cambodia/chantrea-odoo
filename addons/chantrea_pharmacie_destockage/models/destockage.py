@@ -152,8 +152,9 @@ class ChantreaDestockage(models.Model):
             quantite = produit.uom_id._compute_quantity(quantite, boite, round=False)
         return math.ceil(quantite - 1e-6) if quantite > 0 else 0
 
-    def _chantrea_quantites_en_stock(self):
-        """{(pharmacie, lot): quantité dans le stock vendable de la pharmacie}, quarantaine exclue."""
+    def _chantrea_quantites_en_stock(self, sans_reserve=True):
+        """{(pharmacie, lot): quantité dans le stock vendable de la pharmacie}, quarantaine exclue ; sans le stock mis
+        de côté (`sans_reserve`), sauf pour dire un lot épuisé."""
         resultat = defaultdict(float)
         for pharmacie, destockages in self.sudo().grouped("pharmacie_id").items():
             groupes = self.env["stock.quant"].sudo()._read_group(
@@ -163,6 +164,11 @@ class ChantreaDestockage(models.Model):
                 ["lot_id"], ["quantity:sum"])
             for lot, quantite in groupes:
                 resultat[(pharmacie.id, lot.id)] += quantite
+        # Stock mis de côté (commande à distance prête, lot 34, D150) : sera vendu au prix de la préparation.
+        reserves = self.env["chantrea.stock.reserve"]._quantites(self.sudo().pharmacie_id) if sans_reserve else {}
+        for cle, reserve in reserves.items():
+            if cle in resultat:
+                resultat[cle] = max(resultat[cle] - reserve, 0.0)
         return resultat
 
     @api.depends("ligne_ids.qty", "ligne_ids.chantrea_destockage_montant", "ligne_ids.order_id.state", "cout")
@@ -356,7 +362,7 @@ class ChantreaDestockage(models.Model):
             destockage._chantrea_mettre_en_quarantaine()
         a_arreter.write({"state": "arretee", "fin": maintenant})
         en_cours = (ouvertes - a_arreter).exists().filtered(lambda d: d.state == "en_cours")
-        quantites = en_cours._chantrea_quantites_en_stock()
+        quantites = en_cours._chantrea_quantites_en_stock(sans_reserve=False)
         epuises = en_cours.filtered(lambda d: quantites.get((d.pharmacie_id.id, d.lot_id.id), 0.0) <= 0)
         epuises.write({"state": "terminee", "fin": maintenant})
         return a_arreter, epuises

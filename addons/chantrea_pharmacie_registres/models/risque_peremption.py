@@ -95,6 +95,13 @@ class ChantreaRisquePeremption(models.Model):
             par_produit = defaultdict(lambda: defaultdict(float))
             for quant in quants:
                 par_produit[quant.product_id][quant.lot_id] += quant.quantity
+            # Stock mis de côté (commande à distance prête, lot 34, D150) : sera vendu, pas à risque.
+            for lot_id, reserve in self.env["chantrea.stock.reserve"]._par_lot(pharmacie).items():
+                lot = self.env["stock.lot"].browse(lot_id)
+                if lot in par_produit.get(lot.product_id, {}):
+                    par_produit[lot.product_id][lot] -= reserve
+                    if par_produit[lot.product_id][lot] <= 0:
+                        del par_produit[lot.product_id][lot]
             for produit, lots in par_produit.items():
                 moyenne = moyennes.get((pharmacie, produit), 0.0)
                 tries = sorted(((lot, quantite, (lot.expiration_date - maintenant).total_seconds() / 86400)

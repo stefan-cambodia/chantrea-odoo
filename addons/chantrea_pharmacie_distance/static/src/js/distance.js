@@ -320,3 +320,35 @@ patch(PosStore.prototype, {
         return super.chantreaAjouterMedicament(...arguments);
     },
 });
+
+// Lots mis de côté pour une commande prête (lot 34, D150) : le serveur les déduit du stock de la caisse ; le ticket
+// de cette commande (remise, nouvelle préparation) retrouve les siens.
+patch(PosStore.prototype, {
+    async chantreaLotsEnStock(product) {
+        const lots = await super.chantreaLotsEnStock(...arguments);
+        const commande = this.getOrder()?.chantreaDistance;
+        if (!commande || !["prete", "en_route"].includes(commande.state)) {
+            return lots;
+        }
+        const resultat = lots.map((lot) => ({ ...lot }));
+        for (const ligne of commande.lignes || []) {
+            if (ligne.product_id !== product.id || !ligne.lot) {
+                continue;
+            }
+            const lot = resultat.find((l) => l.name === ligne.lot);
+            if (lot) {
+                lot.product_qty = (lot.product_qty || 0) + ligne.qty;
+                continue;
+            }
+            const connu = this.chantreaLotConnu(product, ligne.lot);
+            resultat.push({
+                id: connu?.id,
+                name: ligne.lot,
+                expiration_date: connu?.expiration_date || false,
+                product_qty: ligne.qty,
+                chantrea_rappele: connu?.chantrea_rappele || false,
+            });
+        }
+        return resultat;
+    },
+});

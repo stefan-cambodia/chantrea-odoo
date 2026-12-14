@@ -63,7 +63,12 @@ médicaments s'ajoutent comme au comptoir (lots FEFO, interactions, ordonnance, 
 *Order ready* envoie la préparation au serveur (lignes, lot, prix, remise, posologie, alertes confirmées),
 qui revérifie la règle des ordonnances, calcule le montant (frais de livraison compris), l'enregistre sur la
 commande et demande le paiement ; le ticket est **vidé** (un ticket en brouillon bloquerait la clôture de la
-session). Pas de stock réservé pendant l'attente.
+session). **Lots mis de côté** (lot 34, D150) : dès « prête », les lots préparés sont réservés à la commande
+(`chantrea.stock.reserve`) ; la caisse ne les propose plus aux autres ventes (sauf au ticket de la remise), la
+couverture, le réapprovisionnement, l'équilibrage et le déstockage les déduisent. Libérés à la remise ou à
+l'annulation (relances comprises) ; une nouvelle préparation remplace la réserve. Une vente au comptoir reçue hors
+ligne qui a pris un lot mis de côté passe, devient « à vérifier » (cause *Remote order*), et la commande reçoit une
+activité « Prepare … again ».
 
 Règle des médicaments sur ordonnance commandés à distance (réglages, `regles_distance.js` testé avec Node,
 revérifiée par le serveur) :
@@ -110,4 +115,5 @@ plus : remboursement à la caisse.
 - Tests : `tests/test_distance.py` (faux Telegram, faux Bakong : conversation, règle des ordonnances,
   paiement, remise, relances, droits), `tests/test_audit_lot20.py` (une attaque par test, D1 à D10),
   `tests/test_tours.py` (tour de caisse : préparation puis remise avec paiement KHQR repris),
+  `tests/test_reserve.py` (lot 34 : lots mis de côté, déduits, libérés ; vente au comptoir qui en prend un),
   `tests/regles_distance.test.mjs` (Node).

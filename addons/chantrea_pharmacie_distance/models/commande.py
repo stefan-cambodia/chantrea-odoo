@@ -347,9 +347,22 @@ class ChantreaCommandeDistance(models.Model):
         commande.write({"state": "prete", "prete_le": fields.Datetime.now(), "prepare_par": moi,
                         "montant_lignes": sum(commande.ligne_ids.mapped("sous_total")), "relance_le": False,
                         "annulation_proposee": False})
+        commande._mettre_de_cote()
         config = self.env["pos.config"].browse(int(config_id or 0)).exists()
         self.sudo()._demander_paiement(config)
         return self._chantrea_pour_caisse()
+
+    def _mettre_de_cote(self):
+        """Lots de la préparation mis de côté jusqu'à la vente ou l'annulation (lot 34, D150) : la caisse ne les
+        propose plus aux autres ventes, le stock disponible les déduit."""
+        self.ensure_one()
+        Lot = self.env["stock.lot"].sudo()
+        lignes = []
+        for ligne in self.sudo().ligne_ids:
+            lot = Lot.search([("product_id", "=", ligne.product_id.id), ("name", "=", ligne.lot_nom),
+                              ("company_id", "in", [False, self.company_id.id])], limit=1) if ligne.lot_nom else Lot
+            lignes.append((ligne.product_id, lot, ligne.quantite))
+        self.env["chantrea.stock.reserve"]._reserver(self, self.pharmacie_id, lignes)
 
     def _methode_khqr(self, config=None):
         """Moyen « KHQR en dollars » de la pharmacie (sur la caisse donnée si possible)."""
@@ -435,6 +448,7 @@ class ChantreaCommandeDistance(models.Model):
         if self.state not in ("prete", "en_route"):
             return
         self.pos_order_id = vente
+        self.env["chantrea.stock.reserve"]._liberer(self)  # la vente sort le stock (lot 34, D150)
         if self.state == "prete" and self.mode_remise != "retrait":
             self.state = "en_route"
             self._envoyer_patient(self._textes()["en_route"] % {"name": self.name})
@@ -447,6 +461,7 @@ class ChantreaCommandeDistance(models.Model):
             if commande.pos_order_id:
                 raise UserError(self.env._("%s is already sold: make a refund at the till.", commande.name))
             commande.sudo().write({"state": "annulee", "motif_annulation": motif or False})
+            self.env["chantrea.stock.reserve"]._liberer(commande)  # lots remis en vente (lot 34, D150)
             commande._envoyer_patient(commande._textes()["annulee"] % {"name": commande.name, "reason": motif or ""})
             if commande.paye:
                 commande.activity_schedule(
