@@ -19,7 +19,11 @@ programs* (managers).
 
 La caisse calcule seule les remises de fidélité : à la réception d'une vente, le serveur signale une remise plus
 grande que la part hors médicaments de la vente, ou un médicament offert (anomalie au pharmacien responsable,
-D10). Les points eux-mêmes restent calculés par la caisse (risque accepté, R7).
+D10). Les points annoncés par la caisse après la vente (`confirm_coupon_programs`) sont plafonnés par le serveur
+(audit du lot 33, S110) : au plus ce que les règles du programme donnent sur les lignes qui comptent (hors
+médicaments et déstockage), une seule fois par vente, sur la carte du client de la vente ; les points retirés, au
+plus le coût des récompenses de la vente et ce que rendent ses retours. La carte elle-même reste modifiable avec
+les droits natifs d'Odoo (R7, revu en R17).
 
 ## Tests
 
