@@ -22,10 +22,13 @@ class PosOrder(models.Model):
             ajouter_ecart(anomalies, "fidelite", self.env._("Medicine given as a loyalty reward: %s.",
                                         ", ".join(offerts.product_id.mapped("display_name"))))
         remise = -sum(recompenses.filtered(lambda l: l.price_subtotal_incl < 0).mapped("price_subtotal_incl"))
-        hors_medicaments = sum((self.lines - recompenses - medicament).filtered(lambda l: l.qty > 0)
+        # Lignes vendues en déstockage (lot 32) : pas de remise de fidélité non plus (champ absent sans le module).
+        destockage = self.lines.filtered(lambda l: l._fields.get("chantrea_destockage_remise")
+                                         and l.chantrea_destockage_remise > 0)
+        hors_medicaments = sum((self.lines - recompenses - medicament - destockage).filtered(lambda l: l.qty > 0)
                                .mapped("price_subtotal_incl"))
         if remise > hors_medicaments + 0.01:
             ajouter_ecart(anomalies, "fidelite", self.env._(
-                "Loyalty discount of %(discount)s on %(other)s of products that are not medicines: medicines were "
-                "discounted.", discount=round(remise, 2), other=round(hors_medicaments, 2)))
+                "Loyalty discount of %(discount)s on %(other)s of products that are not medicines: medicines or "
+                "short-expiry products were discounted.", discount=round(remise, 2), other=round(hors_medicaments, 2)))
         return anomalies

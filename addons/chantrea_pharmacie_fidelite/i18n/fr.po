@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 00:48+0000\n"
+"POT-Creation-Date: 2026-12-14 10:09+0000\n"
 "PO-Revision-Date: 2026-12-04 09:47+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -45,8 +45,8 @@ msgstr "Règle de fidélité"
 #. module: chantrea_pharmacie_fidelite
 #. odoo-python
 #: code:addons/chantrea_pharmacie_fidelite/models/pos_order.py:0
-msgid "Loyalty discount of %(discount)s on %(other)s of products that are not medicines: medicines were discounted."
-msgstr "Remise de fidélité de %(discount)s pour %(other)s de produits qui ne sont pas des médicaments : des médicaments ont été remisés."
+msgid "Loyalty discount of %(discount)s on %(other)s of products that are not medicines: medicines or short-expiry products were discounted."
+msgstr "Remise de fidélité de %(discount)s pour %(other)s de produits qui ne sont pas des médicaments : des médicaments ou des produits en déstockage ont été remisés."
 
 #. module: chantrea_pharmacie_fidelite
 #: model:ir.actions.act_window,name:chantrea_pharmacie_fidelite.action_programmes_fidelite model:ir.ui.menu,name:chantrea_pharmacie_fidelite.menu_fidelite
