@@ -9,6 +9,8 @@ import logging
 from odoo import fields, models
 from odoo.addons.chantrea_pharmacie_pos.models.ecart import ajouter_ecart
 
+from .carte import POINTS_DE_LA_VENTE
+
 _logger = logging.getLogger(__name__)
 
 
@@ -114,4 +116,8 @@ class PosOrderPoints(models.Model):
                                 self.name, points, programme.name, accordes)
             valeurs["points"] = accordes
         self.sudo().chantrea_points_confirmes = True
-        return super().confirm_coupon_programs(coupon_data)
+        jeton = POINTS_DE_LA_VENTE.set(True)  # points plafonnés ci-dessus : la caisse écrit cartes et historique
+        try:
+            return super().confirm_coupon_programs(coupon_data)
+        finally:
+            POINTS_DE_LA_VENTE.reset(jeton)

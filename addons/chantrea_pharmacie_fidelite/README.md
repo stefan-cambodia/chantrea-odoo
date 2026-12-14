@@ -22,8 +22,10 @@ grande que la part hors médicaments de la vente, ou un médicament offert (anom
 D10). Les points annoncés par la caisse après la vente (`confirm_coupon_programs`) sont plafonnés par le serveur
 (audit du lot 33, S110) : au plus ce que les règles du programme donnent sur les lignes qui comptent (hors
 médicaments et déstockage), une seule fois par vente, sur la carte du client de la vente ; les points retirés, au
-plus le coût des récompenses de la vente et ce que rendent ses retours. La carte elle-même reste modifiable avec
-les droits natifs d'Odoo (R7, revu en R17).
+plus le coût des récompenses de la vente et ce que rendent ses retours. Hors de la vente, la carte (points,
+titulaire, programme, code, échéance, « Update balance ») et son historique ne sont modifiés que par un manager
+des pharmacies ou le serveur ; chaque changement de points à la main est noté dans l'historique de la carte avec
+son auteur (R7 revu en R17, choix de l'utilisateur le 15/12/2026). Le caissier garde la lecture et la vente.
 
 ## Tests
 

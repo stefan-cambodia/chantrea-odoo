@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 11:55+0000\n"
-"PO-Revision-Date: 2026-12-14 11:55+0000\n"
+"POT-Creation-Date: 2026-12-14 21:07+0000\n"
+"PO-Revision-Date: 2026-12-14 21:07+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -22,6 +22,15 @@ msgid "A medicine cannot be given as a loyalty reward (%s)."
 msgstr ""
 
 #. module: chantrea_pharmacie_fidelite
+#. odoo-python
+#: code:addons/chantrea_pharmacie_fidelite/models/carte.py:0
+msgid "Changed by hand by %s"
+msgstr ""
+
+#. module: chantrea_pharmacie_fidelite
+#: model:ir.model.fields,field_description:chantrea_pharmacie_fidelite.field_loyalty_card__display_name
+#: model:ir.model.fields,field_description:chantrea_pharmacie_fidelite.field_loyalty_card_update_balance__display_name
+#: model:ir.model.fields,field_description:chantrea_pharmacie_fidelite.field_loyalty_history__display_name
 #: model:ir.model.fields,field_description:chantrea_pharmacie_fidelite.field_loyalty_reward__display_name
 #: model:ir.model.fields,field_description:chantrea_pharmacie_fidelite.field_loyalty_rule__display_name
 #: model:ir.model.fields,field_description:chantrea_pharmacie_fidelite.field_pos_order__display_name
@@ -29,10 +38,23 @@ msgid "Display Name"
 msgstr ""
 
 #. module: chantrea_pharmacie_fidelite
+#: model:ir.model,name:chantrea_pharmacie_fidelite.model_loyalty_history
+msgid "History for Loyalty cards and Ewallets"
+msgstr ""
+
+#. module: chantrea_pharmacie_fidelite
+#: model:ir.model.fields,field_description:chantrea_pharmacie_fidelite.field_loyalty_card__id
+#: model:ir.model.fields,field_description:chantrea_pharmacie_fidelite.field_loyalty_card_update_balance__id
+#: model:ir.model.fields,field_description:chantrea_pharmacie_fidelite.field_loyalty_history__id
 #: model:ir.model.fields,field_description:chantrea_pharmacie_fidelite.field_loyalty_reward__id
 #: model:ir.model.fields,field_description:chantrea_pharmacie_fidelite.field_loyalty_rule__id
 #: model:ir.model.fields,field_description:chantrea_pharmacie_fidelite.field_pos_order__id
 msgid "ID"
+msgstr ""
+
+#. module: chantrea_pharmacie_fidelite
+#: model:ir.model,name:chantrea_pharmacie_fidelite.model_loyalty_card
+msgid "Loyalty Coupon"
 msgstr ""
 
 #. module: chantrea_pharmacie_fidelite
@@ -76,6 +98,13 @@ msgid "No loyalty program yet"
 msgstr ""
 
 #. module: chantrea_pharmacie_fidelite
+#. odoo-python
+#: code:addons/chantrea_pharmacie_fidelite/models/carte.py:0
+msgid ""
+"Only a pharmacies manager changes the points of a loyalty card by hand."
+msgstr ""
+
+#. module: chantrea_pharmacie_fidelite
 #: model:ir.model,name:chantrea_pharmacie_fidelite.model_pos_order
 msgid "Point of Sale Orders"
 msgstr ""
@@ -85,4 +114,9 @@ msgstr ""
 msgid ""
 "Points and rewards at the pharmacy tills. Medicines never earn points, are never discounted by a\n"
 "               reward and are never given away; professional customers do not earn points."
+msgstr ""
+
+#. module: chantrea_pharmacie_fidelite
+#: model:ir.model,name:chantrea_pharmacie_fidelite.model_loyalty_card_update_balance
+msgid "Update Loyalty Card Points"
 msgstr ""
