@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_destockages" name="Short-expiry discounts" parent="chantrea_pharmacie_registres.menu_registres_racine"
+              sequence="7" action="action_destockages"/>
+    <menuitem id="menu_pastilles" name="Short-expiry stickers to print"
+              parent="chantrea_pharmacie_registres.menu_registres_racine" sequence="7" action="action_pastilles_a_imprimer"/>
+    <menuitem id="menu_analyse_destockage" name="Short-expiry sales" parent="chantrea_pharmacie_registres.menu_rapports_racine"
+              sequence="43" action="action_analyse_destockage"/>
+</odoo>

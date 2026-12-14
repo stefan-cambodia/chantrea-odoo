@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="sequence_destockage" model="ir.sequence">
+        <field name="name">Short-expiry discounts</field>
+        <field name="code">chantrea.destockage</field>
+        <field name="prefix">DS/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>

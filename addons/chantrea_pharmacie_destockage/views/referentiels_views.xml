@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Classe thérapeutique exclue du déstockage (D139), réglée par un manager. -->
+    <record id="classe_view_list" model="ir.ui.view">
+        <field name="name">chantrea.pharmacie.classe.list.inherit.chantrea.pharmacie.destockage</field>
+        <field name="model">chantrea.pharmacie.classe</field>
+        <field name="inherit_id" ref="chantrea_pharmacie.classe_view_list"/>
+        <field name="arch" type="xml">
+            <field name="parent_id" position="after">
+                <field name="chantrea_sans_destockage" optional="show" groups="chantrea_pharmacie.groupe_manager"/>
+            </field>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,964 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* chantrea_pharmacie_destockage
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20261112\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-14 10:17+0000\n"
+"PO-Revision-Date: 2026-12-14 10:09+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: km_KH\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: chantrea_pharmacie_destockage
+#. odoo-python
+#: code:addons/chantrea_pharmacie_destockage/models/vente.py:0
+msgid "%(product)s: short-expiry discount larger than validated on lot %(lot)s (%(paid)s instead of %(price)s, %(reference)s)."
+msgstr "%(product)s៖ ការបញ្ចុះតម្លៃជិតផុតកំណត់លើសពីការអនុម័តលើឡូត៍ %(lot)s (%(paid)s ជំនួសឱ្យ %(price)s, %(reference)s)។"
+
+#. module: chantrea_pharmacie_destockage
+#. odoo-python
+#: code:addons/chantrea_pharmacie_destockage/models/vente.py:0
+msgid "%(product)s: short-expiry discount on lot %(lot)s, which had no validated short-expiry discount in this pharmacy when sold."
+msgstr "%(product)s៖ ការបញ្ចុះតម្លៃជិតផុតកំណត់លើឡូត៍ %(lot)s ដែលគ្មានការបញ្ចុះតម្លៃជិតផុតកំណត់បានអនុម័តនៅឱសថស្ថាននេះ នៅពេលលក់។"
+
+#. module: chantrea_pharmacie_destockage
+#. odoo-python
+#: code:addons/chantrea_pharmacie_destockage/models/destockage.py:0
+msgid "%(qty)s moved to quarantine (%(reference)s): the lot expires on %(date)s. Return it to the supplier (Return to supplier) or destroy it (Destruction report)."
+msgstr "%(qty)s ត្រូវបានដាក់ដាច់ដោយឡែក (%(reference)s)៖ ឡូត៍ផុតកំណត់នៅថ្ងៃ %(date)s។ សូមប្រគល់ទៅអ្នកផ្គត់ផ្គង់វិញ ឬបំផ្លាញវា (កំណត់ហេតុនៃការបំផ្លាញ)។"
+
+#. module: chantrea_pharmacie_destockage
+#. odoo-python
+#: code:addons/chantrea_pharmacie_destockage/models/destockage.py:0
+msgid "%(reference)s: %(price)s is below cost. Give the reason for selling below cost first, or raise the price."
+msgstr "%(reference)s៖ %(price)s ទាបជាងតម្លៃដើម។ សូមផ្ដល់មូលហេតុនៃការលក់ក្រោមតម្លៃដើមជាមុនសិន ឬដំឡើងតម្លៃ។"
+
+#. module: chantrea_pharmacie_destockage
+#. odoo-python
+#: code:addons/chantrea_pharmacie_destockage/models/destockage.py:0
+msgid "%s can no longer get a short-expiry discount (prescription medicine, narcotic or excluded class)."
+msgstr "%s មិនអាចទទួលការបញ្ចុះតម្លៃជិតផុតកំណត់ទៀតទេ (ឱសថតាមវេជ្ជបញ្ជា សារធាតុញៀន ឬថ្នាក់ដែលបានដកចេញ)។"
+
+#. module: chantrea_pharmacie_destockage
+#. odoo-python
+#: code:addons/chantrea_pharmacie_destockage/models/tableau.py:0
+msgid "%s lot(s) on short-expiry discount"
+msgstr "ឡូត៍ %s កំពុងបញ្ចុះតម្លៃជិតផុតកំណត់"
+
+#. module: chantrea_pharmacie_destockage
+#. odoo-python
+#: code:addons/chantrea_pharmacie_destockage/models/tableau.py:0
+msgid "%s lot(s) on short-expiry discount: print their stickers"
+msgstr "ឡូត៍ %s កំពុងបញ្ចុះតម្លៃជិតផុតកំណត់៖ សូមបោះពុម្ពស្ទីគ័ររបស់វា"
+
+#. module: chantrea_pharmacie_destockage
+#. odoo-python
+#: code:addons/chantrea_pharmacie_destockage/models/tableau.py:0
+msgid "%s of short-expiry discounts given"
+msgstr "ការបញ្ចុះតម្លៃជិតផុតកំណត់បានផ្ដល់ %s"
+
+#. module: chantrea_pharmacie_destockage
+#. odoo-python
+#: code:addons/chantrea_pharmacie_destockage/models/tableau.py:0
+msgid "%s short-expiry discount(s) to validate"
+msgstr "ការបញ្ចុះតម្លៃជិតផុតកំណត់ %s ត្រូវអនុម័ត"
+
+#. module: chantrea_pharmacie_destockage
+#. odoo-python
+#: code:addons/chantrea_pharmacie_destockage/models/destockage.py:0
+msgid "%s: the short-expiry price cannot be above the normal price."
+msgstr "%s៖ តម្លៃជិតផុតកំណត់មិនអាចលើសតម្លៃធម្មតាបានទេ។"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.actions.report,print_report_name:chantrea_pharmacie_destockage.action_pastilles_etiquette model:ir.actions.report,print_report_name:chantrea_pharmacie_destockage.action_pastilles_planche
+msgid "'Short-expiry stickers'"
+msgstr "'ស្ទីគ័រជិតផុតកំណត់'"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,help:chantrea_pharmacie_destockage.field_chantrea_destockage_pastilles__quantite
+msgid "0: one per box of the lot in the sellable stock of the pharmacy (in its largest packaging)."
+msgstr "0៖ មួយសម្រាប់ប្រអប់នីមួយៗនៃឡូត៍ក្នុងស្តុកដែលអាចលក់បាននៃឱសថស្ថាន (តាមការវេចខ្ចប់ធំបំផុតរបស់វា)។"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,help:chantrea_pharmacie_destockage.field_chantrea_destockage__palier
+msgid "1: first step (furthest from expiry), then 2, 3."
+msgstr "1៖ ដំណាក់កាលទីមួយ (ឆ្ងាយបំផុតពីថ្ងៃផុតកំណត់) បន្ទាប់មក 2, 3។"
+
+#. module: chantrea_pharmacie_destockage
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_destockage.res_config_settings_view_form
+msgid "A lot that will expire before it is sold (and that no transfer saves) gets a discount proposal at each step, counted in days before its expiry date. Non-prescription medicines and products that are not medicines only. 0 days: step not used."
+msgstr "ឡូត៍ដែលនឹងផុតកំណត់មុនពេលលក់អស់ (ហើយគ្មានការផ្ទេរណាជួយសង្គ្រោះ) ទទួលសំណើបញ្ចុះតម្លៃនៅដំណាក់កាលនីមួយៗ គិតជាថ្ងៃមុនថ្ងៃផុតកំណត់។ សម្រាប់តែឱសថមិនតាមវេជ្ជបញ្ជា និងផលិតផលមិនមែនឱសថ។ 0 ថ្ងៃ៖ មិនប្រើដំណាក់កាលនេះ។"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,help:chantrea_pharmacie_destockage.field_res_company__chantrea_destockage_jours_1 model:ir.model.fields,help:chantrea_pharmacie_destockage.field_res_config_settings__chantrea_destockage_jours_1
+msgid "A lot that will expire unsold gets a short-expiry discount proposal from this many days before its expiry date. 0: no short-expiry discount."
+msgstr "ឡូត៍ដែលនឹងផុតកំណត់មុនលក់អស់ ទទួលសំណើបញ្ចុះតម្លៃជិតផុតកំណត់ ចាប់ពីចំនួនថ្ងៃនេះមុនថ្ងៃផុតកំណត់។ 0៖ គ្មានការបញ្ចុះតម្លៃជិតផុតកំណត់។"
+
+#. module: chantrea_pharmacie_destockage
+#. odoo-python
+#: code:addons/chantrea_pharmacie_destockage/models/destockage.py:0
+msgid "A short-expiry discount already decided cannot be modified."
+msgstr "ការបញ្ចុះតម្លៃជិតផុតកំណត់ដែលបានសម្រេចរួច មិនអាចកែប្រែបានទេ។"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_destockage.selection__chantrea_destockage_pastilles__format__planche
+msgid "A4 sheet, 3 × 8 stickers"
+msgstr "សន្លឹក A4 ស្ទីគ័រ 3 × 8"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_chantrea_destockage__message_needaction
+msgid "Action Needed"
+msgstr "ត្រូវការសកម្មភាព"
+
+#. module: chantrea_pharmacie_destockage
+#. odoo-python
+#: code:addons/chantrea_pharmacie_destockage/models/pastilles.py:0
+msgid "At most %s stickers at a time."
+msgstr "យ៉ាងច្រើនស្ទីគ័រ %s ក្នុងមួយលើក។"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_chantrea_destockage__message_attachment_count
+msgid "Attachment Count"
+msgstr "ចំនួនឯកសារភ្ជាប់"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_chantrea_destockage__sous_le_cout
+msgid "Below cost"
+msgstr "ក្រោមតម្លៃដើម"
+
+#. module: chantrea_pharmacie_destockage
+#. odoo-python
+#: code:addons/chantrea_pharmacie_destockage/models/destockage.py:0
+msgid "Below cost, forced: %s"
+msgstr "ក្រោមតម្លៃដើម ដោយបង្ខំ៖ %s"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_chantrea_destockage__company_id
+msgid "Branch"
+msgstr "សាខា"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,help:chantrea_pharmacie_destockage.field_chantrea_destockage__company_id
+msgid "Branch of the company that runs this pharmacy. Created with the pharmacy."
+msgstr "សាខារបស់ក្រុមហ៊ុនដែលដំណើរការឱសថស្ថាននេះ។ បង្កើតជាមួយឱសថស្ថាន។"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_chantrea_destockage__peut_decider
+msgid "Can decide"
+msgstr "អាចសម្រេចបាន"
+
+#. module: chantrea_pharmacie_destockage
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_destockage.pastilles_view_form
+msgid "Cancel"
+msgstr "បោះបង់"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model,name:chantrea_pharmacie_destockage.model_res_company
+msgid "Companies"
+msgstr "ក្រុមហ៊ុន"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model,name:chantrea_pharmacie_destockage.model_res_config_settings
+msgid "Config Settings"
+msgstr "ការកំណត់"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,help:chantrea_pharmacie_destockage.field_chantrea_destockage__cout
+msgid "Cost of the product in the pharmacy (excluding taxes) when proposed."
+msgstr "តម្លៃដើមនៃផលិតផលនៅឱសថស្ថាន (មិនរួមពន្ធ) នៅពេលស្នើ។"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_chantrea_destockage__create_uid model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_chantrea_destockage_pastilles__create_uid
+msgid "Created by"
+msgstr "បង្កើតដោយ"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_chantrea_destockage__create_date model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_chantrea_destockage_pastilles__create_date
+msgid "Created on"
+msgstr "បង្កើតនៅ"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_chantrea_destockage__currency_id
+msgid "Currency"
+msgstr "រូបិយប័ណ្ណ"
+
+#. module: chantrea_pharmacie_destockage
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_destockage.ligne_destockage_view_list
+msgid "Date"
+msgstr "កាលបរិច្ឆេទ"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_chantrea_destockage__jours_restants
+msgid "Days left"
+msgstr "ថ្ងៃនៅសល់"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_chantrea_destockage__decide_par_id
+msgid "Decided by"
+msgstr "សម្រេចដោយ"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_chantrea_destockage__decide_le
+msgid "Decided on"
+msgstr "សម្រេចនៅថ្ងៃ"
+
+#. module: chantrea_pharmacie_destockage
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_destockage.destockage_view_form
+msgid "Decision"
+msgstr "ការសម្រេច"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_chantrea_destockage__remise
+msgid "Discount (%)"
+msgstr "បញ្ចុះតម្លៃ (%)"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_chantrea_destockage__debut
+msgid "Discount from"
+msgstr "បញ្ចុះតម្លៃចាប់ពី"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_destockage.selection__chantrea_destockage__state__en_cours
+msgid "Discount in progress"
+msgstr "កំពុងបញ្ចុះតម្លៃ"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_chantrea_destockage__fin
+msgid "Discount until"
+msgstr "បញ្ចុះតម្លៃរហូតដល់"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_chantrea_destockage__remise_accordee
+msgid "Discounts given"
+msgstr "ការបញ្ចុះតម្លៃបានផ្ដល់"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_chantrea_destockage__display_name model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_chantrea_destockage_pastilles__display_name model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_chantrea_pharmacie__display_name model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_chantrea_pharmacie_classe__display_name model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_chantrea_vente_ecart__display_name model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_pos_order__display_name model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_pos_order_line__display_name model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_pos_session__display_name model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_product_template__display_name model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_report_chantrea_pharmacie_destockage_pastilles__display_name model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_report_chantrea_pharmacie_destockage_pastilles_etiquette__display_name model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_report_chantrea_pharmacie_destockage_pastilles_planche__display_name model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_res_company__display_name model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr "ឈ្មោះបង្ហាញ"
+
+#. module: chantrea_pharmacie_destockage
+#: model_terms:ir.actions.act_window,help:chantrea_pharmacie_destockage.action_destockages
+msgid ""
+"Each night, after the stock balancing, a lot that will expire before it is sold and that no transfer\n"
+"               saves is proposed here with the discount of the step it reached (days before expiry, settings). Only\n"
+"               non-prescription medicines and products that are not medicines. A pharmacies manager changes the\n"
+"               short-expiry price if needed (never below cost without a reason), then validates or refuses the\n"
+"               selected lines; the till then applies the price to this lot. Print the stickers and put the boxes\n"
+"               aside."
+msgstr "រៀងរាល់យប់ បន្ទាប់ពីការធ្វើតុល្យភាពស្តុក ឡូត៍ដែលនឹងផុតកំណត់មុនលក់អស់ ហើយគ្មានការផ្ទេរណាជួយសង្គ្រោះ ត្រូវបានស្នើនៅទីនេះ ជាមួយការបញ្ចុះតម្លៃនៃដំណាក់កាលដែលវាបានដល់ (ថ្ងៃមុនផុតកំណត់ ការកំណត់)។ សម្រាប់តែឱសថមិនតាមវេជ្ជបញ្ជា និងផលិតផលមិនមែនឱសថ។ អ្នកគ្រប់គ្រងឱសថស្ថានកែតម្លៃជិតផុតកំណត់បើចាំបាច់ (មិនដែលក្រោមតម្លៃដើមដោយគ្មានមូលហេតុ) រួចអនុម័ត ឬបដិសេធជួរដែលបានជ្រើស បន្ទាប់មកម៉ាស៊ីនគិតលុយអនុវត្តតម្លៃនេះលើឡូត៍នេះ។ សូមបោះពុម្ពស្ទីគ័រ ហើយដាក់ប្រអប់ដោយឡែក។"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_chantrea_destockage__expiration_date model_terms:ir.ui.view,arch_db:chantrea_pharmacie_destockage.destockage_view_search
+msgid "Expiry date"
+msgstr "កាលបរិច្ឆេទផុតកំណត់"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_pos_order_line__chantrea_destockage_peremption
+msgid "Expiry date (short expiry)"
+msgstr "ថ្ងៃផុតកំណត់ (ជិតផុតកំណត់)"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,help:chantrea_pharmacie_destockage.field_pos_order_line__chantrea_destockage_peremption
+msgid "Expiry date of the lot, printed on the receipt."
+msgstr "ថ្ងៃផុតកំណត់នៃឡូត៍ ដែលបោះពុម្ពលើបង្កាន់ដៃ។"
+
+#. module: chantrea_pharmacie_destockage
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_destockage.destockage_view_search
+msgid "Finished"
+msgstr "បានបញ្ចប់"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_res_company__chantrea_destockage_jours_1 model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_res_config_settings__chantrea_destockage_jours_1
+msgid "First step (days before expiry)"
+msgstr "ដំណាក់កាលទីមួយ (ថ្ងៃមុនផុតកំណត់)"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_res_company__chantrea_destockage_remise_1 model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_res_config_settings__chantrea_destockage_remise_1
+msgid "First step discount (%)"
+msgstr "ការបញ្ចុះតម្លៃដំណាក់កាលទីមួយ (%)"
+
+#. module: chantrea_pharmacie_destockage
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_destockage.res_config_settings_view_form
+msgid "First step: days"
+msgstr "ដំណាក់កាលទីមួយ៖ ថ្ងៃ"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_chantrea_destockage__message_follower_ids
+msgid "Followers"
+msgstr "អ្នកតាមដាន"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_chantrea_destockage__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "អ្នកតាមដាន (ដៃគូ)"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_chantrea_destockage_pastilles__format
+msgid "Format"
+msgstr "ទម្រង់"
+
+#. module: chantrea_pharmacie_destockage
+#. odoo-python
+#: code:addons/chantrea_pharmacie_destockage/models/destockage.py:0
+msgid "Give the reason for the refusal first (column « Reason for refusal »): %s."
+msgstr "សូមផ្ដល់មូលហេតុនៃការបដិសេធជាមុនសិន (ជួរឈរ « មូលហេតុនៃការបដិសេធ »)៖ %s។"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_chantrea_destockage__has_message
+msgid "Has Message"
+msgstr "មានសារ"
+
+#. module: chantrea_pharmacie_destockage
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_destockage.destockage_view_list
+msgid "History"
+msgstr "ប្រវត្តិ"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_chantrea_destockage__id model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_chantrea_destockage_pastilles__id model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_chantrea_pharmacie__id model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_chantrea_pharmacie_classe__id model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_chantrea_vente_ecart__id model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_pos_order__id model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_pos_order_line__id model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_pos_session__id model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_product_template__id model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_report_chantrea_pharmacie_destockage_pastilles__id model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_report_chantrea_pharmacie_destockage_pastilles_etiquette__id model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_report_chantrea_pharmacie_destockage_pastilles_planche__id model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_res_company__id model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_res_config_settings__id
+msgid "ID"
+msgstr "ID"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,help:chantrea_pharmacie_destockage.field_chantrea_destockage__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "បើធីក សារថ្មីត្រូវការការយកចិត្តទុកដាក់ពីអ្នក។"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,help:chantrea_pharmacie_destockage.field_chantrea_destockage__message_has_error model:ir.model.fields,help:chantrea_pharmacie_destockage.field_chantrea_destockage__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "បើធីក សារខ្លះមានបញ្ហាក្នុងការផ្ញើ។"
+
+#. module: chantrea_pharmacie_destockage
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_destockage.destockage_view_search
+msgid "In progress"
+msgstr "កំពុងដំណើរការ"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_chantrea_destockage__quantite_en_stock
+msgid "In stock"
+msgstr "ក្នុងស្តុក"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_chantrea_destockage__quantite_stock
+msgid "In stock when proposed"
+msgstr "ក្នុងស្តុកនៅពេលស្នើ"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_chantrea_destockage__message_is_follower
+msgid "Is Follower"
+msgstr "ជាអ្នកតាមដាន"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_chantrea_destockage__medicament
+msgid "Is a medicine"
+msgstr "ជាឱសថ"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_destockage.selection__chantrea_destockage_pastilles__format__etiquette
+msgid "Label printer, one per label"
+msgstr "ម៉ាស៊ីនបោះពុម្ពស្លាក មួយក្នុងមួយស្លាក"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_chantrea_destockage__write_uid model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_chantrea_destockage_pastilles__write_uid
+msgid "Last Updated by"
+msgstr "កែប្រែចុងក្រោយដោយ"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_chantrea_destockage__write_date model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_chantrea_destockage_pastilles__write_date
+msgid "Last Updated on"
+msgstr "កែប្រែចុងក្រោយនៅ"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_chantrea_destockage__plafonne model_terms:ir.ui.view,arch_db:chantrea_pharmacie_destockage.destockage_view_search
+msgid "Limited by the cost"
+msgstr "កំណត់ដោយតម្លៃដើម"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_chantrea_destockage__lot_id model_terms:ir.ui.view,arch_db:chantrea_pharmacie_destockage.destockage_view_form
+msgid "Lot"
+msgstr "ឡូត៍"
+
+#. module: chantrea_pharmacie_destockage
+#. odoo-python
+#: code:addons/chantrea_pharmacie_destockage/models/destockage.py:0
+msgid "Lot %s is too close to its expiry date: it goes to quarantine."
+msgstr "ឡូត៍ %s ជិតថ្ងៃផុតកំណត់ពេក៖ វាត្រូវដាក់ដាច់ដោយឡែក។"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_chantrea_destockage__lot_nom
+msgid "Lot number"
+msgstr "លេខឡូត៍"
+
+#. module: chantrea_pharmacie_destockage
+#: model_terms:ir.actions.act_window,help:chantrea_pharmacie_destockage.action_pastilles_a_imprimer
+msgid ""
+"Lots whose short-expiry discount was validated (or reached a new step) since their stickers were\n"
+"               printed. Select them, then « Print stickers »: one per box, on the A4 sheet or the label printer."
+msgstr "ឡូត៍ដែលការបញ្ចុះតម្លៃជិតផុតកំណត់ត្រូវបានអនុម័ត (ឬដល់ដំណាក់កាលថ្មី) តាំងពីស្ទីគ័ររបស់វាត្រូវបានបោះពុម្ព។ សូមជ្រើសរើស រួច « បោះពុម្ពស្ទីគ័រ »៖ មួយក្នុងមួយប្រអប់ លើសន្លឹក A4 ឬម៉ាស៊ីនបោះពុម្ពស្លាក។"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_chantrea_destockage__prix_plancher
+msgid "Lowest price at cost"
+msgstr "តម្លៃទាបបំផុតស្មើតម្លៃដើម"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,help:chantrea_pharmacie_destockage.field_chantrea_destockage__prix_plancher
+msgid "Lowest rounded price whose amount excluding taxes covers the cost."
+msgstr "តម្លៃបង្គត់ទាបបំផុត ដែលចំនួនមិនរួមពន្ធគ្របដណ្ដប់តម្លៃដើម។"
+
+#. module: chantrea_pharmacie_destockage
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_destockage.destockage_view_search
+msgid "Medicines"
+msgstr "ឱសថ"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,help:chantrea_pharmacie_destockage.field_chantrea_destockage__medicament
+msgid "Medicines are stored, tracked by lot with an expiry date, and sold first-expiry-first-out."
+msgstr "ឱសថត្រូវបានរក្សាទុកក្នុងស្តុក តាមដានតាមឡូត៍ដែលមានកាលបរិច្ឆេទផុតកំណត់ ហើយលក់តាមលំដាប់ «ផុតកំណត់មុន លក់មុន»។"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_chantrea_destockage__message_has_error
+msgid "Message Delivery error"
+msgstr "បញ្ហាក្នុងការផ្ញើសារ"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_chantrea_destockage__message_ids
+msgid "Messages"
+msgstr "សារ"
+
+#. module: chantrea_pharmacie_destockage
+#. odoo-python
+#: code:addons/chantrea_pharmacie_destockage/models/pastilles.py:0
+msgid "No box of these lots is left in the sellable stock."
+msgstr "គ្មានប្រអប់នៃឡូត៍ទាំងនេះនៅសល់ក្នុងស្តុកដែលអាចលក់បានទេ។"
+
+#. module: chantrea_pharmacie_destockage
+#: model_terms:ir.actions.act_window,help:chantrea_pharmacie_destockage.action_destockages
+msgid "No lot to sell at a discount"
+msgstr "គ្មានឡូត៍ត្រូវលក់បញ្ចុះតម្លៃទេ"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_chantrea_pharmacie_classe__chantrea_sans_destockage
+msgid "No short-expiry discount"
+msgstr "គ្មានការបញ្ចុះតម្លៃជិតផុតកំណត់"
+
+#. module: chantrea_pharmacie_destockage
+#: model_terms:ir.actions.act_window,help:chantrea_pharmacie_destockage.action_pastilles_a_imprimer
+msgid "No sticker to print"
+msgstr "គ្មានស្ទីគ័រត្រូវបោះពុម្ពទេ"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_chantrea_destockage__prix_public
+msgid "Normal price"
+msgstr "តម្លៃធម្មតា"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_chantrea_destockage__message_needaction_counter
+msgid "Number of Actions"
+msgstr "ចំនួនសកម្មភាព"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_chantrea_destockage__message_has_error_counter
+msgid "Number of errors"
+msgstr "ចំនួនកំហុស"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,help:chantrea_pharmacie_destockage.field_chantrea_destockage__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "ចំនួនសារដែលត្រូវការសកម្មភាព"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,help:chantrea_pharmacie_destockage.field_chantrea_destockage__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "ចំនួនសារដែលមានបញ្ហាក្នុងការផ្ញើ"
+
+#. module: chantrea_pharmacie_destockage
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_destockage.pastilles_view_form
+msgid ""
+"One sticker per box: stick it on each box of the lot and put the boxes aside\n"
+"                    (« reduced price » tray). Print them again at each new step."
+msgstr "ស្ទីគ័រមួយក្នុងមួយប្រអប់៖ បិទលើប្រអប់នីមួយៗនៃឡូត៍ ហើយដាក់ប្រអប់ដោយឡែក (ថាស « តម្លៃបញ្ចុះ »)។ សូមបោះពុម្ពម្ដងទៀតនៅដំណាក់កាលថ្មីនីមួយៗ។"
+
+#. module: chantrea_pharmacie_destockage
+#. odoo-python
+#: code:addons/chantrea_pharmacie_destockage/models/destockage.py:0
+msgid "Only a pharmacies manager can recompute the short-expiry discounts."
+msgstr "មានតែអ្នកគ្រប់គ្រងឱសថស្ថានប៉ុណ្ណោះ ដែលអាចគណនាការបញ្ចុះតម្លៃជិតផុតកំណត់ឡើងវិញ។"
+
+#. module: chantrea_pharmacie_destockage
+#. odoo-python
+#: code:addons/chantrea_pharmacie_destockage/models/referentiels.py:0
+msgid "Only a pharmacies manager excludes a class from short-expiry discounts."
+msgstr "មានតែអ្នកគ្រប់គ្រងឱសថស្ថានប៉ុណ្ណោះ ដែលដកថ្នាក់មួយចេញពីការបញ្ចុះតម្លៃជិតផុតកំណត់។"
+
+#. module: chantrea_pharmacie_destockage
+#. odoo-python
+#: code:addons/chantrea_pharmacie_destockage/models/destockage.py:0
+msgid "Only a pharmacies manager validates or refuses a short-expiry discount."
+msgstr "មានតែអ្នកគ្រប់គ្រងឱសថស្ថានប៉ុណ្ណោះ ដែលអនុម័ត ឬបដិសេធការបញ្ចុះតម្លៃជិតផុតកំណត់។"
+
+#. module: chantrea_pharmacie_destockage
+#. odoo-python
+#: code:addons/chantrea_pharmacie_destockage/models/pastilles.py:0
+msgid "Only a pharmacist prints the short-expiry stickers."
+msgstr "មានតែឱសថការីប៉ុណ្ណោះ ដែលបោះពុម្ពស្ទីគ័រជិតផុតកំណត់។"
+
+#. module: chantrea_pharmacie_destockage
+#. odoo-python
+#: code:addons/chantrea_pharmacie_destockage/models/pastilles.py:0
+msgid "Only the stickers of a short-expiry discount in progress are printed."
+msgstr "មានតែស្ទីគ័រនៃការបញ្ចុះតម្លៃជិតផុតកំណត់ដែលកំពុងដំណើរការប៉ុណ្ណោះ ដែលត្រូវបោះពុម្ព។"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,help:chantrea_pharmacie_destockage.field_pos_order_line__chantrea_destockage_remise
+msgid "Part of the discount applied by the till because the lot is on a short-expiry discount."
+msgstr "ផ្នែកនៃការបញ្ចុះតម្លៃដែលម៉ាស៊ីនគិតលុយអនុវត្ត ព្រោះឡូត៍កំពុងបញ្ចុះតម្លៃជិតផុតកំណត់។"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model,name:chantrea_pharmacie_destockage.model_chantrea_pharmacie model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_chantrea_destockage__pharmacie_id model_terms:ir.ui.view,arch_db:chantrea_pharmacie_destockage.destockage_view_search
+msgid "Pharmacy"
+msgstr "ឱសថស្ថាន"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model,name:chantrea_pharmacie_destockage.model_pos_order_line
+msgid "Point of Sale Order Lines"
+msgstr "បន្ទាត់ការបញ្ជាទិញនៃផ្ទាំងលក់"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model,name:chantrea_pharmacie_destockage.model_pos_order
+msgid "Point of Sale Orders"
+msgstr "ការបញ្ជាទិញនៅចំណុចលក់"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model,name:chantrea_pharmacie_destockage.model_pos_session
+msgid "Point of Sale Session"
+msgstr "វគ្គចំណុចលក់"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_chantrea_destockage__precedente_id
+msgid "Previous step"
+msgstr "ដំណាក់កាលមុន"
+
+#. module: chantrea_pharmacie_destockage
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_destockage.destockage_view_form
+msgid "Price"
+msgstr "តម្លៃ"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,help:chantrea_pharmacie_destockage.field_chantrea_destockage__prix_reduit
+msgid "Price applied by the till to this lot: the normal price less the step discount, rounded up like the sale prices, never below cost unless forced."
+msgstr "តម្លៃដែលម៉ាស៊ីនគិតលុយអនុវត្តលើឡូត៍នេះ៖ តម្លៃធម្មតាដកការបញ្ចុះតម្លៃនៃដំណាក់កាល បង្គត់ឡើងដូចតម្លៃលក់ មិនដែលក្រោមតម្លៃដើម លើកលែងតែបង្ខំ។"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,help:chantrea_pharmacie_destockage.field_chantrea_destockage__prix_public
+msgid "Price of the product in the pharmacy (its pricelist) when proposed."
+msgstr "តម្លៃផលិតផលនៅឱសថស្ថាន (បញ្ជីតម្លៃរបស់វា) នៅពេលស្នើ។"
+
+#. module: chantrea_pharmacie_destockage
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_destockage.pastilles_view_form
+msgid "Print"
+msgstr "បោះពុម្ព"
+
+#. module: chantrea_pharmacie_destockage
+#. odoo-python
+#: code:addons/chantrea_pharmacie_destockage/models/destockage.py:0 model:ir.model,name:chantrea_pharmacie_destockage.model_chantrea_destockage_pastilles model_terms:ir.ui.view,arch_db:chantrea_pharmacie_destockage.pastilles_view_form
+msgid "Print short-expiry stickers"
+msgstr "បោះពុម្ពស្ទីគ័រជិតផុតកំណត់"
+
+#. module: chantrea_pharmacie_destockage
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_destockage.destockage_view_list
+msgid "Print stickers"
+msgstr "បោះពុម្ពស្ទីគ័រ"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model,name:chantrea_pharmacie_destockage.model_product_template model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_chantrea_destockage__product_id model_terms:ir.ui.view,arch_db:chantrea_pharmacie_destockage.destockage_view_search
+msgid "Product"
+msgstr "ផលិតផល"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_chantrea_destockage__categ_id
+msgid "Product category"
+msgstr "ប្រភេទផលិតផល"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_chantrea_destockage__product_tmpl_id
+msgid "Product template"
+msgstr "គំរូផលិតផល"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,help:chantrea_pharmacie_destockage.field_chantrea_destockage__quantite_en_stock
+msgid "Quantity of the lot in the sellable stock of the pharmacy (quarantine excluded)."
+msgstr "បរិមាណនៃឡូត៍ក្នុងស្តុកដែលអាចលក់បាននៃឱសថស្ថាន (មិនរាប់ការដាក់ដាច់ដោយឡែក)។"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,help:chantrea_pharmacie_destockage.field_chantrea_destockage__quantite_a_risque
+msgid "Quantity of the lot still in stock at its expiry date at the current pace of sales, when proposed."
+msgstr "បរិមាណនៃឡូត៍ដែលនៅសល់ក្នុងស្តុកនៅថ្ងៃផុតកំណត់ តាមល្បឿនលក់បច្ចុប្បន្ន នៅពេលស្នើ។"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_chantrea_vente_ecart__cause
+msgid "Reason"
+msgstr "មូលហេតុ"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_chantrea_destockage__motif_refus
+msgid "Reason for refusal"
+msgstr "មូលហេតុនៃការបដិសេធ"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_chantrea_destockage__motif_forcage
+msgid "Reason for selling below cost"
+msgstr "មូលហេតុនៃការលក់ក្រោមតម្លៃដើម"
+
+#. module: chantrea_pharmacie_destockage
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_destockage.destockage_view_list
+msgid "Recompute"
+msgstr "គណនាឡើងវិញ"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_chantrea_destockage__name
+msgid "Reference"
+msgstr "យោង"
+
+#. module: chantrea_pharmacie_destockage
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_destockage.destockage_view_list
+msgid "Refuse"
+msgstr "បដិសេធ"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_destockage.selection__chantrea_destockage__state__refusee model_terms:ir.ui.view,arch_db:chantrea_pharmacie_destockage.destockage_view_search
+msgid "Refused"
+msgstr "បានបដិសេធ"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_destockage.selection__chantrea_destockage__state__remplacee
+msgid "Replaced by the next step"
+msgstr "ជំនួសដោយដំណាក់កាលបន្ទាប់"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,help:chantrea_pharmacie_destockage.field_chantrea_destockage__motif_forcage
+msgid "Required to validate a price below cost."
+msgstr "ចាំបាច់ដើម្បីអនុម័តតម្លៃក្រោមតម្លៃដើម។"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_chantrea_destockage__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "បញ្ហាក្នុងការផ្ញើ SMS"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model,name:chantrea_pharmacie_destockage.model_chantrea_vente_ecart
+msgid "Sale to check: reason"
+msgstr "ការលក់ត្រូវពិនិត្យ៖ មូលហេតុ"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_chantrea_destockage__ligne_ids model_terms:ir.ui.view,arch_db:chantrea_pharmacie_destockage.destockage_view_form
+msgid "Sales"
+msgstr "ការលក់"
+
+#. module: chantrea_pharmacie_destockage
+#. odoo-python
+#: code:addons/chantrea_pharmacie_destockage/models/tableau.py:0
+msgid "Saved by short-expiry sales"
+msgstr "រក្សាទុកបានដោយការលក់ជិតផុតកំណត់"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_chantrea_destockage__valeur_evitee
+msgid "Saved from expiry"
+msgstr "បានសង្គ្រោះពីការផុតកំណត់"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_res_company__chantrea_destockage_jours_2 model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_res_config_settings__chantrea_destockage_jours_2
+msgid "Second step (days before expiry)"
+msgstr "ដំណាក់កាលទីពីរ (ថ្ងៃមុនផុតកំណត់)"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_res_company__chantrea_destockage_remise_2 model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_res_config_settings__chantrea_destockage_remise_2
+msgid "Second step discount (%)"
+msgstr "ការបញ្ចុះតម្លៃដំណាក់កាលទីពីរ (%)"
+
+#. module: chantrea_pharmacie_destockage
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_destockage.res_config_settings_view_form
+msgid "Second step: days"
+msgstr "ដំណាក់កាលទីពីរ៖ ថ្ងៃ"
+
+#. module: chantrea_pharmacie_destockage
+#. odoo-python
+#: code:addons/chantrea_pharmacie_destockage/models/destockage.py:0
+msgid "Select short-expiry discounts in progress to print their stickers."
+msgstr "សូមជ្រើសការបញ្ចុះតម្លៃជិតផុតកំណត់ដែលកំពុងដំណើរការ ដើម្បីបោះពុម្ពស្ទីគ័ររបស់វា។"
+
+#. module: chantrea_pharmacie_destockage
+#. odoo-python
+#: code:addons/chantrea_pharmacie_destockage/models/destockage.py:0
+msgid "Select short-expiry discounts to refuse."
+msgstr "សូមជ្រើសការបញ្ចុះតម្លៃជិតផុតកំណត់ដែលត្រូវបដិសេធ។"
+
+#. module: chantrea_pharmacie_destockage
+#. odoo-python
+#: code:addons/chantrea_pharmacie_destockage/models/destockage.py:0
+msgid "Select short-expiry discounts to validate."
+msgstr "សូមជ្រើសការបញ្ចុះតម្លៃជិតផុតកំណត់ដែលត្រូវអនុម័ត។"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model,name:chantrea_pharmacie_destockage.model_chantrea_destockage model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_pos_order_line__chantrea_destockage_id model:ir.model.fields.selection,name:chantrea_pharmacie_destockage.selection__chantrea_vente_ecart__cause__destockage model_terms:ir.ui.view,arch_db:chantrea_pharmacie_destockage.destockage_view_form
+msgid "Short-expiry discount"
+msgstr "ការបញ្ចុះតម្លៃជិតផុតកំណត់"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_pos_order_line__chantrea_destockage_remise
+msgid "Short-expiry discount (%)"
+msgstr "ការបញ្ចុះតម្លៃជិតផុតកំណត់ (%)"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_pos_order_line__chantrea_destockage_montant
+msgid "Short-expiry discount given"
+msgstr "ការបញ្ចុះតម្លៃជិតផុតកំណត់បានផ្ដល់"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.actions.act_window,name:chantrea_pharmacie_destockage.action_destockages model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_chantrea_destockage_pastilles__destockage_ids model:ir.ui.menu,name:chantrea_pharmacie_destockage.menu_destockages model_terms:ir.ui.view,arch_db:chantrea_pharmacie_destockage.destockage_view_list model_terms:ir.ui.view,arch_db:chantrea_pharmacie_destockage.destockage_view_search model_terms:ir.ui.view,arch_db:chantrea_pharmacie_destockage.res_config_settings_view_form
+msgid "Short-expiry discounts"
+msgstr "ការបញ្ចុះតម្លៃជិតផុតកំណត់"
+
+#. module: chantrea_pharmacie_destockage
+#. odoo-python
+#: code:addons/chantrea_pharmacie_destockage/models/destockage.py:0
+msgid "Short-expiry discounts are proposed by the application."
+msgstr "ការបញ្ចុះតម្លៃជិតផុតកំណត់ត្រូវបានស្នើដោយកម្មវិធី។"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,help:chantrea_pharmacie_destockage.field_chantrea_destockage__remise_accordee
+msgid "Short-expiry discounts on the sales of this lot."
+msgstr "ការបញ្ចុះតម្លៃជិតផុតកំណត់លើការលក់នៃឡូត៍នេះ។"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_chantrea_destockage__prix_reduit
+msgid "Short-expiry price"
+msgstr "តម្លៃជិតផុតកំណត់"
+
+#. module: chantrea_pharmacie_destockage
+#. odoo-python
+#: code:addons/chantrea_pharmacie_destockage/models/destockage.py:0
+msgid "Short-expiry sale stopped: return or destroy %(product)s, lot %(lot)s (%(pharmacy)s)"
+msgstr "ការលក់ជិតផុតកំណត់បានបញ្ឈប់៖ ប្រគល់វិញ ឬបំផ្លាញ %(product)s ឡូត៍ %(lot)s (%(pharmacy)s)"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.actions.act_window,name:chantrea_pharmacie_destockage.action_analyse_destockage model:ir.actions.act_window,name:chantrea_pharmacie_destockage.action_ventes_destockage model:ir.ui.menu,name:chantrea_pharmacie_destockage.menu_analyse_destockage model_terms:ir.ui.view,arch_db:chantrea_pharmacie_destockage.destockage_view_graph model_terms:ir.ui.view,arch_db:chantrea_pharmacie_destockage.destockage_view_pivot model_terms:ir.ui.view,arch_db:chantrea_pharmacie_destockage.ligne_destockage_view_list
+msgid "Short-expiry sales"
+msgstr "ការលក់ជិតផុតកំណត់"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.constraint,message:chantrea_pharmacie_destockage.constraint_res_company_check_chantrea_destockage
+msgid "Short-expiry steps: days cannot be negative and discounts are between 0 and 100 %."
+msgstr "ដំណាក់កាលជិតផុតកំណត់៖ ចំនួនថ្ងៃមិនអាចអវិជ្ជមាន ហើយការបញ្ចុះតម្លៃស្ថិតនៅចន្លោះ 0 និង 100 %។"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model,name:chantrea_pharmacie_destockage.model_report_chantrea_pharmacie_destockage_pastilles
+msgid "Short-expiry stickers"
+msgstr "ស្ទីគ័រជិតផុតកំណត់"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.actions.report,name:chantrea_pharmacie_destockage.action_pastilles_planche model:ir.model,name:chantrea_pharmacie_destockage.model_report_chantrea_pharmacie_destockage_pastilles_planche
+msgid "Short-expiry stickers (A4 sheet)"
+msgstr "ស្ទីគ័រជិតផុតកំណត់ (សន្លឹក A4)"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.actions.report,name:chantrea_pharmacie_destockage.action_pastilles_etiquette model:ir.model,name:chantrea_pharmacie_destockage.model_report_chantrea_pharmacie_destockage_pastilles_etiquette
+msgid "Short-expiry stickers (label printer)"
+msgstr "ស្ទីគ័រជិតផុតកំណត់ (ម៉ាស៊ីនបោះពុម្ពស្លាក)"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.actions.act_window,name:chantrea_pharmacie_destockage.action_pastilles_a_imprimer model:ir.ui.menu,name:chantrea_pharmacie_destockage.menu_pastilles
+msgid "Short-expiry stickers to print"
+msgstr "ស្ទីគ័រជិតផុតកំណត់ត្រូវបោះពុម្ព"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_chantrea_destockage__quantite_vendue
+msgid "Sold at a discount"
+msgstr "លក់ដោយបញ្ចុះតម្លៃ"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_destockage.selection__chantrea_destockage__state__terminee
+msgid "Sold out"
+msgstr "លក់អស់"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_chantrea_destockage__state model_terms:ir.ui.view,arch_db:chantrea_pharmacie_destockage.destockage_view_search
+msgid "Status"
+msgstr "ស្ថានភាព"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_chantrea_destockage__state_ordre
+msgid "Status order"
+msgstr "លំដាប់ស្ថានភាព"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_chantrea_destockage__palier
+msgid "Step"
+msgstr "ជំហាន"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_chantrea_destockage__remise_palier
+msgid "Step discount (%)"
+msgstr "ការបញ្ចុះតម្លៃនៃដំណាក់កាល (%)"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_chantrea_destockage_pastilles__quantite
+msgid "Stickers per lot"
+msgstr "ស្ទីគ័រក្នុងមួយឡូត៍"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_chantrea_destockage__pastilles_imprimees
+msgid "Stickers printed"
+msgstr "ស្ទីគ័របានបោះពុម្ព"
+
+#. module: chantrea_pharmacie_destockage
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_destockage.destockage_view_search
+msgid "Stickers to print"
+msgstr "ស្ទីគ័រត្រូវបោះពុម្ព"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_res_company__chantrea_destockage_arret model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_res_config_settings__chantrea_destockage_arret
+msgid "Stop short-expiry sales (days before expiry)"
+msgstr "បញ្ឈប់ការលក់ជិតផុតកំណត់ (ថ្ងៃមុនផុតកំណត់)"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_destockage.selection__chantrea_destockage__state__arretee
+msgid "Stopped, in quarantine"
+msgstr "បានបញ្ឈប់ ដាក់ដាច់ដោយឡែក"
+
+#. module: chantrea_pharmacie_destockage
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_destockage.res_config_settings_view_form
+msgid "The discount stops this many days before the expiry date: the rest of the lot goes to quarantine and the responsible pharmacist returns it to the supplier or destroys it."
+msgstr "ការបញ្ចុះតម្លៃឈប់ចំនួនថ្ងៃនេះមុនថ្ងៃផុតកំណត់៖ ឡូត៍ដែលនៅសល់ត្រូវដាក់ដាច់ដោយឡែក ហើយឱសថការីទទួលខុសត្រូវប្រគល់ទៅអ្នកផ្គត់ផ្គង់វិញ ឬបំផ្លាញវា។"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,help:chantrea_pharmacie_destockage.field_res_company__chantrea_destockage_arret model:ir.model.fields,help:chantrea_pharmacie_destockage.field_res_config_settings__chantrea_destockage_arret
+msgid "The discount stops this many days before the expiry date: the rest of the lot goes to quarantine, to be returned to the supplier or destroyed. The patient has time to finish the treatment."
+msgstr "ការបញ្ចុះតម្លៃឈប់ចំនួនថ្ងៃនេះមុនថ្ងៃផុតកំណត់៖ ឡូត៍ដែលនៅសល់ត្រូវដាក់ដាច់ដោយឡែក ដើម្បីប្រគល់ទៅអ្នកផ្គត់ផ្គង់វិញ ឬបំផ្លាញ។ អ្នកជំងឺមានពេលគ្រប់គ្រាន់ដើម្បីប្រើថ្នាំឱ្យចប់។"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,help:chantrea_pharmacie_destockage.field_chantrea_pharmacie_classe__chantrea_sans_destockage
+msgid "The medicines of this class (and of its sub-classes) never get a short-expiry discount."
+msgstr "ឱសថនៃថ្នាក់នេះ (និងថ្នាក់រងរបស់វា) មិនដែលទទួលការបញ្ចុះតម្លៃជិតផុតកំណត់ទេ។"
+
+#. module: chantrea_pharmacie_destockage
+#. odoo-python
+#: code:addons/chantrea_pharmacie_destockage/models/pastilles.py:0
+msgid "The number of stickers cannot be negative."
+msgstr "ចំនួនស្ទីគ័រមិនអាចអវិជ្ជមានបានទេ។"
+
+#. module: chantrea_pharmacie_destockage
+#. odoo-python
+#: code:addons/chantrea_pharmacie_destockage/models/vente.py:0
+msgid "The short-expiry discount of a sale line is checked by the server."
+msgstr "ការបញ្ចុះតម្លៃជិតផុតកំណត់នៃជួរលក់ ត្រូវបានពិនិត្យដោយម៉ាស៊ីនមេ។"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.constraint,message:chantrea_pharmacie_destockage.constraint_chantrea_destockage_check_prix_reduit
+msgid "The short-expiry price cannot be negative."
+msgstr "តម្លៃជិតផុតកំណត់មិនអាចអវិជ្ជមានបានទេ។"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,help:chantrea_pharmacie_destockage.field_chantrea_destockage__pastilles_imprimees
+msgid "The short-expiry stickers of this step were printed."
+msgstr "ស្ទីគ័រជិតផុតកំណត់នៃដំណាក់កាលនេះត្រូវបានបោះពុម្ព។"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,help:chantrea_pharmacie_destockage.field_chantrea_destockage__plafonne
+msgid "The step discount would sell below cost: the price is kept at cost."
+msgstr "ការបញ្ចុះតម្លៃនៃដំណាក់កាលនឹងធ្វើឱ្យលក់ក្រោមតម្លៃដើម៖ តម្លៃត្រូវរក្សានៅតម្លៃដើម។"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model,name:chantrea_pharmacie_destockage.model_chantrea_pharmacie_classe model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_chantrea_destockage__classe_id model_terms:ir.ui.view,arch_db:chantrea_pharmacie_destockage.destockage_view_search
+msgid "Therapeutic class"
+msgstr "ថ្នាក់ព្យាបាល"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_res_company__chantrea_destockage_jours_3 model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_res_config_settings__chantrea_destockage_jours_3
+msgid "Third step (days before expiry)"
+msgstr "ដំណាក់កាលទីបី (ថ្ងៃមុនផុតកំណត់)"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_res_company__chantrea_destockage_remise_3 model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_res_config_settings__chantrea_destockage_remise_3
+msgid "Third step discount (%)"
+msgstr "ការបញ្ចុះតម្លៃដំណាក់កាលទីបី (%)"
+
+#. module: chantrea_pharmacie_destockage
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_destockage.res_config_settings_view_form
+msgid "Third step: days"
+msgstr "ដំណាក់កាលទីបី៖ ថ្ងៃ"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,help:chantrea_pharmacie_destockage.field_chantrea_destockage__expiration_date
+msgid "This is the date on which the goods with this Serial Number may become dangerous and must not be consumed."
+msgstr "នេះជាកាលបរិច្ឆេទដែលទំនិញមានលេខស៊េរីនេះអាចក្លាយជាគ្រោះថ្នាក់ ហើយមិនត្រូវប្រើប្រាស់ទៀតទេ។"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_destockage.selection__chantrea_destockage__state__proposee model_terms:ir.ui.view,arch_db:chantrea_pharmacie_destockage.destockage_view_search
+msgid "To validate"
+msgstr "ត្រូវបញ្ជាក់"
+
+#. module: chantrea_pharmacie_destockage
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_destockage.ligne_destockage_view_list
+msgid "Total"
+msgstr "សរុប"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,help:chantrea_pharmacie_destockage.field_chantrea_destockage__lot_nom
+msgid "Unique Lot/Serial Number"
+msgstr "លេខឡូត៍/លេខស៊េរីតែមួយ"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_chantrea_destockage__cout
+msgid "Unit cost"
+msgstr "តម្លៃដើមក្នុងមួយឯកតា"
+
+#. module: chantrea_pharmacie_destockage
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_destockage.destockage_view_list
+msgid "Validate"
+msgstr "បញ្ជាក់"
+
+#. module: chantrea_pharmacie_destockage
+#. odoo-python
+#: code:addons/chantrea_pharmacie_destockage/models/destockage.py:0
+msgid "Validated by %(user)s: %(price)s instead of %(normal)s (−%(discount)s %%)."
+msgstr "អនុម័តដោយ %(user)s៖ %(price)s ជំនួសឱ្យ %(normal)s (−%(discount)s %%)។"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,help:chantrea_pharmacie_destockage.field_chantrea_destockage__valeur_evitee
+msgid "Value at cost of the quantities sold at the short-expiry price."
+msgstr "តម្លៃតាមតម្លៃដើមនៃបរិមាណដែលបានលក់តាមតម្លៃជិតផុតកំណត់។"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_chantrea_destockage__website_message_ids
+msgid "Website Messages"
+msgstr "សារវែបសាយ"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,help:chantrea_pharmacie_destockage.field_chantrea_destockage__website_message_ids
+msgid "Website communication history"
+msgstr "ប្រវត្តិទំនាក់ទំនងវែបសាយ"
+
+#. module: chantrea_pharmacie_destockage
+#: model:ir.model.fields,field_description:chantrea_pharmacie_destockage.field_chantrea_destockage__quantite_a_risque
+msgid "Would expire unsold"
+msgstr "នឹងផុតកំណត់មុនលក់អស់"
+
+#. module: chantrea_pharmacie_destockage
+#. odoo-python
+#: code:addons/chantrea_pharmacie_destockage/models/destockage.py:0
+msgid "You do not manage the pharmacy of %s."
+msgstr "អ្នកមិនគ្រប់គ្រងឱសថស្ថាននៃ %s ទេ។"
+
+#. module: chantrea_pharmacie_destockage
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_destockage.res_config_settings_view_form
+msgid "discount (%)"
+msgstr "ការបញ្ចុះតម្លៃ (%)"

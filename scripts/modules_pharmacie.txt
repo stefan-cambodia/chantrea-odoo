@@ -24,6 +24,7 @@ chantrea_pharmacie_fidelite
 chantrea_pharmacie_tableau
 chantrea_pharmacie_achats
 chantrea_pharmacie_prix
+chantrea_pharmacie_destockage
 chantrea_pharmacie_banque
 chantrea_pharmacie_tiers_payant
 chantrea_pharmacie_distance

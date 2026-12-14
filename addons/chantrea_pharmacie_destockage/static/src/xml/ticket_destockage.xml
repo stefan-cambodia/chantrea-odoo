@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <!-- Déstockage (lot 32, D142) : « Short expiry −X % » en khmer et en anglais, et date de péremption du lot, à
+         l'écran et sur le ticket. -->
+    <t t-name="chantrea_pharmacie_destockage.Orderline" t-inherit="point_of_sale.Orderline" t-inherit-mode="extension">
+        <xpath expr="//li[@t-if='vals.lotLines']" position="before">
+            <t t-set="chantreaDestockage" t-value="line.chantreaMentionDestockage"/>
+            <li t-if="chantreaDestockage" class="chantrea-destockage-ligne fw-bold" t-translation="off">
+                <span class="km-inline">ជិតផុតកំណត់</span> / Short expiry −<t t-esc="chantreaDestockage.remise"/> %
+                <t t-if="chantreaDestockage.peremption"> · <span class="km-inline">ផុតកំណត់</span> / Exp. <t t-esc="chantreaDestockage.peremption"/></t>
+            </li>
+        </xpath>
+    </t>
+</templates>

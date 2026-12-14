@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Remises de déstockage (lot 32, D140, D141) : validées ou refusées en lot par un manager. -->
+    <record id="destockage_view_list" model="ir.ui.view">
+        <field name="name">chantrea.destockage.list</field>
+        <field name="model">chantrea.destockage</field>
+        <field name="arch" type="xml">
+            <list string="Short-expiry discounts" create="0" delete="0" editable="bottom"
+                  decoration-muted="state in ('refusee', 'remplacee', 'terminee', 'arretee')"
+                  decoration-success="state == 'en_cours'">
+                <header>
+                    <button name="action_valider" type="object" string="Validate" class="btn-primary"
+                            groups="chantrea_pharmacie.groupe_manager"/>
+                    <button name="action_refuser" type="object" string="Refuse" groups="chantrea_pharmacie.groupe_manager"/>
+                    <button name="action_imprimer_pastilles" type="object" string="Print stickers"/>
+                    <button name="action_recalculer" type="object" string="Recompute" display="always"
+                            groups="chantrea_pharmacie.groupe_manager"/>
+                </header>
+                <field name="peut_decider" column_invisible="1"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="name" readonly="1" optional="show"/>
+                <field name="pharmacie_id" readonly="1" optional="show"/>
+                <field name="product_id" readonly="1"/>
+                <field name="classe_id" optional="hide"/>
+                <field name="lot_id" readonly="1"/>
+                <field name="expiration_date" widget="date" readonly="1"/>
+                <field name="jours_restants"/>
+                <field name="quantite_en_stock" optional="show"/>
+                <field name="quantite_a_risque" optional="show"/>
+                <field name="palier" optional="hide"/>
+                <field name="remise_palier" optional="show"/>
+                <field name="prix_public"/>
+                <field name="cout" optional="show"/>
+                <field name="prix_plancher" optional="hide"/>
+                <field name="prix_reduit" readonly="state != 'proposee' or not peut_decider"/>
+                <field name="remise"/>
+                <field name="plafonne" optional="show"/>
+                <field name="sous_le_cout" optional="show" groups="chantrea_pharmacie.groupe_manager"/>
+                <field name="motif_forcage" optional="show" readonly="state != 'proposee' or not peut_decider"/>
+                <field name="motif_refus" optional="hide" readonly="state != 'proposee' or not peut_decider"/>
+                <field name="quantite_vendue" optional="hide"/>
+                <field name="valeur_evitee" optional="hide"/>
+                <field name="pastilles_imprimees" optional="hide"/>
+                <field name="decide_par_id" optional="hide"/>
+                <field name="debut" optional="hide"/>
+                <field name="fin" optional="hide"/>
+                <field name="state" widget="badge" decoration-info="state == 'proposee'"
+                       decoration-success="state == 'en_cours'" decoration-warning="state == 'arretee'"/>
+                <button name="action_ouvrir" type="object" icon="fa-history" title="History"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="destockage_view_form" model="ir.ui.view">
+        <field name="name">chantrea.destockage.form</field>
+        <field name="model">chantrea.destockage</field>
+        <field name="arch" type="xml">
+            <form string="Short-expiry discount" create="0" delete="0">
+                <header>
+                    <field name="state" widget="statusbar" statusbar_visible="proposee,en_cours,terminee"/>
+                </header>
+                <sheet>
+                    <field name="peut_decider" invisible="1"/>
+                    <field name="currency_id" invisible="1"/>
+                    <div class="oe_title"><h1><field name="name" readonly="1"/></h1></div>
+                    <group>
+                        <group string="Lot">
+                            <field name="pharmacie_id" readonly="1"/>
+                            <field name="product_id" readonly="1"/>
+                            <field name="lot_id" readonly="1"/>
+                            <field name="expiration_date" widget="date" readonly="1"/>
+                            <field name="jours_restants"/>
+                            <field name="quantite_stock"/>
+                            <field name="quantite_a_risque"/>
+                            <field name="quantite_en_stock"/>
+                        </group>
+                        <group string="Price">
+                            <field name="palier"/>
+                            <field name="remise_palier"/>
+                            <field name="prix_public"/>
+                            <field name="cout"/>
+                            <field name="prix_plancher"/>
+                            <field name="prix_reduit" readonly="state != 'proposee' or not peut_decider"/>
+                            <field name="remise"/>
+                            <field name="plafonne"/>
+                            <field name="sous_le_cout" groups="chantrea_pharmacie.groupe_manager"/>
+                            <field name="motif_forcage" readonly="state != 'proposee' or not peut_decider"/>
+                            <field name="motif_refus" readonly="state != 'proposee' or not peut_decider"/>
+                        </group>
+                        <group string="Decision">
+                            <field name="decide_par_id"/>
+                            <field name="decide_le"/>
+                            <field name="debut"/>
+                            <field name="fin"/>
+                            <field name="precedente_id"/>
+                            <field name="pastilles_imprimees"/>
+                        </group>
+                        <group string="Sales">
+                            <field name="quantite_vendue"/>
+                            <field name="valeur_evitee"/>
+                            <field name="remise_accordee"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="destockage_view_search" model="ir.ui.view">
+        <field name="name">chantrea.destockage.search</field>
+        <field name="model">chantrea.destockage</field>
+        <field name="arch" type="xml">
+            <search string="Short-expiry discounts">
+                <field name="product_id"/>
+                <field name="lot_id"/>
+                <field name="pharmacie_id"/>
+                <field name="classe_id"/>
+                <filter string="To validate" name="a_valider" domain="[('state', '=', 'proposee')]"/>
+                <filter string="In progress" name="en_cours" domain="[('state', '=', 'en_cours')]"/>
+                <filter string="Stickers to print" name="pastilles_a_imprimer"
+                        domain="[('state', '=', 'en_cours'), ('pastilles_imprimees', '=', False)]"/>
+                <filter string="Finished" name="finies" domain="[('state', 'in', ('remplacee', 'terminee', 'arretee'))]"/>
+                <filter string="Refused" name="refusees" domain="[('state', '=', 'refusee')]"/>
+                <separator/>
+                <filter string="Limited by the cost" name="plafonnees" domain="[('plafonne', '=', True)]"/>
+                <filter string="Medicines" name="medicaments" domain="[('medicament', '=', True)]"/>
+                <filter string="Expiry date" name="peremption" date="expiration_date"/>
+                <group>
+                    <filter string="Pharmacy" name="par_pharmacie" context="{'group_by': 'pharmacie_id'}"/>
+                    <filter string="Therapeutic class" name="par_classe" context="{'group_by': 'classe_id'}"/>
+                    <filter string="Product" name="par_produit" context="{'group_by': 'product_id'}"/>
+                    <filter string="Status" name="par_etat" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="destockage_view_pivot" model="ir.ui.view">
+        <field name="name">chantrea.destockage.pivot</field>
+        <field name="model">chantrea.destockage</field>
+        <field name="arch" type="xml">
+            <pivot string="Short-expiry sales" sample="1">
+                <field name="pharmacie_id" type="row"/>
+                <field name="classe_id" type="row"/>
+                <field name="quantite_vendue" type="measure"/>
+                <field name="valeur_evitee" type="measure"/>
+                <field name="remise_accordee" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="destockage_view_graph" model="ir.ui.view">
+        <field name="name">chantrea.destockage.graph</field>
+        <field name="model">chantrea.destockage</field>
+        <field name="arch" type="xml">
+            <graph string="Short-expiry sales" type="bar" sample="1">
+                <field name="pharmacie_id"/>
+                <field name="valeur_evitee" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="action_destockages" model="ir.actions.act_window">
+        <field name="name">Short-expiry discounts</field>
+        <field name="res_model">chantrea.destockage</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'list', 'view_id': ref('destockage_view_list')}),
+                                      (0, 0, {'view_mode': 'form', 'view_id': ref('destockage_view_form')})]"/>
+        <field name="search_view_id" ref="destockage_view_search"/>
+        <field name="context">{'search_default_a_valider': 1, 'search_default_en_cours': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No lot to sell at a discount</p>
+            <p>Each night, after the stock balancing, a lot that will expire before it is sold and that no transfer
+               saves is proposed here with the discount of the step it reached (days before expiry, settings). Only
+               non-prescription medicines and products that are not medicines. A pharmacies manager changes the
+               short-expiry price if needed (never below cost without a reason), then validates or refuses the
+               selected lines; the till then applies the price to this lot. Print the stickers and put the boxes
+               aside.</p>
+        </field>
+    </record>
+
+    <record id="action_pastilles_a_imprimer" model="ir.actions.act_window">
+        <field name="name">Short-expiry stickers to print</field>
+        <field name="res_model">chantrea.destockage</field>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="destockage_view_list"/>
+        <field name="search_view_id" ref="destockage_view_search"/>
+        <field name="context">{'search_default_pastilles_a_imprimer': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No sticker to print</p>
+            <p>Lots whose short-expiry discount was validated (or reached a new step) since their stickers were
+               printed. Select them, then « Print stickers »: one per box, on the A4 sheet or the label printer.</p>
+        </field>
+    </record>
+
+    <record id="action_analyse_destockage" model="ir.actions.act_window">
+        <field name="name">Short-expiry sales</field>
+        <field name="res_model">chantrea.destockage</field>
+        <field name="view_mode">pivot,graph,list</field>
+        <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'pivot', 'view_id': ref('destockage_view_pivot')}),
+                                      (0, 0, {'view_mode': 'graph', 'view_id': ref('destockage_view_graph')}),
+                                      (0, 0, {'view_mode': 'list', 'view_id': ref('destockage_view_list')})]"/>
+        <field name="search_view_id" ref="destockage_view_search"/>
+        <field name="domain">[('state', 'in', ('en_cours', 'remplacee', 'terminee', 'arretee'))]</field>
+    </record>
+
+    <!-- Lignes vendues en déstockage (tuile du tableau de bord). -->
+    <record id="ligne_destockage_view_list" model="ir.ui.view">
+        <field name="name">pos.order.line.list.chantrea.destockage</field>
+        <field name="model">pos.order.line</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <list string="Short-expiry sales" create="0" edit="0" delete="0">
+                <field name="currency_id" column_invisible="1"/>
+                <field name="order_id"/>
+                <field name="create_date" string="Date"/>
+                <field name="product_id"/>
+                <field name="chantrea_destockage_id"/>
+                <field name="qty" sum="Total"/>
+                <field name="price_unit"/>
+                <field name="discount"/>
+                <field name="chantrea_destockage_remise"/>
+                <field name="chantrea_destockage_montant" sum="Total"/>
+                <field name="price_subtotal_incl" sum="Total"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_ventes_destockage" model="ir.actions.act_window">
+        <field name="name">Short-expiry sales</field>
+        <field name="res_model">pos.order.line</field>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="ligne_destockage_view_list"/>
+        <field name="domain">[('chantrea_destockage_id', '!=', False), ('order_id.state', 'in', ('paid', 'done', 'invoiced'))]</field>
+    </record>
+
+    <!-- Assistant des pastilles (D144). -->
+    <record id="pastilles_view_form" model="ir.ui.view">
+        <field name="name">chantrea.destockage.pastilles.form</field>
+        <field name="model">chantrea.destockage.pastilles</field>
+        <field name="arch" type="xml">
+            <form string="Print short-expiry stickers">
+                <group>
+                    <field name="format" widget="radio"/>
+                    <field name="quantite"/>
+                    <field name="destockage_ids" widget="many2many_tags" readonly="1"/>
+                </group>
+                <p class="text-muted">One sticker per box: stick it on each box of the lot and put the boxes aside
+                    (« reduced price » tray). Print them again at each new step.</p>
+                <footer>
+                    <button name="action_imprimer" type="object" string="Print" class="btn-primary"/>
+                    <button string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

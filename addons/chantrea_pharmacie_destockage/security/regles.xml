@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Remises de déstockage des pharmacies de l'utilisateur seulement (lecture et décision). -->
+    <record id="regle_destockage_societe" model="ir.rule">
+        <field name="name">Short-expiry discounts: own pharmacies</field>
+        <field name="model_id" ref="model_chantrea_destockage"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

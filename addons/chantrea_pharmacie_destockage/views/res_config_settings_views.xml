@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.chantrea.pharmacie.destockage</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="chantrea_pharmacie.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@name='chantrea_licences']" position="before">
+                <block title="Short-expiry discounts" name="chantrea_destockage">
+                    <setting id="chantrea_destockage_paliers"
+                             help="A lot that will expire before it is sold (and that no transfer saves) gets a discount proposal at each step, counted in days before its expiry date. Non-prescription medicines and products that are not medicines only. 0 days: step not used.">
+                        <div class="row">
+                            <label for="chantrea_destockage_jours_1" class="col-lg-5 o_light_label" string="First step: days"/>
+                            <field name="chantrea_destockage_jours_1" class="col-lg-2"/>
+                            <label for="chantrea_destockage_remise_1" class="col-lg-3 o_light_label" string="discount (%)"/>
+                            <field name="chantrea_destockage_remise_1" class="col-lg-2"/>
+                        </div>
+                        <div class="row">
+                            <label for="chantrea_destockage_jours_2" class="col-lg-5 o_light_label" string="Second step: days"/>
+                            <field name="chantrea_destockage_jours_2" class="col-lg-2"/>
+                            <label for="chantrea_destockage_remise_2" class="col-lg-3 o_light_label" string="discount (%)"/>
+                            <field name="chantrea_destockage_remise_2" class="col-lg-2"/>
+                        </div>
+                        <div class="row">
+                            <label for="chantrea_destockage_jours_3" class="col-lg-5 o_light_label" string="Third step: days"/>
+                            <field name="chantrea_destockage_jours_3" class="col-lg-2"/>
+                            <label for="chantrea_destockage_remise_3" class="col-lg-3 o_light_label" string="discount (%)"/>
+                            <field name="chantrea_destockage_remise_3" class="col-lg-2"/>
+                        </div>
+                    </setting>
+                    <setting id="chantrea_destockage_arret"
+                             help="The discount stops this many days before the expiry date: the rest of the lot goes to quarantine and the responsible pharmacist returns it to the supplier or destroys it.">
+                        <field name="chantrea_destockage_arret"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

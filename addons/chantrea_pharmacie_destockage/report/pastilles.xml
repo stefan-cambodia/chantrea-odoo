@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Pastilles « Short expiry » (lot 32, D144) : planche A4 du lot 27 (3 × 8, 70 × 37 mm), ou une par page de
+         70 × 40 mm pour l'imprimante d'étiquettes du poste (taille par défaut des étiquettes de la caisse, D64). -->
+    <record id="paperformat_pastille" model="report.paperformat">
+        <field name="name">Short-expiry sticker 70 × 40 mm</field>
+        <field name="format">custom</field>
+        <field name="page_width">70</field>
+        <field name="page_height">40</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">0</field>
+        <field name="margin_bottom">0</field>
+        <field name="margin_left">0</field>
+        <field name="margin_right">0</field>
+        <field name="header_spacing">0</field>
+        <field name="disable_shrinking" eval="True"/>
+        <field name="dpi">96</field>
+    </record>
+
+    <record id="action_pastilles_planche" model="ir.actions.report">
+        <field name="name">Short-expiry stickers (A4 sheet)</field>
+        <field name="model">chantrea.destockage</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">chantrea_pharmacie_destockage.pastilles_planche</field>
+        <field name="report_file">chantrea_pharmacie_destockage.pastilles_planche</field>
+        <field name="paperformat_id" ref="product.paperformat_label_sheet"/>
+        <field name="print_report_name">'Short-expiry stickers'</field>
+        <field name="binding_model_id" eval="False"/>
+    </record>
+
+    <record id="action_pastilles_etiquette" model="ir.actions.report">
+        <field name="name">Short-expiry stickers (label printer)</field>
+        <field name="model">chantrea.destockage</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">chantrea_pharmacie_destockage.pastilles_etiquette</field>
+        <field name="report_file">chantrea_pharmacie_destockage.pastilles_etiquette</field>
+        <field name="paperformat_id" ref="paperformat_pastille"/>
+        <field name="print_report_name">'Short-expiry stickers'</field>
+        <field name="binding_model_id" eval="False"/>
+    </record>
+
+    <!-- Contenu d'une pastille : bandeau bilingue, nom, péremption, ancien prix barré, nouveau prix en $ et en ៛. -->
+    <template id="pastille_contenu">
+      <t t-translation="off">
+        <div class="bandeau"><span class="km">ជិតផុតកំណត់</span> · SHORT EXPIRY <span class="taux">−<t t-out="p['remise']"/> %</span></div>
+        <div class="nom" t-out="p['nom']"/>
+        <div class="nom-km" t-if="p['nom_km']" t-out="p['nom_km']"/>
+        <div class="peremption"><span class="km">ផុតកំណត់</span> / Exp. <strong t-out="p['peremption']"/> · Lot <t t-out="p['lot']"/></div>
+        <div class="prix">
+            <span class="ancien" t-out="p['ancien']" t-options="{'widget': 'monetary', 'display_currency': p['devise']}"/>
+            <span class="nouveau" t-out="p['nouveau']" t-options="{'widget': 'monetary', 'display_currency': p['devise']}"/>
+        </div>
+        <div class="riels" t-if="p['riels']"><t t-out="'{:,.0f}'.format(p['riels'])"/> ៛</div>
+      </t>
+    </template>
+
+    <template id="pastilles_styles">
+        <style>
+            .chantrea-pastille { font-family: "Noto Sans", "Noto Sans Khmer", sans-serif; overflow: hidden; position: relative; box-sizing: border-box; }
+            .chantrea-pastille .km, .chantrea-pastille .nom-km, .chantrea-pastille .riels { font-family: "Noto Sans Khmer", sans-serif; }
+            .chantrea-pastille .bandeau { background: #000; color: #fff; font-weight: bold; font-size: 8.5pt; padding: 0.5mm 2mm; }
+            .chantrea-pastille .taux { float: right; }
+            .chantrea-pastille .nom { font-size: 9pt; font-weight: bold; line-height: 1.15; max-height: 8mm; overflow: hidden; padding: 0.5mm 2mm 0; }
+            .chantrea-pastille .nom-km { font-size: 8pt; line-height: 1.3; max-height: 5mm; overflow: hidden; padding: 0 2mm; }
+            .chantrea-pastille .peremption { font-size: 7.5pt; padding: 0 2mm; }
+            .chantrea-pastille .prix { position: absolute; right: 2mm; bottom: 5.5mm; text-align: right; }
+            .chantrea-pastille .ancien { font-size: 9pt; text-decoration: line-through; color: #555; margin-right: 2mm; }
+            .chantrea-pastille .nouveau { font-size: 16pt; font-weight: bold; }
+            .chantrea-pastille .riels { position: absolute; right: 2mm; bottom: 1mm; font-size: 9.5pt; }
+        </style>
+    </template>
+
+    <template id="pastilles_planche">
+        <t t-call="web.html_container">
+          <!-- Bloc « article » : page minimale d'Odoo (encodage UTF-8) ; sans lui, wkhtmltopdf lit le khmer en Latin-1. -->
+          <div class="article">
+            <style>
+                body.container, .article { padding: 0 !important; margin: 0 !important; max-width: none !important; width: 210mm !important; }
+                .chantrea-planche { width: 210mm; height: 296mm; page-break-after: always; overflow: hidden; }
+                .chantrea-planche:last-child { page-break-after: auto; }
+                .chantrea-planche table { border-collapse: collapse; table-layout: fixed; width: 210mm; }
+                .chantrea-planche td { width: 70mm; height: 37mm; padding: 0; vertical-align: top; border: 0.2mm dashed #bbb; }
+                .chantrea-planche .chantrea-pastille { height: 37mm; }
+            </style>
+            <t t-call="chantrea_pharmacie_destockage.pastilles_styles"/>
+            <div t-foreach="pages" t-as="page" class="chantrea-planche" t-translation="off">
+                <table>
+                    <tr t-foreach="page" t-as="rangee">
+                        <td t-foreach="rangee" t-as="p"><div class="chantrea-pastille">
+                            <t t-call="chantrea_pharmacie_destockage.pastille_contenu"/>
+                        </div></td>
+                        <t t-foreach="range(3 - len(rangee))" t-as="vide"><td style="border: 0;"/></t>
+                    </tr>
+                </table>
+            </div>
+          </div>
+        </t>
+    </template>
+
+    <template id="pastilles_etiquette">
+        <t t-call="web.html_container">
+          <div class="article">
+            <style>
+                body.container, .article { padding: 0 !important; margin: 0 !important; max-width: none !important; width: 70mm !important; }
+                .chantrea-etiquette-pastille { width: 70mm; height: 40mm; page-break-after: always; }
+                .chantrea-etiquette-pastille:last-child { page-break-after: auto; }
+                .chantrea-etiquette-pastille .chantrea-pastille { height: 40mm; }
+            </style>
+            <t t-call="chantrea_pharmacie_destockage.pastilles_styles"/>
+            <div t-foreach="pastilles" t-as="p" class="chantrea-etiquette-pastille" t-translation="off">
+                <div class="chantrea-pastille"><t t-call="chantrea_pharmacie_destockage.pastille_contenu"/></div>
+            </div>
+          </div>
+        </t>
+    </template>
+</odoo>

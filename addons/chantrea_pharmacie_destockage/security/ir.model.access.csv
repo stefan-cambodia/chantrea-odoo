@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_destockage_pharmacien,chantrea.destockage pharmacien,model_chantrea_destockage,chantrea_pharmacie.groupe_pharmacien,1,0,0,0
+access_destockage_manager,chantrea.destockage manager,model_chantrea_destockage,chantrea_pharmacie.groupe_manager,1,1,0,0
+access_destockage_pastilles_pharmacien,chantrea.destockage.pastilles pharmacien,model_chantrea_destockage_pastilles,chantrea_pharmacie.groupe_pharmacien,1,1,1,0
