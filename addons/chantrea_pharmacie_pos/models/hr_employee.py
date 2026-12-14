@@ -14,8 +14,11 @@ PORTEE_JETON = "chantrea_pharmacie_pos.validation_delivrance"
 # inversement. Remise, retour et crédit signent aussi ce que le pharmacien a approuvé (« plafond ») : le
 # serveur vérifie que la vente ne va pas au-delà (audit du lot 16).
 PORTEES = {"delivrance": PORTEE_JETON, "accord": "chantrea_pharmacie_pos.accord_remise_retour",
-           "credit": "chantrea_pharmacie_pos.accord_credit"}
-PLAFOND = re.compile(r"[0-9.|]{0,40}")
+           "credit": "chantrea_pharmacie_pos.accord_credit",
+           # Médicament contre-indiqué pour l'âge, la grossesse ou l'allaitement du patient (lot 34, D151) : le
+           # « plafond » est la liste des médicaments approuvés (modèles de produit).
+           "contre_indication": "chantrea_pharmacie_pos.accord_contre_indication"}
+PLAFOND = re.compile(r"[0-9.|]{0,200}")
 
 
 def jeton_validation(env, delivrance_uuid, employe_id, objet="delivrance", plafond=""):

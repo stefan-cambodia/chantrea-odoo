@@ -68,12 +68,33 @@ synchronisation. Règles réglementaires : hypothèses réglables (`docs/pharmac
   contre-indications et ses interactions avec la vente en cours et les médicaments du patient des 30
   derniers jours ; le pharmacien confirme (« Checked, sell ») ou renonce ; les alertes confirmées sont
   notées sur la ligne de vente.
+- **Patient choisi ou changé après les médicaments** (lot 34, D149) : toutes les lignes sont revérifiées
+  (interactions avec ses médicaments récents, âge, grossesse, allaitement) dans une seule fenêtre ; la caisse
+  revérifie aussi avant le paiement ce qui n'a pas été confirmé. Chaque contrôle confirmé est noté sur la ligne
+  (`chantrea_controles`, figé après paiement).
+- **Âge, grossesse, allaitement** (lot 34, D151) : « déconseillé » se confirme ; « contre-indiqué » demande le
+  code d'un pharmacien (accord `contre_indication`, médicaments approuvés et motif sur la vente, jeton vérifié par
+  le serveur). Ce qui manque est demandé à la caisse (date de naissance, enceinte et terme, allaite) et noté sur la
+  fiche si le patient a consenti (sinon gardé pour la vente seulement, ou hors ligne). Sans patient : simple rappel.
+- **Au serveur** : une vente reçue où un contrôle n'a pas été confirmé (interaction avec la vente ou les médicaments
+  du patient des 30 derniers jours, ou âge, grossesse, allaitement d'après sa fiche à la date de la vente) ou un
+  contre-indiqué sans accord vérifié passe et devient « à vérifier » (cause *Counter advice*).
 
 ## Patients (fiche client, onglet « Health », pharmaciens)
 
 Consentement (obligatoire avant toute donnée de santé), allergies (classes ATC, noms génériques), notes de
 santé (réservées aux pharmaciens), bouton « Dispensings » : ordonnances et dérogations du patient. Les
-allergies sont lues par la caisse pour l'alerte ; rien d'autre n'y est chargé.
+allergies sont lues par la caisse pour l'alerte. Groupe *Age, pregnancy, breastfeeding (checked at the till)*
+(lot 34, D151) : date de naissance, terme prévu de la grossesse (effacé après), allaitement à revoir le (6 mois après
+la réponse par défaut, *Point of Sale › Settings*) ; effacés chaque jour une fois passés. La caisse n'en reçoit que
+l'âge et deux oui/non, et seulement avec le consentement ; rien d'autre n'y est chargé.
+
+## Stock mis de côté (lot 34, D150)
+
+`chantrea.stock.reserve` : quantités de lots mises de côté par un document (commande à distance prête,
+`chantrea_pharmacie_distance`), écrites par le serveur seulement, lues par le personnel. Déduites des lots proposés
+par la caisse (en ligne et instantané hors ligne), et du stock disponible de la couverture, du risque de péremption,
+de l'équilibrage (`chantrea_pharmacie_registres`) et du déstockage.
 
 ## Contrôle de caisse (lot 11)
 
@@ -153,6 +174,8 @@ brouillon renvoyé), règles JavaScript (Node), et quatre **tours** dans Chrome 
 libre, vente sur ordonnance validée par PIN, vente sans ordonnance et par boîte, paiement mixte
 dollars + riels. `test_verification.py` (lot 25) : causes, droits de vérification, retards, tickets abandonnés ;
 tour `ChantreaPharmacieTicketAbandonne` (ticket supprimé hors ligne, reçu au retour du réseau).
+`test_conseil_patient.py` (lot 34) : fiche, réponses de la caisse, dates effacées, contrôles du serveur ; tour
+`ChantreaPharmaciePatientApres` (patient choisi après les médicaments : questions, accord du pharmacien).
 
 ## Limites connues
 
@@ -161,6 +184,4 @@ tour `ChantreaPharmacieTicketAbandonne` (ticket supprimé hors ligne, reçu au r
 - Une délivrance « même ordonnance » n'est pas revalidée par PIN.
 - Les noms des caisses ne sont pas traduisibles dans Odoo (« PNH – Till 2 » reste dans la langue de la
   personne qui l'a créée) ; ceux des moyens de paiement créés par la pharmacie le sont (espèces, KHQR).
-- Conseil au comptoir : les interactions ne sont vérifiées qu'à l'ajout d'un médicament (pas si le patient
-  est choisi après) ; l'âge, la grossesse et l'allaitement du patient ne sont pas saisis, la caisse les
-  rappelle seulement.
+- Conseil au comptoir : le poids du patient n'est pas demandé (doses pédiatriques au jugement du pharmacien).

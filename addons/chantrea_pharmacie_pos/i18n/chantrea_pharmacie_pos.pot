@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 11:55+0000\n"
-"PO-Revision-Date: 2026-12-14 11:55+0000\n"
+"POT-Creation-Date: 2026-12-14 22:27+0000\n"
+"PO-Revision-Date: 2026-12-14 22:27+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -48,6 +48,14 @@ msgid "%(patient)s is allergic to: %(details)s. Validate the sale anyway?"
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
+#. odoo-python
+#: code:addons/chantrea_pharmacie_pos/models/sante_patient.py:0
+msgid ""
+"%(product)s + %(other)s (patient, last 30 days): interaction not confirmed "
+"at the till."
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
 #. odoo-javascript
 #: code:addons/chantrea_pharmacie_pos/static/src/js/caisse_pharmacie.js:0
 msgid "%(product)s — %(price)s — %(stock)s in stock"
@@ -63,6 +71,14 @@ msgstr ""
 
 #. module: chantrea_pharmacie_pos
 #. odoo-python
+#: code:addons/chantrea_pharmacie_pos/models/sante_patient.py:0
+msgid ""
+"%(product)s: contraindicated for this patient (%(what)s), sold without a "
+"pharmacist's approval checked by the server."
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#. odoo-python
 #: code:addons/chantrea_pharmacie_pos/models/pos_order.py:0
 msgid ""
 "%(product)s: lot %(lot)s is recalled. Tell the customer to bring it back."
@@ -72,6 +88,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/chantrea_pharmacie_pos/models/pos_order.py:0
 msgid "%(product)s: lot %(lot)s was expired when sold."
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#. odoo-python
+#: code:addons/chantrea_pharmacie_pos/models/sante_patient.py:0
+msgid "%(product)s: not confirmed at the till for this patient (%(what)s)."
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
@@ -169,7 +191,7 @@ msgstr ""
 
 #. module: chantrea_pharmacie_pos
 #. odoo-javascript
-#: code:addons/chantrea_pharmacie_pos/static/src/js/caisse_pharmacie.js:0
+#: code:addons/chantrea_pharmacie_pos/static/src/js/controles_patient.js:0
 msgid "(patient, last 30 days)"
 msgstr ""
 
@@ -234,6 +256,14 @@ msgstr ""
 
 #. module: chantrea_pharmacie_pos
 #. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/js/controles_patient.js:0
+msgid ""
+"A pharmacist must approve a medicine contraindicated for this patient, but "
+"no pharmacist is set up on this till."
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
 #: code:addons/chantrea_pharmacie_pos/static/src/js/caisse_pharmacie.js:0
 msgid ""
 "A pharmacist must approve this discount or refund, but no pharmacist is set "
@@ -261,6 +291,11 @@ msgstr ""
 #. odoo-python
 #: code:addons/chantrea_pharmacie_pos/models/chantrea_delivrance.py:0
 msgid "A prescription or exception stays with the sale it was recorded for."
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.constraint,message:chantrea_pharmacie_pos.constraint_chantrea_stock_reserve_quantite_positive
+msgid "A quantity set aside must be positive."
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
@@ -299,6 +334,25 @@ msgstr ""
 #: code:addons/chantrea_pharmacie_pos/static/src/xml/delivrance.xml:0
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_delivrance__patient_age
 msgid "Age"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,help:chantrea_pharmacie_pos.field_res_partner__chantrea_sante_pos
+#: model:ir.model.fields,help:chantrea_pharmacie_pos.field_res_users__chantrea_sante_pos
+msgid ""
+"Age in years, pregnant, breastfeeding: sent to the till only with the "
+"patient's consent."
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_pos.res_partner_view_form
+msgid "Age, pregnancy, breastfeeding (checked at the till)"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_res_partner__chantrea_sante_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_res_users__chantrea_sante_pos
+msgid "Age, pregnancy, breastfeeding (till)"
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
@@ -407,6 +461,12 @@ msgid ""
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/xml/sante.xml:0
+msgid "Ask the patient"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_pharmacie__chantrea_bakong_id
 msgid "Bakong account ID"
 msgstr ""
@@ -435,6 +495,54 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/chantrea_pharmacie_pos/static/src/xml/conditionnements.xml:0
 msgid "Box / blister"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_stock_reserve__company_id
+msgid "Branch"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,help:chantrea_pharmacie_pos.field_chantrea_stock_reserve__company_id
+msgid ""
+"Branch of the company that runs this pharmacy. Created with the pharmacy."
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_pos.res_config_settings_view_form
+msgid "Breastfeeding"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,help:chantrea_pharmacie_pos.field_res_company__chantrea_allaitement_mois
+#: model:ir.model.fields,help:chantrea_pharmacie_pos.field_res_config_settings__chantrea_allaitement_mois
+msgid ""
+"Breastfeeding answered at the till is checked again after this many months."
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_pos.res_config_settings_view_form
+msgid ""
+"Breastfeeding answered at the till is kept on the patient's form and checked"
+" again after this many months."
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_res_company__chantrea_allaitement_mois
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_res_config_settings__chantrea_allaitement_mois
+msgid "Breastfeeding: review after (months)"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_res_partner__chantrea_allaitement_jusqu
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_res_users__chantrea_allaitement_jusqu
+msgid "Breastfeeding: review on"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/xml/sante.xml:0
+msgid "Breastfeeding?"
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
@@ -472,7 +580,7 @@ msgstr ""
 
 #. module: chantrea_pharmacie_pos
 #. odoo-javascript
-#: code:addons/chantrea_pharmacie_pos/static/src/js/caisse_pharmacie.js:0
+#: code:addons/chantrea_pharmacie_pos/static/src/js/controles_patient.js:0
 msgid "Check before selling"
 msgstr ""
 
@@ -507,8 +615,13 @@ msgstr ""
 
 #. module: chantrea_pharmacie_pos
 #. odoo-javascript
-#: code:addons/chantrea_pharmacie_pos/static/src/js/caisse_pharmacie.js:0
+#: code:addons/chantrea_pharmacie_pos/static/src/js/controles_patient.js:0
 msgid "Checked, sell"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_order_line__chantrea_controles
+msgid "Checks confirmed (keys)"
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
@@ -628,6 +741,32 @@ msgid "Contact"
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/xml/sante.xml:0
+msgid "Continue"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_order__chantrea_ci_produits
+msgid "Contraindicated medicines approved"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_order__chantrea_ci_verifie
+msgid "Contraindication approval checked by the server"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_order__chantrea_ci_jeton
+msgid "Contraindication approval token"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_order__chantrea_ci_employe_id
+msgid "Contraindication approved by"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
 #: model:ir.model.fields,help:chantrea_pharmacie_pos.field_pos_order_line__chantrea_alertes
 msgid ""
 "Contraindications and drug interactions shown at the till and confirmed "
@@ -641,7 +780,13 @@ msgid "Corrected"
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_pos.selection__chantrea_vente_ecart__cause__conseil
+msgid "Counter advice"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_delivrance__create_uid
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_stock_reserve__create_uid
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_vente_ecart__create_uid
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_verification_vente__create_uid
 msgid "Created by"
@@ -649,6 +794,7 @@ msgstr ""
 
 #. module: chantrea_pharmacie_pos
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_delivrance__create_date
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_stock_reserve__create_date
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_vente_ecart__create_date
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_verification_vente__create_date
 msgid "Created on"
@@ -673,6 +819,14 @@ msgstr ""
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_vente_ecart__date
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_pos.vente_ecart_view_search
 msgid "Date"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/xml/sante.xml:0
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_res_partner__chantrea_date_naissance
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_res_users__chantrea_date_naissance
+msgid "Date of birth"
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
@@ -779,6 +933,7 @@ msgstr ""
 #. module: chantrea_pharmacie_pos
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_delivrance__display_name
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_pharmacie__display_name
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_stock_reserve__display_name
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_vente_ecart__display_name
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_verification_vente__display_name
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_hr_employee__display_name
@@ -799,8 +954,19 @@ msgstr ""
 
 #. module: chantrea_pharmacie_pos
 #. odoo-javascript
-#: code:addons/chantrea_pharmacie_pos/static/src/js/caisse_pharmacie.js:0
+#: code:addons/chantrea_pharmacie_pos/static/src/js/controles_patient.js:0
+#: code:addons/chantrea_pharmacie_pos/static/src/xml/sante.xml:0
 msgid "Do not sell"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_stock_reserve__res_id
+msgid "Document"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_stock_reserve__res_model
+msgid "Document model"
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
@@ -881,6 +1047,12 @@ msgstr ""
 
 #. module: chantrea_pharmacie_pos
 #. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/js/sante_dialog.js:0
+msgid "Enter the patient's date of birth."
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
 #: code:addons/chantrea_pharmacie_pos/static/src/js/delivrance_dialog.js:0
 msgid "Enter the patient's name."
 msgstr ""
@@ -947,6 +1119,12 @@ msgstr ""
 
 #. module: chantrea_pharmacie_pos
 #. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/xml/sante.xml:0
+msgid "Expected due date (if known)"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
 #: code:addons/chantrea_pharmacie_pos/static/src/js/caisse_pharmacie.js:0
 msgid "Expired medicine"
 msgstr ""
@@ -994,6 +1172,13 @@ msgid "Health"
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
+#. odoo-python
+#: code:addons/chantrea_pharmacie_pos/models/sante_patient.py:0
+msgid ""
+"Health data recorded at the till by %s (age, pregnancy or breastfeeding)."
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_res_partner__chantrea_notes_sante
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_res_users__chantrea_notes_sante
 msgid "Health notes"
@@ -1009,6 +1194,7 @@ msgstr ""
 #. module: chantrea_pharmacie_pos
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_delivrance__id
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_pharmacie__id
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_stock_reserve__id
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_vente_ecart__id
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_verification_vente__id
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_hr_employee__id
@@ -1037,6 +1223,18 @@ msgstr ""
 #. module: chantrea_pharmacie_pos
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_order__chantrea_impliques_ids
 msgid "Involved users"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/js/sante_dialog.js:0
+msgid "Is the patient breastfeeding?"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/js/sante_dialog.js:0
+msgid "Is the patient pregnant?"
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
@@ -1122,6 +1320,7 @@ msgstr ""
 
 #. module: chantrea_pharmacie_pos
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_delivrance__write_uid
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_stock_reserve__write_uid
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_vente_ecart__write_uid
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_verification_vente__write_uid
 msgid "Last Updated by"
@@ -1129,6 +1328,7 @@ msgstr ""
 
 #. module: chantrea_pharmacie_pos
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_delivrance__write_date
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_stock_reserve__write_date
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_vente_ecart__write_date
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_verification_vente__write_date
 msgid "Last Updated on"
@@ -1162,6 +1362,7 @@ msgstr ""
 #. module: chantrea_pharmacie_pos
 #. odoo-javascript
 #: code:addons/chantrea_pharmacie_pos/static/src/xml/etiquettes.xml:0
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_stock_reserve__lot_id
 #: model:ir.model.fields.selection,name:chantrea_pharmacie_pos.selection__chantrea_vente_ecart__cause__lot
 msgid "Lot"
 msgstr ""
@@ -1292,6 +1493,19 @@ msgstr ""
 
 #. module: chantrea_pharmacie_pos
 #. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/xml/sante.xml:0
+msgid "No"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/xml/sante.xml:0
+msgid ""
+"No consent on the patient's form: the answer is used for this sale only."
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
 #: code:addons/chantrea_pharmacie_pos/static/src/xml/cloture.xml:0
 msgid ""
 "No employee of this till has a validation code: the difference will be "
@@ -1334,6 +1548,7 @@ msgstr ""
 #. module: chantrea_pharmacie_pos
 #. odoo-javascript
 #: code:addons/chantrea_pharmacie_pos/static/src/js/caisse_pharmacie.js:0
+#: code:addons/chantrea_pharmacie_pos/static/src/js/controles_patient.js:0
 msgid "No pharmacist"
 msgstr ""
 
@@ -1467,6 +1682,12 @@ msgid "Only till users can check a pharmacist's code."
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
+#. odoo-python
+#: code:addons/chantrea_pharmacie_pos/models/sante_patient.py:0
+msgid "Only till users record a patient's answers at the till."
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
 #: model:ir.model.fields.selection,name:chantrea_pharmacie_pos.selection__res_company__chantrea_ordonnance_mode__facultative
 msgid "Optional"
 msgstr ""
@@ -1503,6 +1724,11 @@ msgstr ""
 #. module: chantrea_pharmacie_pos
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_delivrance__patient_telephone
 msgid "Patient phone"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.actions.server,name:chantrea_pharmacie_pos.cron_sante_echue_ir_actions_server
+msgid "Pharmacies: clear past pregnancies and breastfeeding"
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
@@ -1545,6 +1771,7 @@ msgstr ""
 #. module: chantrea_pharmacie_pos
 #: model:ir.model,name:chantrea_pharmacie_pos.model_chantrea_pharmacie
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_delivrance__pharmacie_id
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_stock_reserve__pharmacie_id
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_vente_ecart__pharmacie_id
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_order__chantrea_pharmacie_id
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_session__chantrea_pharmacie_id
@@ -1642,6 +1869,18 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/chantrea_pharmacie_pos/static/src/xml/conditionnements.xml:0
 msgid "Posology"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_res_partner__chantrea_terme_grossesse
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_res_users__chantrea_terme_grossesse
+msgid "Pregnant: expected due date"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/xml/sante.xml:0
+msgid "Pregnant?"
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
@@ -1760,7 +1999,15 @@ msgstr ""
 
 #. module: chantrea_pharmacie_pos
 #: model:ir.model,name:chantrea_pharmacie_pos.model_product_template
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_stock_reserve__product_id
 msgid "Product"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,help:chantrea_pharmacie_pos.field_pos_order__chantrea_ci_produits
+msgid ""
+"Product templates the pharmacist approved despite the patient's age, "
+"pregnancy or breastfeeding."
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
@@ -1774,6 +2021,11 @@ msgid "Public Employee"
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_stock_reserve__quantite
+msgid "Quantity"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
 #: model:ir.model.fields,help:chantrea_pharmacie_pos.field_pos_order_line__chantrea_poso_quantite
 msgid "Quantity taken each time, e.g. 1 tablet, 5 ml."
 msgstr ""
@@ -1784,6 +2036,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_vente_ecart__cause
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_pos.vente_ecart_view_search
 msgid "Reason"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_order__chantrea_ci_motif
+msgid "Reason for selling despite the contraindication"
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
@@ -1818,6 +2075,7 @@ msgstr ""
 #. module: chantrea_pharmacie_pos
 #. odoo-python
 #: code:addons/chantrea_pharmacie_pos/models/res_partner.py:0
+#: code:addons/chantrea_pharmacie_pos/models/sante_patient.py:0
 msgid "Record the consent of %s before keeping their health data."
 msgstr ""
 
@@ -1983,6 +2241,11 @@ msgid ""
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_chantrea_stock_reserve__origine
+msgid "Set aside for"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_pos.pharmacie_view_form
 msgid "Set up KHQR"
 msgstr ""
@@ -2006,9 +2269,34 @@ msgid "Specify product lot/serial number in pos order line"
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
+#: model:ir.model,name:chantrea_pharmacie_pos.model_chantrea_stock_reserve
+msgid "Stock set aside"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/js/controles_patient.js:0
+msgid ""
+"The answer could not be saved on the patient's form (offline): it is used "
+"for this sale."
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/xml/sante.xml:0
+msgid "The answer is kept on the patient's form."
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
 #. odoo-python
 #: code:addons/chantrea_pharmacie_pos/models/pos_order.py:0
 msgid "The customer of a paid sale cannot be changed: make a refund instead."
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#. odoo-python
+#: code:addons/chantrea_pharmacie_pos/models/sante_patient.py:0
+msgid "The date of birth cannot be in the future."
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
@@ -2028,6 +2316,18 @@ msgstr ""
 #. module: chantrea_pharmacie_pos
 #: model:ir.model.fields,help:chantrea_pharmacie_pos.field_chantrea_vente_ecart__employe_id
 msgid "The employee who uses the cash register."
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/js/sante_dialog.js:0
+msgid "The expected due date cannot be in the past."
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#. odoo-python
+#: code:addons/chantrea_pharmacie_pos/models/sante_patient.py:0
+msgid "The expected due date must be within the next nine months."
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
@@ -2092,6 +2392,28 @@ msgid "The server cannot be reached: approvals need the server (setting)."
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,help:chantrea_pharmacie_pos.field_res_partner__chantrea_terme_grossesse
+#: model:ir.model.fields,help:chantrea_pharmacie_pos.field_res_users__chantrea_terme_grossesse
+msgid ""
+"The till checks medicines not recommended or contraindicated in pregnancy "
+"until this date; cleared automatically after it."
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,help:chantrea_pharmacie_pos.field_res_partner__chantrea_allaitement_jusqu
+#: model:ir.model.fields,help:chantrea_pharmacie_pos.field_res_users__chantrea_allaitement_jusqu
+msgid ""
+"The till checks medicines not recommended or contraindicated when "
+"breastfeeding until this date; cleared automatically after it."
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,help:chantrea_pharmacie_pos.field_res_partner__chantrea_date_naissance
+#: model:ir.model.fields,help:chantrea_pharmacie_pos.field_res_users__chantrea_date_naissance
+msgid "The till checks the minimum age of medicines."
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
 #: model:ir.model.fields,help:chantrea_pharmacie_pos.field_res_partner__chantrea_allergie_classe_ids
 #: model:ir.model.fields,help:chantrea_pharmacie_pos.field_res_users__chantrea_allergie_classe_ids
 msgid ""
@@ -2116,6 +2438,12 @@ msgstr ""
 #. module: chantrea_pharmacie_pos
 #: model:ir.model.fields.selection,name:chantrea_pharmacie_pos.selection__chantrea_vente_ecart__cause__tiers
 msgid "Third-party payer"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#. odoo-python
+#: code:addons/chantrea_pharmacie_pos/models/sante_patient.py:0
+msgid "This date of birth is not possible."
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
@@ -2314,10 +2642,28 @@ msgid "Wrong validation codes"
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/xml/sante.xml:0
+msgid "Yes"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
 #. odoo-python
 #: code:addons/chantrea_pharmacie_pos/models/pos_order.py:0
 msgid ""
 "You made the sale %s or approved part of it: another manager checks it."
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#. odoo-python
+#: code:addons/chantrea_pharmacie_pos/models/sante_patient.py:0
+msgid "age %(age)s, minimum %(min)s years"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#. odoo-python
+#: code:addons/chantrea_pharmacie_pos/models/sante_patient.py:0
+msgid "breastfeeding"
 msgstr ""
 
 #. module: chantrea_pharmacie_pos
@@ -2340,6 +2686,12 @@ msgstr ""
 #. module: chantrea_pharmacie_pos
 #: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_pos.pharmacie_view_form
 msgid "pharmacy@aclb"
+msgstr ""
+
+#. module: chantrea_pharmacie_pos
+#. odoo-python
+#: code:addons/chantrea_pharmacie_pos/models/sante_patient.py:0
+msgid "pregnancy"
 msgstr ""
 
 #. module: chantrea_pharmacie_pos

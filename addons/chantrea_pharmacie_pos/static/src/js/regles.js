@@ -363,3 +363,86 @@ export function interactionsTrouvees(nouveau, autres, interactions) {
     }
     return trouvees;
 }
+
+// ---------------------------------------------------------------------------
+// Âge, grossesse et allaitement du patient (lot 34, D151) ; clés des contrôles confirmés (D149).
+// ---------------------------------------------------------------------------
+const NIVEAUX_CI = { deconseille: "not recommended", contre_indique: "contraindicated" };
+
+/**
+ * Contre-indications d'un médicament pour ce patient.
+ * @param {object} modele médicament (chantrea_age_min, chantrea_grossesse, chantrea_allaitement)
+ * @param {{age: number|null, enceinte: boolean|null, allaite: boolean|null}} sante null : inconnu
+ * @returns {{alertes: Array<{cle: string, niveau: string, texte: string}>, manque: string[]}}
+ *   « manque » : ce qu'il faut demander (age, grossesse, allaitement).
+ */
+export function contreIndicationsPatient(modele, sante) {
+    const resultat = { alertes: [], manque: [] };
+    const patient = sante || {};
+    const ageMin = modele?.chantrea_age_min;
+    if (ageMin) {
+        if (patient.age === null || patient.age === undefined) {
+            resultat.manque.push("age");
+        } else if (patient.age < ageMin) {
+            resultat.alertes.push({
+                cle: "age",
+                niveau: "contre_indique",
+                texte: `not for children under ${ageMin} years (patient: ${patient.age} years)`,
+            });
+        }
+    }
+    for (const [cle, champ, etat, phrase] of [
+        ["grossesse", "chantrea_grossesse", "enceinte", "in pregnancy"],
+        ["allaitement", "chantrea_allaitement", "allaite", "when breastfeeding"],
+    ]) {
+        const niveau = modele?.[champ];
+        if (!NIVEAUX_CI[niveau]) {
+            continue;
+        }
+        if (patient[etat] === null || patient[etat] === undefined) {
+            resultat.manque.push(cle);
+        } else if (patient[etat]) {
+            resultat.alertes.push({ cle, niveau, texte: `${NIVEAUX_CI[niveau]} ${phrase} (patient)` });
+        }
+    }
+    return resultat;
+}
+
+/** Âge en années révolues à une date (AAAA-MM-JJ), null si la date manque ou n'est pas lisible. */
+export function ageAu(naissance, aujourdhui) {
+    const n = /^(\d{4})-(\d{2})-(\d{2})$/.exec(naissance || "");
+    const a = /^(\d{4})-(\d{2})-(\d{2})$/.exec(aujourdhui || "");
+    if (!n || !a) {
+        return null;
+    }
+    let age = Number(a[1]) - Number(n[1]);
+    if (Number(a[2]) < Number(n[2]) || (a[2] === n[2] && Number(a[3]) < Number(n[3]))) {
+        age -= 1;
+    }
+    return age;
+}
+
+/** Clé d'une interaction confirmée avec un médicament de l'historique du patient (vérifiée par le serveur). */
+export function cleInteraction(interactionId, medicamentId) {
+    return `i${interactionId}:${medicamentId}`;
+}
+
+/** Clés confirmées d'une ligne (texte « a,b,c ») plus les nouvelles, sans doublon. */
+export function ajouterCles(texte, nouvelles) {
+    const cles = new Set((texte || "").split(",").filter(Boolean));
+    for (const cle of nouvelles) {
+        if (cle) {
+            cles.add(cle);
+        }
+    }
+    return [...cles].join(",");
+}
+
+/** Médicaments approuvés malgré une contre-indication : les anciens plus les nouveaux, triés (« 3|12 »). */
+export function produitsApprouves(texte, nouveaux) {
+    const ids = new Set((texte || "").split("|").filter(Boolean).map(Number));
+    for (const id of nouveaux) {
+        ids.add(Number(id));
+    }
+    return [...ids].sort((a, b) => a - b).join("|");
+}

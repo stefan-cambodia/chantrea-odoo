@@ -28,7 +28,9 @@ CHAMPS_FIGES = ("employee_id", "user_id", "date_order", "chantrea_accord_employe
                 "chantrea_accord_motif", "chantrea_lignes_effacees", "chantrea_abandon", "chantrea_abandon_le",
                 # Audit du lot 33 : une vente payée changée de session (d'une caisse à l'autre) ou de montants.
                 "session_id", "amount_total", "amount_paid", "amount_tax", "amount_return", "pricelist_id",
-                "fiscal_position_id")
+                "fiscal_position_id",
+                # Lot 34 (D151) : accord d'un pharmacien pour un médicament contre-indiqué au patient.
+                "chantrea_ci_employe_id", "chantrea_ci_produits", "chantrea_ci_motif")
 ETATS_PAYES = ("paid", "done", "invoiced")
 
 DELIVRANCES_CONTROLEES = ("ordonnance", "stupefiant")
@@ -81,6 +83,17 @@ class PosOrder(models.Model):
     chantrea_accord_verifie = fields.Boolean(
         string="Approval checked by the server", readonly=True, copy=False,
         help="The pharmacist's validation code was checked by the server. Not checked: approved offline with the till PIN.")
+    # Médicament contre-indiqué pour l'âge, la grossesse ou l'allaitement du patient, vendu avec l'accord d'un
+    # pharmacien (lot 34, D151) : même jeton signé que les remises, lié aux médicaments approuvés.
+    chantrea_ci_employe_id = fields.Many2one(
+        "hr.employee", string="Contraindication approved by", readonly=True, copy=False, index="btree_not_null")
+    chantrea_ci_motif = fields.Char(string="Reason for selling despite the contraindication", readonly=True, copy=False)
+    chantrea_ci_jeton = fields.Char(string="Contraindication approval token", copy=False)
+    chantrea_ci_produits = fields.Char(
+        string="Contraindicated medicines approved", readonly=True, copy=False,
+        help="Product templates the pharmacist approved despite the patient's age, pregnancy or breastfeeding.")
+    chantrea_ci_verifie = fields.Boolean(string="Contraindication approval checked by the server", readonly=True,
+                                         copy=False)
     chantrea_remise_montant = fields.Float(
         string="Discount given", compute="_compute_chantrea_remises", store=True, digits=(12, 2),
         help="Price of the discounted lines before the discount, minus their price after it (without taxes).")
@@ -131,7 +144,9 @@ class PosOrder(models.Model):
 
     # Accords d'un pharmacien : (champ employé, champ plafond, champ jeton, champ « vérifié », objet du jeton).
     _CHANTREA_ACCORDS = [("chantrea_accord_employe_id", "chantrea_accord_plafond", "chantrea_accord_jeton",
-                          "chantrea_accord_verifie", "accord")]
+                          "chantrea_accord_verifie", "accord"),
+                         ("chantrea_ci_employe_id", "chantrea_ci_produits", "chantrea_ci_jeton",
+                          "chantrea_ci_verifie", "contre_indication")]
     # Écrits seulement par le contrôle du serveur (audit du lot 16). La caisse renvoie tous les champs de la
     # vente, ceux-ci compris : leur valeur venue d'ailleurs que du serveur est ignorée.
     _CHANTREA_CHAMPS_SERVEUR = ("chantrea_anomalie", "chantrea_a_verifier", "chantrea_ecart_ids", "chantrea_verifiee",
@@ -348,6 +363,10 @@ class PosOrder(models.Model):
                 if lot.chantrea_rappele:
                     ajouter("lot", self.env._("%(product)s: lot %(lot)s is recalled. Tell the customer to bring "
                                                 "it back.", product=nom, lot=nom_lot))
+        # Conseil au comptoir (lot 34, D149, D151) : interactions avec l'historique du patient et contre-indications
+        # à son âge, sa grossesse, son allaitement, confirmées à la caisse.
+        for texte in self._chantrea_ecarts_conseil():
+            ajouter("conseil", texte)
         reception = self.create_date or fields.Datetime.now()
         if self.date_order and self.date_order > reception + timedelta(minutes=5):
             # Date à venir : la vente ne serait jamais « en retard » (audit du lot 31).
@@ -486,7 +505,7 @@ class PosOrder(models.Model):
         """Utilisateurs qui ont fait la vente ou donné un accord : ils ne la vérifient pas (D120)."""
         self.ensure_one()
         commande = self.sudo()
-        employes = (commande.employee_id | commande.chantrea_accord_employe_id
+        employes = (commande.employee_id | commande.chantrea_accord_employe_id | commande.chantrea_ci_employe_id
                     | commande.chantrea_delivrance_ids.employe_validateur_id)
         # Celui qui a envoyé la vente (create_uid, posé par l'ORM) et ceux vus au contrôle (audit du lot 31).
         return commande.user_id | employes.user_id | commande.create_uid | commande.chantrea_impliques_ids
@@ -546,10 +565,14 @@ class PosOrderLine(models.Model):
     chantrea_alertes = fields.Text(
         string="Alerts confirmed", readonly=True,
         help="Contraindications and drug interactions shown at the till and confirmed before the sale.")
+    # Contrôles confirmés à la caisse (lot 34, D149) : clés « i<interaction>:<médicament> », « age », « grossesse »,
+    # « allaitement » ; le serveur compare avec ce que demande la vente.
+    chantrea_controles = fields.Char(string="Checks confirmed (keys)", readonly=True, copy=False)
 
     @api.model
     def _load_pos_data_fields(self, config):
-        return super()._load_pos_data_fields(config) + ["chantrea_delivrance_id", "chantrea_alertes", *CHAMPS_POSOLOGIE]
+        return super()._load_pos_data_fields(config) + ["chantrea_delivrance_id", "chantrea_alertes", "chantrea_controles",
+                                                        *CHAMPS_POSOLOGIE]
 
     def _chantrea_remise_soumise_accord(self):
         """Part de la remise de la ligne donnée à la caisse, soumise au plafond et à l'accord d'un pharmacien
@@ -587,6 +610,12 @@ class PosOrderLine(models.Model):
         """Lots disponibles : les lots rappelés et périmés sont écartés, les autres triés par date de
         péremption (le premier proposé est le premier à périmer, FEFO)."""
         lots = super().get_existing_lots(company_id, config_id, product_id)
+        # Stock mis de côté (commande à distance prête, lot 34, D150) : déduit, le lot disparaît s'il ne reste rien.
+        reserve = self.env["chantrea.stock.reserve"]._par_lot(self.env["pos.config"].browse(config_id).chantrea_pharmacie_id)
+        if reserve:
+            for lot in lots:
+                lot["product_qty"] = lot.get("product_qty", 0.0) - reserve.get(lot["id"], 0.0)
+            lots = [lot for lot in lots if lot["product_qty"] > 0]
         rappeles = set(self.env["stock.lot"].sudo().search(
             [("id", "in", [lot["id"] for lot in lots]), ("chantrea_rappele", "=", True)]).ids)
         lots = [lot for lot in lots if lot["id"] not in rappeles]

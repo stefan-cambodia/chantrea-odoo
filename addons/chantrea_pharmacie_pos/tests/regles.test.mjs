@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 
 // Module ES servi par Odoo : chargé par son texte (Node de l'image Odoo).
 const source = readFileSync(new URL("../static/src/js/regles.js", import.meta.url), "utf8");
-const { enMillis, estPerime, lotsDisponibles, repartirSurLots, controleVisa, exigenceOrdonnance, erreursDelivrance, allergiesConcernees, besoinAccord, plafondAccord, accordCouvre, phrasePosologie, posologieDe, quantiteLisible, enChiffresKhmers, etiquettesDeLignes, contreIndications, interactionsTrouvees } = await import(
+const { enMillis, estPerime, lotsDisponibles, repartirSurLots, controleVisa, exigenceOrdonnance, erreursDelivrance, allergiesConcernees, besoinAccord, plafondAccord, accordCouvre, phrasePosologie, posologieDe, quantiteLisible, enChiffresKhmers, etiquettesDeLignes, contreIndications, interactionsTrouvees, contreIndicationsPatient, ageAu, cleInteraction, ajouterCles, produitsApprouves } = await import(
     "data:text/javascript," + encodeURIComponent(source)
 );
 
@@ -190,4 +190,37 @@ test("interactions : nom générique ou classe, dans les deux sens", () => {
     const [trouvee] = interactionsTrouvees(ibuprofene, [{ ...warfarine, source: "patient" }], interactions);
     assert.equal(trouvee.autre.nom, "Warfarin 5 mg");
     assert.equal(interactionsTrouvees(paracetamol, [warfarine], interactions).length, 0);
+});
+
+test("âge, grossesse et allaitement du patient (D151)", () => {
+    const ibuprofene = { chantrea_age_min: 12, chantrea_grossesse: "contre_indique", chantrea_allaitement: "deconseille" };
+    // Rien de connu : tout est demandé, rien n'est signalé.
+    assert.deepEqual(contreIndicationsPatient(ibuprofene, { age: null, enceinte: null, allaite: null }),
+        { alertes: [], manque: ["age", "grossesse", "allaitement"] });
+    // Enfant de 8 ans, ni enceinte ni allaitante (répondu à la caisse).
+    const enfant = contreIndicationsPatient(ibuprofene, { age: 8, enceinte: false, allaite: false });
+    assert.deepEqual(enfant.manque, []);
+    assert.deepEqual(enfant.alertes.map((a) => [a.cle, a.niveau]), [["age", "contre_indique"]]);
+    // Adulte enceinte, allaitement inconnu.
+    const enceinte = contreIndicationsPatient(ibuprofene, { age: 30, enceinte: true, allaite: null });
+    assert.deepEqual(enceinte.manque, ["allaitement"]);
+    assert.deepEqual(enceinte.alertes.map((a) => [a.cle, a.niveau]), [["grossesse", "contre_indique"]]);
+    // Médicament sans mention : rien à demander.
+    assert.deepEqual(contreIndicationsPatient({}, null), { alertes: [], manque: [] });
+    assert.equal(contreIndicationsPatient({ chantrea_age_min: 12 }, { age: 12 }).alertes.length, 0, "12 ans : permis");
+});
+
+test("âge en années révolues", () => {
+    assert.equal(ageAu("2014-12-16", "2026-12-15"), 11);
+    assert.equal(ageAu("2014-12-15", "2026-12-15"), 12);
+    assert.equal(ageAu("2014-11-30", "2026-12-15"), 12);
+    assert.equal(ageAu("", "2026-12-15"), null);
+});
+
+test("clés des contrôles confirmés et médicaments approuvés (D149)", () => {
+    assert.equal(cleInteraction(4, 17), "i4:17");
+    assert.equal(ajouterCles("", ["age", null, "i4:17"]), "age,i4:17");
+    assert.equal(ajouterCles("age,i4:17", ["age", "grossesse"]), "age,i4:17,grossesse");
+    assert.equal(produitsApprouves("", [12, 3]), "3|12");
+    assert.equal(produitsApprouves("3|12", [5, 12]), "3|5|12");
 });

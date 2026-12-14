@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="chantrea_pharmacie_pos.SanteDialog">
+        <Dialog title.translate="Ask the patient" size="'md'">
+            <div class="chantrea-sante-dialog d-flex flex-column gap-3">
+                <div class="alert alert-info mb-0" role="alert">
+                    <strong t-esc="props.patient"/>:
+                    <t t-esc="props.medicaments.join(', ')"/>
+                    <div class="small mt-1" t-if="props.enregistre">The answer is kept on the patient's form.</div>
+                    <div class="small mt-1" t-else="">No consent on the patient's form: the answer is used for this sale only.</div>
+                </div>
+                <div t-if="demande('age')">
+                    <label class="form-label mb-0" for="chantrea_sante_naissance">Date of birth</label>
+                    <input id="chantrea_sante_naissance" type="date" class="form-control" t-model="state.naissance"
+                           t-att-max="props.aujourdhui"/>
+                </div>
+                <div t-if="demande('grossesse')">
+                    <div class="form-label mb-1">Pregnant?</div>
+                    <div class="btn-group" role="group">
+                        <button class="btn btn-lg" t-att-class="state.enceinte === 'oui' ? 'btn-primary' : 'btn-outline-primary'"
+                                t-on-click="() => state.enceinte = 'oui'">Yes</button>
+                        <button class="btn btn-lg" t-att-class="state.enceinte === 'non' ? 'btn-primary' : 'btn-outline-primary'"
+                                t-on-click="() => state.enceinte = 'non'">No</button>
+                    </div>
+                    <div t-if="state.enceinte === 'oui'" class="mt-2">
+                        <label class="form-label mb-0" for="chantrea_sante_terme">Expected due date (if known)</label>
+                        <input id="chantrea_sante_terme" type="date" class="form-control" t-model="state.terme"
+                               t-att-min="props.aujourdhui"/>
+                    </div>
+                </div>
+                <div t-if="demande('allaitement')">
+                    <div class="form-label mb-1">Breastfeeding?</div>
+                    <div class="btn-group" role="group">
+                        <button class="btn btn-lg" t-att-class="state.allaite === 'oui' ? 'btn-primary' : 'btn-outline-primary'"
+                                t-on-click="() => state.allaite = 'oui'">Yes</button>
+                        <button class="btn btn-lg" t-att-class="state.allaite === 'non' ? 'btn-primary' : 'btn-outline-primary'"
+                                t-on-click="() => state.allaite = 'non'">No</button>
+                    </div>
+                </div>
+                <div t-if="state.erreurs.length" class="alert alert-danger mb-0" role="alert">
+                    <div t-foreach="state.erreurs" t-as="erreur" t-key="erreur_index" t-esc="erreur"/>
+                </div>
+            </div>
+            <t t-set-slot="footer">
+                <button class="btn btn-primary btn-lg" t-on-click="confirmer">Continue</button>
+                <button class="btn btn-secondary btn-lg" t-on-click="props.close">Do not sell</button>
+            </t>
+        </Dialog>
+    </t>
+</templates>

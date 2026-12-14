@@ -52,6 +52,8 @@ class StockLot(models.Model):
     def _load_pos_data_read(self, records, config):
         lus = super()._load_pos_data_read(records, config)
         quantites = self._chantrea_quantites_caisse(config, records.product_id.ids)
+        # Stock mis de côté (commande à distance prête, lot 34, D150) : pas proposé aux autres ventes.
+        reserve = self.env["chantrea.stock.reserve"]._par_lot(config.chantrea_pharmacie_id)
         for lot in lus:
-            lot["_chantrea_quantite"] = quantites.get(lot["id"], 0.0)
+            lot["_chantrea_quantite"] = max(quantites.get(lot["id"], 0.0) - reserve.get(lot["id"], 0.0), 0.0)
         return lus

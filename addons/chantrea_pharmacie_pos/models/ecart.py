@@ -11,6 +11,7 @@ CAUSES = [
     ("tiers", "Third-party payer"),
     ("distance", "Remote order"),
     ("fidelite", "Loyalty"),
+    ("conseil", "Counter advice"),
     ("autre", "Other"),
 ]
 

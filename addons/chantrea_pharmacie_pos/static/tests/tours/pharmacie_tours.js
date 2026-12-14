@@ -376,6 +376,46 @@ registry.category("web_tour.tours").add("ChantreaPharmacieInteractions", {
         ].flat(),
 });
 
+/** Lot 34 (D149, D151) : patiente choisie après l'ibuprofène ; la caisse demande sa date de naissance et
+ *  l'allaitement (la grossesse est sur sa fiche), revérifie la ligne, et l'accord de la pharmacienne est exigé
+ *  pour un médicament contre-indiqué pendant la grossesse. */
+registry.category("web_tour.tours").add("ChantreaPharmaciePatientApres", {
+    steps: () =>
+        [
+            ouvrir(),
+            ProductScreen.clickDisplayedProduct("Ibuprofen 400 mg (test)"),
+            { content: "rappel sans patient", trigger: ".modal:contains(not for children under 12 years)" },
+            Dialog.confirm("Checked, sell"),
+            ProductScreen.clickPartnerButton(),
+            PartnerList.clickPartner("Srey (patiente test)"),
+            { content: "questions au patient", trigger: ".chantrea-sante-dialog:contains(Ibuprofen 400 mg (test))" },
+            {
+                // « edit » des tours ne sait pas remplir un champ date : valeur posée, événement « input ».
+                content: "date de naissance",
+                trigger: ".chantrea-sante-dialog #chantrea_sante_naissance",
+                run: function (helpers) {
+                    const champ = helpers?.anchor || this.anchor;
+                    champ.value = "1990-05-01";
+                    champ.dispatchEvent(new Event("input", { bubbles: true }));
+                },
+            },
+            {
+                content: "n'allaite pas",
+                trigger: ".chantrea-sante-dialog div:has(> .form-label:contains(Breastfeeding)) button:contains(No)",
+                run: "click",
+            },
+            { content: "continuer", trigger: ".modal-footer button:contains(Continue)", run: "click" },
+            { content: "revérifié pour la patiente", trigger: ".modal:contains(contraindicated in pregnancy (patient))" },
+            Dialog.confirm("Checked, sell"),
+            { content: "accord demandé", trigger: ".chantrea-accord-dialog:contains(contraindicated in pregnancy)" },
+            { content: "motif", trigger: ".chantrea-accord-dialog #chantrea_accord_motif", run: "edit Prescribed by her doctor" },
+            { content: "code de la pharmacienne", trigger: ".chantrea-accord-dialog #chantrea_pin", run: "edit 135790" },
+            approuver(),
+            ProductScreen.selectedOrderlineHas("Ibuprofen 400 mg (test)", "1"),
+            payerEnEspeces(),
+        ].flat(),
+});
+
 // --- Caisse hors ligne (lot 23, D114) : coupure simulée par l'utilitaire d'Odoo (OfflineUtil) --------------
 /** Réseau rétabli (juste avant) : la caisse renvoie sa file, on attend que le serveur ait reçu la vente. */
 function attendreLaSynchronisation(modele, domaine) {

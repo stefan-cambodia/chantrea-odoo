@@ -10,4 +10,14 @@
         <field name="interval_type">weeks</field>
         <field name="nextcall" eval="(DateTime.now() + relativedelta(weekday=0, hour=0, minute=30, second=0, days=1)).strftime('%Y-%m-%d %H:%M:%S')"/>
     </record>
+    <!-- Chaque nuit : grossesse passée le terme, allaitement passé la date de révision, effacés (lot 34, D151). -->
+    <record id="cron_sante_echue" model="ir.cron">
+        <field name="name">Pharmacies: clear past pregnancies and breastfeeding</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_chantrea_sante_echue()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="nextcall" eval="(DateTime.now() + relativedelta(days=1)).strftime('%Y-%m-%d 20:15:00')"/>
+    </record>
 </odoo>

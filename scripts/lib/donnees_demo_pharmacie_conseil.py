@@ -56,3 +56,19 @@ else:
     env.cr.commit()
     print(f"Lot 12 : posologies habituelles sur {len(posologies)} médicaments, 2 contre-indications, 2 interactions "
           f"DEMO, équivalent {generique.display_name} (300 en stock à Phnom Penh)")
+
+# Lot 34 (D151) : âge, grossesse et allaitement sur la fiche des patientes de démo (consentement donné).
+Partenaires = env["res.partner"]
+if "chantrea_date_naissance" in Partenaires and not Partenaires.search_count([("name", "=", "Bopha Sok (DEMO patient)")]):
+    aujourd_hui = fields.Date.context_today(Partenaires)
+    Partenaires.search([("name", "=", "Sophea Chan (DEMO patient)")]).write(
+        {"chantrea_date_naissance": aujourd_hui.replace(year=aujourd_hui.year - 34)})
+    bopha = Partenaires.create({
+        "name": "Bopha Sok (DEMO patient)", "phone": "+855 00 000 004", "lang": "km_KH",
+        "chantrea_consentement_sante": True, "chantrea_consentement_date": aujourd_hui,
+        "chantrea_date_naissance": aujourd_hui.replace(year=aujourd_hui.year - 27),
+        "chantrea_terme_grossesse": aujourd_hui + timedelta(days=120),
+    })
+    env.cr.commit()
+    print(f"Lot 34 : {bopha.name} enceinte (terme dans 120 jours) ; ibuprofène déconseillé, diazépam contre-indiqué "
+          "(code du pharmacien) ; un patient sans âge connu fait demander sa date de naissance à la caisse")

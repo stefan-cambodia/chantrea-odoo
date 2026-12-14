@@ -205,6 +205,31 @@ class TestToursCaisse(CaissePharmacieCase, HttpCase):
         self.assertIn("not for children under 12 years", lignes[self.paracetamol].chantrea_alertes)
         self.assertIn("Test advice: not together", lignes[ibuprofene].chantrea_alertes)
 
+    def test_patient_choisi_apres_les_medicaments(self):
+        """Lot 34 (D149, D151) : patient choisi après le médicament ; réponses enregistrées sur sa fiche,
+        contre-indication approuvée par le code de la pharmacienne, rien à vérifier au serveur."""
+        ibuprofene = self.env["product.template"].create({
+            "name": "Ibuprofen 400 mg (test)", "chantrea_medicament": True, "chantrea_dci": "Ibuprofen",
+            "chantrea_age_min": 12, "chantrea_grossesse": "contre_indique", "chantrea_allaitement": "deconseille",
+            "list_price": 0.06, "available_in_pos": True, "taxes_id": [(5, 0, 0)], "chantrea_visa_numero": "V-IB",
+        }).product_variant_id
+        lot = self.env["stock.lot"].create({"name": "IBU-1", "product_id": ibuprofene.id,
+                                            "expiration_date": fields.Datetime.now() + timedelta(days=400)})
+        self.env["stock.quant"]._update_available_quantity(ibuprofene, self.pp.warehouse_id.lot_stock_id, 20, lot_id=lot)
+        patiente = self.env["res.partner"].create({
+            "name": "Srey (patiente test)", "chantrea_consentement_sante": True,
+            "chantrea_terme_grossesse": fields.Date.today() + timedelta(days=90)})
+        commande = self.lancer("ChantreaPharmaciePatientApres")
+        self.assertEqual(commande.partner_id, patiente)
+        self.assertEqual(patiente.chantrea_date_naissance, fields.Date.to_date("1990-05-01"))
+        self.assertFalse(patiente.chantrea_allaitement_jusqu, "un « non » n'est pas gardé")
+        self.assertEqual((commande.chantrea_ci_employe_id, commande.chantrea_ci_verifie), (self.sokha, True))
+        self.assertEqual(commande.chantrea_ci_motif, "Prescribed by her doctor")
+        self.assertIn("grossesse", commande.lines.chantrea_controles.split(","))
+        self.assertIn("contraindicated in pregnancy (patient)", commande.lines.chantrea_alertes)
+        self.assertFalse(commande.chantrea_ecart_ids.filtered(lambda e: e.cause == "conseil"),
+                         commande.chantrea_anomalie)
+
     def test_ticket_abandonne_hors_ligne(self):
         """D123 : ticket supprimé avec un article pendant une coupure ; il arrive au serveur, annulé, avec son
         article et la caissière."""

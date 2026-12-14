@@ -11,3 +11,5 @@ from . import chantrea_pharmacie
 from . import res_config_settings
 from . import res_partner
 from . import vente_figee
+from . import sante_patient
+from . import stock_reserve

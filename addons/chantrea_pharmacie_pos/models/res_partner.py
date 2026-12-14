@@ -74,7 +74,7 @@ class ResPartner(models.Model):
             modele = ligne.product_id.product_tmpl_id
             cles = modele.chantrea_cles_allergie or {}
             par_patient.setdefault(ligne.order_id.partner_id.id, {})[modele.id] = {
-                "nom": modele.display_name, "classes": cles.get("classes", []), "dci": cles.get("dci", "")}
+                "id": modele.id, "nom": modele.display_name, "classes": cles.get("classes", []), "dci": cles.get("dci", "")}
         for patient in self:
             patient.chantrea_medicaments_recents = list(par_patient.get(patient.id, {}).values()) or False
 

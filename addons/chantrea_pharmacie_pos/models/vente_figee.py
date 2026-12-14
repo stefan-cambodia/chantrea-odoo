@@ -49,7 +49,7 @@ class PosOrderLine(models.Model):
 
     _CHANTREA_CHAMPS_FIGES = ("order_id", "product_id", "qty", "price_unit", "discount", "price_subtotal",
                               "price_subtotal_incl", "tax_ids", "pack_lot_ids", "refunded_orderline_id",
-                              "chantrea_delivrance_id")
+                              "chantrea_delivrance_id", "chantrea_alertes", "chantrea_controles")
 
     @api.model_create_multi
     def create(self, vals_list):

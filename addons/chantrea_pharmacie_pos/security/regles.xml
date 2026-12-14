@@ -10,4 +10,10 @@
         <field name="model_id" ref="model_chantrea_vente_ecart"/>
         <field name="domain_force">[('company_id', 'in', company_ids)]</field>
     </record>
+    <!-- Stock mis de côté (lot 34, D150) : lu dans les sociétés de l'utilisateur ; écrit par le serveur seulement. -->
+    <record id="regle_stock_reserve_societes" model="ir.rule">
+        <field name="name">Stock set aside: own companies</field>
+        <field name="model_id" ref="model_chantrea_stock_reserve"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
 </odoo>

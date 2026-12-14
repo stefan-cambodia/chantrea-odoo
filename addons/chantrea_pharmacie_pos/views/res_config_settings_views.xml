@@ -29,6 +29,10 @@
                              help="By default, a pharmacist logged in at the till approves prescriptions without typing their PIN again.">
                         <field name="chantrea_pin_pharmacien_connecte"/>
                     </setting>
+                    <setting id="chantrea_allaitement_mois" string="Breastfeeding"
+                             help="Breastfeeding answered at the till is kept on the patient's form and checked again after this many months.">
+                        <field name="chantrea_allaitement_mois"/>
+                    </setting>
                     <setting id="chantrea_remises_retours" string="Discounts and refunds"
                              help="Approved at the till with a pharmacist's validation code, like prescriptions. Lines deleted from a sale are recorded.">
                         <div class="content-group">

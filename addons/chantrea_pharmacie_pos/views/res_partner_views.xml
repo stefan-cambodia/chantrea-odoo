@@ -29,6 +29,15 @@
                                    placeholder="e.g. amoxicillin, aspirin"/>
                         </group>
                     </group>
+                    <group string="Age, pregnancy, breastfeeding (checked at the till)">
+                        <group>
+                            <field name="chantrea_date_naissance" readonly="not chantrea_consentement_sante"/>
+                        </group>
+                        <group>
+                            <field name="chantrea_terme_grossesse" readonly="not chantrea_consentement_sante"/>
+                            <field name="chantrea_allaitement_jusqu" readonly="not chantrea_consentement_sante"/>
+                        </group>
+                    </group>
                     <field name="chantrea_notes_sante" readonly="not chantrea_consentement_sante"
                            placeholder="Chronic conditions, pregnancy, current treatments…"/>
                 </page>
