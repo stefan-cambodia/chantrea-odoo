@@ -288,3 +288,68 @@ charge).
 | R12 | Faible | **Blocage volontaire** : 5 codes faux bloquent un employé 15 minutes, à la borne comme à la caisse. Un collègue malveillant bloque le pharmacien à l'ouverture (ses ventes passent alors « sans pharmacien », signalées). | **Traité (choix de l'utilisateur : garder et alerter).** Le blocage reste par employé. Au blocage, à la caisse comme à la borne, une alerte immédiate « Validation code blocked » (nom de l'employé, heure) part aux destinataires des alertes de sa pharmacie (`chantrea_pharmacie_alertes`), une par blocage ; un employé de la société mère (manager) n'en déclenche pas (test `test_r12_code_bloque_previent_la_pharmacie`). |
 | R13 | Faible | **« It can send »** sur une demande de prix (D124) : le pharmacien de Phnom Penh voit qu'une pharmacie reliée peut lui envoyer N unités d'un produit (pas son stock ni ses ventes). C'est le service voulu, mais c'est une information de l'autre pharmacie (R6). | **Accepté (choix de l'utilisateur : garder).** La quantité reste affichée : c'est l'objet du lien entre deux pharmacies, choisi par un manager des deux. |
 | R14 | Faible | **Prix hors historique** : les règles de liste de prix (remises par pharmacie) modifiables par les managers ne passent pas par l'historique des prix ; un produit ou une catégorie créés avec un coefficient échappent au contrôle « manager » (création réservée de toute façon aux droits d'Odoo sur les produits). | **Traité (choix de l'utilisateur : historiser).** *Sale prices › Pricelist rule history* garde chaque règle de liste de prix créée, modifiée, supprimée (avec la liste) et chaque liste archivée ou restaurée : liste, règle, avant, après, auteur ; écrit par l'application seulement, lu par les pharmaciens des sociétés de la liste. Un produit ou une catégorie créés avec un coefficient, un arrondi ou un prix manuel : par un manager seulement (test `test_r14_regles_de_liste_de_prix_historisees`). |
+
+# Cinquième audit — 14/12/2026 (lot 33, D146, D147)
+
+Résultat : 16 failles corrigées (S100 à S115), chacune couverte par un test ; trois risques résiduels (R15 à R17) à
+trancher par l'utilisateur, dont R17 qui revoit R7 (accepté le 05/12/2026).
+
+Périmètre : ce que les lots 30 et 32 ont ajouté : `chantrea_pharmacie_banque` (relevés KHQR),
+`chantrea_pharmacie_destockage`, les règlements de dettes de `chantrea_pharmacie_clients`, et leurs changements dans
+`chantrea_pharmacie_pos`, `chantrea_pharmacie_fidelite`, `chantrea_pharmacie_prix` et `chantrea_pharmacie_tableau` ;
+plus une relecture des constats S1 à S99 contre le code des lots 21 à 32 (D147).
+
+## Méthode
+
+Même modèle d'attaque qu'aux audits précédents : un utilisateur connecté qui appelle n'importe quelle méthode
+publique par RPC, ou une caisse qui envoie une vente fabriquée ou rejouée à `sync_from_ui` ; plus le **fichier de la
+banque** (CSV piégé ou retouché) et ce qu'un caissier peut faire **après** la synchronisation d'une vente.
+
+1. **Lecture du code** par Claude seul, vérifiée contre le source d'Odoo 19 (droits donnés par Odoo aux utilisateurs
+   de la caisse sur `pos.payment`, `pos.order.line`, `pos.pack.operation.lot` ; `pos_loyalty`).
+2. **Un test par attaque** : `tests/test_audit_lot33.py` de `chantrea_pharmacie_pos`, `chantrea_pharmacie_banque`,
+   `chantrea_pharmacie_destockage`, `chantrea_pharmacie_fidelite`, `chantrea_pharmacie_alertes` et
+   `chantrea_pharmacie_prix` (tests `test_sNNN_…`), chacun vu en échec avant son correctif.
+3. **Relecture des anciens constats** (D147) : S1 à S99 relus contre le code actuel ; S98 était contourné (S108), le
+   résumé quotidien de S95 ne suivait pas le rôle du destinataire (S111) ; rien d'autre.
+
+Cause la plus fréquente : ce qui est contrôlé **à la synchronisation** restait modifiable **après** elle, par les
+droits qu'Odoo donne à la caisse (paiements, lignes, lots, client, points de fidélité).
+
+## Constats
+
+| # | Gravité | Constat | État |
+|---|---|---|---|
+| S100 | Haute | **Paiements d'une vente payée** : Odoo donne aux utilisateurs de la caisse tous les droits sur les paiements. Un caissier baissait ou supprimait un paiement en espèces (argent gardé, aucun écart à la clôture), réduisait un règlement de dette, ajoutait un paiement. | Corrigé : montant, moyen, vente, date, devise, espèces et riels d'un paiement figés hors brouillon ; ni création ni suppression hors de la caisse (synchronisation) ou du serveur. |
+| S101 | Haute | **Lignes et lots d'une vente payée** : remise, prix, quantité, produit, lot d'une ligne payée réécrits après les contrôles (remise sans accord, lot d'un stupéfiant changé, ligne supprimée). | Corrigé : figés hors brouillon, comme les paiements ; « faites un remboursement ». |
+| S102 | Moyenne | **Relevé d'une autre pharmacie** : les boutons écrivent avec les droits du système ; un manager de Phnom Penh remettait en brouillon, réimportait ou rapprochait le relevé de Siem Reap, qu'il ne voit pas. | Corrigé : droits d'écriture vérifiés sur le relevé avant chaque bouton. |
+| S103 | Moyenne | **Format de banque partagé** : un manager de Phnom Penh élargissait la tolérance d'un format servant aussi à Siem Reap (plusieurs jours) : un paiement absent trouvait toujours une ligne du même montant. | Corrigé : un format servant aux relevés de pharmacies qu'on ne gère pas ne se modifie ni ne se supprime ; tolérance d'un jour au plus. |
+| S104 | Faible | **Montants non finis** dans le fichier (`nan`, `inf`, `1e400`) : import en erreur technique, ou ligne qui s'apparie à n'importe quel montant. | Corrigé : montant fini et inférieur à 10¹² exigé, sinon le fichier est refusé avec le numéro de la ligne. |
+| S105 | Moyenne | **Fichier remplacé sans trace** : un relevé remis en brouillon recevait un fichier retouché (paiement absent ajouté) ; le premier disparaissait. | Corrigé : chaque fichier importé reste joint à l'historique du relevé avec son empreinte SHA-256. |
+| S106 | Moyenne | **Ligne de plusieurs lots en déstockage** : la remise d'un lot couvrait toute la quantité de la ligne, lots normaux compris. | Corrigé : une ligne n'est en déstockage que pour un seul lot ; sinon l'écart est signalé. |
+| S107 | Faible | **Vente antidatée** : une vente datée d'avant la fin d'une remise de déstockage, mais reçue bien après, passait sans écart (date reculée pour profiter d'une remise arrêtée). | Corrigé : vente reçue plus de 15 minutes après sa date et après la fin de la remise, signalée (« vérifiez qu'elle a été faite hors ligne »). |
+| S108 | Faible | **Quantités négatives** (contournement de S98) : pastilles de déstockage et étiquettes de rayon acceptaient des quantités négatives, qui compensaient une quantité énorme sous le plafond de 1 000. | Corrigé : quantités ramenées à zéro au moins avant le plafond, dans les deux rapports. |
+| S109 | Faible | **Prix réduit nul ou négatif** écrit par un manager sur un déstockage : lot vendu gratuitement. | Corrigé : refusé. |
+| S110 | Haute | **Points de fidélité** (partie de R7, accepté le 05/12/2026) : `pos_loyalty` ajoute aux cartes les points que la caisse annonce (appel RPC après la vente). Un caissier créditait 100 000 points à la carte d'un ami (puis des récompenses gratuites), sur une vente de médicaments, plusieurs fois, ou les points de la vente d'un autre client ; rien ne le montrait comme une vente à vérifier. | Corrigé pour la voie de la caisse : points plafonnés à ce que les règles du programme donnent sur les lignes qui comptent (hors médicaments et déstockage, D70), une seule fois par vente, sur la carte du client de la vente ; points retirés plafonnés au coût des récompenses et aux retours. L'autre partie de R7 (carte modifiable par un caissier) : R17. |
+| S111 | Faible | **Résumé quotidien** construit avec l'utilisateur de la tâche planifiée : les points réservés aux managers (prix et déstockages à valider) ne suivaient pas le rôle du destinataire. | Corrigé : construit avec les droits et dans la langue de chaque destinataire ; texte des alertes immédiates lu par le serveur. |
+| S112 | Moyenne | **Relevé importé supprimé** par un manager : fichiers, paiements absents et historique disparaissaient. | Corrigé : seul un relevé jamais importé se supprime. |
+| S113 | Faible | **Explication sans trace** : un manager expliquait un paiement KHQR absent (« payé autrement ») ; l'écart disparaissait sans que l'on sache qui l'avait expliqué. | Corrigé : chaque explication (paiement absent, ligne bancaire seule) est notée dans l'historique du relevé, avec son auteur, avant et après. |
+| S114 | Moyenne | **Client, session et montants d'une vente payée** : un caissier passait une vente à crédit (sa dette) ou un règlement à un autre client, ou une vente dans la session d'une autre caisse (écart de caisse déplacé), ou changeait ses montants. | Corrigé : session, montants, liste de prix et position fiscale figés hors brouillon ; le client peut être ajouté à une vente qui n'en a pas (pour la facturer), pas changé. |
+| S115 | Faible | **Formules dans le fichier de la banque** : libellé et référence (texte d'un tiers) exportés vers Excel par Odoo ; « =HYPERLINK(…) » devenait une formule. | Corrigé : un texte qui commence par `=`, `+`, `-`, `@` est gardé en texte (apostrophe en tête). Taille (5 Mo, 20 000 lignes) et encodage (remplacement des caractères illisibles) déjà bornés. |
+
+Vérifié sans faille : règlements de dettes (D134 : dettes lues par le caissier de la pharmacie seulement, montant
+réparti par le serveur, règlement rejoué ignoré par Odoo, champs du règlement figés), réimport d'un relevé (paiements
+déjà retrouvés sur un autre relevé exclus), moyens KHQR d'une autre pharmacie (Odoo refuse un moyen d'une autre
+société), coût et prix plancher du déstockage (managers seulement), valeur sauvée de la péremption (calculée avec le
+coût, lisible de toute façon par les utilisateurs internes), remise de déstockage revérifiée par le serveur (jamais
+prise de la caisse), pastilles (pharmaciens, déstockages lisibles en cours seulement). Trouvé par la base de charge
+(D148, pas une faille) : plusieurs paliers suivants validés d'un coup violaient l'index « une remise en cours par
+lot » ; corrigé (test `test_paliers_suivants_valides_ensemble`).
+
+## Risques résiduels (à trancher)
+
+| # | Gravité | Risque | Proposition |
+|---|---|---|---|
+| R15 | Faible | **15 minutes de tolérance** (S107, comme S86) : une vente datée jusqu'à 15 minutes avant la fin d'une remise de déstockage, reçue juste après, passe sans écart. Sans tolérance, chaque vente faite pendant une coupure réseau de quelques secondes serait signalée. | Garder 15 minutes, comme pour les ventes sans pharmacien (S86). |
+| R16 | Faible | **Client choisi à la caisse** : le caissier choisit le client de la vente ; il peut mettre un ami comme client de l'achat d'un autre, qui reçoit alors les points (au plus ce que la vente rapporte, S110). C'est le fonctionnement de toute caisse. | Garder ; ou, au choix, une alerte au tableau de bord quand une carte reçoit des points de beaucoup de ventes d'un même caissier. |
+| R17 | Moyenne | **R7 revu** : la carte de fidélité reste modifiable par un caissier (droits natifs de `pos_loyalty` : écriture des points, assistant « Update balance ») ; S110 ne ferme que la voie de la caisse. Un caissier peut donc encore se créditer des points à la main, visibles seulement dans l'historique de la carte. | Réserver la modification directe des points aux managers (le caissier garde la lecture et la vente), chaque changement noté dans l'historique de la carte ; ou garder R7 accepté tel quel. |
