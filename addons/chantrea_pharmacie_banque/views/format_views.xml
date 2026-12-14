@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="format_view_list" model="ir.ui.view">
+        <field name="name">chantrea.releve.format.list</field>
+        <field name="model">chantrea.releve.format</field>
+        <field name="arch" type="xml">
+            <list string="Bank statement formats">
+                <field name="name"/>
+                <field name="separateur"/>
+                <field name="col_date"/>
+                <field name="col_montant"/>
+                <field name="col_reference"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="format_view_form" model="ir.ui.view">
+        <field name="name">chantrea.releve.format.form</field>
+        <field name="model">chantrea.releve.format</field>
+        <field name="arch" type="xml">
+            <form string="Bank statement format">
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group string="File">
+                            <field name="separateur"/>
+                            <field name="encodage"/>
+                            <field name="lignes_ignorees"/>
+                            <field name="separateur_decimal"/>
+                        </group>
+                        <group string="Columns (names as in the file)">
+                            <field name="col_date"/>
+                            <field name="formats_date"/>
+                            <field name="col_montant"/>
+                            <field name="col_devise"/>
+                            <field name="devise_id" invisible="col_devise"/>
+                            <field name="col_reference"/>
+                            <field name="col_libelle"/>
+                        </group>
+                        <group string="Matching">
+                            <field name="tolerance_minutes"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_formats" model="ir.actions.act_window">
+        <field name="name">Bank statement formats</field>
+        <field name="res_model">chantrea.releve.format</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

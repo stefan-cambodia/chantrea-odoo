@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="releve_view_list" model="ir.ui.view">
+        <field name="name">chantrea.releve.list</field>
+        <field name="model">chantrea.releve</field>
+        <field name="arch" type="xml">
+            <list string="KHQR bank statements">
+                <field name="name"/>
+                <field name="pharmacie_id"/>
+                <field name="format_id" optional="hide"/>
+                <field name="date_debut"/>
+                <field name="date_fin"/>
+                <field name="nb_lignes"/>
+                <field name="nb_apparies"/>
+                <field name="nb_manquants" decoration-danger="nb_manquants"/>
+                <field name="nb_seules" decoration-warning="nb_seules"/>
+                <field name="state" widget="badge" decoration-success="state == 'rapproche'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="releve_view_form" model="ir.ui.view">
+        <field name="name">chantrea.releve.form</field>
+        <field name="model">chantrea.releve</field>
+        <field name="arch" type="xml">
+            <form string="KHQR bank statement">
+                <header>
+                    <button name="action_importer" type="object" string="Import and match" class="btn-primary"
+                            invisible="state != 'brouillon'" groups="chantrea_pharmacie.groupe_manager"/>
+                    <button name="action_rapprocher" type="object" string="Match again"
+                            invisible="state != 'rapproche'" groups="chantrea_pharmacie.groupe_manager"/>
+                    <button name="action_brouillon" type="object" string="Reset to draft"
+                            invisible="state != 'rapproche'" groups="chantrea_pharmacie.groupe_manager"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name" readonly="1"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="pharmacie_id" readonly="state != 'brouillon'"/>
+                            <field name="format_id" readonly="state != 'brouillon'"/>
+                            <field name="fichier" filename="nom_fichier" readonly="state != 'brouillon'"/>
+                            <field name="nom_fichier" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="methode_ids" widget="many2many_tags" readonly="state != 'brouillon'"/>
+                            <field name="date_debut"/>
+                            <field name="date_fin"/>
+                        </group>
+                    </group>
+                    <div class="d-flex gap-4 mb-3" invisible="state != 'rapproche'">
+                        <span><field name="nb_apparies" class="fw-bold"/> of <field name="nb_lignes"/> bank lines found at the tills</span>
+                        <span class="text-danger"><field name="nb_manquants" class="fw-bold"/> KHQR payment(s) missing from the statement</span>
+                        <span class="text-warning"><field name="nb_seules" class="fw-bold"/> bank line(s) without a till payment</span>
+                    </div>
+                    <notebook>
+                        <page string="Payments missing" name="manquants">
+                            <field name="manquant_ids" readonly="0">
+                                <list editable="bottom" create="0" delete="0"
+                                      decoration-muted="retrouve or explication">
+                                    <field name="date"/>
+                                    <field name="caisse_id"/>
+                                    <field name="commande_id"/>
+                                    <field name="employe_id"/>
+                                    <field name="montant"/>
+                                    <field name="devise_id"/>
+                                    <field name="etat_khqr"/>
+                                    <field name="retrouve"/>
+                                    <field name="explication" groups="chantrea_pharmacie.groupe_manager"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Bank lines" name="lignes">
+                            <field name="ligne_ids" readonly="0">
+                                <list editable="bottom" create="0" delete="0"
+                                      decoration-warning="not paiement_id and not explication">
+                                    <field name="jour"/>
+                                    <field name="date" optional="show"/>
+                                    <field name="montant"/>
+                                    <field name="devise_id"/>
+                                    <field name="reference"/>
+                                    <field name="libelle" optional="show"/>
+                                    <field name="commande_id"/>
+                                    <field name="paiement_id" column_invisible="1"/>
+                                    <field name="appariement"/>
+                                    <field name="explication" groups="chantrea_pharmacie.groupe_manager"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="releve_view_search" model="ir.ui.view">
+        <field name="name">chantrea.releve.search</field>
+        <field name="model">chantrea.releve</field>
+        <field name="arch" type="xml">
+            <search string="KHQR bank statements">
+                <field name="name"/>
+                <field name="pharmacie_id"/>
+                <filter string="With payments missing" name="avec_manquants" domain="[('manquant_ids.retrouve', '=', False), ('manquant_ids.explication', '=', False)]"/>
+                <filter string="Period" name="periode" date="date_fin"/>
+                <group>
+                    <filter string="Pharmacy" name="par_pharmacie" context="{'group_by': 'pharmacie_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_releves" model="ir.actions.act_window">
+        <field name="name">KHQR bank statements</field>
+        <field name="res_model">chantrea.releve</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="releve_view_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Import a bank statement</p>
+            <p>Export the statement of the pharmacy's Bakong account from the bank as CSV, then import it here: every
+               KHQR payment of the tills is looked for on it, by its Bakong reference, else by amount and time.
+               Payments missing from the statement, and money received without a till payment, are shown here and
+               on the dashboard.</p>
+        </field>
+    </record>
+</odoo>

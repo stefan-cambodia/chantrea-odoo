@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Relevés bancaires : ceux des pharmacies de l'utilisateur (sociétés autorisées). -->
+    <record id="regle_releve_societe" model="ir.rule">
+        <field name="name">KHQR bank statements: own pharmacies</field>
+        <field name="model_id" ref="model_chantrea_releve"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="regle_releve_ligne_societe" model="ir.rule">
+        <field name="name">KHQR bank statement lines: own pharmacies</field>
+        <field name="model_id" ref="model_chantrea_releve_ligne"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="regle_releve_manquant_societe" model="ir.rule">
+        <field name="name">KHQR payments missing: own pharmacies</field>
+        <field name="model_id" ref="model_chantrea_releve_manquant"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

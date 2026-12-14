@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_releves" name="KHQR bank statements" parent="chantrea_pharmacie_registres.menu_rapports_racine"
+              sequence="47" action="action_releves" groups="chantrea_pharmacie.groupe_pharmacien"/>
+    <menuitem id="menu_formats" name="Bank statement formats" parent="chantrea_pharmacie.menu_configuration"
+              sequence="70" action="action_formats" groups="chantrea_pharmacie.groupe_manager"/>
+</odoo>

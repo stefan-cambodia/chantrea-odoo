@@ -1,0 +1,755 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* chantrea_pharmacie_banque
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20261112\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-12 17:13+0000\n"
+"PO-Revision-Date: 2026-12-12 17:13+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: km\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: chantrea_pharmacie_banque
+#. odoo-python
+#: code:addons/chantrea_pharmacie_banque/models/releve.py:0
+msgid "%(count)s bank line(s) imported from %(file)s."
+msgstr "បន្ទាត់ធនាគារ %(count)s ត្រូវបាននាំចូលពី %(file)s។"
+
+#. module: chantrea_pharmacie_banque
+#. odoo-python
+#: code:addons/chantrea_pharmacie_banque/models/releve.py:0
+msgid "%(methods)s: not a KHQR payment method of a till of %(pharmacy)s."
+msgstr ""
+"%(methods)s៖ មិនមែនជាវិធីបង់ប្រាក់ KHQR នៃម៉ាស៊ីនគិតលុយរបស់ %(pharmacy)s ទេ។"
+
+#. module: chantrea_pharmacie_banque
+#. odoo-python
+#: code:addons/chantrea_pharmacie_banque/models/tableau.py:0
+msgid "%s KHQR payment(s) not found on the bank statement"
+msgstr "ការបង់ប្រាក់ KHQR %s មិនមាននៅក្នុងរបាយការណ៍ធនាគារ"
+
+#. module: chantrea_pharmacie_banque
+#. odoo-python
+#: code:addons/chantrea_pharmacie_banque/models/tableau.py:0
+msgid "%s bank receipt(s) without a till payment"
+msgstr "ប្រាក់ចូលធនាគារ %s គ្មានការបង់ប្រាក់នៅម៉ាស៊ីនគិតលុយ"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model.fields,help:chantrea_pharmacie_banque.field_chantrea_releve_format__tolerance_minutes
+msgid "A payment and a bank line of the same amount match within this time."
+msgstr ""
+"ការបង់ប្រាក់ និងបន្ទាត់ធនាគារដែលមានចំនួនដូចគ្នា ត្រូវគ្នាក្នុងរយៈពេលនេះ។"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve__message_needaction
+msgid "Action Needed"
+msgstr "ត្រូវការសកម្មភាព"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve_format__active
+msgid "Active"
+msgstr "សកម្ម"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve_ligne__montant
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve_manquant__montant
+msgid "Amount"
+msgstr "ចំនួនទឹកប្រាក់"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_banque.selection__chantrea_releve_ligne__appariement__montant
+msgid "Amount and time"
+msgstr "ចំនួនទឹកប្រាក់ និងម៉ោង"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve_format__col_montant
+msgid "Amount column"
+msgstr "ជួរឈរចំនួនទឹកប្រាក់"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve__message_attachment_count
+msgid "Attachment Count"
+msgstr "ចំនួនឯកសារភ្ជាប់"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_banque.selection__chantrea_releve_ligne__appariement__reference
+msgid "Bakong reference"
+msgstr "លេខយោង Bakong"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve_format__name
+msgid "Bank"
+msgstr "ធនាគារ"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve__format_id
+msgid "Bank format"
+msgstr "ទម្រង់ធនាគារ"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve__ligne_ids
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_banque.releve_view_form
+msgid "Bank lines"
+msgstr "បន្ទាត់ធនាគារ"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve__nb_seules
+msgid "Bank lines without a payment"
+msgstr "បន្ទាត់ធនាគារគ្មានការបង់ប្រាក់"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model,name:chantrea_pharmacie_banque.model_chantrea_releve_format
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_banque.format_view_form
+msgid "Bank statement format"
+msgstr "ទម្រង់របាយការណ៍ធនាគារ"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.actions.act_window,name:chantrea_pharmacie_banque.action_formats
+#: model:ir.ui.menu,name:chantrea_pharmacie_banque.menu_formats
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_banque.format_view_list
+msgid "Bank statement formats"
+msgstr "ទម្រង់របាយការណ៍ធនាគារ"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve__company_id
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve_ligne__company_id
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve_manquant__company_id
+msgid "Branch"
+msgstr "សាខា"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model.fields,help:chantrea_pharmacie_banque.field_chantrea_releve__company_id
+#: model:ir.model.fields,help:chantrea_pharmacie_banque.field_chantrea_releve_ligne__company_id
+#: model:ir.model.fields,help:chantrea_pharmacie_banque.field_chantrea_releve_manquant__company_id
+msgid ""
+"Branch of the company that runs this pharmacy. Created with the pharmacy."
+msgstr "សាខារបស់ក្រុមហ៊ុនដែលដំណើរការឱសថស្ថាននេះ។ បង្កើតជាមួយឱសថស្ថាន។"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve__fichier
+msgid "CSV file"
+msgstr "ឯកសារ CSV"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve_manquant__employe_id
+msgid "Cashier"
+msgstr "អ្នកគិតលុយ"
+
+#. module: chantrea_pharmacie_banque
+#. odoo-python
+#: code:addons/chantrea_pharmacie_banque/models/releve.py:0
+msgid "Choose the CSV file of the bank statement first."
+msgstr "ជ្រើសរើសឯកសារ CSV នៃរបាយការណ៍ធនាគារជាមុនសិន។"
+
+#. module: chantrea_pharmacie_banque
+#. odoo-python
+#: code:addons/chantrea_pharmacie_banque/models/format_releve.py:0
+msgid "Column « %(column)s » not found. Columns of the file: %(columns)s."
+msgstr "រកមិនឃើញជួរឈរ « %(column)s »។ ជួរឈរនៃឯកសារ៖ %(columns)s។"
+
+#. module: chantrea_pharmacie_banque
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_banque.format_view_form
+msgid "Columns (names as in the file)"
+msgstr "ជួរឈរ (ឈ្មោះដូចក្នុងឯកសារ)"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_banque.selection__chantrea_releve_format__separateur__,
+msgid "Comma"
+msgstr "សញ្ញាក្បៀស"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve__create_uid
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve_format__create_uid
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve_ligne__create_uid
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve_manquant__create_uid
+msgid "Created by"
+msgstr "បង្កើតដោយ"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve__create_date
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve_format__create_date
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve_ligne__create_date
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve_manquant__create_date
+msgid "Created on"
+msgstr "បង្កើតនៅ"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve_format__devise_id
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve_ligne__devise_id
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve_manquant__devise_id
+msgid "Currency"
+msgstr "រូបិយប័ណ្ណ"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve_format__col_devise
+msgid "Currency column"
+msgstr "ជួរឈររូបិយប័ណ្ណ"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model.fields,help:chantrea_pharmacie_banque.field_chantrea_releve_format__devise_id
+msgid "Currency of the account when the file has no currency column."
+msgstr "រូបិយប័ណ្ណនៃគណនី នៅពេលឯកសារគ្មានជួរឈររូបិយប័ណ្ណ។"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve_manquant__date
+msgid "Date"
+msgstr "កាលបរិច្ឆេទ"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve_ligne__date
+msgid "Date and time"
+msgstr "កាលបរិច្ឆេទ និងម៉ោង"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve_format__col_date
+msgid "Date column"
+msgstr "ជួរឈរកាលបរិច្ឆេទ"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve_format__formats_date
+msgid "Date formats"
+msgstr "ទម្រង់កាលបរិច្ឆេទ"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve_ligne__jour
+msgid "Day"
+msgstr "ថ្ងៃ"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve_ligne__libelle
+msgid "Description"
+msgstr "ការពិពណ៌នា"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve_format__col_libelle
+msgid "Description column"
+msgstr "ជួរឈរការពិពណ៌នា"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_pharmacie__display_name
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve__display_name
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve_format__display_name
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve_ligne__display_name
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve_manquant__display_name
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_pos_payment__display_name
+msgid "Display Name"
+msgstr "ឈ្មោះសំរាប់បង្ហាញ"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_banque.selection__chantrea_releve__state__brouillon
+msgid "Draft"
+msgstr "សេចក្តីព្រាង"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model.fields,help:chantrea_pharmacie_banque.field_chantrea_releve_ligne__date
+msgid "Empty when the bank gives only the day."
+msgstr "ទទេ នៅពេលធនាគារផ្តល់តែថ្ងៃ។"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve_format__encodage
+msgid "Encoding"
+msgstr "ការអ៊ិនកូដ"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve_ligne__explication
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve_manquant__explication
+msgid "Explanation"
+msgstr "ការពន្យល់"
+
+#. module: chantrea_pharmacie_banque
+#: model_terms:ir.actions.act_window,help:chantrea_pharmacie_banque.action_releves
+msgid ""
+"Export the statement of the pharmacy's Bakong account from the bank as CSV, then import it here: every\n"
+"               KHQR payment of the tills is looked for on it, by its Bakong reference, else by amount and time.\n"
+"               Payments missing from the statement, and money received without a till payment, are shown here and\n"
+"               on the dashboard."
+msgstr ""
+"នាំចេញរបាយការណ៍នៃគណនី Bakong របស់ឱសថស្ថានពីធនាគារជា CSV រួចនាំចូលនៅទីនេះ៖ "
+"ការបង់ប្រាក់ KHQR នីមួយៗនៃម៉ាស៊ីនគិតលុយត្រូវស្វែងរកនៅលើវា តាមលេខយោង Bakong "
+"បើមិនដូច្នោះទេ តាមចំនួនទឹកប្រាក់ និងម៉ោង។ "
+"ការបង់ប្រាក់ដែលមិនមាននៅក្នុងរបាយការណ៍ "
+"និងប្រាក់ទទួលបានដោយគ្មានការបង់ប្រាក់នៅម៉ាស៊ីនគិតលុយ ត្រូវបង្ហាញនៅទីនេះ "
+"និងនៅលើផ្ទាំងគ្រប់គ្រង។"
+
+#. module: chantrea_pharmacie_banque
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_banque.format_view_form
+msgid "File"
+msgstr "ឯកសារ"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve__nom_fichier
+msgid "File name"
+msgstr "ឈ្មោះឯកសារ"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve__message_follower_ids
+msgid "Followers"
+msgstr "អ្នកតាមដាន"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "អ្នកតាមដាន (ដៃគូ)"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve__nb_apparies
+msgid "Found"
+msgstr "បានរកឃើញ"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve_ligne__appariement
+msgid "Found by"
+msgstr "រកឃើញតាម"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve_manquant__retrouve
+msgid "Found on a later statement"
+msgstr "បានរកឃើញនៅលើរបាយការណ៍ក្រោយ"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve__date_debut
+msgid "From"
+msgstr "ពី"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve__has_message
+msgid "Has Message"
+msgstr "មានសារ"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_pharmacie__id
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve__id
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve_format__id
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve_ligne__id
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve_manquant__id
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_pos_payment__id
+msgid "ID"
+msgstr "លេខសម្គាល់"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model.fields,help:chantrea_pharmacie_banque.field_chantrea_releve__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "បើធីក សារថ្មីត្រូវការការយកចិត្តទុកដាក់ពីអ្នក។"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model.fields,help:chantrea_pharmacie_banque.field_chantrea_releve__message_has_error
+#: model:ir.model.fields,help:chantrea_pharmacie_banque.field_chantrea_releve__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "បើធីក សារខ្លះមានបញ្ហាក្នុងការផ្ញើ។"
+
+#. module: chantrea_pharmacie_banque
+#: model_terms:ir.actions.act_window,help:chantrea_pharmacie_banque.action_releves
+msgid "Import a bank statement"
+msgstr "នាំចូលរបាយការណ៍ធនាគារ"
+
+#. module: chantrea_pharmacie_banque
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_banque.releve_view_form
+msgid "Import and match"
+msgstr "នាំចូល និងផ្ទៀងផ្ទាត់"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve__message_is_follower
+msgid "Is Follower"
+msgstr "ជាអ្នកតាមដាន"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model,name:chantrea_pharmacie_banque.model_chantrea_releve
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_banque.releve_view_form
+msgid "KHQR bank statement"
+msgstr "របាយការណ៍ធនាគារ KHQR"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model,name:chantrea_pharmacie_banque.model_chantrea_releve_ligne
+msgid "KHQR bank statement line"
+msgstr "បន្ទាត់របាយការណ៍ធនាគារ KHQR"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.actions.act_window,name:chantrea_pharmacie_banque.action_releves
+#: model:ir.ui.menu,name:chantrea_pharmacie_banque.menu_releves
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_banque.releve_view_list
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_banque.releve_view_search
+msgid "KHQR bank statements"
+msgstr "របាយការណ៍ធនាគារ KHQR"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve_manquant__etat_khqr
+msgid "KHQR check"
+msgstr "ការពិនិត្យ KHQR"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve__methode_ids
+msgid "KHQR payment methods"
+msgstr "វិធីបង់ប្រាក់ KHQR"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model.fields,help:chantrea_pharmacie_banque.field_chantrea_releve__methode_ids
+msgid ""
+"KHQR payment methods of the tills of this pharmacy paid into this bank "
+"account."
+msgstr ""
+"វិធីបង់ប្រាក់ KHQR នៃម៉ាស៊ីនគិតលុយរបស់ឱសថស្ថាននេះ ដែលចូលគណនីធនាគារនេះ។"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model,name:chantrea_pharmacie_banque.model_chantrea_releve_manquant
+msgid "KHQR payment missing from the bank statement"
+msgstr "ការបង់ប្រាក់ KHQR មិនមាននៅក្នុងរបាយការណ៍ធនាគារ"
+
+#. module: chantrea_pharmacie_banque
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_banque.releve_view_form
+msgid "KHQR payment(s) missing from the statement"
+msgstr "ការបង់ប្រាក់ KHQR មិនមាននៅក្នុងរបាយការណ៍"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve__write_uid
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve_format__write_uid
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve_ligne__write_uid
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve_manquant__write_uid
+msgid "Last Updated by"
+msgstr "កែប្រែចុងក្រោយដោយ"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve__write_date
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve_format__write_date
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve_ligne__write_date
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve_manquant__write_date
+msgid "Last Updated on"
+msgstr "កែប្រែចុងក្រោយនៅ"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_banque.selection__chantrea_releve_format__encodage__latin-1
+msgid "Latin-1"
+msgstr "Latin-1"
+
+#. module: chantrea_pharmacie_banque
+#. odoo-python
+#: code:addons/chantrea_pharmacie_banque/models/format_releve.py:0
+msgid "Line %(line)s: amount « %(value)s » not understood."
+msgstr "បន្ទាត់ %(line)s៖ មិនយល់ចំនួនទឹកប្រាក់ « %(value)s »។"
+
+#. module: chantrea_pharmacie_banque
+#. odoo-python
+#: code:addons/chantrea_pharmacie_banque/models/format_releve.py:0
+msgid "Line %(line)s: currency « %(value)s » unknown (USD or KHR)."
+msgstr "បន្ទាត់ %(line)s៖ មិនស្គាល់រូបិយប័ណ្ណ « %(value)s » (USD ឬ KHR)។"
+
+#. module: chantrea_pharmacie_banque
+#. odoo-python
+#: code:addons/chantrea_pharmacie_banque/models/format_releve.py:0
+msgid ""
+"Line %(line)s: date « %(value)s » not understood (formats: %(formats)s)."
+msgstr ""
+"បន្ទាត់ %(line)s៖ មិនយល់កាលបរិច្ឆេទ « %(value)s » (ទម្រង់៖ %(formats)s)។"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve_format__lignes_ignorees
+msgid "Lines before the header"
+msgstr "បន្ទាត់មុនក្បាល"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model.fields,help:chantrea_pharmacie_banque.field_chantrea_releve_format__lignes_ignorees
+msgid "Lines of the file to skip before the line with the column names."
+msgstr "បន្ទាត់នៃឯកសារត្រូវរំលង មុនបន្ទាត់ដែលមានឈ្មោះជួរឈរ។"
+
+#. module: chantrea_pharmacie_banque
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_banque.releve_view_form
+msgid "Match again"
+msgstr "ផ្ទៀងផ្ទាត់ម្តងទៀត"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_banque.selection__chantrea_releve__state__rapproche
+msgid "Matched"
+msgstr "បានផ្ទៀងផ្ទាត់"
+
+#. module: chantrea_pharmacie_banque
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_banque.format_view_form
+msgid "Matching"
+msgstr "ការផ្ទៀងផ្ទាត់"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve__message_has_error
+msgid "Message Delivery error"
+msgstr "បញ្ហាក្នុងការផ្ញើសារ"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve__message_ids
+msgid "Messages"
+msgstr "សារ"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model.fields,help:chantrea_pharmacie_banque.field_chantrea_releve_format__col_montant
+msgid ""
+"Money received. Lines with no amount, or a negative one (money out), are "
+"skipped."
+msgstr ""
+"ប្រាក់ទទួលបាន។ បន្ទាត់គ្មានចំនួនទឹកប្រាក់ ឬអវិជ្ជមាន (ប្រាក់ចេញ) ត្រូវរំលង។"
+
+#. module: chantrea_pharmacie_banque
+#. odoo-python
+#: code:addons/chantrea_pharmacie_banque/models/releve.py:0
+msgid "No money received in this file."
+msgstr "គ្មានប្រាក់ទទួលបាននៅក្នុងឯកសារនេះទេ។"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve__name
+msgid "Number"
+msgstr "លេខ"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve__message_needaction_counter
+msgid "Number of Actions"
+msgstr "ចំនួនសកម្មភាព"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve__nb_lignes
+msgid "Number of bank lines"
+msgstr "ចំនួនបន្ទាត់ធនាគារ"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve__message_has_error_counter
+msgid "Number of errors"
+msgstr "ចំនួនកំហុស"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model.fields,help:chantrea_pharmacie_banque.field_chantrea_releve__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "ចំនួនសារដែលត្រូវការសកម្មភាព"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model.fields,help:chantrea_pharmacie_banque.field_chantrea_releve__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "ចំនួនសារដែលមានបញ្ហាក្នុងការផ្ញើ"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve__nb_manquants
+msgid "Number of payments missing"
+msgstr "ចំនួនការបង់ប្រាក់ដែលបាត់"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve_format__separateur_decimal
+msgid "Numbers"
+msgstr "លេខ"
+
+#. module: chantrea_pharmacie_banque
+#. odoo-python
+#: code:addons/chantrea_pharmacie_banque/models/releve.py:0
+msgid "Only a pharmacies manager imports and matches bank statements."
+msgstr "មានតែអ្នកគ្រប់គ្រងឱសថស្ថានទេ ដែលនាំចូល និងផ្ទៀងផ្ទាត់របាយការណ៍ធនាគារ។"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve__manquant_ids
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_banque.releve_view_form
+msgid "Payments missing"
+msgstr "ការបង់ប្រាក់ដែលបាត់"
+
+#. module: chantrea_pharmacie_banque
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_banque.releve_view_search
+msgid "Period"
+msgstr "រយៈពេល"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model,name:chantrea_pharmacie_banque.model_chantrea_pharmacie
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve__pharmacie_id
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_banque.releve_view_search
+msgid "Pharmacy"
+msgstr "ឱសថស្ថាន"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model,name:chantrea_pharmacie_banque.model_pos_payment
+msgid "Point of Sale Payments"
+msgstr "ការទូទាត់នៅចំណុចលក់"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model.fields,help:chantrea_pharmacie_banque.field_chantrea_releve_format__formats_date
+msgid ""
+"Python formats tried in turn, separated by |. A format with an hour lets a "
+"payment be found by its time; without one, by its day."
+msgstr ""
+"ទម្រង់ Python សាកល្បងម្តងមួយៗ បំបែកដោយ |។ ទម្រង់ដែលមានម៉ោង "
+"អាចរកការបង់ប្រាក់តាមម៉ោង បើគ្មានម៉ោង តាមថ្ងៃ។"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve_ligne__reference
+msgid "Reference"
+msgstr "លេខយោង"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve_format__col_reference
+msgid "Reference column"
+msgstr "ជួរឈរលេខយោង"
+
+#. module: chantrea_pharmacie_banque
+#. odoo-python
+#: code:addons/chantrea_pharmacie_banque/models/releve.py:0
+msgid "Reset the statement to draft before changing it."
+msgstr "ដាក់របាយការណ៍ជាសេចក្តីព្រាងវិញ មុនពេលកែប្រែ។"
+
+#. module: chantrea_pharmacie_banque
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_banque.releve_view_form
+msgid "Reset to draft"
+msgstr "ដាក់ជាសេចក្តីព្រាងវិញ"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "បញ្ហាក្នុងការផ្ញើ SMS"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve_ligne__commande_id
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve_manquant__commande_id
+msgid "Sale"
+msgstr "ការលក់"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_banque.selection__chantrea_releve_format__separateur__;
+msgid "Semicolon"
+msgstr "សញ្ញាចុចក្បៀស"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve_format__separateur
+msgid "Separator"
+msgstr "សញ្ញាបំបែក"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve_ligne__releve_id
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve_manquant__releve_id
+msgid "Statement"
+msgstr "របាយការណ៍"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve__state
+msgid "Status"
+msgstr "ស្ថានភាព"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_banque.selection__chantrea_releve_format__separateur__
+msgid "Tab"
+msgstr "Tab"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model.fields,help:chantrea_pharmacie_banque.field_chantrea_releve_manquant__employe_id
+msgid "The employee who uses the cash register."
+msgstr "បុគ្គលិកដែលប្រើម៉ាស៊ីនគិតលុយ។"
+
+#. module: chantrea_pharmacie_banque
+#. odoo-python
+#: code:addons/chantrea_pharmacie_banque/models/format_releve.py:0
+msgid "The file is empty."
+msgstr "ឯកសារទទេ។"
+
+#. module: chantrea_pharmacie_banque
+#. odoo-python
+#: code:addons/chantrea_pharmacie_banque/models/format_releve.py:0
+msgid "The file is too big (5 MB at most)."
+msgstr "ឯកសារធំពេក (យ៉ាងច្រើន 5 MB)។"
+
+#. module: chantrea_pharmacie_banque
+#. odoo-python
+#: code:addons/chantrea_pharmacie_banque/models/format_releve.py:0
+msgid "These numbers cannot be negative."
+msgstr "លេខទាំងនេះមិនអាចអវិជ្ជមានបានទេ។"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve_manquant__caisse_id
+msgid "Till"
+msgstr "ម៉ាស៊ីនគិតលុយ"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve_ligne__paiement_id
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve_manquant__paiement_id
+msgid "Till payment"
+msgstr "ការបង់ប្រាក់នៅម៉ាស៊ីនគិតលុយ"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve_format__tolerance_minutes
+msgid "Time difference allowed (minutes)"
+msgstr "គម្លាតម៉ោងដែលអនុញ្ញាត (នាទី)"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve__date_fin
+msgid "To"
+msgstr "ដល់"
+
+#. module: chantrea_pharmacie_banque
+#. odoo-python
+#: code:addons/chantrea_pharmacie_banque/models/format_releve.py:0
+msgid "Too many lines (%s at most): import the statement month by month."
+msgstr "បន្ទាត់ច្រើនពេក (យ៉ាងច្រើន %s)៖ នាំចូលរបាយការណ៍ម្តងមួយខែ។"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model.fields,help:chantrea_pharmacie_banque.field_chantrea_releve_format__col_reference
+msgid ""
+"Transaction reference: the Bakong reference (hash), or its first 8 "
+"characters, finds the payment for sure."
+msgstr ""
+"លេខយោងប្រតិបត្តិការ៖ លេខយោង Bakong (hash) ឬតួអក្សរ 8 ដំបូងរបស់វា "
+"រកឃើញការបង់ប្រាក់ច្បាស់លាស់។"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model.fields,help:chantrea_pharmacie_banque.field_chantrea_releve_format__col_devise
+msgid "USD or KHR. Empty: every line is in the currency below."
+msgstr "USD ឬ KHR។ ទទេ៖ បន្ទាត់នីមួយៗជារូបិយប័ណ្ណខាងក្រោម។"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_banque.selection__chantrea_releve_format__encodage__utf-8-sig
+msgid "UTF-8"
+msgstr "UTF-8"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve__website_message_ids
+msgid "Website Messages"
+msgstr "សារពីគេហទំព័រ"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model.fields,help:chantrea_pharmacie_banque.field_chantrea_releve__website_message_ids
+msgid "Website communication history"
+msgstr "ប្រវត្តិទំនាក់ទំនងតាមគេហទំព័រ"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model.fields,help:chantrea_pharmacie_banque.field_chantrea_releve_manquant__explication
+msgid "What was found: paid another way, customer refunded, bank error…"
+msgstr "អ្វីដែលបានរកឃើញ៖ បង់តាមវិធីផ្សេង សងប្រាក់អតិថិជនវិញ កំហុសធនាគារ…"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model.fields,help:chantrea_pharmacie_banque.field_chantrea_releve_ligne__explication
+msgid ""
+"Why this money has no till payment (bank transfer of a customer, refund…)."
+msgstr ""
+"ហេតុអ្វីប្រាក់នេះគ្មានការបង់ប្រាក់នៅម៉ាស៊ីនគិតលុយ (ការផ្ទេរប្រាក់របស់អតិថិជន"
+" ការសងប្រាក់វិញ…)។"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model.fields.selection,name:chantrea_pharmacie_banque.selection__chantrea_releve_format__encodage__cp1252
+msgid "Windows (cp1252)"
+msgstr "Windows (cp1252)"
+
+#. module: chantrea_pharmacie_banque
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_banque.releve_view_search
+msgid "With payments missing"
+msgstr "មានការបង់ប្រាក់ដែលបាត់"
+
+#. module: chantrea_pharmacie_banque
+#: model:ir.model.fields,field_description:chantrea_pharmacie_banque.field_chantrea_releve_ligne__a_heure
+msgid "With time"
+msgstr "មានម៉ោង"
+
+#. module: chantrea_pharmacie_banque
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_banque.releve_view_form
+msgid "bank line(s) without a till payment"
+msgstr "បន្ទាត់ធនាគារគ្មានការបង់ប្រាក់នៅម៉ាស៊ីនគិតលុយ"
+
+#. module: chantrea_pharmacie_banque
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_banque.releve_view_form
+msgid "bank lines found at the tills"
+msgstr "បន្ទាត់ធនាគារបានរកឃើញនៅម៉ាស៊ីនគិតលុយ"
+
+#. module: chantrea_pharmacie_banque
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_banque.releve_view_form
+msgid "of"
+msgstr "ក្នុងចំណោម"

@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_releve_format_pharmacien,chantrea.releve.format pharmacien,model_chantrea_releve_format,chantrea_pharmacie.groupe_pharmacien,1,0,0,0
+access_releve_format_manager,chantrea.releve.format manager,model_chantrea_releve_format,chantrea_pharmacie.groupe_manager,1,1,1,1
+access_releve_pharmacien,chantrea.releve pharmacien,model_chantrea_releve,chantrea_pharmacie.groupe_pharmacien,1,0,0,0
+access_releve_manager,chantrea.releve manager,model_chantrea_releve,chantrea_pharmacie.groupe_manager,1,1,1,1
+access_releve_ligne_pharmacien,chantrea.releve.ligne pharmacien,model_chantrea_releve_ligne,chantrea_pharmacie.groupe_pharmacien,1,0,0,0
+access_releve_ligne_manager,chantrea.releve.ligne manager,model_chantrea_releve_ligne,chantrea_pharmacie.groupe_manager,1,1,0,0
+access_releve_manquant_pharmacien,chantrea.releve.manquant pharmacien,model_chantrea_releve_manquant,chantrea_pharmacie.groupe_pharmacien,1,0,0,0
+access_releve_manquant_manager,chantrea.releve.manquant manager,model_chantrea_releve_manquant,chantrea_pharmacie.groupe_manager,1,1,0,0

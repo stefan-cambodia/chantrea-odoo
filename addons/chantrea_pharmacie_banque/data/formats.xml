@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Format type (D138) : à régler d'après un vrai relevé de la banque du client (colonnes, dates). -->
+    <record id="format_type" model="chantrea.releve.format">
+        <field name="name">Standard CSV (Date, Credit, Currency, Reference, Description)</field>
+        <field name="separateur">,</field>
+        <field name="col_date">Date</field>
+        <field name="col_montant">Credit</field>
+        <field name="col_devise">Currency</field>
+        <field name="col_reference">Reference</field>
+        <field name="col_libelle">Description</field>
+    </record>
+</odoo>
