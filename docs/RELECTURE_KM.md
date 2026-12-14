@@ -13,7 +13,7 @@ Les noms de pays ne sont pas listés : ils viennent du référentiel Unicode CLD
 Ordre conseillé : parties 1 et 2 d'abord (ce que chaque client voit sur ses documents
 et sur l'accueil), puis la partie 3 ; pour les pharmacies, la partie 4 (écrans du personnel).
 
-**0 / 7812 textes relus.**
+**0 / 7824 textes relus.**
 
 ## 1. Documents imprimés et pages Chantrea
 
@@ -139,7 +139,7 @@ Libellés des devis, factures, rapports d'intervention, tickets de caisse et pag
 
 Catégories de tickets, courriels, accueil de l'espace client… À corriger dans `addons/<module>/i18n/km.po`.
 
-0 / 2974 textes relus.
+0 / 2986 textes relus.
 
 | Statut | Khmer | Anglais | Module(s) |
 |---|---|---|---|
@@ -1148,15 +1148,18 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | អ្នកប្រើប្រាស់ | User | home |
 | ⏳ à relire | លេខកូដផ្ទៀងផ្ទាត់ត្រូវបានរារាំង | Validation code blocked | home |
 | ⏳ à relire | លេខកូដផ្ទៀងផ្ទាត់ត្រូវបានរារាំង 15 នាទី បន្ទាប់ពីលេខកូដខុស 5 ដង៖ %s។ ប្រសិនបើមិនមែនជាគាត់ទេ មាននរណាម្នាក់កំពុងសាកល្បងលេខកូដរបស់គាត់។ | Validation code blocked for 15 minutes after 5 wrong codes: %s. If it was not them, someone is trying their code. | home |
-| ⏳ à relire | បន្ទាត់ធនាគារ %(count)s ត្រូវបាននាំចូលពី %(file)s។ | %(count)s bank line(s) imported from %(file)s. | home |
+| ⏳ à relire | បន្ទាត់ធនាគារ %(count)s ត្រូវបាននាំចូលពី %(file)s (SHA-256 %(hash)s)។ | %(count)s bank line(s) imported from %(file)s (SHA-256 %(hash)s). | home |
 | ⏳ à relire | %(methods)s៖ មិនមែនជាវិធីបង់ប្រាក់ KHQR នៃម៉ាស៊ីនគិតលុយរបស់ %(pharmacy)s ទេ។ | %(methods)s: not a KHQR payment method of a till of %(pharmacy)s. | home |
+| ⏳ à relire | %(what)s ការពន្យល់ដោយ %(user)s៖ « %(old)s » → « %(new)s »។ | %(what)s, explanation by %(user)s: « %(old)s » → « %(new)s ». | home |
 | ⏳ à relire | ការបង់ប្រាក់ KHQR %s មិនមាននៅក្នុងរបាយការណ៍ធនាគារ | %s KHQR payment(s) not found on the bank statement | home |
 | ⏳ à relire | ប្រាក់ចូលធនាគារ %s គ្មានការបង់ប្រាក់នៅម៉ាស៊ីនគិតលុយ | %s bank receipt(s) without a till payment | home |
 | ⏳ à relire | ការបង់ប្រាក់ និងបន្ទាត់ធនាគារដែលមានចំនួនដូចគ្នា ត្រូវគ្នាក្នុងរយៈពេលនេះ។ | A payment and a bank line of the same amount match within this time. | home |
 | ⏳ à relire | ចំនួនទឹកប្រាក់ និងម៉ោង | Amount and time | home |
 | ⏳ à relire | ជួរឈរចំនួនទឹកប្រាក់ | Amount column | home |
+| ⏳ à relire | របាយការណ៍ធនាគារដែលបាននាំចូលរួច មិនអាចលុបបានទេ៖ វារក្សាទុកឯកសាររបស់ធនាគារ និងការបង់ប្រាក់ដែលខ្វះពីឯកសារទាំងនោះ។ | An imported statement cannot be deleted: it keeps the bank files and the payments missing from them. | home |
 | ⏳ à relire | ធនាគារ | Bank | home |
 | ⏳ à relire | ទម្រង់ធនាគារ | Bank format | home |
+| ⏳ à relire | បន្ទាត់ធនាគារ %(amount)s %(currency)s ថ្ងៃ %(day)s | Bank line of %(amount)s %(currency)s on %(day)s | home |
 | ⏳ à relire | បន្ទាត់ធនាគារ | Bank lines | home |
 | ⏳ à relire | បន្ទាត់ធនាគារគ្មានការបង់ប្រាក់ | Bank lines without a payment | home |
 | ⏳ à relire | ទម្រង់របាយការណ៍ធនាគារ | Bank statement format | home |
@@ -1200,6 +1203,7 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | ផ្ទៀងផ្ទាត់ម្តងទៀត | Match again | home |
 | ⏳ à relire | បានផ្ទៀងផ្ទាត់ | Matched | home |
 | ⏳ à relire | ការផ្ទៀងផ្ទាត់ | Matching | home |
+| ⏳ à relire | ការបង់ប្រាក់ដែលខ្វះ %(amount)s %(currency)s (%(sale)s) | Missing payment of %(amount)s %(currency)s (%(sale)s) | home |
 | ⏳ à relire | ប្រាក់ទទួលបាន។ បន្ទាត់គ្មានចំនួនទឹកប្រាក់ ឬអវិជ្ជមាន (ប្រាក់ចេញ) ត្រូវរំលង។ | Money received. Lines with no amount, or a negative one (money out), are skipped. | home |
 | ⏳ à relire | គ្មានប្រាក់ទទួលបាននៅក្នុងឯកសារនេះទេ។ | No money received in this file. | home |
 | ⏳ à relire | ចំនួនបន្ទាត់ធនាគារ | Number of bank lines | home |
@@ -1220,7 +1224,9 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | បុគ្គលិកដែលប្រើម៉ាស៊ីនគិតលុយ។ | The employee who uses the cash register. | home, pos_hr |
 | ⏳ à relire | ឯកសារទទេ។ | The file is empty. | home |
 | ⏳ à relire | ឯកសារធំពេក (យ៉ាងច្រើន 5 MB)។ | The file is too big (5 MB at most). | home |
+| ⏳ à relire | គម្លាតពេលវេលាដែលអនុញ្ញាត យ៉ាងច្រើន %s នាទី (មួយថ្ងៃ)។ | The time difference allowed is at most %s minutes (one day). | home |
 | ⏳ à relire | លេខទាំងនេះមិនអាចអវិជ្ជមានបានទេ។ | These numbers cannot be negative. | home |
+| ⏳ à relire | ទម្រង់ធនាគារនេះ ត្រូវបានប្រើដោយរបាយការណ៍របស់ឱសថស្ថានដែលអ្នកមិនបានគ្រប់គ្រង៖ សូមបង្កើតទម្រង់ផ្ទាល់ខ្លួនរបស់អ្នកជំនួសវិញ។ | This bank format is used by the statements of pharmacies you do not manage: create your own format instead. | home |
 | ⏳ à relire | ម៉ាស៊ីនគិតលុយ | Till | home |
 | ⏳ à relire | ការបង់ប្រាក់នៅម៉ាស៊ីនគិតលុយ | Till payment | home |
 | ⏳ à relire | គម្លាតម៉ោងដែលអនុញ្ញាត (នាទី) | Time difference allowed (minutes) | home |
@@ -1363,6 +1369,7 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | ជំពាក់នៅគ្រប់ឱសថស្ថាន | owed in all pharmacies | home |
 | ⏳ à relire | បានផ្ញើតាមអ៊ីមែល | sent by email | home |
 | ⏳ à relire | %(product)s៖ ការបញ្ចុះតម្លៃជិតផុតកំណត់លើសពីការអនុម័តលើឡូត៍ %(lot)s (%(paid)s ជំនួសឱ្យ %(price)s, %(reference)s)។ | %(product)s: short-expiry discount larger than validated on lot %(lot)s (%(paid)s instead of %(price)s, %(reference)s). | home |
+| ⏳ à relire | %(product)s៖ ការបញ្ចុះតម្លៃជិតផុតកំណត់នៃឡូត៍ %(lot)s បានបញ្ចប់មុនពេលការលក់មកដល់ម៉ាស៊ីនមេ (ការលក់ចុះថ្ងៃ %(date)s)៖ សូមពិនិត្យថាវាត្រូវបានលក់ពេលគ្មានអ៊ីនធឺណិត។ | %(product)s: short-expiry discount of lot %(lot)s ended before the sale reached the server (sale dated %(date)s): check that it was sold offline. | home |
 | ⏳ à relire | %(product)s៖ ការបញ្ចុះតម្លៃជិតផុតកំណត់លើឡូត៍ %(lot)s ដែលគ្មានការបញ្ចុះតម្លៃជិតផុតកំណត់បានអនុម័តនៅឱសថស្ថាននេះ នៅពេលលក់។ | %(product)s: short-expiry discount on lot %(lot)s, which had no validated short-expiry discount in this pharmacy when sold. | home |
 | ⏳ à relire | %(qty)s ត្រូវបានដាក់ដាច់ដោយឡែក (%(reference)s)៖ ឡូត៍ផុតកំណត់នៅថ្ងៃ %(date)s។ សូមប្រគល់ទៅអ្នកផ្គត់ផ្គង់វិញ ឬបំផ្លាញវា (កំណត់ហេតុនៃការបំផ្លាញ)។ | %(qty)s moved to quarantine (%(reference)s): the lot expires on %(date)s. Return it to the supplier (Return to supplier) or destroy it (Destruction report). | home |
 | ⏳ à relire | %(reference)s៖ %(price)s ទាបជាងតម្លៃដើម។ សូមផ្ដល់មូលហេតុនៃការលក់ក្រោមតម្លៃដើមជាមុនសិន ឬដំឡើងតម្លៃ។ | %(reference)s: %(price)s is below cost. Give the reason for selling below cost first, or raise the price. | home |
@@ -1372,6 +1379,7 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | ការបញ្ចុះតម្លៃជិតផុតកំណត់បានផ្ដល់ %s | %s of short-expiry discounts given | home |
 | ⏳ à relire | ការបញ្ចុះតម្លៃជិតផុតកំណត់ %s ត្រូវអនុម័ត | %s short-expiry discount(s) to validate | home |
 | ⏳ à relire | %s៖ តម្លៃជិតផុតកំណត់មិនអាចលើសតម្លៃធម្មតាបានទេ។ | %s: the short-expiry price cannot be above the normal price. | home |
+| ⏳ à relire | %s៖ តម្លៃជិតផុតកំណត់ត្រូវតែធំជាងសូន្យ។ | %s: the short-expiry price must be above zero. | home |
 | ⏳ à relire | 'ស្ទីគ័រជិតផុតកំណត់' | 'Short-expiry stickers' | home |
 | ⏳ à relire | 0៖ មួយសម្រាប់ប្រអប់នីមួយៗនៃឡូត៍ក្នុងស្តុកដែលអាចលក់បាននៃឱសថស្ថាន (តាមការវេចខ្ចប់ធំបំផុតរបស់វា)។ | 0: one per box of the lot in the sellable stock of the pharmacy (in its largest packaging). | home |
 | ⏳ à relire | 1៖ ដំណាក់កាលទីមួយ (ឆ្ងាយបំផុតពីថ្ងៃផុតកំណត់) បន្ទាប់មក 2, 3។ | 1: first step (furthest from expiry), then 2, 3. | home |
@@ -1807,6 +1815,7 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | រង្វាន់ភក្ដីភាព | Loyalty Reward | home |
 | ⏳ à relire | ច្បាប់ភក្ដីភាព | Loyalty Rule | home |
 | ⏳ à relire | ការបញ្ចុះតម្លៃភក្ដីភាព %(discount)s លើផលិតផលមិនមែនឱសថ %(other)s៖ ឱសថ ឬផលិតផលជិតផុតកំណត់ត្រូវបានបញ្ចុះតម្លៃ។ | Loyalty discount of %(discount)s on %(other)s of products that are not medicines: medicines or short-expiry products were discounted. | home |
+| ⏳ à relire | ពិន្ទុភក្ដីភាពបានបញ្ចូលរួច | Loyalty points credited | home |
 | ⏳ à relire | កម្មវិធីភក្ដីភាព | Loyalty programs | home |
 | ⏳ à relire | ឱសថត្រូវបានផ្ដល់ជារង្វាន់ភក្ដីភាព៖ %s។ | Medicine given as a loyalty reward: %s. | home |
 | ⏳ à relire | មិនទាន់មានកម្មវិធីភក្ដីភាពនៅឡើយ | No loyalty program yet | home |
@@ -1856,6 +1865,7 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | ត្រូវពិនិត្យ៖ | To check: | home |
 | ⏳ à relire | ការផ្តល់ឱសថដែលមាន uuid នេះមានរួចហើយ។ | A dispensing with this uuid already exists. | home |
 | ⏳ à relire | ការបញ្ចុះតម្លៃច្រើនជាងនេះលើជួរមួយ ត្រូវការការយល់ព្រមពីឱសថការីនៅម៉ាស៊ីនគិតលុយ។ 0៖ គ្មានការត្រួតពិនិត្យ។ | A larger discount on a line needs the approval of a pharmacist at the till. 0: no control. | home |
+| ⏳ à relire | ការលក់ដែលបានបង់ប្រាក់រួច ត្រូវរក្សាទុកដូចដែលបេឡាបានផ្ញើមក៖ សូមធ្វើការសងប្រាក់វិញជំនួសវិញ។ | A paid sale is kept as the till sent it: make a refund instead. | home |
 | ⏳ à relire | ឱសថការីត្រូវយល់ព្រមលើការបញ្ចុះតម្លៃ ឬការសងប្រាក់វិញនេះ ប៉ុន្តែគ្មានឱសថការីត្រូវបានកំណត់នៅម៉ាស៊ីនគិតលុយនេះទេ។ | A pharmacist must approve this discount or refund, but no pharmacist is set up on this till. | home |
 | ⏳ à relire | ឱសថការីត្រូវអនុម័តឱសថនេះ ប៉ុន្តែគ្មានឱសថការីត្រូវបានកំណត់នៅបញ្ជរគិតប្រាក់នេះទេ (បុគ្គលិកដែលធីក «ឱសថការី» ហើយបើក «ចូលដោយបុគ្គលិក»)។ | A pharmacist must approve this medicine, but no pharmacist is set up on this till (employees with « Pharmacist » ticked, and « Log in with Employees » enabled). | home |
 | ⏳ à relire | ឱសថការី ឬអ្នកគ្រប់គ្រង ពិនិត្យការលក់នីមួយៗដែលម៉ាស៊ីនមេបានរាយការណ៍ (ឱសថស្ថាន › វេជ្ជបញ្ជា › ការលក់ត្រូវពិនិត្យ)។ បើមិនទាន់ពិនិត្យក្រោយចំនួនថ្ងៃនេះ៖ រាយការណ៍ទៅអ្នកគ្រប់គ្រងក្នុងសេចក្តីសង្ខេបប្រចាំថ្ងៃ។ | A pharmacist or a manager checks each sale flagged by the server (Pharmacies › Prescriptions › Sales to check). Not checked after this many days: reported to the managers in the daily summary. | home |
@@ -2078,6 +2088,8 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | កំណត់ KHQR | Set up KHQR | home |
 | ⏳ à relire | ក្រដាសប្រាក់រៀលតូចបំផុតដែលអាប់ឱ្យ។ ចំនួនត្រូវបង់ជារៀលត្រូវបង្គត់ឡើង ប្រាក់អាប់ជារៀលត្រូវបង្គត់ទៅជិតបំផុត។ | Smallest riel note given back. Amounts to pay in riels are rounded up to it, change in riels to the nearest. | home |
 | ⏳ à relire | ក្រដាសប្រាក់រៀលតូចបំផុតដែលអាប់ឱ្យ៖ ចំនួនត្រូវបង់ជារៀលត្រូវបង្គត់ឡើង។ | Smallest riel note given back: amounts to pay in riels are rounded up to it. | home |
+| ⏳ à relire | លេខឡូត៍ ឬលេខសៀរៀលនៃផលិតផល នៅលើបន្ទាត់លក់របស់បេឡា | Specify product lot/serial number in pos order line | home |
+| ⏳ à relire | អតិថិជននៃការលក់ដែលបានបង់ប្រាក់រួច មិនអាចប្ដូរបានទេ៖ សូមធ្វើការសងប្រាក់វិញជំនួសវិញ។ | The customer of a paid sale cannot be changed: make a refund instead. | home |
 | ⏳ à relire | មិនអាចបោះពុម្ពស្លាកចេញឱសថបានទេ៖ %s | The dispensing labels could not be printed: %s | home |
 | ⏳ à relire | បុគ្គលិកដែលបានបិទម៉ាស៊ីនគិតលុយបានបញ្ជាក់ដោយលេខកូដផ្ទៀងផ្ទាត់របស់គាត់ (ផ្ទៀងផ្ទាត់ដោយម៉ាស៊ីនមេ)។ បើមិនដូច្នោះទេ៖ បុគ្គលិកដែលបានចូលម៉ាស៊ីនគិតលុយ ដោយប្រើតែលេខ PIN ប៉ុណ្ណោះ។ | The employee who closed the till confirmed with their validation code (checked by the server). Otherwise: the employee logged in at the till, with the till PIN only. | home |
 | ⏳ à relire | អត្រាថេររបស់បញ្ជរគិតប្រាក់ត្រូវធំជាងសូន្យ។ | The fixed till rate must be greater than zero. | home |
