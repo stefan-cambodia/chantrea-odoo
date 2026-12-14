@@ -346,6 +346,99 @@ if "chantrea.prix.changement" in env:
 
     mesurer("Étiquettes de rayon : 4 planches (96) en PDF", etiquettes, objectif=10.0)
 
+# --- Lots 30 et 32 (lot 33, D148), si leurs modules sont installés -------------------------------------------------
+if "chantrea.releve" in env:
+    clients = env["res.partner"].search([("chantrea_client_pro", "!=", False)])
+    endette = max(clients, key=lambda c: len(c.sudo()._chantrea_dettes()["lignes"]), default=clients)
+    mesurer("Règlement : dettes d'un client pro à la caisse", lambda: "{} factures".format(
+        len(endette.chantrea_dettes_a_regler(caisse.id)["lignes"])), objectif=0.5)
+    mesurer("Facturer les ventes à crédit d'un client pro", lambda: endette.action_chantrea_facturer_credits()
+            and "", objectif=10.0)
+
+    def cloturer_avec_reglements(nombre=20, reglements=5):
+        """Session de 20 ventes, dont 5 règlements de dettes, fermée : lettrage des factures à la clôture."""
+        caisse.open_ui()
+        session = caisse.current_session_id
+        session.set_opening_control(0, None)
+        especes = caisse.payment_method_ids.filtered("is_cash_count")[:1]
+        credit = caisse.payment_method_ids.filtered(lambda m: m._chantrea_est_credit())[:1]
+        quant = env["stock.quant"].sudo().search([("location_id", "=", pp.warehouse_id.lot_stock_id.id),
+                                                   ("quantity", ">", 50), ("lot_id", "!=", False),
+                                                   ("product_id.chantrea_delivrance", "in", ("libre", "conseil"))],
+                                                  limit=1)
+        maintenant = fields.Datetime.to_string(fields.Datetime.now())
+        commandes = []
+        endettes = [c for c in clients if c.sudo()._chantrea_dettes()["lignes"]][:reglements]
+        for client in endettes:
+            dette = client.sudo()._chantrea_dettes()["lignes"][0]
+            commandes.append({
+                "uuid": str(uuid.uuid4()), "name": "/", "session_id": session.id, "user_id": env.uid,
+                "pricelist_id": caisse.pricelist_id.id, "date_order": maintenant, "state": "paid",
+                "amount_total": 0, "amount_tax": 0, "amount_paid": 0, "amount_return": 0, "lines": [],
+                "partner_id": client.id, "chantrea_reglement": True, "chantrea_reglement_factures": str(dette["id"]),
+                "payment_ids": [[0, 0, {"payment_method_id": especes.id, "amount": dette["reste"], "name": maintenant}],
+                                [0, 0, {"payment_method_id": credit.id, "amount": -dette["reste"], "name": maintenant}]]})
+        total = quant.product_id.lst_price
+        commandes += [{
+            "uuid": str(uuid.uuid4()), "name": "/", "session_id": session.id, "user_id": env.uid,
+            "pricelist_id": caisse.pricelist_id.id, "date_order": maintenant, "state": "paid",
+            "amount_total": total, "amount_tax": 0, "amount_paid": total, "amount_return": 0,
+            "lines": [[0, 0, {"uuid": str(uuid.uuid4()), "product_id": quant.product_id.id, "qty": 1,
+                              "price_unit": total, "price_subtotal": total, "price_subtotal_incl": total,
+                              "tax_ids": [], "pack_lot_ids": [[0, 0, {"lot_name": quant.lot_id.name}]]}]],
+            "payment_ids": [[0, 0, {"payment_method_id": especes.id, "amount": total, "name": maintenant}]],
+        } for _n in range(nombre - len(endettes))]
+        env["pos.order"].sync_from_ui(commandes)
+        session.post_closing_cash_details(session.get_closing_control_data()["default_cash_details"]["amount"])
+        resultat = session.close_session_from_ui()
+        return f"{len(endettes)} règlements" + ("" if resultat.get("successful") else " ERREUR de clôture")
+
+    mesurer("Clôture d'une session de 20 ventes dont 5 règlements (lettrage)", cloturer_avec_reglements,
+            objectif=30.0)
+    mesurer("Relevés bancaires (liste)", lambda: liste(
+        "chantrea.releve", [], ["name", "pharmacie_id", "date_debut", "date_fin", "nb_lignes", "nb_manquants"]))
+    mesurer("Paiements KHQR absents des relevés (liste)", lambda: liste(
+        "chantrea.releve.manquant", [], ["date", "commande_id", "caisse_id", "employe_id", "montant", "retrouve"]))
+
+    def reimporter_releve():
+        releve = max(env["chantrea.releve"].search([]), key=lambda r: len(r.ligne_ids))
+        releve.action_brouillon()
+        releve.action_importer()
+        return f"{len(releve.ligne_ids)} lignes, {len(releve.manquant_ids)} absents"
+
+    mesurer("Relevé d'un mois réimporté et rapproché (le plus gros)", reimporter_releve, objectif=10.0)
+
+if "chantrea.destockage" in env:
+    Destockage = env["chantrea.destockage"]
+    champs_destockage = ["name", "pharmacie_id", "product_id", "lot_id", "expiration_date", "quantite_en_stock",
+                         "prix_public", "prix_reduit", "remise", "state"]
+    mesurer("Déstockage : à valider (liste)", lambda: liste(
+        "chantrea.destockage", [("state", "=", "proposee")], champs_destockage))
+    mesurer("Déstockage : en cours (liste)", lambda: liste(
+        "chantrea.destockage", [("state", "=", "en_cours")], champs_destockage + ["pastilles_imprimees"]))
+    mesurer("Déstockage : statistiques par pharmacie", lambda: "{} groupes".format(len(Destockage.read_group(
+        [], ["quantite_vendue:sum", "valeur_evitee:sum", "remise_accordee:sum"], ["pharmacie_id"]))))
+
+    def valider_destockages(nombre=50):
+        propositions = Destockage.search([("state", "=", "proposee"), ("sous_le_cout", "=", False)], limit=nombre)
+        propositions.action_valider()
+        return f"{len(propositions)} déstockages"
+
+    mesurer("Valider 50 déstockages", valider_destockages, objectif=10.0)
+
+    def pastilles(nombre=24):
+        en_cours = Destockage.search([("state", "=", "en_cours")], limit=nombre)
+        action = env["chantrea.destockage.pastilles"].create({
+            "destockage_ids": [(6, 0, en_cours.ids)], "format": "planche", "quantite": 1}).action_imprimer()
+        contenu, _type = env["ir.actions.report"]._render_qweb_pdf(action["report_name"], en_cours.ids,
+                                                                   data=action["data"])
+        return f"{len(en_cours)} pastilles, {len(contenu)} octets"
+
+    mesurer("Pastilles de déstockage : une planche (24) en PDF", pastilles, objectif=10.0)
+    mesurer("Tâche : déstockage seul (arrêts et propositions de la nuit)",
+            lambda: "{} propositions".format(len(env(su=True)["chantrea.destockage"]._chantrea_nuit())),
+            objectif=60.0, fois=1)
+
 # --- Tâches planifiées (avec les droits du système, comme la planification) --------------------------------
 racine = env(su=True)
 for nom, modele, methode in [
@@ -361,6 +454,7 @@ for nom, modele, methode in [
         ("Tâche : résumé hebdomadaire", "chantrea.pharmacie", "_cron_resume_hebdomadaire"),
         ("Tâche : relances des avoirs fournisseur", "chantrea.avoir.fournisseur", "_cron_relances"),
         ("Tâche : relances des clients pros", "res.partner", "_cron_chantrea_relances"),
+        ("Tâche : facturation mensuelle des ventes à crédit", "pos.order", "_cron_chantrea_facturation_mensuelle"),
         ("Tâche : alerte des retours", "pos.order", "_cron_chantrea_alerte_retours"),
         ("Tâche : relances des commandes à distance", "chantrea.commande.distance", "_cron_chantrea_relances"),
         ("Tâche : CamInv (envoi et statuts, inactif sans identifiants)", "account.move", "_chantrea_caminv_cron")]:
@@ -370,8 +464,10 @@ for nom, modele, methode in [
 
 # --- Résultat --------------------------------------------------------------------------------------------------
 volumes = {table: env.cr.execute(f"SELECT count(*) FROM {table}") or env.cr.fetchone()[0]
-           for table in ("pos_order", "pos_order_line", "stock_move", "stock_move_line", "account_move_line",
-                         "purchase_order_line", "stock_lot", "stock_quant", "chantrea_delivrance")}
+           for table in ("pos_order", "pos_order_line", "pos_payment", "stock_move", "stock_move_line",
+                         "account_move_line", "purchase_order_line", "stock_lot", "stock_quant",
+                         "chantrea_delivrance", "chantrea_releve_ligne", "chantrea_destockage")
+           if env.cr.execute("SELECT to_regclass(%s)", [table]) or env.cr.fetchone()[0]}
 env.cr.execute("SELECT pg_size_pretty(pg_database_size(current_database()))")
 print("\nVolumes :", ", ".join(f"{t} {n:,}".replace(",", " ") for t, n in volumes.items()),
       "; base", env.cr.fetchone()[0])

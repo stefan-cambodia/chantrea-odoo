@@ -4,11 +4,14 @@ Lancé par scripts/essai_caisses_paralleles.sh dans `odoo shell`, trois modes (v
   preparer : une pharmacie, trois caisses à session ouverte, un médicament en un seul lot ;
   vendre   : une caisse (CAISSE = 0, 1, 2) envoie ses ventes par paquets, comme après une coupure ;
   verifier : aucune vente perdue ni en double, stock exact.
+Lot 33 (D148), si le déstockage est installé : une vente sur quatre vend un second lot en déstockage (remise validée,
+arrêtée pendant la coupure) ; ces lignes sont reliées à la remise et la vente est signalée (vendue hors ligne).
 Ne touche qu'une copie jetable de la base de test."""
 import json
 import os
 import time
 import uuid
+from datetime import timedelta
 
 from psycopg2 import OperationalError
 
@@ -21,11 +24,16 @@ VENTES = int(os.environ.get("VENTES", 40))
 PAQUET = 10
 STOCK = 10000
 FICHIER = "/essai/essai_caisses.json"
+DESTOCKAGE = "chantrea.destockage" in env.registry
 
 
-def produit_et_lot():
+def produit_et_lot(nom="ESP-LOT"):
     produit = env["product.product"].search([("name", "=", "Essai parallèle")], limit=1)
-    return produit, env["stock.lot"].search([("product_id", "=", produit.id)], limit=1)
+    return produit, env["stock.lot"].search([("product_id", "=", produit.id), ("name", "=", nom)], limit=1)
+
+
+def destockage():
+    return env["chantrea.destockage"].search([("lot_nom", "=", "ESP-COURT")], limit=1) if DESTOCKAGE else None
 
 
 if MODE == "preparer":
@@ -42,6 +50,15 @@ if MODE == "preparer":
     lot = env["stock.lot"].create({"name": "ESP-LOT", "product_id": produit.id,
                                    "expiration_date": fields.Datetime.now().replace(year=2030)})
     env["stock.quant"]._update_available_quantity(produit, pharmacie.warehouse_id.lot_stock_id, STOCK, lot_id=lot)
+    if DESTOCKAGE:  # second lot, vendu 0,60 $ au lieu de 1,00 $ depuis hier
+        lot_court = env["stock.lot"].create({"name": "ESP-COURT", "product_id": produit.id,
+                                             "expiration_date": fields.Datetime.now() + timedelta(days=60)})
+        env["stock.quant"]._update_available_quantity(produit, pharmacie.warehouse_id.lot_stock_id, STOCK,
+                                                      lot_id=lot_court)
+        env["chantrea.destockage"].create({
+            "pharmacie_id": pharmacie.id, "product_id": produit.id, "lot_id": lot_court.id, "state": "en_cours",
+            "palier": 1, "remise_palier": 40, "prix_public": 1.0, "prix_reduit": 0.6,
+            "debut": fields.Datetime.now() - timedelta(days=1)})
     sessions = []
     for config in configs:
         config.with_company(pharmacie.company_id).open_ui()
@@ -59,18 +76,26 @@ elif MODE == "vendre":
     pharmacie = env["chantrea.pharmacie"].browse(donnees["pharmacie"])
     produit, lot = produit_et_lot()
     session = env["pos.session"].browse(donnees["sessions"][caisse])
+    # Ventes faites pendant la coupure (il y a une heure), envoyées au retour du réseau.
+    pendant = fields.Datetime.to_string(fields.Datetime.now() - timedelta(hours=1))
     ventes = []
-    for _i in range(VENTES):
-        ligne = {"uuid": str(uuid.uuid4()), "product_id": produit.id, "qty": 1, "price_unit": 1.0,
-                 "price_subtotal": 1.0, "price_subtotal_incl": 1.0, "tax_ids": [],
-                 "pack_lot_ids": [[0, 0, {"lot_name": lot.name}]]}
+    for i in range(VENTES):
+        lignes = [{"uuid": str(uuid.uuid4()), "product_id": produit.id, "qty": 1, "price_unit": 1.0,
+                   "price_subtotal": 1.0, "price_subtotal_incl": 1.0, "tax_ids": [],
+                   "pack_lot_ids": [[0, 0, {"lot_name": lot.name}]]}]
+        if DESTOCKAGE and i % 4 == 0:
+            lignes.append({"uuid": str(uuid.uuid4()), "product_id": produit.id, "qty": 1, "price_unit": 1.0,
+                           "discount": 40.0, "chantrea_destockage_remise": 40.0, "price_subtotal": 0.6,
+                           "price_subtotal_incl": 0.6, "tax_ids": [],
+                           "pack_lot_ids": [[0, 0, {"lot_name": "ESP-COURT"}]]})
+        total = round(sum(l["price_subtotal_incl"] for l in lignes), 2)
         ventes.append({
             "uuid": str(uuid.uuid4()), "name": f"Essai {caisse}", "session_id": session.id, "user_id": env.uid,
-            "pricelist_id": donnees["pricelist"], "date_order": fields.Datetime.to_string(fields.Datetime.now()),
-            "state": "paid", "amount_total": 1.0, "amount_tax": 0.0, "amount_paid": 1.0, "amount_return": 0.0,
-            "lines": [[0, 0, ligne]],
-            "payment_ids": [[0, 0, {"payment_method_id": donnees["especes"][caisse], "amount": 1.0,
-                                    "name": fields.Datetime.now()}]],
+            "pricelist_id": donnees["pricelist"], "date_order": pendant,
+            "state": "paid", "amount_total": total, "amount_tax": 0.0, "amount_paid": total, "amount_return": 0.0,
+            "lines": [[0, 0, ligne] for ligne in lignes],
+            "payment_ids": [[0, 0, {"payment_method_id": donnees["especes"][caisse], "amount": total,
+                                    "name": pendant}]],
             "chantrea_delivrance_ids": []})
     reprises, debut = 0, time.monotonic()
     for i in range(0, len(ventes), PAQUET):
@@ -106,4 +131,34 @@ elif MODE == "verifier":
         erreurs.append(f"stock {stock} au lieu de {STOCK - attendu}")
     if commandes.filtered(lambda c: c.state not in ("paid", "done")):
         erreurs.append("vente pas payée")
-    print("VERIFICATION:", "ECHEC " + "; ".join(erreurs) if erreurs else f"ok ({len(commandes)} ventes, stock {stock})")
+    remise = destockage()
+    if remise:
+        _p, lot_court = produit_et_lot("ESP-COURT")
+        vendues = commandes.lines.filtered(lambda l: l.pack_lot_ids.lot_name == "ESP-COURT")
+        attendues = CAISSES * len(range(0, VENTES, 4))
+        if len(vendues) != attendues:
+            erreurs.append(f"{len(vendues)} lignes en déstockage au lieu de {attendues}")
+        if vendues.filtered(lambda l: l.chantrea_destockage_id != remise):
+            erreurs.append("ligne en déstockage pas reliée à la remise")
+        signalees = vendues.order_id.filtered(lambda c: "destockage" in (c.chantrea_ecart_ids.mapped("cause")))
+        if signalees != vendues.order_id:
+            erreurs.append(f"{len(vendues.order_id - signalees)} vente(s) en déstockage reçue(s) après l'arrêt "
+                           "non signalée(s)")
+        if commandes.filtered(lambda c: not c.lines.filtered(lambda l: l.pack_lot_ids.lot_name == "ESP-COURT")
+                              and "destockage" in c.chantrea_ecart_ids.mapped("cause")):
+            erreurs.append("vente sans déstockage signalée")
+        stock_court = sum(env["stock.quant"].search([
+            ("lot_id", "=", lot_court.id), ("location_id", "=", pharmacie.warehouse_id.lot_stock_id.id)
+        ]).mapped("quantity"))
+        if stock_court != STOCK - attendues:
+            erreurs.append(f"stock du lot en déstockage {stock_court} au lieu de {STOCK - attendues}")
+    print("VERIFICATION:", "ECHEC " + "; ".join(erreurs) if erreurs else f"ok ({len(commandes)} ventes, stock {stock}"
+          + (f", {len(vendues)} lignes en déstockage reliées et signalées" if remise else "") + ")")
+
+
+elif MODE == "arreter":  # la remise du lot en déstockage est arrêtée pendant la coupure
+    remise = destockage()
+    if remise:
+        remise.write({"state": "arretee", "fin": fields.Datetime.now() - timedelta(minutes=30)})
+        env.cr.commit()
+        print("ARRET ok", remise.name)

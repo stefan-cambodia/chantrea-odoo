@@ -256,3 +256,54 @@ arrêté le temps de la copie : 10 s) : **120 ventes, aucune perdue ni en double
 30,4 s par caisse (0,33 à 0,76 s par vente), 9 paquets sur 12 rejoués après un conflit de transactions, 35 s pour les
 trois files. Mêmes chiffres que sur la base de test vide (lot 23) : l'historique ne ralentit pas la synchronisation.
 
+
+## Lot 33 : lots 30 et 32 sur la base de charge (14/12/2026, D148)
+
+**Base complétée** (`scripts/charge_pharmacie.sh --lots-30-32`, reprenable étape par étape) : modules
+`chantrea_pharmacie_banque` et `chantrea_pharmacie_destockage` installés sur la base existante ; 30 clients pros
+(plafonds de 300 à 1 000 $), moyens KHQR sur les 10 pharmacies, 50 médicaments sans ordonnance réapprovisionnés par
+pharmacie (dont 12 en lots courts) ; puis 13 semaines : environ 200 ventes KHQR par semaine, 137 ventes à crédit
+facturées chaque mois (104 factures), 98 règlements de dettes à la caisse (espèces ou KHQR, parfois partiels), lettrés
+à la clôture de chaque session ; déstockage calculé cinq semaines avant la fin (la moitié des propositions validées
+par le manager, 206 lignes vendues en déstockage ensuite) et la dernière nuit (102 propositions laissées à valider) ;
+30 relevés KHQR d'un mois (3 449 lignes, 1 % des paiements absents, trois virements par mois), importés et
+rapprochés. Volumes : 112 717 ventes, 113 436 paiements, 234 234 lignes de mouvements de stock. Durée : environ
+30 minutes (90 s par semaine pour les dix pharmacies).
+
+Deux défauts trouvés en chemin, corrigés : **plusieurs paliers suivants validés d'un coup** violaient l'index « une
+remise en cours par lot » (le remplacement de la remise précédente partait après la nouvelle : écrit maintenant
+tout de suite, test `test_paliers_suivants_valides_ensemble`) ; le générateur calculait la taxe ligne par ligne
+(un centime d'écart déséquilibrait l'écriture de clôture) : il la calcule maintenant sur la base regroupée, comme
+Odoo.
+
+**Mesures** (`scripts/mesures_pharmacie.sh`, 2 passages, objectifs de D81) : tout est dans les objectifs, sauf le
+tableau de bord de toutes les pharmacies sur l'année, toujours à la limite.
+
+| Mesure (lots 30 et 32) | À froid | À chaud | Objectif |
+|---|---|---|---|
+| Règlement : dettes d'un client pro à la caisse | 0,04 s | 0,03 s | 0,5 s |
+| Facturer les ventes à crédit d'un client pro (bouton) | 2,15 s | 0,75 s | 10 s |
+| Clôture d'une session de 20 ventes dont 5 règlements (lettrage) | 6,37 s | 6,33 s | 30 s |
+| Tâche : facturation mensuelle des ventes à crédit | 12,8 s pour 15 factures (0,85 s par facture ; 44 s pour le premier mois de la base, 30 clients) | | 60 s |
+| Relevés bancaires (liste) / paiements absents (liste) | 0,12 s / 0,03 s | 0,09 s / 0,02 s | 2 s |
+| Relevé d'un mois réimporté et rapproché (488 lignes) | 1,42 s | 1,27 s | 10 s |
+| Déstockage : à valider / en cours / statistiques par pharmacie | 0,07 / 0,06 / 0,01 s | 0,07 / 0,05 / 0,01 s | 2 s |
+| Valider 50 déstockages | 0,76 s | 0,74 s | 10 s |
+| Pastilles de déstockage : une planche (24) en PDF | 1,44 s | 1,43 s | 10 s |
+| Tâche : déstockage seul (arrêts et 102 propositions) | 0,56 s | | 60 s |
+| Tâche : péremptions, quarantaine, risque, équilibrage et déstockage (nuit) | 21,7 s | | 60 s |
+| Chargement de la caisse (7 935 enregistrements, remises en cours comprises) | 4,17 s | 3,37 s | 10 s |
+| Tableau de bord, toutes les pharmacies, mois / année | 2,15 s / 2,26 s | 1,70 s / **2,22 s** | 2 s |
+| Tableau de bord, une pharmacie, mois | 0,74 s | 0,68 s | 2 s |
+
+Le tableau de bord de toutes les pharmacies sur l'année passe de 2,07 s (lot 31) à 2,22 s à chaud : le déstockage
+n'y prend que 0,06 s (profil), le reste vient des ventes ajoutées ; à reprendre si l'on ajoute encore des
+pharmacies (indicateurs du jour : 1,0 s sur les 2,4 s).
+
+**Trois caisses hors ligne en parallèle sur la base de charge, avec déstockage**
+(`CHANTREA_ENV=.env.charge scripts/essai_caisses_paralleles.sh --base charge 40`) : chaque caisse vend pendant une
+coupure, une vente sur quatre avec un second lot en déstockage dont la remise est **arrêtée pendant la coupure** ;
+**120 ventes, aucune perdue ni en double, stock exact** (les deux lots) ; les 30 lignes en déstockage sont reliées à la
+remise (vendues avant son arrêt) et leurs ventes signalées (« vérifiez qu'elle a été faite hors ligne », S107) ;
+24,0 s, 35,0 s et 45,4 s par caisse, 15 reprises de paquets (12 paquets) après un conflit de transactions, 51 s pour
+les trois files.
