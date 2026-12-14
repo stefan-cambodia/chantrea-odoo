@@ -4,8 +4,8 @@ Prévenir les responsables sans qu'ils ouvrent Odoo.
 
 ## Destinataires (D116)
 
-*Pharmacies › Alerts › Recipients* : pour chaque pharmacie, qui reçoit quoi — par courriel, et sur Telegram si le
-numéro de chat de la personne avec le bot des commandes à distance (lot 19) est renseigné ; résumé quotidien et/ou
+*Pharmacies › Alerts › Recipients* : pour chaque pharmacie, qui reçoit quoi — par courriel, et sur Telegram si la
+personne a lié son Telegram au bot des commandes à distance (lot 19) ; résumé quotidien et/ou
 alertes immédiates. **Rien n'est envoyé à qui n'est pas listé.** Les messages partent dans la langue de chaque
 destinataire. Réservé aux managers pour l'écriture ; le pharmacien lit.
 
@@ -40,9 +40,20 @@ minute envoie tout ce qui attend, **groupé** : si rien n'est parti depuis la fe
 aussitôt ; sinon cela attend la fin de la fenêtre. **Le message ne contient ni nom de patient ni détail de santé**
 (numéro de vente ou de rappel seulement) : le détail reste dans Odoo, derrière les droits.
 
+## Lier Telegram (lot 34, D152)
+
+Bouton **Link Telegram** dans les préférences de chaque pharmacien ou manager, et sur une ligne de destinataire pour
+un manager (qui envoie le lien à la personne) : lien `t.me/<bot>?start=lien_…` vers le bot commun, **à usage unique,
+valable 15 minutes** (code aléatoire gardé haché). Ouvert sur le téléphone, *Start* lie le chat au compte ; le bot
+répond dans la langue de la personne, qui reçoit aussi un avis dans Odoo (un lien préparé par un manager et
+ouvert sur un autre téléphone ne passe pas inaperçu) ; **/stop** ou *Unlink Telegram* (préférences) délie. Les codes
+faux sont comptés comme les messages des patients (30 par heure). Un chat ne sert qu'à un compte ; un patient qui écrit au bot
+n'est jamais lié au personnel (seul un code valable lie). Le numéro de chat ne se saisit plus ni ne se lit à la main
+(administrateurs seulement) ; un numéro saisi avant reste utilisé jusqu'au premier lien, puis est effacé.
+
 ## Limites
 
-- Le numéro de chat Telegram est saisi par un manager (le bot ne sait pas encore lier un compte Odoo).
+- Le lien passe par le bot des commandes à distance : sans bot configuré, pas de Telegram.
 - Pas de confirmation de lecture ni de relance si personne ne réagit.
 - Échec d'envoi Telegram : journalisé, pas de nouvel essai.
 
@@ -55,4 +66,5 @@ démo).
 
 ## Tests
 
-`scripts/tests.sh --profil pharmacie --rapide` (`tests/test_alertes.py`).
+`scripts/tests.sh --profil pharmacie --rapide` (`tests/test_alertes.py`, `tests/test_lien_telegram.py` : lien à
+usage unique, expiré, /stop, saisie à la main refusée).

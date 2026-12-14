@@ -2,3 +2,4 @@ id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
 access_destinataire_pharmacien,chantrea.alerte.destinataire pharmacien,model_chantrea_alerte_destinataire,chantrea_pharmacie.groupe_pharmacien,1,0,0,0
 access_destinataire_manager,chantrea.alerte.destinataire manager,model_chantrea_alerte_destinataire,chantrea_pharmacie.groupe_manager,1,1,1,1
 access_alerte_manager,chantrea.alerte manager,model_chantrea_alerte,chantrea_pharmacie.groupe_manager,1,0,0,0
+access_telegram_lien_pharmacien,chantrea.telegram.lien pharmacien,model_chantrea_telegram_lien,chantrea_pharmacie.groupe_pharmacien,1,1,1,0

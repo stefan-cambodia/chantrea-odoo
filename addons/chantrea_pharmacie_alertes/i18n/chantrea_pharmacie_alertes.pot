@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 15:32+0000\n"
-"PO-Revision-Date: 2026-12-12 15:32+0000\n"
+"POT-Creation-Date: 2026-12-14 22:54+0000\n"
+"PO-Revision-Date: 2026-12-14 22:54+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -30,17 +30,33 @@ msgid "%s remote order(s) not handed over yet"
 msgstr ""
 
 #. module: chantrea_pharmacie_alertes
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_alertes.vue_preferences_telegram
+msgid ""
+"<span invisible=\"not chantrea_telegram_lie\" class=\"me-2\"><i class=\"fa "
+"fa-check text-success\"/> Telegram linked: the pharmacy alerts also come "
+"there.</span>"
+msgstr ""
+
+#. module: chantrea_pharmacie_alertes
 #. odoo-python
 #: code:addons/chantrea_pharmacie_alertes/models/destinataire.py:0
 msgid "A Telegram chat is a number."
 msgstr ""
 
 #. module: chantrea_pharmacie_alertes
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_alertes.vue_destinataire_liste
+msgid ""
+"A link valid 15 minutes: send it to this person, who opens it on their "
+"phone."
+msgstr ""
+
+#. module: chantrea_pharmacie_alertes
 #: model_terms:ir.actions.act_window,help:chantrea_pharmacie_alertes.action_destinataires
 msgid ""
 "Add the managers and pharmacists who must be told: the daily summary and the"
-" instant alerts of their pharmacy, by email and, with the Telegram chat "
-"number, on Telegram. Nothing is sent to anyone who is not listed."
+" instant alerts of their pharmacy, by email and, once they have linked their"
+" Telegram (« Link Telegram » in their preferences, or here), on Telegram. "
+"Nothing is sent to anyone who is not listed."
 msgstr ""
 
 #. module: chantrea_pharmacie_alertes
@@ -84,6 +100,11 @@ msgid "By email"
 msgstr ""
 
 #. module: chantrea_pharmacie_alertes
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_alertes.vue_lien_telegram
+msgid "Close"
+msgstr ""
+
+#. module: chantrea_pharmacie_alertes
 #: model:ir.model,name:chantrea_pharmacie_alertes.model_res_company
 msgid "Companies"
 msgstr ""
@@ -96,12 +117,14 @@ msgstr ""
 #. module: chantrea_pharmacie_alertes
 #: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_chantrea_alerte__create_uid
 #: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_chantrea_alerte_destinataire__create_uid
+#: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_chantrea_telegram_lien__create_uid
 msgid "Created by"
 msgstr ""
 
 #. module: chantrea_pharmacie_alertes
 #: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_chantrea_alerte__create_date
 #: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_chantrea_alerte_destinataire__create_date
+#: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_chantrea_telegram_lien__create_date
 msgid "Created on"
 msgstr ""
 
@@ -133,10 +156,13 @@ msgstr ""
 #: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_chantrea_alerte_destinataire__display_name
 #: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_chantrea_pharmacie__display_name
 #: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_chantrea_rappel__display_name
+#: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_chantrea_telegram_conversation__display_name
+#: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_chantrea_telegram_lien__display_name
 #: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_hr_employee__display_name
 #: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_pos_order__display_name
 #: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_res_company__display_name
 #: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_res_users__display_name
 msgid "Display Name"
 msgstr ""
 
@@ -163,10 +189,13 @@ msgstr ""
 #: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_chantrea_alerte_destinataire__id
 #: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_chantrea_pharmacie__id
 #: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_chantrea_rappel__id
+#: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_chantrea_telegram_conversation__id
+#: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_chantrea_telegram_lien__id
 #: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_hr_employee__id
 #: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_pos_order__id
 #: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_res_company__id
 #: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_res_config_settings__id
+#: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_res_users__id
 msgid "ID"
 msgstr ""
 
@@ -193,12 +222,14 @@ msgstr ""
 #. module: chantrea_pharmacie_alertes
 #: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_chantrea_alerte__write_uid
 #: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_chantrea_alerte_destinataire__write_uid
+#: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_chantrea_telegram_lien__write_uid
 msgid "Last Updated by"
 msgstr ""
 
 #. module: chantrea_pharmacie_alertes
 #: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_chantrea_alerte__write_date
 #: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_chantrea_alerte_destinataire__write_date
+#: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_chantrea_telegram_lien__write_date
 msgid "Last Updated on"
 msgstr ""
 
@@ -210,6 +241,34 @@ msgstr ""
 #. module: chantrea_pharmacie_alertes
 #: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_chantrea_pharmacie__chantrea_alerte_envoyee
 msgid "Last instant alert"
+msgstr ""
+
+#. module: chantrea_pharmacie_alertes
+#: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_chantrea_telegram_lien__lien
+msgid "Link"
+msgstr ""
+
+#. module: chantrea_pharmacie_alertes
+#. odoo-python
+#: code:addons/chantrea_pharmacie_alertes/models/lien_telegram.py:0
+#: model:ir.model,name:chantrea_pharmacie_alertes.model_chantrea_telegram_lien
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_alertes.vue_destinataire_liste
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_alertes.vue_preferences_telegram
+msgid "Link Telegram"
+msgstr ""
+
+#. module: chantrea_pharmacie_alertes
+#. odoo-python
+#: code:addons/chantrea_pharmacie_alertes/models/lien_telegram.py:0
+msgid "Link your own Telegram from your preferences."
+msgstr ""
+
+#. module: chantrea_pharmacie_alertes
+#. odoo-python
+#: code:addons/chantrea_pharmacie_alertes/models/lien_telegram.py:0
+msgid ""
+"Linked to %(user)s: the pharmacy alerts will come here. Send /stop to stop "
+"them."
 msgstr ""
 
 #. module: chantrea_pharmacie_alertes
@@ -281,8 +340,8 @@ msgstr ""
 #. module: chantrea_pharmacie_alertes
 #: model:ir.model.fields,help:chantrea_pharmacie_alertes.field_chantrea_alerte_destinataire__telegram_chat_id
 msgid ""
-"Number of the user's chat with the pharmacy bot (the bot of remote orders). "
-"Empty: no Telegram."
+"Number of the user's chat with the pharmacy bot, entered before the « Link "
+"Telegram » button."
 msgstr ""
 
 #. module: chantrea_pharmacie_alertes
@@ -290,6 +349,25 @@ msgstr ""
 msgid ""
 "Once a day, from this time (Cambodia time), each listed recipient receives "
 "the points to watch of their pharmacy."
+msgstr ""
+
+#. module: chantrea_pharmacie_alertes
+#. odoo-python
+#: code:addons/chantrea_pharmacie_alertes/models/lien_telegram.py:0
+msgid "Only a manager prepares the Telegram link of someone else."
+msgstr ""
+
+#. module: chantrea_pharmacie_alertes
+#. odoo-python
+#: code:addons/chantrea_pharmacie_alertes/models/lien_telegram.py:0
+msgid "Only pharmacists and managers receive the pharmacy alerts."
+msgstr ""
+
+#. module: chantrea_pharmacie_alertes
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_alertes.vue_lien_telegram
+msgid ""
+"Open this link on the phone where Telegram is installed, then press "
+"<strong>Start</strong> in the pharmacy bot. It works once, for 15 minutes."
 msgstr ""
 
 #. module: chantrea_pharmacie_alertes
@@ -357,8 +435,56 @@ msgid "Sent on"
 msgstr ""
 
 #. module: chantrea_pharmacie_alertes
+#. odoo-python
+#: code:addons/chantrea_pharmacie_alertes/models/lien_telegram.py:0
+msgid "Set up the pharmacy bot first (Settings › Remote orders › Telegram)."
+msgstr ""
+
+#. module: chantrea_pharmacie_alertes
+#: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_chantrea_alerte_destinataire__telegram_lie
+msgid "Telegram"
+msgstr ""
+
+#. module: chantrea_pharmacie_alertes
+#. odoo-python
+#: code:addons/chantrea_pharmacie_alertes/models/lien_telegram.py:0
+msgid "Telegram cannot be reached: try again later. (%s)"
+msgstr ""
+
+#. module: chantrea_pharmacie_alertes
+#: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_res_users__chantrea_telegram_chat_id
+msgid "Telegram chat (alerts)"
+msgstr ""
+
+#. module: chantrea_pharmacie_alertes
 #: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_chantrea_alerte_destinataire__telegram_chat_id
-msgid "Telegram chat"
+msgid "Telegram chat (entered by hand)"
+msgstr ""
+
+#. module: chantrea_pharmacie_alertes
+#: model:ir.model,name:chantrea_pharmacie_alertes.model_chantrea_telegram_conversation
+msgid "Telegram conversation"
+msgstr ""
+
+#. module: chantrea_pharmacie_alertes
+#. odoo-python
+#: code:addons/chantrea_pharmacie_alertes/models/lien_telegram.py:0
+msgid "Telegram did not give the bot's name: try again later."
+msgstr ""
+
+#. module: chantrea_pharmacie_alertes
+#: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_res_users__chantrea_telegram_code
+msgid "Telegram link code (hashed)"
+msgstr ""
+
+#. module: chantrea_pharmacie_alertes
+#: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_res_users__chantrea_telegram_code_expire
+msgid "Telegram link valid until"
+msgstr ""
+
+#. module: chantrea_pharmacie_alertes
+#: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_res_users__chantrea_telegram_lie
+msgid "Telegram linked"
 msgstr ""
 
 #. module: chantrea_pharmacie_alertes
@@ -374,8 +500,27 @@ msgid "The hour of the daily summary must be between 0:00 and 23:59."
 msgstr ""
 
 #. module: chantrea_pharmacie_alertes
+#: model:ir.model.fields,help:chantrea_pharmacie_alertes.field_res_users__chantrea_telegram_lie
+msgid "The pharmacy bot sends this user's alerts on Telegram."
+msgstr ""
+
+#. module: chantrea_pharmacie_alertes
+#: model:ir.model.fields,help:chantrea_pharmacie_alertes.field_chantrea_alerte_destinataire__telegram_lie
+msgid ""
+"The user linked their Telegram to the pharmacy bot: alerts also go there."
+msgstr ""
+
+#. module: chantrea_pharmacie_alertes
 #: model:ir.model.constraint,message:chantrea_pharmacie_alertes.constraint_chantrea_alerte_unique
 msgid "This alert already exists."
+msgstr ""
+
+#. module: chantrea_pharmacie_alertes
+#. odoo-python
+#: code:addons/chantrea_pharmacie_alertes/models/lien_telegram.py:0
+msgid ""
+"This link is no longer valid: ask for a new one in Odoo (Preferences › Link "
+"Telegram)."
 msgstr ""
 
 #. module: chantrea_pharmacie_alertes
@@ -397,7 +542,26 @@ msgid "Type"
 msgstr ""
 
 #. module: chantrea_pharmacie_alertes
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_alertes.vue_preferences_telegram
+msgid "Unlink Telegram"
+msgstr ""
+
+#. module: chantrea_pharmacie_alertes
+#. odoo-python
+#: code:addons/chantrea_pharmacie_alertes/models/lien_telegram.py:0
+msgid "Unlinked: the pharmacy alerts will no longer come here."
+msgstr ""
+
+#. module: chantrea_pharmacie_alertes
+#. odoo-python
+#: code:addons/chantrea_pharmacie_alertes/models/destinataire.py:0
+msgid "Use « Link Telegram »: a Telegram chat is no longer entered by hand."
+msgstr ""
+
+#. module: chantrea_pharmacie_alertes
+#: model:ir.model,name:chantrea_pharmacie_alertes.model_res_users
 #: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_chantrea_alerte_destinataire__user_id
+#: model:ir.model.fields,field_description:chantrea_pharmacie_alertes.field_chantrea_telegram_lien__user_id
 msgid "User"
 msgstr ""
 
@@ -412,4 +576,12 @@ msgstr ""
 msgid ""
 "Validation code blocked for 15 minutes after 5 wrong codes: %s. If it was "
 "not them, someone is trying their code."
+msgstr ""
+
+#. module: chantrea_pharmacie_alertes
+#. odoo-python
+#: code:addons/chantrea_pharmacie_alertes/models/lien_telegram.py:0
+msgid ""
+"Your Odoo account was linked to a Telegram chat: the pharmacy alerts go "
+"there. If it was not you, press « Unlink Telegram » in your preferences."
 msgstr ""

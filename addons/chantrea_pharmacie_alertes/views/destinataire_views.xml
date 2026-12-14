@@ -8,7 +8,9 @@
                 <field name="pharmacie_id"/>
                 <field name="user_id"/>
                 <field name="par_courriel"/>
-                <field name="telegram_chat_id"/>
+                <field name="telegram_lie" widget="boolean_toggle" readonly="1"/>
+                <button name="action_lier_telegram" type="object" string="Link Telegram" icon="fa-paper-plane"
+                        help="A link valid 15 minutes: send it to this person, who opens it on their phone."/>
                 <field name="resume"/>
                 <field name="immediat"/>
             </list>
@@ -21,7 +23,44 @@
         <field name="view_mode">list</field>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">No one receives alerts yet.</p>
-            <p>Add the managers and pharmacists who must be told: the daily summary and the instant alerts of their pharmacy, by email and, with the Telegram chat number, on Telegram. Nothing is sent to anyone who is not listed.</p>
+            <p>Add the managers and pharmacists who must be told: the daily summary and the instant alerts of their pharmacy, by email and, once they have linked their Telegram (« Link Telegram » in their preferences, or here), on Telegram. Nothing is sent to anyone who is not listed.</p>
+        </field>
+    </record>
+
+    <!-- Lien à usage unique vers le bot (lot 34, D152). -->
+    <record id="vue_lien_telegram" model="ir.ui.view">
+        <field name="name">chantrea.telegram.lien.form</field>
+        <field name="model">chantrea.telegram.lien</field>
+        <field name="arch" type="xml">
+            <form>
+                <p>Open this link on the phone where Telegram is installed, then press <strong>Start</strong> in the pharmacy bot. It works once, for 15 minutes.</p>
+                <group>
+                    <field name="user_id"/>
+                    <field name="lien" widget="CopyClipboardChar"/>
+                </group>
+                <footer>
+                    <button string="Close" special="cancel" class="btn-primary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Préférences : chacun lie son propre Telegram. -->
+    <record id="vue_preferences_telegram" model="ir.ui.view">
+        <field name="name">res.users.preferences.chantrea.telegram</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form_simple_modif"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="before">
+                <div groups="chantrea_pharmacie.groupe_pharmacien" class="mb-3">
+                    <field name="chantrea_telegram_lie" invisible="1"/>
+                    <span invisible="not chantrea_telegram_lie" class="me-2"><i class="fa fa-check text-success"/> Telegram linked: the pharmacy alerts also come there.</span>
+                    <button name="action_chantrea_lier_telegram" type="object" string="Link Telegram" icon="fa-paper-plane"
+                            class="btn-secondary"/>
+                    <button name="action_chantrea_delier_telegram" type="object" string="Unlink Telegram"
+                            class="btn-link" invisible="not chantrea_telegram_lie"/>
+                </div>
+            </xpath>
         </field>
     </record>
 </odoo>

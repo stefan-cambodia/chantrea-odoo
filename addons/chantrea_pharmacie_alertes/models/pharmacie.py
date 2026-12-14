@@ -49,8 +49,9 @@ class ChantreaPharmacie(models.Model):
                     "email_from": societe.email_formatted or self.env.user.email_formatted,
                     "recipient_ids": [(4, destinataire.user_id.partner_id.id)]})
                 envoyes += 1
-            if destinataire.telegram_chat_id and telegram.actif:
-                messages.append((destinataire.telegram_chat_id,
+            chat = destinataire._chat_telegram()
+            if chat and telegram.actif:
+                messages.append((chat,
                                  "%s – %s\n%s" % (sujet, self.name, "\n".join("• " + l for l in lignes))))
                 envoyes += 1
         if messages:
