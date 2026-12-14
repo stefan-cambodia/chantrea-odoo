@@ -109,7 +109,9 @@ class RapportEtiquettesRayon(models.AbstractModel):
         pharmacie = self.env["chantrea.pharmacie"].browse(data.get("pharmacie_id")).exists() \
             or self.env["product.label.layout"]._chantrea_pharmacie_defaut()
         pharmacie.check_access("read")  # prix et taux d'une pharmacie de l'utilisateur seulement (audit du lot 31)
-        if sum(int(q) for q in quantites.values()) > ETIQUETTES_MAX:
+        # Une quantité négative faisait passer la somme sous le plafond (audit du lot 33).
+        quantites = {str(cle): max(0, int(valeur)) for cle, valeur in quantites.items()}
+        if sum(quantites.values()) > ETIQUETTES_MAX:
             raise UserError(self.env._("At most %s labels at a time.", ETIQUETTES_MAX))
         etiquettes = self._chantrea_etiquettes(produits, quantites, pharmacie)
         pages = [etiquettes[i:i + PAR_PAGE] for i in range(0, len(etiquettes), PAR_PAGE)]

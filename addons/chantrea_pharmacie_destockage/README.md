@@ -48,7 +48,10 @@ remise qui mène du prix de la ligne au prix réduit (arrondie pour ne jamais pa
 - **Contrôle du serveur** à la synchronisation (la vente n'est jamais refusée, D10) : la ligne est reliée à la
   remise validée de ce lot dans cette pharmacie à la date de la vente ; une remise annoncée sans déstockage
   validé, ou qui fait payer moins que le prix réduit, met la vente **à vérifier** (cause *Short-expiry
-  discount*, lot 25). Le lien de la ligne n'est jamais pris de la caisse.
+  discount*, lot 25). Le lien de la ligne n'est jamais pris de la caisse. Audit du lot 33 : une ligne n'est en
+  déstockage que pour un seul lot (S106) ; une vente reçue plus de 15 minutes après sa date et après la fin de la
+  remise est signalée (S107) ; prix réduit nul ou négatif refusé (S109) ; quantités de pastilles négatives ramenées
+  à zéro (S108).
 
 ## Arrêt (D143)
 

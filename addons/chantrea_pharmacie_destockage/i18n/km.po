@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 10:17+0000\n"
+"POT-Creation-Date: 2026-12-14 11:33+0000\n"
 "PO-Revision-Date: 2026-12-14 10:09+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -21,6 +21,12 @@ msgstr ""
 #: code:addons/chantrea_pharmacie_destockage/models/vente.py:0
 msgid "%(product)s: short-expiry discount larger than validated on lot %(lot)s (%(paid)s instead of %(price)s, %(reference)s)."
 msgstr "%(product)s៖ ការបញ្ចុះតម្លៃជិតផុតកំណត់លើសពីការអនុម័តលើឡូត៍ %(lot)s (%(paid)s ជំនួសឱ្យ %(price)s, %(reference)s)។"
+
+#. module: chantrea_pharmacie_destockage
+#. odoo-python
+#: code:addons/chantrea_pharmacie_destockage/models/vente.py:0
+msgid "%(product)s: short-expiry discount of lot %(lot)s ended before the sale reached the server (sale dated %(date)s): check that it was sold offline."
+msgstr "%(product)s៖ ការបញ្ចុះតម្លៃជិតផុតកំណត់នៃឡូត៍ %(lot)s បានបញ្ចប់មុនពេលការលក់មកដល់ម៉ាស៊ីនមេ (ការលក់ចុះថ្ងៃ %(date)s)៖ សូមពិនិត្យថាវាត្រូវបានលក់ពេលគ្មានអ៊ីនធឺណិត។"
 
 #. module: chantrea_pharmacie_destockage
 #. odoo-python
@@ -75,6 +81,12 @@ msgstr "ការបញ្ចុះតម្លៃជិតផុតកំណត
 #: code:addons/chantrea_pharmacie_destockage/models/destockage.py:0
 msgid "%s: the short-expiry price cannot be above the normal price."
 msgstr "%s៖ តម្លៃជិតផុតកំណត់មិនអាចលើសតម្លៃធម្មតាបានទេ។"
+
+#. module: chantrea_pharmacie_destockage
+#. odoo-python
+#: code:addons/chantrea_pharmacie_destockage/models/destockage.py:0
+msgid "%s: the short-expiry price must be above zero."
+msgstr "%s៖ តម្លៃជិតផុតកំណត់ត្រូវតែធំជាងសូន្យ។"
 
 #. module: chantrea_pharmacie_destockage
 #: model:ir.actions.report,print_report_name:chantrea_pharmacie_destockage.action_pastilles_etiquette model:ir.actions.report,print_report_name:chantrea_pharmacie_destockage.action_pastilles_planche

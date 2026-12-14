@@ -125,6 +125,22 @@ class TestDestockage(DestockageCase):
         self.assertFalse(self.de(self.lot_creme), "un transfert proposé sauve le lot : pas de remise")
         self.assertTrue(self.de(self.lot_paracetamol))
 
+    def test_paliers_suivants_valides_ensemble(self):
+        """Plusieurs paliers suivants validés d'un coup (base de charge, lot 33) : chaque remise en cours est
+        remplacée avant que la suivante ne commence (une seule remise en cours par lot)."""
+        self.nuit()
+        premiers = self.de(self.lot_creme) | self.de(self.lot_paracetamol)
+        self.assertEqual(len(premiers), 2)
+        premiers.with_env(self.en_tant_que(self.manager)).action_valider()
+        self.mere.write({"chantrea_destockage_jours_2": 110, "chantrea_destockage_jours_3": 105})  # dernier palier
+        self.nuit()
+        suivants = self.de(self.lot_creme) | self.de(self.lot_paracetamol)
+        self.assertEqual(len(suivants), 2)
+        suivants.with_env(self.en_tant_que(self.manager)).action_valider()
+        self.env.flush_all()
+        self.assertEqual(set(premiers.mapped("state")), {"remplacee"})
+        self.assertEqual(set(suivants.mapped("state")), {"en_cours"})
+
     def test_validation_refus_et_palier_suivant(self):
         self.nuit()
         creme = self.de(self.lot_creme)

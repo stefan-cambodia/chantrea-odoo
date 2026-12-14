@@ -1,11 +1,15 @@
 """Ventes en déstockage (lot 32, D142) : la caisse applique d'office la remise validée au lot vendu ; le serveur la
 revérifie à la synchronisation, relie la ligne à la remise (péremption évitée, D145) et signale l'écart (vente à
 vérifier) : remise sans déstockage validé pour ce lot, ou plus forte que celle validée."""
+from datetime import timedelta
+
 from odoo import api, fields, models
 from odoo.exceptions import AccessError
 
 from odoo.addons.chantrea_pharmacie_destockage.models.destockage import TOLERANCE_PRIX
 from odoo.addons.chantrea_pharmacie_pos.models.ecart import ajouter_ecart
+
+RETARD_TOLERE = timedelta(minutes=15)  # comme une vente reçue en retard sans pharmacien (audit du lot 31, S86)
 
 
 class ChantreaVenteEcart(models.Model):
@@ -60,9 +64,13 @@ class PosOrderLine(models.Model):
         commande = self.order_id.sudo()
         if self.qty <= 0:
             return self.env["chantrea.destockage"]
-        noms = [nom for nom in self.sudo().pack_lot_ids.mapped("lot_name") if nom]
+        noms = {nom for nom in self.sudo().pack_lot_ids.mapped("lot_name") if nom}
+        if len(noms) != 1:
+            # La caisse met un lot par ligne en déstockage : une ligne de plusieurs lots couvrait toute sa quantité
+            # par la remise d'un seul (audit du lot 33).
+            return self.env["chantrea.destockage"]
         return self.env["chantrea.destockage"]._chantrea_valide_pour(
-            commande.config_id.chantrea_pharmacie_id, self.product_id, noms, commande.date_order)
+            commande.config_id.chantrea_pharmacie_id, self.product_id, list(noms), commande.date_order)
 
     def _chantrea_remise_validee(self, destockage):
         """Remise (%) qui mène du prix de la ligne au prix réduit validé ; 0 si le prix de la ligne est déjà plus bas
@@ -113,6 +121,14 @@ class PosOrder(models.Model):
                     "%(product)s: short-expiry discount on lot %(lot)s, which had no validated short-expiry discount "
                     "in this pharmacy when sold.", product=nom, lot=lots))
                 continue
+            reception = self.create_date or fields.Datetime.now()
+            if destockage.fin and destockage.fin < reception and self.date_order < reception - RETARD_TOLERE:
+                # Vente datée d'avant la fin de la remise mais reçue après (caisse restée hors ligne, ou date de la
+                # vente reculée pour profiter d'une remise arrêtée ; audit du lot 33).
+                ajouter_ecart(anomalies, "destockage", self.env._(
+                    "%(product)s: short-expiry discount of lot %(lot)s ended before the sale reached the server "
+                    "(sale dated %(date)s): check that it was sold offline.", product=nom, lot=lots,
+                    date=fields.Datetime.to_string(self.date_order)))
             paye = ligne.price_unit * (1 - min(ligne.discount, ligne.chantrea_destockage_remise) / 100.0)
             if paye < destockage.prix_reduit - TOLERANCE_PRIX:
                 ajouter_ecart(anomalies, "destockage", self.env._(

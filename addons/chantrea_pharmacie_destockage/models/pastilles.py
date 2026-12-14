@@ -76,7 +76,10 @@ class RapportPastilles(models.AbstractModel):
         quantites = data.get("quantites") or {str(i): 1 for i in docids or []}
         destockages = self.env["chantrea.destockage"].browse([int(i) for i in quantites]).exists()
         destockages.check_access("read")  # remises d'une pharmacie de l'utilisateur seulement
-        if sum(int(q) for q in quantites.values()) > PASTILLES_MAX:
+        # Quantités lues dans l'adresse du rapport : une quantité négative faisait passer la somme sous le plafond
+        # et une autre énorme saturait le serveur (audit du lot 33).
+        quantites = {str(cle): max(0, int(valeur)) for cle, valeur in quantites.items()}
+        if sum(quantites.values()) > PASTILLES_MAX:
             raise UserError(self.env._("At most %s stickers at a time.", PASTILLES_MAX))
         pastilles = self._chantrea_pastilles(destockages, quantites)
         pages = [pastilles[i:i + PAR_PAGE] for i in range(0, len(pastilles), PAR_PAGE)]

@@ -204,6 +204,10 @@ class ChantreaDestockage(models.Model):
                 raise UserError(self.env._("A short-expiry discount already decided cannot be modified."))
             if "prix_reduit" in vals:
                 for destockage in self:
+                    if vals["prix_reduit"] <= 0:
+                        # Prix négatif : remise de plus de 100 %, la caisse rendait de l'argent (audit du lot 33).
+                        raise UserError(self.env._("%s: the short-expiry price must be above zero.",
+                                                   destockage.name))
                     if vals["prix_reduit"] > destockage.prix_public + 1e-6:
                         raise UserError(self.env._("%s: the short-expiry price cannot be above the normal price.",
                                                    destockage.name))
@@ -409,6 +413,9 @@ class ChantreaDestockage(models.Model):
             precedente = self.sudo().search([("pharmacie_id", "=", destockage.pharmacie_id.id),
                                              ("lot_id", "=", destockage.lot_id.id), ("state", "=", "en_cours")])
             precedente.write({"state": "remplacee", "fin": maintenant})
+            # Écrit tout de suite : sinon, plusieurs validations d'un coup envoyaient « en cours » avant
+            # « remplacée » à la base (une seule remise en cours par lot ; base de charge, lot 33).
+            precedente.flush_recordset(["state"])
             destockage.sudo().write({"state": "en_cours", "debut": maintenant, "decide_par_id": self.env.uid,
                                      "decide_le": maintenant, "precedente_id": precedente[:1].id or destockage.sudo().precedente_id.id})
             message = self.env._("Validated by %(user)s: %(price)s instead of %(normal)s (−%(discount)s %%).",
