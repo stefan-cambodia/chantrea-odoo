@@ -18,6 +18,18 @@ class PosConfig(models.Model):
             config.chantrea_credit_retard_max = racine.chantrea_credit_retard_max
             config.chantrea_credit_facturation = racine.chantrea_credit_facturation
 
+    def chantrea_instantane_hors_ligne(self, demande):
+        """Crédit encore disponible des clients pros chargés par la caisse (lot 37, D158), jamais affiché."""
+        resultat = super().chantrea_instantane_hors_ligne(demande)
+        ids = [int(p) for p in (demande or {}).get("clients") or [] if str(p).isdigit()]
+        clients = self.env["res.partner"].browse(ids).exists()._filtered_access("read")
+        situations = clients.commercial_partner_id.sudo()._chantrea_situations()
+        retard_max = self.company_id.sudo().root_id.chantrea_credit_retard_max
+        resultat["chantrea_credits"] = {
+            str(client.id): client._chantrea_credit_pour_caisse(dette, retard, retard_max)
+            for client, (dette, retard) in situations.items()}
+        return resultat
+
     def _get_available_pricelists(self):
         """Les tarifs des clients pros sont chargés par les caisses des pharmacies (D67) ; la caisse ne les
         applique qu'au client pro qui les a (ils ne sont pas dans la liste des tarifs au choix)."""

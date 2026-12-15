@@ -7,6 +7,42 @@ import { makeAwaitable } from "@point_of_sale/app/utils/make_awaitable_dialog";
 import { PosOrder } from "@point_of_sale/app/models/pos_order";
 import OrderPaymentValidation from "@point_of_sale/app/utils/order_payment_validation";
 import { AccordDialog } from "@chantrea_pharmacie_pos/js/accord_dialog";
+import { PosStore } from "@point_of_sale/app/services/pos_store";
+import { ConnectionLostError } from "@web/core/network/rpc";
+import { motifsCreditHorsLigne } from "@chantrea_pharmacie_clients/js/regles_credit";
+
+// Crédit encore disponible des clients pros (lot 37, D158) : chargé avec le client, rechargé toutes les 5 minutes,
+// jamais affiché ; sert seulement hors ligne.
+patch(PosStore.prototype, {
+    chantreaDemandeInstantane() {
+        const demande = super.chantreaDemandeInstantane(...arguments);
+        const clients = this.models["res.partner"].map((p) => p.chantrea_credit_pos?.client).filter(Boolean);
+        demande.clients = [...new Set(clients)];
+        return demande;
+    },
+
+    chantreaApresInstantane(instantane) {
+        super.chantreaApresInstantane(...arguments);
+        if (instantane.chantrea_credits) {
+            this.chantreaCredits = instantane.chantrea_credits;
+        }
+    },
+
+    /** Motifs d'accord d'une vente à crédit faite hors ligne. */
+    chantreaMotifsCreditHorsLigne(client, credit) {
+        const cle = client.chantrea_credit_pos?.client;
+        if (!cle) {
+            return [{ type: "hors_ligne" }];
+        }
+        const situation = this.chantreaCredits?.[String(cle)] || client.chantrea_credit_pos;
+        const pris = this.chantreaVentesNonComptees(true)
+            .filter((order) => order.partner_id?.chantrea_credit_pos?.client === cle)
+            .flatMap((order) => order.payment_ids || [])
+            .filter((p) => p.payment_method_id?.type === "pay_later" && !p.payment_method_id.chantrea_tiers_payant && !p.is_change)
+            .reduce((total, p) => total + (p.amount || 0), 0);
+        return motifsCreditHorsLigne(situation, credit, pris);
+    },
+});
 
 // Tarif du client pro (D67) : chargé par la caisse, hors des tarifs au choix, appliqué à son choix.
 patch(PosOrder.prototype, {
@@ -41,13 +77,19 @@ patch(OrderPaymentValidation.prototype, {
             // Accord du pharmacien redemandé si le crédit dépasse le montant qu'il a approuvé (audit du lot 16).
             const approuve = parseFloat(order.chantrea_credit_plafond || "-1");
             if (!order.chantrea_credit_employe_id || credit > approuve + 0.005) {
-                // Le serveur dit si le crédit passe ; la dette du client n'est pas chargée dans la caisse, et ses
-                // montants ne sont montrés qu'à un pharmacien (R8, audit du lot 16). Hors ligne : accord demandé.
+                // Le serveur dit si le crédit passe ; ses montants ne sont montrés qu'à un pharmacien (R8, audit du
+                // lot 16). Hors ligne : crédit disponible gardé caché par la caisse (D158), accord au-delà.
                 let situation;
                 try {
                     situation = await pos.data.call("res.partner", "chantrea_situation_credit", [[client.id], credit]);
-                } catch {
-                    situation = { motifs: [{ type: "hors_ligne" }] };
+                } catch (error) {
+                    // Coupure seulement : une autre erreur du serveur demande l'accord, comme avant.
+                    situation = {
+                        motifs:
+                            error instanceof ConnectionLostError
+                                ? pos.chantreaMotifsCreditHorsLigne(client, credit)
+                                : [{ type: "hors_ligne" }],
+                    };
                 }
                 const montant = (valeur) => pos.env.utils.formatCurrency(valeur);
                 const motifs = situation.motifs.map((m) => {

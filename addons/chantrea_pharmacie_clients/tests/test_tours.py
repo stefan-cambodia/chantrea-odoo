@@ -42,6 +42,20 @@ class TestToursClients(CaissePharmacieCase, HttpCase):
         self.assertFalse(commande.chantrea_a_verifier)
         self.assertFalse(commande.account_move, "facturation mensuelle par défaut : pas de facture à la vente")
 
+    def test_vente_a_credit_hors_ligne(self):
+        """Lot 37 (D158) : hors ligne, crédit disponible caché ; dans le disponible sans accord, au-delà avec."""
+        self.clinique.chantrea_plafond_credit = 1.0
+        self.start_tour(f"/pos/ui/{self.caisse.id}", "ChantreaClientsCreditHorsLigne", login="tour_clients")
+        self.env.invalidate_all()  # écrit par le navigateur
+        commandes = self.caisse.current_session_id.order_ids.filtered(lambda o: o.state == "paid").sorted("id")
+        self.assertEqual(commandes.mapped("chantrea_credit"), [0.4, 0.8])
+        sans_accord, avec_accord = commandes
+        self.assertFalse(sans_accord.chantrea_credit_employe_id)
+        self.assertFalse(sans_accord.chantrea_a_verifier, sans_accord.chantrea_anomalie)
+        self.assertEqual(avec_accord.chantrea_credit_employe_id.name, "Sokha (pharmacien test)")
+        self.assertFalse(avec_accord.chantrea_credit_verifie, "PIN de la caisse : signalé")
+        self.assertTrue(avec_accord.chantrea_a_verifier)
+
     def test_reglement_d_une_dette(self):
         self.clinique.chantrea_plafond_credit = 100
         societe = self.pp.company_id

@@ -46,6 +46,9 @@ class TestCredit(ClientsCase):
                          5.0)
 
     def test_plafond_depasse_accord_du_pharmacien(self):
+        # Assez de boîtes pour les 480 vendues : sinon la vente est signalée « au-delà du stock » (lot 37, D156).
+        self.env["stock.quant"]._update_available_quantity(
+            self.paracetamol, self.pp.warehouse_id.lot_stock_id, 400, lot_id=self.lots[(self.paracetamol, "LOIN")])
         self.vente_a_credit(self.clinique, 160)  # 8 $
         sans_accord = self.vente_a_credit(self.clinique, 60)  # + 3 $ > 10 $
         self.assertTrue(sans_accord.chantrea_a_verifier)

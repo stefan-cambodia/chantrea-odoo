@@ -72,7 +72,11 @@ crédit au compte client, facturation par vente ou mensuelle, relevé de compte 
 - Un tarif pro utilisé pour un client qui ne l'a pas est signalé.
 - La dette et le retard d'un client pro ne sont plus chargés dans la caisse : elle demande au serveur si le crédit
   de la vente passe (`chantrea_situation_credit`), qui ne donne les montants qu'à un pharmacien ; hors ligne,
-  l'accord d'un pharmacien est demandé (R8). Assoupli au lot 30 : pour régler une dette, tout caissier voit les
+  l'accord d'un pharmacien est demandé (R8). Assoupli au lot 37 (D158, choix de l'utilisateur) : la caisse garde,
+  sans l'afficher, le crédit encore disponible et « facture en retard » de chaque client pro (`chantrea_credit_pos`,
+  rechargé toutes les 5 minutes) ; hors ligne, une vente dans ce disponible, diminué des ventes à crédit de la
+  session, passe sans accord (`regles_credit.js`, testé avec Node) ; au-delà, en retard, ou sur une autre erreur que
+  la coupure, accord du pharmacien. Le serveur revérifie à la réception. Assoupli au lot 30 : pour régler une dette, tout caissier voit les
   factures impayées du client choisi (numéro, pharmacie, échéance, reste) ; plafond et retard restent aux
   pharmaciens.
 - Le relevé de compte est réservé aux pharmaciens ; le niveau de relance n'est écrit que par la tâche planifiée.
@@ -84,11 +88,15 @@ tarif (Python) ; facture mensuelle, à chaque
 vente, relevé, relances ; tour dans Chrome (crédit refusé à un patient, tarif de la clinique, accord du
 pharmacien au-delà du plafond) ; règlements de dettes (lettrage à la clôture, facture d'une autre pharmacie,
 ventes pas encore facturées, droits, attaques signalées) et leur tour dans Chrome ; répartition du montant
-(`tests/reglement.test.mjs`, Node).
+(`tests/reglement.test.mjs`, Node) ; crédit hors ligne (lot 37) : `tests/test_hors_ligne_lot37.py`,
+`tests/credit.test.mjs` (Node) et tour `ChantreaClientsCreditHorsLigne`.
 
 ## Limites connues
 
 - Pas de règlement de dette hors ligne (les dettes sont lues au serveur) ni d'acompte au-delà du dû.
 - Un règlement annulé après la clôture (remboursement) se défait à la main dans la comptabilité.
-- Hors ligne, la dette est celle du chargement de la caisse.
+- Hors ligne, le crédit disponible est celui du dernier rechargement (5 minutes au plus), moins les ventes à
+  crédit de cette caisse : les ventes à crédit des autres caisses pendant la coupure restent inconnues (signalées
+  à la réception). Le disponible est lisible dans les données du navigateur par un caissier curieux (R8 affaibli,
+  accepté).
 - Dans une base existante, `scripts/mettre_a_jour.sh` (sans argument) installe ces modules s'ils sont dans la liste du profil.

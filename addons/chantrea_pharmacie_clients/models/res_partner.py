@@ -45,6 +45,10 @@ class ResPartner(models.Model):
     chantrea_retard_jours = fields.Integer(
         string="Days overdue", compute="_compute_chantrea_credit", groups=PHARMACIENS,
         help="Days since the due date of the oldest unpaid invoice (0: none overdue).")
+    # Crédit encore disponible, pour la caisse hors ligne seulement, jamais affiché (lot 37, D158 : R8 affaibli, accepté).
+    chantrea_credit_pos = fields.Json(
+        string="Credit available (till)", compute="_compute_chantrea_credit", groups="point_of_sale.group_pos_user",
+        help="Kept by the till for an outage: credit still available and invoice overdue, never shown.")
 
     def _chantrea_situations(self, sauf_commandes=None):
         """{partenaire commercial: (dette, jours de retard)} des clients pros autorisés au crédit."""
@@ -82,12 +86,21 @@ class ResPartner(models.Model):
     @api.depends("chantrea_client_pro", "chantrea_plafond_credit", "parent_id", "is_company")
     def _compute_chantrea_credit(self):
         situations = self._chantrea_situations()
+        retard_max = self.env.company.sudo().root_id.chantrea_credit_retard_max
         for partenaire in self:
             client = partenaire.commercial_partner_id
             dette, retard = situations.get(client, (0.0, 0))
             partenaire.chantrea_credit_autorise = client in situations
             partenaire.chantrea_dette = dette
             partenaire.chantrea_retard_jours = retard
+            partenaire.chantrea_credit_pos = client._chantrea_credit_pour_caisse(dette, retard, retard_max) \
+                if client in situations else False
+
+    def _chantrea_credit_pour_caisse(self, dette, retard, retard_max):
+        """Ce que la caisse garde pour une coupure (D158) : client, crédit encore disponible, facture en retard."""
+        self.ensure_one()
+        return {"client": self.id, "disponible": round(self.sudo().chantrea_plafond_credit - dette, 2),
+                "retard": bool(retard_max and retard > retard_max)}
 
     def chantrea_situation_credit(self, credit=0.0):
         """Pour la caisse (D68), au moment de la vente : le crédit « credit » passe-t-il ? Motifs de l'accord
@@ -132,4 +145,5 @@ class ResPartner(models.Model):
     @api.model
     def _load_pos_data_fields(self, config):
         return super()._load_pos_data_fields(config) + [
-            "chantrea_client_pro", "chantrea_tarif_id", "chantrea_plafond_credit", "chantrea_credit_autorise"]
+            "chantrea_client_pro", "chantrea_tarif_id", "chantrea_plafond_credit", "chantrea_credit_autorise",
+            "chantrea_credit_pos"]
