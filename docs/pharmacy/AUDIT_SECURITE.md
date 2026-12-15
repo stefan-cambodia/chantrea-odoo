@@ -357,8 +357,8 @@ lot » ; corrigé (test `test_paliers_suivants_valides_ensemble`).
 
 # Sixième audit — 15/12/2026 (lot 36, D153, D154)
 
-Résultat : 9 failles corrigées (S116 à S124), chacune couverte par un test ; deux risques résiduels (R18, R19)
-soumis à l'utilisateur.
+Résultat : 9 failles corrigées (S116 à S124), chacune couverte par un test ; deux risques résiduels (R18, R19),
+gardés par l'utilisateur le 15/12/2026.
 
 Périmètre : ce que le lot 34 a ajouté :
 - l'âge, la grossesse et l'allaitement du patient, et le contrôle du conseil refait par le serveur
@@ -431,9 +431,9 @@ Vérifié sans faille :
   pas refaits. Un caissier qui n'en met pas obtient le même résultat. Les contrôles servent à la vente faite au
   patient présent.
 
-## Risques résiduels (à trancher)
+## Risques résiduels (tranchés le 15/12/2026)
 
-| # | Gravité | Risque | Proposition |
+| # | Gravité | Risque | Décision |
 |---|---|---|---|
-| R18 | Faible | **Réponses de la caisse crues** (D149) : quand la fiche ne la connaît pas, le caissier enregistre la date de naissance que donne le patient, ou une grossesse ou un allaitement. Une date de naissance fausse (un enfant déclaré adulte) fait ensuite passer sans écart les médicaments à âge minimum, à chaque vente. Le changement est noté dans l'historique de la fiche avec son auteur. | Garder (c'est la réponse du patient au comptoir, tracée). Autre choix : la réponse de la caisse vaut pour la vente, et elle n'est gardée sur la fiche qu'une fois confirmée par un pharmacien. |
-| R19 | Faible | **Lot entier mis de côté** : plafonnée au stock (S119), une vraie commande prête peut encore mettre de côté tout un lot qui va périmer. Il sort du risque de péremption et du déstockage tant que la commande est prête. Elle est relancée après N jours, puis proposée à l'annulation après M jours (D100). | Garder (commande visible, relancée, montant demandé au patient). Autre choix : la réserve d'une commande pour laquelle l'annulation est proposée ne se déduit plus du risque ni du déstockage. |
+| R18 | Faible | **Réponses de la caisse crues** (D149) : quand la fiche ne la connaît pas, le caissier enregistre la date de naissance que donne le patient, ou une grossesse ou un allaitement. Une date de naissance fausse (un enfant déclaré adulte) fait ensuite passer sans écart les médicaments à âge minimum, à chaque vente. Le changement est noté dans l'historique de la fiche avec son auteur. | **Gardé (choix de l'utilisateur).** C'est la réponse du patient au comptoir, tracée dans l'historique de la fiche. |
+| R19 | Faible | **Lot entier mis de côté** : plafonnée au stock (S119), une vraie commande prête peut encore mettre de côté tout un lot qui va périmer. Il sort du risque de péremption et du déstockage tant que la commande est prête. Elle est relancée après N jours, puis proposée à l'annulation après M jours (D100). | **Gardé (choix de l'utilisateur).** Commande visible, relancée, montant demandé au patient. |
