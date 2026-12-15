@@ -354,3 +354,86 @@ lot » ; corrigé (test `test_paliers_suivants_valides_ensemble`).
 | R15 | Faible | **15 minutes de tolérance** (S107, comme S86) : une vente datée jusqu'à 15 minutes avant la fin d'une remise de déstockage, reçue juste après, passe sans écart. Sans tolérance, chaque vente faite pendant une coupure réseau de quelques secondes serait signalée. | **Gardé (choix de l'utilisateur).** 15 minutes, comme pour les ventes sans pharmacien (S86). |
 | R16 | Faible | **Client choisi à la caisse** : le caissier choisit le client de la vente ; il peut mettre un ami comme client de l'achat d'un autre, qui reçoit alors les points (au plus ce que la vente rapporte, S110). C'est le fonctionnement de toute caisse. | **Gardé (choix de l'utilisateur)**, sans alerte. |
 | R17 | Moyenne | **R7 revu** : la carte de fidélité reste modifiable par un caissier (droits natifs de `pos_loyalty` : écriture des points, assistant « Update balance ») ; S110 ne ferme que la voie de la caisse. Un caissier peut donc encore se créditer des points à la main, visibles seulement dans l'historique de la carte. | **Traité (choix de l'utilisateur : managers seulement).** Hors de la vente, dont les points sont plafonnés (S110), seuls un manager des pharmacies ou le serveur changent les points, le titulaire, le programme, le code, l'échéance d'une carte, en créent une avec des points, ou utilisent « Update balance » ; l'historique des cartes ne s'écrit plus qu'ainsi (un caissier ne le réécrit ni ne l'efface). Chaque changement de points à la main est noté dans l'historique avec son auteur (« Changed by hand by … ») ; l'assistant garde sa ligne avec le motif saisi. Le caissier garde la lecture et la vente (test `test_r17_carte_modifiee_par_un_manager_seulement`). |
+
+# Sixième audit — 15/12/2026 (lot 36, D153, D154)
+
+Résultat : 9 failles corrigées (S116 à S124), chacune couverte par un test ; deux risques résiduels (R18, R19)
+soumis à l'utilisateur.
+
+Périmètre : ce que le lot 34 a ajouté :
+- l'âge, la grossesse et l'allaitement du patient, et le contrôle du conseil refait par le serveur
+  (`chantrea_pharmacie_pos`) ;
+- l'accord d'un pharmacien pour un médicament contre-indiqué ;
+- le stock mis de côté pour les commandes à distance prêtes (`chantrea_pharmacie_pos`, `chantrea_pharmacie_distance`)
+  et ce qui le déduit : couverture, risque de péremption, équilibrage, déstockage ;
+- le lien du bot Telegram des pharmacies (`chantrea_pharmacie_alertes`).
+
+S'y ajoute une relecture des constats S1 à S115 contre le code du lot 34 (D154).
+
+## Méthode
+
+Même modèle d'attaque qu'aux audits précédents : un utilisateur connecté de n'importe quel rôle qui appelle
+n'importe quelle méthode publique par RPC, ou une caisse qui envoie une vente fabriquée à `sync_from_ui`. S'y ajoute
+**quiconque écrit au bot** depuis n'importe quel compte Telegram.
+
+1. **Lecture du code** par Claude seul, vérifiée contre le source d'Odoo 19. Un point s'y est vérifié : un assistant
+   (`TransientModel`) n'est réservé à son auteur par aucune règle implicite.
+2. **Un test par attaque** : `tests/test_audit_lot36.py` de `chantrea_pharmacie_pos`, `chantrea_pharmacie_distance`
+   et `chantrea_pharmacie_alertes` (tests `test_sNNN_…`), chacun vu en échec avant son correctif.
+3. **Relecture des anciens constats** (D154) : S1 à S115 relus contre le code du lot 34. Quatre ont été rouverts
+   par le lot 34 :
+   - S24 (données de santé réservées à la caisse) : contourné par le nouveau champ de la caisse (S116) ;
+   - S45 (lignes revérifiées à « prête ») : la quantité, sans plafond, sert maintenant au stock mis de côté (S119) ;
+   - S92 et S93 (destinataires des alertes) : le chat Telegram suit désormais le compte, plus la ligne (S118, S124).
+
+   Rien d'autre.
+
+Cause la plus fréquente : une donnée qui sert maintenant à **autre chose** qu'avant le lot 34. La quantité préparée
+déduit désormais le stock. Le chat Telegram est désormais celui du compte. Le lien est désormais gardé dans un
+assistant lisible par tous.
+
+## Constats
+
+| # | Gravité | Constat | État |
+|---|---|---|---|
+| S116 | Moyenne | **Âge, grossesse, allaitement lisibles par tout utilisateur interne** : le champ envoyé à la caisse n'avait pas de groupe. Un comptable ou un employé sans caisse lisait par RPC qui est enceinte ou allaite, parmi les patients qui ont donné leur consentement (S24 contourné). | Corrigé : lisible par les utilisateurs de la caisse seulement, comme l'historique des médicaments. |
+| S117 | Haute | **Lien Telegram d'un autre** : Odoo 19 ne réserve pas un assistant à son auteur. N'importe quel pharmacien, de n'importe quelle pharmacie, lisait par RPC les liens encore valables des autres. Il y avait ceux qu'ils avaient demandés et ceux préparés pour eux par un manager. Il ouvrait le lien sur son téléphone et recevait leurs alertes, y compris celles d'un manager de toutes les pharmacies. Il pouvait aussi réécrire un lien montré à la personne. | Corrigé : chacun ne lit que les liens qu'il a demandés ; l'assistant est écrit par le serveur seulement. |
+| S118 | Moyenne | **Lien préparé pour les alertes d'une autre pharmacie** : depuis le lot 34, le chat est celui du compte et reçoit les alertes de toutes ses lignes. Un manager de Phnom Penh préparait le lien d'une pharmacienne aussi destinataire à Siem Reap, l'ouvrait sur son propre téléphone et recevait les alertes de Siem Reap, qu'il ne gère pas. La personne n'était avertie qu'après coup. | Corrigé : un manager ne prépare le lien que d'une personne dont il gère toutes les lignes de destinataire ; sinon elle le fait depuis ses préférences. |
+| S119 | Moyenne | **Stock mis de côté sans plafond** : « prête » acceptait n'importe quelle quantité. Un caissier mettait de côté un milliard d'unités d'un lot. Le lot disparaissait de toutes les caisses de la pharmacie, du risque de péremption, de l'équilibrage et du déstockage, et la couverture devenait négative. | Corrigé : plafonné au stock du lot dans la pharmacie, moins ce qui est déjà mis de côté pour d'autres commandes. Une ligne sans lot ne met rien de côté. |
+| S120 | Faible | **Commande prête supprimée** par un manager : son stock mis de côté restait pour toujours. Le lot était retiré des caisses sans commande à retrouver. | Corrigé : libéré à la suppression. |
+| S121 | Faible | **Grossesse raccourcie à la caisse** : un caissier remplaçait le terme connu par aujourd'hui. La tâche l'effaçait le lendemain, et le médicament contre-indiqué passait ensuite sans accord ni écart. | Corrigé : un terme encore à venir ne se change que sur la fiche, comme une date de naissance connue ; l'allaitement ne se raccourcit pas à la caisse. |
+| S122 | Faible | **Accord d'un non-pharmacien** : quand le serveur ne vérifie pas les codes (réglage « non »), la caisse nommait n'importe quel employé, même le caissier lui-même ou un employé d'une autre pharmacie. Cela valait accord pour un médicament contre-indiqué. | Corrigé : il faut un pharmacien de la pharmacie (ou de sa société mère), comme pour les délivrances et les remises. |
+| S123 | Faible | **Consentement retiré** : âge, grossesse et allaitement restaient sur la fiche, alors que les allergies devaient être effacées d'abord. | Corrigé : même règle, le consentement ne se retire qu'une fois ces données effacées. |
+| S124 | Faible | **/stop sans effet sur un chat saisi à la main** avant le lot 34 : ce chat recevait toujours les alertes, et seul l'administrateur pouvait l'effacer (champ réservé). | Corrigé : /stop arrête aussi ce chat. |
+
+Vérifié sans faille :
+- **Accord pour un contre-indiqué** :
+  - jeton signé dans sa propre portée, lié à la vente (uuid) et à la liste des médicaments approuvés ;
+  - jeton jamais pris de la saisie, approbateur et liste figés une fois la vente payée ;
+  - l'approbateur ne vérifie pas la vente.
+- **Contrôles confirmés** d'une ligne payée : figés.
+- **Réponses de la caisse** :
+  - enregistrées seulement avec le consentement, auteur noté dans l'historique de la fiche ;
+  - date de naissance connue jamais remplacée, dates bornées.
+- **Stock mis de côté** :
+  - jamais écrit par un utilisateur, lu dans ses sociétés seulement ;
+  - remplacé, pas ajouté, à une nouvelle préparation ;
+  - libéré à la vente et à l'annulation ;
+  - une vente qui en prend est signalée et la commande avertie.
+- **Lien Telegram** :
+  - code de 24 octets aléatoires, gardé haché, valable 15 minutes, à usage unique ;
+  - chats privés seulement, codes faux comptés comme les messages des patients (30 par heure) ;
+  - un patient qui écrit « /start » n'est jamais lié au personnel ;
+  - compte archivé jamais lié ;
+  - chat jamais lu ni saisi à la main ;
+  - destinataire revu à chaque envoi (S93).
+- **Patient ajouté après coup** à une vente payée (S114 le permet pour facturer) : les contrôles du conseil ne sont
+  pas refaits. Un caissier qui n'en met pas obtient le même résultat. Les contrôles servent à la vente faite au
+  patient présent.
+
+## Risques résiduels (à trancher)
+
+| # | Gravité | Risque | Proposition |
+|---|---|---|---|
+| R18 | Faible | **Réponses de la caisse crues** (D149) : quand la fiche ne la connaît pas, le caissier enregistre la date de naissance que donne le patient, ou une grossesse ou un allaitement. Une date de naissance fausse (un enfant déclaré adulte) fait ensuite passer sans écart les médicaments à âge minimum, à chaque vente. Le changement est noté dans l'historique de la fiche avec son auteur. | Garder (c'est la réponse du patient au comptoir, tracée). Autre choix : la réponse de la caisse vaut pour la vente, et elle n'est gardée sur la fiche qu'une fois confirmée par un pharmacien. |
+| R19 | Faible | **Lot entier mis de côté** : plafonnée au stock (S119), une vraie commande prête peut encore mettre de côté tout un lot qui va périmer. Il sort du risque de péremption et du déstockage tant que la commande est prête. Elle est relancée après N jours, puis proposée à l'annulation après M jours (D100). | Garder (commande visible, relancée, montant demandé au patient). Autre choix : la réserve d'une commande pour laquelle l'annulation est proposée ne se déduit plus du risque ni du déstockage. |
