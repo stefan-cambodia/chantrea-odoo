@@ -354,15 +354,37 @@ class ChantreaCommandeDistance(models.Model):
 
     def _mettre_de_cote(self):
         """Lots de la préparation mis de côté jusqu'à la vente ou l'annulation (lot 34, D150) : la caisse ne les
-        propose plus aux autres ventes, le stock disponible les déduit."""
+        propose plus aux autres ventes, le stock disponible les déduit.
+
+        Jamais plus que le stock du lot dans la pharmacie, moins ce qui est déjà mis de côté pour d'autres commandes :
+        une quantité sans limite retirait le lot de toutes les caisses, du risque de péremption et de l'équilibrage,
+        et rendait la couverture négative (audit du lot 36, S119)."""
         self.ensure_one()
         Lot = self.env["stock.lot"].sudo()
+        Reserve = self.env["chantrea.stock.reserve"]
+        stock = self.pharmacie_id.sudo().warehouse_id.lot_stock_id
+        disponible = {}
         lignes = []
         for ligne in self.sudo().ligne_ids:
             lot = Lot.search([("product_id", "=", ligne.product_id.id), ("name", "=", ligne.lot_nom),
                               ("company_id", "in", [False, self.company_id.id])], limit=1) if ligne.lot_nom else Lot
-            lignes.append((ligne.product_id, lot, ligne.quantite))
-        self.env["chantrea.stock.reserve"]._reserver(self, self.pharmacie_id, lignes)
+            if not lot or not stock:
+                continue  # sans lot, rien n'est déduit (la caisse propose des lots)
+            if lot not in disponible:
+                en_stock = sum(self.env["stock.quant"].sudo().search(
+                    [("lot_id", "=", lot.id), ("location_id", "child_of", stock.id)]).mapped("quantity"))
+                ailleurs = Reserve._quantites(self.pharmacie_id, lot, sauf=(self._name, self.id)).get(
+                    (self.pharmacie_id.id, lot.id), 0.0)
+                disponible[lot] = max(en_stock - ailleurs, 0.0)
+            quantite = min(ligne.quantite, disponible[lot])
+            disponible[lot] -= quantite
+            lignes.append((ligne.product_id, lot, quantite))
+        Reserve._reserver(self, self.pharmacie_id, lignes)
+
+    def unlink(self):
+        # Stock mis de côté d'une commande supprimée : remis en vente (audit du lot 36, S120).
+        self.env["chantrea.stock.reserve"]._liberer(self)
+        return super().unlink()
 
     def _methode_khqr(self, config=None):
         """Moyen « KHQR en dollars » de la pharmacie (sur la caisse donnée si possible)."""

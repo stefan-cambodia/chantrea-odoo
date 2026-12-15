@@ -66,7 +66,9 @@ commande et demande le paiement ; le ticket est **vidé** (un ticket en brouillo
 session). **Lots mis de côté** (lot 34, D150) : dès « prête », les lots préparés sont réservés à la commande
 (`chantrea.stock.reserve`) ; la caisse ne les propose plus aux autres ventes (sauf au ticket de la remise), la
 couverture, le réapprovisionnement, l'équilibrage et le déstockage les déduisent. Libérés à la remise ou à
-l'annulation (relances comprises) ; une nouvelle préparation remplace la réserve. Une vente au comptoir reçue hors
+l'annulation (relances comprises) ou à la suppression de la commande ; une nouvelle préparation remplace la
+réserve. Jamais plus que le stock du lot dans la pharmacie, moins ce qui est déjà mis de côté pour d'autres
+commandes ; une ligne sans lot ne met rien de côté (audit du lot 36, S119, S120). Une vente au comptoir reçue hors
 ligne qui a pris un lot mis de côté passe, devient « à vérifier » (cause *Remote order*), et la commande reçoit une
 activité « Prepare … again ».
 
@@ -116,4 +118,5 @@ plus : remboursement à la caisse.
   paiement, remise, relances, droits), `tests/test_audit_lot20.py` (une attaque par test, D1 à D10),
   `tests/test_tours.py` (tour de caisse : préparation puis remise avec paiement KHQR repris),
   `tests/test_reserve.py` (lot 34 : lots mis de côté, déduits, libérés ; vente au comptoir qui en prend un),
+  `tests/test_audit_lot36.py` (sixième audit : réserve plafonnée au stock, libérée à la suppression),
   `tests/regles_distance.test.mjs` (Node).
