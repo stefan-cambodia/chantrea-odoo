@@ -9,7 +9,39 @@ import { ConnectionLostError } from "@web/core/network/rpc";
 import { makeAwaitable } from "@point_of_sale/app/utils/make_awaitable_dialog";
 import { SelectionPopup } from "@point_of_sale/app/components/popups/selection_popup/selection_popup";
 import { PaymentScreen } from "@point_of_sale/app/screens/payment_screen/payment_screen";
-import { partHorsLigne } from "@chantrea_pharmacie_tiers_payant/js/regles_tiers";
+import { PosStore } from "@point_of_sale/app/services/pos_store";
+import { partHorsLigne, plafondAnnuelHorsLigne } from "@chantrea_pharmacie_tiers_payant/js/regles_tiers";
+
+// Reste du plafond annuel de chaque carte (lot 37, D157) : chargé avec le patient, rechargé toutes les 5 minutes,
+// jamais affiché ; sert seulement hors ligne.
+patch(PosStore.prototype, {
+    chantreaDemandeInstantane() {
+        const demande = super.chantreaDemandeInstantane(...arguments);
+        demande.patients = this.models["res.partner"].filter((p) => p.chantrea_adhesions_pos?.length).map((p) => p.id);
+        return demande;
+    },
+
+    chantreaApresInstantane(instantane) {
+        super.chantreaApresInstantane(...arguments);
+        if (instantane.chantrea_restes_tiers) {
+            this.chantreaRestesTiers = instantane.chantrea_restes_tiers;
+        }
+    },
+
+    chantreaResteTiers(carte) {
+        const restes = this.chantreaRestesTiers;
+        return restes && String(carte.id) in restes ? restes[String(carte.id)] : carte.reste;
+    },
+
+    /** Parts de l'organisme des ventes payées sur cette carte que le reste ne compte pas encore. */
+    chantreaPrisSurCarte(carte) {
+        return this.chantreaVentesNonComptees(true)
+            .filter((order) => order.chantrea_carte === carte.id)
+            .flatMap((order) => order.payment_ids || [])
+            .filter((p) => p.payment_method_id?.chantrea_tiers_payant && !p.is_change)
+            .reduce((total, p) => total + (p.amount || 0), 0);
+    },
+});
 
 patch(PaymentScreen.prototype, {
     async addNewPaymentLine(paymentMethod) {
@@ -61,7 +93,17 @@ patch(PaymentScreen.prototype, {
             // Hors ligne : règles de l'organisme chargées avec la caisse, sans le plafond annuel.
             const tiers = this.pos.models["chantrea.tiers.payant"].get(carte.tiers_id);
             part = partHorsLigne(tiers, lignes, (id) => this.pos.models["product.product"].get(id));
-            part.motifs = [_t("Offline: the yearly limit is checked when the sale reaches the server.")];
+            const annuel = plafondAnnuelHorsLigne(
+                part.montant,
+                this.pos.chantreaResteTiers(carte),
+                this.pos.chantreaPrisSurCarte(carte)
+            );
+            part.montant = annuel.montant;
+            part.motifs = [
+                annuel.atteint
+                    ? _t("Offline: the yearly limit of this card is reached; the server checks it again.")
+                    : _t("Offline: the yearly limit is checked when the sale reaches the server."),
+            ];
         }
         const montant = order.currency.round(Math.min(part.montant, order.remainingDue));
         if (montant <= 0) {

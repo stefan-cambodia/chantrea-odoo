@@ -38,3 +38,13 @@ class TestToursTiersPayant(CaissePharmacieCase, HttpCase):
         prise = commande.chantrea_prise_ids
         self.assertEqual((prise.montant_tiers, prise.montant_attendu, prise.a_verifier), (0.8, 0.8, False))
         self.assertFalse(commande.chantrea_a_verifier, commande.chantrea_anomalie)
+
+    def test_plafond_annuel_hors_ligne(self):
+        """Lot 37 (D157) : hors ligne, la part de l'assureur s'arrête au reste du plafond annuel gardé par la caisse."""
+        self.carte.plafond_annuel = 1.0
+        self.start_tour(f"/pos/ui/{self.caisse.id}", "ChantreaTiersPayantHorsLigne", login="tour_tiers")
+        self.env.invalidate_all()  # écrit par le navigateur
+        commandes = self.caisse.current_session_id.order_ids.filtered(lambda o: o.state == "paid").sorted("id")
+        self.assertEqual(commandes.chantrea_prise_ids.sorted("id").mapped("montant_tiers"), [0.8, 0.2])
+        self.assertFalse(any(commandes.chantrea_prise_ids.mapped("a_verifier")))
+        self.assertEqual(self.carte.sudo().reste_annee, 0.0)

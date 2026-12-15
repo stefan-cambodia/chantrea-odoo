@@ -40,8 +40,9 @@ ajouté à l'installation et à chaque nouvelle caisse). Le patient choisi, ce m
 1. propose ses cartes valables (une seule : prise d'office) ;
 2. demande au serveur la part de l'organisme : lignes couvertes × taux, plafond de la vente, reste du plafond
    annuel ; elle est mise en paiement, le patient paie le reste par un autre moyen ;
-3. hors ligne : règles de l'organisme chargées avec la caisse (`regles_tiers.js`, testé avec Node), sans le
-   plafond annuel.
+3. hors ligne : règles de l'organisme chargées avec la caisse (`regles_tiers.js`, testé avec Node), et reste du
+   plafond annuel de la carte (lot 37, D157) : envoyé avec la carte (`chantrea_adhesions_pos`), rechargé toutes les
+   5 minutes, jamais affiché ; la part s'arrête à ce reste, diminué des parts des ventes de la session sur la carte.
 
 À la réception de la vente, le serveur enregistre la **prise en charge** (*Third-party sales*) et recalcule la
 part : plus grande que la part couverte, carte d'un autre patient, vente sans carte → vente signalée au
@@ -87,8 +88,10 @@ payée n'est reprise que pour le reste dû.
   retenue jusqu'à sa vérification.
 - Vente en tiers payant et à crédit : jamais facturée au patient, même avec la facturation « par vente » ; sa part
   à crédit reste une créance sur lui.
-- Le plafond annuel est vérifié à la vente quand la caisse est en ligne ; hors ligne, il l'est à la réception (vente
-  signalée s'il est dépassé).
+- Le plafond annuel est vérifié par le serveur à la vente quand la caisse est en ligne ; hors ligne, avec le reste
+  gardé par la caisse, et toujours à la réception (vente signalée s'il est dépassé, par exemple par une autre caisse
+  pendant la coupure). Le reste est lisible dans les données du navigateur par un caissier curieux (S61 affaibli,
+  accepté au lot 37) ; les dépenses et la photo de la carte restent aux pharmaciens.
 - Pas d'échange électronique avec les assureurs : le bordereau est un PDF envoyé par courriel.
 
 ## Tests
@@ -97,4 +100,5 @@ payée n'est reprise que pour le reste dû.
 prise en charge et contrôles ; créance sur l'organisme à la clôture, bordereau, paiement rapproché ; refus repris
 sur le patient ou en perte ; droits), `tests/test_audit_lot20.py` (une attaque par test, T1 à T10),
 `tests/test_tours.py` (tour de caisse : part de l'assureur mise en paiement),
-`tests/regles_tiers.test.mjs` (règle hors ligne).
+`tests/regles_tiers.test.mjs` (règle hors ligne), `tests/test_hors_ligne_lot37.py` et tour
+`ChantreaTiersPayantHorsLigne` (lot 37 : plafond annuel hors ligne).

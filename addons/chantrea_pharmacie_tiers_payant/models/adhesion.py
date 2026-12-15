@@ -105,6 +105,13 @@ class ChantreaAdhesion(models.Model):
             adhesion.consomme_annee = consomme
             adhesion.reste_annee = max(plafond - consomme, 0.0) if plafond else 0.0
 
+    def _reste_pour_caisse(self, annee):
+        """Reste du plafond annuel gardé par la caisse pour une coupure (lot 37, D157) : jamais affiché au caissier,
+        None sans plafond."""
+        self.ensure_one()
+        plafond = self._plafond()
+        return round(max(plafond - self._consomme(annee), 0.0), 2) if plafond else None
+
     def _valide_le(self, jour):
         self.ensure_one()
         return (self.active and self.tiers_id.active and (not self.date_debut or self.date_debut <= jour)
@@ -245,9 +252,11 @@ class ResPartner(models.Model):
         jour = fields.Date.context_today(self)
         for patient in self:
             cartes = patient.sudo().chantrea_adhesion_ids.filtered(lambda a: a._valide_le(jour))
+            # « reste » : plafond annuel restant, pour la caisse hors ligne seulement (D157, S61 affaibli, accepté).
             patient.chantrea_adhesions_pos = [{
                 "id": a.id, "tiers_id": a.tiers_id.id, "tiers": a.tiers_id.name, "numero": a.numero,
-                "fin": fields.Date.to_string(a.date_fin) if a.date_fin else False} for a in cartes] or False
+                "fin": fields.Date.to_string(a.date_fin) if a.date_fin else False,
+                "reste": a._reste_pour_caisse(jour.year)} for a in cartes] or False
 
     @api.model
     def _load_pos_data_fields(self, config):

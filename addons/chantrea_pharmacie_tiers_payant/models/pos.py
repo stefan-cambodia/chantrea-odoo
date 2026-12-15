@@ -48,6 +48,17 @@ class PosConfig(models.Model):
                 nommer_dans_les_langues(methode, "name", lambda env: env._("Third-party payer"))
             config.payment_method_ids |= methode
 
+    def chantrea_instantane_hors_ligne(self, demande):
+        """Reste du plafond annuel des cartes des patients chargés par la caisse (lot 37, D157), jamais affiché."""
+        resultat = super().chantrea_instantane_hors_ligne(demande)
+        ids = [int(p) for p in (demande or {}).get("patients") or [] if str(p).isdigit()]
+        patients = self.env["res.partner"].browse(ids).exists()._filtered_access("read")
+        jour = fields.Date.context_today(self)
+        resultat["chantrea_restes_tiers"] = {
+            str(carte.id): carte._reste_pour_caisse(jour.year)
+            for carte in patients.sudo().chantrea_adhesion_ids if carte._valide_le(jour)}
+        return resultat
+
 
 class ChantreaPharmacie(models.Model):
     _inherit = "chantrea.pharmacie"

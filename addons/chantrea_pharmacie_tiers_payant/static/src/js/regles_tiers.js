@@ -37,3 +37,22 @@ export function partHorsLigne(tiers, lignes, produit) {
     }
     return { montant: Math.round(montant * 100) / 100, base };
 }
+
+/**
+ * Plafond annuel hors ligne (lot 37, D157) : la part ne dépasse pas le reste chargé par la caisse (jamais affiché),
+ * diminué des parts de ses ventes que ce reste ne compte pas encore.
+ * @param {number} montant part calculée par partHorsLigne
+ * @param {number|null|undefined} reste reste du plafond annuel ; null ou absent : pas de plafond connu
+ * @param {number} pris parts des ventes de la caisse sur cette carte, pas encore comptées
+ * @returns {{montant: number, atteint: boolean}}
+ */
+export function plafondAnnuelHorsLigne(montant, reste, pris) {
+    if (reste === null || reste === undefined) {
+        return { montant, atteint: false };
+    }
+    const disponible = Math.max(reste - (pris || 0), 0);
+    if (montant > disponible + 0.000001) {
+        return { montant: Math.round(disponible * 100) / 100, atteint: true };
+    }
+    return { montant, atteint: false };
+}

@@ -25,3 +25,14 @@ test("part du tiers hors ligne : médicaments, ordonnance, classes exclues, plaf
     assert.equal(partHorsLigne({ ...tiers, medicaments_seulement: false }, lignes, produit).montant, 2.4);
     assert.equal(partHorsLigne(undefined, lignes, produit).montant, 0);
 });
+
+// Lot 37 (D157) : plafond annuel hors ligne, reste caché chargé par la caisse.
+const { plafondAnnuelHorsLigne } = await import("data:text/javascript," + encodeURIComponent(source));
+
+test("plafond annuel hors ligne : reste diminué des ventes de la session", () => {
+    assert.deepEqual(plafondAnnuelHorsLigne(5, null, 0), { montant: 5, atteint: false }, "pas de plafond");
+    assert.deepEqual(plafondAnnuelHorsLigne(5, undefined, 0), { montant: 5, atteint: false }, "caisse ancienne");
+    assert.deepEqual(plafondAnnuelHorsLigne(5, 20, 10), { montant: 5, atteint: false });
+    assert.deepEqual(plafondAnnuelHorsLigne(5, 20, 17.5), { montant: 2.5, atteint: true });
+    assert.deepEqual(plafondAnnuelHorsLigne(5, 20, 30), { montant: 0, atteint: true }, "jamais négatif");
+});
