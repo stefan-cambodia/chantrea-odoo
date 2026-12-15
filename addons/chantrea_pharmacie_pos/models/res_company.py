@@ -32,6 +32,10 @@ class ResCompany(models.Model):
         string="Narcotics: prescription always required", default=True,
         help="Narcotics and psychotropics always need a prescription approved by a pharmacist, "
              "whatever the setting for prescription-only medicines.")
+    chantrea_ordonnance_reprise_max = fields.Integer(
+        string="Medicines on one prescription without a new approval", default=3,
+        help="In a sale, a further medicine added to a prescription already entered needs the pharmacist's "
+             "approval again beyond this number; a narcotic always does (D159). 0: no limit for other medicines.")
     chantrea_validation_serveur = fields.Selection(
         MODES_VALIDATION, string="Pharmacist approval", default="en_ligne", required=True,
         help="Prescriptions and exceptions are approved with the pharmacist's validation code, checked by "
@@ -65,6 +69,7 @@ class ResCompany(models.Model):
             "chantrea_police_ticket",
             "chantrea_ordonnance_mode",
             "chantrea_stupefiant_ordonnance",
+            "chantrea_ordonnance_reprise_max",
             "chantrea_pin_pharmacien_connecte",
             "chantrea_validation_serveur",
             "chantrea_remise_max",

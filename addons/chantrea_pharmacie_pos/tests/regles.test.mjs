@@ -224,3 +224,41 @@ test("clés des contrôles confirmés et médicaments approuvés (D149)", () => 
     assert.equal(produitsApprouves("", [12, 3]), "3|12");
     assert.equal(produitsApprouves("3|12", [5, 12]), "3|5|12");
 });
+
+// Lot 37 : caisse hors ligne plus juste (D156, D159).
+const { deduireVentes, accordPourReprise, cleOrdonnance } = await import(
+    "data:text/javascript," + encodeURIComponent(source)
+);
+
+test("stock hors ligne : ventes payées pas encore comptées déduites, retours rendus (D156)", () => {
+    const lots = [
+        { name: "A", product_qty: 5 },
+        { name: "B", product_qty: 2 },
+        { name: "C", product_qty: 1 },
+    ];
+    const resultat = deduireVentes(lots, { A: 3, B: 4, C: -2 });
+    assert.deepEqual(resultat.map((l) => l.product_qty), [2, 0, 3]);
+    assert.equal(lots[0].product_qty, 5, "l'instantané n'est pas modifié");
+    assert.deepEqual(lotsDisponibles(resultat, {}, maintenant).map((l) => l.name), ["A", "C"], "B épuisé, plus proposé");
+});
+
+test("même ordonnance : nouvel accord pour un stupéfiant ou au-delà du seuil (D159)", () => {
+    const base = { stupefiant: false, stupefiantDejaSurOrdonnance: false, lignesSurOrdonnance: 1, seuil: 3 };
+    assert.equal(accordPourReprise(base), null);
+    assert.equal(accordPourReprise({ ...base, lignesSurOrdonnance: 2 }), null, "troisième médicament : sans accord");
+    assert.equal(accordPourReprise({ ...base, lignesSurOrdonnance: 3 }), "seuil", "quatrième : accord");
+    assert.equal(accordPourReprise({ ...base, stupefiant: true }), "stupefiant");
+    assert.equal(accordPourReprise({ ...base, stupefiantDejaSurOrdonnance: true }), "stupefiant");
+    assert.equal(accordPourReprise({ ...base, lignesSurOrdonnance: 30, seuil: 0 }), null, "0 : pas de limite");
+});
+
+test("clé d'une ordonnance : casse et espaces près, date du serveur ou de la caisse", () => {
+    const a = cleOrdonnance({ numero_ordonnance: " rx-1 ", prescripteur_nom: "DR  Chan", date_ordonnance: "2026-12-01" });
+    const b = cleOrdonnance({
+        numero_ordonnance: "RX-1",
+        prescripteur_nom: "Dr Chan",
+        date_ordonnance: { toISODate: () => "2026-12-01" },
+    });
+    assert.equal(a, b);
+    assert.notEqual(a, cleOrdonnance({ numero_ordonnance: "RX-1", prescripteur_nom: "Dr Sok", date_ordonnance: "2026-12-01" }));
+});

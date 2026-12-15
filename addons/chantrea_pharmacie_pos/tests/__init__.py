@@ -10,3 +10,4 @@ from . import test_audit_lot31
 from . import test_audit_lot33
 from . import test_conseil_patient
 from . import test_audit_lot36
+from . import test_hors_ligne_lot37

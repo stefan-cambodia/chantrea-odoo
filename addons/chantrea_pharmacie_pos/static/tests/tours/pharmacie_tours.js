@@ -108,6 +108,12 @@ registry.category("web_tour.tours").add("ChantreaPharmacieVenteOrdonnance", {
                 content: "même ordonnance proposée",
                 trigger: ".chantrea-delivrance-dialog #chantrea_reprise:has(option:contains(RX-TOUR-1))",
             },
+            // Stupéfiant sur une ordonnance déjà saisie : le pharmacien approuve à nouveau (lot 37, D159).
+            {
+                content: "nouvel accord demandé",
+                trigger: ".chantrea-delivrance-dialog .chantrea-reprise-accord:contains(approves again)",
+            },
+            saisir("chantrea_pin", "135790"),
             approuver(),
             {
                 content: "diazépam sur la même ordonnance",
@@ -563,5 +569,28 @@ registry.category("web_tour.tours").add("ChantreaPharmacieTicketAbandonne", {
                 ["chantrea_abandon", "=", true],
                 ["state", "=", "cancel"],
             ]),
+        ].flat(),
+});
+
+// --- Caisse hors ligne plus juste (lot 37, D156) ---------------------------------------------------------------
+/** Deux ventes pendant une coupure : la seconde ne reprend pas le lot que la première a vidé. */
+registry.category("web_tour.tours").add("ChantreaPharmacieStockHorsLigne", {
+    steps: () =>
+        [
+            ouvrir(),
+            OfflineUtil.setOfflineMode(),
+            ProductScreen.clickDisplayedProduct("Paracetamol 500 mg (test)"),
+            lotDeLaLigne("Paracetamol 500 mg (test)", "PROCHE"),
+            ProductScreen.clickNumpad("3", "0"),
+            ProductScreen.selectedOrderlineHas("Paracetamol 500 mg (test)", "30"),
+            payerEnEspeces(),
+            // Première vente envoyée sans réseau : Odoo prévient une fois par session.
+            Dialog.confirm("Continue with limited functionality"),
+            ReceiptScreen.clickNextOrder(),
+            ProductScreen.clickDisplayedProduct("Paracetamol 500 mg (test)"),
+            lotDeLaLigne("Paracetamol 500 mg (test)", "LOIN"),
+            payerEnEspeces(),
+            OfflineUtil.setOnlineMode(),
+            attendreLaSynchronisation("pos.order", [["lines.pack_lot_ids.lot_name", "ilike", "LOIN"]]),
         ].flat(),
 });

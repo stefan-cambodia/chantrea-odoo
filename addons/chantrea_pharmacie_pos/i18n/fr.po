@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 22:27+0000\n"
+"POT-Creation-Date: 2026-12-15 03:57+0000\n"
 "PO-Revision-Date: 2026-11-30 08:06+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -75,6 +75,12 @@ msgstr "%(product)s : contre-indiqué pour ce patient (%(what)s), vendu sans l'a
 #: code:addons/chantrea_pharmacie_pos/models/pos_order.py:0
 msgid "%(product)s: lot %(lot)s is recalled. Tell the customer to bring it back."
 msgstr "%(product)s : le lot %(lot)s est rappelé. Demandez au client de le rapporter."
+
+#. module: chantrea_pharmacie_pos
+#. odoo-python
+#: code:addons/chantrea_pharmacie_pos/models/pos_order.py:0
+msgid "%(product)s: lot %(lot)s sold beyond the pharmacy's stock (%(missing)s missing)."
+msgstr "%(product)s : lot %(lot)s vendu au-delà du stock de la pharmacie (%(missing)s manquant(s))."
 
 #. module: chantrea_pharmacie_pos
 #. odoo-python
@@ -229,6 +235,11 @@ msgid "A dispensing with this uuid already exists."
 msgstr "Une délivrance avec cet uuid existe déjà."
 
 #. module: chantrea_pharmacie_pos
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_pos.res_config_settings_view_form
+msgid "A further medicine on a prescription already entered in the sale: the pharmacist approves again for a narcotic, or beyond this number of medicines."
+msgstr "Un médicament de plus sur une ordonnance déjà saisie dans la vente : le pharmacien approuve à nouveau pour un stupéfiant, ou au-delà de ce nombre de médicaments."
+
+#. module: chantrea_pharmacie_pos
 #: model:ir.model.fields,help:chantrea_pharmacie_pos.field_pos_config__chantrea_remise_max model:ir.model.fields,help:chantrea_pharmacie_pos.field_res_company__chantrea_remise_max model:ir.model.fields,help:chantrea_pharmacie_pos.field_res_config_settings__chantrea_remise_max
 msgid "A larger discount on a line needs the approval of a pharmacist at the till. 0: no control."
 msgstr "Une remise plus forte sur une ligne demande l'accord d'un pharmacien à la caisse. 0 : pas de contrôle."
@@ -351,6 +362,12 @@ msgstr "Allergie"
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_product_product__chantrea_cles_allergie model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_product_template__chantrea_cles_allergie
 msgid "Allergy keys (till)"
 msgstr "Clés d'allergie (caisse)"
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/js/delivrance_dialog.js:0
+msgid "Already %s medicines on this prescription: the pharmacist approves again."
+msgstr "Déjà %s médicaments sur cette ordonnance : le pharmacien approuve à nouveau."
 
 #. module: chantrea_pharmacie_pos
 #: model:ir.model.fields.selection,name:chantrea_pharmacie_pos.selection__res_company__chantrea_validation_serveur__toujours
@@ -1063,6 +1080,11 @@ msgid "In Cambodia prescriptions are often not presented: by default the till of
 msgstr "Au Cambodge, l'ordonnance n'est souvent pas présentée : par défaut, la caisse propose de l'enregistrer, sans bloquer la vente."
 
 #. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,help:chantrea_pharmacie_pos.field_pos_config__chantrea_ordonnance_reprise_max model:ir.model.fields,help:chantrea_pharmacie_pos.field_res_company__chantrea_ordonnance_reprise_max model:ir.model.fields,help:chantrea_pharmacie_pos.field_res_config_settings__chantrea_ordonnance_reprise_max
+msgid "In a sale, a further medicine added to a prescription already entered needs the pharmacist's approval again beyond this number; a narcotic always does (D159). 0: no limit for other medicines."
+msgstr "Dans une vente, un médicament de plus ajouté à une ordonnance déjà saisie demande à nouveau l'accord du pharmacien au-delà de ce nombre ; un stupéfiant toujours (D159). 0 : pas de limite pour les autres médicaments."
+
+#. module: chantrea_pharmacie_pos
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_order__chantrea_impliques_ids
 msgid "Involved users"
 msgstr "Utilisateurs impliqués"
@@ -1245,6 +1267,11 @@ msgid "Medicines of the last 30 days (till)"
 msgstr "Médicaments des 30 derniers jours (caisse)"
 
 #. module: chantrea_pharmacie_pos
+#: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_pos_config__chantrea_ordonnance_reprise_max model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_res_company__chantrea_ordonnance_reprise_max model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_res_config_settings__chantrea_ordonnance_reprise_max
+msgid "Medicines on one prescription without a new approval"
+msgstr "Médicaments sur une ordonnance sans nouvel accord"
+
+#. module: chantrea_pharmacie_pos
 #: model:ir.model.fields,help:chantrea_pharmacie_pos.field_res_partner__chantrea_medicaments_recents model:ir.model.fields,help:chantrea_pharmacie_pos.field_res_users__chantrea_medicaments_recents
 msgid "Medicines sold to this patient in the last 30 days: the till checks drug interactions with them."
 msgstr "Médicaments vendus à ce patient ces 30 derniers jours : la caisse vérifie les interactions avec eux."
@@ -1269,6 +1296,12 @@ msgstr "Matin"
 #: model:ir.model.fields,help:chantrea_pharmacie_pos.field_pos_config__chantrea_pharmacie_nom
 msgid "Name of the pharmacy in English, as on the licence."
 msgstr "Nom de la pharmacie en anglais, comme sur la licence."
+
+#. module: chantrea_pharmacie_pos
+#. odoo-javascript
+#: code:addons/chantrea_pharmacie_pos/static/src/js/delivrance_dialog.js:0
+msgid "Narcotic or psychotropic on this prescription: the pharmacist approves again."
+msgstr "Stupéfiant ou psychotrope sur cette ordonnance : le pharmacien approuve à nouveau."
 
 #. module: chantrea_pharmacie_pos
 #: model:ir.model.fields,help:chantrea_pharmacie_pos.field_pos_config__chantrea_stupefiant_ordonnance model:ir.model.fields,help:chantrea_pharmacie_pos.field_res_company__chantrea_stupefiant_ordonnance model:ir.model.fields,help:chantrea_pharmacie_pos.field_res_config_settings__chantrea_stupefiant_ordonnance
@@ -1454,6 +1487,12 @@ msgstr "Seul le pharmacien responsable de %(pharmacy)s ou un manager vérifie la
 #: code:addons/chantrea_pharmacie_pos/models/hr_employee.py:0
 msgid "Only till users can check a pharmacist's code."
 msgstr "Seuls les utilisateurs de la caisse peuvent vérifier le code d'un pharmacien."
+
+#. module: chantrea_pharmacie_pos
+#. odoo-python
+#: code:addons/chantrea_pharmacie_pos/models/pos_config.py:0
+msgid "Only till users can reload the data of a till."
+msgstr "Seuls les utilisateurs de la caisse peuvent recharger les données d'une caisse."
 
 #. module: chantrea_pharmacie_pos
 #. odoo-python
@@ -1648,6 +1687,18 @@ msgstr "Prescripteur"
 #: code:addons/chantrea_pharmacie_pos/static/src/js/delivrance_dialog.js:0 code:addons/chantrea_pharmacie_pos/static/src/xml/delivrance.xml:0 model:ir.model.fields.selection,name:chantrea_pharmacie_pos.selection__chantrea_delivrance__type__ordonnance
 msgid "Prescription"
 msgstr "Ordonnance"
+
+#. module: chantrea_pharmacie_pos
+#. odoo-python
+#: code:addons/chantrea_pharmacie_pos/models/pos_order.py:0
+msgid "Prescription %(number)s: %(products)s (narcotic or psychotropic) shares one pharmacist's approval with other medicines."
+msgstr "Ordonnance %(number)s : %(products)s (stupéfiant ou psychotrope) partage l'accord d'un pharmacien avec d'autres médicaments."
+
+#. module: chantrea_pharmacie_pos
+#. odoo-python
+#: code:addons/chantrea_pharmacie_pos/models/pos_order.py:0
+msgid "Prescription %(number)s: medicines added without the pharmacist approving again (more than %(limit)s on one approval)."
+msgstr "Ordonnance %(number)s : médicaments ajoutés sans nouvel accord du pharmacien (plus de %(limit)s sur un même accord)."
 
 #. module: chantrea_pharmacie_pos
 #. odoo-python
@@ -1919,6 +1970,11 @@ msgstr "Ventes à vérifier"
 #: model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_res_company__chantrea_verification_delai model:ir.model.fields,field_description:chantrea_pharmacie_pos.field_res_config_settings__chantrea_verification_delai
 msgid "Sales to check: late after (days)"
 msgstr "Ventes à vérifier : en retard après (jours)"
+
+#. module: chantrea_pharmacie_pos
+#: model_terms:ir.ui.view,arch_db:chantrea_pharmacie_pos.res_config_settings_view_form
+msgid "Same prescription"
+msgstr "Même ordonnance"
 
 #. module: chantrea_pharmacie_pos
 #. odoo-javascript

@@ -39,6 +39,45 @@ export function lotsDisponibles(lots, utilises, maintenant) {
 }
 
 /**
+ * Stock des lots diminué des ventes payées que le stock lu ne compte pas encore (lot 37, D156) : vendues hors
+ * ligne, ou reçues par le serveur après l'instantané. Un retour (quantité négative) rend la boîte au lot.
+ * @param {Array<{name: string, product_qty: number}>} lots
+ * @param {Object<string, number>} vendus quantité vendue par nom de lot
+ * @returns {Array} copies des lots, quantités jamais négatives
+ */
+export function deduireVentes(lots, vendus) {
+    return lots.map((lot) => ({
+        ...lot,
+        product_qty: Math.max((lot.product_qty || 0) - (vendus[lot.name] || 0), 0),
+    }));
+}
+
+/**
+ * Reprise d'une ordonnance déjà saisie dans la vente (lot 37, D159) : faut-il un nouvel accord du pharmacien ?
+ * Oui pour un stupéfiant (ajouté, ou déjà sur cette ordonnance), ou si l'ordonnance porte déjà « seuil »
+ * médicaments ou plus (0 : pas de limite).
+ * @param {{stupefiant: boolean, stupefiantDejaSurOrdonnance: boolean, lignesSurOrdonnance: number, seuil: number}} r
+ * @returns {string|null} « stupefiant », « seuil » ou null
+ */
+export function accordPourReprise({ stupefiant, stupefiantDejaSurOrdonnance, lignesSurOrdonnance, seuil }) {
+    if (stupefiant || stupefiantDejaSurOrdonnance) {
+        return "stupefiant";
+    }
+    if (seuil > 0 && lignesSurOrdonnance >= seuil) {
+        return "seuil";
+    }
+    return null;
+}
+
+/** Clé d'une ordonnance : n°, prescripteur et date, casse et espaces près (comme le registre). */
+export function cleOrdonnance(delivrance) {
+    const normal = (texte) => String(texte || "").split(/\s+/).filter(Boolean).join(" ").toLowerCase();
+    const date = delivrance.date_ordonnance;
+    const jour = date?.toISODate ? date.toISODate() : String(date || "").slice(0, 10);
+    return [normal(delivrance.numero_ordonnance), normal(delivrance.prescripteur_nom), jour].join("|");
+}
+
+/**
  * Répartition d'une ligne sur les lots quand son lot n'en a plus assez : le lot de la ligne d'abord
  * (choisi à la caisse), puis les suivants dans l'ordre FEFO. Ce qui dépasse tout le stock reste sur le
  * lot de la ligne (la vente n'est jamais bloquée, D10 ; écart corrigé par un inventaire).

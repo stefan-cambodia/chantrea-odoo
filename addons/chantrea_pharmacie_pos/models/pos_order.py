@@ -1,6 +1,7 @@
 import hmac
 import json
 import logging
+from collections import defaultdict
 from contextvars import ContextVar
 from datetime import timedelta
 
@@ -363,6 +364,11 @@ class PosOrder(models.Model):
                 if lot.chantrea_rappele:
                     ajouter("lot", self.env._("%(product)s: lot %(lot)s is recalled. Tell the customer to bring "
                                                 "it back.", product=nom, lot=nom_lot))
+        # Lot 37 : lot vendu au-delà du stock (caisse hors ligne, D156) ; ordonnance reprise sans accord (D159).
+        for texte in self._chantrea_lots_au_dela_du_stock():
+            ajouter("lot", texte)
+        for texte in self._chantrea_reprises_sans_accord():
+            ajouter("delivrance", texte)
         # Conseil au comptoir (lot 34, D149, D151) : interactions avec l'historique du patient et contre-indications
         # à son âge, sa grossesse, son allaitement, confirmées à la caisse.
         for texte in self._chantrea_ecarts_conseil():
@@ -392,6 +398,77 @@ class PosOrder(models.Model):
                                         name=self.chantrea_accord_employe_id.name,
                                         approved=self.chantrea_accord_plafond or "?"))
         return anomalies
+
+    def _chantrea_lots_au_dela_du_stock(self):
+        """Lots vendus au-delà du stock de la caisse (D156) : vendus aussi par une autre caisse pendant une coupure,
+        ou saisis à la main. La vente passe (D10), le stock devient négatif ; elle est signalée."""
+        self.ensure_one()
+        emplacement = self.config_id.picking_type_id.default_location_src_id
+        lignes = self.lines.filtered(lambda l: l.qty > 0 and l.pack_lot_ids and l.product_id.chantrea_medicament)
+        if not emplacement or not lignes:
+            return []
+        Lot = self.env["stock.lot"].sudo()
+        vendus = defaultdict(float)
+        for ligne in lignes:
+            noms = [nom for nom in ligne.pack_lot_ids.mapped("lot_name") if nom]
+            for nom in noms:
+                # Lot de cette pharmacie (ou commun) : une autre pharmacie peut avoir un lot du même nom.
+                trouves = Lot.search([("product_id", "=", ligne.product_id.id), ("name", "=", nom),
+                                      ("company_id", "in", [False, self.company_id.id])])
+                lot = (trouves.filtered(lambda l: l.company_id == self.company_id) or trouves)[:1]
+                if lot:
+                    vendus[lot] += ligne.qty / len(noms)
+        if not vendus:
+            return []
+        en_stock = dict(self.env["stock.quant"].sudo()._read_group(
+            [("lot_id", "in", [lot.id for lot in vendus]), ("location_id", "child_of", emplacement.id)],
+            ["lot_id"], ["quantity:sum"]))
+        # Sortie de stock faite à la réception (sinon à la clôture) : déjà déduite du stock lu.
+        sortie_faite = any(p.state == "done" for p in self.sudo().picking_ids)
+        textes = []
+        for lot, quantite in vendus.items():
+            stock = en_stock.get(lot, 0.0)
+            reste = stock if sortie_faite else stock - quantite
+            if reste < -1e-6:
+                textes.append(self.env._("%(product)s: lot %(lot)s sold beyond the pharmacy's stock (%(missing)s "
+                                         "missing).", product=lot.product_id.display_name, lot=lot.name,
+                                         missing=round(min(-reste, quantite), 2)))
+        return textes
+
+    def _chantrea_reprises_sans_accord(self):
+        """Médicaments ajoutés à une ordonnance déjà saisie dans la vente sans nouvel accord du pharmacien (D159) :
+        par ordonnance (n°, prescripteur, date), une seule saisie couvre plusieurs médicaments, au plus le seuil
+        réglé et jamais un stupéfiant ; chaque médicament en plus a sa saisie, approuvée par un pharmacien."""
+        self.ensure_one()
+        seuil = self.company_id.chantrea_ordonnance_reprise_max
+
+        def normal(texte):
+            return " ".join((texte or "").split()).lower()
+
+        groupes = defaultdict(lambda: defaultdict(lambda: self.env["pos.order.line"]))
+        for ligne in self.lines.filtered(lambda l: l.qty > 0 and l.chantrea_delivrance_id.type == "ordonnance"):
+            delivrance = ligne.chantrea_delivrance_id
+            cle = (normal(delivrance.numero_ordonnance), normal(delivrance.prescripteur_nom), delivrance.date_ordonnance)
+            groupes[cle][delivrance] |= ligne
+        textes = []
+        for par_saisie in groupes.values():
+            partagees = [lignes for lignes in par_saisie.values() if len(lignes) > 1]
+            if not partagees:
+                continue
+            numero = next(iter(par_saisie)).numero_ordonnance or "?"
+            for lignes in partagees:
+                stupefiants = lignes.filtered(lambda l: l.product_id.chantrea_delivrance == "stupefiant")
+                if stupefiants:
+                    textes.append(self.env._(
+                        "Prescription %(number)s: %(products)s (narcotic or psychotropic) shares one pharmacist's "
+                        "approval with other medicines.", number=numero,
+                        products=", ".join(stupefiants.product_id.mapped("display_name"))))
+            plus = max(len(lignes) for lignes in partagees)
+            if seuil and (plus > seuil or len(partagees) > 1):
+                textes.append(self.env._(
+                    "Prescription %(number)s: medicines added without the pharmacist approving again (more than "
+                    "%(limit)s on one approval).", number=numero, limit=seuil))
+        return textes
 
     def _chantrea_prix_baisses(self):
         """[(ligne, prix du tarif)] des lignes vendues sous le prix du tarif de la vente (0,5 % de marge)."""

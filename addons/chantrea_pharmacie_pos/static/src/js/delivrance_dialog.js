@@ -51,6 +51,8 @@ export class DelivranceDialog extends Component {
         produit: String,
         delivrance: String, // « ordonnance » ou « stupefiant »
         existantes: Array, // délivrances « ordonnance » déjà saisies sur la commande
+        // {uuid: {lignes, motif}} : reprise d'une ordonnance avec nouvel accord (« stupefiant », « seuil ») ou sans
+        reprises: { type: Object, optional: true },
         pharmaciens: Array, // employés pharmaciens chargés par la caisse
         pharmacienConnecte: { optional: true }, // employé pharmacien connecté à la caisse, ou null
         facultative: { type: Boolean, optional: true }, // ordonnance facultative : vente possible sans
@@ -95,6 +97,20 @@ export class DelivranceDialog extends Component {
             this.state.horsLigne ||
             (this.mode === "en_ligne" && pharmacien && !pharmacien.chantrea_code_validation_defini)
         );
+    }
+
+    /** Motif d'un nouvel accord pour reprendre l'ordonnance choisie (D159), ou null. */
+    get accordReprise() {
+        return (this.state.reprise && this.props.reprises?.[this.state.reprise]) || null;
+    }
+    get texteAccordReprise() {
+        const reprise = this.accordReprise;
+        if (!reprise?.motif) {
+            return "";
+        }
+        return reprise.motif === "stupefiant"
+            ? _t("Narcotic or psychotropic on this prescription: the pharmacist approves again.")
+            : _t("Already %s medicines on this prescription: the pharmacist approves again.", reprise.lignes);
     }
 
     get titre() {
@@ -190,7 +206,29 @@ export class DelivranceDialog extends Component {
         }
         if (this.state.reprise) {
             const existante = this.props.existantes.find((d) => d.uuid === this.state.reprise);
-            this.props.getPayload({ existante });
+            if (!this.accordReprise?.motif) {
+                this.props.getPayload({ existante });
+                this.props.close();
+                return;
+            }
+            // Nouvel accord (D159) : jeton lié à la nouvelle saisie de cette ordonnance.
+            const pharmacien = this.pharmacien;
+            const erreurs = [];
+            let jeton = false;
+            if (!pharmacien) {
+                erreurs.push(_t("Choose the pharmacist who approves."));
+            } else {
+                const verification = await this.verifierPharmacien(pharmacien);
+                if (verification.erreur) {
+                    erreurs.push(verification.erreur);
+                }
+                jeton = verification.jeton || false;
+            }
+            this.state.erreurs = erreurs;
+            if (erreurs.length) {
+                return;
+            }
+            this.props.getPayload({ existante, reprise: { uuid: this.uuid, jeton_validation: jeton }, pharmacien });
             this.props.close();
             return;
         }

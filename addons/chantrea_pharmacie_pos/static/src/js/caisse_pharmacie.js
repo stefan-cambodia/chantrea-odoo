@@ -18,6 +18,9 @@ import {
     allergiesConcernees,
     besoinAccord,
     accordCouvre,
+    accordPourReprise,
+    cleOrdonnance,
+    deduireVentes,
     plafondAccord,
     ajouterCles,
     controleVisa,
@@ -28,6 +31,9 @@ import {
 } from "@chantrea_pharmacie_pos/js/regles";
 
 const { DateTime } = luxon;
+
+// Instantané du stock (et des montants cachés des autres modules) rechargé tant que la caisse est en ligne (D156).
+const INSTANTANE_INTERVALLE = 5 * 60 * 1000;
 
 /** Ce que la caisse demande pour ce médicament (réglages de la société, D33). */
 export function exigence(config, modele) {
@@ -83,30 +89,130 @@ patch(PosStore.prototype, {
         return utilises;
     },
 
+    async afterProcessServerData() {
+        const resultat = await super.afterProcessServerData(...arguments);
+        // Ventes reçues par le serveur depuis le dernier instantané : il ne les compte pas encore (D156).
+        this.chantreaEnvoyeesDepuisInstantane = new Set();
+        if (this.chantreaPharmacie) {
+            setInterval(() => this.chantreaRechargerInstantane(), INSTANTANE_INTERVALLE);
+        }
+        return resultat;
+    },
+
+    postSyncAllOrders(orders) {
+        const resultat = super.postSyncAllOrders(...arguments);
+        for (const order of orders || []) {
+            if (order?.uuid && order.finalized) {
+                this.chantreaEnvoyeesDepuisInstantane?.add(order.uuid);
+            }
+        }
+        return resultat;
+    },
+
+    /** Ce que la caisse demande au serveur toutes les 5 minutes (étendu par les autres modules). */
+    chantreaDemandeInstantane() {
+        const produits = this.models["product.product"]
+            .filter((p) => p.product_tmpl_id?.chantrea_medicament || p.product_tmpl_id?.tracking === "lot")
+            .map((p) => p.id);
+        const lots = (this.models["stock.lot"]?.getAll() || []).map((lot) => lot.id).filter((id) => typeof id === "number");
+        return { produits, lots };
+    },
+
+    /** Instantané du serveur, en ligne seulement : stock des lots (ventes des autres caisses, réceptions, transferts,
+     *  lots mis de côté, rappels) ; les autres modules y lisent leurs montants. */
+    async chantreaRechargerInstantane() {
+        if (this.data.network?.offline) {
+            return false;
+        }
+        const avant = new Set(this.chantreaEnvoyeesDepuisInstantane);
+        let instantane;
+        try {
+            instantane = await this.data.call("pos.config", "chantrea_instantane_hors_ligne", [
+                [this.config.id],
+                this.chantreaDemandeInstantane(),
+            ]);
+        } catch {
+            return false; // coupure : l'instantané précédent reste, diminué des ventes de la caisse
+        }
+        // Ventes reçues avant la demande : comptées par le serveur. Celles reçues pendant restent déduites
+        // (déduites deux fois au pire, jusqu'au rechargement suivant).
+        for (const uuid of avant) {
+            this.chantreaEnvoyeesDepuisInstantane.delete(uuid);
+        }
+        if (instantane["stock.lot"]?.length) {
+            const donnees = { "stock.lot": instantane["stock.lot"] };
+            this.models.connectNewData(donnees);
+            this.data.synchronizeServerDataInIndexedDB(donnees);
+        }
+        this.chantreaApresInstantane(instantane);
+        return true;
+    },
+
+    /** Crochet des autres modules : montants de l'instantané. */
+    chantreaApresInstantane(instantane) {},
+
+    /** Ventes payées de la caisse que le stock lu ne compte pas encore (D156). En ligne : celles que le serveur
+     *  n'a pas reçues. Hors ligne : aussi celles reçues depuis l'instantané. Stock sorti à la clôture : toutes
+     *  celles de la session. */
+    chantreaVentesNonComptees(horsLigne) {
+        const aLaCloture = this.session?.update_stock_at_closing;
+        const depuis = this.chantreaEnvoyeesDepuisInstantane || new Set();
+        return this.models["pos.order"].filter(
+            (order) =>
+                order.finalized &&
+                order.state !== "cancel" &&
+                (aLaCloture
+                    ? order.session_id?.id === this.session?.id
+                    : !order.isSynced || (horsLigne && depuis.has(order.uuid)))
+        );
+    },
+
+    /** {nom du lot: quantité} des ventes payées pas encore comptées, pour un médicament. */
+    chantreaLotsVendus(product, horsLigne) {
+        const vendus = {};
+        for (const order of this.chantreaVentesNonComptees(horsLigne)) {
+            for (const ligne of order.lines || []) {
+                if (ligne.product_id?.id !== product.id || !ligne.pack_lot_ids?.length) {
+                    continue;
+                }
+                const part = (ligne.qty || 0) / ligne.pack_lot_ids.length;
+                for (const lot of ligne.pack_lot_ids) {
+                    vendus[lot.lot_name] = (vendus[lot.lot_name] || 0) + part;
+                }
+            }
+        }
+        return vendus;
+    },
+
     /** Lot de l'instantané chargé à l'ouverture (nom, péremption, quantité). */
     chantreaLotConnu(product, nom) {
         return this.models["stock.lot"]?.find((lot) => lot.product_id?.id === product.id && lot.name === nom);
     },
 
     /** Lots d'un médicament en stock dans la pharmacie. En ligne : stock du serveur ; hors ligne :
-     *  instantané de l'ouverture. */
+     *  instantané rechargé toutes les 5 minutes. Diminué des ventes payées qu'il ne compte pas encore (D156). */
     async chantreaLotsEnStock(product) {
+        let lots;
+        let horsLigne = false;
         try {
-            return await this.data.call("pos.order.line", "get_existing_lots", [
+            lots = await this.data.call("pos.order.line", "get_existing_lots", [
                 this.company.id,
                 this.config.id,
                 product.id,
             ]);
         } catch {
-            return (this.models["stock.lot"]?.getAll() || [])
+            horsLigne = true;
+            lots = (this.models["stock.lot"]?.getAll() || [])
                 .filter((lot) => lot.product_id?.id === product.id)
                 .map((lot) => ({
+                    id: lot.id,
                     name: lot.name,
                     expiration_date: lot.expiration_date,
                     product_qty: lot._chantrea_quantite,
                     chantrea_rappele: lot.chantrea_rappele,
                 }));
         }
+        return deduireVentes(lots, this.chantreaLotsVendus(product, horsLigne));
     },
 
     /** Lots vendables d'un médicament, le premier à périmer en tête. */
@@ -391,6 +497,41 @@ patch(PosStore.prototype, {
         return line;
     },
 
+    /** Ordonnances saisies dans la vente, une par n° / prescripteur / date (D159) : [{principale, lignes,
+     *  stupefiant}]. La principale est la saisie qui couvre le plus de médicaments (une reprise sans accord
+     *  s'y ajoute) ; « lignes » compte tous les médicaments de l'ordonnance, sans la ligne en cours. */
+    chantreaOrdonnancesDeLaVente(order, ligneEnCours) {
+        const groupes = new Map();
+        const parSaisie = new Map();
+        for (const delivrance of order.chantrea_delivrance_ids || []) {
+            if (delivrance.type !== "ordonnance") {
+                continue;
+            }
+            const cle = cleOrdonnance(delivrance);
+            if (!groupes.has(cle)) {
+                groupes.set(cle, { saisies: [], lignes: 0 });
+            }
+            groupes.get(cle).saisies.push(delivrance);
+            parSaisie.set(delivrance.uuid, { lignes: 0, stupefiant: false });
+        }
+        for (const ligne of order.getOrderlines()) {
+            const delivrance = ligne.chantrea_delivrance_id;
+            if (ligne === ligneEnCours || !(ligne.qty > 0) || !parSaisie.has(delivrance?.uuid)) {
+                continue;
+            }
+            groupes.get(cleOrdonnance(delivrance)).lignes += 1;
+            const saisie = parSaisie.get(delivrance.uuid);
+            saisie.lignes += 1;
+            saisie.stupefiant ||= ligne.product_id?.product_tmpl_id?.chantrea_delivrance === "stupefiant";
+        }
+        return [...groupes.values()].map((groupe) => {
+            const principale = groupe.saisies.reduce((a, b) =>
+                parSaisie.get(b.uuid).lignes > parSaisie.get(a.uuid).lignes ? b : a
+            );
+            return { principale, lignes: groupe.lignes, stupefiant: parSaisie.get(principale.uuid).stupefiant };
+        });
+    },
+
     /** Ordonnance ou dérogation pour une ligne, validée par un pharmacien. Faux si la vente du
      *  médicament est abandonnée ; vrai aussi pour une vente sans ordonnance quand elle est facultative. */
     /** Pharmaciens de la caisse, mode de validation et pharmacien connecté (D43). */
@@ -468,18 +609,54 @@ patch(PosStore.prototype, {
             });
             return false;
         }
-        const existantes = (order.chantrea_delivrance_ids || []).filter((d) => d.type === "ordonnance");
+        // Ordonnances déjà saisies dans la vente : reprises sans nouvel accord, sauf stupéfiant ou au-delà du
+        // seuil (D159).
+        const ordonnances = this.chantreaOrdonnancesDeLaVente(order, line);
+        const reprises = {};
+        for (const ordonnance of ordonnances) {
+            reprises[ordonnance.principale.uuid] = {
+                lignes: ordonnance.lignes,
+                motif: accordPourReprise({
+                    stupefiant: modele.chantrea_delivrance === "stupefiant",
+                    stupefiantDejaSurOrdonnance: ordonnance.stupefiant,
+                    lignesSurOrdonnance: ordonnance.lignes,
+                    seuil: this.config.chantrea_ordonnance_reprise_max || 0,
+                }),
+            };
+        }
         const saisie = await makeAwaitable(this.dialog, DelivranceDialog, {
             ...contexte,
             produit: modele.display_name,
             delivrance: modele.chantrea_delivrance,
-            existantes,
+            existantes: ordonnances.map((ordonnance) => ordonnance.principale),
+            reprises,
             facultative: demande === "facultative",
         });
         if (!saisie) {
             return false;
         }
         if (saisie.sansOrdonnance) {
+            return true;
+        }
+        if (saisie.existante && saisie.reprise) {
+            // Nouvel accord : même ordonnance, saisie à part avec le pharmacien qui vient de l'approuver.
+            const e = saisie.existante;
+            const copie = this.models["chantrea.delivrance"].create({
+                uuid: saisie.reprise.uuid,
+                jeton_validation: saisie.reprise.jeton_validation,
+                type: "ordonnance",
+                patient_nom: e.patient_nom,
+                patient_age: e.patient_age,
+                patient_telephone: e.patient_telephone,
+                prescripteur_nom: e.prescripteur_nom,
+                prescripteur_etablissement: e.prescripteur_etablissement,
+                date_ordonnance: e.date_ordonnance,
+                numero_ordonnance: e.numero_ordonnance,
+                order_id: order,
+                employe_validateur_id: saisie.pharmacien,
+                date_validation: DateTime.now(),
+            });
+            line.update({ chantrea_delivrance_id: copie });
             return true;
         }
         if (saisie.existante) {

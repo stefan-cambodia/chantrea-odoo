@@ -49,7 +49,11 @@ class TestToursCaisse(CaissePharmacieCase, HttpCase):
                       company_id=self.pp.company_id.id, company_ids=[(6, 0, self.pp.company_id.ids)],
                       lang="en_US", tz="Asia/Phnom_Penh")
         commande = self.lancer("ChantreaPharmacieVenteOrdonnance", login="tour_caissier")
-        self.assertEqual(commande.chantrea_delivrance_ids.numero_ordonnance, "RX-TOUR-1")
+        # Le diazépam reprend l'ordonnance avec un nouvel accord : sa propre saisie, vérifiée (lot 37, D159).
+        delivrances = commande.chantrea_delivrance_ids
+        self.assertEqual(set(delivrances.mapped("numero_ordonnance")), {"RX-TOUR-1"})
+        self.assertEqual(len(delivrances), 2)
+        self.assertTrue(all(delivrances.mapped("validation_verifiee")))
         self.assertEqual(commande.picking_ids.state, "done")
         self.assertFalse(commande.chantrea_a_verifier, commande.chantrea_anomalie)
 
@@ -85,6 +89,18 @@ class TestToursCaisse(CaissePharmacieCase, HttpCase):
         self.assertTrue(commande.chantrea_a_verifier)
         self.assertEqual(commande.picking_ids.state, "done")
 
+    def test_stock_hors_ligne_diminue_des_ventes_payees(self):
+        """Lot 37 (D156) : hors ligne, la caisse déduit ses ventes payées de son instantané ; la seconde vente prend
+        le lot suivant au lieu du lot vidé par la première."""
+        self.lancer("ChantreaPharmacieStockHorsLigne")
+        self.env.invalidate_all()
+        commandes = self.caisse.current_session_id.order_ids.filtered(lambda o: o.state == "paid")
+        lots = sorted(commandes.lines.pack_lot_ids.mapped("lot_name"))
+        self.assertEqual(lots, sorted([self.lots[(self.paracetamol, "PROCHE")].name,
+                                       self.lots[(self.paracetamol, "LOIN")].name]))
+        for commande in commandes:
+            self.assertNotIn("beyond the pharmacy's stock", commande.chantrea_anomalie or "")
+
     def test_vente_libre(self):
         commande = self.lancer("ChantreaPharmacieVenteLibre")
         self.assertEqual(len(commande), 1)
@@ -93,11 +109,12 @@ class TestToursCaisse(CaissePharmacieCase, HttpCase):
 
     def test_vente_sur_ordonnance_validee_par_pin(self):
         commande = self.lancer("ChantreaPharmacieVenteOrdonnance")
-        delivrance = commande.chantrea_delivrance_ids
-        self.assertEqual(len(delivrance), 1)
-        self.assertEqual(delivrance.numero_ordonnance, "RX-TOUR-1")
-        self.assertEqual(delivrance.employe_validateur_id, self.sokha)
-        self.assertEqual(commande.lines.chantrea_delivrance_id, delivrance, "amoxicilline et diazépam")
+        # Le diazépam (stupéfiant) reprend l'ordonnance avec un nouvel accord : sa propre saisie (lot 37, D159).
+        delivrances = commande.chantrea_delivrance_ids
+        self.assertEqual(len(delivrances), 2)
+        self.assertEqual(set(delivrances.mapped("numero_ordonnance")), {"RX-TOUR-1"})
+        self.assertEqual(delivrances.employe_validateur_id, self.sokha)
+        self.assertEqual(commande.lines.chantrea_delivrance_id, delivrances, "une saisie par médicament")
         self.assertFalse(commande.chantrea_a_verifier, commande.chantrea_anomalie)
 
     def test_paiement_mixte_dollars_et_riels(self):

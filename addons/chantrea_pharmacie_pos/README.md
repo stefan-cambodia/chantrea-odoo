@@ -102,6 +102,22 @@ d'un pharmacien de la pharmacie, même quand le serveur ne vérifie pas les code
 par la caisse (en ligne et instantané hors ligne), et du stock disponible de la couverture, du risque de péremption,
 de l'équilibrage (`chantrea_pharmacie_registres`) et du déstockage.
 
+## Caisse hors ligne plus juste (lot 37, D156, D159)
+
+- **Stock** : la caisse déduit du stock lu (serveur en ligne, instantané hors ligne) ses ventes payées que ce
+  stock ne compte pas encore — pas encore reçues par le serveur, ou reçues depuis l'instantané (crochet
+  `postSyncAllOrders`) ; stock sorti à la clôture : toutes celles de la session. Tant qu'elle est en ligne, elle
+  recharge l'instantané toutes les 5 minutes (`pos.config.chantrea_instantane_hors_ligne`, que les autres modules
+  étendent) : ventes des autres caisses, réceptions, transferts, lots mis de côté, rappels ; un lot épuisé est relu
+  à 0. Hors ligne, un lot épuisé n'est plus proposé et la fin de lot passe au suivant ; un lot saisi malgré tout se
+  vend, et le serveur signale la vente si le stock manquait (cause « Lot », « sold beyond the pharmacy's stock »).
+- **Même ordonnance** : reprendre une ordonnance déjà saisie dans la vente redemande l'accord d'un pharmacien
+  (code vérifié par le serveur, PIN hors ligne) pour un stupéfiant — ajouté, ou déjà sur l'ordonnance — et au-delà
+  de 3 médicaments sur l'ordonnance (réglage *Same prescription*, 0 : pas de limite). La reprise approuvée est une
+  nouvelle saisie de la même ordonnance (même n°, prescripteur, date), avec son pharmacien et son jeton. Le serveur
+  signale (cause « Prescription ») une saisie partagée par un stupéfiant, ou plus d'une saisie partagée, ou plus de
+  médicaments que le seuil sur une seule.
+
 ## Contrôle de caisse (lot 11)
 
 - **Clôture** en dollars et en riels (`chantrea_caisse`, D58) : au-delà du seuil, le pharmacien
@@ -183,12 +199,15 @@ tour `ChantreaPharmacieTicketAbandonne` (ticket supprimé hors ligne, reçu au r
 `test_conseil_patient.py` (lot 34) : fiche, réponses de la caisse, dates effacées, contrôles du serveur ; tour
 `ChantreaPharmaciePatientApres` (patient choisi après les médicaments : questions, accord du pharmacien).
 `test_audit_lot36.py` (sixième audit, D153) : une attaque par test, S116, S121 à S123.
+`test_hors_ligne_lot37.py` (lot 37) : instantané rechargé, lot vendu au-delà du stock, reprises d'ordonnance ; tours
+`ChantreaPharmacieStockHorsLigne` (seconde vente hors ligne sur le lot suivant) et `ChantreaPharmacieVenteOrdonnance`
+(stupéfiant repris sur l'ordonnance avec le code du pharmacien).
 
 ## Limites connues
 
-- Hors ligne, le stock des lots est celui de l'ouverture de la session, moins les commandes en cours :
-  les ventes déjà payées de la session n'en sont pas déduites avant leur synchronisation.
-- Une délivrance « même ordonnance » n'est pas revalidée par PIN.
+- Hors ligne, les ventes des autres caisses faites pendant la coupure restent inconnues (le serveur signale le lot
+  vendu au-delà du stock). Après un rechargement de la page hors ligne, les ventes reçues par le serveur depuis le
+  dernier instantané (5 minutes au plus) ne sont plus déduites.
 - Les noms des caisses ne sont pas traduisibles dans Odoo (« PNH – Till 2 » reste dans la langue de la
   personne qui l'a créée) ; ceux des moyens de paiement créés par la pharmacie le sont (espèces, KHQR).
 - Conseil au comptoir : le poids du patient n'est pas demandé (doses pédiatriques au jugement du pharmacien).

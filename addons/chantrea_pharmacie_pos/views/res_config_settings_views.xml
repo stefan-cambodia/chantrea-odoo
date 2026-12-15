@@ -15,6 +15,10 @@
                              help="Narcotics and psychotropics: prescription approved by a pharmacist, no exception.">
                         <field name="chantrea_stupefiant_ordonnance"/>
                     </setting>
+                    <setting id="chantrea_ordonnance_reprise_max" string="Same prescription"
+                             help="A further medicine on a prescription already entered in the sale: the pharmacist approves again for a narcotic, or beyond this number of medicines.">
+                        <field name="chantrea_ordonnance_reprise_max"/>
+                    </setting>
                 </block>
                 <block title="Tills" name="chantrea_caisses">
                     <setting id="chantrea_police_ticket" string="Khmer font of receipts"

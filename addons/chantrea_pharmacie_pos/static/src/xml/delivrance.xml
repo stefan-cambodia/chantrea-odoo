@@ -76,7 +76,10 @@
                         <textarea id="chantrea_motif" class="form-control" rows="2" t-model="state.motif_derogation"
                                   placeholder="e.g. renewal of a long-term treatment, prescription forgotten"/>
                     </div>
+                </t>
 
+                <div t-if="texteAccordReprise" class="alert alert-warning mb-0 chantrea-reprise-accord" role="alert" t-esc="texteAccordReprise"/>
+                <t t-if="!state.reprise or texteAccordReprise">
                     <div class="row g-2 align-items-end border-top pt-3">
                         <div class="col-md-7">
                             <label class="form-label mb-0" for="chantrea_pharmacien">Approved by pharmacist</label>
