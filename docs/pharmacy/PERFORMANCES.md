@@ -358,3 +358,25 @@ Résultat :
 
 Durée : 19,7 s, 29,1 s et 38,7 s par caisse ; 15 paquets rejoués après un conflit de transactions ; 43 s pour les
 trois files. Même résultat sur une copie de la base de test.
+
+## Lot 37 : caisse hors ligne plus juste (16/12/2026, D156-D158)
+
+**Mesures** (`scripts/mesures_pharmacie.sh`, 2 passages, objectifs de D81), après mise à jour des modules du lot 37
+sur la base de charge. Les mesures déjà faites restent dans leurs objectifs. Le renvoi de 20 ventes à des patients
+reste à la limite (11,0 s puis 10,3 s, contre 10,4 s au lot 36), pour la raison déjà vue au lot 36 : des ventes de
+trois lignes.
+
+| Mesure (lot 37) | À froid | À chaud | Objectif |
+|---|---|---|---|
+| Caisse : instantané hors ligne rechargé toutes les 5 minutes (2 195 lots, 256 cartes de tiers payant, 30 clients pros) | 1,32 s | 1,31 s | 2 s |
+
+**Trois caisses hors ligne en parallèle sur la base de charge**
+(`CHANTREA_ENV=.env.charge scripts/essai_caisses_paralleles.sh --base charge 40`), rejoué avec le lot 37. Le résultat
+ne change pas :
+- **120 ventes, aucune perdue ni en double, stock exact** ;
+- 30 lignes en déstockage reliées à la remise et signalées ;
+- 12 ventes du lot mis de côté, dont 2 signalées, et la commande à distance est avertie ;
+- contre-indiqué : 6 accords vérifiés par le serveur, 6 au PIN à vérifier.
+
+Durée : 21,4 s, 31,2 s et 41,7 s par caisse ; 15 paquets rejoués après un conflit de transactions ; 46 s pour les
+trois files.

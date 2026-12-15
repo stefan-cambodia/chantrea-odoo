@@ -501,6 +501,32 @@ if "chantrea.stock.reserve" in env:
     mesurer("Renvoi de 20 ventes à des patients (conseil refait par le serveur)", envoyer_ventes_patients,
             objectif=10.0)
 
+# --- Lot 37 : caisse hors ligne plus juste (D156 à D158) -------------------------------------------------------
+def demande_instantane():
+    """Ce que la caisse envoie toutes les 5 minutes : ses médicaments, ses lots, ses patients à carte, ses clients pros."""
+    produits = env["product.product"].search([("available_in_pos", "=", True), ("chantrea_medicament", "=", True)]).ids
+    Lot = env["stock.lot"].sudo()
+    lots = Lot.search(Lot._load_pos_data_domain({"product.product": [{"id": p} for p in produits]}, caisse)).ids
+    demande = {"produits": produits, "lots": lots}
+    if "chantrea.adhesion" in env:
+        demande["patients"] = env["chantrea.adhesion"].sudo().search([]).partner_id.ids
+    if "chantrea_client_pro" in env["res.partner"]._fields:
+        demande["clients"] = env["res.partner"].search([("chantrea_client_pro", "!=", False),
+                                                        ("chantrea_plafond_credit", ">", 0)]).ids
+    return demande
+
+
+if hasattr(caisse, "chantrea_instantane_hors_ligne"):
+    demande = demande_instantane()
+
+    def recharger_instantane():
+        resultat = caisse.chantrea_instantane_hors_ligne(demande)
+        return "{} lots, {} cartes, {} clients pros".format(
+            len(resultat["stock.lot"]), len(resultat.get("chantrea_restes_tiers", {})),
+            len(resultat.get("chantrea_credits", {})))
+
+    mesurer("Caisse : instantané hors ligne rechargé (toutes les 5 minutes)", recharger_instantane)
+
 # --- Tâches planifiées (avec les droits du système, comme la planification) --------------------------------
 racine = env(su=True)
 for nom, modele, methode in [

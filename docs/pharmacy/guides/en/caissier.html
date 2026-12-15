@@ -209,7 +209,9 @@ closes, and the responsible pharmacist is told when it is above the limit.</div>
 <ul>
   <li>Keep selling: the till works offline. Sales are kept on the computer and sent automatically when the connection
     comes back. Do not close the browser tab and do not clear the browser.</li>
-  <li>Expired and recalled lots are still refused; the stock of lots is the one of the opening.</li>
+  <li>Expired and recalled lots are still refused. The stock of lots is the one of the last connection (refreshed every
+    5 minutes), minus the sales of your till: a lot sold out is not proposed any more.</li>
+  <li>A credit sale within what the professional customer may still owe goes through; beyond, a pharmacist approves.</li>
   <li>A pharmacist approves with their till PIN instead of their validation code; the sale is reported to the
     responsible pharmacist when it is sent.</li>
   <li>Close the till only when the connection is back and every sale has been sent.</li>
