@@ -82,7 +82,8 @@ class ResUsers(models.Model):
         code = secrets.token_urlsafe(24)
         self.sudo().write({"chantrea_telegram_code": empreinte(code),
                            "chantrea_telegram_code_expire": fields.Datetime.now() + DUREE_LIEN})
-        assistant = self.env["chantrea.telegram.lien"].create({
+        # Créé par le serveur (sudo garde l'utilisateur comme auteur) : lu par lui seul (audit du lot 36, S117).
+        assistant = self.env["chantrea.telegram.lien"].sudo().create({
             "user_id": self.id, "lien": f"https://t.me/{nom_bot}?start={PREFIXE}{code}"})
         return {
             "type": "ir.actions.act_window", "res_model": "chantrea.telegram.lien", "res_id": assistant.id,
@@ -137,8 +138,16 @@ class ChantreaAlerteDestinataire(models.Model):
         """Lien pour la personne de cette ligne, préparé par un manager qui peut modifier la ligne."""
         self.ensure_one()
         self.check_access("write")
-        if not self.env.user.has_group(MANAGERS) and self.user_id != self.env.user:
-            raise AccessError(self.env._("Only a manager prepares the Telegram link of someone else."))
+        if self.user_id != self.env.user:
+            if not self.env.user.has_group(MANAGERS):
+                raise AccessError(self.env._("Only a manager prepares the Telegram link of someone else."))
+            # Le chat est celui du compte : il reçoit les alertes de toutes ses lignes. Un manager qui ouvrait le
+            # lien sur son téléphone recevait celles des pharmacies qu'il ne gère pas (audit du lot 36, S118).
+            lignes = self.sudo().with_context(active_test=False).search([("user_id", "=", self.user_id.id)])
+            if lignes - lignes.with_env(self.env)._filtered_access("write"):
+                raise AccessError(self.env._(
+                    "%s also receives the alerts of pharmacies you do not manage: they link their Telegram from "
+                    "their own preferences.", self.sudo().user_id.name))
         return self.sudo().user_id._chantrea_lien_telegram()
 
 
@@ -167,8 +176,13 @@ class ChantreaTelegramConversation(models.Model):
                 return
             if texte == "/stop":
                 lies = Utilisateurs.with_context(active_test=False).search([("chantrea_telegram_chat_id", "=", chat_id)])
-                if lies:
+                # Chat saisi à la main avant le lot 34 : arrêté aussi, seul l'administrateur pouvait l'effacer
+                # (audit du lot 36, S124).
+                saisis = self.env["chantrea.alerte.destinataire"].sudo().search([("telegram_chat_id", "=", chat_id)])
+                if lies or saisis:
                     lies.write({"chantrea_telegram_chat_id": False})
-                    client.envoyer(chat_id, textes_lien(self.with_context(lang=lies[0].lang or "en_US").env)["delie"])
+                    saisis.write({"telegram_chat_id": False})
+                    langue = (lies[:1] or saisis[:1].user_id).lang or "en_US"
+                    client.envoyer(chat_id, textes_lien(self.with_context(lang=langue).env)["delie"])
                     return
         return super()._traiter(client, nouvelle)

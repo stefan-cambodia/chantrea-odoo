@@ -10,4 +10,11 @@
         <field name="model_id" ref="model_chantrea_alerte"/>
         <field name="domain_force">[('company_id', 'in', company_ids)]</field>
     </record>
+    <!-- Lien Telegram : Odoo 19 ne réserve pas un assistant à son auteur ; sans cette règle, tout pharmacien lisait les
+         liens valables des autres et recevait leurs alertes (audit du lot 36, S117). Créé par le serveur seulement. -->
+    <record id="regle_telegram_lien_auteur" model="ir.rule">
+        <field name="name">Telegram link: own links only</field>
+        <field name="model_id" ref="model_chantrea_telegram_lien"/>
+        <field name="domain_force">[('create_uid', '=', user.id)]</field>
+    </record>
 </odoo>

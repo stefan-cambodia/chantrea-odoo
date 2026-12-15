@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 22:54+0000\n"
+"POT-Creation-Date: 2026-12-15 02:30+0000\n"
 "PO-Revision-Date: 2026-12-06 13:14+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -21,6 +21,12 @@ msgstr ""
 #: code:addons/chantrea_pharmacie_alertes/models/destinataire.py:0
 msgid "%(user)s cannot receive the alerts of %(pharmacy)s: only an active pharmacist or manager of this pharmacy can."
 msgstr "%(user)s មិនអាចទទួលការជូនដំណឹងរបស់ %(pharmacy)s បានទេ៖ មានតែឱសថការី ឬអ្នកគ្រប់គ្រងសកម្មនៃឱសថស្ថាននេះទេដែលអាចទទួល។"
+
+#. module: chantrea_pharmacie_alertes
+#. odoo-python
+#: code:addons/chantrea_pharmacie_alertes/models/lien_telegram.py:0
+msgid "%s also receives the alerts of pharmacies you do not manage: they link their Telegram from their own preferences."
+msgstr "%s ក៏ទទួលការជូនដំណឹងរបស់ឱសថស្ថានដែលអ្នកមិនបានគ្រប់គ្រងដែរ៖ បុគ្គលនេះត្រូវភ្ជាប់ Telegram ពីចំណូលចិត្តផ្ទាល់ខ្លួនរបស់ខ្លួន។"
 
 #. module: chantrea_pharmacie_alertes
 #. odoo-python

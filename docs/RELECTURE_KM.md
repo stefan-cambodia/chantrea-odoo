@@ -13,7 +13,7 @@ Les noms de pays ne sont pas listés : ils viennent du référentiel Unicode CLD
 Ordre conseillé : parties 1 et 2 d'abord (ce que chaque client voit sur ses documents
 et sur l'accueil), puis la partie 3 ; pour les pharmacies, la partie 4 (écrans du personnel).
 
-**0 / 7904 textes relus.**
+**0 / 7905 textes relus.**
 
 ## 1. Documents imprimés et pages Chantrea
 
@@ -139,7 +139,7 @@ Libellés des devis, factures, rapports d'intervention, tickets de caisse et pag
 
 Catégories de tickets, courriels, accueil de l'espace client… À corriger dans `addons/<module>/i18n/km.po`.
 
-0 / 3069 textes relus.
+0 / 3070 textes relus.
 
 | Statut | Khmer | Anglais | Module(s) |
 |---|---|---|---|
@@ -1098,6 +1098,7 @@ Catégories de tickets, courriels, accueil de l'espace client… À corriger dan
 | ⏳ à relire | បានលុបចោល | Written off | home |
 | ⏳ à relire | អ្នកមិនមានសិទ្ធិចូលប្រើ %s ទេ។ | You have no access to %s. | home |
 | ⏳ à relire | %(user)s មិនអាចទទួលការជូនដំណឹងរបស់ %(pharmacy)s បានទេ៖ មានតែឱសថការី ឬអ្នកគ្រប់គ្រងសកម្មនៃឱសថស្ថាននេះទេដែលអាចទទួល។ | %(user)s cannot receive the alerts of %(pharmacy)s: only an active pharmacist or manager of this pharmacy can. | home |
+| ⏳ à relire | %s ក៏ទទួលការជូនដំណឹងរបស់ឱសថស្ថានដែលអ្នកមិនបានគ្រប់គ្រងដែរ៖ បុគ្គលនេះត្រូវភ្ជាប់ Telegram ពីចំណូលចិត្តផ្ទាល់ខ្លួនរបស់ខ្លួន។ | %s also receives the alerts of pharmacies you do not manage: they link their Telegram from their own preferences. | home |
 | ⏳ à relire | ការបញ្ជាទិញពីចម្ងាយ %s មិនទាន់ប្រគល់ជូននៅឡើយ | %s remote order(s) not handed over yet | home |
 | ⏳ à relire | Telegram បានភ្ជាប់៖ ការជូនដំណឹងរបស់ឱសថស្ថានក៏មកដល់ទីនោះដែរ។ | Telegram linked: the pharmacy alerts also come there. | home |
 | ⏳ à relire | ការជជែក Telegram គឺជាលេខ។ | A Telegram chat is a number. | home |

@@ -43,13 +43,15 @@ aussitôt ; sinon cela attend la fin de la fenêtre. **Le message ne contient ni
 ## Lier Telegram (lot 34, D152)
 
 Bouton **Link Telegram** dans les préférences de chaque pharmacien ou manager, et sur une ligne de destinataire pour
-un manager (qui envoie le lien à la personne) : lien `t.me/<bot>?start=lien_…` vers le bot commun, **à usage unique,
-valable 15 minutes** (code aléatoire gardé haché). Ouvert sur le téléphone, *Start* lie le chat au compte ; le bot
+un manager (qui envoie le lien à la personne), seulement si celle-ci ne reçoit les alertes que de pharmacies qu'il
+gère : le chat est celui du compte, il reçoit toutes ses alertes (audit du lot 36, S118). Lien `t.me/<bot>?start=lien_…` vers le bot commun, **à usage unique,
+valable 15 minutes** (code aléatoire gardé haché), lisible seulement par celui qui l'a demandé (S117). Ouvert sur le téléphone, *Start* lie le chat au compte ; le bot
 répond dans la langue de la personne, qui reçoit aussi un avis dans Odoo (un lien préparé par un manager et
 ouvert sur un autre téléphone ne passe pas inaperçu) ; **/stop** ou *Unlink Telegram* (préférences) délie. Les codes
 faux sont comptés comme les messages des patients (30 par heure). Un chat ne sert qu'à un compte ; un patient qui écrit au bot
 n'est jamais lié au personnel (seul un code valable lie). Le numéro de chat ne se saisit plus ni ne se lit à la main
-(administrateurs seulement) ; un numéro saisi avant reste utilisé jusqu'au premier lien, puis est effacé.
+(administrateurs seulement) ; un numéro saisi avant reste utilisé jusqu'au premier lien, puis est effacé ;
+/stop l'arrête aussi (S124).
 
 ## Limites
 
@@ -67,4 +69,5 @@ démo).
 ## Tests
 
 `scripts/tests.sh --profil pharmacie --rapide` (`tests/test_alertes.py`, `tests/test_lien_telegram.py` : lien à
-usage unique, expiré, /stop, saisie à la main refusée).
+usage unique, expiré, /stop, saisie à la main refusée ; `tests/test_audit_lot36.py` : sixième audit, S117, S118,
+S124).

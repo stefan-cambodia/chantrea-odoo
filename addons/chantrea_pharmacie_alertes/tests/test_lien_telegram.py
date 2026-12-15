@@ -12,8 +12,8 @@ from odoo.addons.chantrea_pharmacie_alertes.tests.test_alertes import SEND, Aler
 from odoo.addons.chantrea_pharmacie_distance.models.client_telegram import PARAM_JETON, ClientTelegram
 
 
-@tagged("post_install", "-at_install", "chantrea")
-class TestLienTelegram(AlertesCase):
+class LienTelegramCase(AlertesCase):
+    """Bot Telegram simulé (repris par l'audit du lot 36)."""
 
     def setUp(self):
         super().setUp()
@@ -42,6 +42,10 @@ class TestLienTelegram(AlertesCase):
     def lien(self, utilisateur):
         action = self.env["res.users"].with_user(utilisateur).browse(utilisateur.id).action_chantrea_lier_telegram()
         return self.env["chantrea.telegram.lien"].browse(action["res_id"]).lien
+
+
+@tagged("post_install", "-at_install", "chantrea")
+class TestLienTelegram(LienTelegramCase):
 
     def test_lien_a_usage_unique(self):
         lien = self.lien(self.pharmacien_pp)
