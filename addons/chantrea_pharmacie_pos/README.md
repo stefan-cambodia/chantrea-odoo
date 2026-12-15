@@ -87,7 +87,13 @@ santé (réservées aux pharmaciens), bouton « Dispensings » : ordonnances et 
 allergies sont lues par la caisse pour l'alerte. Groupe *Age, pregnancy, breastfeeding (checked at the till)*
 (lot 34, D151) : date de naissance, terme prévu de la grossesse (effacé après), allaitement à revoir le (6 mois après
 la réponse par défaut, *Point of Sale › Settings*) ; effacés chaque jour une fois passés. La caisse n'en reçoit que
-l'âge et deux oui/non, et seulement avec le consentement ; rien d'autre n'y est chargé.
+l'âge et deux oui/non, et seulement avec le consentement ; rien d'autre n'y est chargé. Ces trois valeurs ne sont
+lisibles que par les utilisateurs de la caisse.
+
+Une réponse de la caisse ne remplace ni une date de naissance connue, ni un terme encore à venir, et ne raccourcit
+pas un allaitement : ces dates se corrigent sur la fiche. Le consentement ne se retire qu'une fois ces données
+effacées, comme les allergies (audit du lot 36, S116, S121, S123). Un médicament contre-indiqué demande l'accord
+d'un pharmacien de la pharmacie, même quand le serveur ne vérifie pas les codes (S122).
 
 ## Stock mis de côté (lot 34, D150)
 
@@ -176,6 +182,7 @@ dollars + riels. `test_verification.py` (lot 25) : causes, droits de vérificati
 tour `ChantreaPharmacieTicketAbandonne` (ticket supprimé hors ligne, reçu au retour du réseau).
 `test_conseil_patient.py` (lot 34) : fiche, réponses de la caisse, dates effacées, contrôles du serveur ; tour
 `ChantreaPharmaciePatientApres` (patient choisi après les médicaments : questions, accord du pharmacien).
+`test_audit_lot36.py` (sixième audit, D153) : une attaque par test, S116, S121 à S123.
 
 ## Limites connues
 

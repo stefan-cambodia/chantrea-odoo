@@ -9,3 +9,4 @@ from . import test_verification
 from . import test_audit_lot31
 from . import test_audit_lot33
 from . import test_conseil_patient
+from . import test_audit_lot36

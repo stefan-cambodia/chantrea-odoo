@@ -51,8 +51,11 @@ class ResPartner(models.Model):
         string="Breastfeeding: review on", groups=PHARMACIENS,
         help="The till checks medicines not recommended or contraindicated when breastfeeding until this date; "
              "cleared automatically after it.")
+    # Réservé aux utilisateurs de la caisse, comme l'historique des médicaments (S24) : sans groupe, tout utilisateur
+    # interne lisait l'âge et la grossesse des patients (audit du lot 36, S116).
     chantrea_sante_pos = fields.Json(
         string="Age, pregnancy, breastfeeding (till)", compute="_compute_chantrea_sante_pos",
+        groups="point_of_sale.group_pos_user",
         help="Age in years, pregnant, breastfeeding: sent to the till only with the patient's consent.")
 
     def _compute_chantrea_sante_pos(self):
@@ -76,7 +79,9 @@ class ResPartner(models.Model):
     def _load_pos_data_fields(self, config):
         return super()._load_pos_data_fields(config) + ["chantrea_sante_pos"]
 
-    @api.constrains("chantrea_date_naissance", "chantrea_terme_grossesse", "chantrea_allaitement_jusqu")
+    # Consentement retiré : les données doivent être effacées d'abord, comme les allergies (audit du lot 36, S123).
+    @api.constrains("chantrea_date_naissance", "chantrea_terme_grossesse", "chantrea_allaitement_jusqu",
+                    "chantrea_consentement_sante")
     def _check_chantrea_sante_consentement(self):
         aujourdhui = fields.Date.context_today(self)
         for patient in self.sudo():
@@ -93,7 +98,9 @@ class ResPartner(models.Model):
 
         `valeurs` : {"date_naissance": "AAAA-MM-JJ", "terme": "AAAA-MM-JJ" | True, "allaite": True}. Enregistré
         seulement si le patient a donné son consentement ; une date de naissance déjà connue n'est pas remplacée
-        (corrigée sur la fiche par un pharmacien). Rend les nouvelles valeurs de la caisse, ou False."""
+        (corrigée sur la fiche par un pharmacien), ni un terme de grossesse encore à venir, et l'allaitement ne se
+        raccourcit pas : un terme remplacé par aujourd'hui était effacé le lendemain par la tâche (audit du lot 36,
+        S121). Rend les nouvelles valeurs de la caisse, ou False."""
         if not self.env.user.has_group("point_of_sale.group_pos_user"):
             raise AccessError(self.env._("Only till users record a patient's answers at the till."))
         patient = self.browse(int(partner_id)).exists()
@@ -116,10 +123,13 @@ class ResPartner(models.Model):
             date = aujourdhui + GROSSESSE_MAX if terme is True else fields.Date.to_date(terme)
             if not aujourdhui <= date <= aujourdhui + GROSSESSE_MAX:
                 raise ValidationError(self.env._("The expected due date must be within the next nine months."))
-            ecrire["chantrea_terme_grossesse"] = date
+            if not (fiche.chantrea_terme_grossesse and fiche.chantrea_terme_grossesse >= aujourdhui):
+                ecrire["chantrea_terme_grossesse"] = date
         if valeurs.get("allaite"):
             mois = self.env.company.root_id.chantrea_allaitement_mois or 6
-            ecrire["chantrea_allaitement_jusqu"] = aujourdhui + relativedelta(months=mois)
+            jusqu = aujourdhui + relativedelta(months=mois)
+            if not fiche.chantrea_allaitement_jusqu or fiche.chantrea_allaitement_jusqu < jusqu:
+                ecrire["chantrea_allaitement_jusqu"] = jusqu
         if ecrire:
             fiche.write(ecrire)
             fiche.message_post(body=self.env._(
@@ -167,10 +177,16 @@ class PosOrder(models.Model):
         allaite = bool(patient.chantrea_consentement_sante and patient.chantrea_allaitement_jusqu
                        and patient.chantrea_allaitement_jusqu >= jour)
         approuves = set((self.chantrea_ci_produits or "").split("|")) if self.chantrea_ci_employe_id else set()
-        accord_sur = self.chantrea_ci_verifie or (self.chantrea_ci_employe_id
-                                                  and self.company_id.chantrea_validation_serveur == "non")
+        # Un pharmacien de la pharmacie (ou de sa société mère), même quand le serveur ne vérifie pas les codes : la
+        # caisse nommait n'importe quel employé, le caissier lui-même (audit du lot 36, S122).
+        approbateur = self.chantrea_ci_employe_id.sudo()
+        accord_sur = bool(approbateur.chantrea_pharmacien and approbateur.company_id in self.company_id.parent_ids) and (
+            self.chantrea_ci_verifie or self.company_id.chantrea_validation_serveur == "non")
         historique = self._chantrea_historique_patient()
-        interactions = self.env["chantrea.interaction"].sudo().search([("active", "=", True)])
+        # Lues une fois, en valeurs simples : la boucle ci-dessous tourne pour chaque ligne et chaque médicament de
+        # l'historique (base de charge du lot 36 : 170 interactions).
+        interactions = [(i.id, i.a_dci, i.a_classe_id.id, i.b_dci, i.b_classe_id.id) for i in
+                        self.env["chantrea.interaction"].sudo().search([("active", "=", True)])] if historique else []
         for ligne in lignes:
             modele = ligne.product_id.product_tmpl_id
             nom = ligne.product_id.display_name
@@ -192,18 +208,21 @@ class PosOrder(models.Model):
                     ecarts.append(self.env._("%(product)s: not confirmed at the till for this patient (%(what)s).",
                                              product=nom, what=quoi))
             cles = modele.chantrea_cles_allergie
-            if not cles:
+            if not cles or not interactions:
                 continue
+            # Interactions qui touchent ce médicament, avec leur autre côté.
+            pertinentes = []
+            for identifiant, a_dci, a_classe, b_dci, b_classe in interactions:
+                cotes = ([(b_dci, b_classe)] if cote_correspond(a_dci, a_classe, cles) else []) + \
+                    ([(a_dci, a_classe)] if cote_correspond(b_dci, b_classe, cles) else [])
+                if cotes:
+                    pertinentes.append((identifiant, cotes))
             for autre_id, autre in historique.items():
                 if autre_id == modele.id:
                     continue
-                for interaction in interactions:
-                    a_ici = cote_correspond(interaction.a_dci, interaction.a_classe_id.id, cles)
-                    b_ici = cote_correspond(interaction.b_dci, interaction.b_classe_id.id, cles)
-                    croise = ((a_ici and cote_correspond(interaction.b_dci, interaction.b_classe_id.id, autre["cles"]))
-                              or (b_ici and cote_correspond(interaction.a_dci, interaction.a_classe_id.id,
-                                                            autre["cles"])))
-                    if croise and f"i{interaction.id}:{autre_id}" not in confirmees:
+                for identifiant, cotes in pertinentes:
+                    croise = any(cote_correspond(dci, classe, autre["cles"]) for dci, classe in cotes)
+                    if croise and f"i{identifiant}:{autre_id}" not in confirmees:
                         ecarts.append(self.env._(
                             "%(product)s + %(other)s (patient, last 30 days): interaction not confirmed at the till.",
                             product=nom, other=autre["nom"]))
