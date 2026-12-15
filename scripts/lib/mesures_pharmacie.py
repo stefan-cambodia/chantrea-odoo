@@ -439,6 +439,68 @@ if "chantrea.destockage" in env:
             lambda: "{} propositions".format(len(env(su=True)["chantrea.destockage"]._chantrea_nuit())),
             objectif=60.0, fois=1)
 
+# --- Lot 34 (lot 36, D155), si ses modèles sont installés ------------------------------------------------------------
+if "chantrea.stock.reserve" in env:
+    mise_de_cote = env["chantrea.stock.reserve"].sudo().search([("pharmacie_id", "=", pp.id)], limit=1)
+
+    def lots_proposes():
+        lots = env["pos.order.line"].get_existing_lots(pp.company_id.id, caisse.id, mise_de_cote.product_id.id)
+        return f"{len(lots)} lots"
+
+    mesurer("Caisse : lots proposés d'un médicament (stock mis de côté déduit)", lots_proposes, objectif=0.5)
+    mesurer("Stock mis de côté (liste)", lambda: liste(
+        "chantrea.stock.reserve", [], ["pharmacie_id", "product_id", "lot_id", "quantite", "origine"]))
+
+    def preparer_de_nouveau():
+        commande = env["chantrea.commande.distance"].search([("pharmacie_id", "=", pp.id), ("state", "=", "prete"),
+                                                             ("paye", "=", False)], limit=1)
+        commande.chantrea_caisse_prete([{"product_id": l.product_id.id, "qty": l.quantite, "price_unit": l.prix_unitaire,
+                                         "lot": l.lot_nom} for l in commande.ligne_ids], caisse.id)
+        return f"{len(commande.ligne_ids)} lignes"
+
+    mesurer("Commande à distance : « prête » (lots mis de côté)", preparer_de_nouveau)
+    mesurer("Caisse : âge, grossesse, allaitement de 500 patients", lambda: "{} patients".format(len(
+        env["res.partner"].search_read([("chantrea_consentement_sante", "=", True)], ["chantrea_sante_pos"],
+                                       limit=500))))
+
+    def envoyer_ventes_patients(nombre=20):
+        """Ventes de médicaments à des patients qui ont des achats ces 30 derniers jours : le serveur refait les
+        contrôles du conseil (interactions avec l'historique, âge, grossesse, allaitement)."""
+        env.cr.execute("""
+            SELECT o.partner_id FROM pos_order o JOIN res_partner p ON p.id = o.partner_id
+             WHERE o.company_id = %s AND p.chantrea_consentement_sante AND o.date_order > now() - interval '30 days'
+             GROUP BY o.partner_id ORDER BY count(*) DESC LIMIT %s""", [pp.company_id.id, nombre])
+        patients = [ligne[0] for ligne in env.cr.fetchall()]
+        caisse.open_ui()
+        session = caisse.current_session_id
+        session.set_opening_control(0, None)
+        quants = env["stock.quant"].sudo().search([
+            ("location_id", "=", pp.warehouse_id.lot_stock_id.id), ("quantity", ">", 50), ("lot_id", "!=", False),
+            ("product_id.chantrea_medicament", "=", True),
+            ("product_id.chantrea_delivrance", "in", ("libre", "conseil"))], limit=3)
+        especes = caisse.payment_method_ids.filtered("is_cash_count")[:1]
+        total = sum(quants.product_id.mapped("lst_price"))
+        commandes = [{
+            "uuid": str(uuid.uuid4()), "name": "/", "session_id": session.id, "user_id": env.uid,
+            "partner_id": patients[n % len(patients)], "pricelist_id": caisse.pricelist_id.id,
+            "date_order": fields.Datetime.to_string(fields.Datetime.now()),
+            "state": "paid", "amount_total": total, "amount_tax": 0, "amount_paid": total, "amount_return": 0,
+            "lines": [[0, 0, {"uuid": str(uuid.uuid4()), "product_id": q.product_id.id, "qty": 1,
+                              "price_unit": q.product_id.lst_price, "price_subtotal": q.product_id.lst_price,
+                              "price_subtotal_incl": q.product_id.lst_price, "tax_ids": [],
+                              "pack_lot_ids": [[0, 0, {"lot_name": q.lot_id.name}]]}] for q in quants],
+            "payment_ids": [[0, 0, {"payment_method_id": especes.id, "amount": total,
+                                    "name": fields.Datetime.to_string(fields.Datetime.now())}]],
+        } for n in range(nombre)]
+        debut = time.perf_counter()
+        env["pos.order"].sync_from_ui(commandes)
+        ecarts = env["chantrea.vente.ecart"].search_count([("order_id.uuid", "in", [c["uuid"] for c in commandes]),
+                                                          ("cause", "=", "conseil")])
+        return f"{(time.perf_counter() - debut) / nombre:.2f} s par vente, {len(patients)} patients, {ecarts} écarts"
+
+    mesurer("Renvoi de 20 ventes à des patients (conseil refait par le serveur)", envoyer_ventes_patients,
+            objectif=10.0)
+
 # --- Tâches planifiées (avec les droits du système, comme la planification) --------------------------------
 racine = env(su=True)
 for nom, modele, methode in [
@@ -466,7 +528,8 @@ for nom, modele, methode in [
 volumes = {table: env.cr.execute(f"SELECT count(*) FROM {table}") or env.cr.fetchone()[0]
            for table in ("pos_order", "pos_order_line", "pos_payment", "stock_move", "stock_move_line",
                          "account_move_line", "purchase_order_line", "stock_lot", "stock_quant",
-                         "chantrea_delivrance", "chantrea_releve_ligne", "chantrea_destockage")
+                         "chantrea_delivrance", "chantrea_releve_ligne", "chantrea_destockage", "chantrea_stock_reserve",
+                         "chantrea_interaction")
            if env.cr.execute("SELECT to_regclass(%s)", [table]) or env.cr.fetchone()[0]}
 env.cr.execute("SELECT pg_size_pretty(pg_database_size(current_database()))")
 print("\nVolumes :", ", ".join(f"{t} {n:,}".replace(",", " ") for t, n in volumes.items()),

@@ -13,6 +13,8 @@
 #                                                                        # équilibrage, prix (environ 3 mois)
 #   CHANTREA_ENV=.env.charge scripts/charge_pharmacie.sh --lots-30-32   # lot 33 : règlements de dettes, relevés
 #                                                                        # KHQR, déstockage (environ 3 mois)
+#   CHANTREA_ENV=.env.charge scripts/charge_pharmacie.sh --lot-34       # lot 36 : âge, grossesse, allaitement des
+#                                                                        # patients, interactions, stock mis de côté
 # Ne jamais lancer sur un serveur.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -57,6 +59,14 @@ if [ "${1:-}" = "--lots-30-32" ]; then
   # (modules installés avant par scripts/mettre_a_jour.sh), un seul processus. Relançable (étapes notées).
   docker compose run --rm -T -e CHARGE_JOURS -e CHARGE_KHQR odoo \
     odoo shell -d charge --no-http --log-level=warn < scripts/lib/charge_pharmacie_lots30_32.py
+  exit 0
+fi
+if [ "${1:-}" = "--lot-34" ]; then
+  # Lot 36 (D155) : patients (âge, grossesse, allaitement), interactions et contre-indications des médicaments,
+  # commandes à distance prêtes avec leurs lots mis de côté, sur la base existante (modules mis à jour avant par
+  # scripts/mettre_a_jour.sh). Relançable (étapes notées).
+  docker compose run --rm -T -e CHARGE_COMMANDES_PRETES odoo \
+    odoo shell -d charge --no-http --log-level=warn < scripts/lib/charge_pharmacie_lot34.py
   exit 0
 fi
 if [ -n "${CHARGE_PROFIL:-}" ]; then

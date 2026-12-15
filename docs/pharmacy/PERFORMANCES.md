@@ -307,3 +307,54 @@ coupure, une vente sur quatre avec un second lot en déstockage dont la remise e
 remise (vendues avant son arrêt) et leurs ventes signalées (« vérifiez qu'elle a été faite hors ligne », S107) ;
 24,0 s, 35,0 s et 45,4 s par caisse, 15 reprises de paquets (12 paquets) après un conflit de transactions, 51 s pour
 les trois files.
+
+## Lot 36 : lot 34 sur la base de charge (15/12/2026, D155)
+
+**Base complétée** (`scripts/charge_pharmacie.sh --lot-34`, reprenable étape par étape, 46 s), après mise à jour
+des modules du lot 34 :
+- médicaments : 124 avec un âge minimum, 201 avec une contre-indication de grossesse, 153 d'allaitement (un tiers
+  contre-indiqués, le reste déconseillés) ;
+- 170 interactions (150 entre les noms génériques les plus vendus, 20 entre classes) ;
+- 400 patients consentants, dont 85 % avec une date de naissance, 17 enceintes et 21 allaitantes ;
+- 200 commandes à distance prêtes (20 par pharmacie) : 405 lignes de stock mis de côté, 1 848 unités.
+
+**Mesures** (`scripts/mesures_pharmacie.sh`, 2 passages, objectifs de D81) : les mesures déjà faites restent dans
+leurs objectifs. Le tableau de bord de toutes les pharmacies sur l'année reste à la limite (2,16 s, inchangé). Les
+écrans qui déduisent maintenant le stock mis de côté ne changent pas : couverture et risque de péremption.
+
+| Mesure (lot 34) | À froid | À chaud | Objectif |
+|---|---|---|---|
+| Caisse : lots proposés d'un médicament (stock mis de côté déduit) | 0,05 s | 0,04 s | 0,5 s |
+| Stock mis de côté (liste) | 0,03 s | 0,03 s | 2 s |
+| Commande à distance : « prête » (lots mis de côté) | 0,35 s | 0,33 s | 2 s |
+| Caisse : âge, grossesse, allaitement de 401 patients | 0,05 s | 0,04 s | 2 s |
+| Renvoi de 20 ventes de 3 médicaments à des patients (conseil refait par le serveur) | 10,4 s après correction (13,0 s avant) | | 10 s |
+| Couverture du stock, toutes les pharmacies (réserve déduite) | 1,30 s | 1,21 s | 2 s |
+| Chargement de la caisse (8 105 enregistrements) | 3,95 s | 3,54 s | 10 s |
+| Tâche : péremptions, quarantaine, risque (réserve déduite) | 16,5 s | | 60 s |
+| Tâche : équilibrage du stock (FEFO hors stock mis de côté) | 6,5 s | | 60 s |
+
+**Correction** : le serveur parcourait les 170 interactions par leurs champs d'Odoo, pour chaque ligne et chaque
+médicament de l'historique du patient. Il les lit maintenant une seule fois en valeurs simples et ne garde que
+celles qui touchent le médicament. Le contrôle du conseil passe de 0,1 s à 0,02 s par vente, avec les mêmes écarts
+trouvés (69 sur les 20 ventes).
+
+Le renvoi reste à la limite (0,52 s par vente) pour une autre raison : ces ventes ont trois lignes, contre une
+seule pour la mesure « Renvoi de 20 ventes » (0,35 s). L'écart vient du traitement des lignes par Odoo (stock,
+écritures), pas du lot 34.
+
+**Trois caisses hors ligne en parallèle sur la base de charge**
+(`CHANTREA_ENV=.env.charge scripts/essai_caisses_paralleles.sh --base charge 40`). Comme au lot 33, chaque caisse
+vend pendant une coupure, avec le déstockage. Pendant cette coupure, une **commande à distance est préparée** et
+met de côté 90 des 100 unités d'un troisième lot. Les caisses, qui ne le savent pas, en vendent 12. Une patiente
+enceinte achète aussi un **médicament contre-indiqué approuvé par le pharmacien** : avec le jeton du serveur une
+fois sur deux, au seul PIN l'autre fois.
+
+Résultat :
+- **120 ventes, aucune perdue ni en double, stock exact** ;
+- 30 lignes en déstockage reliées à la remise et signalées ;
+- les **2 ventes qui entament la réserve** sont signalées et la commande est avertie (« Prepare … again ») ;
+- les 6 accords vérifiés par le serveur passent, les **6 accords au PIN sont à vérifier**.
+
+Durée : 19,7 s, 29,1 s et 38,7 s par caisse ; 15 paquets rejoués après un conflit de transactions ; 43 s pour les
+trois files. Même résultat sur une copie de la base de test.

@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Trois caisses d'une même pharmacie rejouent leur file en même temps (lot 23, D115) : aucune vente perdue ni
 # en double, stock exact ; avec le déstockage (lot 33, D148), des ventes d'un lot dont la remise a été arrêtée pendant
-# la coupure, reliées à la remise et signalées. Travaille sur une COPIE jetable de la base « pharmacie_test » (créée par
+# la coupure, reliées à la remise et signalées ; avec le stock mis de côté (lot 36, D155), une commande à distance
+# prête pendant la coupure et un médicament contre-indiqué approuvé. Travaille sur une COPIE jetable de la base « pharmacie_test » (créée par
 # scripts/tests.sh --profil pharmacie), ou d'une autre base avec --base, supprimée à la fin.
 #   scripts/essai_caisses_paralleles.sh [ventes par caisse, 40 par défaut]
 #   CHANTREA_ENV=.env.charge scripts/essai_caisses_paralleles.sh --base charge [ventes]   # base de charge (lot 31)
@@ -43,7 +44,8 @@ coque() {  # coque MODE [CAISSE]
 }
 echo "==> Préparation (pharmacie, 3 caisses, un médicament en un seul lot)"
 coque preparer | grep -E "PREPARE|Error|Traceback"
-echo "==> Coupure : les caisses vendent hors ligne ; la remise de déstockage du second lot est arrêtée entre-temps"
+echo "==> Coupure : les caisses vendent hors ligne ; entre-temps, la remise de déstockage du second lot est arrêtée et"
+echo "    une commande à distance met de côté 90 des 100 unités d'un troisième lot"
 coque arreter | grep -E "ARRET|Error|Traceback" || true
 echo "==> Trois caisses vendent en même temps ($VENTES ventes chacune, par paquets de 10)"
 debut=$(date +%s)
